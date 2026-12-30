@@ -6,9 +6,23 @@
 # never match it. The Context is captured at method entry because p0 and p1 are reused as strings
 # further down, and the type constant goes in v1 so the original if-eq against v2 still tests the
 # operation id.
+# After an operation finishes, notify the listeners the home page already subscribes to
+# (tl/l1.a) so it recomputes, and keep tl/l1.c honest: a() registers the domain there and only
+# l1.b removes it, but l1.b also shows a completion message a delete has no business showing. So
+# the id is removed here only when this notification is the one that registered it - if a format or
+# a mount of the same volume is already in flight, its own l1.b must still find its registration.
+# The domain comes from the operation item itself (bh/h.k()), not from a path-to-volume lookup:
+# tl/p1.e matches against the volume fsUuid, so a file path can never match it. The element is
+# type-checked before the cast, the Context is captured at method entry because p0 and p1 are
+# reused as strings further down, and the type constant goes in v1 so the original if-eq against
+# v2 still tests the operation id.
+#
+# Known and deliberate: for an extract, k() returns the source volume, because the builder puts the
+# archive in ih/b.f. That is inert - ok/o.c() recomputes every domain, so the destination tile
+# updates anyway, and the other listeners ignore type 2. Do not "fix" it into a destination lookup.
 diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/OperationFinishReceiver.smali b/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/OperationFinishReceiver.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/OperationFinishReceiver.smali	2026-12-30 21:02:46.499624864 +0200
-+++ b/	2026-12-30 21:45:30.817149325 +0200
++++ b/	2026-12-30 21:48:03.664683165 +0200
 @@ -37,7 +37,9 @@
  
  # virtual methods
@@ -20,7 +34,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/Opera
  
      const-string p0, "OperationFinishReceiver"
  
-@@ -199,6 +201,48 @@
+@@ -199,6 +201,67 @@
  
      invoke-static {p2, p1, p0}, Lcom/sec/android/app/myfiles/ui/menu/operator/a;->v(ILjava/lang/String;Ljava/lang/String;)V
  
@@ -44,13 +58,29 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/Opera
 +
 +    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 +
-+    move-result-object v0
++    move-result-object v3
 +
-+    check-cast v0, Lbh/h;
++    instance-of v1, v3, Lbh/h;
 +
-+    invoke-interface {v0}, Lbh/h;->k()I
++    if-eqz v1, :cond_9
++
++    check-cast v3, Lbh/h;
++
++    invoke-interface {v3}, Lbh/h;->k()I
 +
 +    move-result v0
++
++    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v3
++
++    sget-object v1, Ltl/l1;->c:Ljava/util/HashSet;
++
++    invoke-virtual {v1, v3}, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z
++
++    move-result v1
++
++    if-nez v1, :cond_10
 +
 +    const/4 v1, 0x2
 +
@@ -58,20 +88,20 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/Opera
 +
 +    sget-object v1, Ltl/l1;->c:Ljava/util/HashSet;
 +
-+    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++    invoke-virtual {v1, v3}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
 +
-+    move-result-object v0
++    goto :cond_9
 +
-+    invoke-virtual {v1, v0}, Ljava/util/HashSet;->remove(Ljava/lang/Object;)Z
++    :cond_10
++    const/4 v1, 0x2
++
++    invoke-static {v4, v0, v1}, Ltl/l1;->a(Landroid/content/Context;II)V
 +
 +    :cond_9
 +
      if-eq p2, v2, :cond_7
  
      sget-object p0, Lqm/k;->b:Ljava/util/concurrent/ConcurrentHashMap;
-# The home side of the same fix: a type-2 notification (the format flow already sends this one,
-# and updateState used to ignore it) answers by scheduling the same recompute the mount path
-# schedules - ok/o.c(), which is b(0,0) - and returns without touching the mount/unmount label.
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomePage$storageOperationListener$1.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomePage$storageOperationListener$1.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomePage$storageOperationListener$1.smali	2026-12-30 21:02:46.499624864 +0200
 +++ b/	2026-12-30 21:45:42.552549787 +0200
