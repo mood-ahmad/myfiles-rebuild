@@ -69,27 +69,40 @@ zipalign_can_align_16k() {
 }
 
 if [ -z "$BUILD_TOOLS" ]; then
-  candidates=""
-  # Standard SDK layouts, plus any directory named in BUILD_TOOLS_DIRS for a toolchain
-  # that lives somewhere else, plus wherever zipalign on PATH came from.
-  for root in ${ANDROID_SDK_ROOT:-} ${ANDROID_HOME:-} $HOME/Android/Sdk \
-              /opt/android-sdk /usr/local/lib/android/sdk $BUILD_TOOLS_DIRS; do
-    [ -n "$root" ] || continue
+  # Every expansion here is guarded and every path is read line by line: an SDK path may
+  # contain a space, and under set -u an unset optional variable is fatal.
+  roots=()
+  [ -n "${ANDROID_SDK_ROOT:-}" ] && roots+=("$ANDROID_SDK_ROOT")
+  [ -n "${ANDROID_HOME:-}" ] && roots+=("$ANDROID_HOME")
+  [ -n "${HOME:-}" ] && roots+=("$HOME/Android/Sdk")
+  roots+=("/opt/android-sdk" "/usr/local/lib/android/sdk")
+  if [ -n "${BUILD_TOOLS_DIRS:-}" ]; then
+    while IFS= read -r extra; do
+      [ -n "$extra" ] && roots+=("$extra")
+    done < <(printf '%s\n' "${BUILD_TOOLS_DIRS}" | tr ':' '\n')
+  fi
+
+  CANDIDATES=$(mktemp)
+  for root in ${roots[@]+"${roots[@]}"}; do
     for d in "$root"/build-tools/*/ "$root"/bt*/ "$root"/build-tools-*/; do
-      [ -x "$d/zipalign" ] && candidates="$candidates$d\n"
+      [ -x "$d/zipalign" ] && printf '%s\n' "$d" >> "$CANDIDATES"
     done
   done
   if command -v zipalign >/dev/null 2>&1; then
-    candidates="$candidates$(dirname "$(command -v zipalign)")/\n"
+    dirname "$(command -v zipalign)" >> "$CANDIDATES"
   fi
-  for d in $(printf "%b" "$candidates" | sort -rV); do
+
+  while IFS= read -r d; do
+    [ -n "$d" ] || continue
     have=1
     for t in zipalign apksigner dexdump aapt2; do
       [ -x "$d/$t" ] || have=0
     done
     [ "$have" = 1 ] || continue
     if zipalign_can_align_16k "$d"; then BUILD_TOOLS=${d%/}; break; fi
-  done
+  done < <(sort -rV "$CANDIDATES" 2>/dev/null || true)
+  rm -f "$CANDIDATES"
+
   [ -n "$BUILD_TOOLS" ] || die "no build-tools with a 16 KiB-capable zipalign (35 or newer) found; set BUILD_TOOLS"
 fi
 
