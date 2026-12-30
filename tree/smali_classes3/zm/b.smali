@@ -1029,7 +1029,7 @@
 
     move-result-object p1
 
-    const-string v0, "com.moodahmad.filez.manager.FileProvider"
+    const-string v0, "com.sec.android.app.myfiles.FileProvider"
 
     invoke-virtual {p1, v0}, Landroid/net/Uri$Builder;->authority(Ljava/lang/String;)Landroid/net/Uri$Builder;
 

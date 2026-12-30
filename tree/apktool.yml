@@ -1,12 +1,12 @@
 version: 2.11.1
-apkFileName: base.apk
+apkFileName: myfiles-15.6.03.3.apk
 isFrameworkApk: false
 usesFramework:
   ids:
   - 1
   tag: null
 sdkInfo:
-  minSdkVersion: 33
+  minSdkVersion: 36
   targetSdkVersion: 37
 packageInfo:
   forcedPackageId: 127

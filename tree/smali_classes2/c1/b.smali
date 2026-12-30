@@ -167,7 +167,7 @@
 .method public static d(Landroid/content/Context;Ljava/io/File;)Landroid/net/Uri;
     .locals 8
 
-    const-string v0, "com.moodahmad.filez.manager.FileProvider"
+    const-string v0, "com.sec.android.app.myfiles.FileProvider"
 
     invoke-static {p0, v0}, Lc1/b;->c(Landroid/content/Context;Ljava/lang/String;)Lc1/a;
 
