@@ -5,40 +5,41 @@ as its own package next to the system app instead of updating it.
 
 Goal: same UI and behaviour, own package identity, no Samsung signature requirement.
 
+This repository is private because it contains Samsung's original APK and the decoded
+tree. The public, binary-free version of the same work is
+[mood-ahmad/myfiles-rebuild-notes](https://github.com/mood-ahmad/myfiles-rebuild-notes).
+
 ## Status (Dec 30, 2026)
 
 - Installs and launches as a separate package.
-- Files list loads; several parts of the UI are still missing/unstable.
+- Files list loads; several parts of the UI are still missing or unstable.
+- Manage storage no longer crashes: the entry takes the app's own unsupported path.
+- Activity transitions are applied by the app itself.
 - Open question: an extra launcher icon appears after install (unresolved).
-- Manage storage no longer crashes: the entry now takes the app's own unsupported
-  path (home screen opens, the reason is logged). The real Manage storage page needs
-  Samsung Settings' AnalyzeStorage provider, which is out of reach (see below).
 
-First working build: release `v0.1.0` (`filemanager14.apk`).
+First published build: release `v0.1.0` (`filemanager14.apk`).
 
 ## What is in the repo
 
 | Path | What it is |
 | --- | --- |
-| `base/myfiles-15.6.03.3.apk` | the original Samsung My Files APK, untouched (md5 `e57e65050d91daa89f08887cfff8eed8`) |
-| `tree/` | the apktool-decoded project: smali, smali_classes2, smali_classes3, res, assets, unknown, `apktool.yml`. `tree/lib` and `tree/build` are not stored (restored/produced at build time) |
-| `patches/` | the four smali patches, **already applied in `tree/`** |
-| `resources/AndroidManifest.xml` | patched binary manifest (package renamed) |
-| `resources/resources.arsc` | patched resource table (package renamed) |
+| `base/myfiles-15.6.03.3.apk` | the original Samsung APK, untouched (md5 `e57e65050d91daa89f08887cfff8eed8`) |
+| `tools/axml.py` | parser/builder for the binary Android XML (AXML) manifest and its string pool |
+| `tools/patch_manifest.py` | rewrites package name, provider authorities and permission names, typed **and** raw value |
+| `tools/patch_arsc.py` | renames the package inside `resources.arsc` |
+| `tools/build.sh` | the whole pipeline, original APK to signed APK |
 | `tools/apktool.jar` | apktool 2.11.1 |
-| `tools/build.sh` | the build |
-| `tools/axml.py`, `tools/patch_manifest.py` | the scripts that produce `resources/AndroidManifest.xml` from the base APK |
+| `patches/` | five smali patches, applied by the build |
+| `tree/` | a decoded tree with the patches applied, kept as a reference copy; the build decodes its own |
+| `resources/` | the patched manifest and resource table produced earlier by hand, kept as a reference for the reproducibility checks |
 | `keystore/filemanager-debug.keystore` | debug signing key |
-
-The tree and the patches agree: `tree/` already contains the patched smali. Re-applying
-`patches/` to a fresh decode of the base APK reproduces it.
 
 ## Requirements
 
 - JDK 17 (apktool 2.11.1)
 - python3
-- Android build-tools with `zipalign` and `apksigner` (34.0.0 or newer)
-- No Gradle, no Android SDK build: resources are never recompiled.
+- Android build-tools with `zipalign`, `apksigner` and `dexdump` (34.0.0 or newer)
+- No Gradle and no Android SDK build: resources are never recompiled.
 
 ## Build
 
@@ -48,113 +49,151 @@ cd myfiles-rebuild
 BUILD_TOOLS=/path/to/android/build-tools/34.0.0 ./tools/build.sh
 ```
 
-`BUILD_TOOLS` defaults to `$ANDROID_HOME/build-tools/34.0.0`. The result is
-`build/filemanager.apk`.
+Output: `build/filemanager.apk`. A full run takes about a minute and prints the size and
+md5 at the end.
+
+Every path is an environment variable with a default: `BASE`, `APKTOOL`, `PATCHES`,
+`KEYSTORE`, `WORK`, `TREE`, `OUT`, `BUILD_TOOLS`, `JAVA`, `PYTHON`, `OLD_PKG`, `NEW_PKG`,
+`DEX_API`, `KS_PASS`, `KEY_ALIAS`, `KEY_PASS`.
 
 What the script does:
 
-1. `java -jar tools/apktool.jar b tree` to rebuild the dex files into
-   `tree/build/apk/`. apktool also recompiles resources into a throwaway APK; that
-   result is discarded, because the build repacks the base APK with the patched
-   `resources.arsc`. On builds where resource compilation does fail (aapt2 rejecting
-   `$` in decoded file names), the smali step has already written the dex files, so
-   the build carries on.
-2. Repack the **original** APK, substituting `AndroidManifest.xml`,
-   `resources.arsc`, `classes.dex`, `classes2.dex` and `classes3.dex` from the patched
-   files, dropping `SEC-INF/*`, the original signatures and two large unused assets.
-   Native libs come from the base APK this way.
-3. `zipalign -p -f 4`, then `apksigner sign` with the debug keystore.
+1. `patch_manifest.py` reads `AndroidManifest.xml` from the original APK and writes the
+   patched binary manifest to `build/AndroidManifest.xml`.
+2. `patch_arsc.py` reads `resources.arsc` from the original APK and writes the patched
+   table to `build/resources.arsc`.
+3. `apktool d` decodes the original APK into `build/tree`, then the script sets
+   `minSdkVersion` in `apktool.yml` (see the note below).
+4. Every patch in `patches/` is applied with `patch -p1`. A patch that does not apply
+   stops the build.
+5. `apktool b` rebuilds the dex. Resource compilation is not used: the APK is repacked
+   from the original. The script checks that all three dex files exist, are non-empty
+   and that `dexdump` parses each of them. Any failure other than the expected
+   resource-compile one stops the build with apktool's real log.
+6. The original zip is repacked with the patched manifest, the patched table and the
+   rebuilt dex files, dropping `SEC-INF/*`, the original signatures and two large unused
+   assets. Native libraries come from the original APK this way.
+7. `zipalign -p -f 4`, then `apksigner sign` with the debug key.
 
-`tree/apktool.yml` keeps `minSdkVersion: 33` on purpose: apktool 2.11.1 derives the
-dex version from it, and with the real value (36) it aborts with
-`dexVersion must be within [0, 999]`. The APK's real `minSdkVersion`/`targetSdkVersion`
-(36/37) come from `resources/AndroidManifest.xml`, so this only affects the dex header
-(dalvik 040).
+## Reproducibility
 
-A full build takes about 35 s and produces a ~40.9 MB APK with package
-`com.moodahmad.filez.manager`, versionCode 1560303000, versionName 15.6.03.3.
+Both patchers reproduce the artefacts that were originally fixed by hand, byte for byte:
 
-To redo the manifest from the base APK:
+| Output | md5 |
+| --- | --- |
+| `patch_manifest.py` on the base APK | `096c96820634955ca452b45813d10606` (identical to `resources/AndroidManifest.xml`) |
+| `patch_arsc.py` on the base APK | `2294cf0790b60e90114511285685bdf6` (identical to `resources/resources.arsc`) |
 
-```sh
-cd tools
-python3 patch_manifest.py   # writes /tmp/manifest_patched.bin
-```
+`patch_arsc.py` only overwrites the 128-character UTF-16 package name field in the
+`ResTable_package` header; no offset in the file moves, which is why the result is
+byte-identical. The two names must be the same length in the manifest (both 27
+characters here), because the string pool rewrite keeps every resource offset valid.
 
-`patch_manifest.py` imports `axml` as a sibling module, so it has to run from inside
-`tools/`, and `SRC` points at the base APK path.
+`apktool.yml` keeps `minSdkVersion: 33` because apktool 2.11.1 derives the dex version
+from it and aborts with `dexVersion must be within [0, 999]` at the APK's real value
+(36). The APK's real `minSdkVersion`/`targetSdkVersion` (36/37) come from the patched
+manifest, so this only affects the dex header (dalvik 040).
 
-## Identity patching (two bugs that cost hours)
-
-`tools/patch_manifest.py` rewrites the package name, provider authorities and declared
-permission names in the binary manifest. Two things must both be rewritten:
+## Identity patching: two bugs that cost hours
 
 1. **The typed value and the raw value.** Every string attribute in a binary AXML stores
-   the value twice: the typed `data` index and a `rawValue` string index. Android's
+   its value twice: the typed `data` index and a `rawValue` string index. Android's
    installer reads the raw one. Patching only `data` leaves the original package name in
-   the file, and `pm install` answers
+   the file and `pm install` answers
    `INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.sec.android.app.myfiles`.
-   The script now normalises every string attribute so raw == typed.
+   `patch_manifest.py` now writes both indices for every attribute it rewrites.
 2. **`SEC-INF/buildinfo.xml`.** Samsung ships signed build metadata inside the APK that
    names the original package. It must be deleted, otherwise the device still resolves
-   the APK to the system package.
+   the APK to the system package and install fails the same way.
 
-`resources.arsc` carries the package name too and is patched separately.
+`resources.arsc` carries the package name too and is patched separately. Component class
+names are left untouched, so layouts and resource references still resolve.
 
-## Runtime fixes (Samsung-only APIs)
-
-These throw `SecurityException` / `NullPointerException` for an app without Samsung's
-signature, and each one killed the process:
+## Samsung-only APIs that kill the process
 
 | Call | Fix |
 | --- | --- |
 | `MenuAppUpdateChecker.checkAppUpdate` / `checkAppUpdateStates` | stubbed to `return-void` |
 | `tl.x1.l(Context)` = `isMainUser()` -> `UserManager.semGetSemUserInfo` (needs `QUERY_USERS`) | stubbed to return `true` |
 | `xm.q.a(Context)` -> `SemEventDelegationManager` via `SemUnionManager` | stubbed to `return-void` |
-| Manage storage entry -> `ManageStorageHomeController.loadHomeSummary` -> Samsung Settings `MyFilesProvider` | support check forced to the unsupported branch (`rl/d.smali`) |
+| Manage storage -> Samsung Settings `MyFilesProvider` | support check forced to the unsupported branch |
 
 Patching `tl.x1.l` at the source covers every caller of the user-info check.
 
-### Activity transitions (read before touching this)
-
-The app ships One UI transition animations (`res/anim/activity_open_enter.xml`,
-`activity_open_exit.xml`, ids `0x7f010000` / `0x7f010001`) but never applied them, and
-`MyFiles.Default` sets no `windowAnimationStyle`.
-
-`MainActivity.onStart` now calls `applyOneUiTransitions`, which calls
-`overridePendingTransition(activity_open_enter, activity_open_exit)` wrapped in a
-`catch (Throwable)` so a transition problem can never stop the activity from opening.
-`MainActivity1-4` extend `MainActivity` and inherit it.
-
-**Do not use `Activity.setOverrideActivityTransition`.** This device's Samsung Android 16
-framework does not ship it even though `SDK_INT` is 36; calling it throws
-`java.lang.NoSuchMethodError: No virtual method setOverrideActivityTransition(III)V in
-class Landroid/app/Activity;` and killed the app in build `1e4cbdf4`. An SDK_INT guard
-does not help, because the method is simply absent from `framework.jar`.
-
-### Manage storage
+## Manage storage
 
 The Manage storage page reads its overview from
 `content://com.samsung.android.settings.managestorage/*`, served by
 `com.samsung.android.settings.analyzestorage.external.providers.MyFilesProvider`. That
 provider only grants `com.sec.android.app.myfiles.permission.READ/WRITE` to
-Samsung-signed callers, so opening it from this package throws
-`SecurityException: Permission Denial` inside the controller's coroutine and kills the
-process.
+Samsung-signed callers, so opening it from this package throws `SecurityException:
+Permission Denial` inside the controller's coroutine (`ManageStorageHomePage.onCreateController`
+-> `li.d.create` -> `rk.b.<init>` -> `am/c.smali`) and kills the process.
 
-`rl/d.smali` decides whether the entry opens the page (`Lrm/h;->e0`) or falls back.
-`patches/smali_classes3_rl_d_manage_storage.patch` forces the fallback: the entry logs
-"AnalyzeStorage is not supported in this mode, So MyFiles home screen will be opened."
-and opens the normal home screen. Replacing the data model with public APIs would mean
-rewriting the controller's sources (app sizes, total app size, sub-user capacity, app
-cache info all come from that provider), not a local patch.
+`rl/d.smali` decides between the page (`Lrm/h;->e0`) and the app's own unsupported
+fallback. The patch forces the fallback: the app logs "AnalyzeStorage is not supported in
+this mode, So MyFiles home screen will be opened." and opens the normal home screen.
+Replacing the data model with public APIs (`StorageStatsManager`, `StatFs`,
+`MediaStore`) would mean rewriting the controller's sources: app sizes, total app size,
+sub-user capacity and app cache info all come from that provider.
+
+## Activity transitions
+
+The app ships One UI transition animations (`res/anim/activity_open_enter.xml`,
+`activity_open_exit.xml`, ids `0x7f010000` / `0x7f010001`) but never applied them, and
+its theme sets no `windowAnimationStyle`.
+
+`MainActivity.onStart` calls `applyOneUiTransitions`, which calls
+`overridePendingTransition(activity_open_enter, activity_open_exit)` inside a
+`catch (Throwable)`, so a transition problem can never stop the activity from opening.
+`MainActivity1-4` extend `MainActivity` and inherit it.
+
+**Do not use `Activity.setOverrideActivityTransition`.** On this device (Samsung Android
+16, `SDK_INT` 36) the framework does not ship `setOverrideActivityTransition(III)V`;
+calling it throws `java.lang.NoSuchMethodError` and killed the app. An `SDK_INT` guard
+does not help, because the method is absent from `framework.jar`, not merely new.
+
+## Audit findings and status
+
+An outside static audit of the notes repository raised five points. What was done:
+
+1. **`patch_manifest.py` only patched the typed value.** Fixed: every string attribute
+   it rewrites now gets both the typed `data` index and the `rawValue` index set to the
+   same new string. Output is now byte-identical to the manifest that was previously
+   fixed by hand (`096c96820634955ca452b45813d10606`), which is the proof it does what
+   the hand fix did. The source APK and the output path are parameters; the hardcoded
+   `models/...apk` and `/tmp/manifest_patched.bin` are gone.
+2. **No reproducible `resources.arsc` patch.** Fixed: `tools/patch_arsc.py` renames the
+   package in the `ResTable_package` header and reproduces the existing table byte for
+   byte (`2294cf0790b60e90114511285685bdf6`).
+3. **`build.sh` swallowed apktool failures with `|| true`.** Fixed: the step is run with
+   its output captured; the expected resource-compile failure is recognised from the log
+   and the build continues only if all three dex files exist, are non-empty and parse
+   with `dexdump`. Any other failure stops the build and prints apktool's log.
+4. **The pipeline depended on hand-made files.** Fixed: `build.sh` now runs the whole
+   chain, original APK -> patched manifest -> patched table -> decode -> patches ->
+   dex -> repack -> align -> sign, with every path a parameter.
+5. **README did not record any of this.** This section, plus the caveats below.
+
+## Known caveats
+
+- `overridePendingTransition` set inside an activity affects the transitions that
+  activity starts (opening another screen, or its own finish). It may not animate the
+  activity's own entry from the launcher: that is the system's decision, and the API
+  that would override it is missing from this device's framework.
+- The `isMainUser` / Samsung-API stubs are deliberate compatibility choices, not fixes.
+  Each one changes behaviour on Samsung-only paths and needs per-screen testing; a
+  stubbed call that returned real data on a Samsung-signed build now returns `true` or
+  does nothing.
+- The rebuilt dex files are dalvik 040 instead of the original 039 (see the
+  `minSdkVersion` note). Harmless while `minSdk` is 36, but it is a difference from the
+  original APK.
+- An extra launcher icon still appears after install (unresolved).
 
 ## Signing
 
-Debug keystore only, at `keystore/filemanager-debug.keystore`:
-
-- store password `android`
-- key alias `dbg`, key password `android`
-- SHA-256 `BB:9E:BB:9A:CA:85:F2:ED:FD:98:F7:0D:D5:24:2B:0E:CC:F7:43:9D:F0:E6:FF:D6:C4:C9:11:3C:82:DA:11:FF`
+Debug keystore at `keystore/filemanager-debug.keystore`: store password `android`, key
+alias `dbg`, key password `android`, certificate SHA-256
+`BB:9E:BB:9A:CA:85:F2:ED:FD:98:F7:0D:D5:24:2B:0E:CC:F7:43:9D:F0:E6:FF:D6:C4:C9:11:3C:82:DA:11:FF`.
 
 Every build must be signed with the same key or the update install fails.
