@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <integer name="app_bar_elevation_anim_duration">0</integer>
+    <integer name="bottom_sheet_slide_duration">150</integer>
+    <item type="integer" name="category_folder_grid_sub_text_alpha">0.7</item>
+    <item type="integer" name="category_folder_mask_background_shape_height_percent">0.851</item>
+    <integer name="exo_media_button_opacity_percentage_disabled">33</integer>
+    <integer name="exo_media_button_opacity_percentage_enabled">100</integer>
+    <integer name="expansion_button_duration">1200</integer>
+    <integer name="expansion_button_fade_anim_duration">150</integer>
+    <integer name="expansion_button_rotate_anim_duration">300</integer>
+    <integer name="google_play_services_version">12451000</integer>
+    <item type="integer" name="gradient_blur_percent_fit_text">-1.0</item>
+    <item type="integer" name="gradient_blur_percent_p35">0.35</item>
+    <item type="integer" name="gradient_percent_p30">0.3</item>
+    <item type="integer" name="grid_icon_size_percent">0.7</item>
+    <integer name="hide_password_duration">320</integer>
+    <integer name="m3_badge_max_number">999</integer>
+    <integer name="m3_sys_motion_duration_medium3">350</integer>
+    <integer name="m3_sys_motion_duration_short1">50</integer>
+    <integer name="m3_sys_motion_duration_short3">150</integer>
+    <integer name="material_motion_duration_long_1">300</integer>
+    <integer name="mtrl_btn_anim_delay_ms">100</integer>
+    <integer name="mtrl_btn_anim_duration_ms">100</integer>
+    <integer name="mtrl_calendar_header_orientation">1</integer>
+    <integer name="mtrl_calendar_year_selector_span">3</integer>
+    <integer name="mtrl_chip_anim_duration">100</integer>
+    <integer name="no_item_bottom_weight">530</integer>
+    <integer name="no_item_text_weight">750</integer>
+    <integer name="no_item_top_weight">470</integer>
+    <integer name="no_item_weight_sum">1000</integer>
+    <item type="integer" name="search_view_background_alpha">0.9</item>
+    <integer name="sesl_chip_default_anim_duration">450</integer>
+    <integer name="sesl_config_activityDefaultDur">220</integer>
+    <integer name="sesl_config_activityShortDur">150</integer>
+    <integer name="sesl_dialog_disabled_anim_duration">100</integer>
+    <integer name="sesl_dialog_enter_anim_duration">100</integer>
+    <integer name="sesl_dialog_exit_anim_duration">100</integer>
+    <integer name="sesl_recoil_effect_press_duration">100</integer>
+    <integer name="sesl_recoil_effect_release_duration">350</integer>
+    <integer name="show_password_duration">200</integer>
+    <item type="integer" name="summary_notice_dialog_divider_alpha">0.23</item>
+    <item type="integer" name="summary_notice_dialog_info_text_alpha">0.8</item>
+</resources>

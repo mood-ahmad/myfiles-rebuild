@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset android:insetLeft="11.0dip" android:insetRight="10.0dip" android:insetTop="10.0dip" android:insetBottom="10.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <shape android:shape="rectangle">
+        <corners android:radius="28.0dip" />
+        <solid android:color="@color/scrollbar_basic_color" />
+    </shape>
+</inset>

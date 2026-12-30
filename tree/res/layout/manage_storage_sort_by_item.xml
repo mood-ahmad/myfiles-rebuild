@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:focusable="true" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:id="@id/manage_storage_path_indicator" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/manage_storage_path_indicator_margin_horizontal" layout="@layout/manage_storage_path_indicator" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/filter_layout" android:focusable="false" android:clickable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+        <LinearLayout android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <com.sec.android.app.myfiles.ui.widget.FolderViewFilterSpinner android:id="@id/folder_view_filter_spinner" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <com.sec.android.app.myfiles.ui.widget.SortByItemLayout android:id="@id/sort_by_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

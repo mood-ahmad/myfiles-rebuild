@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="@integer/no_item_weight_sum">
+        <TextView android:textSize="@dimen/no_item_text_size" android:textColor="@color/basic_text_4D_CC" android:id="@id/text_et" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/select_item_from_left" android:layout_weight="@integer/no_item_text_weight" android:textAlignment="center" style="@style/RegularSec400" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

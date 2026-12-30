@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d rakenduse vahemälu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d rakenduse vahemälu (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Kas arhiivida %d rakendust?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas arhiivida %d rakendus?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Korraga ei saa teha üle %d failitoimingu.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Korraga ei saa teha üle %d failitoimingu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Ei saa valida üle %d üksuse.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ei saa valida üle %d üksuse.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Lemmikutesse ei saa lisada üle %d faili või kausta.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Lemmikutesse ei saa lisada üle %d faili või kausta.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">%d faili ei saa prügikasti teisaldada</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d faili ei saa prügikasti teisaldada</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">%d kausta ei saa prügikasti teisaldada</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kausta ei saa prügikasti teisaldada</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">%d üksust ei saa prügikasti teisaldada</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d üksust ei saa prügikasti teisaldada</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d helifaili</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d helifail</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d tihendatud faili</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tihendatud fail</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumenti</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dokument</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d pilti</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d pilt</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d installifaili</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d installifail</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d videot</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d video</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Kas tühjendada %d rakenduse vahemälu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas tühjendada %d rakenduse vahemälu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">Valitud failidest kustutatakse %d, kuna need asuvad pilves või USB-mäluseadmes.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Valitud failidest kustutatakse %d, kuna see asub pilves või USB-mäluseadmes.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">Valitud kaustadest kustutatakse %d, kuna need asuvad pilves või USB-mäluseadmes.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Valitud kaustadest kustutatakse %d, kuna see asub pilves või USB-mäluseadmes.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">Valitud üksustest kustutatakse %d, kuna need asuvad pilves või USB-mäluseadmes.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Valitud üksustest kustutatakse %d, kuna see asub pilves või USB-mäluseadmes.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Kas kustutada %d üksust?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas kustutada %d üksus?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d topeltfaili (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d topeltfail (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">"%d üksust teisaldatakse Google Drive'i prügikasti. Prügikastis olevad üksused kustutatakse 30 päeva pärast."</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d üksus teisaldatakse Google Drive'i prügikasti. Prügikastis olevad üksused kustutatakse 30 päeva pärast."</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Sisemäluruum on täis. Kas kustutada jäädavalt %d faili?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sisemäluruum on täis. Kas kustutada jäädavalt %d fail?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Sisemäluruum on täis. Kas kustutada jäädavalt %d kausta?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sisemäluruum on täis. Kas kustutada jäädavalt %d kaust?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Sisemäluruum on täis. Kas kustutada jäädavalt %d üksust?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sisemäluruum on täis. Kas kustutada jäädavalt %d üksus?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Teie sisemäluruum ja SD-kaart on täis. Kas kustutada jäädavalt %d faili?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Teie sisemäluruum ja SD-kaart on täis. Kas kustutada jäädavalt %d fail?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Teie sisemäluruum ja SD-kaart on täis. Kas kustutada jäädavalt %d kausta?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Teie sisemäluruum ja SD-kaart on täis. Kas kustutada jäädavalt %d kaust?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Teie sisemäluruum ja SD-kaart on täis. Kas kustutada jäädavalt %d üksust?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Teie sisemäluruum ja SD-kaart on täis. Kas kustutada jäädavalt %d üksus?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d suurt faili (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d suur fail (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d rakendust (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d rakendus (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d helifaili (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d helifail (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d üksust (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d üksus (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d tihendatud faili (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d tihendatud fail (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumenti (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dokument (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d pilti (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d pilt (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d installifaili (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d installifail (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d videot (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d video (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Ei saa avada üle %d rakenduse akna.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ei saa avada üle %d rakenduse akna.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Kas teisaldada 1 kaust ja %d faili prügikasti?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas teisaldada 1 kaust ja %d fail prügikasti?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Kas teisaldada %d faili prügikasti?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas teisaldada %d fail prügikasti?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Kas teisaldada %d kausta prügikasti?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas teisaldada %d kaust prügikasti?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Kas teisaldada %d kausta ja 1 fail prügikasti?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas teisaldada %d kaust ja 1 fail prügikasti?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">Tihendati %d üksust</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tihendati %d üksus</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d üksust kopeeriti kohta %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d üksus kopeeriti kohta %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d päeva tagasi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d päev tagasi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">Kustutati %d üksust</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kustutati %d üksus</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Ei saa jagada kaustasid. Kaustad on tühjad.</item>
+        <item quantity="one">Ei saa jagada kausta. Kaust on tühi.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">Ekstraktiti %d üksust</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ekstraktiti %d üksus</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d faili lisati lemmikutesse.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fail lisati lemmikutesse.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d faili eemaldati lemmikutest.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fail eemaldati lemmikutest.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d kausta lisati lemmikutesse.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kaust lisati lemmikutesse.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d kausta eemaldati lemmikutest.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kaust eemaldati lemmikutest.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP-serverit</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP-server</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d tundi tagasi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tund tagasi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d üksust</item>
+        <item quantity="one">1 üksus</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d üksust</item>
+        <item quantity="one">%d üksus</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d üksust lisati lemmikutesse.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d üksus lisati lemmikutesse.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d üksust eemaldati lemmikutest.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d üksus eemaldati lemmikutest.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d üksust teisaldati kohta %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d üksus teisaldati kohta %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d üksust teisaldati prügikasti</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d üksus teisaldati prügikasti</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d on valitud</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d on valitud</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP-serverit</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP-server</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB-draivi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB-draiv</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d nädalat tagasi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d nädal tagasi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Hiljuti lisati %d uus faili</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hiljuti lisati %d uus fail</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">Saadaval on %d seadet</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Saadaval on %d seade</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d ootel faili (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ootel fail (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Kas kustutada jäädavalt %d faili ja 1 kaust?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas kustutada jäädavalt %d fail ja 1 kaust?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Kas kustutada jäädavalt %d faili?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas kustutada jäädavalt %d fail?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Kas kustutada jäädavalt %d kausta?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas kustutada jäädavalt %d kaust?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Kas kustutada jäädavalt 1 fail ja %d kausta?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas kustutada jäädavalt 1 fail ja %d kaust?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Kas kustutada jäädavalt %d nähtamatut varukoopiat?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas kustutada jäädavalt %d nähtamatu varukoopia?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Kas kustutada jäädavalt %d redigeerimiseelset varukoopiat?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas kustutada jäädavalt %d redigeerimiseelne varukoopia?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d redigeerimiseelset varukoopiat (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d redigeerimiseelne varukoopia (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d tihendatud faili (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d tihendatud fail (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d vana allalaaditud üksust (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d vana allalaaditud üksus (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d vana meediumifaili (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d vana meediumifail (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Proovige uuesti tihendada %1$d üksust asukohas %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Proovige uuesti tihendada %1$d üksus asukohas %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Proovige uuesti kopeerida %1$d üksust asukohta %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Proovige uuesti kopeerida %1$d üksus asukohta %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Proovige uuesti kustutada %1$d üksust asukohas %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Proovige uuesti kustutada %1$d üksus asukohas %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Proovige uuesti teisaldada %1$d üksust asukohta %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Proovige uuesti teisaldada %1$d üksus asukohta %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Teie SD-kaart on täis. Kas kustutada jäädavalt %d faili?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Teie SD-kaart on täis. Kas kustutada jäädavalt %d fail?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Teie SD-kaart on täis. Kas kustutada jäädavalt %d kausta?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Teie SD-kaart on täis. Kas kustutada jäädavalt %d kaust?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Teie SD-kaart on täis. Kas kustutada jäädavalt %d üksust?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Teie SD-kaart on täis. Kas kustutada jäädavalt %d üksus?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Tühjenda vahemälu %d.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tühjenda vahemälu %d.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Kustutage %d pakitud faili, mis on juba lahti pakitud ja mida pole enam vaja.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kustutage %d pakitud fail, mis on juba lahti pakitud ja mida pole enam vaja.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Kustutage %d installimisfaili, mille olete juba installinud.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kustutage %d installimisfail, mille olete juba installinud.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">See fail kustutatakse %d päeva pärast.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">See fail kustutatakse %d päeva pärast.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">See kaust kustutatakse %d päeva pärast.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">See kaust kustutatakse %d päeva pärast.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d kategoriseerimata faili (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kategoriseerimata fail (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Kas desinstallida %d rakendust?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kas desinstallida %d rakendus?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d päeva kustutamiseni</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d päev kustutamiseni</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d kasutamata rakendust (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kasutamata rakendus (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

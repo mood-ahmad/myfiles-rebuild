@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/video_view_btn_rotate" android:id="@id/menu_rotate" android:title="@string/menu_rotate" app:contentDescription="@string/menu_rotate" app:showAsAction="always" />
+    <item android:id="@id/menu_edit" android:title="@string/menu_edit" android:showAsAction="never" app:contentDescription="@string/menu_edit" />
+    <item android:id="@id/menu_open_with" android:title="@string/menu_open_with" android:showAsAction="never" app:contentDescription="@string/menu_open_with" />
+    <item android:id="@id/menu_open_in_video_player" android:visible="false" android:title="@string/menu_open_in_video_player" android:showAsAction="never" app:contentDescription="@string/menu_open_in_video_player" />
+</menu>

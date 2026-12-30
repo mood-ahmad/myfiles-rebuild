@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d app-caches (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d app-cache (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">%d apps archiveren?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d app archiveren?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Kan niet meer dan %d bestandsbewerkingen tegelijk uitvoeren.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kan niet meer dan %d bestandsbewerking tegelijk uitvoeren.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Kan niet meer dan %d items selecteren.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kan niet meer dan %d item selecteren.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Kan niet meer dan %d bestanden of mappen toevoegen aan favorieten.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kan niet meer dan %d bestand of map toevoegen aan favorieten.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Kan %d bestanden niet naar Prullenbak verplaatsen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kan %d bestand niet naar Prullenbak verplaatsen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Kan %d mappen niet naar Prullenbak verplaatsen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kan %d map niet naar Prullenbak verplaatsen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Kan %d items niet naar Prullenbak verplaatsen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kan %d item niet naar Prullenbak verplaatsen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d audiobestanden</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d audiobestand</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d gecomprimeerde bestanden</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d gecomprimeerd bestand</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d documenten</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d document</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d afbeeldingen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d afbeelding</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d installatiebestanden</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d installatiebestand</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">"%d video's"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d video</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Cache legen voor %d apps?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Cache legen voor %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d van de geselecteerde bestanden worden verwijderd omdat ze zich in de cloud of op een USB-opslagapparaat bevinden.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d van de geselecteerde bestanden wordt verwijderd omdat het zich in de cloud of op een USB-opslagapparaat bevindt.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d van de geselecteerde mappen worden verwijderd omdat ze zich in de cloud of op een USB-opslagapparaat bevinden.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d van de geselecteerde mappen wordt verwijderd omdat deze zich in de cloud of op een USB-opslagapparaat bevindt.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d van de geselecteerde items worden verwijderd omdat ze zich in de cloud of op een USB-opslagapparaat bevinden.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d van de geselecteerde items wordt verwijderd omdat het zich in de cloud of op een USB-opslagapparaat bevindt.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d items verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d dubbele bestanden (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dubbele bestand (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">%d seconden vooruitspoelen</item>
+        <item quantity="one">%d seconde vooruitspoelen</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">%d seconden terugspoelen</item>
+        <item quantity="one">%d seconde terugspoelen</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d items wordt verplaatst naar de Prullenbak in Google Drive. Items in de Prullenbak worden na 30 dagen verwijderd.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item wordt verplaatst naar de Prullenbak in Google Drive. Items in de Prullenbak worden na 30 dagen verwijderd.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Je interne opslag is vol. %d bestanden permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Je interne opslag is vol. %d bestand permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Je interne opslag is vol. %d mappen permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Je interne opslag is vol. %d map permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Je interne opslag is vol. %d items permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Je interne opslag is vol. %d item permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Je interne opslag en SD-kaart zijn vol. %d bestanden permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Je interne opslag en SD-kaart zijn vol. %d bestand permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Je interne opslag en SD-kaart zijn vol. %d mappen permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Je interne opslag en SD-kaart zijn vol. %d map permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Je interne opslag en SD-kaart zijn vol. %d items permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Je interne opslag en SD-kaart zijn vol. %d item permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d grote bestanden (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d groot bestand (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d apps (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d app (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d audiobestanden (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d audiobestand (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d items (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d item (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d gecomprimeerde bestanden (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d gecomprimeerd bestand (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d documenten (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d document (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d afbeeldingen (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d afbeelding (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d installatiebestanden (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d installatiebestand (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">"%1$d video's (%2$s)"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d video (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Kan niet meer dan %d app-vensters openen.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kan niet meer dan %d app-venster openen.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 map en %d bestanden naar de Prullenbak verplaatsen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 map en %d bestand naar de Prullenbak verplaatsen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">%d bestanden verplaatsen naar Prullenbak?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bestand verplaatsen naar Prullenbak?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">%d mappen verplaatsen naar Prullenbak?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d map verplaatsen naar Prullenbak?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">%d mappen en 1 bestand naar de Prullenbak verplaatsen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d map en 1 bestand naar de Prullenbak verplaatsen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d nieuwe meldingen</item>
+        <item quantity="one">%d nieuwe melding</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d items gecomprimeerd</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item gecomprimeerd</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d items gekopieerd naar %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d item gekopieerd naar %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d dagen geleden</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dag geleden</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d items verwijderd</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item verwijderd</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Kan mappen niet delen. Mappen leeg.</item>
+        <item quantity="one">Kan map niet delen. Map leeg.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d items geëxtraheerd</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item geëxtraheerd</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d bestanden toegevoegd aan favorieten.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bestand toegevoegd aan favorieten.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d bestanden verwijderd uit favorieten.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bestand verwijderd uit favorieten.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d mappen toegevoegd aan favorieten.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d map toegevoegd aan favorieten.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d mappen verwijderd uit favorieten.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d map verwijderd uit favorieten.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP-servers</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP-server</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d uur geleden</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d uur geleden</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d items</item>
+        <item quantity="one">1 item</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d items</item>
+        <item quantity="one">%d item</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d items toegevoegd aan favorieten.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item toegevoegd aan favorieten.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d items verwijderd uit favorieten.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item verwijderd uit favorieten.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d items verplaatst naar %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d item verplaatst naar %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d items verplaatst naar Prullenbak</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item verplaatst naar Prullenbak</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d geselecteerd</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d geselecteerd</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP-servers</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP-server</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB-stations</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB-station</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d weken geleden</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d week geleden</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d nieuwe bestanden onlangs toegevoegd</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d nieuw bestand onlangs toegevoegd</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d apparaten beschikbaar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d apparaat beschikbaar</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d wachtende bestanden (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d wachtend bestand (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">%d bestanden en 1 map permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bestand en 1 map permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d bestanden permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bestand permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">%d mappen permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d map permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 bestand en %d mappen permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 bestand en %d map permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">%d onzichtbare back-ups permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d onzichtbare back-up permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">%d back-ups vooraf permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d back-up vooraf permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d back-ups voor bewerking (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d back-up voor bewerking (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d gecomprimeerde bestanden (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d gecomprimeerd bestand (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d oude downloads (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d oude download (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d oude mediabestanden (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d oud mediabestand (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Probeer opnieuw %1$d items te comprimeren in %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Probeer opnieuw %1$d item te comprimeren in %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Probeer opnieuw %1$d items te kopiëren naar %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Probeer opnieuw %1$d item te kopiëren naar %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Probeer opnieuw %1$d items te verwijderen uit %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Probeer opnieuw %1$d item te verwijderen uit %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Probeer opnieuw %1$d items te verplaatsen naar %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Probeer opnieuw %1$d item te verplaatsen naar %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Uw SD-kaart is vol. %d bestanden permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Uw SD-kaart is vol. %d bestand permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Uw SD-kaart is vol. %d mappen permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Uw SD-kaart is vol. %d map permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Uw SD-kaart is vol. %d items permanent verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Uw SD-kaart is vol. %d item permanent verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Wis cache voor %d apps om ruimte vrij te maken.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Wis cache voor %d app om ruimte vrij te maken.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Verwijder %d gecomprimeerde bestanden die je hebt geëxtraheerd en niet meer nodig hebt.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Verwijder %d gecomprimeerd bestand dat je hebt geëxtraheerd en niet meer nodig hebt.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Verwijder %d installatiebestanden die je hebt geïnstalleerd.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Verwijder %d installatiebestand dat je hebt geïnstalleerd.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Dit bestand wordt over %d dagen verwijderd.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit bestand wordt over %d dag verwijderd.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Deze map wordt over %d dagen verwijderd.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Deze map wordt over %d dag verwijderd.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d niet-gecategoriseerde bestanden (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d niet-gecategoriseerd bestand (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d apps verwijderen?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d app verwijderen?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d dagen tot verwijderen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dag tot verwijderen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d ongebruikte apps (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ongebruikte app (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

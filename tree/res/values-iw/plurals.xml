@@ -1,0 +1,742 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d מטמוני יישום (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d מטמון יישום (%2$s)</item>
+        <item quantity="two">%1$d מטמוני יישום (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d מטמוני יישום (%2$s)</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">להעביר %d יישומים לארכיון?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">להעביר יישום אחד (%d) לארכיון?</item>
+        <item quantity="two">להעביר %d יישומים לארכיון?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">להעביר %d יישומים לארכיון?</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">לא ניתן לבצע יותר מ-%d פעולות קובץ בו זמנית.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">לא ניתן לבצע יותר מפעולת קובץ %d בו זמנית.</item>
+        <item quantity="two">לא ניתן לבצע יותר מ-%d פעולות קובץ בו זמנית.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">לא ניתן לבצע יותר מ-%d פעולות קובץ בו זמנית.</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">ניתן לבחור לכל היותר %d פריטים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ניתן לבחור פריט %d בלבד.</item>
+        <item quantity="two">ניתן לבחור לכל היותר %d פריטים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">ניתן לבחור לכל היותר %d פריטים.</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">ניתן להוסיף למועדפים %d קבצים או תיקיות לכל היותר.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ניתן להוסיף למועדפים תיקייה או קובץ %d לכל היותר.</item>
+        <item quantity="two">ניתן להוסיף למועדפים %d קבצים או תיקיות לכל היותר.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">ניתן להוסיף למועדפים %d קבצים או תיקיות לכל היותר.</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">לא ניתן להעביר %d קבצים לסל המיחזור</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">לא ניתן להעביר קובץ %d לסל המיחזור</item>
+        <item quantity="two">לא ניתן להעביר %d קבצים לסל המיחזור</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">לא ניתן להעביר %d קבצים לסל המיחזור</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">לא ניתן להעביר %d תיקיות לסל המיחזור</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">אין אפשרות להעביר תיקייה %d לסל המיחזור</item>
+        <item quantity="two">לא ניתן להעביר %d תיקיות לסל המיחזור</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">לא ניתן להעביר %d תיקיות לסל המיחזור</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">לא ניתן להעביר %d פריטים לסל המיחזור</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">לא ניתן להעביר פריט %d לסל המיחזור</item>
+        <item quantity="two">לא ניתן להעביר %d פריטים לסל המיחזור</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">לא ניתן להעביר %d פריטים לסל המיחזור</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d קובצי שמע</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ שמע %d</item>
+        <item quantity="two">%d קובצי שמע</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d קובצי שמע</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d קבצים דחוסים</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ דחוס %d</item>
+        <item quantity="two">%d קבצים דחוסים</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d קבצים דחוסים</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d מסמכים</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">מסמך %d</item>
+        <item quantity="two">%d מסמכים</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d מסמכים</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d תמונות</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">תמונה %d</item>
+        <item quantity="two">%d תמונות</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d תמונות</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d קובצי התקנה</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ התקנה %d</item>
+        <item quantity="two">%d קובצי התקנה</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d קובצי התקנה</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d סרטוני וידאו</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">וידאו %d</item>
+        <item quantity="two">%d סרטוני וידאו</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d סרטוני וידאו</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">לנקות מטמון עבור %d יישומים?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">לנקות מטמון עבור יישום %d?</item>
+        <item quantity="two">לנקות מטמון עבור %d יישומים?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">לנקות מטמון עבור %d יישומים?</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d מתוך הקבצים שנבחרו יימחקו מכיוון שהם בענן או בהתקן אחסון USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d מתוך הקבצים שנבחרו יימחקו מכיוון שהם בענן או בהתקן אחסון USB.</item>
+        <item quantity="two">%d מתוך הקבצים שנבחרו יימחקו מכיוון שהם בענן או בהתקן אחסון USB.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d מתוך הקבצים שנבחרו יימחקו מכיוון שהם בענן או בהתקן אחסון USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d מתוך התיקיות שנבחרו יימחקו מכיוון שהן בענן או בהתקן אחסון USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d מתוך התיקיות שנבחרו יימחקו מכיוון שהן בענן או בהתקן אחסון USB.</item>
+        <item quantity="two">%d מתוך התיקיות שנבחרו יימחקו מכיוון שהן בענן או בהתקן אחסון USB.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d מתוך התיקיות שנבחרו יימחקו מכיוון שהן בענן או בהתקן אחסון USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d מתוך הפריטים שנבחרו יימחקו מכיוון שהם בענן או בהתקן אחסון USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d מתוך הפריטים שנבחרו יימחקו מכיוון שהם בענן או בהתקן אחסון USB.</item>
+        <item quantity="two">%d מתוך הפריטים שנבחרו יימחקו מכיוון שהם בענן או בהתקן אחסון USB.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d מתוך הפריטים שנבחרו יימחקו מכיוון שהם בענן או בהתקן אחסון USB.</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">האם למחוק %d פריטים?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האם למחוק פריט %d?</item>
+        <item quantity="two">האם למחוק %d פריטים?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האם למחוק %d פריטים?</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d קבצים כפולים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ כפול %1$d ‏(%2$s)</item>
+        <item quantity="two">%1$d קבצים כפולים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d קבצים כפולים (%2$s)</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">הרצה %d שניות קדימה</item>
+        <item quantity="one">הרצה %d שניות קדימה</item>
+        <item quantity="two">הרצה %d שניות קדימה</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">הרצה %d שניות אחורה</item>
+        <item quantity="one">הרצה %d שניות אחורה</item>
+        <item quantity="two">הרצה %d שניות אחורה</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d פריטים יועברו לסל המיחזור ב-Google Drive. פריטים בסל המיחזור נמחקים לאחר 30 יום.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">פריט %d יועבר לסל המיחזור ב-Google Drive. פריטים בסל המיחזור נמחקים לאחר 30 יום.</item>
+        <item quantity="two">%d פריטים יועברו לסל המיחזור ב-Google Drive. פריטים בסל המיחזור נמחקים לאחר 30 יום.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d פריטים יועברו לסל המיחזור ב-Google Drive. פריטים בסל המיחזור נמחקים לאחר 30 יום.</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">האחסון הפנימי מלא. האם למחוק %d קבצים לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האחסון הפנימי מלא. האם למחוק קובץ %d לצמיתות?</item>
+        <item quantity="two">האחסון הפנימי מלא. האם למחוק %d קבצים לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האחסון הפנימי מלא. האם למחוק %d קבצים לצמיתות?</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">האחסון הפנימי מלא. האם למחוק %d תיקיות לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האחסון הפנימי מלא. האם למחוק תיקיה %d לצמיתות?</item>
+        <item quantity="two">האחסון הפנימי מלא. האם למחוק %d תיקיות לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האחסון הפנימי מלא. האם למחוק %d תיקיות לצמיתות?</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">האחסון הפנימי מלא. האם למחוק %d פריטים לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האחסון הפנימי מלא. האם למחוק פריט %d לצמיתות?</item>
+        <item quantity="two">האחסון הפנימי מלא. האם למחוק %d פריטים לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האחסון הפנימי מלא. האם למחוק %d פריטים לצמיתות?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק %d קבצים לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק קובץ %d לצמיתות?</item>
+        <item quantity="two">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק %d קבצים לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק %d קבצים לצמיתות?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק %d תיקיות לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק תיקיה %d לצמיתות?</item>
+        <item quantity="two">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק %d תיקיות לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק %d תיקיות לצמיתות?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק %d פריטים לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק פריט %d לצמיתות?</item>
+        <item quantity="two">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק %d פריטים לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האחסון הפנימי וכרטיס ה-SD מלאים. האם למחוק %d פריטים לצמיתות?</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d קבצים גדולים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d קובץ גדול (%2$s)</item>
+        <item quantity="two">%1$d קבצים גדולים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d קבצים גדולים (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d יישומים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d יישום (%2$s)</item>
+        <item quantity="two">%1$d יישומים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d יישומים (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d קובצי שמע (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ שמע %1$d (%2$s)</item>
+        <item quantity="two">%1$d קובצי שמע (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d קובצי שמע (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d פריטים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d פריט (%2$s)</item>
+        <item quantity="two">%1$d פריטים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d פריטים (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d קבצים דחוסים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ דחוס %1$d (%2$s)</item>
+        <item quantity="two">%1$d קבצים דחוסים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d קבצים דחוסים (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d מסמכים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">מסמך %1$d (%2$s)</item>
+        <item quantity="two">%1$d מסמכים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d מסמכים (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d תמונות (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">תמונה %1$d (%2$s)</item>
+        <item quantity="two">%1$d תמונות (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d תמונות (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d קובצי התקנה (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ התקנה %1$d (%2$s)</item>
+        <item quantity="two">%1$d קובצי התקנה (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d קובצי התקנה (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d סרטוני וידאו (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">סרטון וידאו %1$d (%2$s)</item>
+        <item quantity="two">%1$d סרטוני וידאו (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d סרטוני וידאו (%2$s)</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">ניתן לפתוח לכל היותר %d חלונות של יישומים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ניתן לפתוח לכל היותר %d חלון של יישום.</item>
+        <item quantity="two">ניתן לפתוח לכל היותר %d חלונות של יישומים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">ניתן לפתוח לכל היותר %d חלונות של יישומים.</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">להעביר תיקייה אחת ו-%d קבצים לסל המיחזור?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">להעביר תיקייה אחת וקובץ %d לסל המיחזור?</item>
+        <item quantity="two">להעביר תיקייה אחת ו-%d קבצים לסל המיחזור?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">להעביר תיקייה אחת ו-%d קבצים לסל המיחזור?</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">האם להעביר %d קבצים אל סל המיחזור?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האם להעביר %d קובץ אל סל המיחזור?</item>
+        <item quantity="two">האם להעביר %d קבצים אל סל המיחזור?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האם להעביר %d קבצים אל סל המיחזור?</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">האם להעביר %d תיקיות אל סל המיחזור?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האם להעביר %d תיקייה אל סל המיחזור?</item>
+        <item quantity="two">האם להעביר %d תיקיות אל סל המיחזור?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האם להעביר %d תיקיות אל סל המיחזור?</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">להעביר %d תיקיות וקובץ אחד לסל המיחזור?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">להעביר תיקייה %d וקובץ אחד לסל המיחזור?</item>
+        <item quantity="two">להעביר %d תיקיות וקובץ אחד לסל המיחזור?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">להעביר %d תיקיות וקובץ אחד לסל המיחזור?</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d התראות חדשות</item>
+        <item quantity="one">%d התראות חדשות</item>
+        <item quantity="two">%d התראות חדשות</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d פריטים נדחסו</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d פריט נדחס</item>
+        <item quantity="two">%d פריטים נדחסו</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d פריטים נדחסו</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d פריטים הועתקו אל %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d פריט הועתק אל %2$s</item>
+        <item quantity="two">%1$d פריטים הועתקו אל %2$s</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d פריטים הועתקו אל %2$s</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">לפני %d ימים</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">לפני יום %d</item>
+        <item quantity="two">לפני %d ימים</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">לפני %d ימים</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d פריטים נמחקו</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d פריט נמחק</item>
+        <item quantity="two">%d פריטים נמחקו</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d פריטים נמחקו</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">לא ניתן לשתף תיקיות. התיקיות ריקות.</item>
+        <item quantity="one">לא ניתן לשתף תיקייה. התיקייה ריקה.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d פריטים חולצו</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d פריט חולץ</item>
+        <item quantity="two">%d פריטים חולצו</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d פריטים חולצו</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d קבצים נוספו למועדפים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ %d נוסף למועדפים.</item>
+        <item quantity="two">%d קבצים נוספו למועדפים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d קבצים נוספו למועדפים.</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d קבצים הוסרו מהמועדפים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ %d הוסר מהמועדפים.</item>
+        <item quantity="two">%d קבצים הוסרו מהמועדפים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d קבצים הוסרו מהמועדפים.</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d תיקיות נוספו למועדפים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">תיקייה %d נוספה למועדפים.</item>
+        <item quantity="two">%d תיקיות נוספו למועדפים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d תיקיות נוספו למועדפים.</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d תיקיות הוסרו מהמועדפים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">תיקייה %d הוסרה מהמועדפים.</item>
+        <item quantity="two">%d תיקיות הוסרו מהמועדפים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d תיקיות הוסרו מהמועדפים.</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d שרתי FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">שרת FTP %d</item>
+        <item quantity="two">%d שרתי FTP</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d שרתי FTP</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">לפני %d שעות</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">לפני שעה %d</item>
+        <item quantity="two">לפני %d שעות</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">לפני %d שעות</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d פריטים</item>
+        <item quantity="one">פריט אחד</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d פריטים</item>
+        <item quantity="one">פריט %d</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d פריטים נוספו למועדפים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">פריט %d נוסף למועדפים.</item>
+        <item quantity="two">%d פריטים נוספו למועדפים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d פריטים נוספו למועדפים.</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d פריטים הוסרו מהמועדפים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">פריט %d הוסר מהמועדפים.</item>
+        <item quantity="two">%d פריטים הוסרו מהמועדפים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d פריטים הוסרו מהמועדפים.</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d פריטים הועברו אל %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d פריט הועבר אל %2$s</item>
+        <item quantity="two">%1$d פריטים הועברו אל %2$s</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d פריטים הועברו אל %2$s</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d פריטים הועברו אל סל המיחזור</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d פריט הועבר אל סל המיחזור</item>
+        <item quantity="two">%d פריטים הועברו אל סל המיחזור</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d פריטים הועברו אל סל המיחזור</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d נבחר/ו</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d נבחר/ו</item>
+        <item quantity="two">%d נבחר/ו</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d נבחר/ו</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d שרתי SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">שרת SFTP %d</item>
+        <item quantity="two">%d שרתי SFTP</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d שרתי SFTP</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d מנהלי התקן SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">מנהל התקן SMB %d</item>
+        <item quantity="two">%d מנהלי התקן SMB</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d מנהלי התקן SMB</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">לפני %d שבועות</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">לפני שבוע %d</item>
+        <item quantity="two">לפני %d שבועות</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">לפני %d שבועות</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d קבצים חדשים נוספו לאחרונה</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ חדש %d נוסף לאחרונה</item>
+        <item quantity="two">%d קבצים חדשים נוספו לאחרונה</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d קבצים חדשים נוספו לאחרונה</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d מכשירים זמינים</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">מכשיר זמין %d</item>
+        <item quantity="two">%d מכשירים זמינים</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d מכשירים זמינים</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d קבצים ממתינים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ ממתין %1$d (%2$s)</item>
+        <item quantity="two">%1$d קבצים ממתינים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d קבצים ממתינים (%2$s)</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">למחוק לצמיתות %d קבצים ותיקייה אחת?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">למחוק לצמיתות קובץ %d ותיקייה אחת?</item>
+        <item quantity="two">למחוק לצמיתות %d קבצים ותיקייה אחת?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">למחוק לצמיתות %d קבצים ותיקייה אחת?</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">האם למחוק %d קבצים לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האם למחוק קובץ %d לצמיתות?</item>
+        <item quantity="two">האם למחוק %d קבצים לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האם למחוק %d קבצים לצמיתות?</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">האם למחוק %d תיקיות לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האם למחוק תיקייה %d לצמיתות?</item>
+        <item quantity="two">האם למחוק %d תיקיות לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האם למחוק %d תיקיות לצמיתות?</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">למחוק לצמיתות קובץ אחד ו-%d תיקיות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">למחוק לצמיתות קובץ אחד ותיקייה %d?</item>
+        <item quantity="two">למחוק לצמיתות קובץ אחד ו-%d תיקיות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">למחוק לצמיתות קובץ אחד ו-%d תיקיות?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">האם למחוק %d גיבויים בלתי נראים?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האם למחוק גיבוי %d‎ בלתי נראה?</item>
+        <item quantity="two">האם למחוק %d גיבויים בלתי נראים?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האם למחוק %d גיבויים בלתי נראים?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">האם למחוק %d גיבויים לפני עריכה?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האם למחוק גיבוי %d לפני עריכה?</item>
+        <item quantity="two">האם למחוק %d גיבויים לפני עריכה?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האם למחוק %d גיבויים לפני עריכה?</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d גיבויים לפני עריכה (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">גיבוי %1$d לפני עריכה (%2$s)</item>
+        <item quantity="two">%1$d גיבויים לפני עריכה (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d גיבויים לפני עריכה (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d קבצים דחוסים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ דחוס %1$d (%2$s)</item>
+        <item quantity="two">%1$d קבצים דחוסים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d קבצים דחוסים (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d הורדות ישנות (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">הורדה ישנה (%1$d)‏ (%2$s)</item>
+        <item quantity="two">%1$d הורדות ישנות (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d הורדות ישנות (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d קובצי מדיה ישנים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ מדיה ישן %1$d (%2$s)</item>
+        <item quantity="two">%1$d קובצי מדיה ישנים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d קובצי מדיה ישנים (%2$s)</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">נסה שוב לדחוס %1$d פריטים ב-%2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">נסה שוב לדחוס פריט %1$d ב-%2$s</item>
+        <item quantity="two">נסה שוב לדחוס %1$d פריטים ב-%2$s</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">נסה שוב לדחוס %1$d פריטים ב-%2$s</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">נסה שוב להעתיק %1$d פריטים אל %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">נסה שוב להעתיק פריט %1$d אל %2$s</item>
+        <item quantity="two">נסה שוב להעתיק %1$d פריטים אל %2$s</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">נסה שוב להעתיק %1$d פריטים אל %2$s</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">נסה שוב למחוק %1$d פריטים ב-%2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">נסה שוב למחוק פריט %1$d ב-%2$s</item>
+        <item quantity="two">נסה שוב למחוק %1$d פריטים ב-%2$s</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">נסה שוב למחוק %1$d פריטים ב-%2$s</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">נסה שוב להעביר %1$d פריטים אל %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">נסה שוב להעביר פריט %1$d אל %2$s</item>
+        <item quantity="two">נסה שוב להעביר %1$d פריטים אל %2$s</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">נסה שוב להעביר %1$d פריטים אל %2$s</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">כרטיס ה-SD מלא. האם למחוק %d קבצים לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">כרטיס ה-SD מלא. האם למחוק קובץ %d לצמיתות?</item>
+        <item quantity="two">כרטיס ה-SD מלא. האם למחוק %d קבצים לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">כרטיס ה-SD מלא. האם למחוק %d קבצים לצמיתות?</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">כרטיס ה-SD מלא. האם למחוק %d תיקיות לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">כרטיס ה-SD מלא. האם למחוק תיקיה %d לצמיתות?</item>
+        <item quantity="two">כרטיס ה-SD מלא. האם למחוק %d תיקיות לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">כרטיס ה-SD מלא. האם למחוק %d תיקיות לצמיתות?</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">כרטיס ה-SD מלא. האם למחוק %d פריטים לצמיתות?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">כרטיס ה-SD מלא. האם למחוק פריט %d לצמיתות?</item>
+        <item quantity="two">כרטיס ה-SD מלא. האם למחוק %d פריטים לצמיתות?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">כרטיס ה-SD מלא. האם למחוק %d פריטים לצמיתות?</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">נקה את המטמון של %d יישומים כדי לפנות שטח.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">נקה את המטמון של יישום %d כדי לפנות שטח.</item>
+        <item quantity="two">נקה את המטמון של %d יישומים כדי לפנות שטח.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">נקה את המטמון של %d יישומים כדי לפנות שטח.</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">מחק %d קבצים דחוסים שחילצת ואין לך צורך בהם עוד.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">מחק קובץ דחוס %d שחילצת ואין לך בו צורך עוד.</item>
+        <item quantity="two">מחק %d קבצים דחוסים שחילצת ואין לך צורך בהם עוד.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">מחק %d קבצים דחוסים שחילצת ואין לך צורך בהם עוד.</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">מחק %d קובצי התקנה שהתקנת.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">מחק קובץ התקנה %d שהתקנת.</item>
+        <item quantity="two">מחק %d קובצי התקנה שהתקנת.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">מחק %d קובצי התקנה שהתקנת.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">קובץ זה יימחק בעוד %d ימים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ זה יימחק בעוד יום אחד (%d).</item>
+        <item quantity="two">קובץ זה יימחק בעוד %d ימים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">קובץ זה יימחק בעוד %d ימים.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">תיקייה זו תימחק בעוד %d ימים.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">תיקייה זו תימחק בעוד יום אחד (%d).</item>
+        <item quantity="two">תיקייה זו תימחק בעוד %d ימים.</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">תיקייה זו תימחק בעוד %d ימים.</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d קבצים לא מסווגים (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">קובץ לא מסווג %1$d (%2$s)</item>
+        <item quantity="two">%1$d קבצים לא מסווגים (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d קבצים לא מסווגים (%2$s)</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">האם להסיר %d יישומים?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">האם להסיר %d יישום?</item>
+        <item quantity="two">האם להסיר %d יישומים?</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">האם להסיר %d יישומים?</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d ימים עד למחיקה</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">יום %d עד למחיקה</item>
+        <item quantity="two">%d ימים עד למחיקה</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%d ימים עד למחיקה</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d יישומים שאינם בשימוש (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d יישום שאינו בשימוש (%2$s)</item>
+        <item quantity="two">%1$d יישומים שאינם בשימוש (%2$s)</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">%1$d יישומים שאינם בשימוש (%2$s)</item>
+    </plurals>
+</resources>

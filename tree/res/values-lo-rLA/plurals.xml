@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d ແຄຊ໌ແອັບ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">ຮວບຮວມ %d ແອັບບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">ບໍ່ສາມາດເຮັດໄດ້ຫຼາຍກວ່າ %d ການດຳເນີນການໄຟລ໌ໃນໜຶ່ງຄັ້ງ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">ບໍ່ສາມາດເລືອກໄດ້ຫຼາຍກວ່າ %d ລາຍການ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">ບໍ່ສາມາດເພີ່ມໄດ້ຫຼາຍກວ່າ %d ໄຟລ໌ ຫຼື ໂຟລເດີໃສ່ລາຍການທີ່ມັກ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">ບໍ່ສາມາດຍ້າຍ %d ໄຟລ໌ໃສ່ຖັງຂີ້ເຫຍື້ອໄດ້</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">ບໍ່ສາມາດຍ້າຍ %d ໂຟລເດີໃສ່ຖັງຂີ້ເຫຍື້ອໄດ້</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">ບໍ່ສາມາດຍ້າຍ %d ລາຍການໃສ່ຖັງຂີ້ເຫຍື້ອໄດ້</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d ໄຟລ໌ສຽງ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d ໄຟລ໌ທີ່ຫຍໍ້ລົງ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d ເອກະສານ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d ຮູບ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d ໄຟລ໌ການຕິດຕັ້ງ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d ວິດີໂອ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">ລຶບແຄຊ໌ສຳລັບ %d ແອັບບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d ໃນໄຟລ໌ທີ່ເລືອກໄວ້ຈະຖືກລຶບເພາະວ່າພວກມັນຢູ່ໃນຄລາວ ຫຼື ອຸປະກອນບ່ອນເກັບຂໍ້ມູນ USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d ໃນໂຟລເດີທີ່ເລືອກໄວ້ຈະຖືກລຶບເພາະວ່າພວກມັນຢູ່ໃນຄລາວ ຫຼື ອຸປະກອນບ່ອນເກັບຂໍ້ມູນ USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d ໃນລາຍການທີ່ເລືອກໄວ້ຈະຖືກລຶບເພາະວ່າພວກມັນຢູ່ໃນຄລາວ ຫຼື ອຸປະກອນບ່ອນເກັບຂໍ້ມູນ USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">ລຶບ %d ລາຍການບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d ໄຟລ໌ຊ້ຳກັນ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d ລາຍການຈະຖືກຍ້າຍໃສ່ຖັງຂີ້ເຫຍື້ອໃນ Google Drive. ລາຍການໃນຖັງຂີ້ເຫຍື້ອຖືກລຶບຫຼັງຈາກ 30 ວັນ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">ບ່ອນເກັບຂໍ້ມູນພາຍໃນຂອງທ່ານເຕັມແລ້ວ. ລຶບ %d ໄຟລ໌ຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">ບ່ອນເກັບຂໍ້ມູນພາຍໃນຂອງທ່ານເຕັມແລ້ວ. ລຶບ %d ໂຟລເດີຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">ບ່ອນເກັບຂໍ້ມູນພາຍໃນຂອງທ່ານເຕັມແລ້ວ. ລຶບ %d ລາຍການຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">ບ່ອນເກັບຂໍ້ມູນພາຍໃນ ແລະ ແຜ່ນ SD ຂອງທ່ານເຕັມແລ້ວ. ລຶບ %d ໄຟລ໌ຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">ບ່ອນເກັບຂໍ້ມູນພາຍໃນ ແລະ ແຜ່ນ SD ຂອງທ່ານເຕັມແລ້ວ. ລຶບ %d ໂຟລເດີຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">ບ່ອນເກັບຂໍ້ມູນພາຍໃນ ແລະ ແຜ່ນ SD ຂອງທ່ານເຕັມແລ້ວ. ລຶບ %d ລາຍການຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d ໄຟລ໌ຂະໜາດໃຫຍ່ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d ແອັບ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d ໄຟລ໌ສຽງ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d ລາຍການ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d ໄຟລ໌ທີ່ບີບອັດ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d ເອກະສານ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d ຮູບ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d ໄຟລ໌ການຕິດຕັ້ງ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d ວິດີໂອ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">ບໍ່ສາມາດເປີດໄດ້ຫຼາຍກວ່າ %d ໜ້າຕ່າງແອັບ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">ຍ້າຍ 1 ໂຟລເດີ ແລະ %d ໄຟລ໌ໃສ່ຖັງຂີ້ເຫຍື້ອບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">ຍ້າຍ %d ໄຟລ໌ໃສ່ຖັງຂີ້ເຫຍື້ອບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">ຍ້າຍ %d ໂຟລເດີໃສ່ຖັງຂີ້ເຫຍື້ອບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">ຍ້າຍ %d ໂຟລເດີ ແລະ 1 ໄຟລ໌ໃສ່ຖັງຂີ້ເຫຍື້ອບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">ຫຍໍ້ %d ລາຍການແລ້ວ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">ກັອບປີ້ %1$d ລາຍການໃສ່ %2$s ແລ້ວ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d ວັນຜ່ານມາ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">ລຶບ %d ລາຍການແລ້ວ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">ບໍ່ສາມາດແຊຣ໌ໂຟລເດີໄດ້. ໂຟລເດີຫວ່າງເປົ່າ.</item>
+        <item quantity="one">ບໍ່ສາມາດແຊຣ໌ໂຟລເດີໄດ້. ໂຟລເດີຫວ່າງເປົ່າ.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">ແຍກ %d ລາຍການແລ້ວ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">ເພີ່ມ %d ໄຟລ໌ໃສ່ລາຍການທີ່ມັກແລ້ວ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">ເອົາ %d ໄຟລ໌ອອກໄປຈາກລາຍການທີ່ມັກແລ້ວ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">ເພີ່ມ %d ໂຟລເດີໃສ່ລາຍການທີ່ມັກແລ້ວ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">ເອົາ %d ໂຟລເດີອອກໄປຈາກລາຍການທີ່ມັກແລ້ວ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">ເຊີບເວີ %d FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d ຊົ່ວໂມງຜ່ານມາ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d ລາຍການ</item>
+        <item quantity="one">1 ລາຍການ</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d ລາຍການ</item>
+        <item quantity="one">%d ລາຍການ</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">ເພີ່ມ %d ລາຍການໃສ່ລາຍການທີ່ມັກແລ້ວ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">ເອົາ %d ລາຍການອອກໄປຈາກລາຍການທີ່ມັກແລ້ວ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">ຍ້າຍ %1$d ລາຍການໃສ່ %2$s ແລ້ວ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">ຍ້າຍ %d ລາຍການໃສ່ຖັງຂີ້ເຫຍື້ອແລ້ວ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">ເລືອກ %d ແລ້ວ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">ເຊີບເວີ %d SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">ໄດຣຟ໌ %d SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d ອາທິດຜ່ານມາ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">ເພີ່ມ %d ໄຟລ໌ໃໝ່ເມື່ອບໍ່ດົນມານີ້</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d ອຸປະກອນມີຢູ່</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d ໄຟລ໌ທີ່ຍັງດຳເນີນຢູ່ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">ລຶບ %d ໄຟລ໌ ແລະ 1 ໂຟລເດີຢ່າງຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">ລຶບ %d ໄຟລ໌ຢ່າງຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">ລຶບ %d ໂຟລເດີຢ່າງຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">ລຶບ 1 ໄຟລ໌ ແລະ %d ໂຟລເດີຢ່າງຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">ລຶບ %d ແບັກອັບທີ່ເບິ່ງບໍ່ເຫັນຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">ລຶບການແບັກອັບທີ່ແກ້ໄຂລ່ວງໜ້າ %d ລາຍການຢ່າງຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">ການແບັກອັບທີ່ແກ້ໄຂລ່ວງໜ້າ %1$d ລາຍການ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d ໄຟລ໌ທີ່ບີບອັດ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d ການດາວໂຫຼດເກົ່າ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d ໄຟລ໌ມີເດຍເກົ່າ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">ລອງບີບອັດ %1$d ລາຍການໃນ %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">ລອງສຳເນົາ %1$d ລາຍການໄປໃສ່ %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">ລອງລຶບ %1$d ລາຍການໃນ %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">ລອງຍ້າຍ %1$d ລາຍການໄປໃສ່ %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">ແຜ່ນ SD ຂອງທ່ານເຕັມແລ້ວ. ລຶບ %d ໄຟລ໌ຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">ແຜ່ນ SD ຂອງທ່ານເຕັມແລ້ວ. ລຶບ %d ໂຟລເດີຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">ແຜ່ນ SD ຂອງທ່ານເຕັມແລ້ວ. ລຶບ %d ລາຍການຖາວອນບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">ລຶບລ້າງແຄຊ໌ສຳລັບ %d ແອັບເພື່ອຂະຫຍາຍພື້ນທີ່ຫວ່າງ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">ລຶບ %d ໄຟລ໌ທີ່ບີບອັດທີ່ທ່ານໄດ້ແຍກ ແລະ ບໍ່ຕ້ອງການອີກຕໍ່ໄປ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">ລຶບ %d ໄຟລ໌ການຕິດຕັ້ງທີ່ທ່ານໄດ້ຕິດຕັ້ງ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">ໄຟລ໌ນີ້ຈະຖືກລຶບໃນ %d ວັນ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">ໂຟລເດີນີ້ຈະຖືກລຶບໃນ %d ວັນ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d ໄຟລ໌ທີ່ບໍ່ໄດ້ຈັດໝວດໝູ່ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">ຖອນຕິດຕັ້ງ %d ແອັບບໍ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d ວັນຈົນກວ່າຈະລຶບ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d ແອັບທີ່ບໍ່ໄດ້ໃຊ້ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">N/A</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

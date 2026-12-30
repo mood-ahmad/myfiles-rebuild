@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.sec.android.app.myfiles.ui.widget.AccountSpinner android:id="@id/account_spinner" android:background="@drawable/account_spinner_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/account_spinner_margin_top" android:layout_marginBottom="@dimen/account_spinner_margin_bottom" android:layout_marginHorizontal="@dimen/account_spinner_margin_horizontal" />
+    <TextView android:textSize="@dimen/extended_app_bar_account_sub_text_size" android:textColor="@color/actionbar_text_color" android:ellipsize="end" android:gravity="center" android:id="@id/sub_text" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxLines="1" style="@style/SemiBoldSec600" />
+</LinearLayout>

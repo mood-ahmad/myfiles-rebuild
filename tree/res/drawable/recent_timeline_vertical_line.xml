@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="center_horizontal">
+        <shape android:shape="rectangle">
+            <size android:width="@dimen/recent_timeline_size" />
+            <solid android:color="@color/recent_timeline_color" />
+        </shape>
+    </item>
+</layer-list>

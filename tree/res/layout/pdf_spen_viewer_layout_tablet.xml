@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.Toolbar android:id="@id/toolbar" android:layout_width="fill_parent" android:layout_height="?android:actionBarSize" app:background="@color/list_background_color" app:layout_constraintTop_toTopOf="parent" />
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar">
+        <com.sec.android.app.myfiles.ui.viewer.document.pdf.preview.PdfTouchableDrawerLayout android:id="@id/drawer_layout" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <FrameLayout android:orientation="vertical" android:id="@id/contents_container" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <com.samsung.android.sdk.view.SpenPdfViewer android:id="@id/pdf_view" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+                    <include android:id="@id/floating_pane_layout" layout="@layout/floating_pane_layout" />
+                </FrameLayout>
+                <ImageView android:layout_gravity="bottom|center" android:id="@id/go_to_top" android:background="@drawable/ic_go_to_top_background" android:visibility="gone" android:layout_width="@dimen/go_to_top_icon_size" android:layout_height="@dimen/go_to_top_icon_size" android:layout_marginBottom="@dimen/go_to_top_margin_bottom" android:elevation="@dimen/go_to_top_elevation" />
+                <ImageView android:layout_gravity="end|center|top" android:id="@id/fullscreen_toggle_button" android:background="@drawable/ic_fullscreen_exit_selector" android:visibility="gone" android:layout_width="@dimen/comp_full_screen_btn_size" android:layout_height="@dimen/comp_full_screen_btn_size" android:layout_marginTop="@dimen/comp_full_screen_btn_top_margin" android:src="@drawable/ic_fullscreen_exit" android:scaleType="centerInside" android:contentDescription="@string/button_close" android:layout_marginEnd="@dimen/comp_full_screen_btn_end_margin" android:elevation="2.0dip" />
+            </androidx.coordinatorlayout.widget.CoordinatorLayout>
+            <include layout="@layout/pdf_preview_drawer_panel" />
+        </com.sec.android.app.myfiles.ui.viewer.document.pdf.preview.PdfTouchableDrawerLayout>
+        <com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout android:layout_gravity="bottom" android:id="@id/sesl_floating_bottom_layout" android:paddingBottom="@dimen/basic_floating_bottom_layout_bottom_padding" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:elevation="8.0dip">
+            <FrameLayout android:layout_gravity="bottom|center" android:clipChildren="true" android:layout_width="fill_parent" android:layout_height="@dimen/home_search_height">
+                <com.sec.android.app.myfiles.ui.widget.MyFilesSearchView android:layout_gravity="center" android:id="@id/search_view" android:layout_width="fill_parent" android:layout_height="@dimen/home_search_height" style="@style/BottomSearchView" />
+            </FrameLayout>
+        </com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout>
+    </FrameLayout>
+    <include layout="@layout/pdf_spen_viewer_scrollbar" />
+    <ViewStub android:id="@id/loading_view_stub" android:layout="@layout/loading_container" android:inflatedId="@id/loading_view" android:layout_width="fill_parent" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/toolbar" />
+</androidx.constraintlayout.widget.ConstraintLayout>

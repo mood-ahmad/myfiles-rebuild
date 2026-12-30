@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/category_filter_divider" android:background="@color/basic_divider_line_color" android:layout_width="fill_parent" android:layout_height="@dimen/picker_divider_height" android:layout_marginBottom="@dimen/category_filter_divider_margin_bottom" />
+    <HorizontalScrollView android:id="@id/category_filter_view" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/category_filter_item_list_margin_bottom" android:paddingHorizontal="@dimen/search_flexbox_padding_horizontal">
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_images" app:categoryType="IMAGE" style="@style/PickerCategoryFilterItem" />
+            <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_videos" app:categoryType="VIDEO" style="@style/PickerCategoryFilterItem" />
+            <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_audio" app:categoryType="AUDIO" style="@style/PickerCategoryFilterItem" />
+            <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_documents" app:categoryType="DOCUMENT" style="@style/PickerCategoryFilterItem" />
+            <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_apks" app:categoryType="INSTALLATION_FILE" style="@style/PickerCategoryFilterItem" />
+            <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_compressed" app:categoryType="COMPRESSED" style="@style/PickerCategoryFilterItem" />
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>

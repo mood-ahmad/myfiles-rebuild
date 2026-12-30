@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d caches de aplicação (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d cache de aplicação (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Arquivar %d aplicações?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Arquivar %d aplicação?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Impossível executar mais de %d operações de ficheiro de cada vez.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Impossível executar mais de %d operação de ficheiro de cada vez.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Impossível selecionar mais de %d itens.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Impossível selecionar mais de %d item.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Impossível adicionar mais de %d ficheiros ou pastas aos favoritos.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Impossível adicionar mais de %d ficheiro ou pasta aos favoritos.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Impossível mover %d ficheiros para o Lixo</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Impossível mover %d ficheiro para o Lixo</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Impossível mover %d pastas para o Lixo</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Impossível mover %d pasta para o Lixo</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Impossível mover %d itens para o Lixo</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Impossível mover %d item para o Lixo</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d ficheiros de áudio</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ficheiro de áudio</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d ficheiros comprimidos</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ficheiro comprimido</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d documentos</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d documento</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d imagens</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d imagem</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d ficheiros de instalação</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ficheiro de instalação</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d vídeos</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d vídeo</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Limpar cache de %d aplicações?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Limpar cache de %d aplicação?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d dos ficheiros selecionados serão eliminados, porque estão na cloud ou num dispositivo de armazenamento USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dos ficheiros selecionados será eliminado, porque está na cloud ou num dispositivo de armazenamento USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d das pastas selecionadas serão eliminadas, porque estão na cloud ou num dispositivo de armazenamento USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d das pastas selecionadas será eliminada, porque está na cloud ou num dispositivo de armazenamento USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d dos itens selecionados serão eliminados, porque estão na cloud ou num dispositivo de armazenamento USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dos itens selecionados será eliminado, porque está na cloud ou num dispositivo de armazenamento USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Eliminar %d itens?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eliminar %d item?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d ficheiros duplicados (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ficheiro duplicado (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Avançar %d segundos</item>
+        <item quantity="one">Avançar %d segundo</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Retroceder %d segundos</item>
+        <item quantity="one">Retroceder %d segundo</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d itens serão movidos para o Lixo no Google Drive. Os itens no Lixo serão eliminados após 30 dias.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item será movido para o Lixo no Google Drive. Os itens no Lixo serão eliminados após 30 dias.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">O armazenamento interno está cheio. Eliminar permanentemente %d ficheiros?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">O armazenamento interno está cheio. Eliminar permanentemente %d ficheiro?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">O armazenamento interno está cheio. Eliminar permanentemente %d pastas?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">O armazenamento interno está cheio. Eliminar permanentemente %d pasta?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">O armazenamento interno está cheio. Eliminar permanentemente %d itens?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">O armazenamento interno está cheio. Eliminar permanentemente %d item?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">O armazenamento interno e o cartão SD estão cheios. Eliminar permanentemente %d ficheiros?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">O armazenamento interno e o cartão SD estão cheios. Eliminar permanentemente %d ficheiro?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">O armazenamento interno e o cartão SD estão cheios. Eliminar permanentemente %d pastas?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">O armazenamento interno e o cartão SD estão cheios. Eliminar permanentemente %d pasta?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">O armazenamento interno e o cartão SD estão cheios. Eliminar permanentemente %d itens?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">O armazenamento interno e o cartão SD estão cheios. Eliminar permanentemente %d item?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d ficheiros grandes (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ficheiro grande (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d aplicações (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d aplicação (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d ficheiros de áudio (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ficheiro de áudio (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d itens (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d item (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d ficheiros comprimidos (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ficheiro comprimido (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d documentos (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d documento (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d imagens (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d imagem (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d ficheiros de instalação (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ficheiro de instalação (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d vídeos (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d vídeo (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Impossível abrir mais de %d janelas de aplicação.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Impossível abrir mais de %d janela de aplicação.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Mover 1 pasta e %d ficheiros para o Lixo?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Mover 1 pasta e %d ficheiro para o Lixo?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Mover %d ficheiros para o Lixo?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Mover %d ficheiro para o Lixo?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Mover %d pastas para o Lixo?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Mover %d pasta para o Lixo?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Mover %d pastas e 1 ficheiro para o Lixo?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Mover %d pasta e 1 ficheiro para o Lixo?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d novas notificações</item>
+        <item quantity="one">%d nova notificação</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d itens comprimidos</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item comprimido</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d itens copiados para %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d item copiado para %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Há %d dias</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Há %d dia</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d itens eliminados</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item eliminado</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Impossível partilhar pastas. Pastas vazias.</item>
+        <item quantity="one">Impossível partilhar pasta. Pasta vazia.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d itens extraídos</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item extraído</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d ficheiros adicionados aos favoritos.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ficheiro adicionado aos favoritos.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d ficheiros removidos dos favoritos.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ficheiro removido dos favoritos.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d pastas adicionadas aos favoritos.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d pasta adicionada aos favoritos.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d pastas removidas dos favoritos.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d pasta removida dos favoritos.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d servidores FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d servidor FTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Há %d horas</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Há %d hora</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d itens</item>
+        <item quantity="one">1 item</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d itens</item>
+        <item quantity="one">%d item</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d itens adicionados aos favoritos.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item adicionado aos favoritos.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d itens removidos dos favoritos.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item removido dos favoritos.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d itens movidos para %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d item movido para %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d itens movidos para o Lixo</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item movido para o Lixo</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d selecionados(as)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d selecionado(a)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d servidores SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d servidor SFTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d unidades SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d unidade SMB</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Há %d semanas</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Há %d semana</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d ficheiros novos adicionados recentemente</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ficheiro novo adicionados recentemente</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d dispositivos disponíveis</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dispositivo disponível</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d ficheiros pendentes (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ficheiro pendente (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Eliminar permanentemente %d ficheiros e 1 pasta?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eliminar permanentemente %d ficheiro e 1 pasta?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Eliminar permanentemente %d ficheiros?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eliminar permanentemente %d ficheiro?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Eliminar permanentemente %d pastas?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eliminar permanentemente %d pasta?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Eliminar permanentemente 1 ficheiro e %d pastas?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eliminar permanentemente 1 ficheiro e %d pasta?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Eliminar %d cópias de segurança invisíveis permanentemente?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eliminar %d cópia de segurança invisível permanentemente?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Eliminar %d cópias de segurança pré-edição permanentemente?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eliminar %d cópia de segurança pré-edição permanentemente?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d cópias de segurança pré-edição (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d cópia de segurança pré-edição (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d ficheiros comprimidos (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ficheiro comprimido (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d transferências antigas (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d transferência antiga (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d ficheiros multimédia antigos (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ficheiro multimédia antigo (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Tentar novamente comprimir %1$d itens em %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tentar novamente comprimir %1$d item em %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Tentar novamente copiar %1$d itens para %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tentar novamente copiar %1$d item para %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Tentar novamente eliminar %1$d itens em %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tentar novamente eliminar %1$d item em %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Tentar novamente mover %1$d itens para %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tentar novamente mover %1$d item para %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">O cartão SD está cheio. Eliminar permanentemente %d ficheiros?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">O cartão SD está cheio. Eliminar permanentemente %d ficheiro?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">O cartão SD está cheio. Eliminar permanentemente %d pastas?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">O cartão SD está cheio. Eliminar permanentemente %d pasta?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">O cartão SD está cheio. Eliminar permanentemente %d itens?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">O cartão SD está cheio. Eliminar permanentemente %d item?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Limpar cache de %d aplicações para libertar espaço.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Limpar cache de %d aplicação para libertar espaço.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Elimine %d ficheiros comprimidos que extraiu e de que já não necessita.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Elimine %d ficheiro comprimido que extraiu e de que já não necessita.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Elimine %d ficheiros de instalação que instalou.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Elimine %d ficheiro de instalação que instalou.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Este ficheiro será eliminado dentro de %d dias.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Este ficheiro será eliminado dentro de %d dia.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Esta pasta será eliminada dentro de %d dias.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Esta pasta será eliminada dentro de %d dia.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d ficheiros não categorizados (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ficheiro não categorizado (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Desinstalar %d aplicações?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Desinstalar %d aplicação?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d dias até eliminação</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dia até eliminação</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d aplicações não utilizadas (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d aplicação não utilizada (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/search_filter_layout_container" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/search_filter_header_layout_min_height"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/search_filter_layout_header" android:background="@drawable/search_header_ripple" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/search_filter_header_marin_bottom" android:minHeight="@dimen/search_filter_header_layout_min_height">
+        <TextView android:id="@id/search_filter_header_text" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/search_filter_header" android:layout_marginEnd="@dimen/search_header_text_margin_end" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/search_filter_layout_header_indicator" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/SearchHeader" />
+        <ImageView android:id="@id/search_filter_layout_header_indicator" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/search_expand_close" android:tint="@color/search_group_indicator_color" android:layout_centerVertical="true" android:importantForAccessibility="no" android:layout_marginEnd="@dimen/search_header_indicator_margin_end" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/search_filter_header_text" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <FrameLayout android:id="@id/search_filter_container" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/search_filter_group_margin_horizontal">
+        <LinearLayout android:orientation="vertical" android:id="@id/search_filter_expanded_layout" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:id="@id/search_filter_group_layout" android:paddingBottom="@dimen/search_filter_group_padding_bottom" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/search_header_margin_bottom" android:text="@string/search_filter_time" android:maxLines="1" android:accessibilityHeading="true" style="@style/FocusBlockSubHeader" />
+                <com.google.android.flexbox.FlexboxLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/search_flexbox_padding_horizontal" app:flexDirection="row" app:flexWrap="wrap">
+                    <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_time_yesterday" app:timeType="YESTERDAY" style="@style/FilterItem" />
+                    <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_time_7days" app:timeType="PAST_7_DAY" style="@style/FilterItem" />
+                    <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_time_30days" app:timeType="PAST_30_DAY" style="@style/FilterItem" />
+                </com.google.android.flexbox.FlexboxLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/search_filter_type_container" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/search_header_margin_top" android:layout_marginBottom="@dimen/search_header_margin_bottom" android:text="@string/search_filter_content_types" android:maxLines="1" android:accessibilityHeading="true" style="@style/FocusBlockSubHeader" />
+                    <com.google.android.flexbox.FlexboxLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/search_flexbox_padding_horizontal" app:flexDirection="row" app:flexWrap="wrap">
+                        <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_images" app:categoryType="IMAGE" style="@style/FilterItem" />
+                        <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_videos" app:categoryType="VIDEO" style="@style/FilterItem" />
+                        <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_audio" app:categoryType="AUDIO" style="@style/FilterItem" />
+                        <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_documents" app:categoryType="DOCUMENT" style="@style/FilterItem" />
+                        <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_apks" app:categoryType="INSTALLATION_FILE" style="@style/FilterItem" />
+                        <com.sec.android.app.myfiles.ui.widget.FilterItemView android:id="@id/filter_type_compressed" app:categoryType="COMPRESSED" style="@style/FilterItem" />
+                    </com.google.android.flexbox.FlexboxLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/filter_format_container" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:id="@id/search_filter_header_format" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/search_header_margin_top" android:text="@string/search_filter_format" android:maxLines="1" android:accessibilityHeading="true" style="@style/FocusBlockSubHeader" />
+                    <com.google.android.flexbox.FlexboxLayout android:id="@id/search_filter_format_flexbox" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/search_flexbox_padding_horizontal" app:flexDirection="row" app:flexWrap="wrap" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/search_filter_collapsed_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/search_filter_layout_collapsed_view_padding_side" android:paddingVertical="@dimen/search_filter_layout_collapsed_view_margin_top">
+            <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:id="@id/search_filter_time_collapsed" style="@style/SearchCollapsedFilter" />
+            <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:id="@id/search_filter_type_collapsed" style="@style/SearchCollapsedFilter" />
+            <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:id="@id/search_filter_format_collapsed" style="@style/SearchCollapsedFilter" />
+        </LinearLayout>
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/search_filter_switch_group_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/search_filter_switch_group_margin_top">
+        <com.sec.android.app.myfiles.ui.widget.halfmargin.MyFilesSwitch android:id="@id/search_recent_files" android:visibility="gone" app:switch_mainText="@string/search_filter_recent_files" style="@style/SearchOptionSwitch" />
+        <com.sec.android.app.myfiles.ui.widget.halfmargin.MyFilesSwitch android:id="@id/search_current_folder_switch" android:visibility="gone" app:switch_mainText="@string/search_filter_current_folder_only" style="@style/SearchOptionSwitch" />
+        <com.sec.android.app.myfiles.ui.widget.halfmargin.MyFilesSwitch android:id="@id/search_by_name_only_switch" android:visibility="gone" app:switch_mainText="@string/search_filter_by_name_only" style="@style/SearchOptionSwitch" />
+    </LinearLayout>
+</LinearLayout>

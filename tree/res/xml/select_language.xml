@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreferenceCompat android:title="Korea" android:key="pref_key_ko" />
+    <SwitchPreferenceCompat android:title="Germany" android:key="pref_key_de" />
+    <SwitchPreferenceCompat android:title="United States" android:key="pref_key_en" />
+    <SwitchPreferenceCompat android:title="Spain" android:key="pref_key_es" />
+    <SwitchPreferenceCompat android:title="France" android:key="pref_key_fr" />
+    <SwitchPreferenceCompat android:title="Italy" android:key="pref_key_it" />
+    <SwitchPreferenceCompat android:title="Japan" android:key="pref_key_ja" />
+    <SwitchPreferenceCompat android:title="Portugal" android:key="pref_key_pt" />
+    <SwitchPreferenceCompat android:title="China" android:key="pref_key_zh" />
+    <SwitchPreferenceCompat android:title="Poland" android:key="pref_key_pl" />
+    <SwitchPreferenceCompat android:title="India" android:key="pref_key_hi" />
+    <SwitchPreferenceCompat android:title="Thailand" android:key="pref_key_th" />
+    <SwitchPreferenceCompat android:title="Vietnam" android:key="pref_key_vi" />
+    <PreferenceCategory android:title="" android:key="@string/pref_key_bottom_padding" />
+</PreferenceScreen>

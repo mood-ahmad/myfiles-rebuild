@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.preference.Preference android:key="pref_key_labs_notice" android:summary="@string/labs_notice" />
+    <PreferenceCategory android:title="@string/labs_new_feature_title">
+        <SwitchPreferenceCompat android:title="@string/labs_permanently_delete_option" android:key="pref_key_trash_off" android:summary="@string/labs_permanently_delete_option_summary" />
+        <androidx.preference.Preference android:title="@string/labs_enable_default_viewer" android:key="pref_key_enable_default_viewer" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/labs_developer_options" android:key="pref_key_developer_options_category">
+        <androidx.preference.Preference android:title="@string/labs_developer_options" android:key="pref_key_developer_options" />
+    </PreferenceCategory>
+    <androidx.preference.PreferenceCategory />
+</PreferenceScreen>

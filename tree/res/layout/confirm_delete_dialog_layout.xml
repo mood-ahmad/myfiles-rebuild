@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:id="@id/delete_dialog_container" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scrollIndicators="bottom"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/confirm_delete_content_bottom_padding" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/basic_dialog_padding_horizontal" android:paddingEnd="@dimen/basic_dialog_padding_horizontal">
+        <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/basic_dialog_main_text_size" android:textColor="@color/dialog_body_text_color" android:id="@id/main_text" android:layout_width="fill_parent" android:layout_height="wrap_content" style="@style/RegularSec400" />
+        <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/basic_dialog_main_text_size" android:textColor="@color/dialog_body_text_color" android:id="@id/sub_text" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/confirm_delete_padding_bottom" style="@style/RegularSec400" />
+        <CheckBox android:id="@id/delete_dialog_trash_off" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/confirm_delete_padding_bottom" android:text="@string/permanently_delete" />
+        <ViewStub android:id="@id/alert_in_dialog_stub" android:layout="@layout/delete_alert_stub" android:inflatedId="@id/alert_in_dialog" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/confirm_delete_padding_bottom" />
+    </LinearLayout>
+</ScrollView>

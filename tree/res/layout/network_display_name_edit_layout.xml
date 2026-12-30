@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@id/edit_layout" android:tag="layout/network_display_name_edit_layout_0" style="@style/NetworkManageView"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:id="@id/edit_tv" style="@style/NetworkManageTextView" />
+    <com.sec.android.app.myfiles.ui.widget.TextInputLayoutEx android:id="@id/input_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/network_manage_server_check_box_remove_margin_start" android:layout_marginEnd="@dimen/edit_text_remove_default_margin_end">
+        <EditText android:id="@id/text_et" android:inputType="textNoSuggestions" style="@style/NetworkManageEditTextView" />
+    </com.sec.android.app.myfiles.ui.widget.TextInputLayoutEx>
+</LinearLayout>

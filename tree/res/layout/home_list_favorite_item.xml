@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:background="?android:selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/basic_list_item_one_line_height" android:paddingHorizontal="@dimen/home_list_item_padding_horizontal">
+        <com.sec.android.app.myfiles.ui.widget.thumbnail.ListThumbnailView android:id="@id/thumbnail" android:layout_width="@dimen/home_list_favorite_thumbnail_size" android:layout_height="@dimen/home_list_favorite_thumbnail_size" app:iconSizeRes="@dimen/home_list_item_icon_size" app:round_radius="@dimen/thumbnail_list_radius" app:setForeground="@drawable/thumbnail_list_border" />
+        <TextView android:textSize="@dimen/home_list_item_text_size" android:textColor="@color/basic_text_01_FC" android:ellipsize="middle" android:id="@id/main_text" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" android:textAlignment="viewStart" android:layout_marginStart="@dimen/home_list_favorite_item_text_margin_start" android:paddingVertical="@dimen/basic_list_item_text_vertical_padding" />
+    </LinearLayout>
+    <View android:id="@id/divider" android:background="@color/basic_divider_line_color" android:layout_width="fill_parent" android:layout_height="@dimen/basic_list_divider_height" android:layout_marginStart="@dimen/home_list_favorite_item_divider_margin_start" android:layout_marginEnd="@dimen/home_list_item_divider_margin_end" />
+</LinearLayout>

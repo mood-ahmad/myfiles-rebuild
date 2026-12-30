@@ -1,0 +1,742 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d programmu kešatmiņas (%2$s)</item>
+        <item quantity="zero">%1$d programmu kešatmiņas (%2$s)</item>
+        <item quantity="one">%1$d programmas kešatmiņa (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Vai arhivēt %d programmas?</item>
+        <item quantity="zero">Vai arhivēt %d programmas?</item>
+        <item quantity="one">Vai arhivēt %d programmu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Vienlaicīgi var veikt ne vairāk kā %d faila darbības.</item>
+        <item quantity="zero">Vienlaicīgi var veikt ne vairāk kā %d faila darbības.</item>
+        <item quantity="one">Vienlaicīgi var veikt ne vairāk kā %d faila darbību.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Var izvēlēties ne vairāk kā %d objektus.</item>
+        <item quantity="zero">Var izvēlēties ne vairāk kā %d objektus.</item>
+        <item quantity="one">Var izvēlēties ne vairāk kā %d objektu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Izlasei var pievienot ne vairāk kā %d failus vai mapes.</item>
+        <item quantity="zero">Izlasei var pievienot ne vairāk kā %d failus vai mapes.</item>
+        <item quantity="one">Izlasei var pievienot ne vairāk kā %d failu vai mapi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Nevar pārvietot %d failus uz atkritni</item>
+        <item quantity="zero">Nevar pārvietot %d failus uz atkritni</item>
+        <item quantity="one">Nevar pārvietot %d failu uz atkritni</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Nevar pārvietot %d mapes uz atkritni</item>
+        <item quantity="zero">Nevar pārvietot %d mapes uz atkritni</item>
+        <item quantity="one">Nevar pārvietot %d mapi uz atkritni</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Nevar pārvietot %d objektus uz atkritni</item>
+        <item quantity="zero">Nevar pārvietot %d objektus uz atkritni</item>
+        <item quantity="one">Nevar pārvietot %d objektu uz atkritni</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d audio faili</item>
+        <item quantity="zero">%d audio faili</item>
+        <item quantity="one">%d audio fails</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d saspiesti faili</item>
+        <item quantity="zero">%d saspiesti faili</item>
+        <item quantity="one">%d saspiests fails</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumenti</item>
+        <item quantity="zero">%d dokumenti</item>
+        <item quantity="one">%d dokuments</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d attēli</item>
+        <item quantity="zero">%d attēli</item>
+        <item quantity="one">%d attēls</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d instalācijas faili</item>
+        <item quantity="zero">%d instalācijas faili</item>
+        <item quantity="one">%d instalācijas fails</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d videoklipi</item>
+        <item quantity="zero">%d videoklipi</item>
+        <item quantity="one">%d videoklips</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Vai iztīrīt %d programmu kešatmiņu?</item>
+        <item quantity="zero">Vai iztīrīt %d programmu kešatmiņu?</item>
+        <item quantity="one">Vai iztīrīt %d programmas kešatmiņu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d no izvēlētajiem failiem tiks izdzēsti, jo tie atrodas mākonī vai USB krātuves ierīcē.</item>
+        <item quantity="zero">%d no izvēlētajiem failiem tiks izdzēsti, jo tie atrodas mākonī vai USB krātuves ierīcē.</item>
+        <item quantity="one">%d no izvēlētajiem failiem tiks izdzēsts, jo tas atrodas mākonī vai USB krātuves ierīcē.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d no izvēlētajām mapēm tiks izdzēstas, jo tās atrodas mākonī vai USB krātuves ierīcē.</item>
+        <item quantity="zero">%d no izvēlētajām mapēm tiks izdzēstas, jo tās atrodas mākonī vai USB krātuves ierīcē.</item>
+        <item quantity="one">%d no izvēlētajām mapēm tiks izdzēsta, jo tā atrodas mākonī vai USB krātuves ierīcē.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d no izvēlētajiem vienumiem tiks izdzēsti, jo tie atrodas mākonī vai USB krātuves ierīcē.</item>
+        <item quantity="zero">%d no izvēlētajiem vienumiem tiks izdzēsti, jo tie atrodas mākonī vai USB krātuves ierīcē.</item>
+        <item quantity="one">%d no izvēlētajiem vienumiem tiks izdzēsts, jo tas atrodas mākonī vai USB krātuves ierīcē.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Vai izdzēst %d vienumus?</item>
+        <item quantity="zero">Vai izdzēst %d vienumus?</item>
+        <item quantity="one">Vai izdzēst %d vienumu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d failu dublikāti (%2$s)</item>
+        <item quantity="zero">%1$d failu dublikāti (%2$s)</item>
+        <item quantity="one">%1$d faila dublikāts (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Pārtīt uz priekšu par %d sekundēm</item>
+        <item quantity="zero">Pārtīt uz priekšu par %d sekundēm</item>
+        <item quantity="one">Pārtīt uz priekšu par %d sekundi</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Attīt atpakaļ par %d sekundēm</item>
+        <item quantity="zero">Attīt atpakaļ par %d sekundēm</item>
+        <item quantity="one">Attīt atpakaļ par %d sekundi</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d objekti tiks pārvietoti uz Google diska atkritni. Atkritnē esošie objekti pēc 30 dienām tiek izdzēsti.</item>
+        <item quantity="zero">%d objekti tiks pārvietoti uz Google diska atkritni. Atkritnē esošie objekti pēc 30 dienām tiek izdzēsti.</item>
+        <item quantity="one">%d objekts tiks pārvietots uz Google diska atkritni. Atkritnē esošie objekti pēc 30 dienām tiek izdzēsti.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Jūsu iekšējā krātuve ir pilna. Vai neatgriezeniski izdzēst %d failus?</item>
+        <item quantity="zero">Jūsu iekšējā krātuve ir pilna. Vai neatgriezeniski izdzēst %d failus?</item>
+        <item quantity="one">Jūsu iekšējā krātuve ir pilna. Vai neatgriezeniski izdzēst %d failu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Jūsu iekšējā krātuve ir pilna. Vai neatgriezeniski izdzēst %d mapes?</item>
+        <item quantity="zero">Jūsu iekšējā krātuve ir pilna. Vai neatgriezeniski izdzēst %d mapes?</item>
+        <item quantity="one">Jūsu iekšējā krātuve ir pilna. Vai neatgriezeniski izdzēst %d mapi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Jūsu iekšējā krātuve ir pilna. Vai neatgriezeniski izdzēst %d vienumus?</item>
+        <item quantity="zero">Jūsu iekšējā krātuve ir pilna. Vai neatgriezeniski izdzēst %d vienumus?</item>
+        <item quantity="one">Jūsu iekšējā krātuve ir pilna. Vai neatgriezeniski izdzēst %d vienumu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Jūsu iekšējā krātuve un SD karte ir pilnas. Vai neatgriezeniski izdzēst %d failus?</item>
+        <item quantity="zero">Jūsu iekšējā krātuve un SD karte ir pilnas. Vai neatgriezeniski izdzēst %d failus?</item>
+        <item quantity="one">Jūsu iekšējā krātuve un SD karte ir pilnas. Vai neatgriezeniski izdzēst %d failu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Jūsu iekšējā krātuve un SD karte ir pilnas. Vai neatgriezeniski izdzēst %d mapes?</item>
+        <item quantity="zero">Jūsu iekšējā krātuve un SD karte ir pilnas. Vai neatgriezeniski izdzēst %d mapes?</item>
+        <item quantity="one">Jūsu iekšējā krātuve un SD karte ir pilnas. Vai neatgriezeniski izdzēst %d mapi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Jūsu iekšējā krātuve un SD karte ir pilnas. Vai neatgriezeniski izdzēst %d vienumus?</item>
+        <item quantity="zero">Jūsu iekšējā krātuve un SD karte ir pilnas. Vai neatgriezeniski izdzēst %d vienumus?</item>
+        <item quantity="one">Jūsu iekšējā krātuve un SD karte ir pilnas. Vai neatgriezeniski izdzēst %d vienumu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d lieli faili (%2$s)</item>
+        <item quantity="zero">%1$d lieli faili (%2$s)</item>
+        <item quantity="one">%1$d liels fails (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d programmas (%2$s)</item>
+        <item quantity="zero">%1$d programmas (%2$s)</item>
+        <item quantity="one">%1$d programma (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d audio faili (%2$s)</item>
+        <item quantity="zero">%1$d audio faili (%2$s)</item>
+        <item quantity="one">%1$d audio fails (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d objekti (%2$s)</item>
+        <item quantity="zero">%1$d objekti (%2$s)</item>
+        <item quantity="one">%1$d objekts (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d saspiesti faili (%2$s)</item>
+        <item quantity="zero">%1$d saspiesti faili (%2$s)</item>
+        <item quantity="one">%1$d saspiests fails (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumenti (%2$s)</item>
+        <item quantity="zero">%1$d dokumenti (%2$s)</item>
+        <item quantity="one">%1$d dokuments (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d attēli (%2$s)</item>
+        <item quantity="zero">%1$d attēli (%2$s)</item>
+        <item quantity="one">%1$d attēls (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d instalāciju faili (%2$s)</item>
+        <item quantity="zero">%1$d instalāciju faili (%2$s)</item>
+        <item quantity="one">%1$d instalācijas fails (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d videoklipi (%2$s)</item>
+        <item quantity="zero">%1$d videoklipi (%2$s)</item>
+        <item quantity="one">%1$d videoklips (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Var atvērt ne vairāk kā %d programmu logus.</item>
+        <item quantity="zero">Var atvērt ne vairāk kā %d programmu logus.</item>
+        <item quantity="one">Var atvērt ne vairāk kā %d programmas logu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Vai pārvietot 1 mapi un %d failus uz atkritni?</item>
+        <item quantity="zero">Vai pārvietot 1 mapi un %d failus uz atkritni?</item>
+        <item quantity="one">Vai pārvietot 1 mapi un %d failu uz atkritni?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Vai pārvietot %d failus uz atkritni?</item>
+        <item quantity="zero">Vai pārvietot %d failus uz atkritni?</item>
+        <item quantity="one">Vai pārvietot %d failu uz atkritni?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Vai pārvietot %d mapes uz atkritni?</item>
+        <item quantity="zero">Vai pārvietot %d mapes uz atkritni?</item>
+        <item quantity="one">Vai pārvietot %d mapi uz atkritni?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Vai pārvietot %d mapes un 1 failu uz atkritni?</item>
+        <item quantity="zero">Vai pārvietot %d mapes un 1 failu uz atkritni?</item>
+        <item quantity="one">Vai pārvietot %d mapi un 1 failu uz atkritni?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d jauni paziņojumi</item>
+        <item quantity="zero">%d jaunu paziņojumu</item>
+        <item quantity="one">%d jauns paziņojums</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d objekti ir saspiesti</item>
+        <item quantity="zero">%d objekti ir saspiesti</item>
+        <item quantity="one">%d objekts ir saspiests</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d objekti ir kopēti uz %2$s</item>
+        <item quantity="zero">%1$d objekti ir kopēti uz %2$s</item>
+        <item quantity="one">%1$d objekts ir kopēts uz %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Pirms %d dienām</item>
+        <item quantity="zero">Pirms %d dienām</item>
+        <item quantity="one">Pirms %d dienas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d objekti ir izdzēsti</item>
+        <item quantity="zero">%d objekti ir izdzēsti</item>
+        <item quantity="one">%d objekts ir izdzēsts</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Nevar kopīgot mapes. Mapes ir tukšas.</item>
+        <item quantity="one">Nevar kopīgot mapi. Mape ir tukša.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d objekti ir izvilkti</item>
+        <item quantity="zero">%d objekti ir izvilkti</item>
+        <item quantity="one">%d objekts ir izvilkts</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">Izlasei ir pievienoti %d faili.</item>
+        <item quantity="zero">Izlasei ir pievienoti %d faili.</item>
+        <item quantity="one">Izlasei ir pievienots %d fails.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d faili ir noņemti no izlases.</item>
+        <item quantity="zero">%d faili ir noņemti no izlases.</item>
+        <item quantity="one">%d fails ir noņemts no izlases.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">Izlasei ir pievienotas %d mapes.</item>
+        <item quantity="zero">Izlasei ir pievienotas %d mapes.</item>
+        <item quantity="one">Izlasei ir pievienota %d mape.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d mapes ir noņemtas no izlases.</item>
+        <item quantity="zero">%d mapes ir noņemtas no izlases.</item>
+        <item quantity="one">%d mape ir noņemta no izlases.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP serveri</item>
+        <item quantity="zero">%d FTP serveri</item>
+        <item quantity="one">%d FTP serveris</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Pirms %d h</item>
+        <item quantity="zero">Pirms %d h</item>
+        <item quantity="one">Pirms %d h</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d objekti</item>
+        <item quantity="one">1 objekts</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d objekti</item>
+        <item quantity="one">%d objekts</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">Izlasei ir pievienoti %d objekti.</item>
+        <item quantity="zero">Izlasei ir pievienoti %d objekti.</item>
+        <item quantity="one">Izlasei ir pievienots %d objekts.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d objekti ir noņemti no izlases.</item>
+        <item quantity="zero">%d objekti ir noņemti no izlases.</item>
+        <item quantity="one">%d objekts ir noņemts no izlases.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d objekti ir pārvietoti uz %2$s</item>
+        <item quantity="zero">%1$d objekti ir pārvietoti uz %2$s</item>
+        <item quantity="one">%1$d objekts pārvietots uz %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d objekti ir pārvietoti uz atkritni</item>
+        <item quantity="zero">%d objekti ir pārvietoti uz atkritni</item>
+        <item quantity="one">%d objekts ir pārvietots uz atkritni</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">Izvēlēti %d vienumi</item>
+        <item quantity="zero">Izvēlēti %d</item>
+        <item quantity="one">Izvēlēts %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP serveri</item>
+        <item quantity="zero">%d SFTP serveri</item>
+        <item quantity="one">%d SFTP serveris</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB diski</item>
+        <item quantity="zero">%d SMB diski</item>
+        <item quantity="one">%d SMB disks</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Pirms %d nedēļām</item>
+        <item quantity="zero">Pirms %d nedēļām</item>
+        <item quantity="one">Pirms %d nedēļas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Nesen ir pievienoti %d jauni faili</item>
+        <item quantity="zero">Nesen ir pievienoti %d jauni faili</item>
+        <item quantity="one">Nesen ir pievienots %d jauns fails</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">Pieejamas %d ierīces</item>
+        <item quantity="zero">Pieejamas %d ierīces</item>
+        <item quantity="one">Pieejama %d ierīce</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d gaidoši faili (%2$s)</item>
+        <item quantity="zero">%1$d gaidoši faili (%2$s)</item>
+        <item quantity="one">%1$d gaidošs fails (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Vai neatgriezeniski dzēst %d failus un 1 mapi?</item>
+        <item quantity="zero">Vai neatgriezeniski dzēst %d failus un 1 mapi?</item>
+        <item quantity="one">Vai neatgriezeniski dzēst %d failu un 1 mapi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Vai neatgriezeniski izdzēst %d failus?</item>
+        <item quantity="zero">Vai neatgriezeniski izdzēst %d failus?</item>
+        <item quantity="one">Vai neatgriezeniski izdzēst %d failu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Vai neatgriezeniski izdzēst %d mapes?</item>
+        <item quantity="zero">Vai neatgriezeniski izdzēst %d mapes?</item>
+        <item quantity="one">Vai neatgriezeniski izdzēst %d mapi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Vai neatgriezeniski dzēst 1 failu un %d mapes?</item>
+        <item quantity="zero">Vai neatgriezeniski dzēst 1 failu un %d mapes?</item>
+        <item quantity="one">Vai neatgriezeniski dzēst 1 failu un %d mapi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Vai neatgriezeniski dzēst %d neredzamos dublējumu?</item>
+        <item quantity="zero">Vai neatgriezeniski dzēst %d neredzamos dublējumu?</item>
+        <item quantity="one">Vai neatgriezeniski dzēst %d neredzamo dublējumu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Vai neatgriezeniski dzēst %d pirmsrediģēšanas dublējumus?</item>
+        <item quantity="zero">Vai neatgriezeniski dzēst %d pirmsrediģēšanas dublējumus?</item>
+        <item quantity="one">Vai neatgriezeniski dzēst %d pirmsrediģēšanas dublējumu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d pirmsrediģēšanas dublējumi (%2$s)</item>
+        <item quantity="zero">%1$d pirmsrediģēšanas dublējumi (%2$s)</item>
+        <item quantity="one">%1$d pirmsrediģēšanas dublējums (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d saspiesti faili (%2$s)</item>
+        <item quantity="zero">%1$d saspiesti faili (%2$s)</item>
+        <item quantity="one">%1$d saspiests fails (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d vecas lejupielādes (%2$s)</item>
+        <item quantity="zero">%1$d vecas lejupielādes (%2$s)</item>
+        <item quantity="one">%1$d veca lejupielāde (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d veci multivides faili (%2$s)</item>
+        <item quantity="zero">%1$d veci multivides faili (%2$s)</item>
+        <item quantity="one">%1$d vecs multivides fails (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Vēlreiz mēģināt saspiest %1$d objektus mapē %2$s</item>
+        <item quantity="zero">Vēlreiz mēģināt saspiest %1$d objektus mapē %2$s</item>
+        <item quantity="one">Vēlreiz mēģināt saspiest %1$d objektu mapē %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Vēlreiz mēģināt kopēt %1$d objektus uz mapi %2$s</item>
+        <item quantity="zero">Vēlreiz mēģināt kopēt %1$d objektus uz mapi %2$s</item>
+        <item quantity="one">Vēlreiz mēģināt kopēt %1$d objektu uz mapi %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Vēlreiz mēģināt dzēst %1$d objektus mapē %2$s</item>
+        <item quantity="zero">Vēlreiz mēģināt dzēst %1$d objektus mapē %2$s</item>
+        <item quantity="one">Vēlreiz mēģināt dzēst %1$d objektu mapē %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Vēlreiz mēģināt pārvietot %1$d objektus uz mapi %2$s</item>
+        <item quantity="zero">Vēlreiz mēģināt pārvietot %1$d objektus uz mapi %2$s</item>
+        <item quantity="one">Vēlreiz mēģināt pārvietot %1$d objektu uz mapi %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Jūsu SD karte ir pilna. Vai neatgriezeniski izdzēst %d failus?</item>
+        <item quantity="zero">Jūsu SD karte ir pilna. Vai neatgriezeniski izdzēst %d failus?</item>
+        <item quantity="one">Jūsu SD karte ir pilna. Vai neatgriezeniski izdzēst %d failu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Jūsu SD karte ir pilna. Vai neatgriezeniski izdzēst %d mapes?</item>
+        <item quantity="zero">Jūsu SD karte ir pilna. Vai neatgriezeniski izdzēst %d mapes?</item>
+        <item quantity="one">Jūsu SD karte ir pilna. Vai neatgriezeniski izdzēst %d mapi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Jūsu SD karte ir pilna. Vai neatgriezeniski izdzēst %d objektus?</item>
+        <item quantity="zero">Jūsu SD karte ir pilna. Vai neatgriezeniski izdzēst %d objektus?</item>
+        <item quantity="one">Jūsu SD karte ir pilna. Vai neatgriezeniski izdzēst %d objektu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Notīriet %d programmu kešatmiņu, lai atbrīvotu vietu.</item>
+        <item quantity="zero">Notīriet %d programmu kešatmiņu, lai atbrīvotu vietu.</item>
+        <item quantity="one">Notīriet %d programmas kešatmiņu, lai atbrīvotu vietu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Izdzēsiet %d saspiestus failus, kas ir izvilkti un vairs nav vajadzīgi.</item>
+        <item quantity="zero">Izdzēsiet %d saspiestus failus, kas ir izvilkti un vairs nav vajadzīgi.</item>
+        <item quantity="one">Izdzēsiet %d saspiestu failu, kas ir izvilkts un vairs nav vajadzīgs.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Izdzēsiet %d instalācijas failus, kas jau ir instalēti.</item>
+        <item quantity="zero">Izdzēsiet %d instalācijas failus, kas jau ir instalēti.</item>
+        <item quantity="one">Izdzēsiet %d instalācijas failu, kas jau ir instalēts.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Šis fails tiks izdzēsts pēc %d dienām.</item>
+        <item quantity="zero">Šis fails tiks izdzēsts pēc %d dienām.</item>
+        <item quantity="one">Šis fails tiks izdzēsts pēc %d dienas.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Šī mape tiks izdzēsta pēc %d dienām.</item>
+        <item quantity="zero">Šī mape tiks izdzēsta pēc %d dienām.</item>
+        <item quantity="one">Šī mape tiks izdzēsta pēc %d dienas.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d faili bez kategorijas (%2$s)</item>
+        <item quantity="zero">%1$d faili bez kategorijas (%2$s)</item>
+        <item quantity="one">%1$d fails bez kategorijas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Vai atinstalēt %d programmas?</item>
+        <item quantity="zero">Vai atinstalēt %d programmas?</item>
+        <item quantity="one">Vai atinstalēt %d programmu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d dienas līdz dzēšanai</item>
+        <item quantity="zero">%d dienas līdz dzēšanai</item>
+        <item quantity="one">%d diena līdz dzēšanai</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d nelietotas programmas (%2$s)</item>
+        <item quantity="zero">%1$d nelietotas programmas (%2$s)</item>
+        <item quantity="one">%1$d nelietota programma (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

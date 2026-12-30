@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d حافظه پنهان برنامه (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d حافظه پنهان برنامه (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">این %d برنامه بایگانی شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">این %d برنامه بایگانی شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">انجام هم‌زمان عملیات روی بیش از %d فایل ممکن نیست.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">انجام هم‌زمان عملیات روی بیش از %d فایل ممکن نیست.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">انتخاب بیشتر از %d مورد ممکن نیست.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">انتخاب بیشتر از %d مورد ممکن نیست.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">افزودن بیشتر از %d فایل یا پوشه به موارد دلخواه ممکن نیست.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">افزودن بیشتر از %d فایل یا پوشه به موارد دلخواه ممکن نیست.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">انتقال %d فایل به سطل زباله ممکن نیست</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">انتقال %d فایل به سطل زباله ممکن نیست</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">انتقال %d پوشه به ”سطل زباله“ ممکن نیست</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">انتقال %d پوشه به ”سطل زباله“ ممکن نیست</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">انتقال %d مورد به ”سطل زباله“ ممکن نیست</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">انتقال %d مورد به ”سطل زباله“ ممکن نیست</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d فایل صوتی</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل صوتی</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d فایل فشرده</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل فشرده</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d سند</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d سند</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d تصویر</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d تصویر</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d فایل نصب</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل نصب</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d ویدیو</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ویدیو</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">حافظه پنهان برای %d برنامه پاک شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">حافظه پنهان برای %d برنامه پاک شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d فایل از فایل‌های انتخابی حذف خواهد شد چون در cloud یا یک دستگاه ذخیره‌سازی USB قرار دارند.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل از فایل‌های انتخابی حذف خواهد شد چون در cloud یا یک دستگاه ذخیره‌سازی USB قرار دارد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d پوشه از پوشه‌های انتخابی حذف خواهد شد چون در cloud یا یک دستگاه ذخیره‌سازی USB قرار دارند.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d پوشه از پوشه‌های انتخابی حذف خواهد شد چون در cloud یا یک دستگاه ذخیره‌سازی USB قرار دارد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d مورد از موارد انتخابی حذف خواهد شد چون در cloud یا یک دستگاه ذخیره‌سازی USB قرار دارند.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد از موارد انتخابی حذف خواهد شد چون در cloud یا یک دستگاه ذخیره‌سازی USB قرار دارد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d مورد حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d فایل تکراری (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل تکراری (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">%d ثانیه سریع به‌جلو بردن</item>
+        <item quantity="one">%d ثانیه سریع به‌جلو بردن</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">%d ثانیه به‌عقب بردن</item>
+        <item quantity="one">%d ثانیه به‌عقب بردن</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d مورد به ”حذف‌شده‌ها“ در Google Drive منتقل خواهد شد. موارد موجود در ”حذف‌شده‌ها“ پس از ۳۰ روز به‌طور خودکار حذف می‌شوند.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد به ”حذف‌شده‌ها“ در Google Drive منتقل خواهد شد. موارد موجود در ”حذف‌شده‌ها“ پس از ۳۰ روز به‌طور خودکار حذف می‌شوند.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">فضای ذخیره‌سازی داخلی شما پر است. این %d فایل به‌طور دائمی حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">فضای ذخیره‌سازی داخلی شما پر است. این %d فایل به‌طور دائمی حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">فضای ذخیره‌سازی داخلی شما پر است. این %d پوشه به‌طور دائمی حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">فضای ذخیره‌سازی داخلی شما پر است. این %d پوشه به‌طور دائمی حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">فضای ذخیره‌سازی داخلی شما پر است. این %d مورد به‌طور دائمی حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">فضای ذخیره‌سازی داخلی شما پر است. این %d مورد به‌طور دائمی حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">فضای ذخیره‌سازی داخلی و کارت حافظه شما پر هستند. این %d فایل به‌طور دائمی حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">فضای ذخیره‌سازی داخلی و کارت حافظه شما پر هستند. این %d فایل به‌طور دائمی حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">فضای ذخیره‌سازی داخلی و کارت حافظه شما پر هستند. این %d پوشه به‌طور دائمی حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">فضای ذخیره‌سازی داخلی و کارت حافظه شما پر هستند. این %d پوشه به‌طور دائمی حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">فضای ذخیره‌سازی داخلی و کارت حافظه شما پر هستند. این %d مورد به‌طور دائمی حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">فضای ذخیره‌سازی داخلی و کارت حافظه شما پر هستند. این %d مورد به‌طور دائمی حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d فایل بزرگ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل بزرگ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d برنامه (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d برنامه (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d فایل صوتی (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل صوتی (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d مورد (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d مورد (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d فایل فشرده (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل فشرده (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d سند (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d سند (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d تصویر (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d تصویر (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d فایل نصب (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل نصب (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d ویدیو (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ویدیو (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">باز کردن بیشتر از %d پنجره برنامه ممکن نیست.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">باز کردن بیشتر از %d پنجره برنامه ممکن نیست.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">این ۱ پوشه و این %d فایل به ”سطل زباله“ منتقل شوند؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">این ۱ پوشه و این %d فایل به ”سطل زباله“ منتقل شوند؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">%d فایل به سطل زباله منتقل شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل به سطل زباله منتقل شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">%d پوشه به سطل زباله منتقل شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d پوشه به سطل زباله منتقل شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">این %d پوشه و این ۱ فایل به ”سطل زباله“ منتقل شوند؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">این %d پوشه و این ۱ فایل به ”سطل زباله“ منتقل شوند؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d اعلان جدید</item>
+        <item quantity="one">%d اعلان جدید</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d مورد فشرده شد</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد فشرده شد</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d مورد در %2$s کپی شد</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d مورد در %2$s کپی شد</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d روز پیش</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d روز پیش</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d مورد حذف شد</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد حذف شد</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">اشتراک‌گذاری پوشه‌ها ممکن نیست. پوشه‌ها خالی است.</item>
+        <item quantity="one">اشتراک‌گذاری پوشه ممکن نیست. پوشه خالی است.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d مورد استخراج شد</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد استخراج شد</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d فایل به موارد دلخواه اضافه شد.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل به موارد دلخواه اضافه شد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d فایل از موارد دلخواه حذف شد.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل از موارد دلخواه حذف شد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d پوشه به موارد دلخواه اضافه شد.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d پوشه به موارد دلخواه اضافه شد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d پوشه از موارد دلخواه حذف شد.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d پوشه از موارد دلخواه حذف شد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d سرور FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d سرور FTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d ساعت پیش</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ساعت پیش</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d مورد</item>
+        <item quantity="one">1 مورد</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d مورد</item>
+        <item quantity="one">%d مورد</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d مورد به موارد دلخواه اضافه شد.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد به موارد دلخواه اضافه شد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d مورد از موارد دلخواه حذف شد.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد از موارد دلخواه حذف شد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d مورد به %2$s منتقل شد</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d مورد به %2$s منتقل شد</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d مورد به سطل زباله منتقل شد</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد به سطل زباله منتقل شد</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d مورد انتخاب شد</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d مورد انتخاب شد</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d سرور SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d سرور SFTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d درایو SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d درایو SMB</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d هفته پیش</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d هفته پیش</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">اخیراً %d فایل جدید اضافه شده است</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">اخیراً %d فایل جدید اضافه شده است</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d دستگاه در دسترس است</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d دستگاه در دسترس است</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d فایل در دست انجام (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل در دست انجام (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">این %d فایل و این ۱ پوشه برای همیشه حذف شوند؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">این %d فایل و این ۱ پوشه برای همیشه حذف شوند؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d فایل برای همیشه حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل برای همیشه حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">%d پوشه برای همیشه حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d پوشه برای همیشه حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">این ۱ فایل و %d پوشه برای همیشه حذف شوند؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">این ۱ فایل و این %d پوشه برای همیشه حذف شوند؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">این %d نسخه پشتیبان غیرقابل رویت برای همیشه حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">این %d نسخه پشتیبان غیرقابل رویت برای همیشه حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">این %d نسخه پشتیبان پیش از ویرایش برای همیشه حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">این %d نسخه پشتیبان پیش از ویرایش برای همیشه حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d نسخه پشتیبان پیش از ویرایش (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d نسخه پشتیبان پیش از ویرایش (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d فایل فشرده (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل فشرده (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d فایل دانلودشده قدیمی (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل دانلودشده قدیمی (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d فایل رسانه قدیمی (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل رسانه قدیمی (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">سعی مجدد برای فشرده‌سازی %1$d مورد در %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">سعی مجدد برای فشرده‌سازی %1$d مورد در %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">سعی مجدد برای کپی کردن %1$d مورد در %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">سعی مجدد برای کپی کردن %1$d مورد در %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">سعی مجدد برای حذف %1$d مورد در %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">سعی مجدد برای حذف %1$d مورد در %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">سعی مجدد برای انتقال %1$d مورد در %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">سعی مجدد برای انتقال %1$d مورد در %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">کارت حافظه داخلی شما پر است. این %d فایل به‌طور دائمی حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">کارت حافظه داخلی شما پر است. این %d فایل به‌طور دائمی حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">کارت حافظه داخلی شما پر است. این %d پوشه به‌طور دائمی حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">کارت حافظه داخلی شما پر است. این %d پوشه به‌طور دائمی حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">کارت حافظه داخلی شما پر است. این %d مورد به‌طور دائمی حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">کارت حافظه داخلی شما پر است. این %d مورد به‌طور دائمی حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">حافظه پنهان %d برنامه را برای آزاد کردن فضا پاک کنید.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">حافظه پنهان %d برنامه را برای آزاد کردن فضا پاک کنید.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">%d فایل فشرده‌ای را که استخراج کرده‌اید و دیگر به آن‌ها نیاز ندارید، حذف کنید.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل فشرده‌ای را که استخراج کرده‌اید و دیگر به آن‌ها نیاز ندارید، حذف کنید.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">%d فایل نصبی را که نصب کرده‌اید حذف کنید.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل نصبی را که نصب کرده‌اید حذف کنید.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">این فایل ظرف %d روز حذف خواهد شد.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">این فایل ظرف %d روز حذف خواهد شد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">این پوشه ظرف %d روز حذف خواهد شد.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">این پوشه ظرف %d روز حذف خواهد شد.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d فایل طبقه‌بندی‌نشده (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایل طبقه‌بندی‌نشده (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">نصب %d برنامه حذف شود؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">نصب %d برنامه حذف شود؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d روز تا حذف</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d روز تا حذف</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d برنامه بلااستفاده (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d برنامه بلااستفاده (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

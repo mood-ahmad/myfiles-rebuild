@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d programma käşi (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d programma käşi (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">%d programmany arhiwlemelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d programmany arhiwlemelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Birlikde %d faýl amalyndan köp ýerine ýetirip bolmaýar.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Birlikde %d faýl amalyndan köp ýerine ýetirip bolmaýar.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">%d elementden köp saýlap bolmaýar.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementden köp saýlap bolmaýar.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Halanýanlara %d faýldan ýa-da bukjadan köp goşup bolmaýar.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Halanýanlara %d faýldan ýa-da bukjadan köp goşup bolmaýar.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">%d faýly Zibile geçirip bolmaýar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d faýly Zibile geçirip bolmaýar</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">%d bukjany Zibile geçirip bolmaýar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bukjany Zibile geçirip bolmaýar</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">%d zady Zibile geçirip bolmaýar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d zady Zibile geçirip bolmaýar</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d audio faýl</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d audio faýl</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d gysylan faýl</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d gysylan faýl</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d resminama</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d resminama</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d surat</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d surat</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d gurnaw faýly</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d gurnaw faýly</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d wideo</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d wideo</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">%d programmanyň käşini arassalamalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d programmanyň käşini arassalamalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">Saýlanan faýllaryň %d sany pozular, sebäbi olar bulutda ýa-da USB ammar enjamynda.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Saýlanan faýllaryň %d sany pozular, sebäbi ol bulutda ýa-da USB ammar enjamynda.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">Saýlanan bukjalaryň %d sany pozular, sebäbi olar bulutda ýa-da USB ammar enjamynda.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Saýlanan bukjalaryň %d sany pozular, sebäbi ol bulutda ýa-da USB ammar enjamynda.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">Saýlanan elementleriň %d sany pozular, sebäbi olar bulutda ýa-da USB ammar enjamynda.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Saýlanan elementleriň %d sany pozular, sebäbi ol bulutda ýa-da USB ammar enjamynda.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d zady öçürmelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d zady öçürmelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d dublikat faýl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dublikat faýl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d zat Google Drive-de Zibile geçiriler. Zibildäki zatlar 30 gün soň öçürilýär.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d zat Google Drive-de Zibile geçiriler. Zibildäki zatlar 30 gün soň öçürilýär.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Içerki ammaryňyz doly. %d faýly hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Içerki ammaryňyz doly. %d faýly hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Içerki ammaryňyz doly. %d bukja hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Içerki ammaryňyz doly. %d bukja hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Içerki ammaryňyz doly. %d elementi hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Içerki ammaryňyz doly. %d elementi hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Içerki ammaryňyz we SD kartyňyz doly. %d faýly hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Içerki ammaryňyz we SD kartyňyz doly. %d faýly hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Içerki ammaryňyz we SD kartyňyz doly. %d bukja hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Içerki ammaryňyz we SD kartyňyz doly. %d bukja hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Içerki ammaryňyz we SD kartyňyz doly. %d elementi hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Içerki ammaryňyz we SD kartyňyz doly. %d elementi hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d uly faýl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d uly faýl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d programmalar (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d programma (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d audio faýly (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d audio faýly (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d element (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d gysylan faýl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d gysylan faýl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d resminama (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d resminama (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d surat (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d surat (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d gurnaw faýly (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d gurnaw faýly (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d wideo (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d wideo (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">%d programma penjiresinden köp açyp bolmaýar.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d programma penjiresinden köp açyp bolmaýar.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 bukjany we %d faýly Zibile geçirmelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 bukjany we %d faýly Zibile geçirmelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">%d faýly Zibile geçirmelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d faýly Zibile geçirmelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">%d bukja Zibile geçirmelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bukja Zibile geçirmelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">%d bukjany we 1 faýly Zibile geçirmelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bukjany we 1 faýly Zibile geçirmelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d element gysyldy</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element gysyldy</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d element %2$s içine göçürildi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element %2$s içine göçürildi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d gün öň</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d gün öň</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d element pozuldy</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element pozuldy</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Bukjalary paýlaşyp bolmaýar. Bukjalar boş.</item>
+        <item quantity="one">Bukja paýlaşyp bolmaýar. Bukja boş.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d element çykaryldy</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element çykaryldy</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d faýl halanýanlara goşuldy.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d faýl halanýanlara goşuldy.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d faýl halanýanlardan aýryldy.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d faýl halanýanlardan aýryldy.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d bukja halanýanlara goşuldy.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bukja halanýanlara goşuldy.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d bukja halanýanlardan aýryldy.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bukja halanýanlardan aýryldy.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP serweri</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP serweri</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d sagat öň</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d sagat öň</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d zat</item>
+        <item quantity="one">1 zat</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d zat</item>
+        <item quantity="one">%d zat</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d zat halanýanlara goşuldy.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d zat halanýanlara goşuldy.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d zat halanýanlardan aýryldy.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d zat halanýanlardan aýryldy.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d element %2$s içine geçirildi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element %2$s içine geçirildi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d element Zibile geçirildi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element Zibile geçirildi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d saýlanyldy</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d saýlanyldy</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP serweri</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP serweri</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB diski</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB diski</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d hepde öň</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d hepde öň</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Ýakynda %d täze faýl goşuldy</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ýakynda %d täze faýl goşuldy</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d enjam elýeterli</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d enjam elýeterli</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d garaşýan faýl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d garaşýan faýl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">%d faýly we 1 bukjany hemişelik öçürmelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d faýly we 1 bukjany hemişelik öçürmelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d faýly hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d faýly hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">%d bukja hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bukja hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 faýly we %d bukjany hemişelik öçürmelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 faýly we %d bukjany hemişelik öçürmelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">%d görünmeýän ätiýaçlamany hemişelik öçürmelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d görünmeýän ätiýaçlamany hemişelik öçürmelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">%d deslapky düzediş ätiýaçlamasyny hemişelik öçürmelimi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d deslapky düzediş ätiýaçlamasyny hemişelik öçürmelimi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d deslapky düzediş ätiýaçlamasy (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d deslapky düzediş ätiýaçlamasy (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d gysylan faýl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d gysylan faýl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d köne göçürim (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d köne göçürim (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d köne multimediýa faýllary (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d köne multimediýa faýly (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">%2$s içindäki %1$d zady gysmaga täzeden synan</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%2$s içindäki %1$d zady gysmaga täzeden synan</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">%1$d zady %2$s içine göçürmäge täzeden synan</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d zady %2$s içine göçürmäge täzeden synan</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">%2$s içindäki %1$d zady öçürmäge täzeden synan</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%2$s içindäki %1$d zady öçürmäge täzeden synan</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">%1$d zady %2$s içine geçirmäge täzeden synan</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d zady %2$s içine geçirmäge täzeden synan</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD kartaňyz doly. %d faýly hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD kartaňyz doly. %d faýly hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD kartaňyz doly. %d bukja hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD kartaňyz doly. %d bukja hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD kartaňyz doly. %d elementi hemişelik pozmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD kartaňyz doly. %d elementi hemişelik pozmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Ýer boşatmak üçin %dprogrammanyň deslapky ýadyny arassalaň.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ýer boşatmak üçin %dprogrammanyň deslapky ýadyny arassalaň.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Çykaryp alan we indi gerek bolmadyk %dgysylan faýllaryňyzy pozuň.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Çykaryp alan we indi gerek bolmadyk %dgysylan faýlyňyzy pozuň.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Gurnan %dgurnama faýllaryňyzy pozuň.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Gurnan %dgurnama faýlyňyzy pozuň.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Bu faýl %d günden pozular.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bu faýl %d günden pozular.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Bu bukja %d günden pozular.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bu bukja %d günden pozular.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d kategoriýasyz faýl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kategoriýasyz faýl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d programmany gurnawdan aýyrmalymy?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d programmany gurnawdan aýyrmalymy?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">Öçürilmäge %d gün</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Öçürilmäge %d gün</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d ulanylmaýan programma (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ulanylmaýan programma (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

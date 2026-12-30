@@ -1,0 +1,3 @@
+.class public final Lju/a;
+.super Ljava/lang/Object;
+.source "SourceFile"

@@ -1,0 +1,48 @@
+.class public final Lka/b;
+.super Lu6/i;
+.source "SourceFile"
+
+
+# instance fields
+.field public final synthetic a:Lcom/google/android/material/appbar/model/view/BasicViewPagerAppBarView;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/android/material/appbar/model/view/BasicViewPagerAppBarView;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lka/b;->a:Lcom/google/android/material/appbar/model/view/BasicViewPagerAppBarView;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final onPageSelected(I)V
+    .locals 1
+
+    iget-object p0, p0, Lka/b;->a:Lcom/google/android/material/appbar/model/view/BasicViewPagerAppBarView;
+
+    invoke-static {p0}, Lcom/google/android/material/appbar/model/view/BasicViewPagerAppBarView;->access$isDeleteAnimatorRunning$p(Lcom/google/android/material/appbar/model/view/BasicViewPagerAppBarView;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {p0}, Lcom/google/android/material/appbar/model/view/ViewPagerAppBarView;->getIndicator()Landroidx/appcompat/widget/z3;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_1
+
+    invoke-virtual {p0, p1}, Landroidx/appcompat/widget/z3;->setSelectedPosition(I)V
+
+    :cond_1
+    :goto_0
+    return-void
+.end method

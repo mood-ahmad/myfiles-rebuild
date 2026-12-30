@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/file_list_layout" android:layout_width="0.0dip" android:layout_height="fill_parent" app:layout_constraintEnd_toStartOf="@id/column_divider" app:layout_constraintStart_toStartOf="parent">
+        <com.sec.android.app.myfiles.ui.widget.MyFilesRecyclerView android:scrollbarStyle="outsideOverlay" android:orientation="vertical" android:id="@id/recycler_view" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingEnd="@dimen/column_view_recycler_view_end_padding" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        <com.sec.android.app.myfiles.ui.widget.NoServerView android:id="@id/no_server" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true" />
+    </LinearLayout>
+    <View android:id="@id/column_divider" android:background="@color/basic_divider_line_color" android:layout_width="@dimen/basic_list_divider_height" android:layout_height="fill_parent" android:layout_marginStart="@dimen/column_view_start_margin" android:layout_marginEnd="@dimen/column_view_end_margin" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/file_list_layout" />
+</androidx.constraintlayout.widget.ConstraintLayout>

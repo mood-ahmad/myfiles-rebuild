@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.sec.android.app.myfiles.ui.view.settings.ColoredPaddingView android:id="@id/included_window_inset" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:background="@color/no_chunk_background" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.google.android.material.appbar.AppBarLayout android:id="@id/app_bar" android:layout_width="fill_parent" android:layout_height="fill_parent" app:expanded="false" style="@style/Widget.Design.AppBarLayout">
+                <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@id/collapsing_app_bar" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minHeight="?android:actionBarSize" app:layout_scrollFlags="scroll|exitUntilCollapsed" app:scrimAnimationDuration="250" style="@style/CollapsingToolbarLayoutStyle">
+                    <View android:layout_gravity="bottom" android:background="@android:color/transparent" android:visibility="invisible" android:layout_width="fill_parent" android:layout_height="?actionBarSize" app:background="@android:color/transparent" />
+                </com.google.android.material.appbar.CollapsingToolbarLayout>
+            </com.google.android.material.appbar.AppBarLayout>
+            <androidx.core.widget.NestedScrollView android:id="@id/scroll_view" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+                <LinearLayout android:orientation="vertical" android:background="@color/light_theme_background_color" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <TextView android:textSize="@dimen/large_file_size_description_text_size" android:textColor="@color/storage_analysis_graph_info_text" android:id="@id/description" android:paddingBottom="@dimen/large_file_size_description_margin_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/sa_setting_description_large" android:paddingStart="@dimen/large_file_size_description_margin_horizontal" android:paddingEnd="@dimen/large_file_size_description_margin_horizontal" />
+                    <com.sec.android.app.myfiles.ui.widget.MyFilesRecyclerView android:id="@id/file_size_list" android:background="@color/list_background_color" android:layout_width="fill_parent" android:layout_height="wrap_content" android:foreground="@drawable/rounded_corner" android:overScrollMode="never" app:layoutManager="LinearLayoutManager" />
+                    <View android:minHeight="@dimen/basic_round_page_bottom_blank_height" style="@style/BackgroundMarginView" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+            <com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout android:layout_gravity="center|top" android:id="@id/sesl_floating_toolbar_layout" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:clipToOutline="false" app:layout_anchor="@id/app_bar" app:layout_anchorGravity="bottom|center">
+                <androidx.appcompat.widget.Toolbar android:layout_gravity="bottom" android:id="@id/toolbar" android:background="@android:color/transparent" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:clipToOutline="false" app:background="@android:color/transparent" app:title="@string/app_name" />
+            </com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </LinearLayout>
+</com.sec.android.app.myfiles.ui.view.settings.ColoredPaddingView>

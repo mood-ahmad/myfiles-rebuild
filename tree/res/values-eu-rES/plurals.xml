@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d aplikazio cache (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d aplikazio cache (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">%d aplikazio artxibatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aplikazio artxibatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Gehienez ere fitxategien %d eragiketa egin daitezke aldi berean.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Gehienez ere fitxategien %d eragiketa egin daiteke aldi berean.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Ezin dira hautatu %d elementu baino gehiago.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ezin dira %d elementu baino gehiago hautatu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Gehienez ere %d fitxategi edo karpeta gehi daitezke gogokoetan.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Gehienez ere %d fitxategi edo karpeta gehi daiteke gogokoetan.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Ezin dira eraman %d fitxategi zakarrontzira</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ezin da eraman %d fitxategi zakarrontzira</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Ez dira eraman %d karpeta zakarrontzira</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ez da eraman %d karpeta zakarrontzira</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Ez dira eraman %d elementu zakarrontzira</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ez da eraman %d elementu zakarrontzira</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d audio fitxategi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d audio fitxategi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d fitxategi konprimatu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fitxategi konprimatu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumentu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dokumentu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d irudi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d irudi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d instalazio fitxategi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d instalazio fitxategi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d bideo</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bideo</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">%d aplikazioren cacheak garbitu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aplikazioren cachea garbitu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">Hautatutako fitxategietako %d ezabatuko dira hodeian edo USB bidezko biltegi gailu batean daudelako.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hautatutako fitxategietako %d ezabatuko da hodeian edo USB bidezko biltegiratze gailu batean dagoelako.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">Hautatutako karpetetako %d ezabatuko dira hodeian edo USB bidezko biltegi gailu batean daudelako.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hautatutako karpetetako %d ezabatuko da hodeian edo USB bidezko biltegiratze gailu batean dagoelako.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">Hautatutako elementuetako %d ezabatuko dira hodeian edo USB bidezko biltegi gailu batean daudelako.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hautatutako elementuetako %d ezabatuko da hodeian edo USB bidezko biltegiratze gailu batean dagoelako.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d elementu ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementu ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d fitxategi bikoiztu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fitxategi bikoiztu (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d elementu Google Drive-ko Zakarrontzia atalera eramango dira. Zakarrontziko elementuak 30 egunen buruan ezabatzen dira.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementu Google Drive-ko Zakarrontzia atalera eramango da. Zakarrontziko elementuak 30 egunen buruan ezabatzen dira.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Barne biltegia beteta dago. %d fitxategi betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Barne biltegia beteta dago. %d fitxategi betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Barne biltegia beteta dago. %d karpeta betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Barne biltegia beteta dago. %d karpeta betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Barne biltegia beteta dago. %d elementu betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Barne biltegia beteta dago. %d elementu betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Barne biltegia eta SD txartela beteta daude. %d fitxategi betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Barne biltegia eta SD txartela beteta daude. %d fitxategi betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Barne biltegia eta SD txartela beteta daude. %d karpeta betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Barne biltegia eta SD txartela beteta daude. %d karpeta betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Barne biltegia eta SD txartela beteta daude. %d elementu betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Barne biltegia eta SD txartela beteta daude. %d elementu betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d fitxategi handi (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fitxategi handi (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d aplikazio (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d aplikazio (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d audio fitxategi (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d audio fitxategi (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d elementu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elementu (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d fitxategi konprimatu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fitxategi konprimatu (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumentu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dokumentu (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d irudi (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d irudi (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d instalazio fitxategi (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d instalazio fitxategi (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d bideo (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d bideo (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Gehienez ere aplikazioaren %d leiho ireki daitezke.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Gehienez ere aplikazioaren %d leiho ireki daiteke.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 karpeta eta %d fitxategi Zakarrontzia atalera eraman?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 karpeta eta %d fitxategi Zakarrontzia atalera eraman?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">%d fitxategi Zakarrontzia atalera eraman nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fitxategi Zakarrontzia atalera eraman nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">%d karpeta Zakarrontzia atalera eraman nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d karpeta Zakarrontzia atalera eraman nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">%d karpeta eta 1 fitxategi Zakarrontzia atalera eraman?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d karpeta eta 1 fitxategi Zakarrontzia atalera eraman?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d elementu konprimatu dira</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementu konprimatu da</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d elementu kopiatu dira hemen: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elementu kopiatu da hemen: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Duela %d egun</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Duela %d egun</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d elementu ezabatu dira</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementu ezabatu da</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Ezin da karpetarik partekatu. Karpetak hutsik daude.</item>
+        <item quantity="one">Ezin da partekatu karpeta. Karpeta hutsik dago.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d elementu atera dira</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementu atera da</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d fitxategi gehitu dira gogokoetan.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fitxategi gehitu da gogokoetan.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d fitxategi kendu dira gogokoetatik.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fitxategi kendu da gogokoetatik.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d karpeta gehitu dira gogokoetan.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d karpeta gehitu da gogokoetan.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d karpeta kendu dira gogokoetatik.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d karpeta kendu da gogokoetatik.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP zerbitzari</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP zerbitzari</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Duela %d ordu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Duela %d ordu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d elementu</item>
+        <item quantity="one">Elementu 1</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d elementu</item>
+        <item quantity="one">%d elementu</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d elementu gehitu dira gogokoetan.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementu gehitu da gogokoetan.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d elementu kendu dira gogokoetatik.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementu kendu da gogokoetatik.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d elementu eraman dira hona: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elementu eraman da hona: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d elementu Zakarrontzia atalera eraman dira</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementu Zakarrontzia atalera eraman da</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d hautatu dira</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d hautatu da</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP zerbitzari</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP zerbitzari</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB unitate</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB unitate</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Duela %d aste</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Duela %d aste</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d fitxategi berri gehitu dira azkenaldian</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fitxategi berri gehitu da azkenaldian</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d gailu daude erabilgarri</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d gailu dago erabilgarri</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d fitxategi zain (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fitxategi zain (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">%d fitxategi eta 1 karpeta betiko ezabatu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fitxategi eta 1 karpeta betiko ezabatu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d fitxategi betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fitxategi betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">%d karpeta betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d karpeta betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 fitxategi eta %d karpeta betiko ezabatu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 fitxategi eta %d karpeta betiko ezabatu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">%d babeskopia ikusezin betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d babeskopia ikusezin betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Editatu aurreko %d babeskopia betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Editatu aurreko %d babeskopia betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">Editatu aurreko %1$d babeskopia (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Editatu aurreko %1$d babeskopia (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d fitxategi konprimatu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fitxategi konprimatu (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d deskarga zahar (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d deskarga zahar (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d multimedia fitxategi zahar (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d multimedia fitxategi zahar (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Saiatu berriz %2$s karpetako/biltegiko %1$d elementu konprimatzen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Saiatu berriz %2$s karpetako/biltegiko %1$d elementu konprimatzen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Saiatu berriz %1$d elementu %2$s karpetan/biltegian kopiatzen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Saiatu berriz %1$d elementu %2$s karpetan/biltegian kopiatzen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Saiatu berriz %2$s karpetako/biltegiko %1$d elementu ezabatzen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Saiatu berriz %2$s karpetako/biltegiko %1$d elementu ezabatzen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Saiatu berriz %1$d elementu %2$s karpetara/biltegira mugitzen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Saiatu berriz %1$d elementu %2$s karpetara/biltegira mugitzen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD txartela beteta dago. %d fitxategi betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD txartela beteta dago. %d fitxategi betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD txartela beteta dago. %d karpeta betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD txartela beteta dago. %d karpeta betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD txartela beteta dago. %d elementu betiko ezabatu nahi dituzu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD txartela beteta dago. %d elementu betiko ezabatu nahi duzu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Garbitu %d aplikazioren cachea tokia egiteko.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Garbitu %d aplikazioren cachea tokia egiteko.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Ezabatu atera dituzun eta jada behar ez dituzun %d fitxategi konprimatu.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ezabatu atera duzun eta jada behar ez duzun %d fitxategi konprimatu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Ezabatu instalatuta dituzun %d instalazio fitxategi.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ezabatu instalatuta duzun %d instalazio fitxategi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Fitxategia %d egun barru ezabatuko da.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fitxategia %d egun barru ezabatuko da.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Karpeta %d egun barru ezabatuko da.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karpeta %d egun barru ezabatuko da.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">Sailkatu gabeko %1$d fitxategi (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sailkatu gabeko %1$d fitxategi (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d aplikazio desinstalatu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aplikazio desinstalatu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d egun ezabatu arte</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d egun ezabatu arte</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">Erabiltzen ez diren %1$d aplikazio (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Erabiltzen ez den %1$d aplikazio (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

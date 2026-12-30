@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/icon" android:layout_width="@dimen/column_detail_menu_icon_size" android:layout_height="@dimen/column_detail_menu_icon_size" android:layout_margin="@dimen/column_detail_menu_margin" android:scaleType="centerInside" android:tint="@color/basic_text_4D_CC" android:importantForAccessibility="no" />
+    <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/column_detail_menu_text_size" android:textColor="@color/basic_text_4D_CC" android:id="@id/title" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:importantForAccessibility="no" android:layout_marginStart="@dimen/column_detail_menu_margin" style="@style/SemiBoldSec600" />
+</merge>

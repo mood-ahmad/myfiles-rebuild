@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/bottom_menu_copy" android:id="@id/menu_copy" android:title="@string/menu_copy" app:contentDescription="@string/menu_copy" app:showAsAction="always" />
+    <item android:icon="@drawable/bottom_menu_share" android:id="@id/menu_share" android:title="@string/menu_share" app:contentDescription="@string/menu_share" app:showAsAction="always" />
+    <item android:icon="@drawable/bottom_menu_detail" android:id="@id/menu_details" android:title="@string/menu_details" app:contentDescription="@string/menu_details" app:showAsAction="always" />
+    <item android:id="@id/menu_copy_to_clipboard" android:visible="false" android:title="@string/menu_copy_to_clipboard" android:showAsAction="never" />
+    <item android:id="@id/menu_open_with" android:title="@string/menu_open_with" app:contentDescription="@string/menu_open_with" app:showAsAction="never" />
+    <item android:id="@id/menu_open_in_new_window" android:title="@string/menu_open_in_new_window" app:contentDescription="@string/menu_open_in_new_window" app:showAsAction="never" />
+</menu>

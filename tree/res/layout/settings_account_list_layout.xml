@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:orientation="vertical" android:id="@id/contents_container" android:tag="layout/settings_account_list_layout_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.sec.android.app.myfiles.ui.widget.MyFilesRecyclerView android:id="@id/account_list" android:tag="binding_1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:foreground="@drawable/rounded_corner" android:overScrollMode="never" app:layoutManager="LinearLayoutManager" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/more_microsoft_apps" android:background="?android:selectableItemBackground" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:foreground="@drawable/rounded_corner" android:minHeight="@dimen/basic_list_item_one_line_height">
+            <TextView android:textSize="@dimen/home_list_item_text_size" android:textColor="@color/settings_preference_main_text_color" android:id="@id/more_microsoft_apps_text" android:paddingTop="@dimen/list_item_text_vertical_padding" android:paddingBottom="@dimen/list_item_text_vertical_padding" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/more_microsoft_apps" android:layout_marginStart="@dimen/basic_list_item_padding_horizontal" android:layout_marginEnd="@dimen/basic_list_item_padding_horizontal" style="@style/RegularSec400" />
+        </LinearLayout>
+        <View android:minHeight="@dimen/basic_round_page_bottom_blank_height" style="@style/BackgroundMarginView" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

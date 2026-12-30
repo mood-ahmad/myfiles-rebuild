@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <group android:id="@id/nsm_server_list_menu">
+        <item android:icon="@drawable/column_view_on_icon" android:id="@id/menu_column_view" android:visible="false" app:showAsAction="always" />
+    </group>
+    <item android:id="@id/menu_storage_share_settings" android:title="@string/menu_storage_share_settings" android:showAsAction="never" />
+    <item android:id="@id/menu_settings" android:title="@string/menu_settings" android:showAsAction="never" />
+</menu>

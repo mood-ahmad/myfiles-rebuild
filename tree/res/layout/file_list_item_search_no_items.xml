@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/no_item_layout" android:layout_width="fill_parent" android:layout_height="fill_parent" android:weightSum="@integer/no_item_weight_sum"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/empty_view_top" android:layout_width="fill_parent" android:layout_height="0.0dip" android:minHeight="@dimen/no_item_min_padding_height" android:layout_weight="@integer/no_item_top_weight" />
+    <TextView android:textSize="@dimen/no_item_text_size" android:textColor="@color/no_item_text" android:id="@id/no_item_text" android:focusable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_search_result" android:textAlignment="center" />
+    <View android:id="@id/empty_view_bottom" android:layout_width="fill_parent" android:layout_height="0.0dip" android:minHeight="@dimen/no_item_min_padding_height" android:layout_weight="@integer/no_item_bottom_weight" />
+</LinearLayout>

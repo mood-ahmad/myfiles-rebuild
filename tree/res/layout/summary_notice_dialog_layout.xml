@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="@dimen/basic_dialog_padding_bottom" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/basic_dialog_padding_horizontal">
+        <TextView android:textSize="@dimen/summary_notice_dialog_body_text_size" android:textColor="@color/dialog_body_text_color" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/summary_notice_dialog_vertical_margin" android:text="@string/summary_notice_body" />
+        <View android:background="@color/basic_text_8C_99" android:layout_width="fill_parent" android:layout_height="@dimen/basic_list_divider_height" android:alpha="@integer/summary_notice_dialog_divider_alpha" android:layout_marginVertical="@dimen/basic_list_divider_margin" />
+        <TextView android:textSize="@dimen/summary_notice_dialog_info_text_size" android:textColor="@color/basic_text_4D_CC" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/summary_notice_info" android:alpha="@integer/summary_notice_dialog_info_text_alpha" />
+    </LinearLayout>
+</ScrollView>

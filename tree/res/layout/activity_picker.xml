@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <com.google.android.material.appbar.AppBarLayout android:id="@id/app_bar" android:layout_width="fill_parent" android:layout_height="fill_parent" style="@style/Widget.Design.AppBarLayout">
+            <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@id/collapsing_app_bar" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minHeight="?android:actionBarSize" app:layout_scrollFlags="scroll|exitUntilCollapsed" app:scrimAnimationDuration="250" style="@style/CollapsingToolbarLayoutStyle">
+                <androidx.appcompat.widget.Toolbar android:layout_gravity="bottom" android:id="@id/toolbar" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" app:background="@android:color/transparent" app:title="@string/app_name" />
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+        <LinearLayout android:orientation="vertical" android:id="@id/picker_content" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <ViewStub android:id="@id/picker_top_selected_item_view_stub" android:layout="@layout/picker_top_selected_item_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <ViewStub android:id="@id/type_selector_view_stub" android:layout="@layout/picker_type_selector_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <ViewStub android:id="@id/category_filter_view_stub" android:layout="@layout/category_filter_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <include android:id="@id/path_indicator_view" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/path_indicator_vertical_margin" android:layout_marginHorizontal="@dimen/path_indicator_horizontal_margin" layout="@layout/path_indicator_layout" />
+            <FrameLayout android:id="@id/page_container" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        </LinearLayout>
+        <com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout android:layout_gravity="bottom" android:id="@id/sesl_floating_bottom_layout" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <FrameLayout android:layout_gravity="bottom|center" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="@dimen/home_search_height">
+                <FrameLayout android:layout_gravity="bottom|center" android:id="@id/search_view_container" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="@dimen/home_search_height">
+                    <FrameLayout android:layout_gravity="center_vertical" android:id="@id/search_view_bg" android:background="@drawable/search_view_bg_background" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="@dimen/search_background_margin" />
+                    <com.sec.android.app.myfiles.ui.widget.MyFilesSearchView android:layout_gravity="center" android:id="@id/search_view" android:layout_width="fill_parent" android:layout_height="@dimen/home_search_height" android:alpha="@integer/search_view_background_alpha" app:seslSearchViewApplyBlur="false" style="@style/BottomSearchView" />
+                </FrameLayout>
+                <com.google.android.material.oneui.dividerbuttonlayout.DividerButtonLayout android:layout_gravity="center" android:id="@id/bottom_view" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </FrameLayout>
+        </com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

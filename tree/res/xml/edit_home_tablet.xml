@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <SwitchPreferenceCompat android:icon="@drawable/home_recent" android:title="@string/subtitle_recent" android:key="@string/pref_key_recent_files" />
+    <SwitchPreferenceCompat android:icon="@drawable/edit_home_category" android:title="@string/subtitle_category" android:key="@string/pref_key_categories" />
+    <SwitchPreferenceCompat android:icon="@drawable/bottombar_favorite_off" android:title="@string/favorites_title" android:key="@string/pref_key_favorites" />
+    <PreferenceCategory android:title="@string/storages" android:key="@string/pref_key_category_external_storage">
+        <SwitchPreferenceCompat android:icon="@drawable/home_internal_storage_myfiles" android:enabled="false" android:title="@string/my_device" android:key="@string/pref_key_internal_storage" />
+        <SwitchPreferenceCompat android:icon="@drawable/home_storage_shared" android:title="@string/storage_share" android:key="@string/pref_key_storage_share" />
+        <SwitchPreferenceCompat android:icon="@drawable/home_sd_card" android:title="@string/sd_card" android:key="@string/pref_key_sd_card" />
+        <SwitchPreferenceCompat android:icon="@drawable/home_usb" android:title="@string/usb_storage" android:key="@string/pref_key_usb_storage" />
+        <SwitchPreferenceCompat android:icon="@drawable/home_google_drive" android:title="@string/google_drive" android:key="@string/pref_key_edit_google_drive" />
+        <SwitchPreferenceCompat android:icon="@drawable/home_one_drive" android:title="@string/one_drive" android:key="@string/pref_key_edit_one_drive" />
+        <SwitchPreferenceCompat android:icon="@drawable/baidu_storage" android:title="@string/baidu_cloud" android:key="@string/pref_key_edit_baidu_netdisk" />
+        <SwitchPreferenceCompat android:icon="@drawable/home_network_storage" android:title="@string/network_storage" android:key="@string/pref_key_edit_network_storage" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/utilities" android:key="@string/pref_key_category_utilities">
+        <SwitchPreferenceCompat android:icon="@drawable/home_manage_storage_myfiles" android:title="@string/manage_storage" android:key="@string/pref_key_manage_storage" />
+        <SwitchPreferenceCompat android:icon="@drawable/bottom_menu_delete" android:title="@string/menu_trash" android:key="@string/pref_key_trash" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="" android:key="@string/pref_key_bottom_padding" />
+</PreferenceScreen>

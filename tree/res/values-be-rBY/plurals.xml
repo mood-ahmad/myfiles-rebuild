@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d кэшаў праграм (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d кэш праграмы (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d кэшы праграм (%2$s)</item>
+        <item quantity="many">%1$d кэшаў праграм (%2$s)</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Архіваваць %d праграм?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Архіваваць %d праграму?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Архіваваць %d праграмы?</item>
+        <item quantity="many">Архіваваць %d праграм?</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Немагчыма выканаць больш за %d аперацый з файламі за раз.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Немагчыма выканаць больш за %d аперацыю з файламі за раз.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Немагчыма выканаць больш за %d аперацыі з файламі за раз.</item>
+        <item quantity="many">Немагчыма выканаць больш за %d аперацый з файламі за раз.</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Немагчыма выбраць больш за %d элементаў.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Немагчыма выбраць больш за %d элемент.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Немагчыма выбраць больш за %d элементы.</item>
+        <item quantity="many">Немагчыма выбраць больш за %d элементаў.</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Немагчыма дадаць да упадабаных больш за %d файлаў або папак.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Немагчыма дадаць да упадабаных больш за %d файл або папку.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Немагчыма дадаць да упадабаных больш за %d файлы або папкі.</item>
+        <item quantity="many">Немагчыма дадаць да упадабаных больш за %d файлаў або папак.</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Немагчыма перамясціць %d файлаў у Сметніцу</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Немагчыма перамясціць %d файл у Сметніцу</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Немагчыма перамясціць %d файлы ў Сметніцу</item>
+        <item quantity="many">Немагчыма перамясціць %d файлаў у Сметніцу</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Немагчыма перамясціць %d папак у Сметніцу</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Немагчыма перамясціць %d папку ў Сметніцу</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Немагчыма перамясціць %d папкі ў Сметніцу</item>
+        <item quantity="many">Немагчыма перамясціць %d папак у Сметніцу</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Немагчыма перамясціць %d элементаў у Сметніцу</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Немагчыма перамясціць %d элемент у Сметніцу</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Немагчыма перамясціць %d элементы ў Сметніцу</item>
+        <item quantity="many">Немагчыма перамясціць %d элементаў у Сметніцу</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d аўдыяфайлаў</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d аўдыяфайл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d аўдыяфайлы</item>
+        <item quantity="many">%d аўдыяфайлаў</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d сціснутых файлаў</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d сціснуты файл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d сціснутыя файлы</item>
+        <item quantity="many">%d сціснутых файлаў</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d дакументаў</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d дакумент</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d дакументы</item>
+        <item quantity="many">%d дакументаў</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d відарысаў</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d відарыс</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d відарысы</item>
+        <item quantity="many">%d відарысаў</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d файлаў для ўсталёўкі</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файл для ўсталёўкі</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d файлы для ўсталёўкі</item>
+        <item quantity="many">%d файлаў для ўсталёўкі</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d відэаролікаў</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d відэаролік</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d відэаролікі</item>
+        <item quantity="many">%d відэаролікаў</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Ачысціць кэш-памяць для %d праграм?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ачысціць кэш-памяць для %d праграмы?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ачысціць кэш-памяць для %d праграм?</item>
+        <item quantity="many">Ачысціць кэш-памяць для %d праграм?</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d з выбраных файлаў будзе выдалена, таму што яны знаходзяцца ў воблаку або ў сховішчы прылады USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d з выбраных файлаў будзе выдалены, таму што ён знаходзіцца ў воблаку або ў сховішчы прылады USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d з выбраных файлаў будуць выдалены, таму што яны знаходзяцца ў воблаку або ў сховішчы прылады USB.</item>
+        <item quantity="many">%d з выбраных файлаў будзе выдалена, таму што яны знаходзяцца ў воблаку або ў сховішчы прылады USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d з выбраных папак будзе выдалена, таму што яны знаходзяцца ў воблаку або ў сховішчы прылады USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d з выбраных папак будзе выдалена, таму што яна знаходзіцца ў воблаку або ў сховішчы прылады USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d з выбраных папак будуць выдалены, таму што яны знаходзяцца ў воблаку або ў сховішчы прылады USB.</item>
+        <item quantity="many">%d з выбраных папак будзе выдалена, таму што яны знаходзяцца ў воблаку або ў сховішчы прылады USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d з выбраных элементаў будзе выдалена, таму што яны знаходзяцца ў воблаку або ў сховішчы прылады USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d з выбраных элементаў будзе выдалены, таму што ён знаходзіцца ў воблаку або ў сховішчы прылады USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d з выбраных элементаў будуць выдалены, таму што яны знаходзяцца ў воблаку або ў сховішчы прылады USB.</item>
+        <item quantity="many">%d з выбраных элементаў будзе выдалена, таму што яны знаходзяцца ў воблаку або ў сховішчы прылады USB.</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Выдаліць %d элементаў?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліць %d элемент?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліць %d элементы?</item>
+        <item quantity="many">Выдаліць %d элементаў?</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d дубляваных файлаў (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d дубляваны файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d дубляваныя файлы (%2$s)</item>
+        <item quantity="many">%1$d дубляваных файлаў (%2$s)</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d элементаў будуць перамешчаны ў Сметніцу на Google Drive. Элементы са Сметніцы выдаляюцца праз 30 дзён.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент будзе перамешчаны ў Сметніцу на Google Drive. Элементы са Сметніцы выдаляюцца праз 30 дзён.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d элементы будуць перамешчаны ў Сметніцу на Google Drive. Элементы са Сметніцы выдаляюцца праз 30 дзён.</item>
+        <item quantity="many">%d элементаў будуць перамешчаны ў Сметніцу на Google Drive. Элементы са Сметніцы выдаляюцца праз 30 дзён.</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Унутранае сховішча запоўнена. Выдаліць %d файлаў назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Унутранае сховішча запоўнена. Выдаліць %d файл назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Унутранае сховішча запоўнена. Выдаліць %d файлы назаўсёды?</item>
+        <item quantity="many">Унутранае сховішча запоўнена. Выдаліць %d файлаў назаўсёды?</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Унутранае сховішча запоўнена. Выдаліць %d папак назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Унутранае сховішча запоўнена. Выдаліць %d папку назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Унутранае сховішча запоўнена. Выдаліць %d папкі назаўсёды?</item>
+        <item quantity="many">Унутранае сховішча запоўнена. Выдаліць %d папак назаўсёды?</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Унутранае сховішча запоўнена. Выдаліць %d элементаў назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Унутранае сховішча запоўнена. Выдаліць %d элемент назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Унутранае сховішча запоўнена. Выдаліць %d элементы назаўсёды?</item>
+        <item quantity="many">Унутранае сховішча запоўнена. Выдаліць %d элементаў назаўсёды?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d файлаў назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d файл назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d файлы назаўсёды?</item>
+        <item quantity="many">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d файлаў назаўсёды?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d папак назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d папку назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d папкі назаўсёды?</item>
+        <item quantity="many">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d папак назаўсёды?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d элементаў назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d элемент назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d элементы назаўсёды?</item>
+        <item quantity="many">Унутранае сховішча і SD-карта запоўнены. Выдаліць %d элементаў назаўсёды?</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d вялікіх файлаў (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d вялікі файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d вялікія файлы (%2$s)</item>
+        <item quantity="many">%1$d вялікіх файлаў (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d праграм (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d праграма (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d праграмы (%2$s)</item>
+        <item quantity="many">%1$d праграм (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d аўдыяфайлаў (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d аўдыяфайл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d аўдыяфайлы (%2$s)</item>
+        <item quantity="many">%1$d аўдыяфайлаў (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">Элементаў: %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d элемент (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Элементаў: %1$d (%2$s)</item>
+        <item quantity="many">Элементаў: %1$d (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d сціснутых файлаў (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d сціснуты файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d сціснутыя файлы (%2$s)</item>
+        <item quantity="many">%1$d сціснутых файлаў (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d дакументаў (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d дакумент (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d дакументы (%2$s)</item>
+        <item quantity="many">%1$d дакументаў (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d відарысаў (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d відарыс (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d відарысы (%2$s)</item>
+        <item quantity="many">%1$d відарысаў (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d файлаў для ўсталявання (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файл для ўсталявання (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d файлы для ўсталявання (%2$s)</item>
+        <item quantity="many">%1$d файлаў для ўсталявання (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d відэаролікаў (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d відэаролік (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d відэаролікі (%2$s)</item>
+        <item quantity="many">%1$d відэаролікаў (%2$s)</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Немагчыма адкрыць больш за %d вокнаў праграмы.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Немагчыма адкрыць больш за %d акно праграмы.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Немагчыма адкрыць больш за %d акна праграмы.</item>
+        <item quantity="many">Немагчыма адкрыць больш за %d вокнаў праграмы.</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Перамясціць 1 папку і яшчэ %d файлаў у сметніцу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Перамясціць 1 папку і яшчэ %d файл у сметніцу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Перамясціць 1 папку і яшчэ %d файлы ў сметніцу?</item>
+        <item quantity="many">Перамясціць 1 папку і яшчэ %d файлаў у сметніцу?</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Перамясціць %d файлаў у сметніцу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Перамясціць %d файл у сметніцу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Перамясціць %d файлы ў сметніцу?</item>
+        <item quantity="many">Перамясціць %d файлаў у сметніцу?</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Перамясціць %d папак у сметніцу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Перамясціць %d папку ў сметніцу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Перамясціць %d папкі ў сметніцу?</item>
+        <item quantity="many">Перамясціць %d папак у сметніцу?</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Перамясціць %d папак і яшчэ 1 файл у сметніцу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Перамясціць %d папку і яшчэ 1 файл у сметніцу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Перамясціць %d папкі і яшчэ 1 файл у сметніцу?</item>
+        <item quantity="many">Перамясціць %d папак і яшчэ 1 файл у сметніцу?</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">Сціснута %d элементаў</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Сціснуты %d элемент</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Сціснуты %d элементы</item>
+        <item quantity="many">Сціснута %d элементаў</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d элементаў скапіравана ў %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d элемент скапіраваны ў %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d элементы скапіраваны ў %2$s</item>
+        <item quantity="many">%1$d элементаў скапіравана ў %2$s</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d дзён таму</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d дзень таму</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d дні таму</item>
+        <item quantity="many">%d дзён таму</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d элементаў выдалена</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент выдалены</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d элементы выдалены</item>
+        <item quantity="many">%d элементаў выдалена</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Немагчыма абагуліць папкі. Папкі пустыя.</item>
+        <item quantity="one">Немагчыма абагуліць папку. Папка пустая.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d элементаў вынята</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент выняты</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d элементы выняты</item>
+        <item quantity="many">%d элементаў вынята</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d файлаў дададзена да ўпадабаных.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файл дададзены да ўпадабаных.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d файлы дададзены да ўпадабаных.</item>
+        <item quantity="many">%d файлаў дададзена да ўпадабаных.</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d файлаў выдалена з упадабаных.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файл выдалены з упадабаных.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d файлы выдалены з упадабаных.</item>
+        <item quantity="many">%d файлаў выдалена з упадабаных.</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d папак дададзена да ўпадабаных.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d папка дададзена да ўпадабаных.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d папкі дададзены да ўпадабаных.</item>
+        <item quantity="many">%d папак дададзена да ўпадабаных.</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d папак выдалена з упадабаных.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d папка выдалена з упадабаных.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d папкі выдалены з упадабаных.</item>
+        <item quantity="many">%d папак выдалена з упадабаных.</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP-сервераў</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP-сервер</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d FTP-серверы</item>
+        <item quantity="many">%d FTP-сервераў</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d гадзін таму</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d гадзіну таму</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d гадзіны таму</item>
+        <item quantity="many">%d гадзін таму</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">Элементаў: %d</item>
+        <item quantity="one">1 элемент</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">Элементаў: %d</item>
+        <item quantity="one">%d элемент</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d элементаў дададзена да ўпадабаных.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент дададзены да ўпадабаных.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d элементы дададзены да ўпадабаных.</item>
+        <item quantity="many">%d элементаў дададзена да ўпадабаных.</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d элементаў выдалена з упадабаных.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент выдалены з упадабаных.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d элементы выдалены з упадабаных.</item>
+        <item quantity="many">%d элементаў выдалена з упадабаных.</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d элементаў перамешчана ў %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d элемент перамешчаны ў %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d элементы перамешчаны ў %2$s</item>
+        <item quantity="many">%1$d элементаў перамешчана ў %2$s</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d элементаў перамешчана ў сметніцу</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент перамешчаны ў сметніцу</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d элементы перамешчаны ў сметніцу</item>
+        <item quantity="many">%d элементаў перамешчана ў сметніцу</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">Выбрана: %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выбрана: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выбрана: %d</item>
+        <item quantity="many">Выбрана: %d</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP-сервераў</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP-сервер</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d SFTP-серверы</item>
+        <item quantity="many">%d SFTP-сервераў</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d дыскаў SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d дыск SMB</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d дыскі SMB</item>
+        <item quantity="many">%d дыскаў SMB</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d тыдняў таму</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d тыдзень таму</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d тыдні таму</item>
+        <item quantity="many">%d тыдняў таму</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Нядаўна дададзена %d новых файлаў</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Нядаўна дададзены %d новы файл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Нядаўна дададзены %d новыя файлы</item>
+        <item quantity="many">Нядаўна дададзена %d новых файлаў</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">Даступна %d прылад</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Даступна %d прылада</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Даступны %d прылады</item>
+        <item quantity="many">Даступна %d прылад</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d файлаў у стане чакання (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файл у стане чакання (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d файлы ў стане чакання (%2$s)</item>
+        <item quantity="many">%1$d файлаў у стане чакання (%2$s)</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Выдаліць %d файлаў і 1 папку назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліць %d файл і 1 папку назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліць %d файлы і 1 папку назаўсёды?</item>
+        <item quantity="many">Выдаліць %d файлаў і 1 папку назаўсёды?</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Выдаліць %d файлаў назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліць %d файл назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліць %d файлы назаўсёды?</item>
+        <item quantity="many">Выдаліць %d файлаў назаўсёды?</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Выдаліць %d папак назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліць %d папку назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліць %d папкі назаўсёды?</item>
+        <item quantity="many">Выдаліць %d папак назаўсёды?</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Выдаліць 1 файл і %d папак назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліць 1 файл і %d папку назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліць 1 файл і %d папкі назаўсёды?</item>
+        <item quantity="many">Выдаліць 1 файл і %d папак назаўсёды?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Выдаліць %d нябачных рэзервовых копій назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліць %d нябачную рэзервовую копію назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліць %d нябачныя рэзервовыя копіі назаўсёды?</item>
+        <item quantity="many">Выдаліць %d нябачных рэзервовых копій назаўсёды?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Выдаліць назаўсёды %d рэзервовых копій да рэдагавання?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліць назаўсёды %d рэзервовую копію да рэдагавання?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліць назаўсёды %d рэзервовыя копіі да рэдагавання?</item>
+        <item quantity="many">Выдаліць назаўсёды %d рэзервовых копій да рэдагавання?</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d рэзервовых копій да рэдагавання (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d рэзервовая копія да рэдагавання (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d рэзервовыя копіі да рэдагавання (%2$s)</item>
+        <item quantity="many">%1$d рэзервовых копій да рэдагавання (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d сціснутых файлаў (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d сціснуты файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d сціснутыя файлы (%2$s)</item>
+        <item quantity="many">%1$d сціснутых файлаў (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d старых спамповак (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d старая спампоўка (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d старыя спампоўкі (%2$s)</item>
+        <item quantity="many">%1$d старых спамповак (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d старых медыяфайлаў (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d стары медыяфайл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d старыя медыяфайлы (%2$s)</item>
+        <item quantity="many">%1$d старых медыяфайлаў (%2$s)</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Паўтарыць сцісканне %1$d элементаў у «%2$s»</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Паўтарыць сцісканне %1$d элемента ў «%2$s»</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Паўтарыць сцісканне %1$d элементаў у «%2$s»</item>
+        <item quantity="many">Паўтарыць сцісканне %1$d элементаў у «%2$s»</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Паўтарыць капіраванне %1$d элементаў у «%2$s»</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Паўтарыць капіраванне %1$d элемента ў «%2$s»</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Паўтарыць капіраванне %1$d элементаў у «%2$s»</item>
+        <item quantity="many">Паўтарыць капіраванне %1$d элементаў у «%2$s»</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Паўтарыць выдаленне %1$d элементаў у «%2$s»</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Паўтарыць выдаленне %1$d элемента ў «%2$s»</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Паўтарыць выдаленне %1$d элементаў у «%2$s»</item>
+        <item quantity="many">Паўтарыць выдаленне %1$d элементаў у «%2$s»</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Паўтарыць перамяшчэнне %1$d элементаў у «%2$s»</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Паўтарыць перамяшчэнне %1$d элемента ў «%2$s»</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Паўтарыць перамяшчэнне %1$d элементаў у «%2$s»</item>
+        <item quantity="many">Паўтарыць перамяшчэнне %1$d элементаў у «%2$s»</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD-карта запоўнена. Выдаліць %d файлаў назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD-карта запоўнена. Выдаліць %d файл назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">SD-карта запоўнена. Выдаліць %d файлы назаўсёды?</item>
+        <item quantity="many">SD-карта запоўнена. Выдаліць %d файлаў назаўсёды?</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD-карта запоўнена. Выдаліць %d папак назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD-карта запоўнена. Выдаліць %d папку назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">SD-карта запоўнена. Выдаліць %d папкі назаўсёды?</item>
+        <item quantity="many">SD-карта запоўнена. Выдаліць %d папак назаўсёды?</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD-карта запоўнена. Выдаліць %d элементаў назаўсёды?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD-карта запоўнена. Выдаліць %d элемент назаўсёды?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">SD-карта запоўнена. Выдаліць %d элементы назаўсёды?</item>
+        <item quantity="many">SD-карта запоўнена. Выдаліць %d элементаў назаўсёды?</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Ачысціць кэш-памяць для %d праграм, каб вызваліць прастору.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ачысціць кэш-памяць для %d праграмы, каб вызваліць прастору.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ачысціць кэш-памяць для %d праграм, каб вызваліць прастору.</item>
+        <item quantity="many">Ачысціць кэш-памяць для %d праграм, каб вызваліць прастору.</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Выдаліце %d сціснутых файлаў, якія вы вынялі і якія вам больш не патрэбныя.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліце %d сціснуты файл, які вы вынялі і які вам больш не патрэбны.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліце %d сціснутыя файлы, якія вы вынялі і якія вам больш не патрэбныя.</item>
+        <item quantity="many">Выдаліце %d сціснутых файлаў, якія вы вынялі і якія вам больш не патрэбныя.</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Выдаліце %d файлаў для ўсталявання, якія вы ўсталявалі.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліце %d файл для ўсталявання, які вы ўсталявалі.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліце %d файлы для ўсталявання, якія вы ўсталявалі.</item>
+        <item quantity="many">Выдаліце %d файлаў для ўсталявання, якія вы ўсталявалі.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Гэты файл будзе выдалены праз %d дзён.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Гэты файл будзе выдалены праз %d дзень.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Гэты файл будзе выдалены праз %d дні.</item>
+        <item quantity="many">Гэты файл будзе выдалены праз %d дзён.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Гэта папка будзе выдалена праз %d дзён.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Гэта папка будзе выдалена праз %d дзень.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Гэта папка будзе выдалена праз %d дні.</item>
+        <item quantity="many">Гэта папка будзе выдалена праз %d дзён.</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d файлаў без катэгорый (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файл без катэгорый (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d файлы без катэгорый (%2$s)</item>
+        <item quantity="many">%1$d файлаў без катэгорый (%2$s)</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Выдаліць %d праграм?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Выдаліць %d праграму?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Выдаліць %d праграмы?</item>
+        <item quantity="many">Выдаліць %d праграм?</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d дзён да выдалення</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d дзень да выдалення</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d дні да выдалення</item>
+        <item quantity="many">%d дзён да выдалення</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d праграм, якія не выкарыстоўваюцца (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d праграма, якая не выкарыстоўваецца (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d праграмы, якія не выкарыстоўваюцца (%2$s)</item>
+        <item quantity="many">%1$d праграм, якія не выкарыстоўваюцца (%2$s)</item>
+    </plurals>
+</resources>

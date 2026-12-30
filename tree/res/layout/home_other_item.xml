@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?android:selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/basic_list_item_one_line_height" android:paddingHorizontal="@dimen/home_list_item_padding_horizontal">
+        <ImageView android:layout_gravity="center" android:id="@id/icon" android:layout_width="@dimen/home_list_item_icon_size" android:layout_height="@dimen/home_list_item_icon_size" android:layout_marginStart="@dimen/home_list_item_icon_margin_start" />
+        <TextView android:textSize="@dimen/home_list_item_text_size" android:textColor="@color/basic_text_01_FC" android:ellipsize="end" android:id="@id/main_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/menu_trash" android:maxLines="2" android:layout_marginStart="@dimen/home_list_item_text_margin_start" android:paddingVertical="@dimen/basic_list_item_text_vertical_padding" />
+    </LinearLayout>
+    <View android:id="@id/divider" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="@dimen/basic_list_divider_height" android:importantForAccessibility="no" android:layout_marginStart="@dimen/home_list_divider_margin_start" android:layout_marginEnd="@dimen/home_list_item_divider_margin_end" style="@style/ListDivider" />
+</LinearLayout>

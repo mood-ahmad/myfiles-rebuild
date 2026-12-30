@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d აპლიკაციის ქეში (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d აპლიკაციის ქეში (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">გსურთ %d აპლიკაციის დაარქივება?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">გსურთ %d აპლიკაციის დაარქივება?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">ფაილზე ერთდროულად %d ოპერაციაზე მეტის შესრულება შეუძლებელია.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ფაილზე ერთდროულად %d ოპერაციაზე მეტის შესრულება შეუძლებელია.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">%d-ზე მეტი რამის არჩევა შეუძლებელია.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d-ზე მეტი რამის არჩევა შეუძლებელია.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">რჩეულებში %d-ზე მეტი ფაილის ან საქაღალდის დამატება შეუძლებელია.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">რჩეულებში %d-ზე მეტი ფაილის ან საქაღალდის დამატება შეუძლებელია.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">%d ფაილი ვერ გადავა ურნაში</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ფაილი ვერ გადავა ურნაში</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">%d საქაღალდე ვერ გადავა ურნაში</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d საქაღალდე ვერ გადავა ურნაში</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">%d რამ ვერ გადავა ურნაში</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d რამ ვერ გადავა ურნაში</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d აუდიო ფაილი</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d აუდიო ფაილი</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d შეკუმშული ფაილი</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d შეკუმშული ფაილი</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d დოკუმენტი</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d დოკუმენტი</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d სურათი</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d სურათი</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d საინსტალაციო ფაილი</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d საინსტალაციო ფაილი</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d ვიდეო</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ვიდეო</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">გასუფთავდეს %d აპლიკაციის ქეში?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">გასუფთავდეს %d აპლიკაციის ქეში?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">შერჩეული ფაილებიდან %d წაიშლება, რადგან ისინი ონლაინსაცავში ან USB საცავ მოწყობილობაშია.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შერჩეული ფაილებიდან %d წაიშლება, რადგან ის ონლაინსაცავში ან USB საცავშია.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">შერჩეული საქაღალდეებიდან %d წაიშლება, რადგან ისინი ონლაინსაცავში ან USB საცავ მოწყობილობაშია.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შერჩეული საქაღალდეებიდან %d წაიშლება, რადგან ის ონლაინსაცავში ან USB საცავ მოწყობილობაშია.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">შერჩეული ელემენტებიდან %d წაიშლება, რადგან ისინი ონლაინსაცავში ან USB საცავ მოწყობილბაშია.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შერჩეული ელემენტებიდან %d წაიშლება, რადგან ის ონლაინსაცავში ან USB საცავ მოწყობილობაშია.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">წაიშალოს %d ელემენტი?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">წაიშალოს %d ელემენტი?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d დუბლირებული ფაილი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d დუბლირებული ფაილი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d რამ გადავა Google Drive-is ურნაში. ურნაში გადაყრილები 30 დღეში წაიშლება.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d რამ გადავა Google Drive-is ურნაში. ურნაში გადაყრილები 30 დღეში წაიშლება.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">შიდა საცავი გაივსო. სამუდამოდ წაიშალოს %d ფალი?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შიდა საცავი გაივსო. სამუდამოდ წაიშალოს %d ფაილი?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">შიდა საცავი გაივსო. სამუდამოდ წაიშალოს %d საქაღალდე?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შიდა საცავი გაივსო. სამუდამოდ წაიშალოს %d საქაღალდე?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">შიდა საცავი გაივსო. სამუდამოდ წაიშალოს %d რამ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შიდა საცავი გაივსო. სამუდამოდ წაიშალოს %d რამ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">შიდა საცავი და SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d ფალი?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შიდა საცავი და SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d ფაილი?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">შიდა საცავი და SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d საქაღალდე?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შიდა საცავი და SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d საქაღალდე?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">შიდა საცავი და SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d რამ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შიდა საცავი და SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d რამ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d დიდი ფაილი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d დიდი ფაილი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d აპლიკაცია (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d აპლიკაცია (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d აუდიოფაილი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d აუდიოფაილი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d რამ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d რამ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d შეკუმშული ფაილი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d შეკუმშული ფაილი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d დოკუმენტი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d დოკუმენტი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d სურათი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d სურათი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d საინსტალაციო ფაილი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d საინსტალაციო ფაილი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d ვიდეო (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ვიდეო (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">%d-ზე მეტი აპლიკაციის ფანჯრის გახსნა შეუძლებელია.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d-ზე მეტი აპლიკაციის ფანჯრის გახსნა შეუძლებელია.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">გადავიდეს 1 საქაღალდე და კიდევ %d ფაილი ურნაში?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">გადავიდეს 1 საქაღალდე და კიდევ %d ფაილი ურნაში?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">%d ფაილი გადავიდეს ურნაში?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ფაილი გადავიდეს ურნაში?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">%d საქაღალდე გადავიდეს ურნაში?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d საქაღალდე გადავიდეს ურნაში?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">გადავიდეს %d საქაღალდე და 1 ფაილი ურნაში?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">გადავიდეს %d საქაღალდე და 1 ფაილი ურნაში?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">შეკუმშულია %d რამ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">შეკუმშულია %d რამ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d რამ დაკოპირდა ადგილზე: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d რამ დაკოპირდა ადგილზე: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d დღის წინ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d დღის წინ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d რამ წაიშალა</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d რამ წაიშალა</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">საქაღალდეების გაზიარება შეუძლებელია. საქაღალდეები ცარიელია.</item>
+        <item quantity="one">საქაღალდის გაზიარება შეუძლებელია. საქაღალდე ცარიელია.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">ამოღებულია %d რამ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ამოღებულია %d რამ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d ფაილი დაემატა რჩეულებში.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ფაილი დაემატა რჩეულებში.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d ფაილი წაიშალა რჩეულებში.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ფაილი წაიშალა რჩეულებში.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d საქაღალდე დაემატა რჩეულებში.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d საქაღალდე დაემატა რჩეულებში.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d საქაღალდე წაიშალა რჩეულებში.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d საქაღალდე წაიშალა რჩეულებში.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP სერვერი</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP სერვერი</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d საათის წინ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d საათის წინ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d ელემენტი</item>
+        <item quantity="one">1 ელემენტი</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d ელემენტი</item>
+        <item quantity="one">%d ელემენტი</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d ელემენტი დაემატა რჩეულებში.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ელემენტი დაემატა რჩეულებში.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d რამ წაიშალა რჩეულებში.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d რამ წაიშალა რჩეულებში.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d რამ გადავიდა ადგილზე: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d რამ გადავიდა ადგილზე: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d რამ გადავიდა ურნაში</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d რამ გადავიდა ურნაში</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">არჩეულია %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">არჩეულია %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP სერვერი</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP სერვერი</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB დრაივერი</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB დრაივერი</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d კვირის წინ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d კვირის წინ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">ბოლოდროს დაემატა %d ახალი ფაილი</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ბოლოდროს დაემატა %d ახალი ფაილი</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">ხელმისაწვდომია %d მოწყობილობა</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ხელმისაწვდომია %d მოწყობილობა</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d მომლოდინე ფაილი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d მომლოდინე ფაილი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">სამუდამოდ წაიშალოს %d ფალი და 1 საქაღალდე?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">სამუდამოდ წაიშალოს %d ფალი და 1 საქაღალდე?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">სამუდამოდ წაიშალოს %d ფალი?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">სამუდამოდ წაიშალოს %d ფაილი?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">სამუდამოდ წაიშალოს %d საქაღალდე?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">სამუდამოდ წაიშალოს %d საქაღალდე?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">სამუდამოდ წაიშალოს 1 ფაილი და %d საქაღალდე?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">სამუდამოდ წაიშალოს 1 ფაილი და %d საქაღალდე?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">სამუდამოდ წაიშალოს %d უხილავი სამარქაფო ასლი?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">სამუდამოდ წაიშალოს %d უხილავი სამარქაფო ასლი?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">სამუდამოდ წაიშალოს %d წინასწარ შესწორებული სამარქაფო ასლი?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">სამუდამოდ წაიშალოს %d წინასწარ შესწორებული სამარქაფო ასლი?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d წინასწარი რედაქტირების სამარქაფო ასლი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d წინასწარი რედაქტირების სამარქაფო ასლი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d შეკუმშული ფაილი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d შეკუმშული ფაილი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d ძველი ჩამოტვირთვა (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ძველი ჩამოტვირთვა (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d ძველი მედია ფაილი (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ძველი მედია ფაილი (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">%1$d ელემენტის %2$s-ში წაშლის დაარქივების გამეორება</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ელემენტის %2$s-ში დაარქივების მცდელობის გამეორება</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">%1$d ელემენტის %2$s-ში კოპირების მცდელობის გამეორება</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ელემენტის %2$s-ში კოპირების მცდელობის გამეორება</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">%1$d ელემენტის %2$s-ში წაშლის მცდელობის გამეორება</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ელემენტის %2$s-ში წაშლის მცდელობის გამეორება</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">%1$d ელემენტის %2$s-ში გადატანის მცდელობის გამეორება</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ელემენტის %2$s-ში გადატანის მცდელობის გამეორება</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d ფალი?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d ფაილი?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d საქაღალდე?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d საქაღალდე?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d რამ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD ბარათი გაივსო. სამუდამოდ წაიშალოს %d რამ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">გაასუფთავეთ %d აპლიკაციების ქეშ-მეხსიერება, რომ გაათავისუფლოთ ადგილი.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">გაასუფთავეთ %d აპლიკაციის ქეშ-მეხსიერება, რომ გაათავისუფლოთ ადგილი.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">წაშალეთ %d კომპრესირებული ფაილი, რომლის ექსტრაქტირებაც განახორციელეთ და აღარ გჭირდებათ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">წაშალეთ %d კომპრესირებული ფაილი, რომლის ექსტრაქტირებაც განახორციელეთ და აღარ გჭირდებათ.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">წაშალეთ %d საინსტალაციო ფაილი, რომელიც უკვე დააინსტალეთ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">წაშალეთ %d საინსტალაციო ფაილი, რომელიც უკვე დააინსტალეთ.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">ეს ფაილი წაიშლება %d დღეში.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ეს ფაილი წაიშლება %d დღეში.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">ეს საქაღალდე წაიშლება %d დღეში.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ეს საქაღალდე წაიშლება %d დღეში.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d ფაილი კატეგორიის გარეშე (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ფაილი კატეგორიის გარეშე (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">გაუქმდეს %d აპლიკაციის ინსტალაცია?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">გაუქმდეს %d აპლიკაციის ინსტალაცია?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">წაშლამდე დარჩა %d დღე</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">წაშლამდე დარჩა %d დღე</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d გამოუყენებელი აპლიკაცია (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d გამოუყენებელი აპლიკაცია (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

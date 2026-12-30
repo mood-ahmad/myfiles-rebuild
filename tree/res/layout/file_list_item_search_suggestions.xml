@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/search_suggestions_layout" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="@dimen/search_suggestions_title_size" android:textColor="@color/basic_text_01_FA" android:id="@id/title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/search_suggestions_title" android:paddingHorizontal="@dimen/search_suggestions_title_padding_horizontal" android:paddingVertical="@dimen/search_suggestions_title_padding_vertical" style="@style/SemiBoldSec600" />
+    <com.sec.android.app.myfiles.ui.widget.SuggestionsLayout android:orientation="vertical" android:id="@id/suggestions_phrase_container" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/search_suggestions_phrase_container_margin_top" android:layout_marginBottom="@dimen/search_suggestions_phrase_container_margin_bottom" android:paddingHorizontal="@dimen/search_suggestions_phrase_container_padding_horizontal" app:flexWrap="wrap" />
+</LinearLayout>

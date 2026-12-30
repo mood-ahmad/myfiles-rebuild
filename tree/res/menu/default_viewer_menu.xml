@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/ic_edit_note_only_square_and_pencil" android:id="@id/menu_edit" android:visible="false" android:title="@string/menu_edit" app:contentDescription="@string/menu_edit" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_canvas_only_hide_tools_viewfinder" android:id="@id/menu_full_screen_tablet" android:visible="false" android:title="@string/menu_full_screen" app:contentDescription="@string/menu_full_screen" app:showAsAction="always" />
+    <item android:icon="@drawable/ic_page_sorter_memo_chevron_up_down" android:id="@id/menu_page_navigator_tablet" android:visible="false" android:title="@string/menu_page_navigator" app:contentDescription="@string/menu_page_navigator" app:showAsAction="always" />
+    <group android:id="@id/group_one">
+        <item android:icon="@drawable/actionbar_search" android:id="@id/menu_search" android:visible="true" android:title="@string/menu_search" />
+        <item android:id="@id/menu_text_size" android:visible="false" android:title="@string/menu_text_size" android:showAsAction="never" />
+        <item android:id="@id/menu_page_navigator" android:visible="false" android:title="@string/menu_page_navigator" android:showAsAction="never" />
+        <item android:id="@id/menu_page_view" android:visible="true" android:title="@string/menu_page_view" android:showAsAction="never" />
+    </group>
+    <item android:id="@id/menu_open_with" android:title="@string/menu_open_with" android:showAsAction="never" app:contentDescription="@string/menu_open_with" />
+    <item android:id="@id/menu_full_screen" android:visible="true" android:title="@string/menu_full_screen" android:showAsAction="never" />
+    <item android:id="@id/menu_add_to_favorites" android:visible="false" android:title="@string/menu_add_to_favorites" android:showAsAction="never" />
+    <item android:id="@id/menu_remove_from_favorites" android:visible="false" android:title="@string/menu_remove_from_favorites" android:showAsAction="never" />
+    <item android:id="@id/menu_share" android:visible="true" android:title="@string/menu_share" android:showAsAction="never" />
+    <item android:id="@id/menu_print" android:visible="true" android:title="@string/menu_print" android:showAsAction="never" />
+    <group android:id="@id/group_two">
+        <item android:id="@id/menu_setting" android:visible="false" android:title="@string/menu_settings" android:showAsAction="never" />
+    </group>
+</menu>

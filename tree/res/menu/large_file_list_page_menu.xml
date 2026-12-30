@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@id/menu_cancel" android:visible="false" android:title="@string/cancel" app:showAsAction="always" />
+    <item android:id="@id/menu_large_file_size" android:title="@string/tmbody_find_files_larger_than" android:showAsAction="never" />
+</menu>

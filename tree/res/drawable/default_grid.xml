@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="50.0dip" android:width="50.0dip" android:viewportWidth="50.0" android:viewportHeight="50.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/$default_grid__0" android:pathData="M29.031,10.869C28.571,10.391 27.652,10 26.988,10H15.661C13.639,10 12,11.639 12,13.661V36.339C12,38.361 13.639,40 15.661,40H34.426C36.448,40 38.087,38.361 38.087,36.339V21.365C38.087,20.693 37.734,19.818 37.265,19.329L29.031,10.869Z" />
+    <path android:fillColor="#ff000000" android:pathData="M28.956,19.131L29.03,10.869L36.989,19.055L28.956,19.131Z" android:strokeAlpha="0.351167" android:fillAlpha="0.351167" />
+</vector>

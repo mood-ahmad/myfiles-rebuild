@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="end|center" android:orientation="horizontal" android:background="@color/labs_default_viewer_bg_color" android:layout_width="fill_parent" android:layout_height="@dimen/survey_layout_height"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/survey_like" android:src="@drawable/survey_like" style="@style/SurveyBtn" />
+    <ImageView android:id="@id/survey_dislike" android:src="@drawable/survey_dislike" style="@style/SurveyBtn" />
+    <ImageView android:id="@id/survey_close" android:src="@drawable/survey_close" style="@style/SurveyBtn" />
+</LinearLayout>

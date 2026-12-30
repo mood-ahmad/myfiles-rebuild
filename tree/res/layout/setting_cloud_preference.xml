@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/home_list_item_container" android:background="?android:selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/basic_list_item_one_line_height">
+        <ImageView android:layout_gravity="center" android:id="@id/icon" android:layout_width="@dimen/home_list_item_icon_size" android:layout_height="@dimen/home_list_item_icon_size" android:layout_marginStart="@dimen/settings_list_item_icon_margin_start" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:textSize="@dimen/home_list_item_text_size" android:textColor="@color/settings_preference_main_text_color" android:ellipsize="end" android:id="@id/main_text" android:paddingTop="@dimen/basic_list_item_text_vertical_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/home_list_item_text_margin_start" android:layout_marginEnd="@dimen/home_list_item_text_margin_end" />
+            <TextView android:textSize="@dimen/home_list_item_file_size_text_size" android:textColor="@color/settings_preference_sub_text_color" android:id="@id/sub_text" android:paddingBottom="@dimen/basic_list_item_text_vertical_padding" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" android:textDirection="locale" android:layout_marginStart="@dimen/home_list_item_text_margin_start" android:layout_marginEnd="@dimen/home_list_item_text_margin_end" />
+        </LinearLayout>
+        <androidx.appcompat.widget.SeslProgressBar android:layout_gravity="center_vertical" android:id="@id/progress" android:visibility="gone" android:layout_width="@dimen/home_list_item_progress_width" android:layout_height="@dimen/home_list_item_progress_width" android:layout_marginEnd="@dimen/home_list_item_text_margin_end" style="?android:progressBarStyleLarge" />
+    </LinearLayout>
+    <View android:id="@id/divider" android:layout_width="fill_parent" android:layout_marginStart="@dimen/home_list_divider_margin_start" android:layout_marginEnd="@dimen/basic_list_divider_margin" style="@style/ListDivider" />
+</LinearLayout>

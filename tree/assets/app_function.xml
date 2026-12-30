@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<appfunctions>
+    <version>1</version>
+    <appfunction>
+        <function_id>com.sec.android.app.myfiles.presenter.module.crossapp#FilesFunctions_findFiles</function_id>
+        <schema_category>files</schema_category>
+        <schema_name>findFiles</schema_name>
+        <schema_version>1</schema_version>
+        <enabled_by_default>true</enabled_by_default>
+        <restrict_callers_with_execute_app_functions>false</restrict_callers_with_execute_app_functions>
+        <display_name_string_res>0</display_name_string_res>
+    </appfunction>
+    <appfunction>
+        <function_id>com.sec.android.app.myfiles.presenter.module.crossapp#FilesFunctions_showFile</function_id>
+        <schema_category>files</schema_category>
+        <schema_name>showFile</schema_name>
+        <schema_version>1</schema_version>
+        <enabled_by_default>true</enabled_by_default>
+        <restrict_callers_with_execute_app_functions>false</restrict_callers_with_execute_app_functions>
+        <display_name_string_res>0</display_name_string_res>
+    </appfunction>
+    <appfunction>
+        <function_id>com.sec.android.app.myfiles.presenter.module.crossapp#FilesFunctions_getFileContentUris</function_id>
+        <schema_category>files</schema_category>
+        <schema_name>getFileContentUris</schema_name>
+        <schema_version>1</schema_version>
+        <enabled_by_default>true</enabled_by_default>
+        <restrict_callers_with_execute_app_functions>false</restrict_callers_with_execute_app_functions>
+        <display_name_string_res>0</display_name_string_res>
+    </appfunction>
+</appfunctions>

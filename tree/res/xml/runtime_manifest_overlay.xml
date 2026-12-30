@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<runtime-manifest
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <policy android:icon="@mipmap/ic_launcher_my_files" minValue="80500" type="ONEUI" />
+        <policy android:icon="@mipmap/ic_launcher_my_files_oneui80" maxValue="80000" type="ONEUI" />
+    </application>
+</runtime-manifest>

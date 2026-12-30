@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/margin_view" style="@style/BlankSubHeader" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/basic_sub_header_divider_height">
+        <TextView android:textColor="@color/storage_analysis_group_header_title_text" android:ellipsize="middle" android:id="@id/header_main_text" android:background="@android:color/transparent" android:focusable="true" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:paddingEnd="@dimen/manage_storage_list_group_header_main_text_padding_end" android:accessibilityHeading="true" style="@style/SubHeader_GroupingCase" />
+        <LinearLayout android:focusable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/manage_storage_list_group_header_sub_text_margin_end">
+            <TextView android:textColor="@color/storage_analysis_group_header_title_text" android:id="@id/header_sub_text_checked" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="0.0dip" style="@style/SubHeader_GroupingCase" />
+            <TextView android:textColor="@color/storage_analysis_group_header_title_text" android:id="@id/header_sub_text_total" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="0.0dip" style="@style/SubHeader_GroupingCase" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

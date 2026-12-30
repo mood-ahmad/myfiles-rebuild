@@ -1,0 +1,15 @@
+.class public final Lu/b;
+.super Lu/g;
+.source "SourceFile"
+
+
+# instance fields
+.field public m:Z
+
+.field public n:[I
+
+.field public o:I
+
+.field public p:I
+
+.field public q:Ljava/lang/String;

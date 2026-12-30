@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="81.0dip" android:width="81.0dip" android:viewportWidth="81.0" android:viewportHeight="81.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <group>
+        <clip-path android:pathData="M0,0h81v81h-81z" />
+        <path android:fillColor="#fff3b300" android:pathData="M0,8C0,3.582 3.582,0 8,0L24.324,0C27.215,0 30.005,1.068 32.158,3C34.31,4.932 37.099,6 39.991,6H69C75.627,6 81,11.373 81,18V53H0L0,8Z" android:fillType="evenOdd" />
+        <path android:fillColor="#ffd8d8d8" android:pathData="M0,25H81V73C81,77.418 77.418,81 73,81H8C3.582,81 0,77.418 0,73V25Z" />
+        <path android:fillColor="@drawable/$grid_folder__0" android:pathData="M0,25H81V73C81,77.418 77.418,81 73,81H8C3.582,81 0,77.418 0,73V25Z" />
+        <path android:fillColor="#ffffffff" android:pathData="M7,18C7,16.343 8.343,15 10,15H71C72.657,15 74,16.343 74,18V25H7V18Z" android:strokeAlpha="0.65" android:fillAlpha="0.65" />
+    </group>
+</vector>

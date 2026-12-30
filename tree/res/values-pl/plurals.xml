@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d pamięci podręcznej aplikacji (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d pamięć podręczna aplikacji (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d pamięci podręczne aplikacji (%2$s)</item>
+        <item quantity="many">%1$d pamięci podręcznych aplikacji (%2$s)</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Zarchiwizować %d aplikacji?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Zarchiwizować %d aplikację?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Zarchiwizować %d aplikacje?</item>
+        <item quantity="many">Zarchiwizować %d aplikacji?</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Nie możesz wykonać więcej niż %d operacji na plikach jednocześnie.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nie możesz wykonać więcej niż %d operacji na plikach jednocześnie.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nie możesz wykonać więcej niż %d operacji na plikach jednocześnie.</item>
+        <item quantity="many">Nie możesz wykonać więcej niż %d operacji na plikach jednocześnie.</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Nie można wybrać więcej niż %d elementu.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nie można wybrać więcej niż %d elementu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nie można wybrać więcej niż %d elementów.</item>
+        <item quantity="many">Nie można wybrać więcej niż %d elementów.</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Do ulubionych można dodać maksymalnie %d pliku lub katalogu.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Do ulubionych można dodać maksymalnie %d plik lub katalog.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Do ulubionych można dodać maksymalnie %d pliki lub katalogi.</item>
+        <item quantity="many">Do ulubionych można dodać maksymalnie %d plików lub katalogów.</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Nie można przenieść %d pliku do Kosza</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nie można przenieść %d pliku do Kosza</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nie można przenieść %d plików do Kosza</item>
+        <item quantity="many">Nie można przenieść %d plików do Kosza</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Nie można przenieść %d katalogu do Kosza</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nie można przenieść %d katalogu do Kosza</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nie można przenieść %d katalogów do Kosza</item>
+        <item quantity="many">Nie można przenieść %d katalogów do Kosza</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Nie można przenieść %d elementu do Kosza</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nie można przenieść %d elementu do Kosza</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nie można przenieść %d elementów do Kosza</item>
+        <item quantity="many">Nie można przenieść %d elementów do Kosza</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d pliku audio</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d plik audio</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d pliki audio</item>
+        <item quantity="many">%d plików audio</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d skompresowanego pliku</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skompresowany plik</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d skompresowane pliki</item>
+        <item quantity="many">%d skompresowanych plików</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumentu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dokument</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dokumenty</item>
+        <item quantity="many">%d dokumentów</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d obrazu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d obraz</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d obrazy</item>
+        <item quantity="many">%d obrazów</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d pliku instalacyjnego</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d plik instalacyjny</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d pliki instalacyjne</item>
+        <item quantity="many">%d plików instalacyjnych</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d wideo</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d wideo</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d wideo</item>
+        <item quantity="many">%d wideo</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Wyczyścić pamięć podręczną dla %d aplikacji?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Wyczyścić pamięć podręczną dla %d aplikacji?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Wyczyścić pamięć podręczną dla %d aplikacji?</item>
+        <item quantity="many">Wyczyścić pamięć podręczną dla %d aplikacji?</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d wybranych plików zostanie usuniętych, ponieważ są w chmurze lub na urządzeniu pamięci USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d wybrany plik zostanie usunięty, ponieważ jest w chmurze lub na urządzeniu pamięci USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d wybrane pliki zostaną usunięte, ponieważ są w chmurze lub na urządzeniu pamięci USB.</item>
+        <item quantity="many">%d wybranych plików zostanie usuniętych, ponieważ są w chmurze lub na urządzeniu pamięci USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d wybranych katalogów zostanie usuniętych, ponieważ są w chmurze lub na urządzeniu pamięci USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d wybrany katalog zostanie usunięty, ponieważ jest w chmurze lub na urządzeniu pamięci USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d wybrane katalogi zostaną usunięte, ponieważ są w chmurze lub na urządzeniu pamięci USB.</item>
+        <item quantity="many">%d wybranych katalogów zostanie usuniętych, ponieważ są w chmurze lub na urządzeniu pamięci USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d wybranych elementów zostanie usuniętych, ponieważ są w chmurze lub na urządzeniu pamięci USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d wybrany element zostanie usunięty, ponieważ jest w chmurze lub na urządzeniu pamięci USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d wybrane elementy zostaną usunięte, ponieważ są w chmurze lub na urządzeniu pamięci USB.</item>
+        <item quantity="many">%d wybranych elementów zostanie usuniętych, ponieważ są w chmurze lub na urządzeniu pamięci USB.</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Usunąć %d elementu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Usunąć %d element?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Usunąć %d elementy?</item>
+        <item quantity="many">Usunąć %d elementów?</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d duplikatu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d duplikat (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d duplikaty (%2$s)</item>
+        <item quantity="many">%1$d duplikatów (%2$s)</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Przewiń do przodu o %d sekundy</item>
+        <item quantity="one">Przewiń do przodu o %d sekundę</item>
+        <item quantity="few">Przewiń do przodu o %d sekundy</item>
+        <item quantity="many">Przewiń do przodu o %d sekund</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Przewiń do tyłu o %d sekundy</item>
+        <item quantity="one">Przewiń do tyłu o %d sekundę</item>
+        <item quantity="few">Przewiń do tyłu o %d sekundy</item>
+        <item quantity="many">Przewiń do tyłu o %d sekund</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d elementu zostanie przeniesione do Kosza w Dysku Google. Elementy w Koszu są usuwane po 30 dniach.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element zostanie przeniesiony do Kosza w Dysku Google. Elementy w Koszu są usuwane po 30 dniach.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elementy zostaną przeniesione do Kosza w Dysku Google. Elementy w Koszu są usuwane po 30 dniach.</item>
+        <item quantity="many">%d elementów zostanie przeniesionych do Kosza w Dysku Google. Elementy w Koszu są usuwane po 30 dniach.</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Pamięć wewnętrzna jest pełna. Usunąć trwale %d pliku?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pamięć wewnętrzna jest pełna. Usunąć trwale %d plik?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pamięć wewnętrzna jest pełna. Usunąć trwale %d pliki?</item>
+        <item quantity="many">Pamięć wewnętrzna jest pełna. Usunąć trwale %d plików?</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Pamięć wewnętrzna jest pełna. Usunąć trwale %d katalogu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pamięć wewnętrzna jest pełna. Usunąć trwale %d katalog?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pamięć wewnętrzna jest pełna. Usunąć trwale %d katalogi?</item>
+        <item quantity="many">Pamięć wewnętrzna jest pełna. Usunąć trwale %d katalogów?</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Pamięć wewnętrzna jest pełna. Usunąć trwale %d elementu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pamięć wewnętrzna jest pełna. Usunąć trwale %d element?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pamięć wewnętrzna jest pełna. Usunąć trwale %d elementy?</item>
+        <item quantity="many">Pamięć wewnętrzna jest pełna. Usunąć trwale %d elementów?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d pliku?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d plik?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d pliki?</item>
+        <item quantity="many">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d plików?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d katalogu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d katalog?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d katalogi?</item>
+        <item quantity="many">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d katalogów?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d elementu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d element?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pamięć wewnętrzna i karta pamięci jest pełna. Usunąć trwale %d elementy?</item>
+        <item quantity="many">Wewnętrzna karta pamięci jest pełna. Usunąć trwale %d elementów?</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d dużego pliku (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d duży plik (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d duże pliki (%2$s)</item>
+        <item quantity="many">%1$d dużych plików (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d aplikacji (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d aplikacja (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d aplikacje (%2$s)</item>
+        <item quantity="many">%1$d aplikacji (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d pliku audio (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d plik audio (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d pliki audio (%2$s)</item>
+        <item quantity="many">%1$d plików audio (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d elementów (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d elementy (%2$s)</item>
+        <item quantity="many">%1$d elementów (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d skompresowanego pliku (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skompresowany plik (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d skompresowane pliki (%2$s)</item>
+        <item quantity="many">%1$d skompresowanych plików (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumentu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dokument (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d dokumenty (%2$s)</item>
+        <item quantity="many">%1$d dokumentów (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d obrazu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d obraz (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d obrazy (%2$s)</item>
+        <item quantity="many">%1$d obrazów (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d pliku instalacyjnego (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d plik instalacyjny (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d pliki instalacyjne (%2$s)</item>
+        <item quantity="many">%1$d plików instalacyjnych (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d wideo(%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d wideo(%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d wideo(%2$s)</item>
+        <item quantity="many">%1$d wideo(%2$s)</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Nie można otworzyć więcej niż %d okien aplikacji.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nie można otworzyć więcej niż %d okna aplikacji.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nie można otworzyć więcej niż %d okien aplikacji.</item>
+        <item quantity="many">Nie można otworzyć więcej niż %d okien aplikacji.</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Przenieść 1 katalog i %d pliku do Kosza?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Przenieść 1 katalog i %d plik do Kosza?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Przenieść 1 katalog i %d pliki do Kosza?</item>
+        <item quantity="many">Przenieść 1 katalog i %d plików do Kosza?</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Przenieść %d plików do Kosza?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Przenieść %d plik do Kosza?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Przenieść %d pliki do Kosza?</item>
+        <item quantity="many">Przenieść %d plików do Kosza?</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Przenieść %d folderów do Kosza?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Przenieść %d folder do Kosza?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Przenieść %d foldery do Kosza?</item>
+        <item quantity="many">Przenieść %d folderów do Kosza?</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Przenieść %d katalogu i 1 plik do Kosza?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Przenieść %d katalog i 1 plik do Kosza?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Przenieść %d katalogi i 1 plik do Kosza?</item>
+        <item quantity="many">Przenieść %d katalogów i 1 plik do Kosza?</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d nowego powiadomienia</item>
+        <item quantity="one">%d nowe powiadomienie</item>
+        <item quantity="few">%d nowe powiadomienia</item>
+        <item quantity="many">%d nowych powiadomień</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">Skompresowano %d elementów</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Skompresowano %d element</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Skompresowano %d elementy</item>
+        <item quantity="many">Skompresowano %d elementów</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">Skopiowano %1$d elementów do %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Skopiowano %1$d element do %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Skopiowano %1$d elementy do %2$s</item>
+        <item quantity="many">Skopiowano %1$d elementów do %2$s</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d dnia temu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dzień temu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dni temu</item>
+        <item quantity="many">%d dni temu</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">Usunięto %d elementów</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Usunięto %d element</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Usunięto %d elementy</item>
+        <item quantity="many">Usunięto %d elementów</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Nie można udostępnić katalogów. Katalogi są puste.</item>
+        <item quantity="one">Nie można udostępnić katalogu. Katalog jest pusty.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">Wyodrębniono %d elementów</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Wyodrębniono %d element</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Wyodrębniono %d elementy</item>
+        <item quantity="many">Wyodrębniono %d elementów</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">Dodano %d pliku do ulubionych.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dodano %d plik do ulubionych.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Dodano %d pliki do ulubionych.</item>
+        <item quantity="many">Dodano %d plików do ulubionych.</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">Z ulubionych usunięto %d plików.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Z ulubionych usunięto %d plik.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Z ulubionych usunięto %d pliku.</item>
+        <item quantity="many">Z ulubionych usunięto %d pliki.</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">Dodano %d katalogu do ulubionych.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dodano %d katalog do ulubionych.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Dodano %d katalogi do ulubionych.</item>
+        <item quantity="many">Dodano %d katalogów do ulubionych.</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">Z ulubionych usunięto %d katalogów.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Z ulubionych usunięto %d katalog.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Z ulubionych usunięto %d katalogu.</item>
+        <item quantity="many">Z ulubionych usunięto %d katalogi.</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d serwera FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d serwer FTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d serwery FTP</item>
+        <item quantity="many">%d serwerów FTP</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d godziny temu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d godzinę temu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d godziny temu</item>
+        <item quantity="many">%d godzin temu</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">Elementów: %d</item>
+        <item quantity="one">Elem.: 1</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">Elementów: %d</item>
+        <item quantity="one">Elementów: %d</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">Dodano %d elementu do ulubionych.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dodano %d element do ulubionych.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Dodano %d elementy do ulubionych.</item>
+        <item quantity="many">Dodano %d elementów do ulubionych.</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">Z ulubionych usunięto %d elementu.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Z ulubionych usunięto %d element.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Z ulubionych usunięto %d elementy.</item>
+        <item quantity="many">Z ulubionych usunięto %d elementów.</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">Przeniesiono %1$d elementów do %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Przeniesiono %1$d element do %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Przeniesiono %1$d elementy do %2$s</item>
+        <item quantity="many">Przeniesiono %1$d elementów do %2$s</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d elementów zostało przeniesionych do kosza</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element został przeniesiony do kosza</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elementy zostały przeniesione do kosza</item>
+        <item quantity="many">%d elementów zostało przeniesionych do kosza</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">Wybranych: %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Wybranych: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Wybranych: %d</item>
+        <item quantity="many">Wybranych: %d</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d serwera SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d serwer SFTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d serwery SFTP</item>
+        <item quantity="many">%d serwerów SFTP</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d dysku SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dysk SMB</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dyski SMB</item>
+        <item quantity="many">%d dysków SMB</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d tygodnia temu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tydzień temu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d tygodnie temu</item>
+        <item quantity="many">%d tygodni temu</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Ostatnio dodano %d nowego pliku</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ostatnio dodano %d nowy plik</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ostatnio dodano %d nowe pliki</item>
+        <item quantity="many">Ostatnio dodano %d nowych plików</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">Dostępne %d urządzenia</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dostępne %d urządzenie</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Dostępne %d urządzenia</item>
+        <item quantity="many">Dostępnych %d urządzeń</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d pliku w użyciu (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d plik w użyciu (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d pliki w użyciu (%2$s)</item>
+        <item quantity="many">%1$d plików w użyciu (%2$s)</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Usunąć trwale %d pliku i 1 katalog?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Usunąć trwale %d plik i 1 katalog?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Usunąć trwale %d pliki i 1 katalog?</item>
+        <item quantity="many">Usunąć trwale %d plików i 1 katalog?</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Trwale usunąć %d plików?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Trwale usunąć %d plik?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Trwale usunąć %d pliki?</item>
+        <item quantity="many">Trwale usunąć %d plików?</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Trwale usunąć %d katalogów?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Trwale usunąć %d katalog?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Trwale usunąć %d katalogi?</item>
+        <item quantity="many">Trwale usunąć %d katalogów?</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Usunąć trwale 1 plik i %d katalogu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Usunąć trwale 1 plik i %d katalog?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Usunąć trwale 1 plik i %d katalogi?</item>
+        <item quantity="many">Usunąć trwale 1 plik i %d katalogów?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Trwale usunąć %d cichej kopii zapasowej?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Trwale usunąć %d cichą kopię zapasową?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Trwale usunąć %d ciche kopie zapasowe?</item>
+        <item quantity="many">Trwale usunąć %d cichych kopii zapasowych?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Trwale usunąć %d kopii zapasowej przed edycją?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Trwale usunąć %d kopię zapasową przed edycją?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Trwale usunąć %d kopie zapasowe przed edycją?</item>
+        <item quantity="many">Trwale usunąć %d kopii zapasowych przed edycją?</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d kopii zapasowej przed edycją(%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kopia zapasowa przed edycją(%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d kopie zapasowe przed edycją(%2$s)</item>
+        <item quantity="many">%1$d kopii zapasowych przed edycją(%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d skompresowanego pliku (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skompresowany plik (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d skompresowane pliki (%2$s)</item>
+        <item quantity="many">%1$d skompresowanych plików (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d starego pobranego pliku (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d stary pobrany plik (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d stare pobrane pliki (%2$s)</item>
+        <item quantity="many">%1$d starych pobranych plików (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d starego pliku multimedialnego (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d stary plik multimedialny (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d stare pliki multimedialne (%2$s)</item>
+        <item quantity="many">%1$d starych plików multimedialnych (%2$s)</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Ponów próbę kompresji %1$d elementu w %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ponów próbę kompresji %1$d elementu w %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ponów próbę kompresji %1$d elementów w %2$s</item>
+        <item quantity="many">Ponów próbę kompresji %1$d elementów w %2$s</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Ponów próbę skopiowania %1$d elementu w %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ponów próbę skopiowania %1$d elementu w %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ponów próbę skopiowania %1$d elementów w %2$s</item>
+        <item quantity="many">Ponów próbę skopiowania %1$d elementów w %2$s</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Ponów próbę usunięcia %1$d elementu w %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ponów próbę usunięcia %1$d elementu w %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ponów próbę usunięcia %1$d elementów w %2$s</item>
+        <item quantity="many">Ponów próbę usunięcia %1$d elementów w %2$s</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Ponów próbę przeniesienia %1$d elementu w %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ponów próbę przeniesienia %1$d elementu w %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ponów próbę przeniesienia %1$d elementów w %2$s</item>
+        <item quantity="many">Ponów próbę przeniesienia %1$d elementów w %2$s</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Karta pamięci jest pełna. Usunąć trwale %d pliku?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karta pamięci jest pełna. Usunąć trwale %d plik?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Karta pamięci jest pełna. Usunąć trwale %d pliki?</item>
+        <item quantity="many">Karta pamięci jest pełna. Usunąć trwale %d plików?</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Karta pamięci jest pełna. Usunąć trwale %d katalogu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karta pamięci jest pełna. Usunąć trwale %d katalog?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Karta pamięci jest pełna. Usunąć trwale %d katalogi?</item>
+        <item quantity="many">Karta pamięci jest pełna. Usunąć trwale %d katalogów?</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Karta pamięci jest pełna. Usunąć trwale %d elementu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karta pamięci jest pełna. Usunąć trwale %d element?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Karta pamięci jest pełna. Usunąć trwale %d elementy?</item>
+        <item quantity="many">Karta pamięci jest pełna. Usunąć trwale %d elementów?</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Wyczyść pamięć podręczną %d aplikacji, aby zwolnić miejsce.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Wyczyść pamięć podręczną %d aplikacji, aby zwolnić miejsce.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Wyczyść pamięć podręczną %d aplikacji, aby zwolnić miejsce.</item>
+        <item quantity="many">Wyczyść pamięć podręczną %d aplikacji, aby zwolnić miejsce.</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Usuń %d rozpakowanego pliku skompresowanego, który nie jest już potrzebny.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Usuń %d rozpakowany plik skompresowany, który nie jest Ci już potrzebny.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Usuń %d rozpakowane pliki skompresowane, które nie są już potrzebne.</item>
+        <item quantity="many">Usuń %d rozpakowanych plików skompresowanych, które nie są już potrzebne.</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Usuń %d zainstalowanego pliku instalacyjnego.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Usuń %d zainstalowany plik instalacyjny.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Usuń %d zainstalowane pliki instalacyjne.</item>
+        <item quantity="many">Usuń %d zainstalowanych plików instalacyjnych.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Ten plik zostanie usunięty za %d dnia.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ten plik zostanie usunięty za %d dzień.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ten plik zostanie usunięty za %d dni.</item>
+        <item quantity="many">Ten plik zostanie usunięty za %d dni.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Ten folder zostanie usunięty za %d dnia.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ten folder zostanie usunięty za %d dzień.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ten folder zostanie usunięty za %d dni.</item>
+        <item quantity="many">Ten folder zostanie usunięty za %d dni.</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d plików nieskategoryzowanych (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d plik nieskategoryzowany (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d plików nieskategoryzowanych (%2$s)</item>
+        <item quantity="many">%1$d plików nieskategoryzowanych (%2$s)</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Odinstalować %d aplikacji?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Odinstalować %d aplikację?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Odinstalować %d aplikacje?</item>
+        <item quantity="many">Odinstalować %d aplikacji?</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">Usunięcie za %d dnia</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Usunięcie za %d dzień</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Usunięcie za %d dni</item>
+        <item quantity="many">Usunięcie za %d dni</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d nieużywanej aplikacji (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d nieużywana aplikacja (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d nieużywane aplikacje (%2$s)</item>
+        <item quantity="many">%1$d nieużywanych aplikacji (%2$s)</item>
+    </plurals>
+</resources>

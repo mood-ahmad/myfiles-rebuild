@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/filter_container" android:background="@drawable/indicator_background" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/recent_filter_layout_padding_start"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/recent_type" android:layout_width="@dimen/recent_filter_button_size" android:layout_height="@dimen/recent_filter_button_size" android:src="@drawable/recent_source_filter_icon" android:tint="@color/recent_type_icon_color" android:paddingHorizontal="@dimen/recent_filter_button_padding_horizontal" android:paddingVertical="@dimen/recent_filter_button_padding" />
+    <View android:id="@id/divider" android:background="@color/recent_filter_divider_color" android:layout_width="@dimen/recent_filter_divider_width" android:layout_height="@dimen/recent_filter_divider_height" />
+    <androidx.recyclerview.widget.RecyclerView android:orientation="horizontal" android:id="@id/source_filter" android:fadingEdge="horizontal" android:fadingEdgeLength="@dimen/recent_source_filter_fading_edge_length" android:layout_width="wrap_content" android:layout_height="wrap_content" android:requiresFadingEdge="horizontal" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+</LinearLayout>

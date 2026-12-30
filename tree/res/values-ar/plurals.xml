@@ -1,0 +1,751 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d ذاكرة تخزين مؤقت للتطبيق (%2$s)</item>
+        <item quantity="zero">%1$d ذاكرة تخزين مؤقت للتطبيق (%2$s)</item>
+        <item quantity="one">ذاكرة تخزين مؤقت واحدة للتطبيق (%2$s)</item>
+        <item quantity="two">ذاكرتي تخزين مؤقت للتطبيق (%2$s)</item>
+        <item quantity="few">%1$d ذاكرات تخزين مؤقت للتطبيق (%2$s)</item>
+        <item quantity="many">%1$d ذاكرة تخزين مؤقت للتطبيق (%2$s)</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">هل تريد أرشفة %d تطبيق؟</item>
+        <item quantity="zero">هل تريد أرشفة %d تطبيق؟</item>
+        <item quantity="one">هل تريد أرشفة تطبيق واحد؟</item>
+        <item quantity="two">هل تريد أرشفة تطبيقين؟</item>
+        <item quantity="few">هل تريد أرشفة %d تطبيقات؟</item>
+        <item quantity="many">هل تريد أرشفة %d تطبيقاً؟</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">يتعذر إجراء أكثر من %d عملية ملف مرة واحدة.</item>
+        <item quantity="zero">يتعذر إجراء أكثر من %d عملية ملف مرة واحدة.</item>
+        <item quantity="one">يتعذر إجراء أكثر من عملية ملف واحدة مرة واحدة.</item>
+        <item quantity="two">يتعذر إجراء أكثر من عمليتي ملف مرة واحدة.</item>
+        <item quantity="few">يتعذر إجراء أكثر من %d عمليات ملف مرة واحدة.</item>
+        <item quantity="many">يتعذر إجراء أكثر من %d عملية ملف مرة واحدة.</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">يتعذر تحديد أكثر من %d عنصر.</item>
+        <item quantity="zero">يتعذر تحديد أكثر من %d عنصر.</item>
+        <item quantity="one">يتعذر تحديد أكثر من عنصر واحد.</item>
+        <item quantity="two">يتعذر تحديد أكثر من عنصرين.</item>
+        <item quantity="few">يتعذر تحديد أكثر من %d عناصر.</item>
+        <item quantity="many">يتعذر تحديد أكثر من %d عنصراً.</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">تتعذر إضافة أكثر من %d ملف أو مجلد إلى المفضلة.</item>
+        <item quantity="zero">تتعذر إضافة أكثر من %d ملف أو مجلد إلى المفضلة.</item>
+        <item quantity="one">تتعذر إضافة أكثر من ملف واحد إلى المفضلة.</item>
+        <item quantity="two">تتعذر إضافة أكثر من ملفَين أو مجلدَين إلى المفضلة.</item>
+        <item quantity="few">تتعذر إضافة أكثر من %d ملفات أو مجلدات إلى المفضلة.</item>
+        <item quantity="many">تتعذر إضافة أكثر من %d ملفاً أو مجلداً إلى المفضلة.</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">يتعذر نقل %d ملف إلى سلة المحذوفات</item>
+        <item quantity="zero">يتعذر نقل %d ملف إلى سلة المحذوفات</item>
+        <item quantity="one">يتعذر نقل ملف واحد إلى سلة المحذوفات</item>
+        <item quantity="two">يتعذر نقل ملفين إلى سلة المحذوفات</item>
+        <item quantity="few">يتعذر نقل %d ملفات إلى سلة المحذوفات</item>
+        <item quantity="many">يتعذر نقل %d ملفاً إلى سلة المحذوفات</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">يتعذر نقل %d مجلد إلى سلة المحذوفات</item>
+        <item quantity="zero">يتعذر نقل %d مجلد إلى سلة المحذوفات</item>
+        <item quantity="one">يتعذر نقل مجلد واحد إلى سلة المحذوفات</item>
+        <item quantity="two">يتعذر نقل مجلدين إلى سلة المحذوفات</item>
+        <item quantity="few">يتعذر نقل %d مجلدات إلى سلة المحذوفات</item>
+        <item quantity="many">يتعذر نقل %d مجلداً إلى سلة المحذوفات</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">يتعذر نقل %d عنصر إلى سلة المحذوفات</item>
+        <item quantity="zero">يتعذر نقل %d عنصر إلى سلة المحذوفات</item>
+        <item quantity="one">يتعذر نقل عنصر واحد إلى سلة المحذوفات</item>
+        <item quantity="two">يتعذر نقل عنصرين إلى سلة المحذوفات</item>
+        <item quantity="few">يتعذر نقل %d عناصر إلى سلة المحذوفات</item>
+        <item quantity="many">يتعذر نقل %d عنصراً إلى سلة المحذوفات</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d ملف صوت</item>
+        <item quantity="zero">%d ملف صوت</item>
+        <item quantity="one">ملف صوت واحد</item>
+        <item quantity="two">ملفا صوت</item>
+        <item quantity="few">%d ملفات صوت</item>
+        <item quantity="many">%d ملف صوت</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d ملف مضغوط</item>
+        <item quantity="zero">%d ملف مضغوط</item>
+        <item quantity="one">ملف مضغوط واحد</item>
+        <item quantity="two">ملفان مضغوطان</item>
+        <item quantity="few">%d ملفات مضغوطة</item>
+        <item quantity="many">%d ملفاً مضغوطاً</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d مستند</item>
+        <item quantity="zero">%d مستند</item>
+        <item quantity="one">مستند واحد</item>
+        <item quantity="two">مستندان</item>
+        <item quantity="few">%d مستندات</item>
+        <item quantity="many">%d مستنداً</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d صورة</item>
+        <item quantity="zero">%d صورة</item>
+        <item quantity="one">صورة واحدة</item>
+        <item quantity="two">صورتان</item>
+        <item quantity="few">%d صور</item>
+        <item quantity="many">%d صورةً</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d ملف تثبيت</item>
+        <item quantity="zero">%d ملف تثبيت</item>
+        <item quantity="one">ملف تثبيت واحد</item>
+        <item quantity="two">ملفان تثبيت</item>
+        <item quantity="few">%d ملفات تثبيت</item>
+        <item quantity="many">%d ملف تثبيت</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d مقطع فيديو</item>
+        <item quantity="zero">%d مقطع فيديو</item>
+        <item quantity="one">مقطع فيديو واحد</item>
+        <item quantity="two">مقطعي فيديو</item>
+        <item quantity="few">%d مقاطع فيديو</item>
+        <item quantity="many">%d مقطع فيديو</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">هل تريد مسح ذاكرة التخزين المؤقت‬ لـ %d تطبيق؟</item>
+        <item quantity="zero">هل تريد مسح ذاكرة التخزين المؤقت‬ لـ %d تطبيق؟</item>
+        <item quantity="one">هل تريد مسح ذاكرة التخزين المؤقت‬ لتطبيق واحد؟</item>
+        <item quantity="two">هل تريد مسح ذاكرة التخزين المؤقت‬ لتطبيقين؟</item>
+        <item quantity="few">هل تريد مسح ذاكرة التخزين المؤقت‬ لـ %d تطبيقات؟</item>
+        <item quantity="many">هل تريد مسح ذاكرة التخزين المؤقت‬ لـ %d تطبيقاً؟</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">سيتم حذف %d ملف محدد لأنها موجودة على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="zero">سيتم حذف %d ملف محدد لأنه موجود على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="one">سيتم حذف ملف واحد محدد لأنه موجود على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="two">سيتم حذف ملفَين محددَين لأنهما موجودان على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="few">سيتم حذف %d ملفات محددة لأنها موجودة على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="many">سيتم حذف %d ملفاً محدداً لأنها موجودة على السحابة أو على جهاز تخزين USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">سيتم حذف %d مجلد محدد لأنها موجودة على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="zero">سيتم حذف %d مجلد محدد لأنه موجود على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="one">سيتم حذف مجلد واحد محدد لأنه موجود على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="two">سيتم حذف مجلدَين محددَين لأنهما موجودان على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="few">سيتم حذف %d مجلدات محددة لأنها موجودة على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="many">سيتم حذف %d مجلداً محدداً لأنها موجودة على السحابة أو على جهاز تخزين USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">سيتم حذف %d عنصر محدد لأنها موجودة على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="zero">سيتم حذف %d عنصر محدد لأنه موجود على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="one">سيتم حذف عنصر واحد محدد لأنه موجود على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="two">سيتم حذف عنصرَين محددَين لأنهما موجودان على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="few">سيتم حذف %d عناصر محددة لأنها موجودة على السحابة أو على جهاز تخزين USB.</item>
+        <item quantity="many">سيتم حذف %d عنصراً محدداً لأنها موجودة على السحابة أو على جهاز تخزين USB.</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">هل تريد حذف %d عنصر؟</item>
+        <item quantity="zero">هل تريد حذف %d عنصر؟</item>
+        <item quantity="one">هل تريد حذف عنصر واحد؟</item>
+        <item quantity="two">هل تريد حذف عنصرين؟</item>
+        <item quantity="few">هل تريد حذف %d عناصر؟</item>
+        <item quantity="many">هل تريد حذف %d عنصراً؟</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d ملف مكرر (%2$s)</item>
+        <item quantity="zero">%1$d ملف مكرر (%2$s)</item>
+        <item quantity="one">ملف مكرر واحد (%2$s)</item>
+        <item quantity="two">ملفان مكرران (%2$s)</item>
+        <item quantity="few">%1$d ملفات مكررة (%2$s)</item>
+        <item quantity="many">%1$d ملفاً مكرراً (%2$s)</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">تقديم سريع للفيديو بمقدار %d ثانية</item>
+        <item quantity="zero">تقديم سريع للفيديو بمقدار %d ثانية</item>
+        <item quantity="one">تقديم سريع للفيديو بمقدار ثانية واحدة (%d)</item>
+        <item quantity="two">تقديم سريع للفيديو بمقدار ثانيتَين (%d)</item>
+        <item quantity="few">تقديم سريع للفيديو بمقدار %d ثوانٍ</item>
+        <item quantity="many">تقديم سريع للفيديو بمقدار %d ثانية</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">ترجيع الفيديو بمقدار %d ثانية</item>
+        <item quantity="zero">ترجيع الفيديو بمقدار %d ثانية</item>
+        <item quantity="one">ترجيع الفيديو بمقدار ثانية واحدة (%d)</item>
+        <item quantity="two">ترجيع الفيديو بمقدار ثانيتَين (%d)</item>
+        <item quantity="few">ترجيع الفيديو بمقدار %d ثوانٍ</item>
+        <item quantity="many">ترجيع الفيديو بمقدار %d ثانية</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">سيتم نقل %d عنصر إلى سلة المحذوفات في Google Drive. يتم حذف العناصر الموجودة في سلة المحذوفات بعد ٣٠ يوماً.</item>
+        <item quantity="zero">سيتم نقل %d عنصر إلى سلة المحذوفات في Google Drive. يتم حذف العناصر الموجودة في سلة المحذوفات بعد ٣٠ يوماً.</item>
+        <item quantity="one">سيتم نقل عنصر واحد إلى سلة المحذوفات في Google Drive. يتم حذف العناصر الموجودة في سلة المحذوفات بعد ٣٠ يوماً.</item>
+        <item quantity="two">سيتم نقل عنصرين إلى سلة المحذوفات في Google Drive. يتم حذف العناصر الموجودة في سلة المحذوفات بعد ٣٠ يوماً.</item>
+        <item quantity="few">سيتم نقل %d عناصر إلى سلة المحذوفات في Google Drive. يتم حذف العناصر الموجودة في سلة المحذوفات بعد ٣٠ يوماً.</item>
+        <item quantity="many">سيتم نقل %d عنصراً إلى سلة المحذوفات في Google Drive. يتم حذف العناصر الموجودة في سلة المحذوفات بعد ٣٠ يوماً.</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d ملف نهائياً؟</item>
+        <item quantity="zero">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d ملف نهائياً؟</item>
+        <item quantity="one">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف ملف واحد نهائياً؟</item>
+        <item quantity="two">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف ملفين نهائياً؟</item>
+        <item quantity="few">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d ملفات نهائياً؟</item>
+        <item quantity="many">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d ملفاً نهائياً؟</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d مجلد نهائياً؟</item>
+        <item quantity="zero">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d مجلد نهائياً؟</item>
+        <item quantity="one">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف مجلد واحد نهائياً؟</item>
+        <item quantity="two">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف مجلدين نهائياً؟</item>
+        <item quantity="few">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d مجلدات نهائياً؟</item>
+        <item quantity="many">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d مجلداً نهائياً؟</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d عنصر نهائياً؟</item>
+        <item quantity="zero">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d عنصر نهائياً؟</item>
+        <item quantity="one">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف عنصر واحد نهائياً؟</item>
+        <item quantity="two">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف عنصرين نهائياً؟</item>
+        <item quantity="few">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d عناصر نهائياً؟</item>
+        <item quantity="many">مكان التخزين الداخلي لديك ممتلئ. هل تريد حذف %d عنصراً نهائياً؟</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d ملف نهائياً؟</item>
+        <item quantity="zero">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d ملف نهائياً؟</item>
+        <item quantity="one">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف ملف واحد نهائياً؟</item>
+        <item quantity="two">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف ملفين نهائياً؟</item>
+        <item quantity="few">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d ملفات نهائياً؟</item>
+        <item quantity="many">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d ملفاً نهائياً؟</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d مجلد نهائياً؟</item>
+        <item quantity="zero">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d مجلد نهائياً؟</item>
+        <item quantity="one">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف مجلد واحد نهائياً؟</item>
+        <item quantity="two">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف مجلدين نهائياً؟</item>
+        <item quantity="few">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d مجلدات نهائياً؟</item>
+        <item quantity="many">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d مجلداً نهائياً؟</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d عنصر نهائياً؟</item>
+        <item quantity="zero">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d عنصر نهائياً؟</item>
+        <item quantity="one">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف عنصر واحد نهائياً؟</item>
+        <item quantity="two">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف عنصرين نهائياً؟</item>
+        <item quantity="few">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d عناصر نهائياً؟</item>
+        <item quantity="many">مكان التخزين الداخلي وبطاقة SD لديك ممتلئان. هل تريد حذف %d عنصراً نهائياً؟</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d ملف كبير (%2$s)</item>
+        <item quantity="zero">%1$d ملف كبير (%2$s)</item>
+        <item quantity="one">ملف كبير واحد (%2$s)</item>
+        <item quantity="two">ملفين كبيرين (%2$s)</item>
+        <item quantity="few">%1$d ملفات كبيرة (%2$s)</item>
+        <item quantity="many">%1$d ملفاً كبيراً (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d تطبيق (%2$s)</item>
+        <item quantity="zero">%1$d تطبيق (%2$s)</item>
+        <item quantity="one">تطبيق واحد (%2$s)</item>
+        <item quantity="two">تطبيقان (%2$s)</item>
+        <item quantity="few">%1$d تطبيقات (%2$s)</item>
+        <item quantity="many">%1$d تطبيقاً (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d ملف صوتي (%2$s)</item>
+        <item quantity="zero">%1$d ملف صوتي (%2$s)</item>
+        <item quantity="one">ملف صوتي واحد (%2$s)</item>
+        <item quantity="two">ملفان صوتيان (%2$s)</item>
+        <item quantity="few">%1$d ملفات صوتية (%2$s)</item>
+        <item quantity="many">%1$d ملفاً صوتياً (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d عنصراً (%2$s)</item>
+        <item quantity="zero">%1$d عنصر (%2$s)</item>
+        <item quantity="one">عنصر واحد (%2$s)</item>
+        <item quantity="two">عنصران (%2$s)</item>
+        <item quantity="few">%1$d عناصر (%2$s)</item>
+        <item quantity="many">%1$d عنصراً (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d ملف مضغوط (%2$s)</item>
+        <item quantity="zero">%1$d ملف مضغوط‬ (%2$s)</item>
+        <item quantity="one">ملف مضغوط واحد (%2$s)</item>
+        <item quantity="two">ملفان مضغوطان (%2$s)</item>
+        <item quantity="few">%1$d ملفات مضغوطة (%2$s)</item>
+        <item quantity="many">%1$d ملفاً مضغوطاً (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d مستند (%2$s)</item>
+        <item quantity="zero">%1$d مستند (%2$s)</item>
+        <item quantity="one">مستند واحد (%2$s)</item>
+        <item quantity="two">مستندان (%2$s)</item>
+        <item quantity="few">%1$d مستندات (%2$s)</item>
+        <item quantity="many">%1$d مستنداً (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d صورة (%2$s)</item>
+        <item quantity="zero">%1$d صورة (%2$s)</item>
+        <item quantity="one">صورة واحدة (%2$s)</item>
+        <item quantity="two">صورتان (%2$s)</item>
+        <item quantity="few">%1$d صور (%2$s)</item>
+        <item quantity="many">%1$d صورةً (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d ملف تثبيت (%2$s)</item>
+        <item quantity="zero">%1$d ملف تثبيت (%2$s)</item>
+        <item quantity="one">ملف تثبيت واحد (%2$s)</item>
+        <item quantity="two">ملفا تثبيت (%2$s)</item>
+        <item quantity="few">%1$d ملفات تثبيت (%2$s)</item>
+        <item quantity="many">%1$d ملف تثبيت (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d مقطع فيديو (%2$s)</item>
+        <item quantity="zero">%1$d مقطع فيديو (%2$s)</item>
+        <item quantity="one">مقطع فيديو واحد (%2$s)</item>
+        <item quantity="two">مقطعي فيديو (%2$s)</item>
+        <item quantity="few">%1$d مقاطع فيديو (%2$s)</item>
+        <item quantity="many">%1$d مقطع فيديو (%2$s)</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">يتعذر فتح أكثر من %d إطار للتطبيقات.</item>
+        <item quantity="zero">يتعذر فتح أكثر من %d إطار للتطبيقات.</item>
+        <item quantity="one">يتعذر فتح أكثر من إطار واحد للتطبيقات.</item>
+        <item quantity="two">يتعذر فتح أكثر من إطارَين للتطبيقات.</item>
+        <item quantity="few">يتعذر فتح أكثر من %d إطارات للتطبيقات.</item>
+        <item quantity="many">يتعذر فتح أكثر من %d إطاراً للتطبيقات.</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">هل تريد نقل مجلد واحد و%d ملف إلى سلة المحذوفات؟</item>
+        <item quantity="zero">هل تريد نقل مجلد واحد و%d ملف إلى سلة المحذوفات؟</item>
+        <item quantity="one">هل تريد نقل مجلد واحد وملف واحد إلى سلة المحذوفات؟</item>
+        <item quantity="two">هل تريد نقل مجلد واحد وملفين إلى سلة المحذوفات؟</item>
+        <item quantity="few">هل تريد نقل مجلد واحد و%d ملفات إلى سلة المحذوفات؟</item>
+        <item quantity="many">هل تريد نقل مجلد واحد و%d ملفاً إلى سلة المحذوفات؟</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">أتريد نقل %d ملف إلى سلة المحذوفات؟</item>
+        <item quantity="zero">أتريد نقل %d ملف إلى سلة المحذوفات؟</item>
+        <item quantity="one">أتريد نقل ملف واحد إلى سلة المحذوفات؟</item>
+        <item quantity="two">أتريد نقل ملفين إلى سلة المحذوفات؟</item>
+        <item quantity="few">أتريد نقل %d ملفات إلى سلة المحذوفات؟</item>
+        <item quantity="many">أتريد نقل %d صورة إلى سلة المحذوفات؟</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">أتريد نقل %d مجلد إلى سلة المحذوفات؟</item>
+        <item quantity="zero">أتريد نقل %d مجلد إلى سلة المحذوفات؟</item>
+        <item quantity="one">أتريد نقل مجلد واحد إلى سلة المحذوفات؟</item>
+        <item quantity="two">أتريد نقل مجلدين إلى سلة المحذوفات؟</item>
+        <item quantity="few">أتريد نقل %d مجلدات إلى سلة المحذوفات؟</item>
+        <item quantity="many">أتريد نقل %d مجلداً إلى سلة المحذوفات؟</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">هل تريد نقل %d مجلد وملف واحد إلى سلة المحذوفات؟</item>
+        <item quantity="zero">هل تريد نقل %d مجلد وملف واحد إلى سلة المحذوفات؟</item>
+        <item quantity="one">هل تريد نقل مجلد واحد وملف واحد إلى سلة المحذوفات؟</item>
+        <item quantity="two">هل تريد نقل مجلدين وملف واحد إلى سلة المحذوفات؟</item>
+        <item quantity="few">هل تريد نقل %d مجلدات وملف واحد إلى سلة المحذوفات؟</item>
+        <item quantity="many">هل تريد نقل %d مجلداً وملف واحد إلى سلة المحذوفات؟</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d إشعار جديد</item>
+        <item quantity="zero">%d إشعار جديد</item>
+        <item quantity="one">إشعار جديد واحد (%d)</item>
+        <item quantity="two">إشعاران جديدان (%d)</item>
+        <item quantity="few">%d إشعارات جديدة</item>
+        <item quantity="many">%d إشعارًا جديدًا</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">تم ضغط %d عنصر</item>
+        <item quantity="zero">تم ضغط %d عنصر</item>
+        <item quantity="one">تم ضغط عنصر واحد</item>
+        <item quantity="two">تم ضغط عنصرَين</item>
+        <item quantity="few">تم ضغط %d عناصر</item>
+        <item quantity="many">تم ضغط %d عنصراً</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">تم نسخ %1$d عنصر إلى %2$s</item>
+        <item quantity="zero">تم نسخ %1$d عنصر إلى %2$s</item>
+        <item quantity="one">تم نسخ عنصر واحد إلى %2$s</item>
+        <item quantity="two">تم نسخ عنصرَين إلى %2$s</item>
+        <item quantity="few">تم نسخ %1$d عناصر إلى %2$s</item>
+        <item quantity="many">تم نسخ %1$d عنصراً إلى %2$s</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">منذ %d يوم</item>
+        <item quantity="zero">منذ %d يوم</item>
+        <item quantity="one">منذ يوم واحد</item>
+        <item quantity="two">منذ يومين</item>
+        <item quantity="few">منذ %d أيام</item>
+        <item quantity="many">منذ %d يوماً</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">تم حذف %d عنصر</item>
+        <item quantity="zero">تم حذف %d عنصر</item>
+        <item quantity="one">تم حذف عنصر واحد</item>
+        <item quantity="two">تم حذف عنصرَين</item>
+        <item quantity="few">تم حذف %d عناصر</item>
+        <item quantity="many">تم حذف %d عنصراً</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">تتعذر مشاركة المجلدات. المجلدات فارغة.</item>
+        <item quantity="one">تتعذر مشاركة المجلد. المجلد فارغ.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">تم استخراج %d عنصر</item>
+        <item quantity="zero">تم استخراج %d عنصر</item>
+        <item quantity="one">تم استخراج عنصر واحد</item>
+        <item quantity="two">تم استخراج عنصرَين</item>
+        <item quantity="few">تم استخراج %d عناصر</item>
+        <item quantity="many">تم استخراج %d عنصراً</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">تمت إضافة %d ملف إلى المفضلة.</item>
+        <item quantity="zero">تمت إضافة %d ملف إلى المفضلة.</item>
+        <item quantity="one">تمت إضافة ملف واحد إلى المفضلة.</item>
+        <item quantity="two">تمت إضافة ملفَين إلى المفضلة.</item>
+        <item quantity="few">تمت إضافة %d ملفات إلى المفضلة.</item>
+        <item quantity="many">تمت إضافة %d ملفاً إلى المفضلة.</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">تمت إزالة %d ملف من المفضلة.</item>
+        <item quantity="zero">تمت إزالة %d ملف من المفضلة.</item>
+        <item quantity="one">تمت إزالة ملف واحد من المفضلة.</item>
+        <item quantity="two">تمت إزالة ملفين من المفضلة.</item>
+        <item quantity="few">تمت إزالة %d ملفات من المفضلة.</item>
+        <item quantity="many">تمت إزالة %d ملفاً من المفضلة.</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">تمت إضافة %d مجلد إلى المفضلة.</item>
+        <item quantity="zero">تمت إضافة %d مجلد إلى المفضلة.</item>
+        <item quantity="one">تمت إضافة مجلد واحد إلى المفضلة.</item>
+        <item quantity="two">تمت إضافة مجلدَين إلى المفضلة.</item>
+        <item quantity="few">تمت إضافة %d مجلدات إلى المفضلة.</item>
+        <item quantity="many">تمت إضافة %d مجلداً إلى المفضلة.</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">تمت إزالة %d مجلد من المفضلة.</item>
+        <item quantity="zero">تمت إزالة %d مجلد من المفضلة.</item>
+        <item quantity="one">تمت إزالة مجلد واحد من المفضلة.</item>
+        <item quantity="two">تمت إزالة مجلدين من المفضلة.</item>
+        <item quantity="few">تمت إزالة %d مجلدات من المفضلة.</item>
+        <item quantity="many">تمت إزالة %d مجلداً من المفضلة.</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d خادم FTP</item>
+        <item quantity="zero">%d خادم FTP</item>
+        <item quantity="one">خادم FTP واحد</item>
+        <item quantity="two">خادمان FTP</item>
+        <item quantity="few">%d خوادم FTP</item>
+        <item quantity="many">%d خادم FTP</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">منذ %d ساعة</item>
+        <item quantity="zero">منذ %d ساعة</item>
+        <item quantity="one">منذ ساعة واحدة</item>
+        <item quantity="two">منذ ساعتين</item>
+        <item quantity="few">منذ %d ساعات</item>
+        <item quantity="many">منذ %d ساعةً</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d من العناصر</item>
+        <item quantity="one">عنصر واحد</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d من العناصر</item>
+        <item quantity="one">%d عنصر</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">تمت إضافة %d عنصر إلى المفضلة.</item>
+        <item quantity="zero">تمت إضافة %d عنصر إلى المفضلة.</item>
+        <item quantity="one">تمت إضافة عنصر واحد إلى المفضلة.</item>
+        <item quantity="two">تمت إضافة عنصرَين إلى المفضلة.</item>
+        <item quantity="few">تمت إضافة %d عناصر إلى المفضلة.</item>
+        <item quantity="many">تمت إضافة %d عنصراً إلى المفضلة.</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">تمت إزالة %d عنصر من المفضلة.</item>
+        <item quantity="zero">تمت إزالة %d عنصر من المفضلة.</item>
+        <item quantity="one">تمت إزالة عنصر واحد من المفضلة.</item>
+        <item quantity="two">تمت إزالة عنصرين من المفضلة.</item>
+        <item quantity="few">تمت إزالة %d عناصر من المفضلة.</item>
+        <item quantity="many">تمت إزالة %d عنصراً من المفضلة.</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">تم نقل %1$d عنصر إلى %2$s</item>
+        <item quantity="zero">تم نقل %1$d عنصر إلى %2$s</item>
+        <item quantity="one">تم نقل عنصر واحد إلى %2$s</item>
+        <item quantity="two">تم نقل عنصرَين إلى %2$s</item>
+        <item quantity="few">تم نقل %1$d عناصر إلى %2$s</item>
+        <item quantity="many">تم نقل %1$d عنصراً إلى %2$s</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">تم نقل %d عنصر إلى سلة المحذوفات</item>
+        <item quantity="zero">تم نقل %d عنصر إلى سلة المحذوفات</item>
+        <item quantity="one">تم نقل عنصر واحد إلى سلة المحذوفات</item>
+        <item quantity="two">تم نقل عنصرَين إلى سلة المحذوفات</item>
+        <item quantity="few">تم نقل %d عناصر إلى سلة المحذوفات</item>
+        <item quantity="many">تم نقل %d عنصراً إلى سلة المحذوفات</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">تم تحديد %d</item>
+        <item quantity="zero">تم تحديد %d</item>
+        <item quantity="one">تم تحديد %d</item>
+        <item quantity="two">تم تحديد %d</item>
+        <item quantity="few">تم تحديد %d</item>
+        <item quantity="many">تم تحديد %d</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d خادم SFTP</item>
+        <item quantity="zero">%d خادم SFTP</item>
+        <item quantity="one">خادم SFTP واحد</item>
+        <item quantity="two">خادمان SFTP</item>
+        <item quantity="few">%d خوادم SFTP</item>
+        <item quantity="many">%d خادم SFTP</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d محرك أقراص SMB</item>
+        <item quantity="zero">%dمحرك أقراص SMB</item>
+        <item quantity="one">محرك أقراص SMB واحد</item>
+        <item quantity="two">محركا أقراص SMB</item>
+        <item quantity="few">%d محركات أقراص SMB</item>
+        <item quantity="many">%d محرك أقراص SMB</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">منذ %d أسبوع</item>
+        <item quantity="zero">منذ %d أسبوع</item>
+        <item quantity="one">منذ أسبوع واحد</item>
+        <item quantity="two">منذ أسبوعين</item>
+        <item quantity="few">منذ %d أسابيع</item>
+        <item quantity="many">منذ %d أسبوعاً</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">تمت إضافة %d ملف جديد مؤخراً</item>
+        <item quantity="zero">تمت إضافة %d ملف جديد مؤخراً</item>
+        <item quantity="one">تمت إضافة ملف واحد جديد مؤخراً</item>
+        <item quantity="two">تمت إضافة ملفين جديدين مؤخراً</item>
+        <item quantity="few">تمت إضافة %d ملفات جديدة مؤخراً</item>
+        <item quantity="many">تمت إضافة %d ملفاً جديداً مؤخراً</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">متوفر %d جهاز</item>
+        <item quantity="zero">متوفر %d جهاز</item>
+        <item quantity="one">متوفر جهاز واحد</item>
+        <item quantity="two">متوفر جهازان</item>
+        <item quantity="few">متوفر %d أجهزة</item>
+        <item quantity="many">متوفر %d جهازاً</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d ملف معلق (%2$s)</item>
+        <item quantity="zero">%1$d ملف معلق (%2$s)</item>
+        <item quantity="one">ملف واحد معلق (%2$s)</item>
+        <item quantity="two">ملفان معلقان (%2$s)</item>
+        <item quantity="few">%1$d ملفات معلقة (%2$s)</item>
+        <item quantity="many">%1$d ملفاً معلقاً (%2$s)</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">هل تريد حذف %d ملف ومجلد واحد بشكل نهائي؟</item>
+        <item quantity="zero">هل تريد حذف %d ملف ومجلد واحد بشكل نهائي؟</item>
+        <item quantity="one">هل تريد حذف ملف واحد ومجلد واحد بشكل نهائي؟</item>
+        <item quantity="two">هل تريد حذف ملفين ومجلد واحد بشكل نهائي؟</item>
+        <item quantity="few">هل تريد حذف %d ملفات ومجلد واحد بشكل نهائي؟</item>
+        <item quantity="many">هل تريد حذف %d ملفاً ومجلد واحد بشكل نهائي؟</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">أتريد حذف %d ملف نهائياً؟</item>
+        <item quantity="zero">أتريد حذف %d ملف نهائياً؟</item>
+        <item quantity="one">أتريد حذف ملف واحد نهائياً؟</item>
+        <item quantity="two">أتريد حذف ملفَين نهائياً؟</item>
+        <item quantity="few">أتريد حذف %d ملفات نهائياً؟</item>
+        <item quantity="many">أتريد حذف %d ملفاً نهائياً؟</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">أتريد حذف %d مجلد نهائياً؟</item>
+        <item quantity="zero">أتريد حذف %d مجلد نهائياً؟</item>
+        <item quantity="one">أتريد حذف مجلد واحد نهائياً؟</item>
+        <item quantity="two">أتريد حذف مجلدَين نهائياً؟</item>
+        <item quantity="few">أتريد حذف %d مجلدات نهائياً؟</item>
+        <item quantity="many">أتريد حذف %d مجلداً نهائياً؟</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">هل تريد حذف ملف واحد و%d مجلد بشكل نهائي؟</item>
+        <item quantity="zero">هل تريد حذف ملف واحد و%d مجلد بشكل نهائي؟</item>
+        <item quantity="one">هل تريد حذف ملف واحد ومجلد واحد بشكل نهائي؟</item>
+        <item quantity="two">هل تريد حذف ملف واحد ومجلدين بشكل نهائي؟</item>
+        <item quantity="few">هل تريد حذف ملف واحد و%d مجلدات بشكل نهائي؟</item>
+        <item quantity="many">هل تريد حذف ملف واحد و%d مجلداً بشكل نهائي؟</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">هل تريد حذف %d نسخة احتياطية غير مرئية بشكل دائم؟</item>
+        <item quantity="zero">هل تريد حذف %d نسخة احتياطية غير مرئية بشكل دائم؟</item>
+        <item quantity="one">هل تريد حذف نسخة احتياطية واحدة غير مرئية بشكل دائم؟</item>
+        <item quantity="two">هل تريد حذف نسختين احتياطيتين غير مرئيتين بشكل دائم؟</item>
+        <item quantity="few">هل تريد حذف %d نسخ احتياطية غير مرئية بشكل دائم؟</item>
+        <item quantity="many">هل تريد حذف %d نسخةً احتياطيةً غير مرئية بشكل دائم؟</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">هل تريد حذف %d نسخة احتياطية قبل التعديل بشكل دائم؟</item>
+        <item quantity="zero">هل تريد حذف %d نسخة احتياطية قبل التعديل بشكل دائم؟</item>
+        <item quantity="one">هل تريد حذف نسخة احتياطية واحدة قبل التعديل بشكل دائم؟</item>
+        <item quantity="two">هل تريد حذف نسختين احتياطيتين قبل التعديل بشكل دائم؟</item>
+        <item quantity="few">هل تريد حذف %d نسخ احتياطية قبل التعديل بشكل دائم؟</item>
+        <item quantity="many">هل تريد حذف %d نسخةً احتياطيةً قبل التعديل بشكل دائم؟</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d نسخة احتياطية قبل التعديل (%2$s)</item>
+        <item quantity="zero">%1$d نسخة احتياطية قبل التعديل (%2$s)</item>
+        <item quantity="one">نسخة احتياطية واحدة قبل التعديل (%2$s)</item>
+        <item quantity="two">نسختان احتياطيتان قبل التعديل (%2$s)</item>
+        <item quantity="few">%1$d نسخ احتياطية قبل التعديل (%2$s)</item>
+        <item quantity="many">%1$d نسخةً احتياطيةً قبل التعديل (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d ملف مضغوط (%2$s)</item>
+        <item quantity="zero">%1$d ملف مضغوط‬ (%2$s)</item>
+        <item quantity="one">ملف مضغوط واحد (%2$s)</item>
+        <item quantity="two">ملفان مضغوطان (%2$s)</item>
+        <item quantity="few">%1$d ملفات مضغوطة (%2$s)</item>
+        <item quantity="many">%1$d ملفاً مضغوطاً (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d تنزيل قديم (%2$s)</item>
+        <item quantity="zero">%1$d تنزيل قديم (%2$s)</item>
+        <item quantity="one">تنزيل واحد قديم (%2$s)</item>
+        <item quantity="two">تنزيلان قديمان (%2$s)</item>
+        <item quantity="few">%1$d تنزيلات قديمة (%2$s)</item>
+        <item quantity="many">%1$d تنزيلاً قديماً (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d ملف وسائط قديمة (%2$s)</item>
+        <item quantity="zero">%1$d ملف وسائط قديمة (%2$s)</item>
+        <item quantity="one">ملف وسائط قديمة واحد (%2$s)</item>
+        <item quantity="two">ملفان وسائط قديمة (%2$s)</item>
+        <item quantity="few">%1$d ملفات وسائط قديمة (%2$s)</item>
+        <item quantity="many">%1$d ملف وسائط قديمة (%2$s)</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">إعادة محاولة ضغط %1$d عنصر في %2$s</item>
+        <item quantity="zero">إعادة محاولة ضغط %1$d عنصر في %2$s</item>
+        <item quantity="one">إعادة محاولة ضغط عنصر واحد في %2$s</item>
+        <item quantity="two">إعادة محاولة ضغط عنصرين في %2$s</item>
+        <item quantity="few">إعادة محاولة ضغط %1$d عناصر في %2$s</item>
+        <item quantity="many">إعادة محاولة ضغط %1$d عنصراً في %2$s</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">إعادة محاولة نسخ %1$d عنصر إلى %2$s</item>
+        <item quantity="zero">إعادة محاولة نسخ %1$d عنصر إلى %2$s</item>
+        <item quantity="one">إعادة محاولة نسخ عنصر واحد إلى %2$s</item>
+        <item quantity="two">إعادة محاولة نسخ عنصرين إلى %2$s</item>
+        <item quantity="few">إعادة محاولة نسخ %1$d عناصر إلى %2$s</item>
+        <item quantity="many">إعادة محاولة نسخ %1$d عنصراً إلى %2$s</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">إعادة محاولة حذف %1$d عنصر في %2$s</item>
+        <item quantity="zero">إعادة محاولة حذف %1$d عنصر في %2$s</item>
+        <item quantity="one">إعادة محاولة حذف عنصر واحد في %2$s</item>
+        <item quantity="two">إعادة محاولة حذف عنصرين في %2$s</item>
+        <item quantity="few">إعادة محاولة حذف %1$d عناصر في %2$s</item>
+        <item quantity="many">إعادة محاولة حذف %1$d عنصراً في %2$s</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">إعادة محاولة نقل %1$d عنصر إلى %2$s</item>
+        <item quantity="zero">إعادة محاولة نقل %1$d عنصر إلى %2$s</item>
+        <item quantity="one">إعادة محاولة نقل عنصر واحد إلى %2$s</item>
+        <item quantity="two">إعادة محاولة نقل عنصرين إلى %2$s</item>
+        <item quantity="few">إعادة محاولة نقل %1$d عناصر إلى %2$s</item>
+        <item quantity="many">إعادة محاولة نقل %1$d عنصراً إلى %2$s</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">بطاقة SD لديك ممتلئة. هل تريد حذف %d ملف نهائياً؟</item>
+        <item quantity="zero">بطاقة SD لديك ممتلئة. هل تريد حذف %d ملف نهائياً؟</item>
+        <item quantity="one">بطاقة SD لديك ممتلئة. هل تريد حذف ملف واحد نهائياً؟</item>
+        <item quantity="two">بطاقة SD لديك ممتلئة. هل تريد حذف ملفين نهائياً؟</item>
+        <item quantity="few">بطاقة SD لديك ممتلئة. هل تريد حذف %d ملفات نهائياً؟</item>
+        <item quantity="many">بطاقة SD لديك ممتلئة. هل تريد حذف %d ملفاً نهائياً؟</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">بطاقة SD لديك ممتلئة. هل تريد حذف %d مجلد نهائياً؟</item>
+        <item quantity="zero">بطاقة SD لديك ممتلئة. هل تريد حذف %d مجلد نهائياً؟</item>
+        <item quantity="one">بطاقة SD لديك ممتلئة. هل تريد حذف مجلد واحد نهائياً؟</item>
+        <item quantity="two">بطاقة SD لديك ممتلئة. هل تريد حذف مجلدين نهائياً؟</item>
+        <item quantity="few">بطاقة SD لديك ممتلئة. هل تريد حذف %d مجلدات نهائياً؟</item>
+        <item quantity="many">بطاقة SD لديك ممتلئة. هل تريد حذف %d مجلداً نهائياً؟</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">بطاقة SD لديك ممتلئة. هل تريد حذف %d عنصر نهائياً؟</item>
+        <item quantity="zero">بطاقة SD لديك ممتلئة. هل تريد حذف %d عنصر نهائياً؟</item>
+        <item quantity="one">بطاقة SD لديك ممتلئة. هل تريد حذف عنصر واحد نهائياً؟</item>
+        <item quantity="two">بطاقة SD لديك ممتلئة. هل تريد حذف عنصرين نهائياً؟</item>
+        <item quantity="few">بطاقة SD لديك ممتلئة. هل تريد حذف %d عناصر نهائياً؟</item>
+        <item quantity="many">بطاقة SD لديك ممتلئة. هل تريد حذف %d عنصراً نهائياً؟</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">امسح ذاكرة التخزين المؤقت لـ %d تطبيق لإخلاء مساحة.</item>
+        <item quantity="zero">امسح ذاكرة التخزين المؤقت لـ %d تطبيق لإخلاء مساحة.</item>
+        <item quantity="one">امسح ذاكرة التخزين المؤقت لتطبيق واحد لإخلاء مساحة.</item>
+        <item quantity="two">امسح ذاكرة التخزين المؤقت لتطبيقين لإخلاء مساحة.</item>
+        <item quantity="few">امسح ذاكرة التخزين المؤقت لـ %d تطبيقات لإخلاء مساحة.</item>
+        <item quantity="many">امسح ذاكرة التخزين المؤقت لـ %d تطبيقاً لإخلاء مساحة.</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">احذف %d ملف مضغوط قمت باستخراجه ولم تعد بحاجة إليه.</item>
+        <item quantity="zero">احذف %d ملف مضغوط قمت باستخراجه ولم تعد بحاجة إليه.</item>
+        <item quantity="one">احذف ملف مضغوط واحد قمت باستخراجه ولم تعد بحاجة إليه.</item>
+        <item quantity="two">احذف ملفين مضغوطين قمت باستخراجهما ولم تعد بحاجة إليهما.</item>
+        <item quantity="few">احذف %d ملفات مضغوطة قمت باستخراجها ولم تعد بحاجة إليها.</item>
+        <item quantity="many">احذف %d ملفاً مضغوطاً قمت باستخراجه ولم تعد بحاجة إليه.</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">احذف %d ملف تثبيت قمت بتثبيته.</item>
+        <item quantity="zero">احذف %d ملف تثبيت قمت بتثبيته.</item>
+        <item quantity="one">احذف ملف تثبيت واحد قمت بتثبيته.</item>
+        <item quantity="two">احذف ملفين تثبيت قمت بتثبيتهما.</item>
+        <item quantity="few">احذف %d ملفات تثبيت قمت بتثبيتها.</item>
+        <item quantity="many">احذف %d ملف تثبيت قمت بتثبيته.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">سيتم حذف هذا الملف خلال %d يوم.</item>
+        <item quantity="zero">سيتم حذف هذا الملف خلال %d يوم.</item>
+        <item quantity="one">سيتم حذف هذا الملف خلال يوم واحد.</item>
+        <item quantity="two">سيتم حذف هذا الملف خلال يومين.</item>
+        <item quantity="few">سيتم حذف هذا الملف خلال %d أيام.</item>
+        <item quantity="many">سيتم حذف هذا الملف خلال %d يوماً.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">سيتم حذف هذا المجلد خلال %d يوم.</item>
+        <item quantity="zero">سيتم حذف هذا المجلد خلال %d يوم.</item>
+        <item quantity="one">سيتم حذف هذا المجلد خلال يوم واحد.</item>
+        <item quantity="two">سيتم حذف هذا المجلد خلال يومين.</item>
+        <item quantity="few">سيتم حذف هذا المجلد خلال %d أيام.</item>
+        <item quantity="many">سيتم حذف هذا المجلد خلال %d يوماً.</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d ملف غير مصنّف (%2$s)</item>
+        <item quantity="zero">%1$d ملف غير مصنّف (%2$s)</item>
+        <item quantity="one">ملف واحد غير مصنّف (%2$s)</item>
+        <item quantity="two">ملفان غير مصنّفان (%2$s)</item>
+        <item quantity="few">%1$d ملفات غير مصنّفة (%2$s)</item>
+        <item quantity="many">%1$d ملفاً غير مصنّفاً (%2$s)</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">هل تريد إلغاء تثبيت %d تطبيق؟</item>
+        <item quantity="zero">هل تريد إلغاء تثبيت %d تطبيق؟</item>
+        <item quantity="one">هل تريد إلغاء تثبيت تطبيق واحد؟</item>
+        <item quantity="two">هل تريد إلغاء تثبيت تطبيقَين؟</item>
+        <item quantity="few">هل تريد إلغاء تثبيت %d تطبيقات؟</item>
+        <item quantity="many">هل تريد إلغاء تثبيت %d تطبيقاً؟</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">يتبقى %d يوم حتى يتم الحذف</item>
+        <item quantity="zero">يتبقى %d يوم حتى يتم الحذف</item>
+        <item quantity="one">يتبقى يوم واحد حتى يتم الحذف</item>
+        <item quantity="two">يتبقى يومان حتى يتم الحذف</item>
+        <item quantity="few">يتبقى %d أيام حتى يتم الحذف</item>
+        <item quantity="many">يتبقى %d يوماً حتى يتم الحذف</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d تطبيق غير مستخدم (%2$s)</item>
+        <item quantity="zero">%1$d تطبيق غير مستخدم (%2$s)</item>
+        <item quantity="one">تطبيق واحد غير مستخدم (%2$s)</item>
+        <item quantity="two">تطبيقان غير مستخدمان (%2$s)</item>
+        <item quantity="few">%1$d تطبيقات غير مستخدمة (%2$s)</item>
+        <item quantity="many">%1$d تطبيقاً غير مستخدماً (%2$s)</item>
+    </plurals>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:scrollbarStyle="outsideOverlay" android:orientation="vertical" android:paddingTop="@dimen/free_up_storage_info_dialog_padding" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="always" android:paddingHorizontal="@dimen/free_up_storage_info_dialog_padding"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <include android:id="@id/free_up_space_dialog_log_files_section" layout="@layout/free_up_storage_dialog_info_content" />
+        <include android:id="@id/free_up_space_dialog_app_caches_section" layout="@layout/free_up_storage_dialog_info_content" />
+        <include android:id="@id/free_up_space_dialog_trash_section" layout="@layout/free_up_storage_dialog_info_content" />
+        <include android:id="@id/free_up_space_dialog_invisible_backups_section" layout="@layout/free_up_storage_dialog_info_content" />
+    </LinearLayout>
+</ScrollView>

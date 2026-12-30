@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/home_category_grid_item_background" android:focusable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/home_category_item_height_portrait" android:layout_marginHorizontal="@dimen/home_category_item_margin_horizontal_portrait" android:layout_marginVertical="@dimen/home_category_item_margin_vertical_portrait"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.sec.android.app.myfiles.ui.widget.HomeCategoryIconView android:id="@id/icon" android:background="@drawable/oval_icon" android:padding="@dimen/home_category_icon_padding" android:layout_width="@dimen/home_category_icon_size" android:layout_height="@dimen/home_category_icon_size" android:scaleType="centerInside" android:layout_marginEnd="@dimen/home_category_icon_margin_end" />
+    <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/home_category_item_text_size" android:textColor="@color/home_category_text_color" android:id="@id/main_text" android:layout_width="fill_parent" android:layout_height="wrap_content" android:textAlignment="viewStart" style="@style/SemiBoldSec600" />
+</LinearLayout>

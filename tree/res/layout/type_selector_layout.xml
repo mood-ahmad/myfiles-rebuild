@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<HorizontalScrollView android:id="@id/type_selector" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingStart="@dimen/type_selector_padding_start_end" android:paddingEnd="@dimen/type_selector_padding_start_end" android:paddingVertical="@dimen/type_selector_padding_vertical">
+        <include android:layout_width="wrap_content" android:layout_height="wrap_content" layout="@layout/type_selector_item" />
+    </LinearLayout>
+</HorizontalScrollView>

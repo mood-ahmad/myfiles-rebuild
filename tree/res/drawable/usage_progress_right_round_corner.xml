@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="center|right|top" android:height="@dimen/manage_storage_usage_progress_rounded_corner" android:width="@dimen/manage_storage_usage_progress_rounded_corner" android:drawable="@drawable/right_top_round" />
+    <item android:gravity="bottom|center|right" android:height="@dimen/manage_storage_usage_progress_rounded_corner" android:width="@dimen/manage_storage_usage_progress_rounded_corner" android:drawable="@drawable/right_bottom_round" />
+</layer-list>

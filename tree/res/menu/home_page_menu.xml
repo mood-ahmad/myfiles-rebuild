@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@id/home_menu">
+        <item android:id="@id/menu_verizon_cloud" android:visible="false" android:title="@string/menu_verizon_cloud" android:showAsAction="never" />
+        <item android:id="@id/menu_att_cloud" android:visible="false" android:title="@string/menu_att_cloud" android:showAsAction="never" />
+        <item android:id="@id/menu_show_hide_recent_files" android:visible="false" android:title="@string/menu_hide_recent_files" android:showAsAction="never" />
+    </group>
+    <item android:id="@id/menu_settings" android:title="@string/menu_settings" android:showAsAction="never" />
+</menu>

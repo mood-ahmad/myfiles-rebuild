@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d кэши барнома (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d кэши барнома (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">%d барномаро бойгонӣ кунам?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d барномаро бойгонӣ кунам?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Иҷрои якбораи зиёда аз %d амалиёт бо файлҳо ғайриимкон аст.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Иҷрои якбораи зиёда аз %d амалиёт бо файлҳо ғайриимкон аст.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Зиёда аз %d ҷузъ интихоб кардан ғайриимкон аст.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Зиёда аз %d ҷузъ интихоб кардан ғайриимкон аст.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Ба писандидаҳо беш аз %d файл ё ҷузвдон илова кардан ғайриимкон аст.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ба писандидаҳо беш аз %d файл ё ҷузвдон илова кардан ғайриимкон аст.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Кӯчонидани %d файл ба Сабад ғайриимкон аст</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Кӯчонидани %d файл ба Сабад ғайриимкон аст</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Кӯчонидани %d ҷузвдон ба Сабад ғайриимкон аст</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Кӯчонидани %d ҷузвдон ба Сабад ғайриимкон аст</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Кӯчондани %d ҷузъ ба Сабад ғайриимкон аст</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Кӯчондани %d ҷузъ ба Сабад ғайриимкон аст</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d файли аудиоӣ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файли аудиоӣ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d файли фишурдашуда</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файли фишурдашуда</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d ҳуҷҷат</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҳуҷҷат</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d тасвир</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d тасвир</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d файли насбӣ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файли насбӣ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d видео</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d видео</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Кэши %d барномаро тоза кунам?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Кэши %d барномаро тоза кунам?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d файли интихобшуда нест карда мешавад, зеро онҳо дар абр ё захирагоҳи USB ҷойгиранд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файли интихобшуда нест карда мешавад, зеро он дар абр ё захирагоҳи USB ҷойгир аст.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d ҷузвдони интихобшуда нест карда мешавад, зеро онҳо дар абр ё захирагоҳи USB ҷойгиранд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузвдони интихобшуда нест карда мешавад, зеро он дар абр ё захирагоҳи USB ҷойгир аст.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d ҷузъи интихобшуда нест карда мешавад, зеро онҳо дар абр ё захирагоҳи USB ҷойгиранд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузъи интихобшуда нест карда мешавад, зеро он дар абр ё захирагоҳи USB ҷойгир аст.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d ҷузъро нест кунам?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузъро нест кунам?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d файли такрорӣ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файли такрорӣ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d ҷузъ ба Сабади Google Drive интиқол дода мешавад. Ҷузъҳои дохили Сабад баъди 30 рӯз нест карда мешаванд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузъ ба Сабади Google Drive интиқол дода мешавад. Ҷузъҳои дохили Сабад баъди 30 рӯз нест карда мешаванд.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Захирагоҳи дохилӣ пур аст. %d файлро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Захирагоҳи дохилӣ пур аст. %d файлро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Захирагоҳи дохилӣ пур аст. %d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Захирагоҳи дохилӣ пур аст. %d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Захирагоҳи дохилӣ пур аст. %d ҷузъро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Захирагоҳи дохилӣ пур аст. %d ҷузъро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Захирагоҳи дохилӣ ва корти SD пур шудаанд. %d файлро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Захирагоҳи дохилӣ ва корти SD пур шудаанд. %d файлро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Захирагоҳи дохилӣ ва корти SD пур шудаанд. %d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Захирагоҳи дохилӣ ва корти SD пур шудаанд. %d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Захирагоҳи дохилӣ ва корти SD пур шудаанд. %d ҷузъро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Захирагоҳи дохилӣ ва корти SD пур шудаанд. %d ҷузъро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d файли калон (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файли калон (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d барномаҳо (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d барнома (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d файли аудиоӣ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файли аудиоӣ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d ҷузъ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ҷузъ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d файли фишурдашуда (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файли фишурдашуда (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d ҳуҷҷат (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ҳуҷҷат (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d тасвир (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d тасвир (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d файли насбӣ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файли насбӣ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d видео (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d видео (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Зиёда аз %d равзанаи барнома кушодан ғайриимкон аст.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Зиёда аз %d равзанаи барнома кушодан ғайриимкон аст.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 ҷузвдон ва %d файлро ба Сабад кӯчонем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 ҷузвдон ва %d файлро ба Сабад кӯчонем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">%d файлро ба Сабад кӯчонем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлро ба Сабад кӯчонем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">%d ҷузвдонро ба Сабад кӯчонем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузвдонро ба Сабад кӯчонем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">%d ҷузвдон ва 1 файлро ба Сабад кӯчонем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузвдон ва 1 файлро ба Сабад кӯчонем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d ҷузъ фишурда шуд</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузъ фишурда шуд</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d ҷузъ ба %2$s нусха гирифта шуд</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ҷузъ ба %2$s нусха гирифта шуд</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d рӯз пеш</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d рӯз пеш</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d ҷузъ нест карда шуд</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузъ нест карда шуд</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Мубодила кардани ҷузвдонҳо ғайриимкон аст. Ҷузвдонҳо холӣ мебошанд.</item>
+        <item quantity="one">Мубодила кардани ҷузвдон ғайриимкон аст. Ҷузвдон холӣ мебошад.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d ҷузъ истихроҷ карда шуд</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузъ истихроҷ карда шуд</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d файл ба писандидаҳо илова карда шуд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файл ба писандидаҳо илова карда шуд.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d файл аз писандидаҳо нест карда шуд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файл аз писандидаҳо нест карда шуд.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d ҷузвдон ба писандидаҳо илова карда шуд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузвдон ба писандидаҳо илова карда шуд.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d ҷузвдон аз писандидаҳо нест карда шуд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузвдон аз писандидаҳо нест карда шуд.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP-сервер</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP-сервер</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d соат пеш</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d соат пеш</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d ҷузъ</item>
+        <item quantity="one">1 объект</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d ҷузъ</item>
+        <item quantity="one">%d ҷузъ</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d ҷузъ ба писандидаҳо илова карда шуд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузъ ба писандидаҳо илова карда шуд.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d ҷузъ аз писандидаҳо нест карда шуд.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузъ аз писандидаҳо нест карда шуд.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d ҷузъ ба %2$s кӯчонида шуд</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ҷузъ ба %2$s кӯчонида шуд</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d ҷузъ ба Сабад кӯчонида шуд</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузъ ба Сабад кӯчонида шуд</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d интихоб карда шуд</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d интихоб карда шуд</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP-сервер</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP-сервер</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB-диск</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB-диск</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d ҳафта пеш</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҳафта пеш</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Ба наздикӣ %d файли нав илова карда шуд</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ба наздикӣ %d файли нав илова карда шуд</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d дастгоҳ дастрас аст</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d дастгоҳ дастрас аст</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d файл дар навбат (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файл дар навбат (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">%d файл ва 1 ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файл ва 1 ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d файлро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">%d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 файл ва %d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 файл ва %d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">%d нусхаи эҳтиётии ноаёнро бебозгашт нест кунам?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d нусхаи эҳтиётии ноаёнро бебозгашт нест кунам?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">%d нусхаи эҳтиётии пеш аз таҳрирро бебозгашт нест кунам?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d нусхаи эҳтиётии пеш аз таҳрирро бебозгашт нест кунам?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d нусхаи эҳтиётии пеш аз таҳрир (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d нусхаи эҳтиётии пеш аз таҳрир (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d файли фишурдашуда (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файли фишурдашуда (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d боргирии куҳна (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d боргирии куҳна (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d файлҳои кӯҳнаи медиа (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файлҳои кӯҳнаи медиа (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Кӯшиши фишурдани %1$d ҷузъ дар “%2$s”-ро такрор кардан</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Кӯшиши фишурдани %1$d ҷузъ дар “%2$s”-ро такрор кардан</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Кӯшиши нусха гирифтани %1$d ҷузъ ба “%2$s”-ро такрор кардан</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Кӯшиши нусха гирифтани %1$d ҷузъ ба “%2$s”-ро такрор кардан</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Кӯшиши нест кардани %1$d ҷузъ дар “%2$s”-ро такрор кардан</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Кӯшиши нест кардани %1$d ҷузъ дар “%2$s”-ро такрор кардан</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Кӯшиши кӯчондани %1$d ҷузъ ба “%2$s”-ро такрор кардан</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Кӯшиши кӯчондани %1$d ҷузъ ба “%2$s”-ро такрор кардан</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Корти SD-и шумо пур аст. %d файлро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Корти SD-и шумо пур аст. %d файлро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Корти SD-и шумо пур аст. %d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Корти SD-и шумо пур аст. %d ҷузвдонро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Корти SD-и шумо пур аст. %d ҷузъро бебозгашт нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Корти SD-и шумо пур аст. %d ҷузъро бебозгашт нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Барои холӣ кардани ҷой, кэши барномаҳои %d-ро тоза кунед.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Барои холӣ кардани ҷой, кэши барномаи %d-ро тоза кунед.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">%d файлҳои фишурдашудаеро, ки шумо хориҷ кардаед ва дигар ба онҳо эҳтиёҷ надоред, нест кунед.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файли фишурдашудаеро, ки шумо хориҷ кардаед ва дигар ба он эҳтиёҷ надоред, нест кунед.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">%d файлҳои насбкуниеро, ки шумо насб кардаед, нест кунед.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файли насбкуниеро, ки шумо насб кардаед, нест кунед.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Ин файл баъди %d рӯз нест карда мешавад.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ин файл баъди %d рӯз нест карда мешавад.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Ин ҷузвдон баъди %d рӯз нест карда мешавад.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ин ҷузвдон баъди %d рӯз нест карда мешавад.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d файли бе категория (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d файли бе категория (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d барномаро нест кунем?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d барномаро нест кунем?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d рӯз то несткунӣ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d рӯз то несткунӣ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d барномаи истифода намешуда (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d барномаи истифода намешуда (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

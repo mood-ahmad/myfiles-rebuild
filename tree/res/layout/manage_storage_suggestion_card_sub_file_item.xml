@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.sec.android.app.myfiles.ui.widget.thumbnail.RecentThumbnailView android:layout_gravity="center" android:id="@id/recent_thumbnail" android:padding="@dimen/thumbnail_recent_border" android:layout_width="@dimen/ms_suggestion_card_file_item_height" android:layout_height="@dimen/ms_suggestion_card_file_item_height" android:foreground="@drawable/recent_item_background" android:layout_marginHorizontal="@dimen/ms_suggestion_card_file_item_margin_horizontal" android:clipToOutline="true" app:gradientPercent="@integer/gradient_blur_percent_p35"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:id="@id/file_detail_container" app:layout_constraintBottom_toBottomOf="parent" style="@style/RecentDetailContainer">
+        <include layout="@layout/home_recent_item_detail_container" />
+    </LinearLayout>
+</com.sec.android.app.myfiles.ui.widget.thumbnail.RecentThumbnailView>

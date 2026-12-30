@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/basic_dialog_title_text_size" android:textColor="@color/basic_list_item_text1" android:paddingTop="@dimen/basic_dialog_padding_top" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/menu_details" android:paddingStart="@dimen/basic_dialog_padding_horizontal" android:paddingEnd="@dimen/basic_dialog_padding_horizontal" style="@style/SemiBoldSec600" />
+    <include android:id="@id/details_layout" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" layout="@layout/details_dialog_layout" />
+    <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/basic_list_item_text1_size" android:textColor="@color/basic_list_item_text1" android:gravity="center_horizontal" android:id="@id/done_button" android:background="@drawable/dialog_action_button_ripple_background" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/basic_dialog_action_button_padding_bottom" android:text="@string/button_done" android:layout_marginStart="@dimen/basic_dialog_padding_horizontal" android:layout_marginEnd="@dimen/basic_dialog_padding_horizontal" />
+</LinearLayout>

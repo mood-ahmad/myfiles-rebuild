@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/details_item_ai_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/details_item_ai_icon" android:paddingEnd="@dimen/detail_item_ai_icon_padding_end" />
+    <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/details_dialog_list_item_using_ai_text_size" android:textColor="@color/category_header_text_color" android:id="@id/details_item_name" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/RegularSec400" />
+</LinearLayout>

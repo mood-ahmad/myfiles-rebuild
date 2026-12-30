@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/search_indexing_background" android:paddingTop="@dimen/inline_cue_padding_top" android:paddingBottom="@dimen/inline_cue_padding_bottom" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingStart="@dimen/inline_cue_padding_start" android:paddingEnd="@dimen/inline_cue_padding_end" android:layout_marginHorizontal="@dimen/search_filter_group_margin_horizontal"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/inline_cue_text_size" android:textColor="@color/search_indexing_text_color" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/inline_cue_text_margin_bottom" android:text="@string/search_indexing" android:lineSpacingExtra="@dimen/inline_cue_text_line_spacing" />
+    <TextView android:textSize="@dimen/inline_cue_text_btn_text_size" android:textColor="@color/basic_list_item_text1" android:layout_gravity="end" android:id="@id/inline_cue_text_btn" android:minHeight="@dimen/inline_cue_text_btn_min_height" android:text="@string/button_ok" style="@style/TextButton" />
+</LinearLayout>

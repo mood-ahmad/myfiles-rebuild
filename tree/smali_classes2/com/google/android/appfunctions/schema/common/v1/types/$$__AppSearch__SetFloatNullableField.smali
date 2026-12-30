@@ -1,0 +1,259 @@
+.class public final Lcom/google/android/appfunctions/schema/common/v1/types/$$__AppSearch__SetFloatNullableField;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lt/h;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lt/h;"
+    }
+.end annotation
+
+
+# static fields
+.field public static final SCHEMA_NAME:Ljava/lang/String; = "com.google.android.appfunctions.schema.common.v1.types.SetFloatNullableField"
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public fromGenericDocument(Lt/l;Lt/j;)Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;
+    .locals 2
+
+    .line 2
+    iget-object p0, p1, Lt/l;->a:Lw/b;
+
+    .line 3
+    iget-object p2, p0, Lw/b;->t:Ljava/lang/String;
+
+    .line 4
+    iget-object p0, p0, Lw/b;->x:Ljava/lang/String;
+
+    .line 5
+    const-string v0, "value"
+
+    invoke-virtual {p1, v0}, Lt/l;->j(Ljava/lang/String;)[D
+
+    move-result-object p1
+
+    if-eqz p1, :cond_0
+
+    .line 6
+    array-length v0, p1
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x0
+
+    .line 7
+    aget-wide v0, p1, v0
+
+    double-to-float p1, v0
+
+    invoke-static {p1}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+
+    move-result-object p1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p1, 0x0
+
+    .line 8
+    :goto_0
+    new-instance v0, Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;
+
+    invoke-direct {v0, p2, p0, p1}, Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;)V
+
+    return-object v0
+.end method
+
+.method public bridge synthetic fromGenericDocument(Lt/l;Lt/j;)Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    invoke-virtual {p0, p1, p2}, Lcom/google/android/appfunctions/schema/common/v1/types/$$__AppSearch__SetFloatNullableField;->fromGenericDocument(Lt/l;Lt/j;)Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public getDependencyDocumentClasses()Ljava/util/List;
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/List<",
+            "Ljava/lang/Class<",
+            "*>;>;"
+        }
+    .end annotation
+
+    sget-object p0, Ljava/util/Collections;->EMPTY_LIST:Ljava/util/List;
+
+    return-object p0
+.end method
+
+.method public getSchema()Lt/g;
+    .locals 13
+
+    new-instance p0, Ljava/util/ArrayList;
+
+    invoke-direct {p0}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v0, Ljava/util/LinkedHashSet;
+
+    invoke-direct {v0}, Ljava/util/LinkedHashSet;-><init>()V
+
+    const/4 v1, 0x3
+
+    const-string v2, "cardinality"
+
+    const/4 v3, 0x0
+
+    const/4 v7, 0x2
+
+    const/4 v4, 0x1
+
+    invoke-static {v3, v7, v4, v1, v2}, Lu/a;->e(IIIILjava/lang/String;)Lf0/f;
+
+    move-result-object v1
+
+    new-instance v4, Lw/h;
+
+    const/4 v11, 0x0
+
+    const/4 v12, 0x0
+
+    const-string v5, "value"
+
+    const/4 v6, 0x3
+
+    const/4 v8, 0x0
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x0
+
+    invoke-direct/range {v4 .. v12}, Lw/h;-><init>(Ljava/lang/String;IILjava/lang/String;Lw/g;Lw/d;Lw/e;Lw/f;)V
+
+    iget-object v2, v4, Lw/h;->t:Ljava/lang/String;
+
+    invoke-virtual {v1, v2}, Lf0/f;->add(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {p0, v4}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    new-instance v1, Lt/g;
+
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2, v0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    const-string v0, "com.google.android.appfunctions.schema.common.v1.types.SetFloatNullableField"
+
+    invoke-direct {v1, v0, p0, v2}, Lt/g;-><init>(Ljava/lang/String;Ljava/util/ArrayList;Ljava/util/ArrayList;)V
+
+    return-object v1
+
+    :cond_0
+    new-instance p0, Lfp/y;
+
+    const-string v0, "Property defined more than once: "
+
+    invoke-static {v0, v2}, Landroidx/activity/b;->h(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p0, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public getSchemaName()Ljava/lang/String;
+    .locals 0
+
+    const-string p0, "com.google.android.appfunctions.schema.common.v1.types.SetFloatNullableField"
+
+    return-object p0
+.end method
+
+.method public toGenericDocument(Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;)Lt/l;
+    .locals 3
+
+    .line 2
+    new-instance p0, Lsg/y1;
+
+    .line 3
+    iget-object v0, p1, Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;->a:Ljava/lang/String;
+
+    .line 4
+    iget-object v1, p1, Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;->b:Ljava/lang/String;
+
+    .line 5
+    const-string v2, "com.google.android.appfunctions.schema.common.v1.types.SetFloatNullableField"
+
+    invoke-direct {p0, v0, v1, v2}, Lsg/y1;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 6
+    iget-object p1, p1, Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;->c:Ljava/lang/Float;
+
+    if-eqz p1, :cond_0
+
+    .line 7
+    invoke-virtual {p1}, Ljava/lang/Float;->floatValue()F
+
+    move-result p1
+
+    float-to-double v0, p1
+
+    const/4 p1, 0x1
+
+    new-array p1, p1, [D
+
+    const/4 v2, 0x0
+
+    aput-wide v0, p1, v2
+
+    const-string v0, "value"
+
+    invoke-virtual {p0, v0, p1}, Lsg/y1;->s(Ljava/lang/String;[D)Lsg/y1;
+
+    .line 8
+    :cond_0
+    invoke-virtual {p0}, Lsg/y1;->n()Lt/l;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public bridge synthetic toGenericDocument(Ljava/lang/Object;)Lt/l;
+    .locals 0
+
+    .line 1
+    check-cast p1, Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;
+
+    invoke-virtual {p0, p1}, Lcom/google/android/appfunctions/schema/common/v1/types/$$__AppSearch__SetFloatNullableField;->toGenericDocument(Lcom/google/android/appfunctions/schema/common/v1/types/SetFloatNullableField;)Lt/l;
+
+    move-result-object p0
+
+    return-object p0
+.end method

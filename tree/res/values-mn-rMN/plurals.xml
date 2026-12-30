@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d хэрэглүүрийн кэш (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d хэрэглүүрийн кэш (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">%d хэрэглүүрийг архивлах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d хэрэглүүрийг архивлах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Нэг удаад %d-с олон файлын ажиллагааг гүйцэтгэх боломжгүй.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Нэг удаад %d-с олон файлын ажиллагааг гүйцэтгэх боломжгүй.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">%d-с илүү зүйл сонгох боломжгүй.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d-с илүү зүйл сонгох боломжгүй.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Дуртай зүйлсэд %d-с илүү файл эсвэл хавтас нэмэх боломжгүй.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Дуртай зүйлсэд %d-с илүү файл эсвэл хавтас нэмэх боломжгүй.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">%d файлыг Хогийн сав руу зөөх боломжгүй</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлыг Хогийн сав руу зөөх боломжгүй</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">%d хавтсыг Хогийн сав руу зөөх боломжгүй</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d хавтсыг Хогийн сав руу зөөх боломжгүй</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">%d зүйлийг Хогийн сав руу зөөх боломжгүй</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зүйлийг Хогийн сав руу зөөх боломжгүй</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d аудио файл</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d аудио файл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d шахсан файл</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d шахсан файл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d бичиг баримт</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d бичиг баримт</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d зураг</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зураг</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d суурилуулалтын файл</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d суурилуулалтын файл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d видео</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d видео</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">%d хэрэглүүрийн кэшийг цэвэрлэх үү?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d хэрэглүүрийн кэшийг цэвэрлэх үү?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">Сонгосон файлын %d нь үүл эсвэл USB хадгалалтын төхөөрөмж дээр байгаа тул устах болно.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Сонгосон файлын %d нь үүл эсвэл USB хадгалалтын төхөөрөмж дээр байгаа тул устах болно.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">Сонгосон хавтасны %d нь үүл эсвэл USB хадгалалтын төхөөрөмж дээр байгаа тул устах болно.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Сонгосон хавтасны %d нь үүл эсвэл USB хадгалалтын төхөөрөмж дээр байгаа тул устах болно.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">Сонгосон зүйлийн %d нь үүл эсвэл USB хадгалалтын төхөөрөмж дээр байгаа тул устах болно.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Сонгосон зүйлийн %d нь үүл эсвэл USB хадгалалтын төхөөрөмж дээр байгаа тул устах болно.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d зүйлсийг устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зүйлийг устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d давхардсан файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d давхардсан файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d зүйлийг Google Drive дахь Хогийн сав руу зөөнө. Хогийн саван дахь зүйлс 30 хоногийн дараа устана.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зүйлийг Google Drive дахь Хогийн сав руу зөөнө. Хогийн саван дахь зүйлс 30 хоногийн дараа устана.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Таны дотоод хадгалалт дүүрсэн. %d файлыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таны дотоод хадгалалт дүүрсэн. %d файлыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Таны дотоод хадгалалт дүүрсэн. %d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таны дотоод хадгалалт дүүрсэн. %d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Таны дотоод хадгалалт дүүрсэн. %d зүйлийг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таны дотоод хадгалалт дүүрсэн. %d зүйлийг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Таны дотоод хадгалалт ба SD карт дүүрсэн. %d файлыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таны дотоод хадгалалт ба SD карт дүүрсэн. %d файлыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Таны дотоод хадгалалт ба SD карт дүүрсэн. %d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таны дотоод хадгалалт ба SD карт дүүрсэн. %d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Таны дотоод хадгалалт ба SD карт дүүрсэн. %d зүйлийг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таны дотоод хадгалалт ба SD карт дүүрсэн. %d зүйлийг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d том файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d том файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d хэрэглүүрүүд (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d хэрэглүүр (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d аудио файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d аудио файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d зүйл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d зүйл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d шахсан файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d шахсан файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d бичиг баримт (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d бичиг баримт (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d зураг (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d зураг (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d суулгах файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d суулгах файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d видео (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d видео (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">%d-с их хэрэглүүрийн цонх нээх боломжгүй.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d-с их хэрэглүүрийн цонх нээх боломжгүй.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 хавтас болон %d файлыг Хогийн сав руу зөөх үү?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 хавтас болон %d файлыг Хогийн сав руу зөөх үү?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Хогийн сав руу %d файлыг зөөх үү?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Хогийн сав руу %d файлыг зөөх үү?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Хогийн сав руу %d хавтсыг зөөх үү?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Хогийн сав руу %d хавтсыг зөөх үү?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">%d хавтас ба 1 файлыг хогийн сав руу зөөх үү?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d хавтас ба 1 файлыг хогийн сав руу зөөх үү?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d зүйлийг шахсан</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зүйлийг шахсан</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d зүйлийг %2$s руу хууллаа</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d зүйлийг %2$s руу хууллаа</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d өдрийн өмнө</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d өдрийн өмнө</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d зүйлийг устгасан</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зүйлийг устгасан</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Хавтаснууд хуваалцах боломжгүй. Хавтаснууд хоосон.</item>
+        <item quantity="one">Хавтсыг хуваалцах боломжгүй. Хавтас хоосон.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d зүйлийг задалсан</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зүйлийг задалсан</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d файлыг дуртай зүйлсэд нэмсэн.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлыг дуртай зүйлсэд нэмсэн.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d файлыг дуртай зүйлсээс арилгасан.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлыг дуртай зүйлсээс арилгасан.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d хавтсыг дуртай зүйлсэд нэмсэн.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d хавтсыг дуртай зүйлсэд нэмсэн.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d хавтсыг дуртай зүйлсээс арилгасан.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d хавтсыг дуртай зүйлсээс арилгасан.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP сервер</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP сервер</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d цагийн өмнө</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d цагийн өмнө</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d зүйл</item>
+        <item quantity="one">1 зүйл</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d зүйл</item>
+        <item quantity="one">%d зүйл</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d зүйлийг дуртай зүйлсэд нэмсэн.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зүйлийг дуртай зүйлсэд нэмсэн.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d зүйлийг дуртай зүйлсээс арилгасан.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зүйлийг дуртай зүйлсээс арилгасан.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d зүйл %2$s руу зөөсөн</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d зүйл %2$s руу зөөсөн</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d зүйл Хогийн сав руу зөөсөн</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d зүйл Хогийн сав руу зөөсөн</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d сонгогдсон</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d сонгогдсон</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP сервер</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP сервер</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB драйв</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB драйв</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d долоо хоногийн өмнө</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d долоо хоногийн өмнө</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Сүүлд %d шинэ файл нэмсэн</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Сүүлд %d шинэ файл нэмсэн</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d төхөөрөмж байгаа</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d төхөөрөмж байгаа</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d хүлээгдэж буй файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d хүлээгдэж буй файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">%d файл ба 1 хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файл ба 1 хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d файлыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">%d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 файл ба %d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 файл ба %d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">%d далд нөөцийг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d далд нөөцийг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Засахаас өмнөх %d нөөцийг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Засахаас өмнөх %d нөөцийг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">Засахаас өмнөх %1$d нөөц (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Засахаас өмнөх %1$d нөөц (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d шахсан файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d шахсан файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d хуучин татац (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d хуучин татац (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d хуучин медиа файлууд (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d хуучин медиа файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">%2$s-д байгаа %1$d зүйлийг шахахаар оролдоно уу</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%2$s-д байгаа %1$d зүйлийг шахахаар оролдоно уу</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">%1$d зүйлийг %2$s руу хуулахаар оролдоно уу</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d зүйлийг %2$s руу хуулахаар оролдоно уу</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">%2$s-д байгаа %1$d зүйлийг устгахаар оролдоно уу</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%2$s-д байгаа %1$d зүйлийг устгахаар оролдоно уу</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">%1$d зүйлийг %2$s руу зөөхөөр оролдоно уу</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d зүйлийг %2$s руу зөөхөөр оролдоно уу</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Таны SD карт дүүрсэн. %d файлыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таны SD карт дүүрсэн. %d файлыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Таны SD карт дүүрсэн. %d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таны SD карт дүүрсэн. %d хавтсыг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Таны SD карт дүүрсэн. %d зүйлийг бүрмөсөн устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таны SD карт дүүрсэн. %d зүйлийг бүрмөсөн устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Зайг чөлөөлөхийн тулд %dхэрэглүүрүүдийн кэшийг арилгаарай.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Зайг чөлөөлөхийн тулд %dхэрэглүүрийн кэшийг арилгаарай.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Та задалсан бөгөөд цаашид хэрэггүй болсон %dшахсан файлыг устгана уу.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Та задалсан бөгөөд цаашид хэрэггүй болсон %dшахсан файлыг устгана уу.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Та суулгасны дараа хэрэггүй болсон %dсуулгацын файлыг устгана уу.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Та суулгасны дараа хэрэггүй болсон %dсуулгацын файлыг устгана уу.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Энэ файлыг %d өдрийн дараа устгах болно.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Энэ файлыг %d өдрийн дараа устгах болно.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Энэ хавтсыг %d өдрийн дараа устгах болно.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Энэ хавтсыг %d өдрийн дараа устгах болно.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d ангилаагүй файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ангилаагүй файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d хэрэглүүрийг устгах уу?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d хэрэглүүрийг устгах уу?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">Устгах хүртэл %d өдөр</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Устгах хүртэл %d өдөр</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d ашиглаагүй хэрэглүүр (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ашиглаагүй хэрэглүүр (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

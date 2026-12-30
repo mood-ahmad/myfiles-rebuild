@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d uygulama önbelleği (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d uygulama önbelleği (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">%d uygulama arşivlensin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d uygulama arşivlensin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Aynı anda en fazla %d dosya işlemi gerçekleştirilebilir.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Aynı anda en fazla %d dosya işlemi gerçekleştirilebilir.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">En fazla %d öge seçilebilir.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">En fazla %d öge seçilebilir.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Favorilere en fazla %d dosya veya klasör eklenebilir.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Favorilere en fazla %d dosya veya klasör eklenebilir.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">"%d dosya Çöp Kutusu'na taşınamıyor"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d dosya Çöp Kutusu'na taşınamıyor"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">"%d klasör Çöp Kutusu'na taşınamıyor"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d klasör Çöp Kutusu'na taşınamıyor"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">"%d öge Çöp Kutusu'na taşınamıyor"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d öge Çöp Kutusu'na taşınamıyor"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d ses dosyası</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ses dosyası</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d sıkıştırılmış dosya</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d sıkıştırılmış dosya</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d belge</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d belge</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d görüntü</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d görüntü</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d kurulum dosyası</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kurulum dosyası</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d video</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d video</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">%d uygulama için önbellek temizlensin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d uygulama için önbellek temizlensin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">"Seçilen dosyalardan %d tanesi, cloud'da veya USB depolama cihazında bulunduğu için silinecek."</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Seçilen dosyalardan %d tanesi, cloud'da veya USB depolama cihazında bulunduğu için silinecek."</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">"Seçilen klasörlerden %d tanesi, cloud'da veya USB depolama cihazında bulunduğu için silinecek."</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Seçilen klasörlerden %d tanesi, cloud'da veya USB depolama cihazında bulunduğu için silinecek."</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">"Seçilen ögelerden %d tanesi, cloud'da veya USB depolama cihazında bulunduğu için silinecek."</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Seçilen ögelerden %d tanesi, cloud'da veya USB depolama cihazında bulunduğu için silinecek."</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d öge silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d öge silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d kopya dosya (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kopya dosya (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">%d saniye ileri sar</item>
+        <item quantity="one">%d saniye ileri sar</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">%d saniye geri sar</item>
+        <item quantity="one">%d saniye geri sar</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">"%d öge Google Drive'da Çöp Kutusu'na taşınacak. Çöp Kutusu'ndaki ögeler 30 gün sonra silinir."</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d öge Google Drive'da Çöp Kutusu'na taşınacak. Çöp Kutusu'ndaki ögeler 30 gün sonra silinir."</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Dahili depolama alanınız dolu. %d dosya kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dahili depolama alanınız dolu. %d dosya kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Dahili depolama alanınız dolu. %d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dahili depolama alanınız dolu. %d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Dahili depolama alanınız dolu. %d öge kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dahili depolama alanınız dolu. %d öge kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Dahili depolama alanınız ve SD kartınız dolu. %d dosya kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dahili depolama alanınız ve SD kartınız dolu. %d dosya kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Dahili depolama alanınız ve SD kartınız dolu. %d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dahili depolama alanınız ve SD kartınız dolu. %d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Dahili depolama alanınız ve SD kartınız dolu. %d öge kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dahili depolama alanınız ve SD kartınız dolu. %d öge kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d büyük dosya (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d büyük dosya (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d uygulama (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d uygulama (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d ses dosyası (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ses dosyası (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d öge (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d öge (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d sıkıştırılmış dosya (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d sıkıştırılmış dosya (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d belge (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d belge (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d görüntü (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d görüntü (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d kurulum dosyası (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kurulum dosyası (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d video (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d video (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">En fazla %d uygulama penceresi açılabilir.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">En fazla %d uygulama penceresi açılabilir.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 klasör ve %d dosya Çöp kutusuna taşınsın mı?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 klasör ve %d dosya Çöp kutusuna taşınsın mı?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">"%d dosya Çöp kutusu'na taşınsın mı?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d dosya Çöp kutusu'na taşınsın mı?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">"%d klasör Çöp kutusu'na taşınsın mı?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d klasör Çöp kutusu'na taşınsın mı?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">%d klasör ve 1 dosya Çöp kutusuna taşınsın mı?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d klasör ve 1 dosya Çöp kutusuna taşınsın mı?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d yeni bildirim</item>
+        <item quantity="one">%d yeni bildirim</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d öge sıkıştırıldı</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d öge sıkıştırıldı</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d öge %2$s konumuna kopyalandı</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d öge %2$s konumuna kopyalandı</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d gün önce</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d gün önce</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d öge silindi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d öge silindi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Klasör paylaşılamıyor. Klasörler boş.</item>
+        <item quantity="one">Klasör paylaşılamıyor. Klasör boş.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d öge çıkartıldı</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d öge çıkartıldı</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d dosya favorilere eklendi.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dosya favorilere eklendi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d dosya favorilerden kaldırıldı.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dosya favorilerden kaldırıldı.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d klasör favorilere eklendi.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d klasör favorilere eklendi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d klasör favorilerden kaldırıldı.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d klasör favorilerden kaldırıldı.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP sunucusu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP sunucusu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d saat önce</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d saat önce</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d öge</item>
+        <item quantity="one">1 öge</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d öge</item>
+        <item quantity="one">%d öge</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d öge favorilere eklendi.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d öge favorilere eklendi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d öge favorilerden kaldırıldı.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d öge favorilerden kaldırıldı.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d öge %2$s konumuna taşındı</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d öge %2$s konumuna taşındı</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d öge Çöp kutusuna taşındı</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d öge Çöp kutusuna taşındı</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d seçili</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d seçili</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP sunucusu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP sunucusu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB sürücüsü</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB sürücüsü</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d hafta önce</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d hafta önce</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Yakın zamanda %d yeni dosya eklendi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Yakın zamanda %d yeni dosya eklendi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d cihaz mevcut</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d cihaz mevcut</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d bekleyen dosya (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d bekleyen dosya (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">%d dosya ve 1 klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dosya ve 1 klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d dosya kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dosya kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">%d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 dosya ve %d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 dosya ve %d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">%d görünmez yedek kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d görünmez yedek kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">%d düzenleme öncesi yedek kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d düzenleme öncesi yedek kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d düzenleme öncesi yedek (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d düzenleme öncesi yedek (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d sıkıştırılmış dosya (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d sıkıştırılmış dosya (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d eski indirme (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d eski indirme (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d eski medya dosyası (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d eski medya dosyası (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">%1$d ögeyi %2$s içinde sıkıştırmayı tekrar deneyin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ögeyi %2$s içinde sıkıştırmayı tekrar deneyin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">%1$d ögeyi %2$s konumuna kopyalamayı tekrar deneyin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ögeyi %2$s konumuna kopyalamayı tekrar deneyin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">%1$d ögeyi %2$s içinde silmeyi tekrar deneyin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ögeyi %2$s içinde silmeyi tekrar deneyin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">%1$d ögeyi %2$s konumuna taşımayı tekrar deneyin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ögeyi %2$s konumuna taşımayı tekrar deneyin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD kartınız dolu. %d dosya kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD kartınız dolu. %d dosya kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD kartınız dolu. %d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD kartınız dolu. %d klasör kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD kartınız dolu. %d öge kalıcı olarak silinsin mi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD kartınız dolu. %d öge kalıcı olarak silinsin mi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Alan açmak üzere %d uygulama için önbelleği temizleyin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Alan açmak üzere %d uygulama için önbelleği temizleyin.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Çıkarttığınız ve artık ihtiyacınız olmayan %d sıkıştırılmış dosyayı silin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Çıkarttığınız ve artık ihtiyacınız olmayan %d sıkıştırılmış dosyayı silin.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Yüklediğiniz %d kurulum dosyasını silin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Yüklediğiniz %d kurulum dosyasını silin.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Bu dosya %d gün sonra silinecek.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bu dosya %d gün sonra silinecek.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Bu klasör %d gün sonra silinecek.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bu klasör %d gün sonra silinecek.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d kategorize edilmemiş dosya (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kategorize edilmemiş dosya (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d uygulama kaldırılsın mı?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d uygulama kaldırılsın mı?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">Silinmeye %d gün kaldı</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Silinmeye %d gün kaldı</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d kullanılmayan uygulama (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kullanılmayan uygulama (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/network_manage_layout_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.google.android.material.appbar.AppBarLayout android:id="@id/app_bar" android:layout_width="fill_parent" android:layout_height="fill_parent" app:expanded="false" style="@style/Widget.Design.AppBarLayout">
+            <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@id/collapsing_app_bar" android:background="@color/list_background_color" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_scrollFlags="scroll|exitUntilCollapsed" style="@style/CollapsingToolbarLayoutStyle">
+                <androidx.appcompat.widget.Toolbar android:theme="@style/ToolbarStyle" android:layout_gravity="bottom" android:id="@id/toolbar" android:layout_width="fill_parent" android:layout_height="?android:actionBarSize" app:contentInsetEnd="@dimen/action_bar_content_inset" app:contentInsetStart="@dimen/action_bar_content_inset" />
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+        <LinearLayout android:orientation="horizontal" android:id="@id/network_manage_content" android:background="@color/list_background_color" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <View android:id="@id/start_margin" android:background="@color/list_background_color" android:layout_width="0.0dip" android:layout_height="fill_parent" />
+            <LinearLayout android:orientation="vertical" android:id="@id/network_manage_layout" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <FrameLayout android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+                    <androidx.core.widget.NestedScrollView android:scrollbarStyle="outsideOverlay" android:scrollbars="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fadeScrollbars="true" android:paddingStart="@dimen/network_manage_server_padding_start_end" android:paddingEnd="@dimen/network_manage_server_padding_start_end">
+                        <LinearLayout android:orientation="vertical" android:tag="binding_1" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <include android:id="@id/address" layout="@layout/network_edit_layout" />
+                            <include android:id="@id/port" layout="@layout/network_edit_layout" />
+                            <include android:id="@id/security_mode" layout="@layout/network_spinner_security" />
+                            <include android:id="@id/user_name" layout="@layout/network_edit_layout" />
+                            <include android:id="@id/signin" layout="@layout/network_password_layout" />
+                            <include android:id="@id/passphrases" layout="@layout/network_edit_layout" />
+                            <include android:id="@id/encryption" layout="@layout/network_spinner_encryption" />
+                            <include android:id="@id/transfer_mode" layout="@layout/network_spinner_transfer_mode" />
+                            <include android:id="@id/display_name" layout="@layout/network_display_name_edit_layout" />
+                            <include android:id="@id/encoding" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/network_manage_server_last_item_margin_bottom" layout="@layout/network_spinner_encoding" />
+                        </LinearLayout>
+                    </androidx.core.widget.NestedScrollView>
+                </FrameLayout>
+            </LinearLayout>
+            <View android:id="@id/end_margin" android:background="@color/list_background_color" android:layout_width="0.0dip" android:layout_height="fill_parent" />
+        </LinearLayout>
+        <com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout android:layout_gravity="bottom" android:id="@id/sesl_floating_bottom_layout" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.google.android.material.oneui.dividerbuttonlayout.DividerButtonLayout android:layout_gravity="center" android:id="@id/bottom_view" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

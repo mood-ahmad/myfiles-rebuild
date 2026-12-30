@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item>
+        <androidx.appcompat.graphics.drawable.SeslRecoilDrawable app:seslRecoilColor="@color/ripple_color">
+            <item android:id="@android:id/mask">
+                <shape android:shape="rectangle">
+                    <solid android:color="@android:color/black" />
+                    <corners android:radius="@dimen/tablet_list_item_radius" />
+                </shape>
+            </item>
+        </androidx.appcompat.graphics.drawable.SeslRecoilDrawable>
+    </item>
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/ripple_color" />
+                    <corners android:radius="@dimen/tablet_list_item_radius" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</layer-list>

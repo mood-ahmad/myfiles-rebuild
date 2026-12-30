@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/my_files_background_8_0" />
+    <foreground android:drawable="@mipmap/my_files_foreground_8_0" />
+    <monochrome android:drawable="@drawable/ic_my_files_color_palette" />
+</adaptive-icon>

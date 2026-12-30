@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_APP_CACHES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_APP_CACHES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_APP_CACHES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_APP_CACHES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_APP_CACHES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_APP_CACHES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_ARCHIVE_PD_APPS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_ARCHIVE_PD_APPS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_ARCHIVE_PD_APPS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_ARCHIVE_PD_APPS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_ARCHIVE_PD_APPS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_ARCHIVE_PD_APPS_Q %d</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_CANT_PERFORM_MORE_THAN_PD_FILE_OPERATIONS_AT_ONCE %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_CANT_PERFORM_MORE_THAN_PD_FILE_OPERATIONS_AT_ONCE %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_CANT_PERFORM_MORE_THAN_PD_FILE_OPERATIONS_AT_ONCE %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_CANT_PERFORM_MORE_THAN_PD_FILE_OPERATIONS_AT_ONCE %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_CANT_PERFORM_MORE_THAN_PD_FILE_OPERATIONS_AT_ONCE %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_CANT_PERFORM_MORE_THAN_PD_FILE_OPERATIONS_AT_ONCE %d</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_CANT_SELECT_MORE_THAN_PD_ITEMS %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_CANT_SELECT_MORE_THAN_PD_ITEMS %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_CANT_SELECT_MORE_THAN_PD_ITEMS %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_CANT_SELECT_MORE_THAN_PD_ITEMS %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_CANT_SELECT_MORE_THAN_PD_ITEMS %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_CANT_SELECT_MORE_THAN_PD_ITEMS %d</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">PLURAL_OTHER_MF_TPOP_CANT_ADD_MORE_THAN_PD_FILES_OR_FOLDERS_TO_FAVORITES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TPOP_CANT_ADD_MORE_THAN_PD_FILES_OR_FOLDERS_TO_FAVORITES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TPOP_CANT_ADD_MORE_THAN_PD_FILES_OR_FOLDERS_TO_FAVORITES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TPOP_CANT_ADD_MORE_THAN_PD_FILES_OR_FOLDERS_TO_FAVORITES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TPOP_CANT_ADD_MORE_THAN_PD_FILES_OR_FOLDERS_TO_FAVORITES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TPOP_CANT_ADD_MORE_THAN_PD_FILES_OR_FOLDERS_TO_FAVORITES %d</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_CANT_MOVE_PD_FILES_TO_THE_TRASH %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_CANT_MOVE_PD_FILES_TO_THE_TRASH %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_CANT_MOVE_PD_FILES_TO_THE_TRASH %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_CANT_MOVE_PD_FILES_TO_THE_TRASH %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_CANT_MOVE_PD_FILES_TO_THE_TRASH %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_CANT_MOVE_PD_FILES_TO_THE_TRASH %d</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_CANT_MOVE_PD_FOLDERS_TO_THE_TRASH %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_CANT_MOVE_PD_FOLDERS_TO_THE_TRASH %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_CANT_MOVE_PD_FOLDERS_TO_THE_TRASH %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_CANT_MOVE_PD_FOLDERS_TO_THE_TRASH %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_CANT_MOVE_PD_FOLDERS_TO_THE_TRASH %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_CANT_MOVE_PD_FOLDERS_TO_THE_TRASH %d</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_CANT_MOVE_PD_ITEMS_TO_THE_TRASH %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_CANT_MOVE_PD_ITEMS_TO_THE_TRASH %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_CANT_MOVE_PD_ITEMS_TO_THE_TRASH %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_CANT_MOVE_PD_ITEMS_TO_THE_TRASH %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_CANT_MOVE_PD_ITEMS_TO_THE_TRASH %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_CANT_MOVE_PD_ITEMS_TO_THE_TRASH %d</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PD_AUDIO_FILES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PD_AUDIO_FILES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PD_AUDIO_FILES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PD_AUDIO_FILES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PD_AUDIO_FILES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PD_AUDIO_FILES %d</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PD_COMPRESSED_FILES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PD_COMPRESSED_FILES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PD_COMPRESSED_FILES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PD_COMPRESSED_FILES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PD_COMPRESSED_FILES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PD_COMPRESSED_FILES %d</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PD_DOCUMENTS %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PD_DOCUMENTS %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PD_DOCUMENTS %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PD_DOCUMENTS %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PD_DOCUMENTS %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PD_DOCUMENTS %d</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PD_IMAGES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PD_IMAGES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PD_IMAGES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PD_IMAGES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PD_IMAGES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PD_IMAGES %d</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PD_INSTALLATION_FILES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PD_INSTALLATION_FILES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PD_INSTALLATION_FILES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PD_INSTALLATION_FILES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PD_INSTALLATION_FILES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PD_INSTALLATION_FILES %d</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PD_VIDEOS %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PD_VIDEOS %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PD_VIDEOS %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PD_VIDEOS %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PD_VIDEOS %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PD_VIDEOS %d</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_Q %d</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_PD_OF_THE_SELECTED_FILES_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_PD_OF_THE_SELECTED_FILES_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_PD_OF_THE_SELECTED_FILES_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_PD_OF_THE_SELECTED_FILES_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_PD_OF_THE_SELECTED_FILES_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_PD_OF_THE_SELECTED_FILES_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_PD_OF_THE_SELECTED_FOLDERS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_PD_OF_THE_SELECTED_FOLDERS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_PD_OF_THE_SELECTED_FOLDERS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_PD_OF_THE_SELECTED_FOLDERS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_PD_OF_THE_SELECTED_FOLDERS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_PD_OF_THE_SELECTED_FOLDERS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_PD_OF_THE_SELECTED_ITEMS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_PD_OF_THE_SELECTED_ITEMS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_PD_OF_THE_SELECTED_ITEMS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_PD_OF_THE_SELECTED_ITEMS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_PD_OF_THE_SELECTED_ITEMS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_PD_OF_THE_SELECTED_ITEMS_WILL_BE_DELETED_BECAUSE_THEYRE_ON_THE_CLOUD_OR_A_USB_STORAGE_DEVICE %d</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_DELETE_PD_ITEMS_Q %d</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_DUPLICATE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_DUPLICATE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_DUPLICATE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_DUPLICATE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_DUPLICATE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_DUPLICATE_FILES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_PD_ITEMS_WILL_BE_MOVED_TO_THE_TRASH_IN_GOOGLE_DRIVE_ITEMS_IN_TRASH_ARE_DELETED_AFTER_30_DAYS %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_PD_ITEMS_WILL_BE_MOVED_TO_THE_TRASH_IN_GOOGLE_DRIVE_ITEMS_IN_TRASH_ARE_DELETED_AFTER_30_DAYS %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_PD_ITEMS_WILL_BE_MOVED_TO_THE_TRASH_IN_GOOGLE_DRIVE_ITEMS_IN_TRASH_ARE_DELETED_AFTER_30_DAYS %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_PD_ITEMS_WILL_BE_MOVED_TO_THE_TRASH_IN_GOOGLE_DRIVE_ITEMS_IN_TRASH_ARE_DELETED_AFTER_30_DAYS %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_PD_ITEMS_WILL_BE_MOVED_TO_THE_TRASH_IN_GOOGLE_DRIVE_ITEMS_IN_TRASH_ARE_DELETED_AFTER_30_DAYS %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_PD_ITEMS_WILL_BE_MOVED_TO_THE_TRASH_IN_GOOGLE_DRIVE_ITEMS_IN_TRASH_ARE_DELETED_AFTER_30_DAYS %d</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_YOUR_INTERNAL_STORAGE_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_YOUR_INTERNAL_STORAGE_AND_SD_CARD_ARE_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_LARGE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_LARGE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_LARGE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_LARGE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_LARGE_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_LARGE_FILES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_APPS_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_AUDIO_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_AUDIO_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_AUDIO_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_AUDIO_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_AUDIO_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_AUDIO_FILES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">PLURAL_OTHER_IDLE_BODY_P1SD_ITEMS_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_IDLE_BODY_P1SD_ITEMS_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_IDLE_BODY_P1SD_ITEMS_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_IDLE_BODY_P1SD_ITEMS_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_IDLE_BODY_P1SD_ITEMS_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_IDLE_BODY_P1SD_ITEMS_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_DOCUMENTS_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_DOCUMENTS_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_DOCUMENTS_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_DOCUMENTS_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_DOCUMENTS_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_DOCUMENTS_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_IMAGES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_IMAGES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_IMAGES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_IMAGES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_IMAGES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_IMAGES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_INSTALLATION_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_INSTALLATION_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_INSTALLATION_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_INSTALLATION_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_INSTALLATION_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_INSTALLATION_FILES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_VIDEOS_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_VIDEOS_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_VIDEOS_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_VIDEOS_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_VIDEOS_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_VIDEOS_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">PLURAL_OTHER_DEX_TPOP_CANT_OPEN_MORE_THAN_PD_APP_WINDOWS %d</item>
+        <item quantity="zero">PLURAL_ZERO_DEX_TPOP_CANT_OPEN_MORE_THAN_PD_APP_WINDOWS %d</item>
+        <item quantity="one">PLURAL_ONE_DEX_TPOP_CANT_OPEN_MORE_THAN_PD_APP_WINDOWS %d</item>
+        <item quantity="two">PLURAL_TWO_DEX_TPOP_CANT_OPEN_MORE_THAN_PD_APP_WINDOWS %d</item>
+        <item quantity="few">PLURAL_FEW_DEX_TPOP_CANT_OPEN_MORE_THAN_PD_APP_WINDOWS %d</item>
+        <item quantity="many">PLURAL_MANY_DEX_TPOP_CANT_OPEN_MORE_THAN_PD_APP_WINDOWS %d</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_MOVE_1_FOLDER_AND_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_MOVE_1_FOLDER_AND_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_MOVE_1_FOLDER_AND_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_MOVE_1_FOLDER_AND_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_MOVE_1_FOLDER_AND_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_MOVE_1_FOLDER_AND_PD_FILES_TO_THE_TRASH_Q %d</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_MOVE_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_MOVE_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_MOVE_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_MOVE_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_MOVE_PD_FILES_TO_THE_TRASH_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_MOVE_PD_FILES_TO_THE_TRASH_Q %d</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_MOVE_PD_FOLDERS_TO_THE_TRASH_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_MOVE_PD_FOLDERS_TO_THE_TRASH_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_MOVE_PD_FOLDERS_TO_THE_TRASH_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_MOVE_PD_FOLDERS_TO_THE_TRASH_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_MOVE_PD_FOLDERS_TO_THE_TRASH_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_MOVE_PD_FOLDERS_TO_THE_TRASH_Q %d</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_MOVE_PD_FOLDERS_AND_1_FILE_TO_THE_TRASH_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_MOVE_PD_FOLDERS_AND_1_FILE_TO_THE_TRASH_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_MOVE_PD_FOLDERS_AND_1_FILE_TO_THE_TRASH_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_MOVE_PD_FOLDERS_AND_1_FILE_TO_THE_TRASH_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_MOVE_PD_FOLDERS_AND_1_FILE_TO_THE_TRASH_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_MOVE_PD_FOLDERS_AND_1_FILE_TO_THE_TRASH_Q %d</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">PLURAL_OTHER_MF_TBOPT_PD_ITEMS_COMPRESSED %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TBOPT_PD_ITEMS_COMPRESSED %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TBOPT_PD_ITEMS_COMPRESSED %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TBOPT_PD_ITEMS_COMPRESSED %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TBOPT_PD_ITEMS_COMPRESSED %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TBOPT_PD_ITEMS_COMPRESSED %d</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">PLURAL_OTHER_MF_TBOPT_P1SD_ITEMS_COPIED_TO_P2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TBOPT_P1SD_ITEMS_COPIED_TO_P2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_TBOPT_P1SD_ITEMS_COPIED_TO_P2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_TBOPT_P1SD_ITEMS_COPIED_TO_P2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_TBOPT_P1SD_ITEMS_COPIED_TO_P2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_TBOPT_P1SD_ITEMS_COPIED_TO_P2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PD_DAYS_AGO %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PD_DAYS_AGO %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PD_DAYS_AGO %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PD_DAYS_AGO %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PD_DAYS_AGO %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PD_DAYS_AGO %d</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">PLURAL_OTHER_MF_TBOPT_PD_ITEMS_DELETED %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TBOPT_PD_ITEMS_DELETED %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TBOPT_PD_ITEMS_DELETED %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TBOPT_PD_ITEMS_DELETED %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TBOPT_PD_ITEMS_DELETED %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TBOPT_PD_ITEMS_DELETED %d</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">DREAM_MF_TPOP_CANT_SHARE_FOLDERS_FOLDERS_EMPTY</item>
+        <item quantity="one">DREAM_MF_TPOP_CANT_SHARE_FOLDER_FOLDER_EMPTY</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">PLURAL_OTHER_MF_TBOPT_PD_ITEMS_EXTRACTED %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TBOPT_PD_ITEMS_EXTRACTED %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TBOPT_PD_ITEMS_EXTRACTED %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TBOPT_PD_ITEMS_EXTRACTED %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TBOPT_PD_ITEMS_EXTRACTED %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TBOPT_PD_ITEMS_EXTRACTED %d</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">PLURAL_OTHER_MF_TPOP_PD_FILES_ADDED_TO_FAVORITES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TPOP_PD_FILES_ADDED_TO_FAVORITES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TPOP_PD_FILES_ADDED_TO_FAVORITES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TPOP_PD_FILES_ADDED_TO_FAVORITES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TPOP_PD_FILES_ADDED_TO_FAVORITES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TPOP_PD_FILES_ADDED_TO_FAVORITES %d</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">PLURAL_OTHER_MF_TPOP_PD_FILES_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TPOP_PD_FILES_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TPOP_PD_FILES_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TPOP_PD_FILES_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TPOP_PD_FILES_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TPOP_PD_FILES_REMOVED_FROM_FAVORITES %d</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">PLURAL_OTHER_MF_TPOP_PD_FOLDERS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TPOP_PD_FOLDERS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TPOP_PD_FOLDERS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TPOP_PD_FOLDERS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TPOP_PD_FOLDERS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TPOP_PD_FOLDERS_ADDED_TO_FAVORITES %d</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">PLURAL_OTHER_MF_TPOP_PD_FOLDERS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TPOP_PD_FOLDERS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TPOP_PD_FOLDERS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TPOP_PD_FOLDERS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TPOP_PD_FOLDERS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TPOP_PD_FOLDERS_REMOVED_FROM_FAVORITES %d</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">PLURAL_OTHER_MF_OPT_PD_FTP_SERVERS %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_OPT_PD_FTP_SERVERS %d</item>
+        <item quantity="one">PLURAL_ONE_MF_OPT_PD_FTP_SERVERS %d</item>
+        <item quantity="two">PLURAL_TWO_MF_OPT_PD_FTP_SERVERS %d</item>
+        <item quantity="few">PLURAL_FEW_MF_OPT_PD_FTP_SERVERS %d</item>
+        <item quantity="many">PLURAL_MANY_MF_OPT_PD_FTP_SERVERS %d</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">PLURAL_OTHER_MF_OPT_PD_HOURS_AGO_ABB %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_OPT_PD_HOURS_AGO_ABB %d</item>
+        <item quantity="one">PLURAL_ONE_MF_OPT_PD_HOURS_AGO_ABB %d</item>
+        <item quantity="two">PLURAL_TWO_MF_OPT_PD_HOURS_AGO_ABB %d</item>
+        <item quantity="few">PLURAL_FEW_MF_OPT_PD_HOURS_AGO_ABB %d</item>
+        <item quantity="many">PLURAL_MANY_MF_OPT_PD_HOURS_AGO_ABB %d</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">IDS_MF_BODY_PD_ITEMS %d</item>
+        <item quantity="one">IDS_EMAIL_BODY_1_ITEM_ABB</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">IDS_MF_BODY_PD_ITEMS %d</item>
+        <item quantity="one">IDS_MF_BODY_PD_ITEM %d</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">PLURAL_OTHER_MF_TPOP_PD_ITEMS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TPOP_PD_ITEMS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TPOP_PD_ITEMS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TPOP_PD_ITEMS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TPOP_PD_ITEMS_ADDED_TO_FAVORITES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TPOP_PD_ITEMS_ADDED_TO_FAVORITES %d</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">PLURAL_OTHER_MF_TPOP_PD_ITEMS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TPOP_PD_ITEMS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TPOP_PD_ITEMS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TPOP_PD_ITEMS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TPOP_PD_ITEMS_REMOVED_FROM_FAVORITES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TPOP_PD_ITEMS_REMOVED_FROM_FAVORITES %d</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">PLURAL_OTHER_MF_TBOPT_P1SD_ITEMS_MOVED_TO_P2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TBOPT_P1SD_ITEMS_MOVED_TO_P2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_TBOPT_P1SD_ITEMS_MOVED_TO_P2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_TBOPT_P1SD_ITEMS_MOVED_TO_P2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_TBOPT_P1SD_ITEMS_MOVED_TO_P2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_TBOPT_P1SD_ITEMS_MOVED_TO_P2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">PLURAL_OTHER_MF_TBOPT_PD_ITEMS_MOVED_TO_TRASH %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_TBOPT_PD_ITEMS_MOVED_TO_TRASH %d</item>
+        <item quantity="one">PLURAL_ONE_MF_TBOPT_PD_ITEMS_MOVED_TO_TRASH %d</item>
+        <item quantity="two">PLURAL_TWO_MF_TBOPT_PD_ITEMS_MOVED_TO_TRASH %d</item>
+        <item quantity="few">PLURAL_FEW_MF_TBOPT_PD_ITEMS_MOVED_TO_TRASH %d</item>
+        <item quantity="many">PLURAL_MANY_MF_TBOPT_PD_ITEMS_MOVED_TO_TRASH %d</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">PLURAL_OTHER_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="zero">PLURAL_ZERO_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="one">PLURAL_ONE_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="two">PLURAL_TWO_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="few">PLURAL_FEW_IDLE_HEADER_PD_SELECTED %d</item>
+        <item quantity="many">PLURAL_MANY_IDLE_HEADER_PD_SELECTED %d</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">PLURAL_OTHER_MF_OPT_PD_SFTP_SERVERS %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_OPT_PD_SFTP_SERVERS %d</item>
+        <item quantity="one">PLURAL_ONE_MF_OPT_PD_SFTP_SERVERS %d</item>
+        <item quantity="two">PLURAL_TWO_MF_OPT_PD_SFTP_SERVERS %d</item>
+        <item quantity="few">PLURAL_FEW_MF_OPT_PD_SFTP_SERVERS %d</item>
+        <item quantity="many">PLURAL_MANY_MF_OPT_PD_SFTP_SERVERS %d</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">PLURAL_OTHER_MF_OPT_PD_SMB_DRIVES %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_OPT_PD_SMB_DRIVES %d</item>
+        <item quantity="one">PLURAL_ONE_MF_OPT_PD_SMB_DRIVES %d</item>
+        <item quantity="two">PLURAL_TWO_MF_OPT_PD_SMB_DRIVES %d</item>
+        <item quantity="few">PLURAL_FEW_MF_OPT_PD_SMB_DRIVES %d</item>
+        <item quantity="many">PLURAL_MANY_MF_OPT_PD_SMB_DRIVES %d</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PD_WEEKS_AGO %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PD_WEEKS_AGO %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PD_WEEKS_AGO %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PD_WEEKS_AGO %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PD_WEEKS_AGO %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PD_WEEKS_AGO %d</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PD_NEW_FILES_ADDED_RECENTLY %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PD_NEW_FILES_ADDED_RECENTLY %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PD_NEW_FILES_ADDED_RECENTLY %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PD_NEW_FILES_ADDED_RECENTLY %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PD_NEW_FILES_ADDED_RECENTLY %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PD_NEW_FILES_ADDED_RECENTLY %d</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">PLURAL_OTHER_MF_OPT_PD_DEVICES_AVAILABLE %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_OPT_PD_DEVICES_AVAILABLE %d</item>
+        <item quantity="one">PLURAL_ONE_MF_OPT_PD_DEVICES_AVAILABLE %d</item>
+        <item quantity="two">PLURAL_TWO_MF_OPT_PD_DEVICES_AVAILABLE %d</item>
+        <item quantity="few">PLURAL_FEW_MF_OPT_PD_DEVICES_AVAILABLE %d</item>
+        <item quantity="many">PLURAL_MANY_MF_OPT_PD_DEVICES_AVAILABLE %d</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_PENDING_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_PENDING_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_PENDING_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_PENDING_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_PENDING_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_PENDING_FILES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_PERMANENTLY_DELETE_PD_FILES_AND_1_FOLDER_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_PERMANENTLY_DELETE_PD_FILES_AND_1_FOLDER_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_PERMANENTLY_DELETE_PD_FILES_AND_1_FOLDER_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_PERMANENTLY_DELETE_PD_FILES_AND_1_FOLDER_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_PERMANENTLY_DELETE_PD_FILES_AND_1_FOLDER_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_PERMANENTLY_DELETE_PD_FILES_AND_1_FOLDER_Q %d</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_PERMANENTLY_DELETE_1_FILE_AND_PD_FOLDERS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_PERMANENTLY_DELETE_1_FILE_AND_PD_FOLDERS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_PERMANENTLY_DELETE_1_FILE_AND_PD_FOLDERS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_PERMANENTLY_DELETE_1_FILE_AND_PD_FOLDERS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_PERMANENTLY_DELETE_1_FILE_AND_PD_FOLDERS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_PERMANENTLY_DELETE_1_FILE_AND_PD_FOLDERS_Q %d</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PERMANENTLY_DELETE_PD_INVISIBLE_BACKUPS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PERMANENTLY_DELETE_PD_INVISIBLE_BACKUPS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PERMANENTLY_DELETE_PD_INVISIBLE_BACKUPS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PERMANENTLY_DELETE_PD_INVISIBLE_BACKUPS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PERMANENTLY_DELETE_PD_INVISIBLE_BACKUPS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PERMANENTLY_DELETE_PD_INVISIBLE_BACKUPS_Q %d</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_PERMANENTLY_DELETE_PD_PRE_EDIT_BACKUPS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_PERMANENTLY_DELETE_PD_PRE_EDIT_BACKUPS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_PERMANENTLY_DELETE_PD_PRE_EDIT_BACKUPS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_PERMANENTLY_DELETE_PD_PRE_EDIT_BACKUPS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_PERMANENTLY_DELETE_PD_PRE_EDIT_BACKUPS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_PERMANENTLY_DELETE_PD_PRE_EDIT_BACKUPS_Q %d</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_PRE_EDIT_BACKUPS_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_PRE_EDIT_BACKUPS_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_PRE_EDIT_BACKUPS_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_PRE_EDIT_BACKUPS_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_PRE_EDIT_BACKUPS_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_PRE_EDIT_BACKUPS_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_COMPRESSED_FILES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_OLD_DOWNLOADS_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_OLD_DOWNLOADS_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_OLD_DOWNLOADS_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_OLD_DOWNLOADS_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_OLD_DOWNLOADS_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_OLD_DOWNLOADS_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_OLD_MEDIA_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_OLD_MEDIA_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_OLD_MEDIA_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_OLD_MEDIA_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_OLD_MEDIA_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_OLD_MEDIA_FILES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">PLURAL_OTHER_MF_NPBODY_RETRY_COMPRESSING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_NPBODY_RETRY_COMPRESSING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_NPBODY_RETRY_COMPRESSING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_NPBODY_RETRY_COMPRESSING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_NPBODY_RETRY_COMPRESSING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_NPBODY_RETRY_COMPRESSING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">PLURAL_OTHER_MF_NPBODY_RETRY_COPYING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_NPBODY_RETRY_COPYING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_NPBODY_RETRY_COPYING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_NPBODY_RETRY_COPYING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_NPBODY_RETRY_COPYING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_NPBODY_RETRY_COPYING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">PLURAL_OTHER_MF_NPBODY_RETRY_DELETING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_NPBODY_RETRY_DELETING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_NPBODY_RETRY_DELETING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_NPBODY_RETRY_DELETING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_NPBODY_RETRY_DELETING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_NPBODY_RETRY_DELETING_P1SD_ITEMS_IN_P2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">PLURAL_OTHER_MF_NPBODY_RETRY_MOVING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_NPBODY_RETRY_MOVING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_NPBODY_RETRY_MOVING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_NPBODY_RETRY_MOVING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_NPBODY_RETRY_MOVING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_NPBODY_RETRY_MOVING_P1SD_ITEMS_TO_P2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FILES_Q %d</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_FOLDERS_Q %d</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_YOUR_SD_CARD_IS_FULL_PERMANENTLY_DELETE_PD_ITEMS_Q %d</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_TO_FREE_UP_SPACE %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_TO_FREE_UP_SPACE %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_TO_FREE_UP_SPACE %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_TO_FREE_UP_SPACE %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_TO_FREE_UP_SPACE %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_CLEAR_CACHE_FOR_PD_APPS_TO_FREE_UP_SPACE %d</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_DELETE_PD_COMPRESSED_FILES_YOUVE_EXTRACTED_AND_DONT_NEED_ANYMORE %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_DELETE_PD_COMPRESSED_FILES_YOUVE_EXTRACTED_AND_DONT_NEED_ANYMORE %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_DELETE_PD_COMPRESSED_FILES_YOUVE_EXTRACTED_AND_DONT_NEED_ANYMORE %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_DELETE_PD_COMPRESSED_FILES_YOUVE_EXTRACTED_AND_DONT_NEED_ANYMORE %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_DELETE_PD_COMPRESSED_FILES_YOUVE_EXTRACTED_AND_DONT_NEED_ANYMORE %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_DELETE_PD_COMPRESSED_FILES_YOUVE_EXTRACTED_AND_DONT_NEED_ANYMORE %d</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_DELETE_PD_INSTALLATION_FILES_YOUVE_INSTALLED %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_DELETE_PD_INSTALLATION_FILES_YOUVE_INSTALLED %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_DELETE_PD_INSTALLATION_FILES_YOUVE_INSTALLED %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_DELETE_PD_INSTALLATION_FILES_YOUVE_INSTALLED %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_DELETE_PD_INSTALLATION_FILES_YOUVE_INSTALLED %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_DELETE_PD_INSTALLATION_FILES_YOUVE_INSTALLED %d</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_THIS_FILE_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_THIS_FILE_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_THIS_FILE_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_THIS_FILE_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_THIS_FILE_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_THIS_FILE_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_THIS_FOLDER_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_THIS_FOLDER_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_THIS_FOLDER_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_THIS_FOLDER_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_THIS_FOLDER_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_THIS_FOLDER_WILL_BE_DELETED_IN_PD_DAYS %d</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_UNCATEGORIZED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_UNCATEGORIZED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_UNCATEGORIZED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_UNCATEGORIZED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_UNCATEGORIZED_FILES_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_UNCATEGORIZED_FILES_HP2SS %1$d %2$s</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">PLURAL_OTHER_MF_BODY_UNINSTALL_PD_APPS_Q %d</item>
+        <item quantity="zero">PLURAL_ZERO_MF_BODY_UNINSTALL_PD_APPS_Q %d</item>
+        <item quantity="one">PLURAL_ONE_MF_BODY_UNINSTALL_PD_APPS_Q %d</item>
+        <item quantity="two">PLURAL_TWO_MF_BODY_UNINSTALL_PD_APPS_Q %d</item>
+        <item quantity="few">PLURAL_FEW_MF_BODY_UNINSTALL_PD_APPS_Q %d</item>
+        <item quantity="many">PLURAL_MANY_MF_BODY_UNINSTALL_PD_APPS_Q %d</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">PLURAL_OTHER_IDLE_HEADER_PD_DAYS_UNTIL_DELETION %d</item>
+        <item quantity="zero">PLURAL_ZERO_IDLE_HEADER_PD_DAYS_UNTIL_DELETION %d</item>
+        <item quantity="one">PLURAL_ONE_IDLE_HEADER_PD_DAYS_UNTIL_DELETION %d</item>
+        <item quantity="two">PLURAL_TWO_IDLE_HEADER_PD_DAYS_UNTIL_DELETION %d</item>
+        <item quantity="few">PLURAL_FEW_IDLE_HEADER_PD_DAYS_UNTIL_DELETION %d</item>
+        <item quantity="many">PLURAL_MANY_IDLE_HEADER_PD_DAYS_UNTIL_DELETION %d</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">PLURAL_OTHER_MF_HEADER_P1SD_UNUSED_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="zero">PLURAL_ZERO_MF_HEADER_P1SD_UNUSED_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="one">PLURAL_ONE_MF_HEADER_P1SD_UNUSED_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="two">PLURAL_TWO_MF_HEADER_P1SD_UNUSED_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="few">PLURAL_FEW_MF_HEADER_P1SD_UNUSED_APPS_HP2SS %1$d %2$s</item>
+        <item quantity="many">PLURAL_MANY_MF_HEADER_P1SD_UNUSED_APPS_HP2SS %1$d %2$s</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.util.SeslShapeDrawable android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:radius="@dimen/brief_summary_layout_rounded_radius" />
+    <solid android:color="@color/brief_background_color" />
+</androidx.appcompat.util.SeslShapeDrawable>

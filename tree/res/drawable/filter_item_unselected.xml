@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.graphics.drawable.SeslRecoilDrawable app:seslRecoilColor="@color/ripple_color"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:top="@dimen/search_flexbox_item_margin_vertical" android:bottom="@dimen/search_flexbox_item_margin_vertical" android:start="@dimen/search_flexbox_item_margin_horizontal" android:end="@dimen/search_flexbox_item_margin_horizontal">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/capsule_radius" />
+            <stroke android:width="@dimen/search_filter_item_bg_stroke_unselected" android:color="@color/search_filter_item_bg_color_unselected" />
+        </shape>
+    </item>
+    <item android:id="@android:id/mask" android:top="@dimen/search_flexbox_item_margin_vertical" android:bottom="@dimen/search_flexbox_item_margin_vertical" android:start="@dimen/search_flexbox_item_margin_horizontal" android:end="@dimen/search_flexbox_item_margin_horizontal">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/capsule_radius" />
+        </shape>
+    </item>
+</androidx.appcompat.graphics.drawable.SeslRecoilDrawable>

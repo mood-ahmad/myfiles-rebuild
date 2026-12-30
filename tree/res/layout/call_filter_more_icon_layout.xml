@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/download_history_file_type_bg" android:layout_width="@dimen/call_filter_more_icon_width" android:layout_height="@dimen/call_filter_more_icon_height"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/call_filter_more_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/more_ellipsis_horizontal" android:tint="@color/search_filter_item_text_color" />
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <androidx.appcompat.util.SeslShapeDrawable android:shape="rectangle">
+            <corners android:radius="@dimen/category_folder_mask_background_shape_radius" />
+            <gradient android:startColor="@color/category_folder_mask_background_start_color" android:endColor="@color/category_folder_mask_background_end_color" android:angle="270.0" />
+        </androidx.appcompat.util.SeslShapeDrawable>
+    </item>
+</layer-list>

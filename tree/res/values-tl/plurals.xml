@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d cache ng app (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d cache ng app (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">I-archive ang %d app?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">I-archive ang %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Hindi makapagsagawa ng higit sa %d file na operasyon na sabay-sabay.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hindi makapagsagawa ng higit sa %d file na operasyon na sabay-sabay.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Hindi makapili ng higit sa %d item.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hindi makapili ng higit sa %d item.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Hindi makadaragdag ng higit sa %d file o folder sa mga paborito.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hindi makadaragdag ng higit sa %d file o folder sa mga paborito.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Hindi mailipat ang %d file sa Trash</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hindi mailipat ang %d file sa Trash</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Hindi mailipat ang %d folder sa Trash</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hindi mailipat ang %d folder sa Trash</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Hindi mailipat ang %d item sa Trash</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hindi mailipat ang %d item sa Trash</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d audio file</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d audio file</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d naka-compress na file</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d naka-compress na file</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumento</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dokumento</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d larawan</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d larawan</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d file sa pag-install</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d file sa pag-install</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d video</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d video</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">I-clear ang cache para sa %d app?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">I-clear ang cache para sa %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">Tatanggalin ang %d sa mga piniling file dahil nasa cloud ang mga ito o sa isang USB storage device.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tatanggalin ang %d sa mga piniling file dahil nasa cloud ito o sa isang USB storage device.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">Tatanggalin ang %d sa mga piniling folder dahil nasa cloud ang mga ito o sa isang USB storage device.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tatanggalin ang %d sa mga piniling folder dahil nasa cloud ito o sa isang USB storage device.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">Tatanggalin ang %d sa mga piniling item dahil nasa cloud ang mga ito o sa isang USB storage device.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tatanggalin ang %d sa mga piniling item dahil nasa cloud ito o sa isang USB storage device.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Tanggalin ang %d item?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tanggalin ang %d item?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d duplicate na file (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d duplicate na file (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">I-fast forward nang %d na segundo</item>
+        <item quantity="one">I-fast forward nang %d segundo</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">I-rewind nang %d na segundo</item>
+        <item quantity="one">I-rewind nang %d segundo</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d item ang ililipat sa Trash sa Google Drive. Tatanggalin ang mga item na nasa Trash pagkalipas ng 30 araw.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item ang ililipat sa Trash sa Google Drive. Tatanggalin ang mga item na nasa Trash pagkalipas ng 30 araw.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Puno na ang internal storage mo. Permanenteng tanggalin ang %d file?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Puno na ang internal storage mo. Permanenteng tanggalin ang %d file?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Puno na ang internal storage mo. Permanenteng tanggalin ang %d folder?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Puno na ang internal storage mo. Permanenteng tanggalin ang %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Puno na ang internal storage mo. Permanenteng tanggalin ang %d item?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Puno na ang internal storage mo. Permanenteng tanggalin ang %d item?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Puno na ang internal storage at SD card mo. Permanenteng tanggalin ang %d file?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Puno na ang internal storage at SD card mo. Permanenteng tanggalin ang %d file?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Puno na ang internal storage at SD card mo. Permanenteng tanggalin ang %d folder?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Puno na ang internal storage at SD card mo. Permanenteng tanggalin ang %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Puno na ang internal storage at SD card mo. Permanenteng tanggalin ang %d item?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Puno na ang internal storage at SD card mo. Permanenteng tanggalin ang %d item?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d malaking file (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d malaking file (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d app (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d app (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d audio file (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d audio file (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d item (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d item (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d compressed file (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d compressed file (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumento (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dokumento (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d larawan (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d larawan (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d installation file (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d installation file (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d video (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d video (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Hindi makabubukas ng higit sa %d app window.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hindi makabubukas ng higit sa %d app window.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Ilipat ang 1 folder at %d file sa Trash?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ilipat ang 1 folder at %d file sa Trash?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Ilipat ang %d file sa Trash?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ilipat ang %d file sa Trash?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Ilipat ang %d folder sa Trash?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ilipat ang %d folder sa Trash?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Ilipat ang %d folder at 1 file sa Trash?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ilipat ang %d folder at 1 file sa Trash?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d na bagong notification</item>
+        <item quantity="one">%d bagong notification</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">Nai-compress ang %d item</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nai-compress ang %d item</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d item ang ikinopya sa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d item ang ikinopya sa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d araw ang nakalipas</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d araw ang nakalipas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d item ang tinanggal</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item ang tinanggal</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Hindi maibahagi ang mga folder. Walang laman ang mga folder.</item>
+        <item quantity="one">Hindi maibahagi ang folder. Walang laman ang folder.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">Nai-extract ang %d item</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nai-extract ang %d item</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d file ang naidagdag sa mga paborito.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d file ang naidagdag sa mga paborito.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d file ang inalis mula sa mga paborito.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d file ang inalis mula sa mga paborito.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d folder ang naidagdag sa mga paborito.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d folder ang naidagdag sa mga paborito.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d folder ang inalis mula sa mga paborito.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d folder ang inalis mula sa mga paborito.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP server</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP server</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d oras ang nakalipas</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d oras ang nakalipas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d (na) item</item>
+        <item quantity="one">1 item</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d (na) item</item>
+        <item quantity="one">%d item</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d item ang naidagdag sa mga paborito.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item ang naidagdag sa mga paborito.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d item ang inalis mula sa mga paborito.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item ang inalis mula sa mga paborito.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d item ang inilipat sa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d item ang inilipat sa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d item ang inilipat sa Trash</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d item ang inilipat sa Trash</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d ang napili</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ang napili</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP server</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP server</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB drive</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB drive</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d linggo ang nakalipas</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d linggo ang nakalipas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d bagong file ang idinagdag kamakailan</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d bagong file ang idinagdag kamakailan</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d device ang magagamit</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d device ang magagamit</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d nakabinbin na file (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d nakabinbin na file (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Permanenteng tanggalin ang %d file at 1 folder?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Permanenteng tanggalin ang %d file at 1 folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Permanenteng tanggalin ang %d file?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Permanenteng tanggalin ang %d file?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Permanenteng tanggalin ang %d folder?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Permanenteng tanggalin ang %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Permanenteng tanggalin ang 1 file at %d folder?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Permanenteng tanggalin ang 1 file at %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Permanenteng tanggalin ang %d di-makitang backup?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Permanenteng tanggalin ang %d di-makitang backup?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Permanenteng tanggalin ang %d pre-edit na backup?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Permanenteng tanggalin ang %d pre-edit na backup?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d pre-edit na backup (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d pre-edit na backup (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d compressed file (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d compressed file (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d lumang download (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d lumang download (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d lumang media file (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d lumang media file (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Subukang i-compress muli ang %1$d item sa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Subukang i-compress muli ang %1$d item sa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Subukang ikopya muli ang %1$d item sa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Subukang ikopya muli ang %1$d item sa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Subukang tanggalin muli ang %1$d item sa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Subukang tanggalin muli ang %1$d item sa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Subukang ilipat muli ang %1$d item sa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Subukang ilipat muli ang %1$d item sa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Puno na ang SD card mo. Permanenteng tanggalin ang %d file?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Puno na ang SD card mo. Permanenteng tanggalin ang %d file?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Puno na ang SD card mo. Permanenteng tanggalin ang %d folder?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Puno na ang SD card mo. Permanenteng tanggalin ang %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Puno na ang SD card mo. Permanenteng tanggalin ang %d item?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Puno na ang SD card mo. Permanenteng tanggalin ang %d item?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">I-clear ang cache para sa %d app para magbakante ng espasyo.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">I-clear ang cache para sa %d app para magbakante ng espasyo.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Tanggalin ang %d compressed file na na-extract mo at hindi mo na kailangan.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tanggalin ang %d compressed file na na-extract mo at hindi mo na kailangan.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Tanggalin ang %d installation file na na-install mo na.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tanggalin ang %d installation file na na-install mo na.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Tatanggalin ang file na ito sa loob ng %d araw.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tatanggalin ang file na ito sa loob ng %d araw.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Tatanggalin ang folder na ito sa loob ng %d araw.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tatanggalin ang folder na ito sa loob ng %d araw.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d file na hindi nakakategorya (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d file na hindi nakakategorya (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">I-uninstall ang %d app?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">I-uninstall ang %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d araw bago tanggalin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d araw bago tanggalin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d di-ginamit na app (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d di-ginamit na app (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

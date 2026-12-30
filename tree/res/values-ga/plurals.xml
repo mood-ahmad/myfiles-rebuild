@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d taisce feidhmchlár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d taisce feidhmchlár (%2$s)</item>
+        <item quantity="two">%1$d thaisce feidhmchlár (%2$s)</item>
+        <item quantity="few">%1$d thaisce feidhmchlár (%2$s)</item>
+        <item quantity="many">%1$d dtaisce feidhmchlár (%2$s)</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Cuir feidhmchláir (%d) sa chartlann?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Cuir %d fheidhmchlár sa chartlann?</item>
+        <item quantity="two">Cuir %d fheidhmchlár sa chartlann?</item>
+        <item quantity="few">Cuir %d fheidhmchlár sa chartlann?</item>
+        <item quantity="many">Cuir %d bhfeidhmchlár sa chartlann?</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Ní féidir níos mó ná %d oibríocht chomhaid a dhéanamh ag am amháin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ní féidir níos mó ná %d oibríocht chomhaid a dhéanamh ag am amháin.</item>
+        <item quantity="two">Ní féidir níos mó ná %d oibríocht chomhaid a dhéanamh ag am amháin.</item>
+        <item quantity="few">Ní féidir níos mó ná %d oibríocht chomhaid a dhéanamh ag am amháin.</item>
+        <item quantity="many">Ní féidir níos mó ná %d n-oibríocht chomhaid a dhéanamh ag am amháin.</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Ní féidir níos mó ná %d mír a roghnú.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ní féidir níos mó ná %d mhír a roghnú.</item>
+        <item quantity="two">Ní féidir níos mó ná %d mhír a roghnú.</item>
+        <item quantity="few">Ní féidir níos mó ná %d mhír a roghnú.</item>
+        <item quantity="many">Ní féidir níos mó ná %d mír a roghnú.</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Ní féidir níos mó ná %d comhad ná fillteán a chur le ceanáin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ní féidir níos mó ná %d chomhad ná fillteán a chur le ceanáin.</item>
+        <item quantity="two">Ní féidir níos mó ná %d chomhad ná fillteán a chur le ceanáin.</item>
+        <item quantity="few">Ní féidir níos mó ná %d chomhad ná fillteán a chur le ceanáin.</item>
+        <item quantity="many">Ní féidir níos mó ná %d gcomhad ná fillteán a chur le ceanáin.</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Ní féidir %d comhad a bhogadh chuig an mBruscar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ní féidir %d chomhad a bhogadh chuig an mBruscar</item>
+        <item quantity="two">Ní féidir %d chomhad a bhogadh chuig an mBruscar</item>
+        <item quantity="few">Ní féidir %d chomhad a bhogadh chuig an mBruscar</item>
+        <item quantity="many">Ní féidir %d gcomhad a bhogadh chuig an mBruscar</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Ní féidir %d fillteán a bhogadh chuig an mBruscar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ní féidir %d fhillteán a bhogadh chuig an mBruscar</item>
+        <item quantity="two">Ní féidir %d fhillteán a bhogadh chuig an mBruscar</item>
+        <item quantity="few">Ní féidir %d fhillteán a bhogadh chuig an mBruscar</item>
+        <item quantity="many">Ní féidir %d bhfillteán a bhogadh chuig an mBruscar</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Ní féidir %d mír a bhogadh chuig an mBruscar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ní féidir %d mhír a bhogadh chuig an mBruscar</item>
+        <item quantity="two">Ní féidir %d mhír a bhogadh chuig an mBruscar</item>
+        <item quantity="few">Ní féidir %d mhír a bhogadh chuig an mBruscar</item>
+        <item quantity="many">Ní féidir %d mír a bhogadh chuig an mBruscar</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d comhad fuaime</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d chomhad fuaime</item>
+        <item quantity="two">%d chomhad fuaime</item>
+        <item quantity="few">%d chomhad fuaime</item>
+        <item quantity="many">%d gcomhad fuaime</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d comhad comhbhrúite</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d chomhad comhbhrúite</item>
+        <item quantity="two">%d chomhad chomhbhrúite</item>
+        <item quantity="few">%d chomhad chomhbhrúite</item>
+        <item quantity="many">%d gcomhad chomhbhrúite</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d doiciméad</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d doiciméad</item>
+        <item quantity="two">%d dhoiciméad</item>
+        <item quantity="few">%d dhoiciméad</item>
+        <item quantity="many">%d ndoiciméad</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d íomhá</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d íomhá</item>
+        <item quantity="two">%d íomhá</item>
+        <item quantity="few">%d íomhá</item>
+        <item quantity="many">%d n-íomhá</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d comhad suiteála</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d chomhad suiteála</item>
+        <item quantity="two">%d chomhad suiteála</item>
+        <item quantity="few">%d chomhad suiteála</item>
+        <item quantity="many">%d gcomhad suiteála</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d físeán</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fhíseán</item>
+        <item quantity="two">%d fhíseán</item>
+        <item quantity="few">%d fhíseán</item>
+        <item quantity="many">%d bhfíseán</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Glan an taisce le haghaidh %d feidhmchlár?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Glan an taisce le haghaidh %d fheidhmchláir?</item>
+        <item quantity="two">Glan an taisce le haghaidh %d fheidhmchlár?</item>
+        <item quantity="few">Glan an taisce le haghaidh %d fheidhmchlár?</item>
+        <item quantity="many">Glan an taisce le haghaidh %d bhfeidhmchlár?</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">Scriosfar %d ceann de na comhaid roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scriosfar %d cheann de na comhaid roghnaithe mar go bhfuil sé sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="two">Scriosfar %d cheann de na comhaid roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="few">Scriosfar %d cinn de na comhaid roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="many">Scriosfar %d gcinn de na comhaid roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">Scriosfar %d ceann de na fillteáin roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scriosfar %d cheann de na fillteáin roghnaithe mar go bhfuil sé sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="two">Scriosfar %d cheann de na fillteáin roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="few">Scriosfar %d cinn de na fillteáin roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="many">Scriosfar %d gcinn de na fillteáin roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">Scriosfar %d ceann de na míreanna roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scriosfar %d cheann de na míreanna roghnaithe mar go bhfuil sé sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="two">Scriosfar %d cheann de na míreanna roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="few">Scriosfar %d cinn de na míreanna roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+        <item quantity="many">Scriosfar %d gcinn de na míreanna roghnaithe mar go bhfuil siad sa néal nó ar ghléas stórais USB.</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Scrios %d mír?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scrios %d mhír?</item>
+        <item quantity="two">Scrios %d mhír?</item>
+        <item quantity="few">Scrios %d mhír?</item>
+        <item quantity="many">Scrios %d mír?</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d comhad dhúbailte (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d chomhad dúbailte (%2$s)</item>
+        <item quantity="two">%1$d chomhad dhúbailte (%2$s)</item>
+        <item quantity="few">%1$d chomhad dhúbailte (%2$s)</item>
+        <item quantity="many">%1$d gcomhad dhúbailte (%2$s)</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">Bogfar %d mír chuig an mBruscar in Google Drive. Scriostar míreanna sa Bhruscar tar éis 30 lá.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bogfar %d mhír chuig an mBruscar in Google Drive. Scriostar míreanna sa Bhruscar tar éis 30 lá.</item>
+        <item quantity="two">Bogfar %d mhír chuig an mBruscar in Google Drive. Scriostar míreanna sa Bhruscar tar éis 30 lá.</item>
+        <item quantity="few">Bogfar %d mhír chuig an mBruscar in Google Drive. Scriostar míreanna sa Bhruscar tar éis 30 lá.</item>
+        <item quantity="many">Bogfar %d mír chuig an mBruscar in Google Drive. Scriostar míreanna sa Bhruscar tar éis 30 lá.</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Tá do stóras inmheánach lán. Scrios %d comhad go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá do stóras inmheánach lán. Scrios %d chomhad go buan?</item>
+        <item quantity="two">Tá do stóras inmheánach lán. Scrios %d chomhad go buan?</item>
+        <item quantity="few">Tá do stóras inmheánach lán. Scrios %d chomhad go buan?</item>
+        <item quantity="many">Tá do stóras inmheánach lán. Scrios %d gcomhad go buan?</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Tá do stóras inmheánach lán. Scrios %d fillteán go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá do stóras inmheánach lán. Scrios %d fhillteán go buan?</item>
+        <item quantity="two">Tá do stóras inmheánach lán. Scrios %d fhillteán go buan?</item>
+        <item quantity="few">Tá do stóras inmheánach lán. Scrios %d fhillteán go buan?</item>
+        <item quantity="many">Tá do stóras inmheánach lán. Scrios %d bhfillteán go buan?</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Tá do stóras inmheánach lán. Scrios %d mír go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá do stóras inmheánach lán. Scrios %d mhír go buan?</item>
+        <item quantity="two">Tá do stóras inmheánach lán. Scrios %d mhír go buan?</item>
+        <item quantity="few">Tá do stóras inmheánach lán. Scrios %d mhír go buan?</item>
+        <item quantity="many">Tá do stóras inmheánach lán. Scrios %d mír go buan?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d comhad go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d chomhad go buan?</item>
+        <item quantity="two">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d chomhad go buan?</item>
+        <item quantity="few">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d chomhad go buan?</item>
+        <item quantity="many">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d gcomhad go buan?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d fillteán go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d fhillteán go buan?</item>
+        <item quantity="two">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d fhillteán go buan?</item>
+        <item quantity="few">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d fhillteán go buan?</item>
+        <item quantity="many">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d bhfillteán go buan?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d mír go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d mhír go buan?</item>
+        <item quantity="two">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d mhír go buan?</item>
+        <item quantity="few">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d mhír go buan?</item>
+        <item quantity="many">Tá do stóras inmheánach agus do chárta SD lán. Scrios %d mír go buan?</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d comhad mhóra (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d chomhad mór (%2$s)</item>
+        <item quantity="two">%1$d chomhad mhóra (%2$s)</item>
+        <item quantity="few">%1$d chomhad mhóra (%2$s)</item>
+        <item quantity="many">%1$d gcomhad mhóra (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d feidhmchlár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fheidhmchlár (%2$s)</item>
+        <item quantity="two">%1$d fheidhmchlár (%2$s)</item>
+        <item quantity="few">%1$d fheidhmchlár (%2$s)</item>
+        <item quantity="many">%1$d bhfeidhmchlár (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d comhad fuaime (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d chomhad fuaime (%2$s)</item>
+        <item quantity="two">%1$d chomhad fuaime (%2$s)</item>
+        <item quantity="few">%1$d chomhad fuaime (%2$s)</item>
+        <item quantity="many">%1$d gcomhad fuaime (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d mír (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d mhír (%2$s)</item>
+        <item quantity="two">%1$d mhír (%2$s)</item>
+        <item quantity="few">%1$d mhír (%2$s)</item>
+        <item quantity="many">%1$d mír (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d comhad comhbhrúite (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d chomhad comhbhrúite (%2$s)</item>
+        <item quantity="two">%1$d chomhad chomhbhrúite (%2$s)</item>
+        <item quantity="few">%1$d chomhad chomhbhrúite (%2$s)</item>
+        <item quantity="many">%1$d gcomhad chomhbhrúite (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d doiciméad (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d doiciméad (%2$s)</item>
+        <item quantity="two">%1$d dhoiciméad (%2$s)</item>
+        <item quantity="few">%1$d dhoiciméad (%2$s)</item>
+        <item quantity="many">%1$d ndoiciméad (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d íomhá (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d íomhá (%2$s)</item>
+        <item quantity="two">%1$d íomhá (%2$s)</item>
+        <item quantity="few">%1$d íomhá (%2$s)</item>
+        <item quantity="many">%1$d n-íomhá (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d comhad suiteála (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d chomhad suiteála (%2$s)</item>
+        <item quantity="two">%1$d chomhad suiteála (%2$s)</item>
+        <item quantity="few">%1$d chomhad suiteála (%2$s)</item>
+        <item quantity="many">%1$d gcomhad suiteála (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d físeán (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fhíseán (%2$s)</item>
+        <item quantity="two">%1$d fhíseán (%2$s)</item>
+        <item quantity="few">%1$d fhíseán (%2$s)</item>
+        <item quantity="many">%1$d bhfíseán (%2$s)</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Ní féidir níos mó ná %d fuinneog feidhmchláir a oscailt.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ní féidir níos mó ná %d fhuinneog feidhmchláir a oscailt.</item>
+        <item quantity="two">Ní féidir níos mó ná %d fhuinneog feidhmchláir a oscailt.</item>
+        <item quantity="few">Ní féidir níos mó ná %d fhuinneog feidhmchláir a oscailt.</item>
+        <item quantity="many">Ní féidir níos mó ná %d bhfuinneog feidhmchláir a oscailt.</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Bog 1 fhillteán agus %d comhad chuig an mBruscar?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bog 1 fhillteán agus %d chomhad chuig an mBruscar?</item>
+        <item quantity="two">Bog 1 fhillteán agus %d chomhad chuig an mBruscar?</item>
+        <item quantity="few">Bog 1 fhillteán agus %d chomhad chuig an mBruscar?</item>
+        <item quantity="many">Bog 1 fhillteán agus %d gcomhad chuig an mBruscar?</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Bog %d comhad chuig an mBruscar?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bog %d chomhad chuig an mBruscar?</item>
+        <item quantity="two">Bog %d chomhad chuig an mBruscar?</item>
+        <item quantity="few">Bog %d chomhad chuig an mBruscar?</item>
+        <item quantity="many">Bog %d gcomhad chuig an mBruscar?</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Bog %d fillteán chuig an mBruscar?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bog %d fhillteán chuig an mBruscar?</item>
+        <item quantity="two">Bog %d fhillteán chuig an mBruscar?</item>
+        <item quantity="few">Bog %d fhillteán chuig an mBruscar?</item>
+        <item quantity="many">Bog %d bhfillteán chuig an mBruscar?</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Bog %d fillteán agus 1 chomhad chuig an mBruscar?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bog %d fhillteán agus 1 chomhad chuig an mBruscar?</item>
+        <item quantity="two">Bog %d fhillteán agus 1 chomhad chuig an mBruscar?</item>
+        <item quantity="few">Bog %d fhillteán agus 1 chomhad chuig an mBruscar?</item>
+        <item quantity="many">Bog %d bhfillteán agus 1 chomhad chuig an mBruscar?</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d mír comhbhrúite</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mhír comhbhrúite</item>
+        <item quantity="two">%d mhír comhbhrúite</item>
+        <item quantity="few">%d mhír comhbhrúite</item>
+        <item quantity="many">%d mír comhbhrúite</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d mír cóipeáilte chuig %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d mhír cóipeáilte chuig %2$s</item>
+        <item quantity="two">%1$d mhír cóipeáilte chuig %2$s</item>
+        <item quantity="few">%1$d mhír cóipeáilte chuig %2$s</item>
+        <item quantity="many">%1$d mír cóipeáilte chuig %2$s</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d lá ó shin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d lá ó shin</item>
+        <item quantity="two">%d lá ó shin</item>
+        <item quantity="few">%d lá ó shin</item>
+        <item quantity="many">%d lá ó shin</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d mír scriosta</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mhír scriosta</item>
+        <item quantity="two">%d mhír scriosta</item>
+        <item quantity="few">%d mhír scriosta</item>
+        <item quantity="many">%d mír scriosta</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Ní féidir fillteáin a chomhroinnt. Tá na fillteáin folamh.</item>
+        <item quantity="one">Ní féidir an fillteán a chomhroinnt. Tá an fillteán folamh.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d mír asbhainte</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mhír asbhainte</item>
+        <item quantity="two">%d mhír asbhainte</item>
+        <item quantity="few">%d mhír asbhainte</item>
+        <item quantity="many">%d mír asbhainte</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d comhad curtha le ceanáin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d chomhad curtha le ceanáin.</item>
+        <item quantity="two">%d chomhad curtha le ceanáin.</item>
+        <item quantity="few">%d chomhad curtha le ceanáin.</item>
+        <item quantity="many">%d gcomhad curtha le ceanáin.</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d comhad bainte ó cheanáin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d chomhad bainte ó cheanáin.</item>
+        <item quantity="two">%d chomhad bainte ó cheanáin.</item>
+        <item quantity="few">%d chomhad bainte ó cheanáin.</item>
+        <item quantity="many">%d gcomhad bainte ó cheanáin.</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d fillteán curtha le ceanáin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fhillteán curtha le ceanáin.</item>
+        <item quantity="two">%d fhillteán curtha le ceanáin.</item>
+        <item quantity="few">%d fhillteán curtha le ceanáin.</item>
+        <item quantity="many">%d bhfillteán curtha le ceanáin.</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d fillteán bainte ó cheanáin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fhillteán bainte ó cheanáin.</item>
+        <item quantity="two">%d fhillteán bainte ó cheanáin.</item>
+        <item quantity="few">%d fhillteán bainte ó cheanáin.</item>
+        <item quantity="many">%d bhfillteán bainte ó cheanáin.</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d freastalaí FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fhreastalaí FTP</item>
+        <item quantity="two">%d fhreastalaí FTP</item>
+        <item quantity="few">%d fhreastalaí FTP</item>
+        <item quantity="many">%d bhfreastalaí FTP</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d ur ó shin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ur ó shin</item>
+        <item quantity="two">%d ur ó shin</item>
+        <item quantity="few">%d ur ó shin</item>
+        <item quantity="many">%d ur ó shin</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d mír</item>
+        <item quantity="one">1 mhír</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d mír</item>
+        <item quantity="one">%d mír</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d mír curtha le ceanáin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mhír curtha le ceanáin.</item>
+        <item quantity="two">%d mhír curtha le ceanáin.</item>
+        <item quantity="few">%d mhír curtha le ceanáin.</item>
+        <item quantity="many">%d mír curtha le ceanáin.</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d mír bainte ó cheanáin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mhír bainte ó cheanáin.</item>
+        <item quantity="two">%d mhír bainte ó cheanáin.</item>
+        <item quantity="few">%d mhír bainte ó cheanáin.</item>
+        <item quantity="many">%d mír bainte ó cheanáin.</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d mír bogtha chuig %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d mhír bogtha chuig %2$s</item>
+        <item quantity="two">%1$d mhír bogtha chuig %2$s</item>
+        <item quantity="few">%1$d mhír bogtha chuig %2$s</item>
+        <item quantity="many">%1$d mír bogtha chuig %2$s</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d mír bogtha chuig an mBruscar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mhír bogtha chuig an mBruscar</item>
+        <item quantity="two">%d mhír bogtha chuig an mBruscar</item>
+        <item quantity="few">%d mhír bogtha chuig an mBruscar</item>
+        <item quantity="many">%d mír bogtha chuig an mBruscar</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d roghnaithe</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d roghnaithe</item>
+        <item quantity="two">%d roghnaithe</item>
+        <item quantity="few">%d roghnaithe</item>
+        <item quantity="many">%d roghnaithe</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d freastalaí SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fhreastalaí SFTP</item>
+        <item quantity="two">%d fhreastalaí SFTP</item>
+        <item quantity="few">%d fhreastalaí SFTP</item>
+        <item quantity="many">%d bhfreastalaí SFTP</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d tiomántán SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tiomántán SMB</item>
+        <item quantity="two">%d thiomántán SMB</item>
+        <item quantity="few">%d thiomántán SMB</item>
+        <item quantity="many">%d dtiomántán SMB</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d seachtain ó shin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d seachtain ó shin</item>
+        <item quantity="two">%d sheachtain ó shin</item>
+        <item quantity="few">%d seachtaine ó shin</item>
+        <item quantity="many">%d seachtaine ó shin</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d comhad nua curtha leis le déanaí</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d chomhad nua curtha leis le déanaí</item>
+        <item quantity="two">%d chomhad nua curtha leis le déanaí</item>
+        <item quantity="few">%d chomhad nua curtha leis le déanaí</item>
+        <item quantity="many">%d gcomhad nua curtha leis le déanaí</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d gléas ar fáil</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ghléas ar fáil</item>
+        <item quantity="two">%d ghléas ar fáil</item>
+        <item quantity="few">%d ghléas ar fáil</item>
+        <item quantity="many">%d ngléas ar fáil</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d comhad ar feitheamh (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d chomhad ar feitheamh (%2$s)</item>
+        <item quantity="two">%1$d chomhad ar feitheamh (%2$s)</item>
+        <item quantity="few">%1$d chomhad ar feitheamh (%2$s)</item>
+        <item quantity="many">%1$d gcomhad ar feitheamh (%2$s)</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Buanscrios %d comhad agus 1 fhillteán?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Buanscrios %d chomhad agus 1 fhillteán?</item>
+        <item quantity="two">Buanscrios %d chomhad agus 1 fhillteán?</item>
+        <item quantity="few">Buanscrios %d chomhad agus 1 fhillteán?</item>
+        <item quantity="many">Buanscrios %d gcomhad agus 1 fhillteán?</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Scrios %d comhad go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scrios %d chomhad go buan?</item>
+        <item quantity="two">Scrios %d chomhad go buan?</item>
+        <item quantity="few">Scrios %d chomhad go buan?</item>
+        <item quantity="many">Scrios %d gcomhad go buan?</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Scrios %d fillteán go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scrios %d fhillteán go buan?</item>
+        <item quantity="two">Scrios %d fhillteán go buan?</item>
+        <item quantity="few">Scrios %d fhillteán go buan?</item>
+        <item quantity="many">Scrios %d bhfillteán go buan?</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Buanscrios 1 chomhad agus %d fillteán?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Buanscrios 1 chomhad agus %d fhillteán?</item>
+        <item quantity="two">Buanscrios 1 chomhad agus %d fhillteán?</item>
+        <item quantity="few">Buanscrios 1 chomhad agus %d fhillteán?</item>
+        <item quantity="many">Buanscrios 1 chomhad agus %d bhfillteán?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Scrios %d cúltaca dofheicthe go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scrios %d chúltaca dofheicthe go buan?</item>
+        <item quantity="two">Scrios %d chúltaca dhofheicthe go buan?</item>
+        <item quantity="few">Scrios %d chúltaca dhofheicthe go buan?</item>
+        <item quantity="many">Scrios %d gcúltaca dhofheicthe go buan?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Scrios %d cúltaca réamheagarthóireachta go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scrios %d chúltaca réamheagarthóireachta go buan?</item>
+        <item quantity="two">Scrios %d chúltaca réamheagarthóireachta go buan?</item>
+        <item quantity="few">Scrios %d chúltaca réamheagarthóireachta go buan?</item>
+        <item quantity="many">Scrios %d gcúltaca réamheagarthóireachta go buan?</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d cúltaca réamheagarthóireachta (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d chúltaca réamheagarthóireachta (%2$s)</item>
+        <item quantity="two">%1$d chúltaca réamheagarthóireachta (%2$s)</item>
+        <item quantity="few">%1$d chúltaca réamheagarthóireachta (%2$s)</item>
+        <item quantity="many">%1$d gcúltaca réamheagarthóireachta (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d comhad comhbhrúite (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d chomhad comhbhrúite (%2$s)</item>
+        <item quantity="two">%1$d chomhad chomhbhrúite (%2$s)</item>
+        <item quantity="few">%1$d chomhad chomhbhrúite (%2$s)</item>
+        <item quantity="many">%1$d gcomhad chomhbhrúite (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d seaníoslódáil (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d seaníoslódáil (%2$s)</item>
+        <item quantity="two">%1$d sheaníoslódáil (%2$s)</item>
+        <item quantity="few">%1$d sheaníoslódáil (%2$s)</item>
+        <item quantity="many">%1$d seaníoslódáil (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d seanchomhad meán (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d seanchomhad meán (%2$s)</item>
+        <item quantity="two">%1$d sheanchomhad meán (%2$s)</item>
+        <item quantity="few">%1$d sheanchomhad meán (%2$s)</item>
+        <item quantity="many">%1$d seanchomhad meán (%2$s)</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Atriail %1$d mír a chomhbhrú in %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Atriail %1$d mhír a chomhbhrú in %2$s</item>
+        <item quantity="two">Atriail %1$d mhír a chomhbhrú in %2$s</item>
+        <item quantity="few">Atriail %1$d mhír a chomhbhrú in %2$s</item>
+        <item quantity="many">Atriail %1$d mír a chomhbhrú in %2$s</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Atriail %1$d mír a chóipeáil chuig %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Atriail %1$d mhír a chóipeáil chuig %2$s</item>
+        <item quantity="two">Atriail %1$d mhír a chóipeáil chuig %2$s</item>
+        <item quantity="few">Atriail %1$d mhír a chóipeáil chuig %2$s</item>
+        <item quantity="many">Atriail %1$d mír a chóipeáil chuig %2$s</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Atriail %1$d mír a scriosadh in %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Atriail %1$d mhír a scriosadh in %2$s</item>
+        <item quantity="two">Atriail %1$d mhír a scriosadh in %2$s</item>
+        <item quantity="few">Atriail %1$d mhír a scriosadh in %2$s</item>
+        <item quantity="many">Atriail %1$d mír a scriosadh in %2$s</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Atriail %1$d mír a bhogadh chuig %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Atriail %1$d mhír a bhogadh chuig %2$s</item>
+        <item quantity="two">Atriail %1$d mhír a bhogadh chuig %2$s</item>
+        <item quantity="few">Atriail %1$d mhír a bhogadh chuig %2$s</item>
+        <item quantity="many">Atriail %1$d mír a bhogadh chuig %2$s</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Tá do chárta SD lán. Scrios %d comhad go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá do chárta SD lán. Scrios %d chomhad go buan?</item>
+        <item quantity="two">Tá do chárta SD lán. Scrios %d chomhad go buan?</item>
+        <item quantity="few">Tá do chárta SD lán. Scrios %d chomhad go buan?</item>
+        <item quantity="many">Tá do chárta SD lán. Scrios %d gcomhad go buan?</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Tá do chárta SD lán. Scrios %d fillteán go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá do chárta SD lán. Scrios %d fhillteán go buan?</item>
+        <item quantity="two">Tá do chárta SD lán. Scrios %d fhillteán go buan?</item>
+        <item quantity="few">Tá do chárta SD lán. Scrios %d fhillteán go buan?</item>
+        <item quantity="many">Tá do chárta SD lán. Scrios %d bhfillteán go buan?</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Tá do chárta SD lán. Scrios %d mír go buan?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tá do chárta SD lán. Scrios %d mhír go buan?</item>
+        <item quantity="two">Tá do chárta SD lán. Scrios %d mhír go buan?</item>
+        <item quantity="few">Tá do chárta SD lán. Scrios %d mhír go buan?</item>
+        <item quantity="many">Tá do chárta SD lán. Scrios %d mír go buan?</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Glan an taisce le haghaidh %d feidhmchlár le spás a shaoradh.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Glan an taisce le haghaidh %d fheidhmchláir le spás a shaoradh.</item>
+        <item quantity="two">Glan an taisce le haghaidh %d fheidhmchlár le spás a shaoradh.</item>
+        <item quantity="few">Glan an taisce le haghaidh %d fheidhmchlár le spás a shaoradh.</item>
+        <item quantity="many">Glan an taisce le haghaidh %d bhfeidhmchlár le spás a shaoradh.</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Scrios %d comhad chomhbhrúite atá asbhainte agat agus nach bhfuil de dhíth ort a thuilleadh.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scrios %d chomhad comhbhrúite atá asbhainte agat agus nach bhfuil de dhíth ort a thuilleadh.</item>
+        <item quantity="two">Scrios %d chomhad chomhbhrúite atá asbhainte agat agus nach bhfuil de dhíth ort a thuilleadh.</item>
+        <item quantity="few">Scrios %d chomhad chomhbhrúite atá asbhainte agat agus nach bhfuil de dhíth ort a thuilleadh.</item>
+        <item quantity="many">Scrios %d gcomhad chomhbhrúite atá asbhainte agat agus nach bhfuil de dhíth ort a thuilleadh.</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Scrios %d comhad suiteála atá suiteáilte agat.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scrios %d chomhad suiteála atá suiteáilte agat.</item>
+        <item quantity="two">Scrios %d chomhad suiteála atá suiteáilte agat.</item>
+        <item quantity="few">Scrios %d chomhad suiteála atá suiteáilte agat.</item>
+        <item quantity="many">Scrios %d gcomhad suiteála atá suiteáilte agat.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Scriosfar an comhad seo i gceann %d lá.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scriosfar an comhad seo i gceann %d lae.</item>
+        <item quantity="two">Scriosfar an comhad seo i gceann %d lá.</item>
+        <item quantity="few">Scriosfar an comhad seo i gceann %d lá.</item>
+        <item quantity="many">Scriosfar an comhad seo i gceann %d lá.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Scriosfar an fillteán seo i gceann %d lá.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Scriosfar an fillteán seo i gceann %d lae.</item>
+        <item quantity="two">Scriosfar an fillteán seo i gceann %d lá.</item>
+        <item quantity="few">Scriosfar an fillteán seo i gceann %d lá.</item>
+        <item quantity="many">Scriosfar an fillteán seo i gceann %d lá.</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d comhad neamhchatagóirithe (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d chomhad neamhchatagóirithe (%2$s)</item>
+        <item quantity="two">%1$d chomhad neamhchatagóirithe (%2$s)</item>
+        <item quantity="few">%1$d chomhad neamhchatagóirithe (%2$s)</item>
+        <item quantity="many">%1$d gcomhad neamhchatagóirithe (%2$s)</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Díshuiteáil %d feidhmchlár?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Díshuiteáil %d fheidhmchlár?</item>
+        <item quantity="two">Díshuiteáil %d fheidhmchlár?</item>
+        <item quantity="few">Díshuiteáil %d fheidhmchlár?</item>
+        <item quantity="many">Díshuiteáil %d bhfeidhmchlár?</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d lá go dtí scriosadh</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d lá go dtí scriosadh</item>
+        <item quantity="two">%d lá go dtí scriosadh</item>
+        <item quantity="few">%d lá go dtí scriosadh</item>
+        <item quantity="many">%d lá go dtí scriosadh</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d feidhmchlár nár úsáideadh (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fheidhmchlár nár úsáideadh (%2$s)</item>
+        <item quantity="two">%1$d fheidhmchlár nár úsáideadh (%2$s)</item>
+        <item quantity="few">%1$d fheidhmchlár nár úsáideadh (%2$s)</item>
+        <item quantity="many">%1$d bhfeidhmchlár nár úsáideadh (%2$s)</item>
+    </plurals>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:importantForAccessibility="no"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/top_margin_view" android:background="@color/round_corner_background" android:layout_width="fill_parent" android:layout_height="@dimen/home_recent_group_margin_top" />
+    <LinearLayout android:orientation="vertical" android:id="@id/recent_view_item" android:layout_width="fill_parent" android:layout_height="wrap_content" android:foreground="@drawable/rounded_corner" android:importantForAccessibility="no" android:paddingVertical="@dimen/home_group_card_header_padding_vertical">
+        <LinearLayout android:id="@id/home_group_header_container" style="@style/HomeCardHeader">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:stateListAnimator="?seslLargeTouchAnimator">
+                <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:id="@id/home_group_header" android:text="@string/subtitle_recent" android:layout_weight="1.0" android:accessibilityHeading="true" style="@style/HomeCardHeaderText" />
+                <ViewStub android:id="@id/new_file_header_stub" android:layout="@layout/recent_new_file_added_header_layout" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <ImageView android:id="@id/recent_more_button" style="@style/HomeCardMoreButton" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.sec.android.app.myfiles.ui.widget.MyFilesRecyclerView android:scrollbarStyle="outsideOverlay" android:id="@id/recyclerview" android:visibility="gone" android:scrollbars="horizontal" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="@dimen/home_recent_item_layout_height" android:layout_marginTop="@dimen/home_group_card_item_container_margin_top" android:importantForAccessibility="yes" android:nestedScrollingEnabled="false" android:layout_marginHorizontal="@dimen/home_group_card_item_container_margin_horizontal" />
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/no_item_container" android:paddingTop="@dimen/home_group_card_recent_no_item_container_padding_top" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/home_recent_item_layout_height" android:layout_marginHorizontal="@dimen/home_group_card_item_margin_horizontal">
+            <TextView android:textSize="@dimen/no_item_sub_text_size" android:textColor="@color/basic_text_8C_99" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_files" style="@style/RegularSec400" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

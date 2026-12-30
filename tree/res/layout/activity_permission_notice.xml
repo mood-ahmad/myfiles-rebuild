@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.sec.android.app.myfiles.ui.view.settings.ColoredPaddingView android:id="@id/included_window_inset" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:background="@color/light_theme_background_color" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.google.android.material.appbar.AppBarLayout android:id="@id/app_bar" android:layout_width="fill_parent" android:layout_height="fill_parent" app:expanded="false" style="@style/Widget.Design.AppBarLayout">
+                <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@id/collapsing_app_bar" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minHeight="?android:actionBarSize" app:layout_scrollFlags="scroll|exitUntilCollapsed" app:scrimAnimationDuration="250" style="@style/CollapsingToolbarLayoutStyle">
+                    <View android:layout_gravity="bottom" android:background="@android:color/transparent" android:visibility="invisible" android:layout_width="fill_parent" android:layout_height="?actionBarSize" app:background="@android:color/transparent" />
+                </com.google.android.material.appbar.CollapsingToolbarLayout>
+            </com.google.android.material.appbar.AppBarLayout>
+            <androidx.core.widget.NestedScrollView android:id="@id/contents_container" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+                <LinearLayout android:orientation="vertical" android:id="@id/permission_notice_layout" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="@dimen/permission_notice_text_size" android:textColor="@color/permission_notice_title_text_color_theme" android:id="@id/require_permission_header" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/permission_description_title_margin_bottom" android:text="@string/required_permissions" android:layout_marginHorizontal="@dimen/permission_notice_layout_additional_margin" style="@style/RegularSec400" />
+                    <include android:id="@id/appear_on_top_permission" layout="@layout/preference_permissions" />
+                    <include android:id="@id/notification_permission" layout="@layout/preference_permissions" />
+                    <include android:id="@id/usage_data_access_permission" layout="@layout/preference_permissions" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+            <com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout android:layout_gravity="center|top" android:id="@id/sesl_floating_toolbar_layout" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:clipToOutline="false" app:layout_anchor="@id/app_bar" app:layout_anchorGravity="bottom|center">
+                <androidx.appcompat.widget.Toolbar android:layout_gravity="bottom" android:id="@id/toolbar" android:background="@android:color/transparent" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:clipToOutline="false" app:background="@android:color/transparent" app:title="@string/app_name" />
+            </com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout>
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+    </LinearLayout>
+</com.sec.android.app.myfiles.ui.view.settings.ColoredPaddingView>

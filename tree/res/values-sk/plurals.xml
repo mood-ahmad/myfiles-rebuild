@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d aplikačných vyrovnávacích pamätí (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d aplikačná vyrovnávacia pamäť (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d aplikačné vyrovnávacie pamäte (%2$s)</item>
+        <item quantity="many">%1$d aplikačnej vyrovnávacej pamäte (%2$s)</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Archivovať %d aplikácií?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Archivovať %d aplikáciu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Archivovať %d aplikácie?</item>
+        <item quantity="many">Archivovať %d aplikácie?</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Nie je možné vykonať viac ako %d operácií so súbormi naraz.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nie je možné vykonať viac ako %d operáciu so súbormi naraz.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nie je možné vykonať viac ako %d operácie so súbormi naraz.</item>
+        <item quantity="many">Nie je možné vykonať viac ako %d operácie so súbormi naraz.</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Nedá sa vybrať viac než %d položiek.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nedá sa vybrať viac než %d položka.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nedajú sa vybrať viac než %d položky.</item>
+        <item quantity="many">Nedá sa vybrať viac než %d položky.</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Do obľúbených sa nedá pridať viac než %d súborov alebo priečinkov.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Do obľúbených sa nedá pridať viac než %d súbor alebo priečinok.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Do obľúbených sa nedajú pridať viac než %d súbory alebo priečinky.</item>
+        <item quantity="many">Do obľúbených sa nedá pridať viac než %d súboru alebo priečinka.</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">%d súborov sa nedá premiestniť do Koša</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d súbor sa nedá premiestniť do Koša</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d súbory sa nedajú premiestniť do Koša</item>
+        <item quantity="many">%d súboru sa nedá premiestniť do Koša</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">%d priečinkov sa nedá premiestniť do Koša</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d priečinok sa nedá premiestniť do Koša</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d priečinky sa nedajú premiestniť do Koša</item>
+        <item quantity="many">%d priečinka sa nedá premiestniť do Koša</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">%d položiek sa nedá premiestniť do Koša</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d položka sa nedá premiestniť do Koša</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d položky sa nedajú premiestniť do Koša</item>
+        <item quantity="many">%d položky sa nedá premiestniť do Koša</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d zvukových súborov</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d zvukový súbor</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d zvukové súbory</item>
+        <item quantity="many">%d zvukového súboru</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d komprimovaných súborov</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d komprimovaný súbor</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d komprimované súbory</item>
+        <item quantity="many">%d komprimovaného súboru</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumentov</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dokument</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dokumenty</item>
+        <item quantity="many">%d dokumentu</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d fotografií</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fotografia</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d fotografie</item>
+        <item quantity="many">%d fotografie</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d inštalačných súborov</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d inštalačný súbor</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d inštalačné súbory</item>
+        <item quantity="many">%d inštalačného súboru</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d videí</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d video</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d videá</item>
+        <item quantity="many">%d videa</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Vymazať vyrovnávaciu pamäť pre %d aplikácií?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vymazať vyrovnávaciu pamäť pre %d aplikáciu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Vymazať vyrovnávaciu pamäť pre %d aplikácie?</item>
+        <item quantity="many">Vymazať vyrovnávaciu pamäť pre %d aplikácie?</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d z vybratých súborov bude odstránených, pretože sú uložené v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d z vybratých súborov bude odstránený, pretože je uložený v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d z vybratých súborov budú odstránené, pretože sú uložené v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+        <item quantity="many">%d z vybratých súborov bude odstránených, pretože sú uložené v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d z vybratých priečinkov bude odstránených, pretože sú uložené v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d z vybratých priečinkov bude odstránený, pretože je uložený v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d z vybratých priečinkov budú odstránené, pretože sú uložené v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+        <item quantity="many">%d z vybratých priečinkov bude odstránených, pretože sú uložené v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d z vybratých položiek bude odstránených, pretože sú uložené v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d z vybratých položiek bude odstránená, pretože je uložená v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d z vybratých položiek budú odstránené, pretože sú uložené v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+        <item quantity="many">%d z vybratých položiek bude odstránených, pretože sú uložené v cloudovom úložisku alebo ukladacom zariadení USB.</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Odstrániť %d položiek?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Odstrániť %d položku?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Odstrániť %d položky?</item>
+        <item quantity="many">Odstrániť %d položky?</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d duplicitných súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d duplicitný súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d duplicitné súbory (%2$s)</item>
+        <item quantity="many">%1$d duplicitného súboru (%2$s)</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Pretočiť dopredu o %d sekúnd</item>
+        <item quantity="one">Pretočiť dopredu o %d sekundu</item>
+        <item quantity="few">Pretočiť dopredu o %d sekundy</item>
+        <item quantity="many">Pretočiť dopredu o %d sekundy</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Pretočiť späť o %d sekúnd</item>
+        <item quantity="one">Pretočiť späť o %d sekundu</item>
+        <item quantity="few">Pretočiť späť o %d sekundy</item>
+        <item quantity="many">Pretočiť späť o %d sekundy</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d položiek sa premiestni do Koša v úložisku Disk Google. Položky v Koši sa po 30 dňoch odstránia.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d položka sa premiestni do Koša v úložisku Disk Google. Položky v Koši sa po 30 dňoch odstránia.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d položky sa premiestnia do Koša v úložisku Disk Google. Položky v Koši sa po 30 dňoch odstránia.</item>
+        <item quantity="many">%d položky sa premiestni do Koša v úložisku Disk Google. Položky v Koši sa po 30 dňoch odstránia.</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Interné úložisko je plné. Natrvalo odstrániť %d súborov?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Interné úložisko je plné. Natrvalo odstrániť %d súbor?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Interné úložisko je plné. Natrvalo odstrániť %d súbory?</item>
+        <item quantity="many">Interné úložisko je plné. Natrvalo odstrániť %d súboru?</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Interné úložisko je plné. Natrvalo odstrániť %d priečinkov?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Interné úložisko je plné. Natrvalo odstrániť %d priečinok?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Interné úložisko je plné. Natrvalo odstrániť %d priečinky?</item>
+        <item quantity="many">Interné úložisko je plné. Natrvalo odstrániť %d priečinka?</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Interné úložisko je plné. Natrvalo odstrániť %d položiek?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Interné úložisko je plné. Natrvalo odstrániť %d položku?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Interné úložisko je plné. Natrvalo odstrániť %d položky?</item>
+        <item quantity="many">Interné úložisko je plné. Natrvalo odstrániť %d položky?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d súborov?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d súbor?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d súbory?</item>
+        <item quantity="many">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d súboru?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d priečinkov?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d priečinok?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d priečinky?</item>
+        <item quantity="many">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d priečinka?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d položiek?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d položku?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d položky?</item>
+        <item quantity="many">Interné úložisko a karta SD sú plné. Natrvalo odstrániť %d položky?</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d veľkých súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d veľký súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d veľké súbory (%2$s)</item>
+        <item quantity="many">%1$d veľkého súboru (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d aplikácií (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d aplikácia (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d aplikácie (%2$s)</item>
+        <item quantity="many">%1$d aplikácie (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d zvukových súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d zvukový súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d zvukové súbory (%2$s)</item>
+        <item quantity="many">%1$d zvukového súboru (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d položiek (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d položka (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d položky (%2$s)</item>
+        <item quantity="many">%1$d položky (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d skomprimovaných súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skomprimovaný súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d skomprimované súbory (%2$s)</item>
+        <item quantity="many">%1$d skomprimovaného súboru (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumentov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dokument (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d dokumenty (%2$s)</item>
+        <item quantity="many">%1$d dokumentu (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d fotografií (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fotografia (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fotografie (%2$s)</item>
+        <item quantity="many">%1$d fotografie (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d inštalačných súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d inštalačný súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d inštalačné súbory (%2$s)</item>
+        <item quantity="many">%1$d inštalačného súboru (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d videí (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d video (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d videá (%2$s)</item>
+        <item quantity="many">%1$d videa (%2$s)</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Nedá sa otvoriť viac ako %d okien aplikácií.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nedá sa otvoriť viac ako %d okno aplikácie.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nedajú sa otvoriť viac ako %d okná aplikácií.</item>
+        <item quantity="many">Nedá sa otvoriť viac ako %d okna aplikácií.</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Premiestniť 1 priečinok a %d súborov do Koša?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Premiestniť 1 priečinok a %d súbor do Koša?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Premiestniť 1 priečinok a %d súbory do Koša?</item>
+        <item quantity="many">Premiestniť 1 priečinok a %d súboru do Koša?</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Premiestniť %d súborov do Koša?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Premiestniť %d súbor do Koša?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Premiestniť %d súbory do Koša?</item>
+        <item quantity="many">Premiestniť %d súboru do Koša?</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Premiestniť %d priečinkov do Koša?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Premiestniť %d priečinok do Koša?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Premiestniť %d priečinky do Koša?</item>
+        <item quantity="many">Premiestniť %d priečinka do Koša?</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Premiestniť %d priečinkov a 1 súbor do Koša?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Premiestniť %d priečinok a 1 súbor do Koša?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Premiestniť %d priečinky a 1 súbor do Koša?</item>
+        <item quantity="many">Premiestniť %d priečinka a 1 súbor do Koša?</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d nových upozornení</item>
+        <item quantity="one">%d nové upozornenie</item>
+        <item quantity="few">%d nové upozornenia</item>
+        <item quantity="many">%d new notifications</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d položiek bolo skomprimovaných</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d položka bola skomprimovaná</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d položky boli skomprimované</item>
+        <item quantity="many">%d položky bolo skomprimovanej</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d položiek bolo skopírovaných do priečinka %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d položka bola skopírovaná do priečinka %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d položky boli skopírované do priečinka %2$s</item>
+        <item quantity="many">%1$d položky bolo skopírovanej do priečinka %2$s</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Pred %d dňami</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pred %d dňom</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pred %d dňami</item>
+        <item quantity="many">Pred %d dňom</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d položiek bolo odstránených</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d položka bola odstránená</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d položky boli odstránené</item>
+        <item quantity="many">%d položky bolo odstránenej</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Priečinky sa nedajú zdieľať. Priečinky sú prázdne.</item>
+        <item quantity="one">Priečinok sa nedá zdieľať. Priečinok je prázdny.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d položiek bolo extrahovaných</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d položka bola extrahovaná</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d položky boli extrahované</item>
+        <item quantity="many">%d položky bolo extrahovanej</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d súborov bolo pridaných medzi obľúbené.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d súbor bol pridaný medzi obľúbené.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d súbory boli pridané medzi obľúbené.</item>
+        <item quantity="many">%d súboru bolo pridaného medzi obľúbené.</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">Z obľúbených bolo odstránených %d súborov.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Z obľúbených bol odstránený %d súbor.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Z obľúbených boli odstránené %d súbory.</item>
+        <item quantity="many">Z obľúbených bolo odstráneného %d súboru.</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d priečinkov bolo pridaných medzi obľúbené.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d priečinok bol pridaný medzi obľúbené.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d priečinky boli pridané medzi obľúbené.</item>
+        <item quantity="many">%d priečinka bolo pridaného medzi obľúbené.</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">Z obľúbených bolo odstránených %d priečinkov.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Z obľúbených bol odstránený %d priečinok.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Z obľúbených boli odstránené %d priečinky.</item>
+        <item quantity="many">Z obľúbených bolo odstráneného %d priečinka.</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d serverov FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d server FTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d servery FTP</item>
+        <item quantity="many">%d servera FTP</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Pred %d hodinami</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pred %d hodinou</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pred %d hodinami</item>
+        <item quantity="many">Pred %d hodinou</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">Počet položiek: %d</item>
+        <item quantity="one">1 položka</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">Počet položiek: %d</item>
+        <item quantity="one">%d položka</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d položiek bolo pridaných medzi obľúbené.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d položka bola pridaná medzi obľúbené.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d položky boli pridané medzi obľúbené.</item>
+        <item quantity="many">%d položky bolo pridanej medzi obľúbené.</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">Z obľúbených bolo odstránených %d položiek.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Z obľúbených bola odstránená %d položka.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Z obľúbených boli odstránené %d položky.</item>
+        <item quantity="many">Z obľúbených bolo odstránenej %d položky.</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d položiek bolo premiestnených do priečinka %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d položka bola premiestnená do priečinka %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d položky boli premiestnené do priečinka %2$s</item>
+        <item quantity="many">%1$d položky bolo premiestnenej do priečinka %2$s</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d položiek bolo premiestnených do Koša</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d položka bola premiestnená do Koša</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d položky boli premiestnené do Koša</item>
+        <item quantity="many">%d položky bolo premiestnenej do Koša</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">Vybraté: %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vybraté: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Vybraté: %d</item>
+        <item quantity="many">Vybraté: %d</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d serverov SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d server SFTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d servery SFTP</item>
+        <item quantity="many">%d servera SFTP</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d jednotiek SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d jednotka SMB</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d jednotky SMB</item>
+        <item quantity="many">%d jednotky SMB</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Pred %d týždňami</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pred %d týždňom</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pred %d týždňami</item>
+        <item quantity="many">Pred %d týždňom</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Nedávno bolo pridaných %d nových súborov</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nedávno bol pridaný %d nový súbor</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nedávno boli pridané %d nové súbory</item>
+        <item quantity="many">Nedávno bolo pridaného %d nového súboru</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">K dispozícii je %d zariadení</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">K dispozícii je %d zariadenie</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">K dispozícii sú %d zariadenia</item>
+        <item quantity="many">K dispozícii je %d zariadenia</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d čakajúcich súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d čakajúci súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d čakajúce súbory (%2$s)</item>
+        <item quantity="many">%1$d čakajúceho súboru (%2$s)</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Natrvalo odstrániť %d súborov a 1 priečinok?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Natrvalo odstrániť %d súbor a 1 priečinok?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Natrvalo odstrániť %d súbory a 1 priečinok?</item>
+        <item quantity="many">Natrvalo odstrániť %d súboru a 1 priečinok?</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Natrvalo odstrániť %d súborov?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Natrvalo odstrániť %d súbor?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Natrvalo odstrániť %d súbory?</item>
+        <item quantity="many">Natrvalo odstrániť %d súboru?</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Natrvalo odstrániť %d priečinkov?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Natrvalo odstrániť %d priečinok?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Natrvalo odstrániť %d priečinky?</item>
+        <item quantity="many">Natrvalo odstrániť %d priečinka?</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Natrvalo odstrániť 1 súbor a %d priečinkov?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Natrvalo odstrániť 1 súbor a %d priečinok?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Natrvalo odstrániť 1 súbor a %d priečinky?</item>
+        <item quantity="many">Natrvalo odstrániť 1 súbor a %d priečinka?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Natrvalo odstrániť %d neviditeľných záloh?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Natrvalo odstrániť %d neviditeľnú zálohu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Natrvalo odstrániť %d neviditeľné zálohy?</item>
+        <item quantity="many">Natrvalo odstrániť %d neviditeľnej zálohy?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Natrvalo odstrániť %d záloh pred úpravou?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Natrvalo odstrániť %d zálohu pred úpravou?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Natrvalo odstrániť %d zálohy pred úpravou?</item>
+        <item quantity="many">Natrvalo odstrániť %d zálohy pred úpravou?</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d záloh pred úpravou (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d záloha pred úpravou (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d zálohy pred úpravou (%2$s)</item>
+        <item quantity="many">%1$d zálohy pred úpravou (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d skomprimovaných súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skomprimovaný súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d skomprimované súbory (%2$s)</item>
+        <item quantity="many">%1$d skomprimovaného súboru (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d starých stiahnutých súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d starý stiahnutý súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d staré stiahnuté súbory (%2$s)</item>
+        <item quantity="many">%1$d starého stiahnutého súboru (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d starých mediálnych súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d starý mediálny súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d staré mediálne súbory (%2$s)</item>
+        <item quantity="many">%1$d starého mediálneho súboru (%2$s)</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Znova skúste skomprimovať %1$d položiek v priečinku %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Znova skúste skomprimovať %1$d položku v priečinku %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Znova skúste skomprimovať %1$d položky v priečinku %2$s</item>
+        <item quantity="many">Znova skúste skomprimovať %1$d položky v priečinku %2$s</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Znova skúste skopírovať %1$d položiek do priečinka %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Znova skúste skopírovať %1$d položku do priečinka %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Znova skúste skopírovať %1$d položky do priečinka %2$s</item>
+        <item quantity="many">Znova skúste skopírovať %1$d položky do priečinka %2$s</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Znova skúste odstrániť %1$d položiek v priečinku %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Znova skúste odstrániť %1$d položku v priečinku %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Znova skúste odstrániť %1$d položky v priečinku %2$s</item>
+        <item quantity="many">Znova skúste odstrániť %1$d položky v priečinku %2$s</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Znova skúste premiestniť %1$d položiek do priečinka %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Znova skúste premiestniť %1$d položku do priečinka %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Znova skúste premiestniť %1$d položky do priečinka %2$s</item>
+        <item quantity="many">Znova skúste premiestniť %1$d položky do priečinka %2$s</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Karta SD je plná. Natrvalo odstrániť %d súborov?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karta SD je plná. Natrvalo odstrániť %d súbor?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Karta SD je plná. Natrvalo odstrániť %d súbory?</item>
+        <item quantity="many">Karta SD je plná. Natrvalo odstrániť %d súboru?</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Karta SD je plná. Natrvalo odstrániť %d priečinkov?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karta SD je plná. Natrvalo odstrániť %d priečinok?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Karta SD je plná. Natrvalo odstrániť %d priečinky?</item>
+        <item quantity="many">Karta SD je plná. Natrvalo odstrániť %d priečinka?</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Karta SD je plná. Natrvalo odstrániť %d položiek?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karta SD je plná. Natrvalo odstrániť %d položku?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Karta SD je plná. Natrvalo odstrániť %d položky?</item>
+        <item quantity="many">Karta SD je plná. Natrvalo odstrániť %d položky?</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Uvoľnite miesto vymazaním vyrovnávacej pamäte %d aplikácií.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Uvoľnite miesto vymazaním vyrovnávacej pamäte %d aplikácie.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Uvoľnite miesto vymazaním vyrovnávacej pamäte %d aplikácií.</item>
+        <item quantity="many">Uvoľnite miesto vymazaním vyrovnávacej pamäte %d aplikácie.</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Odstráňte %d komprimovaných súborov, ktoré ste rozbalili a už ich nepotrebujete.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Odstráňte %d komprimovaný súbor, ktorý ste rozbalili a už ho nepotrebujete.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Odstráňte %d komprimované súbory, ktoré ste rozbalili a už ich nepotrebujete.</item>
+        <item quantity="many">Odstráňte %d komprimovaného súboru, ktoré ste rozbalili a už ich nepotrebujete.</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Odstráňte %d inštalačných súborov, ktoré ste nainštalovali.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Odstráňte %d inštalačný súbor, ktorý ste nainštalovali.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Odstráňte %d inštalačné súbory, ktoré ste nainštalovali.</item>
+        <item quantity="many">Odstráňte %d inštalačného súboru, ktoré ste nainštalovali.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Tento súbor sa odstráni za %d dní.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tento súbor sa odstráni za %d deň.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Tento súbor sa odstráni za %d dni.</item>
+        <item quantity="many">Tento súbor sa odstráni za %d dňa.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Tento priečinok sa odstráni za %d dní.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tento priečinok sa odstráni za %d deň.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Tento priečinok sa odstráni za %d dni.</item>
+        <item quantity="many">Tento priečinok sa odstráni za %d dňa.</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d nekategorizovaných súborov (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d nekategorizovaný súbor (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d nekategorizované súbory (%2$s)</item>
+        <item quantity="many">%1$d nekategorizovaného súboru (%2$s)</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Odinštalovať %d aplikácií?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Odinštalovať %d aplikáciu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Odinštalovať %d aplikácie?</item>
+        <item quantity="many">Odinštalovať %d aplikácie?</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d dní do odstránenia</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d deň do odstránenia</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dni do odstránenia</item>
+        <item quantity="many">%d dňa do odstránenia</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d nepoužívaných aplikácií (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d nepoužívaná aplikácia (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d nepoužívané aplikácie (%2$s)</item>
+        <item quantity="many">%1$d nepoužívanej aplikácie (%2$s)</item>
+    </plurals>
+</resources>

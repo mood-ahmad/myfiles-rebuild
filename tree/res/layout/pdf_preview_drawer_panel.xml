@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="start" android:orientation="vertical" android:id="@id/preview_panel" android:background="@color/pdf_preview_panel_background" android:focusable="true" android:clickable="true" android:layout_width="@dimen/pdf_preview_drawer_width_portrait" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="16.0dip">
+        <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/basic_text_01_FA" android:id="@id/page_indicator" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        <ImageButton android:id="@id/close_button" android:background="?android:selectableItemBackgroundBorderless" android:layout_width="48.0dip" android:layout_height="48.0dip" android:src="@drawable/ic_cancel_close" android:tint="@color/basic_text_01_FA" android:contentDescription="@string/button_close" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:scrollbarStyle="outsideOverlay" android:id="@id/pages_recycler_view" android:padding="8.0dip" android:scrollbars="vertical" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+</LinearLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/network_server_list_page_layout_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/file_list_layout" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.sec.android.app.myfiles.ui.widget.MyFilesRecyclerView android:id="@id/recycler_view" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.sec.android.app.myfiles.ui.widget.NoServerView android:id="@id/no_server" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true" />
+        <ViewStub android:id="@id/loading_view_stub" android:layout="@layout/loading_container" android:inflatedId="@id/loading_view" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d alkalmazás-gyorsítótár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d alkalmazás-gyorsítótár (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Archivál %d alkalmazást?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Archivál %d alkalmazást?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Egyszerre legfeljebb %d fájlművelet végezhető.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Egyszerre legfeljebb %d fájlművelet végezhető.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Legfeljebb %d elemet választhat ki.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Legfeljebb %d elemet választhat ki.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Legfeljebb %d fájlt vagy mappát lehet felvenni a kedvencek közé.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Legfeljebb %d fájlt vagy mappát lehet felvenni a kedvencek közé.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Nem helyezhető át %d fájl a Kukába</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nem helyezhető át %d fájl a Kukába</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Nem helyezhető át %d mappa a Kukába</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nem helyezhető át %d mappa a Kukába</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Nem helyezhető át %d elem a Kukába</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nem helyezhető át %d elem a Kukába</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d hangfájl</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d hangfájl</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d tömörített fájl</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tömörített fájl</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumentum</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dokumentum</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d kép</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kép</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d telepítési fájl</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d telepítési fájl</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d videó</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d videó</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Törli %d alkalmazás gyorsítótárát?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Törli %d alkalmazás gyorsítótárát?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">A kijelölt fájlok közül %d törlődni fog, mivel a felhőben vagy egy USB-tárolóeszközön van.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A kijelölt fájlok közül %d törlődni fog, mivel a felhőben vagy egy USB-tárolóeszközön van.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">A kijelölt mappák közül %d törlődni fog, mivel a felhőben vagy egy USB-tárolóeszközön van.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A kijelölt mappák közül %d törlődni fog, mivel a felhőben vagy egy USB-tárolóeszközön van.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">A kijelölt elemek közül %d törlődni fog, mivel a felhőben vagy egy USB-tárolóeszközön van.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A kijelölt elemek közül %d törlődni fog, mivel a felhőben vagy egy USB-tárolóeszközön van.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Töröl %d elemet?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Töröl %d elemet?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d több példányban tárolt fájl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d több példányban tárolt fájl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Előretekerés %d másodperccel</item>
+        <item quantity="one">Előretekerés %d másodperccel</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Visszatekerés %d másodperccel</item>
+        <item quantity="one">Visszatekerés %d másodperccel</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d elem át lesz helyezve a Google Drive Kukájába. A Kukában lévő elemek 30 nap után törlődnek.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elem át lesz helyezve a Google Drive Kukájába. A Kukában lévő elemek 30 nap után törlődnek.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">A belső tárhely megtelt. Véglegesen töröl %d fájlt?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A belső tárhely megtelt. Véglegesen töröl %d fájlt?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">A belső tárhely megtelt. Véglegesen töröl %d mappát?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A belső tárhely megtelt. Véglegesen töröl %d mappát?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">A belső tárhely megtelt. Véglegesen töröl %d elemet?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A belső tárhely megtelt. Véglegesen töröl %d elemet?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">A belső tárhely és az SD-kártya megtelt. Véglegesen töröl %d fájlt?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A belső tárhely és az SD-kártya megtelt. Véglegesen töröl %d fájlt?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">A belső tárhely és az SD-kártya megtelt. Véglegesen töröl %d mappát?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A belső tárhely és az SD-kártya megtelt. Véglegesen töröl %d mappát?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">A belső tárhely és az SD-kártya megtelt. Véglegesen töröl %d elemet?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A belső tárhely és az SD-kártya megtelt. Véglegesen töröl %d elemet?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d nagy fájl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d nagy fájl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d alkalmazás (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d alkalmazás (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d hangfájl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d hangfájl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d elem (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elem (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d tömörített fájl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d tömörített fájl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumentum (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dokumentum (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d kép (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kép (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d telepítési fájl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d telepítési fájl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d videó (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d videó (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Legfeljebb %d alkalmazásablak nyitható meg.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Legfeljebb %d alkalmazásablak nyitható meg.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Áthelyez 1 mappát és %d fájlt a Kukába?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Áthelyez 1 mappát és %d fájlt a Kukába?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Áthelyez %d fájlt a Kukába?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Áthelyez %d fájlt a Kukába?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Áthelyez %d mappát a Kukába?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Áthelyez %d mappát a Kukába?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Áthelyez %d mappát és 1 fájlt a Kukába?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Áthelyez %d mappát és 1 fájlt a Kukába?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d új értesítés</item>
+        <item quantity="one">%d új értesítés</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d elem tömörítve</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elem tömörítve</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d elem átmásolva ide: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elem átmásolva ide: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d napja</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d napja</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d elem törölve</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elem törölve</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Nem lehet megosztani a mappákat, mert üresek.</item>
+        <item quantity="one">Nem lehet megosztani a mappát, mert üres.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d elem kibontva</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elem kibontva</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">Hozzáadott %d fájlt a kedvencekhez.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hozzáadott %d fájlt a kedvencekhez.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d fájl eltávolítva a kedvencek közül.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fájl eltávolítva a kedvencek közül.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">Hozzáadott %d mappát a kedvencekhez.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hozzáadott %d mappát a kedvencekhez.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d mappa eltávolítva a kedvencek közül.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mappa eltávolítva a kedvencek közül.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP-szerver</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP-szerver</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d órája</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d órája</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d tétel</item>
+        <item quantity="one">1 tétel</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d tétel</item>
+        <item quantity="one">%d tétel</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">Hozzáadott %d elemet a kedvencekhez.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hozzáadott %d elemet a kedvencekhez.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d elem eltávolítva a kedvencek közül.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elem eltávolítva a kedvencek közül.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d elem áthelyezve ide: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elem áthelyezve ide: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d elem áthelyezve a Kukába</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elem áthelyezve a Kukába</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d kijelölve</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kijelölve</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP-szerver</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP-szerver</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB-meghajtó</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB-meghajtó</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d hete</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d hete</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d új fájlt adott hozzá a közelmúltban</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d új fájlt adott hozzá a közelmúltban</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d eszköz áll rendelkezésre</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d eszköz áll rendelkezésre</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d fájl függőben (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fájl függőben (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Véglegesen töröl %d fájlt és 1 mappát?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Véglegesen töröl %d fájlt és 1 mappát?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Véglegesen töröl %d fájlt?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Véglegesen töröl %d fájlt?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Véglegesen töröl %d mappát?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Véglegesen töröl %d mappát?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Véglegesen töröl 1 fájlt és %d mappát?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Véglegesen töröl 1 fájlt és %d mappát?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Véglegesen töröl %d biztonsági mentést?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Véglegesen töröl %d biztonsági mentést?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Véglegesen töröl %d szerkesztés előtti biztonsági mentést?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Véglegesen töröl %d szerkesztés előtti biztonsági mentést?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d szerkesztés előtti biztonsági mentés (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d szerkesztés előtti biztonsági mentés (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d tömörített fájl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d tömörített fájl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d régi letöltés (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d régi letöltés (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d régi médiafájl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d régi médiafájl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">%1$d elem tömörítésének újrapróbálása itt: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elem tömörítésének újrapróbálása itt: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">%1$d elem másolásának újrapróbálása ide: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elem másolásának újrapróbálása ide: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">%1$d elem törlésének újrapróbálása itt: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elem törlésének újrapróbálása itt: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">%1$d elem áthelyezésének újrapróbálása ide: %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elem áthelyezésének újrapróbálása ide: %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Az SD-kártya megtelt. Véglegesen töröl %d fájlt?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Az SD-kártya megtelt. Véglegesen töröl %d fájlt?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Az SD-kártya megtelt. Véglegesen töröl %d mappát?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Az SD-kártya megtelt. Véglegesen töröl %d mappát?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Az SD-kártya megtelt. Véglegesen töröl %d elemet?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Az SD-kártya megtelt. Véglegesen töröl %d elemet?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">%d alkalmazás gyorsítótárának törlése tárhely felszabadításához.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d alkalmazás gyorsítótárának törlése tárhely felszabadításához.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Törölhet %d olyan tömörített fájlt, amelyeket kicsomagolt, és amelyekre már nincs szüksége.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Törölhet %d olyan tömörített fájlt, amelyet kicsomagolt, és amelyre már nincs szüksége.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Törölhet %d olyan telepítőfájlt, amelyek telepített alkalmazásokhoz tartoznak.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Törölhet %d olyan telepítőfájlt, amely telepített alkalmazáshoz tartozik.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">A fájl %d nap múlva törlődni fog.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A fájl %d nap múlva törlődni fog.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">A mappa %d nap múlva törlődni fog.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A mappa %d nap múlva törlődni fog.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d nem kategorizált fájl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d nem kategorizált fájl (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Eltávolít %d alkalmazást?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eltávolít %d alkalmazást?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d nap a törlésig</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d nap a törlésig</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d nem használt alkalmazás (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d nem használt alkalmazás (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

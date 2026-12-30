@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:importantForAccessibility="no"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/recent_file_list_layout" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.sec.android.app.myfiles.ui.widget.MyFilesRecyclerView android:scrollbarStyle="outsideOverlay" android:id="@id/recycler_view" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.sec.android.app.myfiles.ui.widget.NoItemView android:id="@id/no_item_layout" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true" />
+        <ViewStub android:id="@id/loading_view_stub" android:layout="@layout/loading_container" android:inflatedId="@id/loading_view" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </LinearLayout>
+</LinearLayout>

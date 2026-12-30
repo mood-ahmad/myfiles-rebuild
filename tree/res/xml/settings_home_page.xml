@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.sec.android.app.myfiles.ui.view.settings.CardViewPreference android:layout="@layout/inline_cue_layout" android:key="@string/pref_key_card_view" app:isPreferenceVisible="false" />
+    <PreferenceCategory android:title="@string/cloud_account" android:key="@string/pref_key_cloud">
+        <com.sec.android.app.myfiles.ui.view.settings.CloudAccountPreference android:icon="@drawable/home_one_drive" android:layout="@layout/setting_cloud_preference" android:title="@string/one_drive" android:key="@string/pref_key_onedrive" app:domainType="CLOUD_ONEDRIVE" />
+        <com.sec.android.app.myfiles.ui.view.settings.CloudAccountPreference android:icon="@drawable/home_google_drive" android:layout="@layout/setting_cloud_preference" android:title="@string/google_drive" android:key="@string/pref_key_google_drive" app:domainType="CLOUD_GOOGLE" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/settings_file_management">
+        <androidx.preference.Preference android:title="@string/allow_mobile_data_usage" android:key="@string/pref_key_data_usage" app:isPreferenceVisible="false" />
+        <SwitchPreferenceCompat android:title="@string/allow_mobile_data_usage" android:key="@string/pref_key_data_usage_switch" app:isPreferenceVisible="false" />
+        <SwitchPreferenceCompat android:title="@string/menu_show_hidden_files" android:key="@string/pref_key_hide_system_files" />
+        <SwitchPreferenceCompat android:title="@string/menu_show_cloud_file_in_categories" android:key="@string/pref_key_show_cloud_file_in_categories" />
+    </PreferenceCategory>
+    <PreferenceCategory>
+        <androidx.preference.Preference android:title="@string/edit_home" android:key="@string/pref_key_edit_home" />
+        <SwitchPreferenceCompat android:title="@string/show_on_apps_screen" android:key="@string/pref_key_show_on_apps" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/settings_advanced" android:key="@string/pref_key_viewer_category">
+        <SwitchPreferenceCompat android:title="@string/menu_use_in_app_viewer" android:key="@string/pref_key_menu_use_in_app_viewer" />
+        <SwitchPreferenceCompat android:enabled="false" android:title="@string/menu_select_text_in_images" android:key="@string/pref_key_select_text" />
+    </PreferenceCategory>
+    <PreferenceCategory>
+        <SwitchPreferenceCompat android:title="@string/show_file_summaries" android:key="@string/pref_key_short_summary" app:isPreferenceVisible="false" />
+        <SeslPreferenceCaption android:title="@string/show_file_summaries_body" android:key="@string/pref_key_short_summary_caption" app:isPreferenceVisible="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:key="@string/pref_key_process_on_device_category_chn" app:isPreferenceVisible="false">
+        <SwitchPreferenceCompat android:enabled="false" android:title="@string/cu_process_data_only_on_device" android:key="@string/pref_key_process_on_device_chn" app:isPreferenceVisible="false" />
+        <SeslPreferenceCaption android:title="@string/cu_process_data_only_on_device_detail" android:key="@string/pref_key_process_on_device_chn_caption" app:isPreferenceVisible="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/settings_privacy" android:key="@string/settings_privacy">
+        <androidx.preference.Preference android:title="@string/permissions" android:key="@string/pref_key_permission" />
+        <androidx.preference.Preference android:title="@string/menu_customization_service" android:key="@string/pref_key_customization_service" app:isPreferenceVisible="false" />
+    </PreferenceCategory>
+    <PreferenceCategory>
+        <androidx.preference.Preference android:title="@string/about_page" android:key="@string/pref_key_about_page" />
+        <androidx.preference.Preference android:title="@string/menu_contact_us" android:key="@string/pref_key_contact_us" />
+        <androidx.preference.Preference android:title="@string/labs_title" android:key="@string/pref_key_myfiles_labs" android:summary="@string/labs_summary" app:isPreferenceVisible="false" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="" android:key="@string/pref_key_bottom_padding" />
+</PreferenceScreen>

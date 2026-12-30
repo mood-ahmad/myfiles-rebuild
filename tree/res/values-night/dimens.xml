@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="dimen" name="home_category_icon_background_alpha">0.2</item>
+</resources>

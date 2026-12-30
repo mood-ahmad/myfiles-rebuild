@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TableLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/group_header_layout" android:background="@drawable/search_header_ripple" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/search_result_group_header_min_height" android:shrinkColumns="0" android:layout_marginVertical="@dimen/search_result_group_header_margin_vertical"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TableRow android:gravity="center_vertical" android:focusable="true">
+        <TextView android:ellipsize="middle" android:id="@id/header_main_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:layout_marginEnd="@dimen/search_result_group_header_margin_between_text" style="@style/SearchHeader" />
+        <TextView android:textSize="@dimen/search_header_text_size" android:textColor="@color/basic_text_8C_99" android:id="@id/header_sub_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:textAlignment="viewStart" />
+        <View android:id="@id/null_space" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        <ImageView android:id="@id/group_header_indicator" android:layout_width="@dimen/expandable_group_header_icon_size" android:layout_height="@dimen/expandable_group_header_icon_size" android:src="@drawable/search_expand_close" android:scaleType="centerInside" android:tint="@color/search_group_indicator_color" android:layout_centerVertical="true" android:layout_marginStart="@dimen/expandable_group_header_icon_margin" android:layout_marginEnd="@dimen/expandable_group_header_icon_margin" />
+    </TableRow>
+</TableLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/icon_container" android:background="@drawable/column_item_thumbnail_background" android:layout_width="fill_parent" android:layout_height="@dimen/column_item_icon_container_height" android:foreground="@drawable/column_item_border" android:clipToOutline="true">
+        <ImageView android:layout_gravity="center" android:id="@id/icon" android:layout_width="@dimen/column_item_icon_size" android:layout_height="@dimen/column_item_icon_size" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+    </FrameLayout>
+    <ImageView android:id="@id/thumbnail" android:background="@drawable/column_item_thumbnail_background" android:layout_width="0.0dip" android:layout_height="0.0dip" android:foreground="@drawable/column_item_border" android:scaleType="centerCrop" android:adjustViewBounds="true" android:clipToOutline="true" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <ViewStub android:id="@id/hide_mask_stub" android:layout="@layout/thumbnail_hide_mask" android:inflatedId="@id/hide_mask" android:layout_width="0.0dip" android:layout_height="0.0dip" app:layout_constraintBottom_toBottomOf="@id/thumbnail" app:layout_constraintEnd_toEndOf="@id/thumbnail" app:layout_constraintStart_toStartOf="@id/thumbnail" app:layout_constraintTop_toTopOf="@id/thumbnail" />
+</merge>

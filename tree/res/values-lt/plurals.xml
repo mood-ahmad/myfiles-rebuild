@@ -1,0 +1,745 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d programų talpyklų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d programos talpykla (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d programų talpyklos (%2$s)</item>
+        <item quantity="many">%1$d programų talpyklų (%2$s)</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Archyvuoti %d programų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Archyvuoti %d programą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Archyvuoti %d programas?</item>
+        <item quantity="many">Archyvuoti %d programų?</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Vienu metu negalima atlikti daugiau nei %d failų operacijų.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vienu metu negalima atlikti daugiau nei %d failų operacijos.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Vienu metu negalima atlikti daugiau nei %d failų operacijų.</item>
+        <item quantity="many">Vienu metu negalima atlikti daugiau nei %d failų operacijų.</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Negalima pasirinkti daugiau nei %d elementų.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Negalima pasirinkti daugiau nei %d elemento.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Negalima pasirinkti daugiau nei %d elementų.</item>
+        <item quantity="many">Negalima pasirinkti daugiau nei %d elemento.</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Negalima pridėti daugiau nei %d failų arba aplankų prie mėgstamiausių.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Negalima pridėti daugiau nei %d failo arba aplanko prie mėgstamiausių.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Negalima pridėti daugiau nei %d failų arba aplankų prie mėgstamiausių.</item>
+        <item quantity="many">Negalima pridėti daugiau nei %d failo arba aplanko prie mėgstamiausių.</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Negalima perkelti %d failų į šiukšlinę</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Negalima perkelti %d failo į šiukšlinę</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Negalima perkelti %d failų į šiukšlinę</item>
+        <item quantity="many">Negalima perkelti %d failų į šiukšlinę</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">%d aplankų negalima perkelti į šiukšlinę</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aplanko negalima perkelti į šiukšlinę</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d aplankų negalima perkelti į šiukšlinę</item>
+        <item quantity="many">%d aplankų negalima perkelti į šiukšlinę</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">%d elementų negalima perkelti į šiukšlinę</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elemento negalima perkelti į šiukšlinę</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elementų negalima perkelti į šiukšlinę</item>
+        <item quantity="many">%d elementų negalima perkelti į šiukšlinę</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d garso failų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d garso failas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d garso failai</item>
+        <item quantity="many">%d garso failų</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d suglaudintų failų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d suglaudintas failas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d suglaudinti failai</item>
+        <item quantity="many">%d suglaudintų failų</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumentų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dokumentas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dokumentai</item>
+        <item quantity="many">%d dokumentų</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d vaizdų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d vaizdas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d vaizdai</item>
+        <item quantity="many">%d vaizdų</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d diegimo failų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d diegimo failas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d diegimo failai</item>
+        <item quantity="many">%d diegimo failų</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d vaizdo įrašų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d vaizdo įrašas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d vaizdo įrašai</item>
+        <item quantity="many">%d vaizdo įrašų</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Valyti %d programų talpyklą?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Valyti %d programos talpyklą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Valyti %d programų talpyklą?</item>
+        <item quantity="many">Valyti %d programų talpyklą?</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d pasirinktų failų bus ištrinta, nes jie saugomi debesyje arba USB atminties įrenginyje.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d pasirinktas failas bus ištrintas, nes jis saugomas debesyje arba USB atminties įrenginyje.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d pasirinkti failai bus ištrinti, nes jie saugomi debesyje arba USB atminties įrenginyje.</item>
+        <item quantity="many">%d pasirinktų failų bus ištrinta, nes jie saugomi debesyje arba USB atminties įrenginyje.</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d pasirinktų aplankų bus ištrinta, nes jie saugomi debesyje arba USB atminties įrenginyje.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d pasirinktas aplankas bus ištrintas, nes jis saugomas debesyje arba USB atminties įrenginyje.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d pasirinkti aplankai bus ištrinti, nes jie saugomi debesyje arba USB atminties įrenginyje.</item>
+        <item quantity="many">%d pasirinktų aplankų bus ištrinta, nes jie saugomi debesyje arba USB atminties įrenginyje.</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d pasirinktų elementų bus ištrinta, nes jie saugomi debesyje arba USB atminties įrenginyje.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d pasirinktas elementas bus ištrintas, nes jis saugomas debesyje arba USB atminties įrenginyje.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d pasirinkti elementai bus ištrinti, nes jie saugomi debesyje arba USB atminties įrenginyje.</item>
+        <item quantity="many">%d pasirinktų elementų bus ištrinta, nes jie saugomi debesyje arba USB atminties įrenginyje.</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Trinti %d elementų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Trinti %d elementą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Trinti %d elementus?</item>
+        <item quantity="many">Trinti %d elementų?</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d failų dublikatų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d failo dublikatas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d failų dublikatai (%2$s)</item>
+        <item quantity="many">%1$d failų dublikatų (%2$s)</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Prasukti pirmyn %d sekundžių</item>
+        <item quantity="one">Prasukti pirmyn %d sekundę</item>
+        <item quantity="few">Prasukti pirmyn %d sekundes</item>
+        <item quantity="many">Prasukti pirmyn %d sekundės</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Atsukti atgal %d sekundžių</item>
+        <item quantity="one">Atsukti atgal %d sekundę</item>
+        <item quantity="few">Atsukti atgal %d sekundes</item>
+        <item quantity="many">Atsukti atgal %d sekundės</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">„Google Drive“ %d elementų bus perkelti į šiukšlinę. Po 30 dienų šiukšlinėje esantys elementai ištrinami.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">„Google Drive“ %d elementas bus perkeltas į šiukšlinę. Po 30 dienų šiukšlinėje esantys elementai ištrinami.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">„Google Drive“ %d elementai bus perkelti į šiukšlinę. Po 30 dienų šiukšlinėje esantys elementai ištrinami.</item>
+        <item quantity="many">„Google Drive“ %d elementų bus perkelti į šiukšlinę. Po 30 dienų šiukšlinėje esantys elementai ištrinami.</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Vidinė saugykla pilna. Visam laikui ištrinti %d failų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vidinė saugykla pilna. Visam laikui ištrinti %d failą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Vidinė saugykla pilna. Visam laikui ištrinti %d failus?</item>
+        <item quantity="many">Vidinė saugykla pilna. Visam laikui ištrinti %d failo?</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Vidinė saugykla pilna. Visam laikui ištrinti %d aplankų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vidinė saugykla pilna. Visam laikui ištrinti %d aplanką?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Vidinė saugykla pilna. Visam laikui ištrinti %d aplankus?</item>
+        <item quantity="many">Vidinė saugykla pilna. Visam laikui ištrinti %d aplanko?</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Vidinė saugykla pilna. Visam laikui ištrinti %d elementų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vidinė saugykla pilna. Visam laikui ištrinti %d elementą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Vidinė saugykla pilna. Visam laikui ištrinti %d elementus?</item>
+        <item quantity="many">Vidinė saugykla pilna. Visam laikui ištrinti %d elemento?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d failų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d failą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d failus?</item>
+        <item quantity="many">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d failo?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d aplankų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d aplanką?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d aplankus?</item>
+        <item quantity="many">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d aplanko?</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d elementų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d elementą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d elementus?</item>
+        <item quantity="many">Jūsų vidinė saugykla ir SD kortelė pilna. Visam laikui ištrinti %d elemento?</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d didelių failų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d didelis failas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d dideli failai (%2$s)</item>
+        <item quantity="many">%1$d didelių failų (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d programų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d programa (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d programos (%2$s)</item>
+        <item quantity="many">%1$d programų (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d garso failų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d garso failas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d garso failai (%2$s)</item>
+        <item quantity="many">%1$d garso failų (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d element. (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elementas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d element. (%2$s)</item>
+        <item quantity="many">%1$d element. (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d suglaudintų failų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d suglaudintas failas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d suglaudinti failai (%2$s)</item>
+        <item quantity="many">%1$d suglaudintų failų (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumentų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dokumentas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d dokumentai (%2$s)</item>
+        <item quantity="many">%1$d dokumentų (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d vaizdų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d vaizdas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d vaizdai (%2$s)</item>
+        <item quantity="many">%1$d vaizdų (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d diegimo failų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d diegimo failas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d diegimo failai (%2$s)</item>
+        <item quantity="many">%1$d diegimo failų (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d vaizdo įrašų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d vaizdo įrašas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d vaizdo įrašai (%2$s)</item>
+        <item quantity="many">%1$d vaizdo įrašų (%2$s)</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Negalima atidaryti daugiau nei %d programos langų.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Negalima atidaryti daugiau nei %d programos lango.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Negalima atidaryti daugiau nei %d programos langų.</item>
+        <item quantity="many">Negalima atidaryti daugiau nei %d programos langų.</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Perkelti 1 aplanką ir %d failų į šiukšlinę?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Perkelti 1 aplanką ir %d failą į šiukšlinę?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Perkelti 1 aplanką ir %d failus į šiukšlinę?</item>
+        <item quantity="many">Perkelti 1 aplanką ir %d failų į šiukšlinę?</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Perkelti %d failų į šiukšlinę?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Perkelti %d failą į šiukšlinę?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Perkelti %d failus į šiukšlinę?</item>
+        <item quantity="many">Perkelti %d failų į šiukšlinę?</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Perkelti %d aplankų į šiukšlinę?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Perkelti %d aplanką į šiukšlinę?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Perkelti %d aplankus į šiukšlinę?</item>
+        <item quantity="many">Perkelti %d aplankų į šiukšlinę?</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Perkelti %d aplankų ir 1 failą į šiukšlinę?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Perkelti %d aplanką ir 1 failą į šiukšlinę?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Perkelti %d aplankus ir 1 failą į šiukšlinę?</item>
+        <item quantity="many">Perkelti %d aplankų ir 1 failą į šiukšlinę?</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d naujų pranešimų</item>
+        <item quantity="one">%d naujas pranešimas</item>
+        <item quantity="few">%d nauji pranešimai</item>
+        <item quantity="many">%d naujo pranešimo</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">Suglaudinta %d elementų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Suglaudintas %d elementas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Suglaudinti %d elementai</item>
+        <item quantity="many">Suglaudinta %d elementų</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d elementų nukopijuota į %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elementas nukopijuotas į %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d elementai nukopijuoti į %2$s</item>
+        <item quantity="many">%1$d elementų nukopijuota į %2$s</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Prieš %d d.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prieš %d d.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Prieš %d d.</item>
+        <item quantity="many">Prieš %d d.</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">Ištrinta %d elementų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ištrintas %d elementas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ištrinti %d elementai</item>
+        <item quantity="many">Ištrinta %d elementų</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Aplankų bendrinti negalima. Aplankai tušti.</item>
+        <item quantity="one">Aplanko bendrinti negalima. Aplankas tuščias.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">Išskleista %d elementų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Išskleistas %d elementas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Išskleisti %d elementai</item>
+        <item quantity="many">Išskleista %d elementų</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">Prie parankinių pridėti %d failų.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prie parankinių pridėtas %d failas.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Prie parankinių pridėti %d failai.</item>
+        <item quantity="many">Prie parankinių pridėta %d failų.</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d failų pašalinta iš mėgstamiausiųjų.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d failas pašalintas iš mėgstamiausiųjų.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d failai pašalinti iš mėgstamiausiųjų.</item>
+        <item quantity="many">%d failo pašalinta iš mėgstamiausiųjų.</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">Prie parankinių pridėti %d aplankų.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prie parankinių pridėtas %d aplankas.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Prie parankinių pridėti %d aplankai.</item>
+        <item quantity="many">Prie parankinių pridėta %d aplankų.</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d aplankų pašalinta iš mėgstamiausiųjų.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d aplankas pašalintas iš mėgstamiausiųjų.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d aplankai pašalinti iš mėgstamiausiųjų.</item>
+        <item quantity="many">%d aplanko pašalinta iš mėgstamiausiųjų.</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP serverių</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP serveris</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d FTP serveriai</item>
+        <item quantity="many">%d FTP serverių</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Prieš %d val.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prieš %d val.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Prieš %d val.</item>
+        <item quantity="many">Prieš %d val.</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d element.</item>
+        <item quantity="one">1 element.</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d element.</item>
+        <item quantity="one">%d elementas</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">Prie parankinių pridėti %d elementų.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prie parankinių pridėtas %d elementas.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Prie parankinių pridėti %d elementai.</item>
+        <item quantity="many">Prie parankinių pridėta %d elementų.</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d elementų pašalinta iš mėgstamiausiųjų.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementas pašalintas iš mėgstamiausiųjų.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elementai pašalinti iš mėgstamiausiųjų.</item>
+        <item quantity="many">%d elemento pašalinta iš mėgstamiausiųjų.</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d elementų perkelta į %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d elementas perkeltas į %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d elementai perkelti į %2$s</item>
+        <item quantity="many">%1$d elementų perkelta į %2$s</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d elementų perkelta į šiukšlinę</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d elementas perkeltas į šiukšlinę</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elementai perkelti į šiukšlinę</item>
+        <item quantity="many">%d elementų perkelta į šiukšlinę</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">Parinkta: %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Parinkta: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Parinkta: %d</item>
+        <item quantity="many">Parinkta: %d</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP serverių</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP serveris</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d SFTP serveriai</item>
+        <item quantity="many">%d SFTP serverių</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB diskų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB diskas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d SMB diskai</item>
+        <item quantity="many">%d SMB diskų</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Prieš %d sav.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prieš %d sav.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Prieš %d sav.</item>
+        <item quantity="many">Prieš %d sav.</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Neseniai pridėta %d naujų failų</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Neseniai pridėtas %d naujas failas</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Neseniai pridėti %d nauji failai</item>
+        <item quantity="many">Neseniai pridėta %d naujų failų</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">Pasiekiama %d įrenginių</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pasiekiamas %d įrenginys</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pasiekiami %d įrenginiai</item>
+        <item quantity="many">Pasiekiama %d įrenginių</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d laukiančių failų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d laukiantis failas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d laukiantys failai (%2$s)</item>
+        <item quantity="many">%1$d laukiančių failų (%2$s)</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Visam laikui ištrinti %d failų ir 1 aplanką?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Visam laikui ištrinti %d failą ir 1 aplanką?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Visam laikui ištrinti %d failus ir 1 aplanką?</item>
+        <item quantity="many">Visam laikui ištrinti %d failų ir 1 aplanką?</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Visam laikui ištrinti %d failų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Visam laikui ištrinti %d failą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Visam laikui ištrinti %d failus?</item>
+        <item quantity="many">Visam laikui ištrinti %d failų?</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Visam laikui ištrinti %d aplankų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Visam laikui ištrinti %d aplanką?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Visam laikui ištrinti %d aplankus?</item>
+        <item quantity="many">Visam laikui ištrinti %d aplankų?</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Visam laikui ištrinti 1 failą ir %d aplankų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Visam laikui ištrinti 1 failą ir %d aplanką?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Visam laikui ištrinti 1 failą ir %d aplankus?</item>
+        <item quantity="many">Visam laikui ištrinti 1 failą ir %d aplankų?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Ištrinti %d nematomų atsarginių kopijų visam laikui?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ištrinti %d nematomą atsarginę kopiją visam laikui?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ištrinti %d nematomas atsargines kopijas visam laikui?</item>
+        <item quantity="many">Ištrinti %d nematomų atsarginių kopijų visam laikui?</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Visam laikui ištrinti %d redaguotų atsarginių kopijų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Visam laikui ištrinti %d redaguotą atsarginę kopiją?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Visam laikui ištrinti %d redaguotas atsargines kopijas?</item>
+        <item quantity="many">Visam laikui ištrinti %d redaguotų atsarginių kopijų?</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d išankstinio redagavimo atsarginių kopijų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d išankstinio redagavimo atsarginė kopija (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d išankstinio redagavimo atsarginės kopijos (%2$s)</item>
+        <item quantity="many">%1$d išankstinio redagavimo atsarginių kopijų (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d suglaudintų failų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d suglaudintas failas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d suglaudinti failai (%2$s)</item>
+        <item quantity="many">%1$d suglaudintų failų (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d senų atsisiuntimų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d senas atsisiuntimas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d seni atsisiuntimai (%2$s)</item>
+        <item quantity="many">%1$d senų atsisiuntimų (%2$s)</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d senų medijos failų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d senas medijos failas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d seni medijos failai (%2$s)</item>
+        <item quantity="many">%1$d senų medijos failų (%2$s)</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Kartoti %1$d elementų suglaudinimą %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kartoti %1$d elemento suglaudinimą %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Kartoti %1$d elementų suglaudinimą %2$s</item>
+        <item quantity="many">Kartoti %1$d elementų suglaudinimą %2$s</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Kartoti %1$d elementų kopijavimą į %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kartoti %1$d elemento kopijavimą į %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Kartoti %1$d elementų kopijavimą į %2$s</item>
+        <item quantity="many">Kartoti %1$d elementų kopijavimą į %2$s</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Kartoti %1$d elementų ištrynimą %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kartoti %1$d elemento ištrynimą %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Kartoti %1$d elementų ištrynimą %2$s</item>
+        <item quantity="many">Kartoti %1$d elementų ištrynimą %2$s</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Kartoti %1$d elementų perkėlimą į %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kartoti %1$d elemento perkėlimą į %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Kartoti %1$d elementų perkėlimą į %2$s</item>
+        <item quantity="many">Kartoti %1$d elementų perkėlimą į %2$s</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Jūsų SD kortelė pilna. Visam laikui ištrinti %d failų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Jūsų SD kortelė pilna. Visam laikui ištrinti %d failą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Jūsų SD kortelė pilna. Visam laikui ištrinti %d failus?</item>
+        <item quantity="many">Jūsų SD kortelė pilna. Visam laikui ištrinti %d failo?</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Jūsų SD kortelė pilna. Visam laikui ištrinti %d aplankų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Jūsų SD kortelė pilna. Visam laikui ištrinti %d aplanką?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Jūsų SD kortelė pilna. Visam laikui ištrinti %d aplankus?</item>
+        <item quantity="many">Jūsų SD kortelė pilna. Visam laikui ištrinti %d aplanko?</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Jūsų SD kortelė pilna. Visam laikui ištrinti %d elementų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Jūsų SD kortelė pilna. Visam laikui ištrinti %d elementą?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Jūsų SD kortelė pilna. Visam laikui ištrinti %d elementus?</item>
+        <item quantity="many">Jūsų SD kortelė pilna. Visam laikui ištrinti %d elemento?</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Išvalykite %d programų talpyklą ir atlaisvinkite vietos.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Išvalykite %d programos talpyklą ir atlaisvinkite vietos.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Išvalykite %d programų talpyklą ir atlaisvinkite vietos.</item>
+        <item quantity="many">Išvalykite %d programų talpyklą ir atlaisvinkite vietos.</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Ištrinkite %d suglaudintų failų, kuriuos išskleidėte ir kurių nebereikia.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ištrinkite %d suglaudintą failą, kurį išskleidėte ir kurio nebereikia.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ištrinkite %d suglaudintus failus, kuriuos išskleidėte ir kurių nebereikia.</item>
+        <item quantity="many">Ištrinkite %d suglaudintų failų, kuriuos išskleidėte ir kurių nebereikia.</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Ištrinkite %d diegimo failų, kuriuos įdiegėte.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ištrinkite %d diegimo failą, kurį įdiegėte.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ištrinkite %d diegimo failus, kuriuos įdiegėte.</item>
+        <item quantity="many">Ištrinkite %d diegimo failų, kuriuos įdiegėte.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Šis failas bus ištrintas po %d d.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Šis failas bus ištrintas po %d d.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Šis failas bus ištrintas po %d d.</item>
+        <item quantity="many">Šis failas bus ištrintas po %d d.</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Šis aplankas bus ištrintas po %d d.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Šis aplankas bus ištrintas po %d d.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Šis aplankas bus ištrintas po %d d.</item>
+        <item quantity="many">Šis aplankas bus ištrintas po %d d.</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d jokiai kategorijai nepriskirtų failų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d jokiai kategorijai nepriskirtas failas (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d jokiai kategorijai nepriskirti failai (%2$s)</item>
+        <item quantity="many">%1$d jokiai kategorijai nepriskirtų failų (%2$s)</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Pašalinti %d programų?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pašalinti %d programas?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pašalinti %d programas?</item>
+        <item quantity="many">Pašalinti %d programų?</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d d. iki ištrynimo</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d d. iki ištrynimo</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d d. iki ištrynimo</item>
+        <item quantity="many">%d d. iki ištrynimo</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d nenaudojamų programų (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d nenaudojama programa (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d nenaudojamos programos (%2$s)</item>
+        <item quantity="many">%1$d nenaudojamų programų (%2$s)</item>
+    </plurals>
+</resources>

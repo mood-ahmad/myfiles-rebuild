@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:orientation="horizontal" android:id="@id/item_container" android:focusable="false" android:clickable="false" android:layout_width="fill_parent" android:layout_height="@dimen/multiple_rename_header_height" android:paddingHorizontal="@dimen/multiple_rename_header_padding_horizontal"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/multiple_rename_header_text_size" android:textColor="@color/basic_text_8C_99" android:id="@id/main_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rename_location" android:maxLines="1" style="@style/SemiBoldSec600" />
+    <View android:id="@id/divider" android:background="@drawable/drawer_rail_divider" android:layout_width="fill_parent" android:layout_height="@dimen/basic_drawer_list_divider_height" android:layout_marginStart="@dimen/multiple_rename_list_item_margin_start" />
+</LinearLayout>

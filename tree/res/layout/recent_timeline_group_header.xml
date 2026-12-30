@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@id/group_header_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginStart="@dimen/recent_timeline_header_margin_start" android:layout_marginEnd="@dimen/recent_timeline_header_margin_end"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="center_vertical" android:background="@drawable/oval_icon" android:layout_width="@dimen/recent_timeline_point_size" android:layout_height="@dimen/recent_timeline_point_size" android:backgroundTint="@color/recent_timeline_color" />
+    <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/list_group_header_text_size" android:textColor="@color/recent_timeline_header_text_color" android:gravity="center_vertical" android:id="@id/header_main_text" android:focusable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="@dimen/home_recent_file_header_height" android:maxLines="1" android:layout_marginStart="@dimen/recent_timeline_header_text_margin_start" android:accessibilityHeading="true" style="@style/SemiBoldSec600" />
+    <View android:gravity="center_vertical" android:background="@drawable/subheader_divider" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginStart="@dimen/basic_sub_header_divider_margin_start" />
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory android:title="@string/labs_data_debugging_title">
+        <SeslSwitchPreferenceScreen android:title="@string/labs_data_history_title" android:key="pref_key_data_history" android:summary="@string/labs_data_history_summary" />
+        <androidx.preference.Preference android:title="@string/labs_operation_history_title" android:key="pref_key_operation_history" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="AI service">
+        <SeslSwitchPreferenceScreen android:title="Process data only on device" android:key="pref_key_on_device" android:summary="For added privacy, summarise transcripts on your device instead of online" />
+        <SeslSwitchPreferenceScreen android:title="Enable Test AI Options" android:key="pref_key_test_ai_options" android:summary="Enable ai test options" />
+        <Preference android:title="Select detect language" android:key="pref_key_view_select_language" />
+        <SeslSwitchPreferenceScreen android:title="Show semantic search similarity" android:key="pref_key_enable_search_debug_info" android:summary="Show semantic search similarity" />
+        <Preference android:title="@string/labs_force_indexing_option" android:key="pref_key_force_indexing" android:summary="@string/labs_force_indexing_option_summary" />
+    </PreferenceCategory>
+    <androidx.preference.PreferenceCategory />
+</PreferenceScreen>

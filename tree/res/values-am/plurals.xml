@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d የመተግበሪያ መሸጎጫዎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d የመተግበሪያ መሸጎጫ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">መተግበሪያዎች %d አስቀምጥ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">መተግበሪያ %d አስቀምጥ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">ከ%d የፋይል ክወናዎችን በአንድ ጊዜ ማከናወን አይቻልም።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ከ%d የፋይል ክወናን በአንድ ጊዜ ማከናወን አይቻልም።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">ከ%d በላይ ዝርዝር ነገሮችን መምረጥ አይቻልም።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ከ%d ዝርዝር ነገር በላይ መምረጥ አይቻልም።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">ከ %d በላይ ፋይሎች ወይም አቃፊዎች ወደ ተመራጮች ማከል አይቻልም።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ከ %d በላይ ፋይል ወይም አቃፊ ወደ ተመራጮች ማከል አይቻልም።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">%d ፋይሎች ወደ መጣያ ማንቀሳቀስ አይቻልም</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ፋይል ወደ መጣያ ማንቀሳቀስ አይቻልም</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">%d አቃፊዎች ወደ መጣያ ማንቀሳቀስ አይቻልም</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d አቃፊ ወደ መጣያ ማንቀሳቀስ አይቻልም</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">%d ዝርዝር ነገሮችን ወደ መጣያ ማንቀሳቀስ አይቻልም</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ዝርዝር ነገር ወደ መጣያ ማንቀሳቀስ አይቻልም</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d የድምጽ ፋይሎች</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d የድምጽ ፋይል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d የተጨመቁ ፋይሎች</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d የተጨመቀ ፋይል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d ሰነዶች</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ሰነድ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d ምስሎች</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ምስል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d የመጫኛ ፋይሎች</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d የመጫኛ ፋይል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d ቪድዮዎች</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ቪድዮ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">ለ %d መተግበሪያዎች መሸጎጫ ያጸዳሉ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ለ %d መተግበሪያ መሸጎጫ ያጸዳሉ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d ከተመረጡት ፋይሎች ውስጥ ይሰረዛሉ ምክንያቱም በደመናው ላይ ወይም በUSB ማከማቻ መሳሪያ ላይ ናቸው።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ከተመረጡት ፋይሎች ውስጥ ይሰረዛሉ ምክንያቱም በደመናው ላይ ወይም በUSB ማከማቻ መሳሪያ ላይ ነው።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d ከተመረጡት አቃፊዎች ውስጥ ይሰረዛሉ ምክንያቱም በደመናው ላይ ወይም በUSB ማከማቻ መሳሪያ ላይ ናቸው።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ከተመረጡት አቃፊዎች ውስጥ ይሰረዛሉ ምክንያቱም በደመናው ላይ ወይም በUSB ማከማቻ መሳሪያ ላይ ነው።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">ከተመረጡት ዝርዝር ነገሮች ውስጥ %d ይሰረዛሉ ምክንያቱም በደመናው ላይ ወይም በUSB ማከማቻ መሳሪያ ላይ ስላሉ ነው።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ከተመረጡት ዝርዝር ነገሮች ውስጥ %d ይሰረዛሉ ምክንያቱም በክላውድ ላይ ወይም በ USB ክምችት መሳሪያ ላይ ነው።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d ዝርዝር ነገሮች ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ዝርዝር ነገር ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d የተባዙ ፋይሎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d የተባዛ ፋይል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">በ%d ሰከንዶች በፍጥነት ወደፊት ያሳልፉ</item>
+        <item quantity="one">በ%d ሰከንዶች በፍጥነት ወደፊት ያሳልፉ</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">በ%d ሰከንዶች ወደኋላ ይመልሱ</item>
+        <item quantity="one">በ%d ሰከንዶች ወደኋላ ይመልሱ</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d ዝርዝር ነገሮች በ Google ድራይቭ ውስጥ ወደ መጣያ ይንቀሳቀሳል። በቆሻሻ መጣያ ውስጥ ያሉ ነገሮች ከ 30 ቀናት በኋላ ይሰረዛሉ።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ዝርዝር ነገር በ Google ድራይቭ ውስጥ ወደ መጣያ ይንቀሳቀሳል። በቆሻሻ መጣያ ውስጥ ያሉ ነገሮች ከ 30 ቀናት በኋላ ይሰረዛሉ።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">የእርስዎ የውስጥ ማከማቻ ሙሉ ነው። %d ፋይሎች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">የእርስዎ የውስጥ ማከማቻ ሙሉ ነው። %d ፋይል እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">የእርስዎ የውስጥ ማከማቻ ሙሉ ነው። %d አቃፊዎች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">የእርስዎ የውስጥ ማከማቻ ሙሉ ነው። %d አቃፊ እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">የእርስዎ የውስጥ ማከማቻ ሙሉ ነው። %d ዝርዝር ነገሮች እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">የእርስዎ የውስጥ ማከማቻ ሙሉ ነው። %d ዝርዝር ነገር እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">የእርስዎ የውስጥ ማከማቻ እና SD ካርድ ሙሉ ናቸው። %d ፋይሎች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">የእርስዎ የውስጥ ማከማቻ እና SD ካርድ ሙሉ ናቸው። %d ፋይል እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">የእርስዎ የውስጥ ማከማቻ እና SD ካርድ ሙሉ ናቸው። %d አቃፊዎች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">የእርስዎ የውስጥ ማከማቻ እና SD ካርድ ሙሉ ናቸው። %d አቃፊ እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">የእርስዎ የውስጥ ማከማቻ እና SD ካርድ ሙሉ ናቸው። %d ዝርዝር ነገሮች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">የእርስዎ የውስጥ ማከማቻ እና SD ካርድ ሙሉ ናቸው። %d ዝርዝር ነገር እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d ትላልቅ ፋይሎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ትልቅ ፋይል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d መተግበሪያዎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d መተግበሪያ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d የድምጽ ፋይሎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d የድምጽ ፋይል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d ዝርዝር ነገሮች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ዝርዝር ነገር (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d የተጨመቁ ፋይሎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d የተጨመቀ ፋይል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d ሰነዶች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ሰነድ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d ምስሎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ምስል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d የመጫኛ ፋይሎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d የመጫኛ ፋይል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d ቪድዮዎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ቪድዮ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">ከ%d መተግበሪያ መስኮቶች በላይ መክፈት አይቻልም።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ከ%d መተግበሪያ መስኮት በላይ መክፈት አይቻልም።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 አቃፊ እና %d ፋይሎች ወደ መጣያ ይወሰዱ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 አቃፊ እና %d ፋይል ወደ መጣያ ይወሰድ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">%d ፋይሎች ወደ መጣያ ይወሰዱ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ፋይል ወደ መጣያ ይወሰድ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">%d አቃፊዎች ወደ መጣያ ይወሰዱ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d አቃፊ ወደ መጣያ ይወሰድ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">%d አቃፊዎች እና 1 ፋይል ወደ መጣያ ይወሰዱ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d አቃፊ እና 1 ፋይል ወደ መጣያ ይወሰዱ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d አዲስ ማሳወቂያዎች</item>
+        <item quantity="one">%d አዲስ ማሳወቂያዎች</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d ዝርዝር ነገሮች ተጨምቀዋል</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ዝርዝር ነገር ተጨምቀዋል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d ዝርዝር ነገሮች ወደ %2$s ተቀድተዋል</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ዝርዝር ነገር ወደ %2$s ተቀድቷል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">ከ%d ቀናት በፊት</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ከ%d ቀን በፊት</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d ዝርዝር ነገሮች ተሰርዘዋል</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ዝርዝር ነገር ተሰርዟል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">አቃፊዎች ማጋራት አይችሉም። አቃፊዎች ባዶ ናቸው።</item>
+        <item quantity="one">አቃፊ ማጋራት አይችሉም። አቃፊ ባዶ ነው።</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d ዝርዝር ነገሮች ወጥቷል</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ዝርዝር ነገር ወጣ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d ፋይሎች ወደ ተመራጮች ታክለዋል።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ፋይል ወደ ተመራጮች ታክሏል።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d ፋይሎች ከተመራጮች ተወግደዋል።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ፋይል ከተመራጮች ተወግዷል።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d አቃፊዎች ወደ ተመራጮች ታክለዋል።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d አቃፊ ወደ ተመራጮች ታክሏል።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d አቃፊዎች ከተመራጮች ተወግደዋል።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d አቃፊ ከተመራጮች ተወግዷል።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d የFTP አገልጋዮች</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d የFTP አገልጋይ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">ከ%d ሰአታት በፊት</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ከ%d ሰአት በፊት</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d ንጥሎች</item>
+        <item quantity="one">1 ንጥል</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d ንጥሎች</item>
+        <item quantity="one">%d ንጥል</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d ዝርዝር ነገሮች ወደ ተመራጮች ታክለዋል።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ዝርዝር ነገር ወደ ተመራጮች ታክሏል።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d ዝርዝር ነገሮች ከተመራጮች ተወግደዋል።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ዝርዝር ነገር ከተመራጮች ተወግዷል።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d ዝርዝር ነገሮች ወደ %2$s ተወስዷል</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ዝርዝር ነገር ወደ %2$s ተወስዷል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d ዝርዝር ነገሮች ወደ መጣያ ተወስዷል</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ዝርዝር ነገር ወደ መጣያ ተወስዷል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d ተመርጧል</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ተመርጧል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d የደህንነቱ የተጠበቀ ፋይል ማስተላለፍ ፕሮቶኮል አገልጋዮች</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d የደህንነቱ የተጠበቀ ፋይል ማስተላለፍ ፕሮቶኮል አገልጋይ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d ኤስኤምቢ ድራይቮች</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ኤስኤምቢ ድራይቭ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">ከ%d ሳምንታት በፊት</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ከ%d ሳምንት በፊት</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d አዳዲስ ፋይሎች በቅርቡ ታክሏል</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d አዲስ ፋይል በቅርቡ ታክሏል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d መሣሪያዎች ይገኛሉ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d መሣሪያ ይገኛል</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d በመጠባበቅ ላይ ያሉ ፋይሎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d በመጠባበቅ ላይ ያለ ፋይል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">%d ፋይሎች እና 1 አቃፊ እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ፋይል እና 1 አቃፊ እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d ፋይሎች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ፋይል እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">%d አቃፊዎች እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d አቃፊ እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 ፋይል እና %d አቃፊዎች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 ፋይል እና %d አቃፊ እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">%d የማይታዩ መጠባበቂያዎች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d የማይታይ መጠባበቂያ እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">%d ቅድመ-አርትዖት ተጠባባቂዎች እስከመጨረሻው ይሰርዛሉ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ቅድመ-አርትዖት ተጠባባቂ እስከመጨረሻው ይሰርዛሉ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d ቅድመ-አርትዖት ተጠባባቂዎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ቅድመ-አርትዖት ተጠባባቂ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d የተጨመቁ ፋይሎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d የተጨመቀ ፋይል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d የቆዩ የተወረዱ ፋይሎች ክምችት (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d የቆየ ማውረድ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d የድሮ ሚዲያ ፋይል (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d የድሮ ሚዲያ ፋይል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">%1$d ዝርዝር ነገሮችን በ %2$s ውስጥ እንደገና ለመጭመቅ ይሞክሩ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ዝርዝር ነገርን በ %2$s ውስጥ እንደገና ለመጭመቅ ይሞክሩ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">%1$d ዝርዝር ነገሮችን ወደ %2$s እንደገና ለመቅዳት ይሞክሩ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ዝርዝር ነገርን ወደ %2$s እንደገና ለመቅዳት ይሞክሩ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">%2$s ውስጥ %1$d ዝርዝር ነገሮችን እንደገና ለመሰረዝ ይሞክሩ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%2$s ውስጥ %1$d ዝርዝር ነገርን እንደገና ለመሰረዝ ይሞክሩ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">%1$d ዝርዝር ነገሮችን ወደ %2$s እንደገና ለመውሰድ ይሞክሩ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ዝርዝር ነገርን ወደ %2$s እንደገና ለመውሰድ ይሞክሩ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD ካርድዎ ሙሉ ነው። %d ፋይሎች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD ካርድዎ ሙሉ ነው። %d ፋይል እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD ካርድዎ ሙሉ ነው። %d አቃፊዎች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD ካርድዎ ሙሉ ነው። %d አቃፊ እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD ካርድዎ ሙሉ ነው። %d ዝርዝር ነገሮች እስከመጨረሻው ይሰረዙ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD ካርድዎ ሙሉ ነው። %d ዝርዝር ነገር እስከመጨረሻው ይሰረዝ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">ቦታ ነጻ ለማድረግ የ%d መተግበሪያዎችን ካሽ ያጽዱ።</item>
+        <item quantity="zero">ቦታ ነጻ ለማድረግ የ%d መተግበሪያዎችን ካሽ ያጽዱ።</item>
+        <item quantity="one">ቦታ ነጻ ለማድረግ የ%d መተግበሪያን ካሽ ያጽዱ።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">ያወጡትን እና ከእንግዲህ የማያስፈልግዎትን %d የታመቀ ፋይል ይሰርዙ።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ያወጡትን እና ከእንግዲህ የማያስፈልግዎትን %d የተመጨመቀ ፋይል ይሰርዙ።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">የጫኗቸውን የመጫኛ %d ፋይሎች ይሰርዙ።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">የጫኑትን %d የመጫኛ ፋይል ይሰርዙ።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">ይህ ፋይል በ%d ቀናት ውስጥ ይሰረዛል።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ይህ ፋይል በ%d ቀን ውስጥ ይሰረዛል።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">ይህ አቃፊ በ%d ቀናት ውስጥ ይሰረዛል።</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ይህ አቃፊ በ%d ቀን ውስጥ ይሰረዛል።</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d ምድብ የሌላቸው ፋይሎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ምድብ የሌለው ፋይል (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d መተግበሪያዎች ያራግፋሉ?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d መተግበሪያ ያራግፋሉ?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d ቀናት እስኪሰረዝ ድረስ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ቀን እስኪሰረዝ ድረስ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d ጥቅም ላይ ያልዋሉ መተግበሪያዎች (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ጥቅም ላይ ያልዋለ መተግበሪያ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

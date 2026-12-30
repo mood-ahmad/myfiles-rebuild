@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:id="@id/no_item_scrollView" android:focusable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:fillViewport="true" android:importantForAccessibility="no"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:weightSum="@integer/no_item_weight_sum">
+        <View android:id="@id/empty_indicator_top_margin_view" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/path_indicator_height" android:layout_marginBottom="@dimen/path_indicator_vertical_margin" />
+        <ViewStub android:id="@id/item_filter_stub" android:layout="@layout/item_filter_spinner_stub" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <View android:id="@id/empty_view_top" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="@integer/no_item_top_weight" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/empty_content_layout" android:clickable="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <ViewStub android:id="@id/mount_button_stub" android:layout="@layout/mount_button_stub" android:inflatedId="@id/mount_button" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="@integer/no_item_weight_sum">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="@integer/no_item_text_weight">
+                    <TextView android:textSize="@dimen/no_item_text_size" android:textColor="@color/no_item_text" android:id="@id/no_item_text" android:focusable="true" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_files" android:textAlignment="center" />
+                    <TextView android:textSize="@dimen/no_item_sub_text_size" android:textColor="@color/no_item_sub_text" android:ellipsize="end" android:id="@id/no_item_sub_text" android:focusable="true" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/no_item_sub_text_margin_top" android:text="@string/no_recent_files" android:maxLines="6" android:lineSpacingExtra="@dimen/no_item_sub_text_line_spacing" android:textAlignment="center" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <View android:id="@id/empty_view_bottom" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="@integer/no_item_bottom_weight" />
+        <View android:id="@id/empty_bottom_button_margin_view" android:layout_width="fill_parent" android:layout_height="@dimen/home_search_height" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

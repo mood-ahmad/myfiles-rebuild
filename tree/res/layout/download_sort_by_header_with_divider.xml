@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ViewStub android:id="@id/sort_by_stub" android:layout="@layout/sort_by_item" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/header_text_container" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="@dimen/list_group_header_text_size" android:textColor="@color/basic_subtitle_text_color" android:gravity="center_vertical" android:id="@id/header_main_text" android:background="@null" android:focusable="true" android:layout_width="wrap_content" android:layout_height="@dimen/basic_sub_header_text_height" android:paddingEnd="0.0dip" android:layout_marginStart="@dimen/basic_sub_header_text_margin_start" android:accessibilityHeading="true" style="@style/SemiBoldSec600" />
+        <View android:gravity="center_vertical" android:background="@drawable/subheader_divider" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginStart="@dimen/basic_sub_header_divider_margin_start" android:layout_marginEnd="@dimen/basic_sub_header_divider_margin_end" />
+    </LinearLayout>
+</LinearLayout>

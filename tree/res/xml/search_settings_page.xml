@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <PreferenceCategory>
+        <SwitchPreferenceCompat android:title="@string/show_recent_searches" android:key="@string/pref_key_show_recent_searches" />
+        <SwitchPreferenceCompat android:title="@string/show_suggestions" android:key="@string/pref_key_show_suggestions" />
+    </PreferenceCategory>
+    <PreferenceCategory>
+        <Preference android:title="@string/search_turn_on_all_files_access_title" android:key="@string/pref_key_all_file_access" />
+        <SeslPreferenceCaption android:title="@string/search_setting_turn_on_all_files_access_message_pdi" android:key="@string/pref_key_all_file_access_caption" />
+    </PreferenceCategory>
+</PreferenceScreen>

@@ -1,0 +1,67 @@
+.class public Lcom/google/api/services/drive/Drive$Operations;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/google/api/services/drive/Drive;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1
+    name = "Operations"
+.end annotation
+
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/google/api/services/drive/Drive$Operations$List;,
+        Lcom/google/api/services/drive/Drive$Operations$Get;
+    }
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lcom/google/api/services/drive/Drive;
+
+
+# direct methods
+.method public constructor <init>(Lcom/google/api/services/drive/Drive;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/google/api/services/drive/Drive$Operations;->this$0:Lcom/google/api/services/drive/Drive;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public get(Ljava/lang/String;)Lcom/google/api/services/drive/Drive$Operations$Get;
+    .locals 1
+
+    new-instance v0, Lcom/google/api/services/drive/Drive$Operations$Get;
+
+    invoke-direct {v0, p0, p1}, Lcom/google/api/services/drive/Drive$Operations$Get;-><init>(Lcom/google/api/services/drive/Drive$Operations;Ljava/lang/String;)V
+
+    iget-object p0, p0, Lcom/google/api/services/drive/Drive$Operations;->this$0:Lcom/google/api/services/drive/Drive;
+
+    invoke-virtual {p0, v0}, Lcom/google/api/services/drive/Drive;->initialize(Lcom/google/api/client/googleapis/services/AbstractGoogleClientRequest;)V
+
+    return-object v0
+.end method
+
+.method public list()Lcom/google/api/services/drive/Drive$Operations$List;
+    .locals 1
+
+    new-instance v0, Lcom/google/api/services/drive/Drive$Operations$List;
+
+    invoke-direct {v0, p0}, Lcom/google/api/services/drive/Drive$Operations$List;-><init>(Lcom/google/api/services/drive/Drive$Operations;)V
+
+    iget-object p0, p0, Lcom/google/api/services/drive/Drive$Operations;->this$0:Lcom/google/api/services/drive/Drive;
+
+    invoke-virtual {p0, v0}, Lcom/google/api/services/drive/Drive;->initialize(Lcom/google/api/client/googleapis/services/AbstractGoogleClientRequest;)V
+
+    return-object v0
+.end method

@@ -1,0 +1,742 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">Међумеморија %1$d апликација (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Међумеморија %1$d апликације (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Међумеморија %1$d апликације (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Желите ли да архивирате %d апликација?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да архивирате %d апликацију?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да архивирате %d апликације?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Можете да обавите највише %d радњи над фајловима одједном.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Можете да обавите највише %d радњу над фајловима одједном.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Можете да обавите највише %d радње над фајловима одједном.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Можете да изаберете највише %d ставки.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Можете да изаберете највише %d ставку.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Можете да изаберете највише %d ставке.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Можете да додате највише %d фајлова или фолдера у омиљене.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Можете да додате највише %d фајл или фолдер у омиљене.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Можете да додате највише %d фајла или фолдера у омиљене.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Премештање %d фајлова у Смеће није могуће</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Премештање %d фајла у Смеће није могуће</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Премештање %d фајла у Смеће није могуће</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Премештање %d фолдера у Смеће није могуће</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Премештање %d фолдера у Смеће није могуће</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Премештање %d фолдера у Смеће није могуће</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Премештање %d ставки у Смеће није могуће</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Премештање %d ставке у Смеће није могуће</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Премештање %d ставке у Смеће није могуће</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d аудио фајлова</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d аудио фајл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d аудио фајла</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d компримованих фајлова</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d компримован фајл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d компримована фајла</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d докумената</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d документ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d документа</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d слика</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d слика</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d слике</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d инсталационих фајлова</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d инсталациони фајл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d инсталациона фајла</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d видео записа</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d видео запис</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d видео записа</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Желите ли да испразните међумеморију за %d апликација?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да испразните међумеморију за %d апликацију?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да испразните међумеморију за %d апликације?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">Биће избрисано %d од изабраних фајлова јер се налазе на облаку или на USB меморијском уређају.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Биће избрисан %d од изабраних фајлова јер се налази на облаку или на USB меморијском уређају.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Биће избрисана %d од изабраних фајлова јер се налазе на облаку или на USB меморијском уређају.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">Биће избрисано %d од изабраних фолдера јер се налазе на облаку или на USB меморијском уређају.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Биће избрисан %d од изабраних фолдера јер се налази на облаку или на USB меморијском уређају.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Биће избрисана %d од изабраних фолдера јер се налазе на облаку или на USB меморијском уређају.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">Биће избрисано %d од изабраних ставки јер се налазе на облаку или на USB меморијском уређају.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Биће избрисана %d од изабраних ставки јер се налази на облаку или на USB меморијском уређају.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Биће избрисане %d од изабраних ставки јер се налазе на облаку или на USB меморијском уређају.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Желите ли да избришете %d ставки?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да избришете %d ставку?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да избришете %d ставке?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d дуплираних фајлова (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d дуплирани фајл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d дуплирана фајла (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Премотајте %d секунди унапред</item>
+        <item quantity="one">Премотајте %d секунду унапред</item>
+        <item quantity="few">Премотајте %d секунде унапред</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Премотајте %d секунди уназад</item>
+        <item quantity="one">Премотајте %d секунду уназад</item>
+        <item quantity="few">Премотајте %d секунде уназад</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d ставки ће бити премештено у Смеће на Google диску. Ставке у Смећу ће бити избрисане након 30 дана.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ставка ће бити премештена у Смеће на Google диску. Ставке у Смећу ће бити избрисане након 30 дана.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d ставке ће бити премештене у Смеће на Google диску. Ставке у Смећу ће бити избрисане након 30 дана.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Интерна меморија је пуна. Желите ли да заувек избришете %d фајлова?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Интерна меморија је пуна. Желите ли да заувек избришете %d фајл?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Интерна меморија је пуна. Желите ли да заувек избришете %d фајла?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Интерна меморија је пуна. Желите ли да заувек избришете %d фолдера?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Интерна меморија је пуна. Желите ли да заувек избришете %d фолдер?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Интерна меморија је пуна. Желите ли да заувек избришете %d фолдера?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Интерна меморија је пуна. Желите ли да заувек избришете %d ставки?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Интерна меморија је пуна. Желите ли да заувек избришете %d ставку?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Интерна меморија је пуна. Желите ли да заувек избришете %d ставке?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Интерна меморија и SD картица су пуне. Желите ли да заувек избришете %d фајлова?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Интерна меморија и SD картица су пуне. Желите ли да заувек избришете %d фајл?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Интерна меморија и SD картица су пуне. Желите ли да заувек избришете %d фајла?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Интерна меморија и SD картица су пуне. Желите ли да заувек избришете %d фолдера?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Интерна меморија и SD картица су пуне. Желите ли да заувек избришете %d фолдер?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Интерна меморија и SD картица су пуне. Желите ли да заувек избришете %d фолдера?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Интерна меморија и SD картица су пуне. Желите ли да заувек избришете %d ставки?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Интерна меморија и SD картица су пуне. Желите ли да заувек избришете %d ставку?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Интерна меморија и SD картица су пуне. Желите ли да заувек избришете %d ставке?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d великих фајлова (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d велики фајл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d велика фајла (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d апликација (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d апликација (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d апликације (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d аудио фајлова (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d аудио фајл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d аудио фајла (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d ставки (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ставка (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d ставке (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d компримованих фајлова (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d компримован фајл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d компримована фајла (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d докумената (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d документ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d документа (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d слика (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d слика (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d слике (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d инсталационих фајлова (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d инсталациони фајл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d инсталациона фајла (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d видео записа (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d видео запис (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d видео записа (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Не можете да отворите више од %d прозора апликација.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Не можете да отворите више од %d прозора апликације.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Не можете да отворите више од %d прозора апликација.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Желите ли да преместите 1 фолдер и %d фајлова у Смеће?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да преместите 1 фолдер и %d фајл у Смеће?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да преместите 1 фолдер и %d фајла у Смеће?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Желите ли да преместите %d фајлова у Смеће?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да преместите %d фајл у Смеће?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да преместите %d фајла у Смеће?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Желите ли да преместите %d фолдера у Смеће?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да преместите %d фолдер у Смеће?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да преместите %d фолдера у Смеће?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Желите ли да преместите %d фолдера и 1 фајл у Смеће?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да преместите %d фолдер и 1 фајл у Смеће?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да преместите %d фолдера и 1 фајл у Смеће?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d нових обавештења</item>
+        <item quantity="one">%d ново обавештење</item>
+        <item quantity="few">%d нова обавештења</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d ставки је компримовано</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ставка је компримована</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d ставке су компримоване</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d ставки је копирано на локацију %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ставка је копирана на локацију %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d ставке су копиране на локацију %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Пре %d дана</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Пре %d дан</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Пре %d дана</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d ставки је избрисано</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ставка је избрисана</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d ставке су избрисане</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Није могуће делити фолдере. Фолдери су празни.</item>
+        <item quantity="one">Није могуће делити фолдер. Фолдер је празан.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d ставки је издвојено</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ставка је издвојена</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d ставке су издвојене</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d фајлова је додато у омиљене.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d фајл је додат у омиљене.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d фајла су додата у омиљене.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">Фајлови (%d) су уклоњени из омиљених.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Фајл (%d) је уклоњен из омиљених.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Фајлови (%d) су уклоњени из омиљених.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d фолдера је додато у омиљене.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d фолдер је додат у омиљене.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d фолдера су додата у омиљене.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">Фолдери (%d) су уклоњени из омиљених.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Фолдер (%d) је уклоњен из омиљених.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Фолдери (%d) су уклоњени из омиљених.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP сервера</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP сервер</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d FTP сервера</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Пре %d сати</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Пре %d сата</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Пре %d сата</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d ставки</item>
+        <item quantity="one">1 ставка</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d ставки</item>
+        <item quantity="one">%d ставка</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d ставки је додато у омиљене.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ставка је додата у омиљене.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d ставке су додате у омиљене.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">Ставке (%d) су уклоњене из омиљених.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ставка (%d) је уклоњена из омиљених.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ставке (%d) су уклоњене из омиљених.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d ставки је премештено на локацију %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ставка је премештена на локацију %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d ставке су премештене на локацију %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d ставки је премештено у Смеће</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ставка је премештена у Смеће</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d ставке су премештене у Смеће</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">Изабрано: %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Изабрано: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Изабрано: %d</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP сервера</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP сервер</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d SFTP сервера</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB дискова</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB диск</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d SMB диска</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Пре %d недеља</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Пре %d недеље</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Пре %d недеље</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Недавно је додато %d нових фајлова</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Недавно је додат %d нови фајл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Недавно су додата %d нова фајла</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d уређаја је доступно</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d уређај је доступан</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d уређаја су доступна</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d фајлова на чекању (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d фајл на чекању (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d фајла на чекању (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Желите ли да трајно избришете %d фајлова и 1 фолдер?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да трајно избришете %d фајл и 1 фолдер?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да трајно избришете %d фајла и 1 фолдер?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Трајно избрисати %d фајлова?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Трајно избрисати %d фајл?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Трајно избрисати %d фајла?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Трајно избрисати %d фолдера?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Трајно избрисати %d фолдер?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Трајно избрисати %d фолдера?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Желите ли да трајно избришете 1 фајл и %d фолдера?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да трајно избришете 1 фајл и %d фолдер?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да трајно избришете 1 фајл и %d фолдера?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Желите ли да трајно избришете %d невидљивих бекапа?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да трајно избришете %d невидљиви бекап?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да трајно избришете %d невидљива бекапа?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Желите ли да трајно избришете %d сигурносних копија направљених пре измена?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да трајно избришете %d сигурносну копију направљену пре измена?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да трајно избришете %d сигурносне копије направљене пре измена?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d сигурносних копија направљених пре измена (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d сигурносна копија направљена пре измена (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d сигурносне копије направљене пре измена (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d компримованих фајлова (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d компримован фајл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d компримована фајла (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d старих преузимања (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d старо преузимање (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d стара преузимања (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d старих фајлова медија (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d стари фајл медија (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d стара фајла медија (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Поново покушајте да компримујете %1$d ставки на локацији %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Поново покушајте да компримујете %1$d ставку на локацији %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Поново покушајте да компримујете %1$d ставке на локацији %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Поново покушајте да копирате %1$d ставки на локацију %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Поново покушајте да копирате %1$d ставку на локацију %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Поново покушајте да копирате %1$d ставке на локацију %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Поново покушајте да обришете %1$d ставки на локацији %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Поново покушајте да обришете %1$d ставку на локацији %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Поново покушајте да обришете %1$d ставке на локацији %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Поново покушајте да преместите %1$d ставки на локацију %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Поново покушајте да преместите %1$d ставку на локацију %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Поново покушајте да преместите %1$d ставке на локацију %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD картица је пуна. Желите ли да заувек избришете %d фајлова?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD картица је пуна. Желите ли да заувек избришете %d фајл?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">SD картица је пуна. Желите ли да заувек избришете %d фајла?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD картица је пуна. Желите ли да заувек избришете %d фолдера?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD картица је пуна. Желите ли да заувек избришете %d фолдер?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">SD картица је пуна. Желите ли да заувек избришете %d фолдера?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD картица је пуна. Желите ли да заувек избришете %d ставки?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD картица је пуна. Желите ли да заувек избришете %d ставку?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">SD картица је пуна. Желите ли да заувек избришете %d ставке?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Обришите међумеморију за %d апликација да бисте ослободили простор.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Обришите међумеморију за %d апликацију да бисте ослободили простор.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Обришите међумеморију за %d апликације да бисте ослободили простор.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Избришите %d компримованих фајлова које сте издвојили и који вам више нису потребни.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Избришите %d компримовани фајл који сте издвојили и који вам више није потребан.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Избришите %d компримована фајла која сте издвојили и која вам више нису потребна.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Избришите %d инсталационих фајлова које сте инсталирали.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Избришите %d инсталациони фајл који сте инсталирали.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Избришите %d инсталациона фајла која сте инсталирали.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Овај фајл ће бити избрисан за %d дана.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Овај фајл ће бити избрисан за %d дан.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Овај фајл ће бити избрисан за %d дана.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Овај фолдер ће бити избрисан за %d дана.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Овај фолдер ће бити избрисан за %d дан.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Овај фолдер ће бити избрисан за %d дана.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d некатегорисаних фајлова (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d некатегорисан фајл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d некатегорисана фајла (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Желите ли да деинсталирате %d апликација?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Желите ли да деинсталирате %d апликацију?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Желите ли да деинсталирате %d апликације?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d дана до брисања</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d дан до брисања</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d дана до брисања</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d апликација које се не користе (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d апликација која се не користи (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d апликације које се не користе (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

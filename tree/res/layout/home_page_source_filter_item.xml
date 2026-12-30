@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView android:textSize="@dimen/home_group_download_item_text_size" android:textColor="@color/home_download_source_filter_text_color" android:gravity="center" android:id="@id/main_text" android:background="@drawable/home_page_source_filter_item_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="@dimen/home_group_download_item_container_height" android:singleLine="true" android:paddingHorizontal="@dimen/home_group_no_download_item_container_padding_horizontal" style="@style/SemiBoldSec600"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/home_list_item_container" android:background="?android:selectableItemBackground" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minHeight="@dimen/basic_list_item_one_line_height" android:paddingHorizontal="@dimen/home_list_item_padding_horizontal">
+        <ImageView android:layout_gravity="center" android:id="@id/icon" android:layout_width="@dimen/home_list_item_icon_size" android:layout_height="@dimen/home_list_item_icon_size" android:layout_marginStart="@dimen/home_list_item_icon_margin_start" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="@dimen/home_list_item_text_margin_start" android:paddingVertical="@dimen/basic_list_item_text_vertical_padding">
+            <TextView android:textSize="@dimen/home_list_item_text_size" android:textColor="@color/basic_text_01_FC" android:ellipsize="end" android:id="@id/main_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" />
+            <ViewStub android:id="@id/sub_text_stub" android:layout="@layout/home_list_item_with_graph_sub_text_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:gravity="end" android:orientation="vertical" android:id="@id/graph_container" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/home_list_graph_margin_start">
+            <LinearLayout android:orientation="horizontal" android:id="@id/usage_text_container" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/home_list_usage_text_container_margin_bottom">
+                <TextView android:textSize="@dimen/home_list_graph_usage_text_size" android:textColor="@color/basic_list_item_text1" android:id="@id/used_text" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="@dimen/home_list_graph_usage_text_size" android:textColor="@color/basic_list_item_text1" android:id="@id/total_text" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <com.sec.android.app.myfiles.ui.widget.UsageGraph android:id="@id/used_graph" android:layout_width="@dimen/home_list_graph_width" android:layout_height="@dimen/home_list_graph_height" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:id="@id/divider" android:layout_width="fill_parent" android:layout_height="@dimen/basic_list_divider_height" android:importantForAccessibility="no" android:layout_marginStart="@dimen/home_list_divider_margin_start" android:layout_marginEnd="@dimen/home_list_item_divider_margin_end" style="@style/ListDivider" />
+</LinearLayout>

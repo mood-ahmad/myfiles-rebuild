@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:icon="@drawable/bottom_menu_move" android:id="@id/menu_move" android:visible="false" android:title="@string/manage_storage_move_file" android:iconTint="@color/color_primary" app:contentDescription="@string/manage_storage_move_file" app:showAsAction="always" />
+    <item android:icon="@drawable/bottom_menu_delete" android:id="@id/menu_delete" android:visible="false" android:title="@string/menu_delete" app:contentDescription="@string/menu_delete" app:showAsAction="always" />
+    <item android:icon="@drawable/bottom_menu_detail" android:id="@id/menu_details" android:visible="false" android:title="@string/menu_details" app:contentDescription="@string/menu_details" app:showAsAction="always" />
+    <item android:icon="@drawable/bottom_menu_restore" android:id="@id/menu_restore_removed_suggestion" android:visible="false" android:title="@string/restore" app:contentDescription="@string/restore" app:showAsAction="always" />
+    <item android:icon="@drawable/bottom_menu_archive" android:id="@id/menu_archive" android:visible="false" android:title="@string/menu_archive" app:contentDescription="@string/menu_archive" app:showAsAction="always" />
+    <item android:icon="@drawable/bottom_menu_delete" android:id="@id/uninstall" android:visible="false" android:title="@string/menu_uninstall" app:contentDescription="@string/menu_uninstall" app:showAsAction="always" />
+    <item android:icon="@drawable/bottom_menu_delete" android:id="@id/clear_app_cache" android:visible="false" android:title="@string/clear" app:contentDescription="@string/clear" app:showAsAction="always" />
+</menu>

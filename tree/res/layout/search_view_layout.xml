@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="bottom|center" android:id="@id/search_view_container" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="@dimen/home_search_height"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_gravity="center_vertical" android:id="@id/search_view_bg" android:background="@drawable/search_view_bg_background" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="@dimen/search_background_margin" />
+    <com.sec.android.app.myfiles.ui.widget.MyFilesSearchView android:layout_gravity="center" android:id="@id/search_view" android:layout_width="fill_parent" android:layout_height="@dimen/home_search_height" app:seslSearchViewApplyBlur="false" style="@style/BottomSearchView" />
+</FrameLayout>

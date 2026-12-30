@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d টা এপ্প্‌ কেশ্ব (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা এপ্প্‌ কেশ্ব (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">%d টা এপ্প্‌ আৰ্কাইভ কৰিবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা এপ্প্‌ আৰ্কাইভ কৰিবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">এবাৰত %d টাতকৈ অধিক ফাইলৰ কাম কৰিব নোৱাৰে।</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">এবাৰত %d টাতকৈ অধিক ফাইলৰ কাম কৰিব নোৱাৰে।</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">%d টাতকৈ অধিক আইটেম চয়ন কৰিব নোৱাৰে।</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টাতকৈ অধিক আইটেম চয়ন কৰিব নোৱাৰে।</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">"প্ৰিয়সমূহত %d টা ফাইল বা ফ'ল্ডাৰতকৈ অধিক যোগ কৰিব নোৱাৰে।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"প্ৰিয়সমূহত %d টা ফাইল বা ফ'ল্ডাৰতকৈ অধিক যোগ কৰিব নোৱাৰে।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">ট্ৰেচলৈ %d টা ফাইল লৈ যাব নোৱাৰে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ট্ৰেচলৈ %d টা ফাইল লৈ যাব নোৱাৰে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">"ট্ৰেচলৈ %d টা ফ'ল্ডাৰ লৈ যাব নোৱাৰে"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"ট্ৰেচলৈ %d টা ফ'ল্ডাৰ লৈ যাব নোৱাৰে"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">ট্ৰেচলৈ %d টা আইটেম লৈ যাব নোৱাৰে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ট্ৰেচলৈ %d টা আইটেম লৈ যাব নোৱাৰে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">"%d টা অডিঅ' ফাইল"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d টা অডিঅ' ফাইল"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d টা কম্প্ৰেছ কৰা ফাইল</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা কম্প্ৰেছ কৰা ফাইল</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d টা নথিপত্ৰ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা নথিপত্ৰ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d খন প্ৰতিচ্ছবি</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d খন প্ৰতিচ্ছবি</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d টা ইনষ্টলেশ্বন ফাইল</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা ইনষ্টলেশ্বন ফাইল</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">"%d টা ভিডিঅ'"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d টা ভিডিঅ'"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">%d টা এপ্প্‌ৰ বাবে কেশ্ব পৰিষ্কাৰ কৰিবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা এপ্প্‌ৰ বাবে কেশ্ব পৰিষ্কাৰ কৰিবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">"%d টা চয়ন কৰা ফাইল বিলোপ কৰা হ'ব কাৰণ সেইবোৰ ক্লাউড বা এটা USB ষ্ট'ৰেজ ডিভাইচত আছে।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d টা চয়ন কৰা ফাইল বিলোপ কৰা হ'ব কাৰণ এইটো ক্লাউড বা এটা USB ষ্ট'ৰেজ ডিভাইচত আছে।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">"%d টা চয়ন কৰা ফ'ল্ডাৰ বিলোপ কৰা হ'ব কাৰণ সেইবোৰ ক্লাউড বা এটা USB ষ্ট'ৰেজ ডিভাইচত আছে।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d টা চয়ন কৰা ফ'ল্ডাৰ বিলোপ কৰা হ'ব কাৰণ এইটো ক্লাউড বা এটা USB ষ্ট'ৰেজ ডিভাইচত আছে।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">"%d টা চয়ন কৰা আইটেম বিলোপ কৰা হ'ব কাৰণ সেইবোৰ ক্লাউড বা এটা USB ষ্ট'ৰেজ ডিভাইচত আছে।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d টা চয়ন কৰা আইটেম বিলোপ কৰা হ'ব কাৰণ এইটো ক্লাউড বা এটা USB ষ্ট'ৰেজ ডিভাইচত আছে।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d টা আইটেম বিলোপ কৰিবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা আইটেম বিলোপ কৰিবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d টা ডুপ্লিকেট ফাইল (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা ডুপ্লিকেট ফাইল (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">"%d টা আইটেম গুগ'ল ড্ৰাইভত ট্ৰেচলৈ লৈ যোৱা হ'ব। ট্ৰেচত থকা আইটেম 30 দিনৰ পিছত বিলোপ হয়।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d টা আইটেম গুগ'ল ড্ৰাইভত ট্ৰেচলৈ লৈ যোৱা হ'ব। ট্ৰেচত থকা আইটেম 30 দিনৰ পিছত বিলোপ হয়।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ ভৰ্তি আছে। %d টা ফাইল স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ ভৰ্তি আছে। %d টা ফাইল স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ ভৰ্তি আছে। %d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ ভৰ্তি আছে। %d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ ভৰ্তি আছে। %d টা আইটেম স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ ভৰ্তি আছে। %d টা আইটেম স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ আৰু SD কাৰ্ড ভৰ্তি আছে। %d টা ফাইল স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ আৰু SD কাৰ্ড ভৰ্তি আছে। %d টা ফাইল স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ আৰু SD কাৰ্ড ভৰ্তি আছে। %d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ আৰু SD কাৰ্ড ভৰ্তি আছে। %d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ আৰু SD কাৰ্ড ভৰ্তি আছে। %d টা আইটেম স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"আপোনাৰ আভ্যন্তৰীণ ষ্ট'ৰেজ আৰু SD কাৰ্ড ভৰ্তি আছে। %d টা আইটেম স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d টা ডাঙৰ ফাইল (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা ডাঙৰ ফাইল (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d টা এপ্প্ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা এপ্প্ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">"%1$d টা অডিঅ' ফাইল (%2$s)"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%1$d টা অডিঅ' ফাইল (%2$s)"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d টা আইটেম (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা আইটেম (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d টা কম্প্ৰেছ কৰা ফাইল (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা কম্প্ৰেছ কৰা ফাইল (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d খন নথিপত্ৰ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d খন নথিপত্ৰ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d খন প্ৰতিচ্ছবি (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d খন প্ৰতিচ্ছবি (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d টা ইনষ্টলেশ্বন ফাইল (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা ইনষ্টলেশ্বন ফাইল (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">"%1$d টা ভিডিঅ' (%2$s)"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%1$d টা ভিডিঅ' (%2$s)"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">"%d টাতকৈ অধিক এপ্প্‌ উইণ্ড' খুলিব নোৱাৰে।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d টাতকৈ অধিক এপ্প্‌ উইণ্ড' খুলিব নোৱাৰে।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">"ট্ৰেচলৈ 1 টা ফ'ল্ডাৰ আৰু %d টা ফাইল লৈ যাবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"ট্ৰেচলৈ 1 টা ফ'ল্ডাৰ আৰু %d টা ফাইল লৈ যাবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">ট্ৰেচলৈ %d টা ফাইল লৈ যাবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ট্ৰেচলৈ %d টা ফাইল লৈ যাবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">"ট্ৰেচলৈ %d টা ফ'ল্ডাৰ লৈ যাবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"ট্ৰেচলৈ %d টা ফ'ল্ডাৰ লৈ যাবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">"ট্ৰেচলৈ %d টা ফ'ল্ডাৰ আৰু 1 টা ফাইল লৈ যাবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"ট্ৰেচলৈ %d টা ফ'ল্ডাৰ আৰু 1 টা ফাইল লৈ যাবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d new notifications</item>
+        <item quantity="one">%d new notification</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d টা আইটেম কম্প্ৰেছ কৰা হৈছে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা আইটেম কম্প্ৰেছ কৰা হৈছে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d টা আইটেম %2$s-লৈ প্ৰতিলিপি হৈছে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা আইটেম %2$s-লৈ প্ৰতিলিপি হৈছে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d দিন পূৰ্বে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d দিন পূৰ্বে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d টা আইটেম বিলোপ কৰা হৈছে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা আইটেম বিলোপ কৰা হৈছে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">"ফ'ল্ডাৰ শ্বেয়াৰ কৰিব নোৱাৰে। ফ'ল্ডাৰ খালী।"</item>
+        <item quantity="one">"ফ'ল্ডাৰ শ্বেয়াৰ কৰিব নোৱাৰে। ফ'ল্ডাৰ খালী।"</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d টা আইটেম বাহিৰ উলিওৱা হৈছে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা আইটেম বাহিৰ উলিওৱা হৈছে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">প্ৰিয়সমূহত %d টা ফাইল যোগ হৈছে।</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">প্ৰিয়সমূহত %d টা ফাইল যোগ হৈছে।</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">প্ৰিয়সমূহৰ পৰা %d টা ফাইল আঁতৰোৱা হৈছে।</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">প্ৰিয়সমূহৰ পৰা %d টা ফাইল আঁতৰোৱা হৈছে।</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">"প্ৰিয়সমূহত %d টা ফ'ল্ডাৰ যোগ হৈছে।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"প্ৰিয়সমূহত %d টা ফ'ল্ডাৰ যোগ হৈছে।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">"প্ৰিয়সমূহৰ পৰা %d টা ফ'ল্ডাৰ আঁতৰোৱা হৈছে।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"প্ৰিয়সমূহৰ পৰা %d টা ফ'ল্ডাৰ আঁতৰোৱা হৈছে।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d টা FTP চাৰ্ভাৰ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা FTP চাৰ্ভাৰ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d ঘণ্টা পূৰ্বে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ঘণ্টা পূৰ্বে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d টা আইটেম</item>
+        <item quantity="one">1 টা আইটেম</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d টা আইটেম</item>
+        <item quantity="one">%d টা আইটেম</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">প্ৰিয়সমূহত %d টা আইটেম যোগ হৈছে।</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">প্ৰিয়সমূহত %d টা আইটেম যোগ হৈছে।</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">প্ৰিয়সমূহৰ পৰা %d টা আইটেম আঁতৰোৱা হৈছে।</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">প্ৰিয়সমূহৰ পৰা %d টা আইটেম আঁতৰোৱা হৈছে।</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d টা আইটেম %2$s-লৈ লৈ যোৱা হৈছে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা আইটেম %2$s-লৈ লৈ যোৱা হৈছে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d টা আইটেম ট্ৰেচলৈ লৈ যোৱা হৈছে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা আইটেম ট্ৰেচলৈ লৈ যোৱা হৈছে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d টা চয়ন কৰা হৈছে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা চয়ন কৰা হৈছে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d টা SFTP চাৰ্ভাৰ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা SFTP চাৰ্ভাৰ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d টা SMB ড্ৰাইভ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা SMB ড্ৰাইভ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d সপ্তাহৰ পূৰ্বে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d সপ্তাহৰ পূৰ্বে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">শেহতীয়াকৈ %d টা নতুন ফাইল যোগ কৰিছে</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">শেহতীয়াকৈ %d টা নতুন ফাইল যোগ কৰিছে</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d টা ডিভাইচ উপলব্ধ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা ডিভাইচ উপলব্ধ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d টা স্থগিত ফাইল (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা স্থগিত ফাইল (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">"%d টা ফাইল আৰু 1 টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d টা ফাইল আৰু 1 টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d টা ফাইল স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা ফাইল স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">"%d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">"1 টা ফাইল আৰু %d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"1 টা ফাইল আৰু %d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">%d টা অদৃশ্য বেকআপ স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা অদৃশ্য বেকআপ স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">%d টা প্ৰাক-সম্পাদনা বেক আপ স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা প্ৰাক-সম্পাদনা বেক আপ স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d টা প্ৰাক-সম্পাদনা বেকআপ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা প্ৰাক-সম্পাদনা বেকআপ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d টা কম্প্ৰেছ কৰা ফাইল (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা কম্প্ৰেছ কৰা ফাইল (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d টা পুৰণি ডাউনলোড (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা পুৰণি ডাউনলোড (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d টা পুৰণি মিডিয়া ফাইল (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা পুৰণি মিডিয়া ফাইল (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">%1$d টা আইটেম %2$s-ত কম্প্ৰেছ কৰাৰ পুনঃচেষ্টা কৰক</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা আইটেম %2$s-ত কম্প্ৰেছ কৰাৰ পুনঃচেষ্টা কৰক</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">"%1$d টা আইটেম %2$s-লৈ ক'পি কৰাৰ পুনঃচেষ্টা কৰক"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%1$d টা আইটেম %2$s-লৈ ক'পি কৰাৰ পুনঃচেষ্টা কৰক"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">%1$d টা আইটেম %2$s-ত বিলোপ কৰাৰ পুনঃচেষ্টা কৰক</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা আইটেম %2$s-ত বিলোপ কৰাৰ পুনঃচেষ্টা কৰক</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">%1$d টা আইটেম %2$s-লৈ লৈ যোৱাৰ পুনঃচেষ্টা কৰক</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা আইটেম %2$s-লৈ লৈ যোৱাৰ পুনঃচেষ্টা কৰক</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">আপোনাৰ SD কাৰ্ড ভৰ্তি আছে। %d টা ফাইল স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">আপোনাৰ SD কাৰ্ড ভৰ্তি আছে। %d টা ফাইল স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">"আপোনাৰ SD কাৰ্ড ভৰ্তি আছে। %d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"আপোনাৰ SD কাৰ্ড ভৰ্তি আছে। %d টা ফ'ল্ডাৰ স্থায়ীভাৱে বিলোপ কৰিবনে?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">আপোনাৰ SD কাৰ্ড ভৰ্তি আছে। %d টা আইটেম স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">আপোনাৰ SD কাৰ্ড ভৰ্তি আছে। %d টা আইটেম স্থায়ীভাৱে বিলোপ কৰিবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">স্পেচ খালী কৰিবলৈ %d টা এপ্প্‌ৰ বাবে কেশ্ব পৰিষ্কাৰ কৰক।</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">স্পেচ খালী কৰিবলৈ %d টা এপ্প্‌ৰ বাবে কেশ্ব পৰিষ্কাৰ কৰক।</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">আপুনি নিষ্কাষণ কৰা আৰু প্ৰয়োজন নোহোৱা %d টা কম্প্ৰেছ কৰা ফাইল বিলোপ কৰক।</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">আপুনি নিষ্কাষণ কৰা আৰু প্ৰয়োজন নোহোৱা %d টা কম্প্ৰেছ কৰা ফাইল বিলোপ কৰক।</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">আপুনি ইনষ্টল কৰা %d টা ইনষ্টলেশ্বন ফাইল বিলোপ কৰক।</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">আপুনি ইনষ্টল কৰা %d টা ইনষ্টলেশ্বন ফাইল বিলোপ কৰক।</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">"এই ফাইল %d দিনত বিলোপ কৰা হ'ব।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"এই ফাইল %d দিনত বিলোপ কৰা হ'ব।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">"এই ফ'ল্ডাৰ %d দিনত বিলোপ কৰা হ'ব।"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"এই ফ'ল্ডাৰ %d দিনত বিলোপ কৰা হ'ব।"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d টা অবৰ্গীকৃত ফাইল (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা অবৰ্গীকৃত ফাইল (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d টা এপ্প্‌ আনইনষ্টল কৰিবনে?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d টা এপ্প্‌ আনইনষ্টল কৰিবনে?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">বিলোপণ নকৰালৈকে %d দিন</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">বিলোপণ নকৰালৈকে %d দিন</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d টা অব্যৱহৃত এপ্প্‌ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d টা অব্যৱহৃত এপ্প্‌ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

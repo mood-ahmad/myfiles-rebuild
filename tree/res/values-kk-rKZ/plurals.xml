@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d қолданба кэші (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d қолданба кэші (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">%d қолданбаны мұрағаттау керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қолданбаны мұрағаттау керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Бірден %d файл операциясын орындау мүмкін емес.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Бірден %d файл операциясын орындау мүмкін емес.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">%d элементтен артық таңдау мүмкін емес.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элементтен артық таңдау мүмкін емес.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Таңдаулыларға %d файлдан не қалтадан артық қосу мүмкін емес.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Таңдаулыларға %d файлдан не қалтадан артық қосу мүмкін емес.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">%d файлды Қоқыс себетіне жылжыту мүмкін емес</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлды Қоқыс себетіне жылжыту мүмкін емес</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">%d қалтаны Қоқыс себетіне жылжыту мүмкін емес</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қалтаны Қоқыс себетіне жылжыту мүмкін емес</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">%d элементті Қоқыс себетіне жылжыту мүмкін емес</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элементті Қоқыс себетіне жылжыту мүмкін емес</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d аудио файл</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d аудио файл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d қысылған файл</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қысылған файл</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d құжат</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d құжат</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d сурет</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d сурет</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d орнату файлы</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d орнату файлы</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d бейне</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d бейне</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">%d қолданба үшін кэшті тазарту керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қолданба үшін кэшті тазарту керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">Ол бұлтта немесе USB сақтау орны құрылғысында болғандықтан таңдалған файлдардың %d жойылады.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ол бұлтта немесе USB сақтау орны құрылғысында болғандықтан таңдалған файлдардың %d жойылады.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">Ол бұлтта немесе USB сақтау орны құрылғысында болғандықтан таңдалған қалталардың %d жойылады.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ол бұлтта немесе USB сақтау орны құрылғысында болғандықтан таңдалған қалталардың %d жойылады.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">Ол бұлтта немесе USB сақтау орны құрылғысында болғандықтан таңдалған элементтердің %d жойылады.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ол бұлтта немесе USB сақтау орны құрылғысында болғандықтан таңдалған элементтердің %d жойылады.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d элементті жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элементті жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d дубликат файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d дубликат файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">Google Drive дискісінде %d элемент Қоқыс себетіне жылжытылады. Қоқыс себетіндегі элементтер 30 күннен кейін жойылды.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Google Drive дискісінде %d элемент Қоқыс себетіне жылжытылады. Қоқыс себетіндегі элементтер 30 күннен кейін жойылды.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Ішкі сақтау орныңыз толы. %d файлды біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ішкі сақтау орныңыз толы. %d файлды біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Ішкі сақтау орныңыз толы. %d қалтаны біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ішкі сақтау орныңыз толы. %d қалтаны біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Ішкі сақтау орныңыз толы. %d элементті біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ішкі сақтау орныңыз толы. %d элементті біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Ішкі сақтау орныңыз бен SD картаңыз толы. %d файлды біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ішкі сақтау орныңыз бен SD картаңыз толы. %d файлды біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Ішкі сақтау орныңыз бен SD картаңыз толы. %d қалтаны біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ішкі сақтау орныңыз бен SD картаңыз толы. %d қалтаны біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Ішкі сақтау орныңыз бен SD картаңыз толы. %d элементті біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ішкі сақтау орныңыз бен SD картаңыз толы. %d элементті біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d үлкен файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d үлкен файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d қолданба (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d қолданба (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d аудио файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d аудио файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d элемент (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d элемент (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d қысылған файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d қысылған файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d құжат (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d құжат (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d сурет (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d сурет (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d орнату файлы (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d орнату файлы (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d бейне (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d бейне (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">%d қолданба терезесінен артық ашу мүмкін емес.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қолданба терезесінен артық ашу мүмкін емес.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 қалта мен %d файлды Қоқыс себетіне жылжыту керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 қалта мен %d файлды Қоқыс себетіне жылжыту керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">%d файлды Қоқыс себетіне жылжыту керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлды Қоқыс себетіне жылжыту керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">%d қалтаны Қоқыс себетіне жылжыту керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қалтаны Қоқыс себетіне жылжыту керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">%d қалта мен 1 файлды Қоқыс себетіне жылжыту керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қалта мен 1 файлды Қоқыс себетіне жылжыту керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d элемент қысылды</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент қысылды</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d элемент %2$s қалтасына көшірілді</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d элемент %2$s қалтасына көшірілді</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d күн бұрын</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d күн бұрын</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d элемент жойылды</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент жойылды</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Қалталарды бөлісу мүмкін емес. Қалталар бос.</item>
+        <item quantity="one">Қалтаны бөлісу мүмкін емес. Қалта бос.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d элемент шығарып алынды</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент шығарып алынды</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d файлды таңдаулылар тізіміне қосылды.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлды таңдаулылар тізіміне қосылды.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d файл таңдаулылардан жойылды.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файл таңдаулылардан жойылды.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d қалтаны таңдаулылар тізіміне қосылды.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қалтаны таңдаулылар тізіміне қосылды.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d қалта таңдаулылардан жойылды.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қалта таңдаулылардан жойылды.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP сервері</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP сервері</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d сағат бұрын</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d сағат бұрын</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d элементтер</item>
+        <item quantity="one">1 элемент</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d элементтер</item>
+        <item quantity="one">%d элемент</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d элемент таңдаулылар тізіміне қосылды.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элементті таңдаулылар тізіміне қосылды.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d элемент таңдаулылардан жойылды.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент таңдаулылардан жойылды.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d элемент %2$s қалтасына жылжытылды</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d элемент %2$s қалтасына жылжытылды</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d элемент Қоқыс себетіне жылжытылды</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d элемент Қоқыс себетіне жылжытылды</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d таңдалды</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d таңдалды</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP сервері</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP сервері</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB дискісі</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB дискісі</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d апта бұрын</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d апта бұрын</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">Жақында %d жаңа файл қосылды</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Жақында %d жаңа файл қосылды</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d құрылғы қолжетімді</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d құрылғы қолжетімді</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">Күтудегі %1$d файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Күтудегі %1$d файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">%d файл мен 1 қалтаны біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файл мен 1 қалтаны біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">%d файлды біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d файлды біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">%d қалтаны біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қалтаны біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 файл мен %d қалтаны біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 файл мен %d қалтаны біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">%d көрінбейтін сақтық көшірмені біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d көрінбейтін сақтық көшірмені біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">%d алдын ала өңдеу сақтық көшірмесін біржола жойғыңыз келе ме?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d алдын ала өңдеу сақтық көшірмесін біржола жойғыңыз келе ме?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d алдын ала өңдеу сақтық көшірмеcі (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d алдын ала өңдеу сақтық көшірмесі (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d қысылған файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d қысылған файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d ескі жүктеп алу (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ескі жүктеп алу (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d ескі мультимедиалық файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ескі мультимедиалық файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">%2$s қалтасындағы %1$d элементті қысуды қайталаңыз</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%2$s қалтасындағы %1$d элементті қысуды қайталаңыз</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">%1$d элементті %2$s қалтасына көшіруді қайталаңыз</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d элементті %2$s қалтасына көшіруді қайталаңыз</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">%2$s қалтасындағы %1$d элементті жоюды қайталаңыз</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%2$s қалтасындағы %1$d элементті жоюды қайталаңыз</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">%1$d элементті %2$s қалтасына жылжытуды қайталаңыз</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d элементті %2$s қалтасына жылжытуды қайталаңыз</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD картаңыз толы. %d файлды біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD картаңыз толы. %d файлды біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD картаңыз толы. %d қалтаны біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD картаңыз толы. %d қалтаны біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD картаңыз толы. %d элементті біржола жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD картаңыз толы. %d элементті біржола жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">%d қолданбаның кэшін тазалап, орын босатыңыз.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қолданбаның кэшін тазалап, орын босатыңыз.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Өзіңіз шығарған және енді қажет емес %d қысылған файлды жойыңыз.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Өзіңіз шығарған және енді қажет емес %d қысылған файлды жойыңыз.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Орнатылып қойған %d орнату файлын жойыңыз.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Орнатылып қойған %d орнату файлын жойыңыз.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Бұл файл %d күнде жойылады.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Бұл файл %d күнде жойылады.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Бұл қалта %d күнде жойылады.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Бұл қалта %d күнде жойылады.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d санатқа бөлінбеген файл (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d санатқа бөлінбеген файл (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d қолданбаны жою керек пе?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d қолданбаны жою керек пе?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">Жоюға дейін %d күн</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Жоюға дейін %d күн</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d пайдаланылмаған қолданба (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d пайдаланылмаған қолданба (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

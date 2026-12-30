@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:importantForAccessibility="no"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:id="@id/home_group_header" android:accessibilityHeading="true" style="@style/SubHeader" />
+    <com.sec.android.app.myfiles.ui.widget.MyFilesRecyclerView android:scrollbarStyle="outsideOverlay" android:id="@id/recyclerview" android:scrollbars="horizontal" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:foreground="@drawable/rounded_corner" android:nestedScrollingEnabled="false" />
+</LinearLayout>

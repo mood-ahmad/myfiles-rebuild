@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.recyclerview.widget.RecyclerView android:scrollbarStyle="outsideOverlay" android:orientation="horizontal" android:id="@id/column_layout" android:paddingBottom="@dimen/horizontal_scroll_bar_bottom_padding" android:scrollbars="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="@dimen/horizontal_scroll_bar_bottom_margin" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+</LinearLayout>

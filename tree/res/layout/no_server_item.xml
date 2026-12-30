@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:id="@id/no_network_scrollView" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:weightSum="@integer/no_item_weight_sum">
+        <View android:id="@id/empty_indicator_top_margin_view" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="@dimen/path_indicator_height" android:layout_marginBottom="@dimen/path_indicator_vertical_margin" />
+        <View android:id="@id/empty_view_top" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="@integer/no_item_top_weight" />
+        <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/network_layout_margin_bottom" android:weightSum="1.0">
+            <TextView android:textSize="@dimen/no_item_text_size" android:textColor="@color/basic_text_4D_CC" android:gravity="center" android:id="@id/add_server_no_item_text" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="0.75" style="@style/RegularSec400" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/add_server_btn" android:background="@drawable/contained_button_bg" android:paddingTop="@dimen/basic_contained_button_padding_vertical" android:paddingBottom="@dimen/basic_contained_button_padding_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/contained_button_min_width" android:minHeight="@dimen/basic_contained_button_min_height" android:paddingStart="@dimen/basic_contained_button_padding_horizontal" android:paddingEnd="@dimen/basic_contained_button_padding_horizontal">
+            <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/basic_contained_button_text_size" android:textColor="@color/contained_button_text_color" android:ellipsize="end" android:gravity="center" android:id="@id/add_server_btn_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="2" style="@style/SemiBoldSec600" />
+        </LinearLayout>
+        <View android:id="@id/empty_view_bottom" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="@integer/no_item_bottom_weight" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

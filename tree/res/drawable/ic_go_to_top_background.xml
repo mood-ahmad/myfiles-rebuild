@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/go_to_top_background_color" />
+        </shape>
+    </item>
+    <item android:gravity="center" android:drawable="@drawable/ic_top_chevron_up_to_line" />
+</layer-list>

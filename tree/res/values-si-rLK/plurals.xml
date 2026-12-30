@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">යෙදුම් කෑෂ %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d යෙදුම් කෑෂයක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">යෙදුම් %dක් ලේඛනාරක්ෂණය කරන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d යෙදුමක් ලේඛනාරක්ෂණය කරන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">එකවර ගොනු මෙහෙයුම් %dකට වඩා සිදු කළ නොහැක.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">එකවර %d ගොනු මෙහෙයුමකට වඩා සිදු කළ නොහැක.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">අයිතම %dකට වඩා තේරිය නොහැක.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d අයිතමයකට වඩා තේරිය නොහැක.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">ප්‍රියතමයන්ට ගොනු හෝ ෆෝල්ඩර %dකට වඩා එක් කළ නොහැක.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ප්‍රියතමයන්ට %d ගොනුවක් හෝ ෆෝල්ඩරයකට වඩා එක් කළ නොහැක.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">ගොනු %dක් කසළට ගෙන යාමට නොහැක</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ගොනුවක් කසළට ගෙන යාමට නොහැක</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">ෆෝල්ඩර %dක් කසළට ගෙන යාමට නොහැක</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ෆෝල්ඩරයක් කසළට ගෙන යාමට නොහැක</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">අයිතම %dක් කසළට ගෙන යාමට නොහැක</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d අයිතමයක් කසළට ගෙන යාමට නොහැක</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">ශ්‍රව්‍ය ගොනු %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ශ්‍රව්‍ය ගොනුවක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">සම්පීඩිත ගොනු %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d සම්පීඩිත ගොනුවක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">ලේඛන %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ලේඛනයක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">අනුරූ %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d අනුරුවක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">ස්ථාපන ගොනු %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ස්ථාපන ගොනුවක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">වීඩියෝ %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d වීඩියෝවක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">යෙදුම් %dක් සඳහා කෑෂය හිස් කරන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d යෙදුමක් සඳහා කෑෂය හිස් කරන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">තේරූ ගොනු %dක් ඒවා ක්ලවුඩ් හෝ USB ගබඩා උපාංගයක ඇති නිසා මකනු ලැබේ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">තේරූ ගොනු %dක් එය ක්ලවුඩ් හෝ USB ගබඩා උපාංගයක ඇති නිසා මකනු ලැබේ.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">තේරූ ෆෝල්ඩර %dක් ඒවා ක්ලවුඩ් හෝ USB ගබඩා උපාංගයක ඇති නිසා මකනු ලැබේ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">තේරූ ෆෝල්ඩර %dක් එය ක්ලවුඩ් හෝ USB ගබඩා උපාංගයක ඇති නිසා මකනු ලැබේ.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">තේරූ අයිතම %dක් ඒවා ක්ලවුඩ් හෝ USB ගබඩා උපාංගයක ඇති නිසා මකනු ලැබේ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">තේරූ අයිතම %dක් එය ක්ලවුඩ් හෝ USB ගබඩා උපාංගයක ඇති නිසා මකනු ලැබේ.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">අයිතම %dක් මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d අයිතමයක් මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">අනුපත් ගොනු %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d අනුපත් ගොනුවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">අයිතම %dක් Google Drive හි කසළට ගෙන යනු ඇත. කසළ තුළ ඇති අයිතම දින 30කට පසුව මකා දමනු ඇත.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d අයිතමයක් Google Drive හි කසළට ගෙන යනු ඇත. කසළ තුළ ඇති අයිතම දින 30කට පසුව මකා දමනු ඇත.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">ඔබේ අභ්‍යන්තර ගබඩාව පිරී ඇත. ගොනු %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබේ අභ්‍යන්තර ගබඩාව පිරී ඇත. ගොනු %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">ඔබේ අභ්‍යන්තර ගබඩාව පිරී ඇත. ෆෝල්ඩර %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබේ අභ්‍යන්තර ගබඩාව පිරී ඇත. ෆෝල්ඩර %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">ඔබේ අභ්‍යන්තර ගබඩාව පිරී ඇත. අයිතම %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබේ අභ්‍යන්තර ගබඩාව පිරී ඇත. අයිතම %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">ඔබේ අභ්‍යන්තර ගබඩාව සහ SD කාඩ්පත පිරී ඇත. ගොනු %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබේ අභ්‍යන්තර ගබඩාව සහ SD කාඩ්පත පිරී ඇත. ගොනු %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">ඔබේ අභ්‍යන්තර ගබඩාව සහ SD කාඩ්පත පිරී ඇත. ෆෝල්ඩර %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබේ අභ්‍යන්තර ගබඩාව සහ SD කාඩ්පත පිරී ඇත. ෆෝල්ඩර %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">ඔබේ අභ්‍යන්තර ගබඩාව සහ SD කාඩ්පත පිරී ඇත. අයිතම %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබේ අභ්‍යන්තර ගබඩාව සහ SD කාඩ්පත පිරී ඇත. අයිතම %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">විශාල ගොනු %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d විශාල ගොනුවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">යෙදුම් %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d යෙදුමක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">ශ්‍රව්‍ය ගොනු %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ශ්‍රව්‍ය ගොනුවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">අයිතම %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">අයිතම %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">සම්පීඩිත ගොනු %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d සම්පීඩිත ගොනුවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">ලේඛන %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ලේඛනයක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">අනුරූ %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d අනුරුවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">ස්ථාපන ගොනු %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ස්ථාපන ගොනුවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">වීඩියෝ %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d වීඩියෝවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">යෙදුම් කවුළු %dකට වඩා විවෘත කළ නොහැක.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">යෙදුම් කවුළු %dකට වඩා විවෘත කළ නොහැක.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 ෆෝල්ඩරයක් සහ ගොනු %dක් කසළට ගෙන යන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 ෆෝල්ඩරයක් සහ %d ගොනුවක් කසළට ගෙන යන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">ගොනු %dක් කසළට ගෙන යන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ගොනු %dක් කසළට ගෙන යන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">ෆෝල්ඩර %dක් කසළට ගෙන යන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ෆෝල්ඩර %dක් කසළට ගෙන යන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">ෆෝල්ඩර %dක් සහ 1 ගොනුවක් කසළට ගෙන යන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ෆෝල්ඩරයක් සහ 1 ගොනුවක් කසළට ගෙන යන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">අයිතම %dක් සම්පීඩිතයි</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">අයිතම %dක් සම්පීඩිතයි</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">අයිතම %1$dක් %2$s වෙත පිටපත් කෙරිණි</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">අයිතම %1$dක් %2$s වෙත පිටපත් කෙරිණි</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">දින %dකට පෙර</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d දිනකට පෙර</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">අයිතම %dක් මකන ලදි</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d අයිතමයක් මකන ලදි</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">ෆෝල්ඩර බෙදා ගත නොහැක. ෆෝල්ඩර හිස්.</item>
+        <item quantity="one">ෆෝල්ඩරය බෙදා ගත නොහැක. ෆෝල්ඩරය හිස්.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">අයිතම %dක් ඉපිටිණි</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">අයිතම %dක් ඉපිටිණි</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">ගොනු %dක් ප්‍රියතමයන්ට එක් කෙරිණි.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ගොනුවක් ප්‍රියතමයන්ට එක් කෙරිණි.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">ගොනු %dක් ප්‍රියතමයන් වෙතින් ඉවත් කෙරිණි.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ගොනුවක් ප්‍රියතමයන් වෙතින් ඉවත් කෙරිණි.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">ෆෝල්ඩර %dක් ප්‍රියතමයන්ට එක් කෙරිණි.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ෆෝල්ඩරයක් ප්‍රියතමයන්ට එක් කෙරිණි.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">ෆෝල්ඩර %dක් ප්‍රියතමයන් වෙතින් ඉවත් කෙරිණි.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ෆෝල්ඩරයක් ප්‍රියතමයන් වෙතින් ඉවත් කෙරිණි.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">FTP සර්වර %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP සර්වරයක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">පැය %dකට පෙර</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">පැය %dකට පෙර</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">අයිතම %d</item>
+        <item quantity="one">අයිතම 1</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">අයිතම %d</item>
+        <item quantity="one">අයිතම %d</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">අයිතම %dක් ප්‍රියතමයන්ට එක් කෙරිණි.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d අයිතමයක් ප්‍රියතමයන්ට එක් කෙරිණි.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">අයිතම %dක් ප්‍රියතමයන් වෙතින් ඉවත් කෙරිණි.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d අයිතමයක් ප්‍රියතමයන් වෙතින් ඉවත් කෙරිණි.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">අයිතම %1$dක් %2$s වෙත ගෙන යැවිණි</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">අයිතම %1$dක් %2$s වෙත ගෙන යැවිණි</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">අයිතම %dක් කසළට ගෙන යැවිණි</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">අයිතම %dක් කසළට ගෙන යැවිණි</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%dක් තේරිණි</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%dක් තේරිණි</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">SFTP සර්වර %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP සර්වරයක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">SMB ධාවක %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB ධාවකයක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">සති %dකට පෙර</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">සති %dකට පෙර</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">මෑතක දී නව ගොනු %dක් එක් කර ඇත</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">මෑතක දී %d නව ගොනුවක් එක් කර ඇත</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">උපාංග %dක් ඇත</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d උපාංගයක් ඇත</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">පොරොත්තු ගොනු %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d පොරොත්තු ගොනුවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">ගොනු %dක් සහ 1 ෆෝල්ඩරයක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ගොනුවක් සහ 1 ෆෝල්ඩරයක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">ගොනු %dක් ස්ථීරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ගොනු %dක් ස්ථීරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">ෆෝල්ඩර %dක් ස්ථීරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ෆෝල්ඩර %dක් ස්ථීරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 ගොනුවක් සහ ෆෝල්ඩර %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 ගොනුවක් සහ %d ෆෝල්ඩරයක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">අදෘශ්‍යමාන උපස්ථ %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d අදෘශ්‍යමාන උපස්ථයක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">පූර්ව-සංස්කරණ උපස්ථ %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d පූර්ව-සංස්කරණ උපස්ථයක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">පූර්ව-සංස්කරණ උපස්ථ %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d පූර්ව-සංස්කරණ උපස්ථයක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">සම්පීඩිත ගොනු %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d සම්පීඩිත ගොනුවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">පැරණි බාගැනීම් %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d පැරණි බාගැනීමක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">පැරණි මාධ්‍ය ගොනු %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d පැරණි මාධ්‍ය ගොනුව (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">අයිතම %1$dක් %2$s තුළ සම්පීඩනය කිරීමට යළි උත්සාහ කරන්න</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d අයිතමයක් %2$s තුළ සම්පීඩනය කිරීමට යළි උත්සාහ කරන්න</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">අයිතම %1$dක් %2$s වෙත පිටපත් කිරීමට යළි උත්සාහ කරන්න</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d අයිතමයක් %2$s වෙත පිටපත් කිරීමට යළි උත්සාහ කරන්න</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">%2$s තුළ අයිතම %1$dක් මැකීමට යළි උත්සාහ කරන්න</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%2$s තුළ %1$d අයිතමයක් මැකීමට යළි උත්සාහ කරන්න</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">අයිතම %1$dක් %2$s වෙත ගෙන යාමට යළි උත්සාහ කරන්න</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d අයිතමයක් %2$s වෙත ගෙන යාමට යළි උත්සාහ කරන්න</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">ඔබේ SD කාඩ්පත පිරී ඇත. ගොනු %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබේ SD කාඩ්පත පිරී ඇත. ගොනු %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">ඔබේ SD කාඩ්පත පිරී ඇත. ෆෝල්ඩර %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබේ SD කාඩ්පත පිරී ඇත. ෆෝල්ඩර %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">ඔබේ SD කාඩ්පත පිරී ඇත. අයිතම %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබේ SD කාඩ්පත පිරී ඇත. අයිතම %dක් ස්ථිරවම මකන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">යෙදුම් %dක් සඳහා කැච් ඉවත් කර ඉඩ නිදහස් කරන්න.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d යෙදුමක් සඳහා කැච් ඉවත් කර ඉඩ නිදහස් කරන්න.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">ඔබ උපුටා ගත් සහ තවදුරටත් අවශ්‍ය නොවන සම්පීඩිත ගොනු %dක් මකන්න.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබ උපුටා ගත් සහ තවදුරටත් අවශ්‍ය නොවන %d සම්පීඩිත ගොනුවක් මකන්න.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">ඔබ ස්ථාපනය කර ඇති ස්ථාපන ගොනු %dක් මකන්න.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ඔබ ස්ථාපනය කර ඇති %d ස්ථාපන ගොනුවක් මකන්න.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">මෙම ගොනුව දින %dකින් මකනු ලැබේ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">මෙම ගොනුව දින %dකින් මකනු ලැබේ.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">මෙම ෆෝල්ඩරය දින %dකින් මකනු ලැබේ.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">මෙම ෆෝල්ඩරය දින %dකින් මකනු ලැබේ.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">වර්ගීකරණය නොකළ ගොනු %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d වර්ගීකරණය නොකළ ගොනුවක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">යෙදුම් %dක් අස්ථාපනය කරන්න ද?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">යෙදුම් %dක් අස්ථාපනය කරන්න ද?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">මකා දැමීම තෙක් දින %dක්</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">මකා දැමීම තෙක් %d දිනක්</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">භාවිතා නොකළ යෙදුම් %1$dක් (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d භාවිතා නොකළ යෙදුමක් (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

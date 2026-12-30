@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="BottomMenuFloatingIconType" parent="@style/Widget.Design.BottomNavigationView.Floating.IconText" />
+    <style name="BottomMenuTextType" parent="@style/BottomNavigationText">
+        <item name="android:background">@color/about_page_background_color</item>
+    </style>
+    <style name="BottomNavigationText" parent="@style/Widget.Design.BottomNavigationView.Text" />
+    <style name="CollapsingToolbarLayoutStyle" parent="@style/Widget.Design.CollapsingToolbar" />
+    <style name="MyFiles.Dialog.Default" parent="@style/ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="android:windowTitleStyle">@style/DialogTitle</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">default</item>
+    </style>
+    <style name="Theme.AppCompat.DayNight" parent="@style/Theme.AppCompat" />
+    <style name="Theme.AppCompat.DayNight.Dialog.Alert" parent="@style/Theme.AppCompat.Dialog.Alert" />
+    <style name="Theme.AppCompat.DayNight.NoActionBar" parent="@style/Theme.AppCompat.NoActionBar" />
+    <style name="ToolbarStyle" parent="@style/Theme.AppCompat.DayNight" />
+</resources>

@@ -1,0 +1,742 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d memorii cache de aplicații (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d memorie cache de aplicație (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d memorii cache de aplicații (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Arhivați %d aplicații?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Arhivați %d aplicație?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Arhivați %d aplicații?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Nu se pot efectua simultan mai mult de %d operații cu fișiere.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nu se poate efectua simultan mai mult de %d operație cu fișiere.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nu se pot efectua simultan mai mult de %d operații cu fișiere.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Nu se pot selecta mai mult de %d elemente.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nu se poate selecta mai mult de %d element.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nu se pot selecta mai mult de %d elemente.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Nu se pot adăuga mai mult de %d fișiere sau foldere la preferate.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nu se poate adăuga mai mult de %d fișier sau folder la preferate.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nu se pot adăuga mai mult de %d fișiere sau foldere la preferate.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Nu se pot muta %d fișiere în Coșul de gunoi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nu se poate muta %d fișier în Coșul de gunoi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nu se pot muta %d fișiere în Coșul de gunoi</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Nu se pot muta %d foldere în Coșul de gunoi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nu se poate muta %d folder în Coșul de gunoi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nu se pot muta %d foldere în Coșul de gunoi</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Nu se pot muta %d elemente în Coșul de gunoi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nu se poate muta %d element în Coșul de gunoi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nu se pot muta %d elemente în Coșul de gunoi</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d fișiere audio</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fișier audio</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d fișiere audio</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d fișiere comprimate</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fișier comprimat</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d fișiere comprimate</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d documente</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d document</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d documente</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d imagini</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d imagine</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d imagini</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d fișiere de instalare</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fișier de instalare</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d fișiere de instalare</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d videoclipuri</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d videoclip</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d videoclipuri</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Goliți memoria cache pentru %d aplicații?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Goliți memoria cache pentru %d aplicație?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Goliți memoria cache pentru %d aplicații?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d dintre fișierele selectate vor fi șterse, deoarece acestea se află în cloud sau pe un dispozitiv de stocare USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dintre fișierele selectate va fi șters, deoarece se află în cloud sau pe un dispozitiv de stocare USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dintre fișierele selectate vor fi șterse, deoarece acestea se află în cloud sau pe un dispozitiv de stocare USB.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d dintre folderele selectate vor fi șterse, deoarece acestea se află în cloud sau pe un dispozitiv de stocare USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dintre folderele selectate va fi șters, deoarece se află în cloud sau pe un dispozitiv de stocare USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dintre folderele selectate vor fi șterse, deoarece acestea se află în cloud sau pe un dispozitiv de stocare USB.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d dintre elementele selectate vor fi șterse, deoarece acestea se află în cloud sau pe un dispozitiv de stocare USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dintre elementele selectate va fi șters, deoarece se află în cloud sau pe un dispozitiv de stocare USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dintre elementele selectate vor fi șterse, deoarece acestea se află în cloud sau pe un dispozitiv de stocare USB.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Ștergeți %d elemente?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ștergeți %d element?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ștergeți %d elemente?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d fișiere dublate (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fișier dublat (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fișiere dublate (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Derulează rapid înainte cu %d de secunde</item>
+        <item quantity="one">Derulează rapid înainte cu %d secundă</item>
+        <item quantity="few">Derulează rapid înainte cu %d secunde</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Derulează înapoi cu %d de secunde</item>
+        <item quantity="one">Derulează înapoi cu %d secundă</item>
+        <item quantity="few">Derulează înapoi cu %d secunde</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d elemente vor fi mutate în Coșul de gunoi din Google Drive. Elementele din Coșul de gunoi sunt șterse după 30 de zile.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element va fi mutat în Coșul de gunoi din Google Drive. Elementele din Coșul de gunoi sunt șterse după 30 de zile.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elemente vor fi mutate în Coșul de gunoi din Google Drive. Elementele din Coșul de gunoi sunt șterse după 30 de zile.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Spațiul de stocare intern este plin. Ștergeți definitiv %d fișiere?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Spațiul de stocare intern este plin. Ștergeți definitiv %d fișier?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Spațiul de stocare intern este plin. Ștergeți definitiv %d fișiere?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Spațiul de stocare intern este plin. Ștergeți definitiv %d foldere?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Spațiul de stocare intern este plin. Ștergeți definitiv %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Spațiul de stocare intern este plin. Ștergeți definitiv %d foldere?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Spațiul de stocare intern este plin. Ștergeți definitiv %d elemente?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Spațiul de stocare intern este plin. Ștergeți definitiv %d element?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Spațiul de stocare intern este plin. Ștergeți definitiv %d elemente?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Spațiul de stocare intern și cardul SD sunt pline. Ștergeți definitiv %d fișiere?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Spațiul de stocare intern și cardul SD sunt pline. Ștergeți definitiv %d fișier?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Spațiul de stocare intern și cardul SD sunt pline. Ștergeți definitiv %d fișiere?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Spațiul de stocare intern și cardul SD sunt pline. Ștergeți definitiv %d foldere?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Spațiul de stocare intern și cardul SD sunt pline. Ștergeți definitiv %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Spațiul de stocare intern și cardul SD sunt pline. Ștergeți definitiv %d foldere?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Spațiul de stocare intern și cardul SD sunt pline. Ștergeți definitiv %d elemente?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Spațiul de stocare intern și cardul SD sunt pline. Ștergeți definitiv %d element?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Spațiul de stocare intern și cardul SD sunt pline. Ștergeți definitiv %d elemente?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d fișiere mari (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fișier mare (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fișiere mari (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d aplicații (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d aplicație (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d aplicații (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d fișiere audio (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fișier audio (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fișiere audio (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d elemente (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d elemente (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d fișiere comprimate (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fișier comprimat (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fișiere comprimate (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d documente (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d document (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d documente (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d imagini (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d imagine (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d imagini (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d fișiere de instalare (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fișier de instalare (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fișiere de instalare (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d videoclipuri (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d videoclip (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d videoclipuri (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Nu se pot deschide mai mult de %d ferestre ale aplicației.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nu se poate deschide mai mult de %d fereastră a aplicației.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Nu se pot deschide mai mult de %d ferestre ale aplicației.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Mutați 1 folder și %d fișiere în Coșul de gunoi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Mutați 1 folder și %d fișier în Coșul de gunoi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Mutați 1 folder și %d fișiere în Coșul de gunoi?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Mutați %d fișiere în Coșul de gunoi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Mutați %d fișier în Coșul de gunoi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Mutați %d fișiere în Coșul de gunoi?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Mutați %d foldere în Coșul de gunoi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Mutați %d folder în Coșul de gunoi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Mutați %d foldere în Coșul de gunoi?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Mutați %d foldere și 1 fișier în Coșul de gunoi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Mutați %d folder și 1 fișier în Coșul de gunoi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Mutați %d foldere și 1 fișier în Coșul de gunoi?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d de notificări noi</item>
+        <item quantity="one">%d notificare nouă</item>
+        <item quantity="few">%d notificări noi</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d elemente comprimate</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element comprimat</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elemente comprimate</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d elemente copiate în %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element copiat în %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d elemente copiate în %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Acum %d zile</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Acum %d zi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Acum %d zile</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d elemente șterse</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element șters</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elemente șterse</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Nu se pot partaja folderele. Acestea sunt goale.</item>
+        <item quantity="one">Nu se poate partaja folderul. Acesta este gol.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d elemente extrase</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element extras</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elemente extrase</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d fișiere adăugate la preferate.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fișier adăugat la preferate.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d fișiere adăugate la preferate.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d fișiere eliminate din preferate.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fișier eliminat din preferate.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d fișiere eliminate din preferate.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d foldere adăugate la preferate.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d folder adăugat la preferate.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d foldere adăugate la preferate.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d foldere eliminate din preferate.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d folder eliminat din preferate.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d foldere eliminate din preferate.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d servere FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d server FTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d servere FTP</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Acum %d ore</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Acum %d oră</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Acum %d ore</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d elemente</item>
+        <item quantity="one">1 element</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d elemente</item>
+        <item quantity="one">%d element</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d elemente adăugate la preferate.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element adăugat la preferate.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elemente adăugate la preferate.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d elemente eliminate din preferate.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element eliminat din preferate.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elemente eliminate din preferate.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d elemente mutate în %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element mutat în %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d elemente mutate în %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d elemente mutate în Coșul de gunoi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element mutat în Coșul de gunoi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d elemente mutate în Coșul de gunoi</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">S-au selectat %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">S-a selectat %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">S-au selectat %d</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d servere SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d server SFTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d servere SFTP</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d unități SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d unitate SMB</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d unități SMB</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Acum %d săptămâni</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Acum %d săptămână</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Acum %d săptămâni</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d fișiere noi adăugate recent</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fișier nou adăugat recent</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d fișiere noi adăugate recent</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d dispozitive disponibile</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dispozitiv disponibil</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d dispozitive disponibile</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d fișiere în așteptare (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fișier în așteptare (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fișiere în așteptare (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Ștergeți definitiv %d fișiere și 1 folder?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ștergeți definitiv %d fișier și 1 folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ștergeți definitiv %d fișiere și 1 folder?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Ștergeți definitiv %d fișiere?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ștergeți definitiv %d fișier?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ștergeți definitiv %d fișiere?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Ștergeți definitiv %d foldere?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ștergeți definitiv %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ștergeți definitiv %d foldere?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Ștergeți definitiv 1 fișier și %d foldere?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ștergeți definitiv 1 fișier și %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ștergeți definitiv 1 fișier și %d foldere?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Ștergeți permanent %d backupuri invizibile?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ștergeți permanent %d backup invizibil?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ștergeți permanent %d backupuri invizibile?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Ștergeți definitiv %d backupuri de pre-editare?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ștergeți definitiv %d backup de pre-editare?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ștergeți definitiv %d backupuri de pre-editare?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d backupuri pre-editare (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d backup pre-editare (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d backupuri pre-editare (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d fișiere comprimate (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fișier comprimat (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fișiere comprimate (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d descărcări vechi (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d descărcare veche (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d descărcări vechi (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d fișiere media vechi (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fișier media vechi (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fișiere media vechi (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Reîncercați să comprimați %1$d elemente din %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Reîncercați să comprimați %1$d element din %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Reîncercați să comprimați %1$d elemente din %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Reîncercați să copiați %1$d elemente în %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Reîncercați să copiați %1$d element în %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Reîncercați să copiați %1$d elemente în %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Reîncercați să ștergeți %1$d elemente din %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Reîncercați să ștergeți %1$d element din %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Reîncercați să ștergeți %1$d elemente din %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Reîncercați să mutați %1$d elemente în %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Reîncercați să mutați %1$d element în %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Reîncercați să mutați %1$d elemente în %2$s</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Cardul SD este plin. Ștergeți definitiv %d fișiere?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Cardul SD este plin. Ștergeți definitiv %d fișier?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Cardul SD este plin. Ștergeți definitiv %d fișiere?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Cardul SD este plin. Ștergeți definitiv %d foldere?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Cardul SD este plin. Ștergeți definitiv %d folder?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Cardul SD este plin. Ștergeți definitiv %d foldere?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Cardul SD este plin. Ștergeți definitiv %d elemente?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Cardul SD este plin. Ștergeți definitiv %d element?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Cardul SD este plin. Ștergeți definitiv %d elemente?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Pentru a elibera spațiu, goliți memoria cache pentru %d aplicații.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pentru a elibera spațiu, goliți memoria cache pentru %d aplicație.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Pentru a elibera spațiu, goliți memoria cache pentru %d aplicații.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Ștergeți %d fișiere comprimate pe care le-ați extras și de care nu mai aveți nevoie.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ștergeți %d fișier comprimat pe care l-ați extras și de care nu mai aveți nevoie.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ștergeți %d fișiere comprimate pe care le-ați extras și de care nu mai aveți nevoie.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Ștergeți %d fișiere de instalare pe care le-ați instalat.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ștergeți %d fișier de instalare pe care l-ați instalat.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Ștergeți %d fișiere de instalare pe care le-ați instalat.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Acest fișier va fi șters peste %d zile.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Acest fișier va fi șters peste %d zi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Acest fișier va fi șters peste %d zile.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Acest folder va fi șters peste %d zile.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Acest folder va fi șters peste %d zi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Acest folder va fi șters peste %d zile.</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d fișiere neclasificate (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fișier neclasificat (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d fișiere neclasificate (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Dezinstalați %d aplicații?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dezinstalați %d aplicație?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">Dezinstalați %d aplicații?</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d zile până la ștergere</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d zi până la ștergere</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d zile până la ștergere</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d aplicații neutilizate (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d aplicație neutilizată (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%1$d aplicații neutilizate (%2$s)</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

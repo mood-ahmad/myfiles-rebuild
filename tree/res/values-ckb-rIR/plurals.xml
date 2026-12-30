@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d کاشی ئەپ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d کاشی ئەپ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">%d بەرنامان ئەرشیڤ دەکەیت؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d بەرنامە ئەرشیڤ دەکەیت؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">ناتوانێت بە یەک جار زیاتر %d کار لەسەر فایل ئەنجام بدات.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ناتوانێت بە یەک جار زیاتر %d کار لەسەر فایل ئەنجام بدات.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">ناتوانێت زیاتر لە %d بڕگە دیاری بکات.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ناتوانێت زیاتر لە %d بڕگە دیاری بکات.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">ناتوانرێت زیاتر لە %d فایل یان فۆڵدەر بە دڵخوازەکان زیاد بکرێت.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ناتوانرێت زیاتر لە %d فایل یان فۆڵدەر بە دڵخوازەکان زیاد بکرێت.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">ناتوانێت %d فایل بۆ خاشاک بگوازێتەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ناتوانێت %d فایل بۆ خاشاک بگوازێتەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">ناتوانێت %d فۆڵدەر بۆ خاشاک بگوازێتەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ناتوانێت %d فۆڵدەر بۆ خاشاک بگوازێتەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">ناتوانێت %d بڕگە بۆ خاشاک بگوازێتەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ناتوانێت %d بڕگە بۆ خاشاک بگوازێتەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d فایلی دەنگی</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایلی دەنگی</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d فایلی پەستێنراو</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایلی پەستێنراو</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d بەڵگەنامە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d بەڵگەنامە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d وێنە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d وێنە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d فایلی دامەزراندن</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایلی دامەزراندن</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d ڤیدیۆ</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ڤیدیۆ</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">کاش بۆ %d ئەپ پاک دەکەیتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">کاش بۆ %d ئەپ پاک دەکەیتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d لە فایلە دیاریکراوەکان دەسڕدرێنەوە بەھۆی ئەوەی لەسەر کڵاود یان ئامێری بیرگەی USBـن.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d لە فایلە دەسنیشانکراوەکان دەسڕدرێنەوە بەھۆی ئەوەی لەسەر کڵاود یان ئامێری بیرگەی USB ھەیە.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d لە فۆڵدەرە دیاریکراوەکان دەسڕدرێنەوە بەھۆی ئەوەی لەسەر کڵاود یان ئامێری بیرگەی USBـن.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d لە فۆڵدەرە دیاریکراوەکان دەسڕدرێنەوە بەھۆی ئەوەی لەسەر کڵاود یان ئامێری بیرگەی USB ھەیە.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d لە بابەتە دیاریکراوەکان دەسڕدرێنەوە بەھۆی ئەوەی لەسەر کڵاود یان ئامێری بیرگەی USBـن.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d of the selected items will be deleted because it's on the cloud or a USB storage device."</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">%d بابەت دەسڕیتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d بابەت دەسڕیتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d فایلی دووبارە (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایلی دووبارە (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d items will be moved to the Trash in Google Drive. Items in Trash are deleted after 30 days.</item>
+        <item quantity="zero">%d items will be moved to the Trash in Google Drive. Items in Trash are deleted after 30 days.</item>
+        <item quantity="one">%d item will be moved to the Trash in Google Drive. Items in Trash are deleted after 30 days.</item>
+        <item quantity="two">%d items will be moved to the Trash in Google Drive. Items in Trash are deleted after 30 days.</item>
+        <item quantity="few">%d items will be moved to the Trash in Google Drive. Items in Trash are deleted after 30 days.</item>
+        <item quantity="many">%d items will be moved to the Trash in Google Drive. Items in Trash are deleted after 30 days.</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">بیرگەی ناوخۆییت پڕ بووە. بۆ ھەمیشە %d فایل بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بیرگەی ناوخۆییت پڕ بووە. بۆ ھەمیشە %d فایل بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">بیرگەی ناوخۆییت پڕ بووە. بۆ ھەمیشە %d فۆڵدەر بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بیرگەی ناوخۆییت پڕ بووە. بۆ ھەمیشە %d فۆڵدەر بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">بیرگەی ناوخۆییت پڕ بووە. بۆ ھەمیشە %d بڕگە بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بیرگەی ناوخۆییت پڕ بووە. بۆ ھەمیشە %d بڕگە بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">بیرگەی ناوخۆیی و کارتی SDـیەکەت پڕ بوون. بۆ ھەمیشە %d فایل بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بیرگەی ناوخۆیی و کارتی SDـیەکەت پڕ بوون. بۆ ھەمیشە %d فایل بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">بیرگەی ناوەکی و کارتی SDـیەکەت پڕ بوون. بۆ ھەمیشە %d فۆڵدەر بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بیرگەی ناوخۆیی و کارتی SDـیەکەت پڕ بوون. بۆ ھەمیشە %d فۆڵدەر بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">بیرگەی ناوەکی و کارتی SDـیەکەت پڕ بوون. بۆ ھەمیشە %d بڕگە بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بیرگەی ناوخۆیی و کارتی SDـیەکەت پڕ بوون. بۆ ھەمیشە %d بڕگە بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d فایلی گەورە (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایلی گەورە (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">بەرنامەی %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بەرنامەی %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d فایلی دەنگی (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایلی دەنگی (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d items (%2$s)</item>
+        <item quantity="zero">%1$d items (%2$s)</item>
+        <item quantity="one">%1$d item (%2$s)</item>
+        <item quantity="two">%1$d items (%2$s)</item>
+        <item quantity="few">%1$d items (%2$s)</item>
+        <item quantity="many">%1$d items (%2$s)</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d فایلی پەستێوراو (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایلی پەستێوراو (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d بەڵگەنامە (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d بەڵگەنامە (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d وێنە (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d وێنە (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d فایلی دامەزراندن (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایلی دامەزراندن (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d ڤیدیۆ (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ڤیدیۆ (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">ناتوانێت زیاتر لە %d پەنجەرەی ئەپ بکاتەوە.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">زیاتر لە %d پەنجەرەی ئەپ ناکرێتەوە.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">1 فۆڵدەر و %d فایل بگوازەرێتەوە بۆ ناو خاشاک؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 فۆڵدەر و فایلی %d بۆ ناو خاشاک بگوازێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">%d فایل بۆ خاشاک بگوازێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل بۆ خاشاک بگوازێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">%d فۆڵدەر بۆ ناو خاشاک بگوازێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فۆلدەر بۆ ناو خاشاک بگوازێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">%d فۆڵدەر و 1 فایل بۆ ناو خاشاک بگوازێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">فۆڵدەری %d و 1 فایل بگوازەرێتەوە بۆ ناو خاشاک؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d بڕگە پەستێوراون</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d بڕگە پەستێوراوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d بڕگە بۆ %2$s کۆپی کرا</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d بڕگە بۆ %2$s کۆپی کرا</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d ڕۆژ لەمەوبەر</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ڕۆژ لەمەوبەر</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d بڕگە سڕدرانەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d بڕگە سڕدرایەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">ناتوانێت فۆڵدەرەکان ھاوبەش بکات. فۆڵدەرەکان بەتاڵن.</item>
+        <item quantity="one">ناتوانێت فۆڵدەر ھاوبەش بکات. فۆڵدەر بەتاڵە.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d بڕگە دەرھێنراون</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d بڕگە دەرھێنرا</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d فایل بۆ دڵخوازەکان زیادکرا.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل بۆ دڵخوازەکان زیادکرا.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d فایل لە دڵخوازەکان لابرا.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل لە دڵخوازەکان لابرا.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d فۆڵدەر بۆ دڵخوازەکان زیادکرا.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فۆڵدەر بۆ دڵخوازەکان زیادکرا.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d فۆڵدەر لە دڵخوازەکان لابرا.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فۆڵدەر لە دڵخوازەکان لابرا.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d سێرڤەری FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d سێرڤەری FTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d کاتژمێر لەمەوبەر</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d کاتژمێر لەمەوبەر</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d بڕگە</item>
+        <item quantity="one">1 بڕگە</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d بڕگە</item>
+        <item quantity="one">%d بابەت</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d بابەت بۆ دڵخوازەکان زیادکرا.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d بابەت بۆ دڵخوازەکان زیادکرا.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d بابەت لە دڵخوازەکان لابرا.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d بابەت لە دڵخوازەکان لابرا.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d بڕگە بۆ ناو %2$s گوازرانەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d بڕگە بۆ %2$s گواسترانەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d بڕگە بۆ ناو خاشاک گوازرانەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d بڕگە بۆ خاشاک گوازرایەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d دەسنیشانکرا</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d دەسنیشانکرا</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d سێرڤەری SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d سێرڤەری SFTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d درایڤی SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d درایڤی SMB</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d ھەفتە لەمەوبەر</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ھەفتە لەمەوبەر</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d فایلی نوێ لەم دواییەدا زیادکراوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایلی نوێ لەم دواییەدا زیادکراوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d ئامێر بەردەستە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ئامێر بەردەستە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d فایلی هەڵپەسێردراو (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایلی هەڵپەسێردراو (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">%d فایل و 1 فۆڵدەر بۆ هەمیشە بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d فایل و 1 فۆڵدەر بۆ هەمیشە بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">بۆ ھەمیشە %d فایل بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بۆ ھەمیشە %d فایل بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">بۆ ھەمیشە %d فۆڵدەر بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بۆ ھەمیشە %d فۆڵدەر بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">1 فایل و %d فۆڵدەر بۆ هەمیشە بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">1 فایل و %d فۆڵدەری بۆ هەمیشە بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">بۆ ھەمیشە %d پاشەکەوتی یەدەگی نەبینراو بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بۆ ھەمیشە %d پاشەکەوتی یەدەگی نەبینراو بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">بۆ هەمیشە %d پاشەکەوتە یەدەگەکانی پێش دەستکاریکردن دەسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">بۆ هەمیشە %d پاشەکەوتی یەدەگی پێش دەستکاریکردن دەسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d پاشەکەوتی یەدەگی پێش دەستکاریکردن (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d پاشەکەوتی یەدەگی پێش دەستکاریکردن (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d فایلی پەستێوراو (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایلی پەستێوراو (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d دابەزاندنی کۆن (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d دابەزاندنی کۆن (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d فایلی میدیایی کۆن (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایلی میدیایی کۆن (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">ھەوڵی پەستاوتنی %1$d بابەت لەناو %2$s بدەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ھەوڵی پەستاوتنی %1$d بابەت لەناو %2$s بدەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">ھەوڵی کۆپیکردنی %1$d بابەت بۆ %2$s بدەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ھەوڵی کۆپیکردنی %1$d بابەت بۆ %2$s بدەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">ھەوڵی سڕینەوەی %1$d بابەت لەناو %2$s بدەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ھەوڵی سڕینەوەی %1$d بابەت لەناو %2$s بدەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">ھەوڵی گواستنەوەی %1$d بابەت بۆ %2$s بدەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ھەوڵی گواستنەوەی %1$d بابەت بۆ %2$s بدەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">کارتی SDـیەکەت پڕ بووە. بۆ ھەمیشە %d فایل بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">کارتی SDـیەکەت پڕ بووە. بۆ ھەمیشە %d فایل بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">کارتی SDـیەکەت پڕ بووە. بۆ ھەمیشە %d فۆڵدەر بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">کارتی SDـیەکەت پڕ بووە. بۆ ھەمیشە %d فۆڵدەر بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">کارتی SDـیەکەت پڕ بووە. بۆ ھەمیشە %d بڕگە بسڕێتەوە؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">کارتی SDـیەکەت پڕ بووە. بۆ ھەمیشە %d بڕگە بسڕێتەوە؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">سڕینەوەی کاش بۆ ئەپەکانی %d بۆ خاڵیکردنەوەی بۆشایی.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">سڕینەوەی کاش بۆ بەرنامەی %d بۆ خاڵیکردنەوەی بۆشایی.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">فایلی پەستێراوی %d کە دەرتکردووە و چیتر پێویستت پێی نییە، بسڕەوە.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">فایلی پەستێراوی %d کە دەرتکردووە و چیتر پێویستت پێی نییە، بسڕەوە.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">فایلی دامەزراندنی %d کە دامەزراندووە، بسڕەوە.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">فایلی دامەزراندنی %d کە دامەزراندووە، بسڕەوە.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">ئەم فایلە لە %d ڕۆژ تردا دەسڕدرێتەوە.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ئەم فایلە لە %d ڕۆژ تردا دەسڕدرێتەوە.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">ئەم فۆڵدەرە لە %d ڕۆژ تردا دەسڕدرێتەوە.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">ئەم فۆڵدەرە لە %d ڕۆژ تردا دەسڕدرێتەوە.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d فایلی هاوپۆل نەکراو (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d فایلی هاوپۆل نەکراو (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">%d ئەپ لابدات؟</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ئەپ لابدات؟</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d ڕۆژ تا کاتی سڕینەوە</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ڕۆژ تا کاتی سڕینەوە</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d ئەپی بەکارنەھاتوو (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ئەپی بەکارنەھاتوو (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

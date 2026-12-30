@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:importantForAccessibility="no"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/top_margin_view" android:background="@color/round_corner_background" android:layout_width="fill_parent" android:layout_height="@dimen/home_category_margin_top" />
+    <com.sec.android.app.myfiles.ui.widget.MyFilesRecyclerView android:id="@id/recyclerview" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:foreground="@drawable/rounded_corner" android:nestedScrollingEnabled="false" />
+</LinearLayout>

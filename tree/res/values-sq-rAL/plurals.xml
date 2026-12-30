@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d caches app-esh (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d cache app-i (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Të arkivohen %d app-e?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të arkivohet %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Nuk mund të kryhen më shumë se %d veprime me skedarët njëherësh.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nuk mund të kryhet më shumë se %d veprim me skedarët njëherësh.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">S’mund të përzgjidhen më shumë se %d objekte.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">S’mund të përzgjidhet më shumë se %d objekt.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">S‘mund të shtohen më shumë se %d skedarë ose dosje tek të preferuarat.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">S‘mund të shtohet më shumë se %d skedar ose dosje tek të preferuarat.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Nuk mund të çoj %d skedarë te Koshi i mbeturinave</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nuk mund të çoj %d skedar te Koshi i mbeturinave</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Nuk mund t’i çoj %d dosje te Koshi i mbeturinave</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nuk mund ta çoj %d dosje te Koshi i mbeturinave</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Nuk mund t’i çoj %d objekte te Koshi i mbeturinave</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nuk mund ta çoj %d objekt te Koshi i mbeturinave</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d skedarë audio</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skedar audio</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d skedarë të ngjeshur</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skedar i ngjeshur</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumente</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dokument</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d imazhe</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d imazh</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d skedarë instalimi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skedar instalimi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d video</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d video</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Do ta pastrosh cache për %d app-e?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Do ta pastrosh cache për %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d nga skedarët e përzgjedhur do të hiqen, sepse janë në re ose në një pajisje magazinë USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d nga skedarët e përzgjedhur do të hiqet, sepse është në re ose në një pajisje magazinë USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d nga dosjet e përzgjedhura do të hiqen, sepse janë në re ose në një pajisje magazinë USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d nga dosjet e përzgjedhura do të hiqet, sepse është në re ose në një pajisje magazinë USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d nga objektet e përzgjedhura do të hiqen, sepse janë në re ose në një pajisje magazinë USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d nga objektet e përzgjedhura do të hiqet, sepse është në re ose në një pajisje magazinë USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">T’i heq %d objekte?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ta heq %d objekt?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d skedarë të dyzuar (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skedar i dyzuar (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d artikuj do të çohet te Koshi i mbeturinave te Njësia Google. Artikujt e Koshit të mbeturinave do të hiqen pas 30 ditësh.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d artikull do të çohet te Koshi i mbeturinave te Njësia Google. Artikujt e Koshit të mbeturinave do të hiqen pas 30 ditësh.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Magazina jote e brendshme është plot. Do të heqësh përfundimisht %d skedarë?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Magazina jote e brendshme është plot. Do të heqësh përfundimisht %d skedar?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Magazina jote e brendshme është plot. Do të heqësh përfundimisht %d dosje?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Magazina jote e brendshme është plot. Do të heqësh përfundimisht %d dosje?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Magazina jote e brendshme është plot. Do të heqësh përfundimisht %d objekte?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Magazina jote e brendshme është plot. Do të heqësh përfundimisht %d objekt?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Magazina jote e brendshme dhe karta SD janë plot. Do të heqësh përfundimisht %d skedarë?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Magazina jote e brendshme dhe karta SD janë plot. Do të heqësh përfundimisht %d skedar?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Magazina jote e brendshme dhe karta SD janë plot. Do të heqësh përfundimisht %d dosje?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Magazina jote e brendshme dhe karta SD janë plot. Do të heqësh përfundimisht %d dosje?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Magazina jote e brendshme dhe karta SD janë plot. Do të heqësh përfundimisht %d objekte?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Magazina jote e brendshme dhe karta SD janë plot. Do të heqësh përfundimisht %d objekt?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d skedarë të mëdhenj (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skedar i madh (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d app-e (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d app (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d skedarë audio (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skedar audio (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d objekte (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d objekt (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d skedarë të ngjeshur (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skedar i ngjeshur (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumente (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dokument (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d imazhe (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d imazh (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d skedarë instalimi (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skedar instalimi (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d video (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d video (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Nuk mund të hapen më shumë se %d dritare app-esh.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Nuk mund të hapet më shumë se %d dritare app-i.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Të çohet 1 dosje dhe %d skedarë te Koshi i mbeturinave?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të çohet 1 dosje dhe %d skedar te Koshi i mbeturinave?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Të çohen %d skedarë te Koshi i mbeturinave?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të çohet %d skedar te Koshi i mbeturinave?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Të çohen %d dosje te Koshi i mbeturinave?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të çohet %d dosje te Koshi i mbeturinave?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Të çohen %d dosje dhe 1 skedar te Koshi i mbeturinave?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të çohet %d dosje dhe 1 skedar te Koshi i mbeturinave?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d objekte u ngjeshën</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d objekt u ngjesh</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d objekte u kopjuan te %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d objekt u kopjua te %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Para %d ditësh</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Para %d dite</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d objekte u hoqën</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d objekt u hoq</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">S’mund të përbashkoj dosjet. Dosjet janë bosh.</item>
+        <item quantity="one">S’mund të përbashkoj dosjen. Dosja është bosh.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d objekte u ekstraktuan</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d objekt u ekstraktua</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d skedarë u shtuan tek të preferuarat.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skedar u shtua tek të preferuarat.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d skedarë u hoqën nga të preferuarat.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skedar u hoq nga të preferuarat.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d dosje u shtuan tek të preferuarat.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dosje u shtua tek të preferuarat.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d dosje u hoqën nga të preferuarat.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dosje u hoq nga të preferuarat.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d serverë FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d server FTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Para %d orësh</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Para %d ore</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d objekte</item>
+        <item quantity="one">1 artikull</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d objekte</item>
+        <item quantity="one">%d artikull</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d objekte u shtuan tek të preferuarat.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d objekt u shtua tek të preferuarat.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d objekte u hoqën nga të preferuarat.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d objekt u hoq nga të preferuarat.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d objekte u çuan te %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d objekt u çua te %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d objekte u çuan te Koshi i mbeturinave</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d objekt u çua te Koshi i mbeturinave</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d janë përzgjedhur</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d është përzgjedhur</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d serverë SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d server SFTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d njësi SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d njësi SMB</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Para %d javësh</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Para %d jave</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d skedarë të rinj janë shtuar së fundi</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skedar i ri është shtuar së fundi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d pajisje në dispozicion</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d pajisje në dispozicion</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d skedarë në pritje (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skedar në pritje (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Të hiqen përfundimisht %d skedarë dhe 1 dosje?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të hiqet përfundimisht %d skedar dhe 1 dosje?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Të hiqen përfundimisht %d skedarë?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të hiqet përfundimisht %d skedar?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Të hiqen përfundimisht %d dosje?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të hiqet përfundimisht %d dosje?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Të hiqen përfundimisht 1 skedar dhe %d dosje?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të hiqet përfundimisht 1 skedar dhe %d dosje?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Do të heqësh përfundimisht %d rezervime të padukshme?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Do të heqësh përfundimisht %d rezervim të padukshëm?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Do të heqësh përfundimisht %d rezervime para editimit?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Do të heqësh përfundimisht %d rezervim para editimit?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d rezervime para-editimit (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d rezervim para editimit (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d skedarë të ngjeshur (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skedar i ngjeshur (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d shkarkime të vjetra (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d shkarkim i vjetër (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d skedarë media të vjetër (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skedar media i vjetër (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Provo edhe një herë të ngjeshësh %1$d artikuj në %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Provo edhe një herë të ngjeshësh %1$d artikull në %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Provo edhe një herë të kopjosh %1$d artikuj në %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Provo edhe një herë të kopjosh %1$d artikull në %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Provo edhe një herë të heqësh %1$d artikuj në %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Provo edhe një herë të heqësh %1$d artikull në %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Provo edhe një herë të zhvendosësh %1$d artikuj në %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Provo edhe një herë të zhvendosësh %1$d artikull në %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Karta jote SD është plot. Do të heqësh përfundimisht %d skedarë?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karta jote SD është plot. Do të heqësh përfundimisht %d skedar?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Karta jote SD është plot. Do të heqësh përfundimisht %d dosje?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karta jote SD është plot. Do të heqësh përfundimisht %d dosje?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Karta jote SD është plot. Do të heqësh përfundimisht %d objekte?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Karta jote SD është plot. Do të heqësh përfundimisht %d objekt?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Pastroje cache-n për %d app-e që të hapësh vend.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Pastroje cache-n për %d app që të hapësh vend.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Hiq %d skedarë të ngjeshur që ke ekstraktuar dhe nuk të nevojiten më.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hiq %d skedar të ngjeshur që ke ekstraktuar dhe nuk të nevojitet më.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Hiq %d skedarë instalimi që ke instaluar.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hiq %d skedar instalimi që ke instaluar.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Ky skedar do të hiqet pas %d ditësh.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ky skedar do të hiqet pas %d dite.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Kjo dosje do të hiqet pas %d ditësh.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kjo dosje do të hiqet pas %d dite.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d skedarë të pakategorizuar (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skedar i pakategorizuar (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Të çinstalohen %d app-e?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Të çinstalohet %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d ditë deri sa të hiqet</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ditë deri sa të hiqet</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d app-e të papërdorura (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d app i papërdorur (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

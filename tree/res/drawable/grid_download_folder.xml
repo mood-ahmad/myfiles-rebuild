@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="81.0dip" android:width="81.0dip" android:viewportWidth="81.0" android:viewportHeight="81.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <group>
+        <clip-path android:pathData="M0,0h81v81h-81z" />
+        <group>
+            <clip-path android:pathData="M0,0h81v81h-81z" />
+            <path android:fillColor="#fff3b300" android:pathData="M0,8C0,3.582 3.582,0 8,0L24.324,0C27.215,0 30.005,1.068 32.158,3C34.31,4.932 37.099,6 39.991,6H69C75.627,6 81,11.373 81,18V53H0L0,8Z" android:fillType="evenOdd" />
+            <path android:fillColor="#ffd8d8d8" android:pathData="M0,25H81V73C81,77.418 77.418,81 73,81H8C3.582,81 0,77.418 0,73V25Z" />
+            <path android:fillColor="@drawable/$grid_download_folder__0" android:pathData="M0,25H81V73C81,77.418 77.418,81 73,81H8C3.582,81 0,77.418 0,73V25Z" />
+            <path android:fillColor="#ffffffff" android:pathData="M7,18C7,16.343 8.343,15 10,15H71C72.657,15 74,16.343 74,18V25H7V18Z" android:strokeAlpha="0.65" android:fillAlpha="0.65" />
+        </group>
+    </group>
+    <path android:fillColor="#fffcfcff" android:pathData="M41.938,36.019C41.938,35.501 41.518,35.082 41,35.082C40.482,35.082 40.063,35.501 40.063,36.019V48.076L34.502,42.515C34.136,42.149 33.542,42.149 33.176,42.515C32.81,42.882 32.81,43.475 33.176,43.841L40.335,51.001C40.701,51.367 41.295,51.367 41.661,51.001L48.82,43.841C49.187,43.475 49.187,42.882 48.82,42.515C48.454,42.149 47.861,42.149 47.495,42.515L41.938,48.073V36.019ZM32.875,54.375C32.875,53.857 33.295,53.438 33.813,53.438H48.188C48.705,53.438 49.125,53.857 49.125,54.375C49.125,54.893 48.705,55.313 48.188,55.313H33.813C33.295,55.313 32.875,54.893 32.875,54.375Z" android:fillType="evenOdd" />
+</vector>

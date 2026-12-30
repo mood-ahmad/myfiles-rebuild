@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/contents_screen" android:background="@color/no_chunk_background" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.coordinatorlayout.widget.CoordinatorLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" android:clipToOutline="false">
+        <com.google.android.material.appbar.AppBarLayout android:id="@id/app_bar" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent" style="@style/Widget.Design.AppBarLayout">
+            <com.google.android.material.appbar.CollapsingToolbarLayout android:id="@id/collapsing_app_bar" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent" android:minHeight="?android:actionBarSize" app:layout_scrollFlags="scroll|exitUntilCollapsed" app:scrimAnimationDuration="250" app:supportActionModeOverLay="false" style="@style/CollapsingToolbarLayoutStyle">
+                <View android:layout_gravity="bottom" android:background="@android:color/transparent" android:visibility="invisible" android:layout_width="fill_parent" android:layout_height="?actionBarSize" app:background="@android:color/transparent" />
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+        <FrameLayout android:id="@id/page_container" android:layout_width="fill_parent" android:layout_height="fill_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        <com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout android:layout_gravity="center|top" android:id="@id/sesl_floating_toolbar_layout" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:clipToOutline="false" app:layout_anchor="@id/app_bar" app:layout_anchorGravity="bottom|center">
+            <androidx.appcompat.widget.Toolbar android:layout_gravity="bottom" android:id="@id/toolbar" android:background="@android:color/transparent" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:clipToOutline="false" app:background="@android:color/transparent" app:title="@string/app_name" />
+        </com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout>
+        <com.google.android.material.oneui.floatingactioncontainer.FloatingTopLayout android:layout_gravity="bottom|center" android:id="@id/floating_indicator_layout" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/path_indicator_horizontal_margin" android:clipToOutline="false" app:layout_anchor="@id/sesl_floating_toolbar_layout" app:layout_anchorGravity="bottom|center">
+            <LinearLayout android:orientation="vertical" android:id="@id/floating_indicator_container" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minHeight="@dimen/path_indicator_height" />
+        </com.google.android.material.oneui.floatingactioncontainer.FloatingTopLayout>
+        <com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout android:layout_gravity="bottom" android:id="@id/sesl_floating_bottom_layout" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <FrameLayout android:layout_gravity="center" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="@dimen/bottom_layout_height">
+                <ViewStub android:layout_gravity="bottom|center" android:id="@id/search_view_stub" android:layout="@layout/search_view_layout" android:inflatedId="@id/search_view_inflated" android:layout_width="fill_parent" android:layout_height="@dimen/home_search_height" />
+                <ViewStub android:layout_gravity="center" android:id="@id/bottom_menu_stub" android:layout="@layout/bottom_view_menu_layout" android:inflatedId="@id/bottom_menu" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            </FrameLayout>
+        </com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

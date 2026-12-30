@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/empty_view" android:tag="layout/manage_storage_list_empty_item_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:weightSum="@integer/no_item_weight_sum"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/empty_view_top" android:layout_width="fill_parent" android:layout_height="0.0dip" android:minHeight="@dimen/no_item_min_padding_height" android:layout_weight="@integer/no_item_top_weight" />
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/no_item" android:focusable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="@dimen/manage_storage_page_no_item_margin_horizontal">
+        <TextView android:textSize="@dimen/manage_storage_page_no_item_main_text_size" android:textColor="@color/no_item_text" android:id="@id/no_item_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAlignment="center" style="@style/SemiBoldSec600" />
+        <TextView android:textSize="@dimen/manage_storage_page_no_item_sub_text_size" android:textColor="@color/no_item_sub_text" android:ellipsize="end" android:id="@id/no_item_sub_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="6" android:textAlignment="center" />
+    </LinearLayout>
+    <View android:id="@id/empty_view_bottom" android:layout_width="fill_parent" android:layout_height="0.0dip" android:minHeight="@dimen/no_item_min_padding_height" android:layout_weight="@integer/no_item_bottom_weight" />
+</LinearLayout>

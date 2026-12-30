@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView android:textSize="@dimen/search_no_exact_match_text_size" android:textColor="@color/search_no_exact_match_text_color" android:id="@id/search_no_exact_match" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/search_no_exact_match_margin_vertical" android:layout_marginBottom="@dimen/search_no_exact_match_margin_vertical" android:text="@string/search_no_exact_matches" android:layout_marginHorizontal="@dimen/search_no_exact_match_padding_horizontal"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

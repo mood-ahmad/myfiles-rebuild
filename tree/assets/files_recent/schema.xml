@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<schema name="com.sec.android.app.myfiles.files_recent" version="11" keyFieldName="_data">
+    <fieldType name="string" class="StringField" dataType="String" />
+    <fieldType name="text" class="TextField" dataType="String" />
+    <fieldType name="long_stored" class="StoredField" dataType="long" />
+    <fieldType name="long_point_field" dataType="long" class="LongPoint" />
+    <fieldType name="long_sorted" class="NumericDocValuesField" dataType="long" />
+    <fieldType name="int_stored" class="StoredField" dataType="int" />
+    <fieldType name="int_point_field" dataType="int" class="IntPoint" />
+    <fieldType name="phonetic_field" dataType="String" class="TextField">
+        <analyzer type="index" class="bs.core.PerLanguageAnalyzer">
+            <subAnalyzer class="bs.korean.phonetic.KoreanPhoneticAnalyzer" lang="ko" enableLinkingRule="false" />
+            <subAnalyzer class="bs.latin.PhoneticAnalyzer" lang="la" minLength="4" />
+            <subAnalyzer class="bs.core.DummyAnalyzer" lang="default" />
+        </analyzer>
+        <analyzer type="search" class="bs.core.PerLanguageAnalyzer">
+            <subAnalyzer class="bs.korean.phonetic.KoreanPhoneticAnalyzer" lang="ko" enableLinkingRule="false" />
+            <subAnalyzer class="bs.latin.PhoneticAnalyzer" lang="la" minLength="4" />
+        </analyzer>
+    </fieldType>
+    <fieldType name="spell" dataType="String" class="TextField">
+        <analyzer class="bs.core.PerLanguageAnalyzer">
+            <subAnalyzer class="bs.korean.ConsonantAnalyzer" lang="ko" />
+        </analyzer>
+    </fieldType>
+    <fieldType name="bytes_sorted" dataType="BytesRef" class="SortedDocValuesField" />
+    <fieldType name="korean_only" dataType="String" class="TextField">
+        <analyzer type="index" class="bs.core.PerLanguageAnalyzer">
+            <subAnalyzer class="bs.korean.arirang.KoreanAnalyzer" lang="ko" />
+            <subAnalyzer class="bs.core.DummyAnalyzer" lang="default" />
+        </analyzer>
+    </fieldType>
+    <fieldType name="string_ignore_case" dataType="String" class="TextField">
+        <analyzer class="bs.LowerCaseKeywordAnalyzer" />
+    </fieldType>
+    <field name="_display_name" type="text" />
+    <field name="display_name_keyword" type="string_ignore_case" src="_display_name" stored="false" />
+    <field name="display_name_korean" type="korean_only" src="_display_name" stored="false" />
+    <field name="display_name_phonetic" type="phonetic_field" src="_display_name" stored="false" />
+    <field name="display_name_fuzzy" type="spell" src="_display_name" stored="false" />
+    <field name="display_name_sort" type="bytes_sorted" />
+    <field name="mime_type" type="string" />
+    <field name="file_extension" type="string" sort="true" />
+    <field name="size" type="long_stored" sort="true" />
+    <field name="file_type" type="int_stored" />
+    <field name="file_type_compare" type="int_point_field" src="file_type" />
+    <field name="date_modified" type="long_stored" sort="true" />
+    <field name="date_modified_compare" type="long_point_field" src="date_modified" />
+    <field name="_data" type="string" />
+    <field name="recent_type" type="int_stored" />
+    <field name="recent_date" type="long_stored" />
+    <field name="depth" type="int_stored" />
+    <fieldList type="projection_search">
+        <fieldItem name="_display_name" />
+        <fieldItem name="mime_type" />
+        <fieldItem name="file_type" />
+        <fieldItem name="size" />
+        <fieldItem name="date_modified" />
+        <fieldItem name="_data" />
+        <fieldItem name="recent_type" />
+        <fieldItem name="recent_date" />
+        <fieldItem name="depth" />
+    </fieldList>
+</schema>

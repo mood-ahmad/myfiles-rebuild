@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d sovelluksen välimuistia (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d sovelluksen välimuisti (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Arkistoidaanko %d sovellusta?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Arkistoidaanko %d sovellus?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Yli %d tiedostotoimintoa ei voi suorittaa kerrallaan.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Yli %d tiedostotoimintoa ei voi suorittaa kerrallaan.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Voit valita enintään %d kohdetta.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Voit valita enintään %d kohteen.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Suosikkeihin ei voi lisätä yli %d tiedostoa tai kansiota.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Suosikkeihin ei voi lisätä yli %d tiedostoa tai kansiota.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">%d tiedostoa ei voi siirtää roskakoriin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tiedostoa ei voi siirtää roskakoriin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">%d kansiota ei voi siirtää roskakoriin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kansiota ei voi siirtää roskakoriin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">%d kohdetta ei voi siirtää roskakoriin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kohdetta ei voi siirtää roskakoriin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d äänitiedostoa</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d äänitiedosto</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d pakattua tiedostoa</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d pakattu tiedosto</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d asiakirjaa</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d asiakirja</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d kuvaa</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kuva</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d asennustiedostoa</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d asennustiedosto</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d videota</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d video</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Tyhjennetäänkö %d sovelluksen välimuisti?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tyhjennetäänkö %d sovelluksen välimuisti?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">Valituista tiedostoista %d poistetaan, sillä ne ovat pilvessä tai USB-muistissa.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Valituista tiedostoista %d poistetaan, sillä se on pilvessä tai USB-muistissa.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">Valituista kansioista %d poistetaan, sillä ne ovat pilvessä tai USB-muistissa.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Valituista kansioista %d poistetaan, sillä se on pilvessä tai USB-muistissa.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">Valituista kohteista %d poistetaan, sillä ne ovat pilvessä tai USB-muistissa.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Valituista kohteista %d poistetaan, sillä se on pilvessä tai USB-muistissa.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Poistetaanko %d kohdetta?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poistetaanko %d kohde?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d kahdentunutta tiedostoa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kahdentunut tiedosto (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Siirry eteenpäin %d sekuntia</item>
+        <item quantity="one">Siirry eteenpäin %d sekunti</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Siirry taaksepäin %d sekuntia</item>
+        <item quantity="one">Siirry taaksepäin %d sekunti</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d kohdetta siirretään Google Driven roskakoriin. Roskakorissa olevat kohteet poistetaan 30 päivän kuluttua.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kohde siirretään Google Driven roskakoriin. Roskakorissa olevat kohteet poistetaan 30 päivän kuluttua.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Sisäinen tallennustila on täynnä. Poistetaanko %d tiedostoa pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sisäinen tallennustila on täynnä. Poistetaanko %d tiedosto pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Sisäinen tallennustila on täynnä. Poistetaanko %d kansiota pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sisäinen tallennustila on täynnä. Poistetaanko %d kansio pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Sisäinen tallennustila on täynnä. Poistetaanko %d kohdetta pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sisäinen tallennustila on täynnä. Poistetaanko %d kohde pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Sisäinen tallennustila ja SD-kortti ovat täynnä. Poistetaanko %d tiedostoa pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sisäinen tallennustila ja SD-kortti ovat täynnä. Poistetaanko %d tiedosto pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Sisäinen tallennustila ja SD-kortti ovat täynnä. Poistetaanko %d kansiota pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sisäinen tallennustila ja SD-kortti ovat täynnä. Poistetaanko %d kansio pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Sisäinen tallennustila ja SD-kortti ovat täynnä. Poistetaanko %d kohdetta pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sisäinen tallennustila ja SD-kortti ovat täynnä. Poistetaanko %d kohde pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d suurta tiedostoa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d suuri tiedosto (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d sovellusta (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d sovellus (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d äänitiedostoa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d äänitiedosto (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d kohdetta (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kohde (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d pakattua tiedostoa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d pakattu tiedosto (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d asiakirjaa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d asiakirja (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d kuvaa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kuva (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d asennustiedostoa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d asennustiedosto (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d videota (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d video (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Yli %d sovellusikkunaa ei voi avata.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Yli %d sovellusikkunaa ei voi avata.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Siirretäänkö 1 kansio ja %d tiedostoa roskakoriin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Siirretäänkö 1 kansio ja %d tiedosto roskakoriin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Siirretäänkö %d tiedostoa roskakoriin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Siirretäänkö %d tiedosto roskakoriin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Siirretäänkö %d kansiota roskakoriin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Siirretäänkö %d kansio roskakoriin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Siirretäänkö %d kansiota ja 1 tiedosto roskakoriin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Siirretäänkö %d kansio ja 1 tiedosto roskakoriin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d uutta ilmoitusta</item>
+        <item quantity="one">%d uusi ilmoitus</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d kohdetta pakattu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kohde pakattu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d kohdetta kopioitu kohteeseen %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kohde kopioitu kohteeseen %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d päivää sitten</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d päivä sitten</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d kohdetta poistettu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kohde poistettu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Kansioita ei voi jakaa. Kansiot ovat tyhjiä.</item>
+        <item quantity="one">Kansiota ei voi jakaa. Kansio on tyhjä.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d kohdetta purettu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kohde purettu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d tiedostoa lisätty suosikkeihin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tiedosto lisätty suosikkeihin.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d tiedostoa poistettu suosikeista.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tiedosto poistettu suosikeista.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d kansiota lisätty suosikkeihin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kansio lisätty suosikkeihin.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d kansiota poistettu suosikeista.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kansio poistettu suosikeista.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP-palvelinta</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP-palvelin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d tuntia sitten</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tunti sitten</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d kohdetta</item>
+        <item quantity="one">1 kohde</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d kohdetta</item>
+        <item quantity="one">%d kohde</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d kohdetta lisätty suosikkeihin.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kohde lisätty suosikkeihin.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d kohdetta poistettu suosikeista.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kohde poistettu suosikeista.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d kohdetta siirretty kohteeseen %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d kohde siirretty kohteeseen %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d kohdetta siirretty roskakoriin</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d kohde siirretty roskakoriin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d valittu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d valittu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP-palvelinta</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP-palvelin</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB-asemaa</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB-asema</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d viikkoa sitten</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d viikko sitten</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d uutta tiedostoa lisätty hiljattain</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d uusi tiedosto lisätty hiljattain</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d laitetta käytettävissä</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d laite käytettävissä</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d odottavaa tiedostoa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d odottava tiedosto (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Poistetaanko %d tiedostoa ja 1 kansio lopullisesti?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poistetaanko %d tiedosto ja 1 kansio lopullisesti?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Poistetaanko %d tiedostoa pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poistetaanko %d tiedosto pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Poistetaanko %d kansiota pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poistetaanko %d kansio pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Poistetaanko 1 tiedosto ja %d kansiota lopullisesti?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poistetaanko 1 tiedosto ja %d kansio lopullisesti?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Poistetaanko %d näkymätöntä varmuuskopiota lopullisesti?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poistetaanko %d näkymätön varmuuskopio lopullisesti?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Poistetaanko %d muokkausta edeltävää varmuuskopiota lopullisesti?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poistetaanko %d muokkausta edeltävä varmuuskopio lopullisesti?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d muokkausta edeltävää varmuuskopiota (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d muokkausta edeltävä varmuuskopio (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d pakattua tiedostoa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d pakattu tiedosto (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d vanhaa latausta (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d vanha lataus (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d vanhaa mediatiedostoa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d vanha mediatiedosto (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Yritä pakata %1$d kohdetta uudelleen sijainnissa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Yritä pakata %1$d kohde uudelleen sijainnissa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Yritä kopioida %1$d kohdetta uudelleen sijaintiin %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Yritä kopioida %1$d kohde uudelleen sijaintiin %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Yritä poistaa %1$d kohdetta uudelleen sijainnissa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Yritä poistaa %1$d kohde uudelleen sijainnissa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Yritä siirtää %1$d kohdetta uudelleen sijaintiin %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Yritä siirtää %1$d kohde uudelleen sijaintiin %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD-kortti on täynnä. Poistetaanko %d tiedostoa pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD-kortti on täynnä. Poistetaanko %d tiedosto pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD-kortti on täynnä. Poistetaanko %d kansiota pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD-kortti on täynnä. Poistetaanko %d kansio pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD-kortti on täynnä. Poistetaanko %d kohdetta pysyvästi?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD-kortti on täynnä. Poistetaanko %d kohde pysyvästi?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Tyhjennä %d sovelluksen välimuisti tilan vapauttamiseksi.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tyhjennä %d sovelluksen välimuisti tilan vapauttamiseksi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Poista %d pakattua tiedostoa, jotka olet purkanut ja joita et enää tarvitse.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poista %d pakattu tiedosto, jonka olet purkanut ja jota et enää tarvitse.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Poista %d asentamaasi asennustiedostoa.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poista %d asentamasi asennustiedosto.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Tämä tiedosto poistetaan %d päivän kuluttua.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tämä tiedosto poistetaan %d päivän kuluttua.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Tämä kansio poistetaan %d päivän kuluttua.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tämä kansio poistetaan %d päivän kuluttua.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d luokittelematonta tiedostoa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d luokittelematon tiedosto (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Poistetaanko %d sovelluksen asennus?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Poistetaanko %d sovelluksen asennus?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d päivää poistoon</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d päivä poistoon</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d käyttämätöntä sovellusta (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d käyttämätön sovellus (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

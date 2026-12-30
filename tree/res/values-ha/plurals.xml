@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d cache da yawa na manhaja (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d cache na manhaja (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">A ajiye manhajoji %d?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A ajiye manhaja %d?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Ba za a iya yin fiye da ayyukan fayil %d lokaci guda ba.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ba za a iya yin fiye da aikin fayil %d lokaci guda ba.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Ba za a iya zaɓar fiye da abubuwa %d.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ba za a iya zaɓar fiye da abu %d ba.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Ba za a iya ƙara sama da fayiloli %d ko foldoji zuwa waɗanda aka fi so.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ba za a iya ƙara sama da fayil %d ko folda zuwa waɗanda aka fi so.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Ba za a iya matsar da fayiloli %d zuwa Shara ba</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ba za a iya matsar da fayil %d zuwa Shara ba</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Ba za a iya matsar da foldoji %d zuwa Shara ba</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ba za a iya matsar da folda %d zuwa Shara ba</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Ba za a iya matsar da abubuwa %d zuwa Shara ba</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ba za a iya matsar da abu %d zuwa Shara ba</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">Fayilolin sauti %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fayil na sauti %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d audio files</item>
+        <item quantity="many">%d fayilolin mai jiwuwa</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">Fayiloli da aka matse %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fayil da aka matse %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d fayilolin da aka matsa</item>
+        <item quantity="many">%d fayilolin da aka matsa</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">Takardu %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Takarda %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d takardun</item>
+        <item quantity="many">%d takardun</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">Hotuna %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hoto %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d hotuna</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">Fayilolin shigarwa %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fayil ɗin shigarwa %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d fayilolin shigarwa</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">Bidiyoyi %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bidiyo %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">%d bidiyo</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Share cache don %d manhajoji?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Share cache don %d manhaja?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">"Za a share %d na fayilolin da aka zaɓa saboda suna kan cloud ko na'urar ma'ajiya ta USB."</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Za a share %d na fayilolin da aka zaɓa saboda yana kan cloud ko na'urar ma'ajiya ta USB."</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">"Za a share %d na foldojin da aka zaɓa saboda suna kan cloud ko na'urar ma'ajiya ta USB."</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Za a share %d na foldoji da aka zaɓa saboda yana kan cloud ko na'urar ma'ajiya ta USB."</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">"Za a share %d na abubuwan da aka zaɓa saboda suna kan cloud ko na'urar ma'ajiya ta USB."</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Za a goge %d na abubuwan da aka zaɓa saboda yana kan cloud ko na'urar ma'ajiya ta USB."</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Goge abubuwa %d?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Goge abu %d?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">Kwafin fayiloli %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kwafin fayil %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d za a matsar da abubuwa zuwa Shara a cikin Rumbun Drive na Google. Abubuwan da ke cikin Shara za a goge su bayan kwanaki 30.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d za a matsar da abun zuwa Shara a cikin Rumbun Drive na Google. Abubuwan da ke cikin Shara za a goge su bayan kwanaki 30.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">"Ma'ajiyar ka ta asali da katin SD ya cika. Share fayiloli %d dindindin?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Ma'ajiyar ka ta asali da katin SD ya cika. Share fayil %d dindindin?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">"Ma'ajiyar ka ta asali da katin SD ya cika. Share foldoji %d dindindin?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Ma'ajiyar ka ta asali da katin SD ya cika. Share folda %d dindindin?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">"Ma'ajiyar ka ta asali da katin SD ya cika. Share abubuwa %d dindindin?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Ma'ajiyar ka ta asali da katin SD ya cika. Share abu %d dindindin?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">"Ma'ajiyar ka ta asali da katin SD sun cika. Share fayiloli %d dindindin?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Ma'ajiyar ka ta asali da katin SD sun cika. Share fayil %d dindindin?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">"Ma'ajiyar ka ta asali da katin SD sun cika. Share foldoji %d dindindin?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Ma'ajiyar ka ta asali da katin SD sun cika. Share folda %d dindindin?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">"Ma'ajiyar ka ta asali da katin SD sun cika. Share abubuwa %d dindindin?"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Ma'ajiyar ka ta asali da katin SD sun cika. Share abu %d dindindin?"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">Manyan fayiloli %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Manyan fayil %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d manhajoji (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d manhaja (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">Fayilolin sauti %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fayil na sauti %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">Abubuwa %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Abu %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">Fayiloli da aka matse %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fayil da aka matse %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">Takardu %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Takarda %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">Hotuna %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hoto %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">Fayilolin shigarwa %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fayil ɗin shigarwa %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">Bidiyoyi %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Bidiyo %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Ba za a iya buɗe fiye da windunan manhaja %d ba.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ba za a iya buɗe fiye da windon manhaja %d ba.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Matsar da folda 1 da fayilolin %d zuwa Shara?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Matsar da folda 1 da fayil na %d zuwa Shara?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Matsar da fayilolin %d zuwa Shara?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Matsar da fayil na %d zuwa Shara?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Matsar %d da foldoji zuwa Shara?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Matsar %d da folda zuwa ga Shara?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Matsar da foldoji %d da fayil 1 zuwa Shara?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Matsar da folda %d da fayil 1 zuwa Shara?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">An matse abubuwa %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An matse abu %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">An kwafi abubuwa %1$d zuwa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An kwafi abu %1$d zuwa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Kwanaki %d da suka gabata</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kwana %d da ya gabata</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">An share abubuwa %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An share abu %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">An kasa raba folda masu yawa. Foldar ba su da komai.</item>
+        <item quantity="one">An kasa raba babban folda. Foldar babu komai.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">An ciro abubuwa %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An ciro abu %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">An ƙara fayiloli %d zuwa waɗanda aka fi so.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An ƙara fayil %d zuwa waɗanda aka fi so.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">Fayiloli %d da aka cire daga waɗanda aka fi so.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fayil %d da aka cire daga waɗanda aka fi so.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">An ƙara foldoji %d zuwa waɗanda aka fi so.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An ƙara folda %d zuwa waɗanda aka fi so.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">Foldoji %d da aka cire daga waɗanda aka fi so.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Folda %d da aka cire daga waɗanda aka fi so.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">Tushe da yawa na FTP na %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tushe intanet na FTP na %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Awanni %d baya</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Awa %d baya</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d abubuwa</item>
+        <item quantity="one">Abu 1</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d abubuwa</item>
+        <item quantity="one">%d abu</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">An ƙara abubuwa %d zuwa waɗanda aka fi so.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An ƙara abu %d zuwa waɗanda aka fi so.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">Abubuwa %d da aka cire daga waɗanda aka fi so.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Abu %d da aka cire daga waɗanda aka fi so.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">An matsar da abubuwa %1$d zuwa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An matsar da abu %1$d zuwa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">An matsar da abubuwa %d zuwa Shara</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An matsar da abu %d zuwa Shara</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d an zaɓa</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d an zaɓa</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">Tushe da yawa na intanet na %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tushe intanet na %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">"Ma'aji da yawa na SMB na %d"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"Ma'aji SMB na %d"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Makonni %d da suka gabata</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Mako %d da ya gabata</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">An ƙara sabon fayiloli %d kwanan nan</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">An ƙara sabon fayil %d kwanan nan</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">"%d na'urorin da ke akwai"</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">"%d na'ura mai samuwa"</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d fayiloli masu jikiri (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fayil da ke kan jikiri (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Share fayiloli %d da folda 1 dindindin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Share fayil %d da folda 1 dindindin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Share fayiloli %d dindindin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Share fayil %d dindindin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Share foldoji %d dindindin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Share folda %d dindindin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Share fayil 1 da foldoji %d dindindin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Share fayil 1 da folda %d dindindin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Share ajiyun kota-kwana da ba a gani %d dindindin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Share ajiyar kota-kwana da ba a gani %d dindindin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Goge farkon gyara %d na dindindin da yawa?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Goge farkon gyara %d na dindindin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d fara-gayara adana da yawa (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fara-gyara adana (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">Fayiloli da aka matse %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fayil da aka matse %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">Tsohon abubuwan da ake saukewa %1$d (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Tsohon saukewa %1$d (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d tsofaffin fayil-fayil na midiya (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d tsohon fayil na midiya (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Sake gwada matsewa %1$d abubuwa a ciki %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Sake gwada matsewa %1$d abu a ciki %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">A sake gwada kwafa %1$d abubuwa zuwa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A sake gwada kwafa %1$d abu zuwa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">A sake gwada goge %1$d abubuwa a ciki %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A sake gwada goge %1$d abu a ciki %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">A sake gwada matsar %1$d abubuwa zuwa %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">A sake gwada matsar %1$d abu zuwa %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Katin SD ɗinka ya cika. Share fayiloli %d dindindin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Katin SD ɗinka ya cika. Share fayil %d dindindin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Katin SD ɗinka ya cika. Share foldoji %d dindindin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Katin SD ɗinka ya cika. Share folda %d dindindin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Katin SD ɗinka ya cika. Share abubuwa %d dindindin?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Katin SD ɗinka ya cika. Share abu %d dindindin?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">share manhajar ma’ajiyar wucin gadi %d domin yin lodi da sauri.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">share manhajar ma’ajiyar wucin gadi %d domin yin lodi da sauri.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Goge %d matsattsen fayil da ku ka ɗauko kuma ba kwa buƙata ko kaɗan.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Goge %d matsattsen fayil da kuka ɗauko kuma bakwa buƙata ko kaɗan.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Goge %d saukakken fayil da ku ka sauke..</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Goge %d saukakken fayil ɗin da ku ka sauke.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Za a share wannan fayil a cikin kwanaki %d.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Za a share wannan fayil a cikin kwana %d.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Za a share wannan folda a cikin kwanaki %d.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Za a share wannan folda a cikin kwana %d.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d fayilolin da ba a raba ba (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d fayil da ba a rarraba ba (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">A cire %d manhajoji?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Cire %d manhaja?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">Kwanaki %d har zuwa sharewa</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kwana %d har zuwa sharewa</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d manhajojin da ba a yi amfani da su ba (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d manhajar da ba a yi amfani da su ba (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

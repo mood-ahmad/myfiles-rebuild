@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:gravity="center" android:height="@dimen/column_detail_item_divider_height" android:width="@dimen/column_detail_item_divider_width" android:left="@dimen/column_detail_item_divider_padding_horizontal" android:right="@dimen/column_detail_item_divider_padding_horizontal">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/column_detail_item_vertical_divider" />
+        </shape>
+    </item>
+</layer-list>

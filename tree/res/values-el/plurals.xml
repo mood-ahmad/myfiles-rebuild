@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d μνήμες cache εφαρμογών (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d μνήμη cache εφαρμογών (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Να αρχειοθετηθούν %d εφαρμογές;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Να αρχειοθετηθεί %d εφαρμογή;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Δεν είναι δυνατή η ταυτόχρονη εκτέλεση πάνω από %d λειτουργιών αρχείου.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Δεν είναι δυνατή η ταυτόχρονη εκτέλεση πάνω από %d λειτουργίας αρχείου.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Δεν μπορείτε να επιλέξετε πάνω από %d στοιχεία.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Δεν μπορείτε να επιλέξετε πάνω από %d στοιχείο.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Δεν μπορείτε να προσθέσετε πάνω από %d αρχεία ή φακέλους στα αγαπημένα.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Δεν μπορείτε να προσθέσετε πάνω από %d αρχείο ή φάκελο στα αγαπημένα.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Δεν είναι δυνατή η μεταφορά %d αρχείων στα Απορρίμματα</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Δεν είναι δυνατή η μεταφορά %d αρχείου στα Απορρίμματα</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Δεν είναι δυνατή η μεταφορά %d φακέλων στα Απορρίμματα</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Δεν είναι δυνατή η μεταφορά %d φακέλου στα Απορρίμματα</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Δεν είναι δυνατή η μεταφορά %d στοιχείων στα Απορρίμματα</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Δεν είναι δυνατή η μεταφορά %d στοιχείου στα Απορρίμματα</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d αρχεία ήχου</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d αρχείο ήχου</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d συμπιεσμένα αρχεία</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d συμπιεσμένο αρχείο</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d έγγραφα</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d έγγραφο</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d εικόνες</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d εικόνα</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d αρχεία εγκατάστασης</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d αρχείο εγκατάστασης</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d βίντεο</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d βίντεο</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Να γίνει εκκαθάριση της μνήμης cache για %d εφαρμογές;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Να γίνει εκκαθάριση της μνήμης cache για %d εφαρμογή;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d από τα επιλεγμένα αρχεία θα διαγραφούν επειδή βρίσκονται στο cloud ή σε συσκευή αποθήκευσης USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d από τα επιλεγμένα αρχεία θα διαγραφεί επειδή βρίσκεται στο cloud ή σε συσκευή αποθήκευσης USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d από τους επιλεγμένους φακέλους θα διαγραφούν επειδή βρίσκονται στο cloud ή σε συσκευή αποθήκευσης USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d από τους επιλεγμένους φακέλους θα διαγραφεί επειδή βρίσκεται στο cloud ή σε συσκευή αποθήκευσης USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d από τα επιλεγμένα στοιχεία θα διαγραφούν επειδή βρίσκονται στο cloud ή σε συσκευή αποθήκευσης USB.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d από τα επιλεγμένα στοιχεία θα διαγραφεί επειδή βρίσκεται στο cloud ή σε συσκευή αποθήκευσης USB.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Να διαγραφούν %d στοιχεία;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Να διαγραφεί %d στοιχείο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d διπλότυπα αρχεία (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d διπλότυπο αρχείο (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Γρήγορη προώθηση κατά %d δευτερόλεπτα</item>
+        <item quantity="one">Γρήγορη προώθηση κατά %d δευτερόλεπτο</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Μετάβαση προς τα πίσω κατά %d δευτερόλεπτα</item>
+        <item quantity="one">Μετάβαση προς τα πίσω κατά %d δευτερόλεπτο</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d στοιχεία θα μεταφερθούν στα Απορρίμματα στο Google Drive. Τα στοιχεία που τοποθετούνται στα Απορρίμματα διαγράφονται μετά από 30 ημέρες.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d στοιχείο θα μεταφερθεί στα Απορρίμματα στο Google Drive. Τα στοιχεία που τοποθετούνται στα Απορρίμματα διαγράφονται μετά από 30 ημέρες.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Ο εσωτερικός χώρος αποθήκευσης είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d αρχεία;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ο εσωτερικός χώρος αποθήκευσης είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d αρχείο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Ο εσωτερικός χώρος αποθήκευσης είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d φακέλους;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ο εσωτερικός χώρος αποθήκευσης είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d φάκελο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Ο εσωτερικός χώρος αποθήκευσης είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d στοιχεία;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ο εσωτερικός χώρος αποθήκευσης είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d στοιχείο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Ο εσωτερικός χώρος αποθήκευσης και η κάρτα SD είναι πλήρεις. Θέλετε να διαγράψετε οριστικά %d αρχεία;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ο εσωτερικός χώρος αποθήκευσης και η κάρτα SD είναι πλήρεις. Θέλετε να διαγράψετε οριστικά %d αρχείο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Ο εσωτερικός χώρος αποθήκευσης και η κάρτα SD είναι πλήρεις. Θέλετε να διαγράψετε οριστικά %d φακέλους;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ο εσωτερικός χώρος αποθήκευσης και η κάρτα SD είναι πλήρεις. Θέλετε να διαγράψετε οριστικά %d φάκελο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Ο εσωτερικός χώρος αποθήκευσης και η κάρτα SD είναι πλήρεις. Θέλετε να διαγράψετε οριστικά %d στοιχεία;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ο εσωτερικός χώρος αποθήκευσης και η κάρτα SD είναι πλήρεις. Θέλετε να διαγράψετε οριστικά %d στοιχείο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d μεγάλα αρχεία (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d μεγάλο αρχείο (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d εφαρμογές (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d εφαρμογή (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d αρχεία ήχου (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d αρχείο ήχου (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d στοιχεία (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d στοιχείο (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d συμπιεσμένα αρχεία (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d συμπιεσμένο αρχείο (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d έγγραφα (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d έγγραφο (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d εικόνες (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d εικόνα (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d αρχεία εγκατάστασης (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d αρχείο εγκατάστασης (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d βίντεο (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d βίντεο (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Δεν μπορείτε να ανοίξετε πάνω από %d παράθυρα εφαρμογής.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Δεν μπορείτε να ανοίξετε πάνω από %d παράθυρο εφαρμογής.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Θέλετε να μετακινήσετε 1 φάκελο και %d αρχεία στα Απορρίμματα;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Θέλετε να μετακινήσετε 1 φάκελο και %d αρχείο στα Απορρίμματα;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Μεταφορά %d αρχείων στα Απορρίμματα;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Μεταφορά %d αρχείου στα Απορρίμματα;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Μετακίνηση %d φακέλων στα Απορρίμματα;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Μετακίνηση %d φακέλου στα Απορρίμματα;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Θέλετε να μετακινήσετε %d φακέλους και 1 αρχείο στα Απορρίμματα;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Θέλετε να μετακινήσετε %d φάκελο και 1 αρχείο στα Απορρίμματα;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d νέες ειδοποιήσεις</item>
+        <item quantity="one">%d νέα ειδοποίηση</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d στοιχεία συμπιέστηκαν</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d στοιχείο συμπιέστηκε</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d στοιχεία αντιγράφηκαν σε %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d στοιχείο αντιγράφηκε σε %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Πριν από %d ημέρες</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Πριν από %d ημέρα</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d στοιχεία διαγράφηκαν</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d στοιχείο διαγράφηκε</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Δεν είναι δυνατή η κοινοποίηση των φακέλων. Οι φάκελοι είναι κενοί.</item>
+        <item quantity="one">Δεν είναι δυνατή η κοινοποίηση του φακέλου. Ο φάκελος είναι κενός.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">Έγινε εξαγωγή %d στοιχείων</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Έγινε εξαγωγή %d στοιχείου</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">Προστέθηκαν %d αρχεία στα αγαπημένα.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Προστέθηκε %d αρχείο στα αγαπημένα.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">Αφαιρέθηκαν %d αρχεία από τα αγαπημένα.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Αφαιρέθηκε %d αρχείο από τα αγαπημένα.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">Προστέθηκαν %d φάκελοι στα αγαπημένα.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Προστέθηκε %d φάκελος στα αγαπημένα.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">Αφαιρέθηκαν %d φάκελοι από τα αγαπημένα.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Αφαιρέθηκε %d φάκελος από τα αγαπημένα.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d διακομιστές FTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d διακομιστής FTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d ώρες πριν</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ώρα πριν</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d στοιχεία</item>
+        <item quantity="one">1 στοιχείο</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d στοιχεία</item>
+        <item quantity="one">%d στοιχείο</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">Προστέθηκαν %d στοιχεία στα αγαπημένα.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Προστέθηκε %d στοιχείο στα αγαπημένα.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">Αφαιρέθηκαν %d στοιχεία από τα αγαπημένα.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Αφαιρέθηκε %d στοιχείο από τα αγαπημένα.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d στοιχεία μεταφέρθηκαν σε %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d στοιχείο μεταφέρθηκε σε %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d στοιχεία μεταφέρθηκαν στα Απορρίμματα</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d στοιχείο μεταφέρθηκε στα Απορρίμματα</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">Επιλέχθηκαν %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Επιλέχθηκε %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d διακομιστές SFTP</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d διακομιστής SFTP</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d μονάδες SMB</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d μονάδα SMB</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Πριν από %d εβδομάδες</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Πριν από %d εβδομάδα</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d νέα αρχεία προστέθηκαν πρόσφατα</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d νέο αρχείο προστέθηκε πρόσφατα</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d διαθέσιμες συσκευές</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d διαθέσιμη συσκευή</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d αρχεία σε εκκρεμότητα (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d αρχείο σε εκκρεμότητα (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Θέλετε να διαγράψετε οριστικά %d αρχεία και 1 φάκελο;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Θέλετε να διαγράψετε οριστικά %d αρχείο και 1 φάκελο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Οριστική διαγραφή %d αρχείων;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Οριστική διαγραφή %d αρχείου;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Οριστική διαγραφή %d φακέλων;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Οριστική διαγραφή %d φακέλου;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Θέλετε να διαγράψετε οριστικά 1 αρχείο και %d φακέλους;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Θέλετε να διαγράψετε οριστικά 1 αρχείο και %d φάκελο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Να διαγραφεί οριστικά %d αόρατα αντίγραφα ασφαλείας;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Να διαγραφεί οριστικά %d αόρατο αντίγραφο ασφαλείας;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Να διαγραφούν οριστικά %d μη επεξεργασμένα αντίγραφα ασφαλείας;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Να διαγραφεί οριστικά %d μη επεξεργασμένο αντίγραφο ασφαλείας;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d μη επεξεργασμένα αντίγραφα ασφαλείας (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d μη επεξεργασμένο αντίγραφο ασφαλείας (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d συμπιεσμένα αρχεία (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d συμπιεσμένο αρχείο (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d παλιά στοιχεία λήψης (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d παλιό στοιχείο λήψης (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d παλιά αρχεία πολυμέσων (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d παλιό αρχείο πολυμέσων (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Επανάληψη δοκιμής για συμπίεση %1$d στοιχείων σε %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Επανάληψη δοκιμής για συμπίεση %1$d στοιχείου σε %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Επανάληψη δοκιμής για αντιγραφή %1$d στοιχείων σε %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Επανάληψη δοκιμής για αντιγραφή %1$d στοιχείου σε %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Επανάληψη δοκιμής για διαγραφή %1$d στοιχείων από %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Επανάληψη δοκιμής για διαγραφή %1$d στοιχείου από %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Επανάληψη δοκιμής για μετακίνηση %1$d στοιχείων σε %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Επανάληψη δοκιμής για μετακίνηση %1$d στοιχείου σε %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Η κάρτα SD είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d αρχεία;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Η κάρτα SD είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d αρχείο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Η κάρτα SD είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d φακέλους;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Η κάρτα SD είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d φάκελο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Η κάρτα SD είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d στοιχεία;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Η κάρτα SD είναι πλήρης. Θέλετε να διαγράψετε οριστικά %d στοιχείο;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Εκκαθαρίστε τη μνήμη cache για %d εφαρμογές για να ελευθερώσετε χώρο.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Εκκαθαρίστε τη μνήμη cache για %d εφαρμογή για να ελευθερώσετε χώρο.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Διαγράψτε %d συμπιεσμένα αρχεία που εξαγάγατε και δεν χρειάζεστε πλέον.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Διαγράψτε %d συμπιεσμένο αρχείο που εξαγάγατε και δεν χρειάζεστε πλέον.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Διαγράψτε %d αρχεία εγκατάστασης που έχετε εγκαταστήσει.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Διαγράψτε %d αρχείο εγκατάστασης που έχετε εγκαταστήσει.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Αυτό το αρχείο θα διαγραφεί σε %d ημέρες.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Αυτό το αρχείο θα διαγραφεί σε %d ημέρα.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Αυτός ο φάκελος θα διαγραφεί σε %d ημέρες.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Αυτός ο φάκελος θα διαγραφεί σε %d ημέρα.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d μη κατηγοριοποιημένα αρχεία (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d μη κατηγοριοποιημένο αρχείο (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Θέλετε να καταργήσετε την εγκατάσταση %d εφαρμογών;</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Θέλετε να καταργήσετε την εγκατάσταση %d εφαρμογής;</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d ημέρες έως τη διαγραφή</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ημέρα έως τη διαγραφή</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d εφαρμογές που δεν χρησιμοποιούνται (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d εφαρμογή που δεν χρησιμοποιείται (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/page_header_sticky" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:id="@id/selector_layout" android:background="@drawable/manage_storage_indicator_background" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/type_selector_padding_margin_bottom" android:layout_marginHorizontal="@dimen/type_selector_padding_start_end" android:clipToOutline="true">
+        <ViewStub android:id="@id/selector_stub" android:layout="@layout/type_selector_layout" android:inflatedId="@id/selector" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

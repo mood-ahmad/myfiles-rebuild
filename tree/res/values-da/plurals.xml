@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d appcacher (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d appcache (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Vil du arkivere %d apps?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du arkivere %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Der kan ikke udføres mere end %d filhandlinger samtidigt.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Der kan ikke udføres mere end %d filhandling samtidigt.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Der kan ikke vælges mere end %d elementer.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Der kan ikke vælges mere end %d element.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Du kan ikke tilføje mere end %d filer og mapper som favoritter.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Du kan ikke tilføje mere end %d fil eller mappe som favorit.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">%d filer kan ikke flyttes til papirkurven</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fil kan ikke flyttes til papirkurven</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Kan ikke flytte %d mapper til papirkurven</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kan ikke flytte %d mappe til papirkurven</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Kan ikke flytte %d elementer til papirkurven</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Kan ikke flytte %d element til papirkurven</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d lydfiler</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d lydfil</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d komprimerede filer</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d komprimeret fil</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d dokumenter</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dokument</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d billeder</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d billede</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d installationsfiler</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d installationsfil</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d videoer</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d video</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Vil du rydde cache for %d apps?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du rydde cache for %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d af de valgte filer vil blive slettet, fordi de er i skyen eller på en USB-lagerenhed.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d af de valgte filer vil blive slettet, fordi de er i skyen eller på en USB-lagerenhed.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d af de valgte mapper vil blive slettet, fordi de er i skyen eller på en USB-lagerenhed.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d af de valgte mapper vil blive slettet, fordi de er i skyen eller på en USB-lagerenhed.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d af de valgte elementer vil blive slettet, fordi de er i skyen eller på en USB-lagerenhed.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d af de valgte elementer vil blive slettet, fordi de er i skyen eller på en USB-lagerenhed.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Vil du slette %d elementer?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du slette %d element?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d duplikerede filer (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d duplikeret fil (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="exo_controls_fastforward_by_amount_description">
+        <item quantity="other">Spol %d sekunder frem</item>
+        <item quantity="one">Spol %d sekund frem</item>
+    </plurals>
+    <plurals name="exo_controls_rewind_by_amount_description">
+        <item quantity="other">Spol %d sekunder tilbage</item>
+        <item quantity="one">Spol %d sekund tilbage</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d elementer flyttes til papirkurven i Google Drev. Elementer i papirkurven slettes efter 30 dage.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element flyttes til papirkurven i Google Drev. Elementer i papirkurven slettes efter 30 dage.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Dit interne lager er fyldt op. Vil du slette %d filer permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit interne lager er fyldt op. Vil du slette %d fil permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Dit interne lager er fyldt op. Vil du slette %d mapper permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit interne lager er fyldt op. Vil du slette %d mappe permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Dit interne lager er fyldt op. Vil du slette %d elementer permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit interne lager er fyldt op. Vil du slette %d element permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Dit interne lager og SD-kortet er fyldt op. Vil du slette %d filer permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit interne lager og SD-kortet er fyldt op. Vil du slette %d fil permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Dit interne lager og SD-kortet er fyldt op. Vil du slette %d mapper permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit interne lager og SD-kortet er fyldt op. Vil du slette %d mappe permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Dit interne lager og SD-kortet er fyldt op. Vil du slette %d elementer permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit interne lager og SD-kortet er fyldt op. Vil du slette %d element permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d store filer (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d stor fil (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d apps (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d app (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d lydfiler (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d lydfil (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d elementer (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d komprimerede filer (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d komprimeret fil (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d dokumenter (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d dokument (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d billeder (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d billede (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d installationsfiler (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d installationsfil (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d videoer (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d video (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Det er ikke muligt at åbne mere end %d appvinduer.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Det er ikke muligt at åbne mere end %d appvindue.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Vil du flytte 1 mappe og %d filer til papirkurven?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du flytte 1 mappe og %d fil til papirkurven?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Vil du flytte %d filer til papirkurven?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du flytte %d fil til papirkurven?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Vil du flytte %d mapper til papirkurven?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du flytte %d mappe til papirkurven?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Vil du flytte %d mapper og 1 fil til papirkurven?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du flytte %d mappe og 1 fil til papirkurven?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="other">%d nye notifikationer</item>
+        <item quantity="one">%d ny notifikation</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d elementer blev komprimeret</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element blev komprimeret</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d elementer blev kopieret til %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element blev kopieret til %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">%d dage siden</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dag siden</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d elementer blev slettet</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element blev slettet</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Kan ikke dele mapper. Mapperne er tomme.</item>
+        <item quantity="one">Kan ikke dele mappe. Mappen er tom.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d elementer blev pakket ud</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element blev pakket ud</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d filer er tilføjet som favoritter.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fil er blevet tilføjet som favorit.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d filer er fjernet fra favoritter.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d fil er fjernet fra favoritter.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d mapper er tilføjet som favoritter.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mappe er tilføjet som favorit.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d mapper er fjernet fra favoritter.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mappe er fjernet fra favoritter.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP-servere</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP-server</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">%d timer siden</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d time siden</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d elementer</item>
+        <item quantity="one">1 element</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d elementer</item>
+        <item quantity="one">%d element</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d elementer er tilføjet som favoritter.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element er tilføjet som favorit.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d elementer er fjernet fra favoritter.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element er fjernet fra favoritter.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d elementer blev flyttet til %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d element blev flyttet til %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d elementer blev flyttet til Papirkurv</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d element blev flyttet til Papirkurv</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">%d valgte</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d valgt</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP-servere</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP-server</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB-drev</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB-drev</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">%d uger siden</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d uge siden</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d nye filer blev tilføjet for nylig</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d ny fil blev tilføjet for nylig</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d tilgængelige enheder</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tilgængelig enhed</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d afventende filer (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d afventende fil (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Vil du slette %d filer og 1 mappe permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du slette %d fil og 1 mappe permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Vil du slette %d filer permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du slette %d fil permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Vil du slette %d mapper permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du slette %d mappe permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Vil du slette 1 fil og %d mapper permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du slette 1 fil og %d mappe permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Vil du slette %d usynlige sikkerhedskopier permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du slette %d usynlig sikkerhedskopi permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Vil du slette %d præredigerede sikkerhedskopier permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du slette %d præredigeret sikkerhedskopi permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d præredigerede sikkerhedskopier (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d præredigeret sikkerhedskopi (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d komprimerede filer (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d komprimeret fil (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d gamle downloads (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d gammelt download (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d gamle mediefiler (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d gammel mediefil (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Prøv at komprimere %1$d elementer i %2$s igen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prøv at komprimere %1$d element i %2$s igen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Prøv at kopiere %1$d elementer til %2$s igen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prøv at kopiere %1$d element til %2$s igen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Prøv at slette %1$d elementer i %2$s igen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prøv at slette %1$d element i %2$s igen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Prøv at flytte %1$d elementer til %2$s igen</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Prøv at flytte %1$d element til %2$s igen</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">Dit SD-kort er fyldt op. Vil du slette %d filer permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit SD-kort er fyldt op. Vil du slette %d fil permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">Dit SD-kort er fyldt op. Vil du slette %d mapper permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit SD-kort er fyldt op. Vil du slette %d mappe permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">Dit SD-kort er fyldt op. Vil du slette %d elementer permanent?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Dit SD-kort er fyldt op. Vil du slette %d element permanent?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Ryd cache for %d apps for at frigøre plads.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ryd cache for %d app for at frigøre plads.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Slet %d komprimerede filer, du har pakket ud og ikke længere har brug for.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Slet %d komprimeret fil, du har pakket ud og ikke længere har brug for.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Slet %d installationsfiler, du har installeret.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Slet %d installationsfil, du har installeret.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Denne fil vil blive slettet om %d dage.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Denne fil vil blive slettet om %d dag.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Denne mappe vil blive slettet om %d dage.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Denne mappe vil blive slettet om %d dag.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d ukategoriserede filer (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ukategoriseret fil (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Vil du afinstallere %d apps?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Vil du afinstallere %d app?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d dage indtil sletning</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dag indtil sletning</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d ubrugte apps (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ubrugt app (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

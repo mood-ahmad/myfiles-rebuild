@@ -1,0 +1,727 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="app_cache_title">
+        <item quantity="other">%1$d skyndiminni forrita (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skyndiminni forrita (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="archive_apps">
+        <item quantity="other">Viltu setja %d forrit í geymslu?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu setja %d forrit í geymslu?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_run_file_operation">
+        <item quantity="other">Ekki er hægt að framkvæma fleiri en %d skráaraðgerðir í einu.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ekki er hægt að framkvæma fleiri en %d skráaraðgerð í einu.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="can_not_select_more_than_items">
+        <item quantity="other">Ekki er hægt að velja fleiri en %d atriði.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ekki er hægt að velja fleiri en %d atriði.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_added_to_favorite_more_than_n_files_or_folders">
+        <item quantity="other">Ekki er hægt að setja meira en %d skrár eða möppur í uppáhald.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ekki er hægt að setja meira en %d skrá eða möppu í uppáhald.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_files_to_the_trash">
+        <item quantity="other">Ekki er hægt að færa %d skrár í ruslið</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ekki er hægt að færa %d skrá í ruslið</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_folders_to_the_trash">
+        <item quantity="other">Ekki er hægt að færa %d möppur í ruslið</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ekki er hægt að færa %d möppu í ruslið</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cannot_move_n_items_to_the_trash">
+        <item quantity="other">Ekki er hægt að færa %d atriði í ruslið</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ekki er hægt að færa %d atriði í ruslið</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_audio_files">
+        <item quantity="other">%d hljóðskrár</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d hljóðskrá</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_compressed_files">
+        <item quantity="other">%d þjappaðar skrár</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d þjöppuð skrá</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_documents">
+        <item quantity="other">%d skjöl</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skjal</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_images">
+        <item quantity="other">%d myndir</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mynd</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_installation_files">
+        <item quantity="other">%d uppsetningarskrár</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d uppsetningarskrá</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="category_search_n_videos">
+        <item quantity="other">%d myndskeið</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d myndskeið</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="clear_apps_cache">
+        <item quantity="other">Viltu hreinsa skyndiminni fyrir %d forrit?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu hreinsa skyndiminni fyrir %d forrit?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_file_will_be_deleted">
+        <item quantity="other">%d af völdu skránum verður eytt vegna þess að þær eru í skýinu eða USB-geymslutæki.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d af völdu skránum verður eytt vegna þess að hún er í skýinu eða USB-geymslutæki.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_folder_will_be_deleted">
+        <item quantity="other">%d af völdu möppunum verður eytt vegna þess að þær eru í skýinu eða USB-geymslutæki.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d af völdu möppunum verður eytt vegna þess að hún er í skýinu eða USB-geymslutæki.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="cloud_usb_item_will_be_deleted">
+        <item quantity="other">%d af völdu atriðunum verður eytt vegna þess að þau eru í skýinu eða USB-geymslutæki.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d af völdu atriðunum verður eytt vegna þess að það er í skýinu eða USB-geymslutæki.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="delete_items">
+        <item quantity="other">Viltu eyða %d atriðum?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu eyða %d atriði?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="duplicate_files_title">
+        <item quantity="other">%1$d tvíteknar skrár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d tvítekin skrá (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="google_drive_delete_sub_text">
+        <item quantity="other">%d atriði verða færð í ruslið á Google Drive. Atriðum í ruslinu er eytt eftir 30 daga.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d atriði verður fært í ruslið á Google Drive. Atriðum í ruslinu er eytt eftir 30 daga.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_file">
+        <item quantity="other">Innri geymslan þín er full. Viltu eyða %d skrám varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Innri geymslan þín er full. Viltu eyða %d skrá varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_folder">
+        <item quantity="other">Innri geymslan þín er full. Viltu eyða %d möppum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Innri geymslan þín er full. Viltu eyða %d möppu varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_full_item">
+        <item quantity="other">Innri geymslan þín er full. Viltu eyða %d atriðum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Innri geymslan þín er full. Viltu eyða %d atriði varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_file">
+        <item quantity="other">Innri geymslan þín og SD-kort eru full. Viltu eyða %d skrám varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Innri geymslan þín og SD-kort eru full. Viltu eyða %d skrá varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_folder">
+        <item quantity="other">Innri geymslan þín og SD-kort eru full. Viltu eyða %d möppum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Innri geymslan þín og SD-kort eru full. Viltu eyða %d möppu varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="internal_storage_sd_card_full_item">
+        <item quantity="other">Innri geymslan þín og SD-kort eru full. Viltu eyða %d atriðum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Innri geymslan þín og SD-kort eru full. Viltu eyða %d atriði varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="large_files_title">
+        <item quantity="other">%1$d stórar skrár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d stór skrá (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_app_data_title">
+        <item quantity="other">%1$d forrit (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d forrit (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_audio_title">
+        <item quantity="other">%1$d hljóðskrár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d hljóðskrá (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_category_app_bar_sub_title">
+        <item quantity="other">%1$d atriði (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d atriði (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_compressed_file_title">
+        <item quantity="other">%1$d þjappaðar skrár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d þjöppuð skrá (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_documents_title">
+        <item quantity="other">%1$d skjöl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skjal (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_image_title">
+        <item quantity="other">%1$d myndir (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d mynd (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_installation_title">
+        <item quantity="other">%1$d uppsetningarskrár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d uppsetningarskrá (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="manage_storage_video_title">
+        <item quantity="other">%1$d myndskeið (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d myndskeið (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="max_app_window_toast">
+        <item quantity="other">Ekki er hægt að opna fleiri en %d forritaglugga.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Ekki er hægt að opna fleiri en %d forritaglugga.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_1_folder_and_n_files">
+        <item quantity="other">Viltu færa 1 möppu og %d skrár í ruslið?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu færa 1 möppu og %d skrá í ruslið?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_file">
+        <item quantity="other">Viltu færa %d skrár í ruslið?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu færa %d skrá í ruslið?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_folder">
+        <item quantity="other">Viltu færa %d möppur í ruslið?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu færa %d möppu í ruslið?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="move_to_trash_n_folders_and_1_file">
+        <item quantity="other">Viltu færa %d möppur og 1 skrá í ruslið?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu færa %d möppu og 1 skrá í ruslið?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_compressed_item">
+        <item quantity="other">%d atriði þjöppuð</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d atriði þjappað</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_copy_item">
+        <item quantity="other">%1$d atriði afrituð í %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d atriði afritað í %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_days_ago">
+        <item quantity="other">Fyrir %d dögum</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fyrir %d degi</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_deleted_item">
+        <item quantity="other">%d atriðum eytt</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d atriði eytt</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_empty_folder_cannot_share">
+        <item quantity="other">Ekki er hægt að deila möppum vegna þess að þær eru tómar.</item>
+        <item quantity="one">Ekki er hægt að deila möppu vegna þess að hún er tóm.</item>
+    </plurals>
+    <plurals name="n_extracted_item">
+        <item quantity="other">%d atriði afþjöppuð</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d atriði afþjappað</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_added_to_favorites">
+        <item quantity="other">%d skrám bætt við uppáhald.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skrá bætt við uppáhald.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_files_removed_from_favorites">
+        <item quantity="other">%d skrár fjarlægðar úr uppáhaldi.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d skrá fjarlægð úr uppáhaldi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_added_to_favorites">
+        <item quantity="other">%d möppum bætt við uppáhald.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d möppu bætt við uppáhald.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_folders_removed_from_favorites">
+        <item quantity="other">%d möppur fjarlægðar úr uppáhaldi.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d mappa fjarlægð úr uppáhaldi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_ftp">
+        <item quantity="other">%d FTP-netþjónar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d FTP-netþjónn</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_hour_ago">
+        <item quantity="other">Fyrir %d klst.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fyrir %d klst.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_item_selected">
+        <item quantity="other">%d hlutir</item>
+        <item quantity="one">1 hlutur</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d hlutir</item>
+        <item quantity="one">%d atriði</item>
+    </plurals>
+    <plurals name="n_items_added_to_favorites">
+        <item quantity="other">%d atriðum bætt við uppáhald.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d atriði bætt við uppáhald.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_items_removed_from_favorites">
+        <item quantity="other">%d atriði fjarlægð úr uppáhaldi.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d atriði fjarlægt úr uppáhaldi.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_item">
+        <item quantity="other">%1$d atriði færð í %2$s</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d atriði fært í %2$s</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_move_to_trash_item">
+        <item quantity="other">%d atriði færð í ruslið</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d atriði fært í ruslið</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_selected">
+        <item quantity="other">Valið: %d</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Valið: %d</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_sftp">
+        <item quantity="other">%d SFTP-netþjónar</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SFTP-netþjónn</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_smb">
+        <item quantity="other">%d SMB-drif</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d SMB-drif</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="n_weeks_ago">
+        <item quantity="other">Fyrir %d vikum</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fyrir %d viku</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="new_file_added_recently">
+        <item quantity="other">%d nýjum skrám bætt við nýlega</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d nýrri skrá bætt við nýlega</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="number_of_connectable_devices">
+        <item quantity="other">%d tæki tiltæk</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d tæki tiltækt</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pending_file_header">
+        <item quantity="other">%1$d skrár í bið (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d skrá í bið (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_1_folder_and_n_files">
+        <item quantity="other">Viltu eyða %d skrám og 1 möppu varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu eyða %d skrá og 1 möppu varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_file">
+        <item quantity="other">Viltu eyða %d skrám varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu eyða %d skrá varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_folder">
+        <item quantity="other">Viltu eyða %d möppum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu eyða %d möppu varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_n_folders_and_1_file">
+        <item quantity="other">Viltu eyða 1 skrá og %d möppum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu eyða 1 skrá og %d möppu varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_file">
+        <item quantity="other">Viltu eyða %d ósýnilegum öryggisafritum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu eyða %d ósýnilegu öryggisafriti varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="permanently_delete_original_pre_edit_file">
+        <item quantity="other">Viltu eyða %d óunnum öryggisafritum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Viltu eyða %d óunnu öryggisafriti varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="pre_edit_backups_header">
+        <item quantity="other">%1$d óunnin öryggisafrit (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d óunnið öryggisafrit (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_compressed_type_header">
+        <item quantity="other">%1$d þjappaðar skrár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d þjöppuð skrá (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_download_type_header">
+        <item quantity="other">%1$d gömul niðurhöl (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d gamalt niðurhal (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="recommend_delete_media_type_header">
+        <item quantity="other">%1$d gamlar efnisskrár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d gömul efnisskrá (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_compress_title">
+        <item quantity="other">Reyna aftur að þjappa %1$d atriðum í „%2$s“</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Reyna aftur að þjappa %1$d atriði í „%2$s“</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_copy_title">
+        <item quantity="other">Reyna aftur að afrita %1$d atriði yfir í „%2$s“</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Reyna aftur að afrita %1$d atriði yfir í „%2$s“</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_delete_title">
+        <item quantity="other">Reyna aftur að eyða %1$d atriðum í „%2$s“</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Reyna aftur að eyða %1$d atriði í „%2$s“</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="retry_card_move_title">
+        <item quantity="other">Reyna aftur að færa %1$d atriði yfir í „%2$s“</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Reyna aftur að færa %1$d atriði yfir í „%2$s“</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_file">
+        <item quantity="other">SD-kortið þitt er fullt. Viltu eyða %d skrám varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD-kortið þitt er fullt. Viltu eyða %d skrá varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_folder">
+        <item quantity="other">SD-kortið þitt er fullt. Viltu eyða %d möppum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD-kortið þitt er fullt. Viltu eyða %d möppu varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="sd_card_full_item">
+        <item quantity="other">SD-kortið þitt er fullt. Viltu eyða %d atriðum varanlega?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">SD-kortið þitt er fullt. Viltu eyða %d atriði varanlega?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_app_caches">
+        <item quantity="other">Hreinsaðu skyndiminni fyrir %d forrit til að losa pláss.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Hreinsaðu skyndiminni fyrir %d forrit til að losa pláss.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_compressed_file">
+        <item quantity="other">Eyddu %d þjöppuðum skrám sem búið er að afþjappa og ekki er þörf á lengur.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eyddu %d þjappaðri skrá sem búið er að afþjappa og ekki er þörf á lengur.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="suggestion_installation_file">
+        <item quantity="other">Eyða %d uppsetningarskrám sem búið er að setja upp.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Eyddu %d uppsetningarskrá sem búið er að setja upp.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_file_info">
+        <item quantity="other">Þessum skrám verður eytt eftir %d daga.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Þessari skrá verður eytt eftir %d dag.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="trash_detail_delete_folder_info">
+        <item quantity="other">Þessum möppum verður eytt eftir %d daga.</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Þessari möppu verður eytt eftir %d dag.</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uncategorized_file_header">
+        <item quantity="other">%1$d óflokkaðar skrár (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d óflokkuð skrá (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="uninstall_apps">
+        <item quantity="other">Fjarlægja %d forrit?</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">Fjarlægja %d forrit?</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="until_deletion">
+        <item quantity="other">%d dagar fram að eyðingu</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%d dagur fram að eyðingu</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+    <plurals name="unused_apps_title">
+        <item quantity="other">%1$d ónotuð forrit (%2$s)</item>
+        <item quantity="zero">N/A</item>
+        <item quantity="one">%1$d ónotað forrit (%2$s)</item>
+        <item quantity="two">N/A</item>
+        <item quantity="few">N/A</item>
+        <item quantity="many">N/A</item>
+    </plurals>
+</resources>

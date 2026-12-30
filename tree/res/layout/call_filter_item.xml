@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView android:textSize="@dimen/call_filter_item_text_size" android:textColor="@color/search_filter_item_text_color" android:id="@id/main_text" android:background="@drawable/download_history_file_type_bg" android:paddingTop="@dimen/call_filter_item_padding_vertical" android:paddingBottom="@dimen/call_filter_item_padding_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="@dimen/call_filter_item_min_height" android:singleLine="true" android:paddingStart="@dimen/call_filter_item_padding_horizontal" android:paddingEnd="@dimen/call_filter_item_padding_horizontal" style="@style/RegularSec400"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

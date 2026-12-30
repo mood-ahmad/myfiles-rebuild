@@ -1,0 +1,761 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="37" android:compileSdkVersionCodename="17" package="com.sec.android.app.myfiles" platformBuildVersionCode="37" platformBuildVersionName="17">
+    <permission android:name="com.sec.android.app.myfiles.permission.WRITE" android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.sec.android.app.myfiles.permission.READ" android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.sec.android.app.myfiles.permission.MOVE_TO_KNOX_BY_DND" android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.sec.android.app.myfiles.permission.MANAGE_TRASH" android:protectionLevel="signatureOrSystem"/>
+    <permission android:name="com.sec.android.app.myfiles.permission.MANAGE_APP_DATA" android:protectionLevel="signatureOrSystem"/>
+    <uses-permission android:name="com.sec.android.app.myfiles.permission.MANAGE_TRASH"/>
+    <uses-permission android:name="com.sec.android.app.myfiles.permission.READ"/>
+    <uses-permission android:name="com.sec.android.app.myfiles.permission.MANAGE_APP_DATA"/>
+    <uses-permission android:name="com.samsung.android.app.networkstoragemanager.permission.START_NSM_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.providers.media.READ"/>
+    <uses-permission android:name="com.samsung.android.providers.media.WRITE"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS"/>
+    <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+    <uses-permission android:name="com.sec.android.app.myfiles.permission.MOVE_TO_KNOX_BY_DND"/>
+    <uses-permission android:name="com.sec.permission.ACCESSBILITY_SHARING"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_MEDIA_STORAGE"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.ACCESS_ALL_DOWNLOADS"/>
+    <uses-permission android:name="android.permission.MANAGE_USERS"/>
+    <uses-permission android:name="com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="com.samsung.android.app.simplesharing.READ_CONTENTS"/>
+    <uses-permission android:name="com.samsung.android.app.simplesharing.WRITE_CONTENTS"/>
+    <uses-permission android:name="android.permission.GET_ACCOUNTS_PRIVILEGED"/>
+    <uses-permission android:name="com.sec.spp.permission.TOKEN_2381fdf4dc3fcec874742ba95463edde982381fb681bec4bf6ab25a79a20914a63e80b55cced80a873e05b8c5fc6d610e329565a46de3b7af760ab3cf274ea8bbc6cc06f0c579b2ea489a79eb6665372cbb3946f8b8e15f34b56ddd6a1a45585e1b2457f5e4d9cde6365208279419977c30277e844533fddcab4d82ac401beba"/>
+    <uses-permission android:name="com.sec.android.app.samsungapps.accesspermission.UPDATE_EXISTS"/>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT"/>
+    <uses-permission android:name="com.android.launcher.permission.UNINSTALL_SHORTCUT"/>
+    <uses-permission android:name="com.sec.android.diagmonagent.permission.DIAGMON"/>
+    <uses-permission android:name="com.sec.android.diagmonagent.permission.PROVIDER"/>
+    <uses-permission android:name="com.sec.knox.bridge.permission.FILE_OPERATION_HANDLER"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <uses-permission android:name="com.samsung.android.settings.permission.ACCESS_EPISODE"/>
+    <uses-permission android:name="com.sec.android.permission.SAMSUNG_FLOW_RECEIVER_PERMISSION"/>
+    <uses-permission android:name="dexonpc.app.action.permission.KMS_FILETRANSFER_DRAG_FILEINFO"/>
+    <uses-permission android:name="com.samsung.android.permission.MULTI_CONTROL_RECEIVER_PERMISSION"/>
+    <uses-permission android:name="com.samsung.android.app.networkstoragemanager.ACCESS_NETWORK_STORAGE_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.rubin.app.ui.permission.LAUNCH_RUBIN_SETTING"/>
+    <uses-permission android:name="com.samsung.android.rubin.context.permission.READ_CONTEXT_MANAGER"/>
+    <uses-permission android:name="com.samsung.android.rubin.persona.permission.READ_PERSONA_MANAGER"/>
+    <uses-permission android:name="com.samsung.android.rubin.debugmode.ACCESS_DEBUG_MODE"/>
+    <uses-feature android:name="com.samsung.feature.samsung_experience_mobile"/>
+    <uses-permission android:name="android.permission.DELETE_PACKAGES"/>
+    <uses-permission android:name="android.permission.DELETE_CACHE_FILES"/>
+    <uses-permission android:name="android.permission.INTERNAL_DELETE_CACHE_FILES"/>
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+    <uses-permission android:name="com.sec.android.gallery3d.provider2.READ"/>
+    <uses-permission android:name="com.samsung.contacts.permission.TRASH_BIN"/>
+    <uses-permission android:name="com.samsung.android.messaging.permission.READ_MESSAGE"/>
+    <uses-permission android:name="com.sec.android.app.voicenote.Controller"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.search.permission.WRITE"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.search.permission.READ"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.search.permission.UPDATE_INDEX"/>
+    <uses-permission android:name="com.samsung.android.smartsuggestions.search.permission.WRITE"/>
+    <uses-permission android:name="com.samsung.android.smartsuggestions.search.permission.READ"/>
+    <uses-permission android:name="com.samsung.android.smartsuggestions.search.permission.UPDATE_INDEX"/>
+    <uses-permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+    <uses-permission android:name="android.permission.MOUNT_FORMAT_FILESYSTEMS"/>
+    <uses-permission android:name="com.samsung.knox.securefolder.REMOTE_CONTENT_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.launcher.permission.READ_SETTINGS"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="com.samsung.android.sharelive.permission.SHARE_LIVE_UPDATE"/>
+    <uses-permission android:name="com.samsung.android.sharelive.permission.READ_EXTERNAL_SETTINGS_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.permission.SEM_MEDIA_CONTENTS"/>
+    <uses-permission android:name="com.wssnps.permission.COM_WSSNPS"/>
+    <uses-permission android:name="com.samsung.android.settings.analyzestorage.permission"/>
+    <uses-permission android:maxSdkVersion="34" android:name="android.permission.CONTROL_KEYGUARD"/>
+    <uses-permission android:name="com.samsung.android.permission.ACCESS_MAINTENANCE_MODE"/>
+    <uses-permission android:name="com.samsung.android.app.tips.permission.USE_INTENT_SERVICE"/>
+    <uses-permission android:name="android.permission.UPDATE_DEVICE_STATS"/>
+    <uses-permission android:name="com.sec.android.app.voicenote.data.VNAIProvider.READ_PERMISSION"/>
+    <uses-permission android:name="com.samsung.android.callassistant.permission.READ_CALL_RECORDING_PROVIDER"/>
+    <uses-permission android:name="android.permission.READ_CONTACTS"/>
+    <uses-permission android:name="com.samsung.android.providers.media.FILES"/>
+    <uses-permission android:name="com.samsung.android.app.deepsky.permission.ACCESS_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.permission.HW_RESOURCE_SHARE"/>
+    <uses-permission android:name="com.samsung.android.permission.READ_SCPM"/>
+    <uses-permission android:name="com.samsung.android.provider.indexing.permission.ACCESS_PROVIDER"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="com.samsung.android.ssco.models.permission.READ"/>
+    <uses-permission android:name="com.samsung.android.ssco.models.permission.WRITE"/>
+    <uses-permission android:name="com.samsung.android.scs.permission.SUPPORTED_FEATURE_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.suggestion.permission.SUGGESTION_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.image.permission.BIND_IMAGE_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.image.permission.IMAGE_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.text.permission.TEXT_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.asr.permission.BIND_SPEECH_RECOGNITION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.asr.permission.SPEECH_RECOGNITION_SERVICE_CONFIG_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.asr.permission.SYSTEM_BIND_SPEECH_RECOGNITION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.scs.ai.asr.permission.SYSTEM_SPEECH_RECOGNITION_SERVICE_CONFIG_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.SUPPORTED_FEATURE_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.ai.asr.permission.BIND_SPEECH_RECOGNITION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.ai.asr.permission.SPEECH_RECOGNITION_SERVICE_CONFIG_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.ai.asr.permission.SYSTEM_BIND_SPEECH_RECOGNITION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.ai.asr.permission.SYSTEM_SPEECH_RECOGNITION_SERVICE_CONFIG_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_TONECONVERT_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_TONECONVERT_SERVICE_FOR_EXTERNAL"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_TRANSLATION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_SUMMARIZATION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_SUMMARIZATION_SERVICE_FOR_EXTERNAL"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_CORRECTION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_CORRECTION_SERVICE_FOR_EXTERNAL"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_SUGGESTION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_SUGGESTION_SERVICE_FOR_EXTERNAL"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_SMART_COVER_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_SMART_REPLY_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_SMART_REPLY_SERVICE_FOR_EXTERNAL"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_EMOJI_AUGMENTATION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_NOTES_ORGANIZATION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_SMART_CAPTURE_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_CLASSIFICATION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_EXTRACTION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_WRITING_COMPOSER_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_WRITING_COMPOSER_SERVICE_FOR_EXTERNAL"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_FORMAT_CONVERSION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_CONFIGURATION_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_GENERIC_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.permission.BIND_USAGE_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.aitranslator.permission.BIND_TRANSLATION"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.aitranslator.permission.BIND_TRANSLATION_FOR_EXTERNAL"/>
+    <uses-permission android:name="com.samsung.android.aicore.permission.BIND_WALLPAPER_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.aicore.permission.BIND_ON_DEVICE_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.aicore.permission.BIND_DOWNLOAD_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.aicore.permission.SUPPORTED_FEATURE_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.visual.cloudcore.permission.BIND_PORTRAIT_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.visual.cloudcore.permission.SUPPORTED_FEATURE_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.visual.cloudcore.permission.BIND_IMAGE_EDITOR_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.visual.cloudcore.permission.BIND_DOWNLOAD_SERVICE"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.common.permission.SYSTEM_CONFIG_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.common.permission.CONFIG_PROVIDER"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.ai.tts.permission.BIND_TEXT_TO_SPEECH"/>
+    <uses-permission android:name="com.samsung.android.intellivoiceservice.ai.tts.permission.BIND_TEXT_TO_SPEECH_FOR_EXTERNAL"/>
+    <queries>
+        <package android:name="com.samsung.android.intellivoiceservice"/>
+        <intent>
+            <action android:name="com.samsung.android.scs.asr.action.SEARCH_LANGPACK"/>
+        </intent>
+        <intent>
+            <action android:name="com.samsung.android.utils.asset.action.REMOTE_ASSETS_INFO"/>
+        </intent>
+        <package android:name="com.azure.authenticator"/>
+        <package android:name="com.microsoft.identity.testuserapp"/>
+        <package android:name="com.microsoft.windowsintune.companyportal"/>
+        <package android:name="com.microsoft.mockauthapp"/>
+        <package android:name="com.microsoft.mockcp"/>
+        <package android:name="com.microsoft.mockltw"/>
+        <package android:name="com.microsoft.appmanager"/>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService"/>
+        </intent>
+        <provider android:authorities="com.samsung.android.sdk.ocr.resourcemanager" android:exported="false"/>
+        <package android:name="com.samsung.android.spay"/>
+    </queries>
+    <permission android:name="com.sec.android.app.myfiles.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.sec.android.app.myfiles.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <uses-permission android:name="android.permission.REORDER_TASKS"/>
+    <uses-permission android:name="com.samsung.android.sdk.ocr.permission.PROVIDE_OCR_RESOURCE"/>
+    <uses-permission android:name="com.samsung.android.spay.permission.READ_SPAY_SHARE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="com.samsung.android.app.interpreter.permission.READ_TRANSLATION_SETTINGS"/>
+    <uses-permission android:name="com.samsung.android.settings.permission.MANAGE_LANGUAGE_PACK"/>
+    <uses-permission android:name="com.samsung.aimodelprovider.objectremovalmodels.AIProvider.READ"/>
+    <uses-permission android:name="android.permission.NFC"/>
+    <uses-feature android:name="android.hardware.usb.host" android:required="false"/>
+    <uses-feature android:name="android.hardware.nfc" android:required="false"/>
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/backup_rules" android:extractNativeLibs="false" android:label="@string/app_name" android:largeHeap="true" android:name="com.sec.android.app.myfiles.external.MyFilesApplication" android:networkSecurityConfig="@xml/network_security_config" android:requestRawExternalStorageAccess="true" android:supportsRtl="true" android:theme="@style/MyFiles.Default">
+        <meta-data android:name="runtime.manifest.overlay" android:resource="@xml/runtime_manifest_overlay"/>
+        <meta-data android:name="SamsungBasicInteraction" android:value="SEP10"/>
+        <meta-data android:name="com.samsung.android.bixby.capsuleId" android:value="viv.myFilesApp"/>
+        <meta-data android:name="com.samsung.android.sdk.bixby2.companionApp" android:value="true"/>
+        <meta-data android:name="com.samsung.android.support.executable" android:resource="@xml/executable"/>
+        <meta-data android:name="com.samsung.android.dex.multiinstance.enable" android:value="true"/>
+        <meta-data android:name="android.content.APP_RESTRICTIONS" android:resource="@xml/app_restrictions"/>
+        <meta-data android:name="theming-meta" android:value="meta_017_my_files"/>
+        <meta-data android:name="theming-meta-define1" android:resource="@xml/meta_017_my_files"/>
+        <meta-data android:name="com.samsung.android.resolver.ranking_priority" android:value="900"/>
+        <meta-data android:name="com.samsung.android.notification.logging" android:value="runestone"/>
+        <meta-data android:name="com.samsung.android.multiwindow.support.pair.shortcut" android:value="true"/>
+        <meta-data android:name="com.samsung.android.rubin.runestone_enabled" android:value="true"/>
+        <meta-data android:name="com.sec.android.app.myfiles.support_uri_list_share" android:value="true"/>
+        <meta-data android:name="oneUiVersion" android:value="80000|80500|90000|90500"/>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="true" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.MainActivity" android:taskAffinity="" android:theme="@style/MyFiles.Default" android:windowSoftInputMode="adjustResize">
+            <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
+            <meta-data android:name="com.samsung.android.multiwindow.activity.alias.targetactivity" android:value="com.sec.android.app.myfiles.ui.MultiInstanceLaunchActivity"/>
+            <meta-data android:name="com.samsung.android.startingwindow.LAYOUT_RESID_FOR_MASS" android:resource="@layout/splash_layout"/>
+            <meta-data android:name="com.sec.android.app.launcher.icon_theme" android:value="themeColor"/>
+            <meta-data android:name="com.samsung.keyguard.SHOW_WHEN_LOCKED_SHORTCUT" android:value="true"/>
+            <meta-data android:name="com.samsung.keyguard.shortcut.icon" android:resource="@drawable/my_files_flat_icon"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_DOWNLOADS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="samsung.myfiles.intent.action.EXECUTABLE_RECENT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.ENTER_ONEDRIVE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.VIEW_CATEGORY"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:host="*"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="application/open_cloud_shortcut"/>
+                <data android:mimeType="application/zip"/>
+                <data android:mimeType="application/rar"/>
+                <data android:mimeType="application/x-rar-compressed"/>
+                <data android:mimeType="application/x-7z-compressed"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.FINDER_SEARCH_IN_APP"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.FINDER_RESULT_VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:host="*"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="application/octet-stream"/>
+                <data android:mimeType="application/vnd.android.package-archive"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="orientation|screenLayout|screenSize" android:exported="true" android:name="com.sec.android.app.myfiles.ui.MultiInstanceLaunchActivity" android:taskAffinity="" android:theme="@style/MyFiles.NoDisplay">
+            <intent-filter>
+                <action android:name="samsung.myfiles.intent.action.LAUNCH_MY_FILES"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.OPEN_OPERATION_DESTINATION"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.activity.MainActivity1" android:taskAffinity="" android:theme="@style/MyFiles.Default">
+            <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
+            <meta-data android:name="com.sec.android.app.launcher.icon_theme" android:value="themeColor"/>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.activity.MainActivity2" android:taskAffinity="" android:theme="@style/MyFiles.Default">
+            <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
+            <meta-data android:name="com.sec.android.app.launcher.icon_theme" android:value="themeColor"/>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.activity.MainActivity3" android:taskAffinity="" android:theme="@style/MyFiles.Default">
+            <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
+            <meta-data android:name="com.sec.android.app.launcher.icon_theme" android:value="themeColor"/>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.activity.MainActivity4" android:taskAffinity="" android:theme="@style/MyFiles.Default">
+            <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
+            <meta-data android:name="com.sec.android.app.launcher.icon_theme" android:value="themeColor"/>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="orientation|screenLayout|screenSize" android:exported="true" android:name="com.sec.android.app.myfiles.ui.SettingsActivity" android:theme="@style/MyFiles.Settings">
+            <intent-filter>
+                <action android:name="com.sec.android.intent.action.SEC_APPLICATION_SETTINGS"/>
+                <category android:name="com.sec.android.intent.category.SEC_APPLICATION_SETTINGS"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.SIGN_OUT_ONEDRIVE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="false" android:name="com.sec.android.app.myfiles.ui.settings.SubSettingsActivity" android:theme="@style/MyFiles.Settings">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.setting.ACTION_SHOW_SUB_SETTINGS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="false" android:name="com.sec.android.app.myfiles.ui.settings.AllowMobileDataActivity" android:theme="@style/MyFiles.Settings">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.setting.ACTION_ALLOW_MOBILE_DATA_USAGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="false" android:name="com.sec.android.app.myfiles.ui.settings.EditHomeActivity" android:theme="@style/MyFiles.Settings">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.setting.ACTION_EDIT_HOME_LAYOUT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="false" android:name="com.sec.android.app.myfiles.ui.settings.OpenSourceActivity" android:theme="@style/MyFiles.Settings">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.setting.ACTION_OPEN_SOURCE_LICENSE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="orientation|screenLayout|screenSize" android:exported="false" android:name="com.sec.android.app.myfiles.ui.settings.LargeFileSizeActivity" android:theme="@style/MyFiles.Settings">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.setting.ACTION_LARGE_FILE_SIZE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="true" android:name="com.sec.android.app.myfiles.ui.settings.PermissionNoticeActivity" android:theme="@style/MyFiles.Settings">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.setting.ACTION_PERMISSION_NOTICE"/>
+                <action android:name="com.sec.android.app.secsetupwizard.APP_PERMISSIONS_FOR_CHINA"/>
+                <action android:name="com.samsung.android.spv.ACTION_VIEW_DETAIL"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="false" android:name="com.sec.android.app.myfiles.ui.settings.SearchSettingsActivity" android:theme="@style/MyFiles.Settings"/>
+        <activity android:configChanges="orientation|screenLayout|screenSize" android:exported="false" android:name="com.sec.android.app.myfiles.ui.NetworkStorageManageActivity" android:theme="@style/MyFiles.NetworkStorageManager">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.MANAGE_NETWORK_STORAGE_MANAGE"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="false" android:label="GoogleDriveLoginActivity" android:name="com.sec.android.app.myfiles.external_cloud.account.GoogleDriveLoginActivity" android:theme="@style/MyFiles.Default">
+            <intent-filter>
+                <action android:name="com.sec.android.intent.action.sign_in_google_account"/>
+                <action android:name="com.sec.android.intent.action.passwd_check_google_account"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:excludeFromRecents="true" android:exported="false" android:label="@string/app_name" android:name="com.sec.android.app.myfiles.ui.BixbyActivity" android:theme="@style/Theme.AppCompat.Translucent"/>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:excludeFromRecents="true" android:exported="false" android:label="@string/app_name" android:name="com.sec.android.app.myfiles.ui.SFinderExecutionActivity" android:theme="@style/Theme.AppCompat.Translucent"/>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="false" android:label="@string/app_name" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.CopyMovePathPickerActivity" android:theme="@style/MyFiles.Dialog.Default" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="com.samsung.android.supports_pop_over" android:value="false"/>
+            <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.PreviewCompressedActivity" android:theme="@style/MyFiles.Dialog.Default"/>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="true" android:label="@string/app_name" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.PickerActivity" android:theme="@style/MyFiles.Default" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.PICK_DATA"/>
+                <action android:name="com.sec.android.app.myfiles.PICK_DATA_MULTIPLE"/>
+                <action android:name="com.sec.android.app.myfiles.PICK_SELECT_PATH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.samsung.android.support.executable"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.GET_CONTENT"/>
+                <category android:name="android.intent.category.OPENABLE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+                <data android:mimeType="image/*"/>
+                <data android:mimeType="audio/*"/>
+                <data android:mimeType="video/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.CREATE_DOCUMENT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.OPENABLE"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEARCH"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <meta-data android:name="android.app.searchable" android:resource="@xml/searchable"/>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="false" android:name="com.sec.android.app.myfiles.ui.labs.LabsActivity" android:theme="@style/MyFiles.Default"/>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize" android:exported="true" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.ManageStorageActivity" android:taskAffinity="" android:theme="@style/MyFiles.Default" android:windowSoftInputMode="adjustResize">
+            <meta-data android:name="com.sec.android.app.launcher.icon_theme" android:value="themeColor"/>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.manage_storage.RUN_STORAGE_ANALYSIS"/>
+                <action android:name="com.sec.android.app.myfiles.RUN_STORAGE_ANALYSIS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.manage_storage.FREE_UP_STORAGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.VIEW_ANALYZE_STORAGE_SUB_LIST"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="orientation|screenLayout|screenSize" android:exported="false" android:name="com.sec.android.app.myfiles.ui.PopOverActivity" android:theme="@style/MyFiles.Default"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="false" android:launchMode="singleTask" android:name="com.sec.android.app.myfiles.ui.PermissionActivity" android:theme="@style/MyFiles.Default"/>
+        <activity android:exported="true" android:launchMode="singleTask" android:name="com.sec.android.app.myfiles.ui.DetailsActivity" android:theme="@style/MyFiles.Dialog.Default">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.SHOW_DETAILS"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="orientation|screenLayout|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.viewer.media.ImageViewerActivity" android:theme="@style/MyFiles.Labs.DefaultViewer">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.ACTION_VIEW_IMAGE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="image/*"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.viewer.document.pdf.PdfViewerActivity" android:theme="@style/MyFiles.Labs.DefaultViewer">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.ACTION_VIEW_PDF"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="application/pdf"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.viewer.document.text.TextViewerActivity" android:theme="@style/MyFiles.Labs.DefaultViewer">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.ACTION_VIEW_TEXT"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="text/plain"/>
+                <data android:mimeType="application/json"/>
+                <data android:mimeType="text/xml"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="orientation|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.viewer.media.VideoViewerActivity" android:theme="@style/MyFiles.VideoViewer">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.ACTION_VIEW_VIDEO"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="video/*"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="orientation|screenLayout|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.sec.android.app.myfiles.ui.viewer.audio.AudioViewerActivity" android:theme="@style/MyFiles.Labs.DefaultViewer">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.ACTION_VIEW_AUDIO"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:scheme="file"/>
+                <data android:mimeType="audio/*"/>
+            </intent-filter>
+        </activity>
+        <activity android:configChanges="keyboard|keyboardHidden|locale|mcc|mnc|navigation|orientation|screenLayout|screenSize|smallestScreenSize" android:excludeFromRecents="true" android:name="com.sec.android.app.myfiles.ui.viewer.media.OpenStreamVideoActivity" android:theme="@style/Theme.AppCompat.Translucent"/>
+        <provider android:authorities="com.sec.android.app.myfiles.deviceSearch.DeviceSearchIndexProvider" android:exported="true" android:name="com.sec.android.app.myfiles.presenter.providers.DeviceSearchIndexProvider" android:permission="com.samsung.android.provider.indexing.permission.ACCESS_PROVIDER" android:syncable="false">
+            <intent-filter>
+                <action android:name="com.samsung.android.intent.action.DEVICE_SEARCH"/>
+            </intent-filter>
+        </provider>
+        <provider android:authorities="com.sec.android.app.myfiles.presenter.providers.DeviceSearchAdvancedProvider" android:enabled="true" android:exported="true" android:grantUriPermissions="true" android:name="com.sec.android.app.myfiles.presenter.providers.DeviceSearchAdvancedProvider" android:permission="com.samsung.android.provider.indexing.permission.ACCESS_PROVIDER"/>
+        <provider android:authorities="com.sec.android.app.myfiles.FileProvider" android:exported="false" android:grantUriPermissions="true" android:name="com.sec.android.app.myfiles.presenter.providers.MyFilesFileProvider">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths"/>
+        </provider>
+        <provider android:authorities="myfiles" android:exported="true" android:name="com.sec.android.app.myfiles.external.providers.MyFilesProvider" android:readPermission="com.sec.android.app.myfiles.permission.READ" android:writePermission="com.sec.android.app.myfiles.permission.WRITE">
+            <path-permission android:pathPrefix="/search_suggest_regex_query" android:readPermission="android.permission.GLOBAL_SEARCH"/>
+        </provider>
+        <provider android:authorities="myfilesClipData" android:exported="false" android:grantUriPermissions="true" android:name="com.sec.android.app.myfiles.presenter.providers.MyFilesClipDataProvider"/>
+        <provider android:authorities="com.sec.android.app.myfiles.provider.MyFilesEpisodeProvider" android:exported="true" android:name="com.sec.android.app.myfiles.presenter.providers.MyFilesEpisodeProvider" android:permission="com.samsung.android.settings.permission.ACCESS_EPISODE">
+            <intent-filter>
+                <action android:name="com.samsung.android.intent.action.SCENE"/>
+            </intent-filter>
+        </provider>
+        <provider android:authorities="com.sec.android.app.myfiles.external.providers.SettingsIndexablesProvider" android:exported="true" android:grantUriPermissions="true" android:name="com.sec.android.app.myfiles.external.providers.SettingsIndexablesProvider" android:permission="android.permission.READ_SEARCH_INDEXABLES">
+            <intent-filter>
+                <action android:name="android.content.action.SEARCH_INDEXABLES_PROVIDER"/>
+            </intent-filter>
+            <meta-data android:name="com.samsung.android.settings.require_settings_key" android:value="top_level_myfiles_settings_main_screen"/>
+            <meta-data android:name="com.samsung.android.settings.require_settings_title" android:value="@string/myfiles_settings"/>
+        </provider>
+        <provider android:authorities="com.sec.android.app.myfiles.provider.MeridianProvider" android:exported="true" android:name="com.sec.android.app.myfiles.presenter.providers.MeridianProvider" android:readPermission="com.sec.android.app.myfiles.permission.READ"/>
+        <provider android:authorities="myfilesSupportMaintenanceMode" android:directBootAware="true" android:exported="true" android:name="com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeMediaUsageProvider" android:readPermission="android.permission.INTERACT_ACROSS_USERS" android:writePermission="android.permission.INTERACT_ACROSS_USERS"/>
+        <provider android:authorities="MyFilesSearchCraftTest" android:exported="true" android:name="com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider" android:readPermission="com.sec.android.app.myfiles.permission.READ" android:writePermission="com.sec.android.app.myfiles.permission.WRITE"/>
+        <provider android:authorities="MyFilesKeywordCraftTest" android:exported="true" android:name="com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider" android:readPermission="com.sec.android.app.myfiles.permission.READ" android:writePermission="com.sec.android.app.myfiles.permission.WRITE"/>
+        <receiver android:exported="false" android:name="com.sec.android.app.myfiles.external.receiver.MyFilesReceiver">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.HOME_SHORTCUT_INFO"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.LOCALE_CHANGED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.os.storage.action.VOLUME_STATE_CHANGED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_REMOVED"/>
+                <data android:scheme="file"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.TIME_SET"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:name="com.sec.android.app.myfiles.presenter.receiver.MoveToSecureFolderCompletedReceiver" android:permission="com.sec.knox.bridge.permission.FILE_OPERATION_HANDLER">
+            <intent-filter>
+                <action android:name="com.sec.knox.bridge.service.ACTION_FILE_OPERATIONS_DONE"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.sec.android.app.myfiles.presenter.receiver.StorageMonitorReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="com.samsung.intent.action.DEVICE_STORAGE_CAUTION_ON"/>
+                <action android:name="com.samsung.intent.action.DEVICE_STORAGE_WARNING_ON"/>
+                <action android:name="com.samsung.intent.action.DEVICE_STORAGE_WARNING_OFF"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.sec.android.app.myfiles.presenter.receiver.OperationFinishReceiver">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.OPERATION_FINISHED"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.DELETE_OPERATION_NOTIFICATION"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:name="com.sec.android.app.myfiles.presenter.receiver.AccountRemovedReceiver">
+            <intent-filter>
+                <action android:name="android.accounts.action.ACCOUNT_REMOVED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:name="com.sec.android.app.myfiles.presenter.receiver.AppUpdateReceiver" android:permission="com.sec.android.app.samsungapps.accesspermission.UPDATE_EXISTS">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="com.sec.android.app.samsungapps.UPDATE_EXISTS"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.sec.android.app.myfiles.presenter.receiver.DexOnPcReceiver">
+            <intent-filter>
+                <action android:name="com.sec.android.app.dexonpc.file_transmit_finished_download"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:name="com.sec.android.app.myfiles.presenter.receiver.CustomizationServiceReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.PROVIDER_CHANGED"/>
+                <data android:host="com.samsung.android.rubin.context.tripevent" android:pathPattern="/trip_event.*" android:scheme="content"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name="com.sec.android.app.myfiles.presenter.receiver.ShortcutCallbackReceiver"/>
+        <receiver android:exported="true" android:name="com.sec.android.app.myfiles.external.bnr.SmartSwitchBnrReceiver" android:permission="com.wssnps.permission.COM_WSSNPS">
+            <intent-filter>
+                <action android:name="com.samsung.android.intent.action.REQUEST_MYFILES_UPDATE_SHORTCUT"/>
+                <action android:name="com.samsung.android.intent.action.REQUEST_BACKUP_MYFILES"/>
+                <action android:name="com.samsung.android.intent.action.REQUEST_RESTORE_MYFILES"/>
+                <action android:name="com.samsung.android.intent.action.RESTORE_ENABLE_APPICON"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="true" android:exported="true" android:name="com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeReceiver">
+            <intent-filter>
+                <action android:name="com.samsung.android.intent.action.NOTIFY_PREPROCESSING_MAINTENANCE_MODE"/>
+                <action android:name="com.samsung.android.intent.action.NOTIFY_POSTPROCESSING_MAINTENANCE_MODE"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.sec.android.app.myfiles.presenter.receiver.ShowFileReceiver">
+            <intent-filter>
+                <action android:name="com.sec.android.app.myfiles.ACTION_APP_FUNCTION_SHOW_FILE"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:name="com.sec.android.app.myfiles.presenter.receiver.SmartSwitchReceiver" android:permission="com.wssnps.permission.COM_WSSNPS">
+            <intent-filter>
+                <action android:name="com.samsung.android.intent.action.SMART_SWITCH_RESTORE_START"/>
+                <action android:name="com.samsung.android.intent.action.SMART_SWITCH_RESTORE_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.sec.android.app.myfiles.external.videostreaming.StreamingNotificationReceiver"/>
+        <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.sec.android.app.myfiles.presenter.operation.OperationService"/>
+        <receiver android:exported="true" android:name="com.sec.android.app.myfiles.external.receiver.ScaBroadcastReceiver" android:permission="com.samsung.android.permission.READ_SCPM">
+            <intent-filter>
+                <action android:name="com.samsung.android.scpm.policy.UPDATE.download-category-config-d9aa"/>
+                <action android:name="com.samsung.android.scpm.policy.UPDATE.added-time-packages-01ee"/>
+                <action android:name="com.samsung.android.scpm.policy.CLEAR_DATA"/>
+            </intent-filter>
+        </receiver>
+        <service android:exported="false" android:foregroundServiceType="mediaPlayback" android:name="com.sec.android.app.myfiles.external.videostreaming.HttpServerService"/>
+        <uses-library android:name="com.samsung.android.spensdk.framework-v1" android:required="false"/>
+        <uses-native-library android:name="libSPenONNXRuntime.so" android:required="false"/>
+        <uses-library android:name="SmpsManager" android:required="false"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="false" android:launchMode="singleTask" android:name="com.microsoft.identity.common.internal.providers.oauth2.AuthorizationActivity"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="false" android:launchMode="standard" android:name="com.microsoft.identity.common.internal.providers.oauth2.CurrentTaskAuthorizationActivity"/>
+        <activity android:exported="false" android:launchMode="standard" android:name="com.microsoft.identity.client.helper.BrokerHelperActivity"/>
+        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize" android:exported="true" android:name="com.microsoft.identity.client.BrowserTabActivity"/>
+        <activity android:exported="true" android:name="com.microsoft.identity.client.CurrentTaskBrowserTabActivity"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:name="com.microsoft.identity.common.internal.broker.BrokerActivity"/>
+        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:name="com.microsoft.identity.common.internal.broker.InstallCertActivityLauncher" android:theme="@style/Theme.AppCompat.Light"/>
+        <service android:enabled="true" android:exported="false" android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder">
+            <meta-data android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY" android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl"/>
+        </service>
+        <activity android:configChanges="keyboardHidden|orientation|screenLayout|screenSize" android:enabled="true" android:exported="false" android:fitsSystemWindows="true" android:name="androidx.credentials.playservices.HiddenActivity" android:theme="@style/Theme.Hidden"/>
+        <activity android:excludeFromRecents="true" android:exported="false" android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <service android:exported="true" android:name="com.google.android.gms.auth.api.signin.RevocationBoundService" android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION" android:visibleToInstantApps="true"/>
+        <activity android:enabled="true" android:excludeFromRecents="true" android:exported="false" android:name="androidx.glance.appwidget.action.ActionTrampolineActivity" android:theme="@android:style/Theme.NoDisplay"/>
+        <activity android:enabled="true" android:exported="false" android:launchMode="singleInstance" android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity" android:noHistory="true" android:taskAffinity="androidx.glance.appwidget.ListAdapterCallbackTrampoline" android:theme="@style/Widget.Glance.AppWidget.CallbackTrampoline"/>
+        <receiver android:enabled="true" android:exported="false" android:name="androidx.glance.appwidget.action.ActionCallbackBroadcastReceiver"/>
+        <receiver android:enabled="true" android:exported="false" android:name="androidx.glance.appwidget.UnmanagedSessionReceiver">
+            <intent-filter>
+                <action android:name="com.samsung.intent.action.TEMPLATE_WIDGET_FORCE_UPDATE"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:enabled="true" android:exported="false" android:name="androidx.glance.appwidget.MyPackageReplacedReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <service android:exported="true" android:name="androidx.glance.appwidget.GlanceRemoteViewsService" android:permission="android.permission.BIND_REMOTEVIEWS"/>
+        <activity android:exported="true" android:name="androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity" android:theme="@style/WhiteBackgroundTheme">
+            <intent-filter android:priority="-100">
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="true" android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity" android:theme="@style/WhiteBackgroundTheme">
+            <intent-filter android:priority="-100">
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="true" android:name="androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity" android:theme="@style/WhiteBackgroundDialogTheme">
+            <intent-filter android:priority="-100">
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:exported="false" android:name="androidx.work.multiprocess.RemoteWorkManagerService"/>
+        <provider android:authorities="com.sec.android.app.myfiles.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+            <meta-data android:name="androidx.work.WorkManagerInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+        </provider>
+        <service android:directBootAware="false" android:enabled="@bool/enable_system_alarm_service_default" android:exported="false" android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"/>
+        <service android:directBootAware="false" android:enabled="@bool/enable_system_job_service_default" android:exported="true" android:name="androidx.work.impl.background.systemjob.SystemJobService" android:permission="android.permission.BIND_JOB_SERVICE"/>
+        <service android:directBootAware="false" android:enabled="@bool/enable_system_foreground_service_default" android:exported="false" android:name="androidx.work.impl.foreground.SystemForegroundService"/>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="false" android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"/>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy">
+            <intent-filter>
+                <action android:name="android.intent.action.BATTERY_OKAY"/>
+                <action android:name="android.intent.action.BATTERY_LOW"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy">
+            <intent-filter>
+                <action android:name="android.intent.action.DEVICE_STORAGE_LOW"/>
+                <action android:name="android.intent.action.DEVICE_STORAGE_OK"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy">
+            <intent-filter>
+                <action android:name="android.net.conn.CONNECTIVITY_CHANGE"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="false" android:exported="false" android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="@bool/enable_system_alarm_service_default" android:exported="false" android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver">
+            <intent-filter>
+                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS"/>
+            </intent-filter>
+        </receiver>
+        <provider android:authorities="com.sec.android.app.myfiles.CapsuleProvider" android:exported="true" android:name="com.samsung.android.sdk.bixby2.provider.CapsuleProvider"/>
+        <meta-data android:name="com.samsung.android.sdk.bixby2.version" android:value="@string/sdk_version"/>
+        <uses-native-library android:name="libSDKRecognitionOCR.spenocr.samsung.so" android:required="false"/>
+        <uses-native-library android:name="libSDKMoireDetector.spenocr.samsung.so" android:required="false"/>
+        <uses-native-library android:name="libStride.camera.samsung.so" android:required="false"/>
+        <uses-native-library android:name="libOpenCv.camera.samsung.so" android:required="false"/>
+        <uses-native-library android:name="libLttEngine_RR.so" android:required="false"/>
+        <uses-native-library android:name="libimagecodec.quram.so" android:required="false"/>
+        <uses-native-library android:name="libsavscmn.so" android:required="false"/>
+        <uses-native-library android:name="libLttEngine.camera.samsung.so" android:required="false"/>
+        <uses-native-library android:name="libOpenCL.so" android:required="false"/>
+        <uses-native-library android:name="libcommon-jni.vexfwk.samsung.so" android:required="false"/>
+        <uses-native-library android:name="libsdk-jni.vexfwk.samsung.so" android:required="false"/>
+        <uses-native-library android:name="libsdk-v2-jni.vexfwk.samsung.so" android:required="false"/>
+        <meta-data android:name="com.samsung.android.app.sdk.deepsky.textextraction.versionName" android:value="8.5.15"/>
+        <service android:directBootAware="true" android:exported="false" android:name="androidx.room.MultiInstanceInvalidationService"/>
+        <uses-native-library android:name="libQREngine.camera.samsung.so" android:required="false"/>
+        <uses-library android:name="androidx.window.extensions" android:required="false"/>
+        <uses-library android:name="androidx.window.sidecar" android:required="false"/>
+        <service android:name="androidx.core.widget.RemoteViewsCompatService" android:permission="android.permission.BIND_REMOTEVIEWS"/>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <activity android:exported="false" android:name="com.google.android.gms.common.api.GoogleApiActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+        <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>
+        <uses-library android:name="com.android.extensions.appfunctions" android:required="false"/>
+        <service android:exported="true" android:name="com.google.android.appfunctions.service.MainAppFunctionService" android:permission="android.permission.BIND_APP_FUNCTION_SERVICE">
+            <property android:name="android.app.appfunctions" android:value="app_function.xml"/>
+            <intent-filter>
+                <action android:name="android.app.appsearch.functions.AppFunctionService"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.app.appfunctions.AppFunctionService"/>
+            </intent-filter>
+        </service>
+        <uses-native-library android:name="libcommon-jni.vexfwk.samsung.so" android:required="false"/>
+        <uses-native-library android:name="libsdk-jni.vexfwk.samsung.so" android:required="false"/>
+        <uses-native-library android:name="libsdk-v2-jni.vexfwk.samsung.so" android:required="false"/>
+        <activity android:excludeFromRecents="true" android:label="@string/yubikit_otp_activity_title" android:name="com.yubico.yubikit.android.ui.OtpActivity" android:theme="@style/YubiKitPromptDialogTheme"/>
+        <activity android:excludeFromRecents="true" android:label="@string/yubikit_prompt_activity_title" android:name="com.yubico.yubikit.android.ui.YubiKeyPromptActivity" android:theme="@style/YubiKitPromptDialogTheme"/>
+        <uses-native-library android:name="libQREngine.camera.samsung.so" android:required="false"/>
+        <meta-data android:name="SPDE.build.signature" android:value="93089c8c1ba2226c39d674390f4b0199fdde2559/188377294/open-release/SecMyFiles-1503000-15.6.03"/>
+        <meta-data android:name="SPDE.env.version" android:value="8.13.2/G37.1.14/1.2.18"/>
+    </application>
+</manifest>

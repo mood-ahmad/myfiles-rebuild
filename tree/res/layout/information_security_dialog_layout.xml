@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/information_security_dialog_container" android:layout_width="fill_parent" android:layout_height="wrap_content" android:maxWidth="@dimen/information_security_max_width"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="@dimen/information_security_dialog_text_size" android:textColor="@color/dialog_title_text_color" android:id="@id/main_text" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/information_security_main_text_margin" android:layout_marginStart="@dimen/information_security_main_text_margin" android:layout_marginEnd="@dimen/information_security_main_text_margin" />
+    <TextView android:textSize="@dimen/information_security_dialog_text_size" android:textColor="@color/dialog_body_text_color" android:id="@id/sub_text" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/information_security_sub_text_top_margin" android:layout_marginBottom="@dimen/information_security_sub_text_bottom_margin" android:layout_marginStart="@dimen/information_security_sub_text_start_margin" android:layout_marginEnd="@dimen/information_security_sub_text_end_margin" />
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.core.widget.NestedScrollView android:scrollbarStyle="outsideOverlay" android:id="@id/scrollView" android:scrollbars="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="@dimen/china_add_to_home_screen_dialog_padding_horizontal" android:paddingVertical="@dimen/china_add_to_home_screen_dialog_padding_vertical">
+        <LinearLayout android:orientation="vertical" android:id="@id/shortcut_container" android:background="@drawable/add_to_home_screen_icon_background" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingVertical="@dimen/china_add_to_home_screen_icon_container_padding_vertical">
+            <ImageView android:layout_gravity="center_horizontal" android:id="@id/shortcut_icon" android:layout_width="@dimen/splash_icon_size" android:layout_height="@dimen/splash_icon_size" android:src="@mipmap/ic_launcher_my_files" />
+            <TextView android:layout_gravity="center_horizontal" android:id="@id/shortcut_app_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name" android:textAlignment="center" style="?android:textAppearance" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

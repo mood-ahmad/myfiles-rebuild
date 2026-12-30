@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="@dimen/type_selector_item_min_height"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.sec.android.app.myfiles.ui.widget.LimitedTextView android:textSize="@dimen/picker_type_selector_item_text_size" android:id="@id/main_text" android:background="@drawable/type_selector_background" android:paddingTop="@dimen/type_selector_item_padding_vertical" android:paddingBottom="@dimen/type_selector_item_padding_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="@dimen/type_selector_item_min_height" android:singleLine="true" android:paddingStart="@dimen/type_selector_item_padding_horizontal" android:paddingEnd="@dimen/type_selector_item_padding_horizontal" style="@style/RegularSec400" />
+</LinearLayout>
