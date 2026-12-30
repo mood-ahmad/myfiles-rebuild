@@ -26,6 +26,13 @@ numbers are for the commit named in the row, because they move.
 | F5 unzip with no space check | open | not started | |
 | F8-F13, T1, T2, C5 | open | not started | |
 
+| SemBlurInfo is a hidden Samsung class the inventory misses | **confirmed** | the class is not in the tree at all, so it is platform-provided; it lives in `android.view`, which the sweep's two rules both skipped. Used in `AbsDialogStyleActivity` with no try/catch, gated by the Samsung 3D-transition floating feature and "no theme applied" | added to `hidden-api-inventory.md` with call sites, the gate, and the unused reflective helper `pl/g.K` that would fix it |
+| The six named sem* calls have no try/catch | **confirmed** | measured: 43 call sites across `semSetAnchor`, `SemTipPopup`, `SemHoverPopupWindow`, `semIsPopOver`, `semSetButtonShapeEnabled`, `semSetMarginsRelative`, `semSetBlurInfo`, and not one sits inside a try region in its own method | already in the inventory; the count and the call sites are now written down |
+| Activity transitions cannot be applied: the API is missing | **refuted** | the API is `Activity.overrideActivityTransition(int,int,int)`, public since API 34 (AOSP `android-14.0.0_r1` `Activity.java:6528`). The earlier patch called `setOverrideActivityTransition`, which does not exist in any version | transitions patch restored on the correct method; build and dex verified |
+| Activity transitions are unused resource files | **confirmed** | `res/anim/activity_open_enter.xml` and `activity_open_exit.xml` are referenced only by `res/values/public.xml` | they are now referenced by the restored patch |
+| "No transitions at all" | **refuted** | `ViManager` and `UiViManager` are live: 11 references from `FileListPage`, 7 from `ColumnPreferenceDelegate`, 6 from `SearchFilterView` | documented in the README as a separate working system |
+| A resource edit can ship | **refuted** | the repack copies every `res/` entry from the base APK; only dex, the manifest and `resources.arsc` (package name only) are replaced | written into the README as a hard constraint on the project |
+
 ## Reading the copy path, for the next person
 
 `si/b` is the local-storage operation class. `f()` is the cross-storage write: it builds the
