@@ -1,0 +1,103 @@
+name: aosp-smoke
+
+# The judge for the port: a plain AOSP image, not a Samsung one and not a Google APIs image that
+# carries Samsung anything. It installs the APK built from this tree, launches it, and keeps the
+# logcat. The point is a repeatable before/after: today the manifest declares minSdkVersion 36, so
+# this job is expected to fail at install on every AOSP image that exists - that is the first fact
+# the port has to change, and the job proves it rather than assuming it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_level:
+        description: "AOSP API level to boot (29, 31, 34, 35)"
+        required: false
+        default: "34"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      KS_B64: ${{ secrets.KEYSTORE_B64 }}
+      KS_PASS: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Signing material
+        if: env.KS_B64 != ''
+        run: |
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+          echo "KEYSTORE=$RUNNER_TEMP/keystore.jks" >> "$GITHUB_ENV"
+
+      - name: Build the APK
+        if: env.KS_B64 != ''
+        run: |
+          chmod +x tools/build.sh
+          ./tools/build.sh
+          echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
+
+      - name: No signing secrets
+        if: env.KS_B64 == ''
+        run: |
+          echo "::warning::KEYSTORE_B64 is not set, so no APK can be built here."
+          echo "Set the four KEYSTORE_* secrets, or upload an APK as a workflow artifact."
+          exit 0
+
+      - name: Enable KVM
+        if: env.APK != ''
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Boot AOSP and install
+        if: env.APK != ''
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.api_level }}
+          target: default          # plain AOSP: no Google APIs, no Samsung
+          arch: x86_64
+          disable-animations: true
+          script: |
+            set +e
+            adb logcat -c
+            echo "== install ==" | tee install.log
+            adb install -r "$APK" 2>&1 | tee -a install.log
+            INSTALL=$?
+            if [ $INSTALL -ne 0 ]; then
+              echo "::error::install failed (exit $INSTALL) - see install.log"
+              adb shell getprop ro.build.version.sdk | tee -a install.log
+              exit 1
+            fi
+            echo "== launch ==" | tee launch.log
+            adb shell am start -W -n com.moodahmad.filez.manager/com.sec.android.app.myfiles.ui.MainActivity 2>&1 | tee -a launch.log
+            sleep 15
+            adb shell pidof com.moodahmad.filez.manager | tee -a launch.log
+            adb logcat -d > logcat.txt
+            echo "== crashes =="
+            grep -E "FATAL EXCEPTION|AndroidRuntime|NoClassDefFoundError|ClassNotFoundException" logcat.txt | head -40 | tee crashes.txt
+            adb exec-out screencap -p > screen.png
+            if [ -s crashes.txt ]; then echo "::error::crash on launch, see crashes.txt"; exit 1; fi
+            echo "launched with no crash"
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aosp-smoke-api${{ inputs.api_level }}
+          path: |
+            install.log
+            launch.log
+            logcat.txt
+            crashes.txt
+            screen.png
+          if-no-files-found: warn

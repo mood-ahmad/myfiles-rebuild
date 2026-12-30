@@ -241,3 +241,26 @@ rather than in the tree.
 Why it waits: it is a change under `res/`, and `tools/build.sh` copies the base APK's `resources.arsc`
 unless `RESOURCE_REBUILD=1`. A raw `res/xml` edit ships only through the rebuild path, so the fix lands
 with the resource pipeline after the no-edit rebuild has passed on the device - not as a smali patch.
+
+### Port milestone 1, step 2: the permission audit (measured, not estimated)
+
+The built manifest declares 142 permissions, not 96 - my earlier count used a narrower pattern and was
+wrong. Of those, 108 are Samsung or partner permissions, 30 are AOSP, 4 are other.
+
+Only 16 of the 142 are referenced anywhere in code. The rest are declarations with no call site: they
+are permissions this app once needed, or permissions for Samsung services it reaches by intent. The 16,
+with where they are used:
+
+- AOSP: POST_NOTIFICATIONS (MainActivity, PermissionActivity), READ_CONTACTS (MainActivity, ol/a),
+  WAKE_LOCK (sg/r0), INTERNET and ACCESS_NETWORK_STATE and REORDER_TASKS (Microsoft identity library
+  only - not our code).
+- Samsung, all inside bundled SDKs and none on the browsing path:
+  intellivoiceservice ASR bind/config permissions (SCS ASR classes), SYSTEM_CONFIG_PROVIDER (SCS),
+  MULTI_CONTROL_RECEIVER_PERMISSION (ll/h), WRITE_USE_APP_FEATURE_SURVEY (S Pen),
+  SAMSUNG_FLOW_RECEIVER_PERMISSION (ll/h), and the MyFiles-own MOVE_TO_KNOX_BY_DND (drag and drop
+  into Knox) plus the DexonPC KMS drag permission (ql/i).
+
+So the answer to "which Samsung permissions does browsing need" is none that the code checks. The
+remaining risk is a permission enforced by the *sender* of a broadcast or the provider being called -
+that is a runtime fact, not a static one, which is why the AOSP job in .github/workflows/aosp-smoke.yml
+exists and why it comes first.
