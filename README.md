@@ -90,8 +90,8 @@ What the script does:
    than the expected resource-compile one stops the build with apktool's log.
 6. The original zip is repacked with the patched manifest, the patched table and the
    rebuilt dex files, dropping only `SEC-INF/*` and the original signature files.
-7. `zipalign -P 16 -f 4`, then `apksigner sign` with the keystore. v1 is off; the APK
-   verifies as v3 (v2 is not written when v3 covers the minSdk), see Releasing.
+7. `zipalign -P 16 -f 4`, then `apksigner sign` with the keystore. v1 is off and v2 and
+   v3 are both written, which is what the Releasing section describes.
    The passwords reach apksigner through mode-600 files, not through argv.
 8. Verification of the built APK, all fatal: permission/provider references and raw vs
    typed values, exactly one LAUNCHER entry owned by `MAIN_ACTIVITY` with MAIN, no
