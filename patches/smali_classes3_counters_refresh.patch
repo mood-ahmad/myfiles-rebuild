@@ -28,3 +28,23 @@ index b0444517..bcb41f44 100644
      const-string v0, "getString(...)"
  
      if-eqz p1, :cond_1
+# Part of this file is here because of the counters change: tl/k1 now copies tl/l1.b before
+# iterating it, so a page destroyed mid-notification cannot throw ConcurrentModificationException.
+# That risk predates the change; the change makes updateState fire more often, so it is fixed here
+# rather than left for a tidy-up commit.
+diff --git a/smali_classes3/tl/k1.smali b/smali_classes3/tl/k1.smali
+--- a/smali_classes3/tl/k1.smali
++++ b/smali_classes3/tl/k1.smali
+@@ -74,7 +74,11 @@
+ 
+     sget-object p1, Ltl/l1;->b:Ljava/util/HashSet;
+ 
+-    invoke-virtual {p1}, Ljava/util/HashSet;->iterator()Ljava/util/Iterator;
++    new-instance v0, Ljava/util/ArrayList;
++
++    invoke-direct {v0, p1}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
++
++    invoke-virtual {v0}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;
+ 
+     move-result-object p1
+ 
