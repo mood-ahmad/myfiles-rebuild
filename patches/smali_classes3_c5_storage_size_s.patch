@@ -26,3 +26,29 @@
  .end method
  
  .method public static t(ILandroid/content/Context;)J
+@@ -2381,9 +2390,13 @@
+ 
+     const/4 v3, 0x0
+ 
++    :try_start_space3
+     invoke-virtual {p1, v1, v2, v3, v3}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/CancellationSignal;)Landroid/database/Cursor;
+ 
+     move-result-object p1
++    :try_end_space3
++
++    .catch Ljava/lang/Exception; {:try_start_space3 .. :try_end_space3} :catch_space3
+ 
+     const-wide/16 v1, -0x1
+ 
+@@ -2443,6 +2456,11 @@
+     invoke-static {p1, p0}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     return-wide v1
++
++    :catch_space3
++    const-wide/16 v1, -0x1
++
++    return-wide v1
+ .end method
+ 
+ .method public static u(Ljava/lang/String;)Lxm/h;
