@@ -248,3 +248,11 @@ installed package possible.
 Android only accepts an update signed with the same certificate, so the app has to be
 uninstalled and reinstalled, which loses its data and settings. Every build must be
 signed with the same key.
+
+**The key in this repository's history must be treated as known.** The keystore was
+committed in `e3ce881..5e2bf32` and the repository was public for a short window on
+Dec 30 2026, so anyone who read it then has the key. It is a debug key used only for
+this app's own installs, so it stays in use for now. Any build handed to other people
+must be signed with a fresh private key that has never been in a repository, and that
+needs a plan for the uninstall/reinstall it forces on every device that has the current
+build.
