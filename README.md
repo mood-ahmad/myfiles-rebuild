@@ -40,6 +40,11 @@ The signing keystore is **not** in this repository. See Signing.
 
 ## Requirements
 
+build-tools **35 or newer**. zipalign before 35 cannot align a native library to
+16 KiB (`-P <pagesize_kb>`), and with `extractNativeLibs=false` a 4 KiB-aligned
+library installs and then fails to load on a 16 KiB page device. The build refuses
+a zipalign that cannot do it rather than producing an APK that dies on newer phones.
+
 - JDK 17 or newer (the build refuses anything lower)
 - python3
 - `patch` (GNU patch)
