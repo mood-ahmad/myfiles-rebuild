@@ -83,48 +83,66 @@ What the script does:
    model asset and the rest of the native libraries, comes from the original APK.
 7. `zipalign -p -f 4`, then `apksigner sign` with the debug key.
 
+The versionCode comes from `version-code.txt` at the repository root: the build reads it,
+adds one, writes it back and prints it, so every build installs over the previous one.
+Commit that file with the build. `VERSION_CODE` pins an exact value instead.
+
 ## Reproducibility
 
-The resource-table patcher reproduces the artefact that was originally fixed by hand, byte
-for byte:
+`patch_arsc.py` reproduces the resource table that was originally fixed by hand, byte for
+byte:
 
 | Output | md5 |
 | --- | --- |
 | `patch_arsc.py` on the base APK | `2294cf0790b60e90114511285685bdf6` (identical to `resources/resources.arsc`) |
 
-`patch_manifest.py` no longer matches `resources/AndroidManifest.xml`
-(`096c96820634955ca452b45813d10606`): that file was patched by hand for the package,
-the authorities and the permission declarations only, and the script now also rewrites
-`<uses-permission>` names and provider `readPermission`/`writePermission`, which is 12
-more attributes. `tools/verify_manifest.py` shows the difference: 12 attributes in the
-old file still referenced the old package, none in the new one.
+`patch_manifest.py` does **not** reproduce `resources/AndroidManifest.xml`
+(`096c96820634955ca452b45813d10606`), and the README no longer claims it does. Three
+differences, all deliberate:
+
+- it rewrites 32 attributes instead of the 21 the hand patch touched: `<uses-permission>`
+  names and provider `readPermission`/`writePermission` are included (the hand file left
+  12 of them pointing at the old package, which `tools/verify_manifest.py` still reports
+  on that file);
+- it removes the three `androidx.test` activity elements;
+- it writes a versionCode.
+
+On the base APK with `--version-code 1560303002` the output is
+`c7c21d9bc1cba40e7745bb530863dc7c`; without the versionCode flag it is
+`19bfcce33bcf299a4ec29f8d3b8a9cc0`. Those two are what HEAD actually produces.
 
 `patch_arsc.py` only overwrites the 128-character UTF-16 package name field in the
-`ResTable_package` header; no offset in the file moves, which is why the result is
+`ResTable_package` header; no offset in the file moves, which is why that one is
 byte-identical. The two names must be the same length in the manifest (both 27
 characters here), because the string pool rewrite keeps every resource offset valid.
 
-`apktool.yml` keeps `minSdkVersion: 33` because apktool 2.11.1 derives the dex version
-from it and aborts with `dexVersion must be within [0, 999]` at the APK's real value
-(36). The APK's real `minSdkVersion`/`targetSdkVersion` (36/37) come from the patched
-manifest, so this only affects the dex header (dalvik 040).
-
 ## What is dropped from the APK, and why
+
+Only Samsung's own metadata and the old signatures:
 
 - `SEC-INF/*` - Samsung's signed build metadata, which names the original package.
 - `META-INF/*.RSA`, `*.SF`, `*.MF` - the original signatures; the APK is re-signed.
-- `lib/arm64-v8a/libSPenONNXRuntime.so` (13 MB). The manifest declares
-  `<uses-native-library android:name="libSPenONNXRuntime.so" android:required="false"/>`,
-  so the platform provides it, and nothing in the dex loads it by name: the only
-  references to that string in the whole tree are that manifest line and the original
-  `META-INF` file list. Grep evidence: `grep -rn SPenONNXRuntime tree/` returns the
-  manifest line only.
 
-Everything else stays. In particular `assets/pdfda/rtdetr_doclaynet_toc_v1.13.7_quant.ort.onnx`
-(6.0 MB) is **kept**: `com.samsung.android.sdk.pdf.SpenPdfAIModelLoader` references
-`pdfda/rtdetr_doclaynet_toc_v1.13.7_quant.ort.onnx` and copies it out of the assets at
-runtime, so dropping it would break the PDF table-of-contents model. It was dropped in
-the earlier builds and is back from this build on.
+Everything else, native libraries and assets included, comes from the original APK.
+
+An earlier build also dropped `lib/arm64-v8a/libSPenONNXRuntime.so` (13 MB) and, for one
+build, `assets/pdfda/rtdetr_doclaynet_toc_v1.13.7_quant.ort.onnx`. Both were called
+"unused" on the strength of a smali grep, and that reasoning was wrong twice over:
+
+- the ONNX model is loaded by `com.samsung.android.sdk.pdf.SpenPdfAIModelLoader`, which
+  copies `pdfda/rtdetr_doclaynet_toc_v1.13.7_quant.ort.onnx` out of the assets at
+  runtime;
+- a native library can be `dlopen`ed by another `.so` inside the same APK, which no
+  smali grep can see. `libSPenPDFDocumentAnalyzer.so` ships next to
+  `libSPenONNXRuntime.so` and is the obvious caller.
+
+Both are back. 13 MB is the cheaper price than an `UnsatisfiedLinkError` at runtime.
+
+One third-party authority is deliberately left alone:
+`com.samsung.android.sdk.ocr.resourcemanager`, which appears in a
+`<queries><provider>` entry. It is the OCR SDK's own authority and the app only queries
+it, so renaming it would break the SDK's provider resolution. It is listed in
+`KEEP_AUTHORITIES` in `patch_manifest.py`.
 
 ## Identity patching: two bugs that cost hours
 
@@ -225,7 +243,24 @@ A third audit raised five more:
     then applies them in order, stopping at the first failure.
 12. **Build hardening.** Fixed: `build.sh` refuses to run on a JDK below 17, passes
     `--ks-key-alias` explicitly, and `patch_manifest.py` now fails hard on a provider
-    authority it cannot map instead of silently leaving it alone.
+    authority it cannot map instead of silently leaving it alone - with one explicit
+    exception, the OCR SDK's own authority in `KEEP_AUTHORITIES`, which must not be
+    renamed.
+
+A fourth audit raised four more:
+
+13. **README contradiction about the manifest md5.** The reproducibility section claimed
+    a byte-identical result while the audit section said it no longer matched. Corrected:
+    the manifest patcher does not reproduce the hand-patched file, the three reasons are
+    listed, and the two md5 values HEAD actually produces are recorded.
+14. **The expected-failure detection in `build.sh` was too broad.** It matched
+    `aapt2|resources|res/|AndroidManifest`, and "resources" appears in apktool's normal
+    output, so a real dex failure could have been waved through as the expected resource
+    error. It now matches only `failed linking`, `adaptive-icon` or `aapt2: error`.
+15. **Dropping `libSPenONNXRuntime.so` was unsafe.** Restored; the "unused" claim came
+    from a smali grep that cannot see a `dlopen` from another native library.
+16. **The OCR SDK authority was renamed to `...resourcemanagex`.** Reverted: it is a
+    third-party authority the app only queries, and it is now in `KEEP_AUTHORITIES`.
 
 A second audit raised two more:
 
