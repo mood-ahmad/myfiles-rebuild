@@ -8,6 +8,16 @@ renders blank, and neither shows up until the screen is opened.
 Built for the resource-rebuild question: run it against the shipped APK and against a candidate built
 from a recompiled table, and compare.
 
+What the comparison is really guarding, measured rather than assumed: adding keys to a values-*/ dir
+does not move string ids - five new keys took the first free slots and no existing string id changed -
+while the drawable ids shift on every rebuild, in an untouched tree as much as in an edited one. The
+shift is inherent to recompiling, so the ids that need watching are the drawables, not the strings.
+
+The second check here is the one that fails silently otherwise: aapt2 drops a key that exists only in a
+locale directory (values-ar, say) with no default in values/. It warns, the table comes out unchanged,
+and the build succeeds - so a translation ships as nothing at all. Any key in a locale directory with
+no values/ counterpart is fatal here instead.
+
   check_resource_ids.py --apk build/filemanager.apk --tree build/tree
 """
 import argparse
@@ -51,6 +61,44 @@ def names_in_apk(aapt2, apk, ids):
     return names
 
 
+def locale_keys_without_default(tree):
+    """Keys defined in res/values-*/ but not in res/values/.
+
+    Only the string-bearing types are checked, which is where translations live: string, plurals,
+    string-array. A key with no default is deleted by aapt2 without failing the build.
+    """
+    import xml.etree.ElementTree as ET
+
+    res = os.path.join(tree, "res")
+    if not os.path.isdir(res):
+        return None
+    tags = {"string", "plurals", "string-array"}
+    defaults = set()
+    locales = {}
+    for d in sorted(os.listdir(res)):
+        if not d.startswith("values"):
+            continue
+        path = os.path.join(res, d)
+        if not os.path.isdir(path):
+            continue
+        keys = set()
+        for name in sorted(os.listdir(path)):
+            if not name.endswith(".xml"):
+                continue
+            try:
+                root = ET.parse(os.path.join(path, name)).getroot()
+            except ET.ParseError:
+                continue
+            for el in root:
+                if el.tag in tags and el.get("name"):
+                    keys.add(el.get("name"))
+        if d == "values":
+            defaults = keys
+        elif keys:
+            locales[d] = keys
+    return {d: sorted(keys - defaults) for d, keys in locales.items() if keys - defaults}
+
+
 def ids_in_apk(aapt2, apk):
     out = subprocess.run([aapt2, "dump", "resources", apk], capture_output=True, text=True)
     if out.returncode != 0:
@@ -65,6 +113,17 @@ def main():
     ap.add_argument("--tree", required=True)
     ap.add_argument("--aapt2", default="aapt2")
     args = ap.parse_args()
+    orphans = locale_keys_without_default(args.tree)
+    if orphans is None:
+        print("error: no res/ under %s" % args.tree)
+        return 1
+    if orphans:
+        print("MISSING DEFAULT: %d locale key(s) have no value in res/values/, so aapt2 will drop "
+              "them and the build would still succeed" % sum(len(v) for v in orphans.values()))
+        for d, keys in sorted(orphans.items()):
+            print("  %s: %s" % (d, ", ".join(keys[:10]) + (" ..." if len(keys) > 10 else "")))
+        return 1
+
     table = ids_in_apk(args.aapt2, args.apk)
     if table is None:
         return 1
