@@ -139,6 +139,16 @@ The build never reads `tree/`. It decodes the base APK into `build/tree` and app
 identity rewrite and the patches there, so `tree/` shows the base APK as it is: the old
 package name, the old provider authorities, and none of the patches.
 
+### Adding a reference to the old package is not caught automatically
+
+`tools/patch_package_refs.py` moves 31 named sites and deliberately keeps 7 others, each
+with its reason. The guard checks those lists: a named site that goes back to the old
+name fails the build, and a deliberate one that gets renamed also fails. What it cannot
+do is notice a **new** old-package reference that nobody listed. If you add code that
+builds a ComponentName, calls setClassName or setPackage, parses a `package:` or
+`android.resource://` Uri, or names one of this app's permissions, add it to `MUST` in
+that file in the same commit.
+
 ## Reproducibility
 
 `patch_arsc.py` reproduces the resource table that was fixed by hand, byte for byte:
