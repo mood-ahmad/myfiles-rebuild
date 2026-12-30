@@ -281,6 +281,20 @@ with zipfile.ZipFile(out, 'w') as zout:
         zout.writestr(zi, data)
 PY
 
+# Provenance: the APK carries the commit it was built from, so a release can be checked
+# against the tag instead of against a number that two histories can share.
+BUILD_COMMIT=$(git -C "$ROOT" rev-parse HEAD)
+BUILD_COMMITS=$(git -C "$ROOT" rev-list --count HEAD)
+"$PYTHON" - "$WORK/unsigned.apk" "$NEW_PKG" "$VERSION_CODE" "$BUILD_COMMIT" "$BUILD_COMMITS" "$BASE_MD5" <<'PY'
+import json, sys, zipfile
+apk, pkg, code, commit, commits, base_md5 = sys.argv[1:7]
+info = {"package": pkg, "versionCode": int(code), "commit": commit,
+        "commits": int(commits), "base_md5": base_md5}
+with zipfile.ZipFile(apk, "a") as z:
+    z.writestr("build-info.json", json.dumps(info, sort_keys=True, indent=1) + "\n")
+print("   build-info: %s (%s commits, versionCode %s)" % (commit[:12], commits, code))
+PY
+
 # ------------------------------------------------------------- 7. align + sign
 echo "== 7/7 align and sign =="
 # -P 16 is the 16 KiB page size: with extractNativeLibs=false the loader maps the .so
@@ -288,14 +302,20 @@ echo "== 7/7 align and sign =="
 "$BUILD_TOOLS/zipalign" -P 16 -f 4 "$WORK/unsigned.apk" "$WORK/aligned.apk"
 # The passwords go through files, not argv: argv is readable from /proc by every
 # process of the same user while apksigner runs.
+# The passwords live in files, never on argv. The directory is 0700 and a trap removes
+# the files on any exit, including a failure or a Ctrl-C, so a failed build cannot leave
+# them behind.
+SECRETS=$(mktemp -d "$WORK/.secrets.XXXXXX")
+chmod 700 "$SECRETS"
+cleanup_secrets() { rm -rf "$SECRETS"; }
+trap cleanup_secrets EXIT INT TERM
 umask 077
-printf '%s' "$KS_PASS" > "$WORK/.kspass"
-printf '%s' "$KEY_PASS" > "$WORK/.keypass"
+printf '%s' "$KS_PASS" > "$SECRETS/kspass"
+printf '%s' "$KEY_PASS" > "$SECRETS/keypass"
 "$BUILD_TOOLS/apksigner" sign --ks "$KEYSTORE" \
-  --ks-pass "file:$WORK/.kspass" --ks-key-alias "$KEY_ALIAS" \
-  --key-pass "file:$WORK/.keypass" --v1-signing-enabled false \
+  --ks-pass "file:$SECRETS/kspass" --ks-key-alias "$KEY_ALIAS" \
+  --key-pass "file:$SECRETS/keypass" --v1-signing-enabled false \
   --out "$OUT" "$WORK/aligned.apk"
-rm -f "$WORK/.kspass" "$WORK/.keypass"
 if ! VERIFY_OUT=$("$BUILD_TOOLS/apksigner" verify --print-certs "$OUT" 2>&1); then
   printf '%s\n' "$VERIFY_OUT" >&2
   die "apksigner verify failed"
