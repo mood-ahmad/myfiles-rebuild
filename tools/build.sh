@@ -13,12 +13,13 @@
 # Nothing is taken from a hand-made file: every input is the original APK plus the
 # scripts and patches in this repository.
 #
-# Prerequisites: JDK 17, python3, Android build-tools with zipalign, apksigner and
-# dexdump.
+# Prerequisites: JDK 17, python3, and Android build-tools 35 or newer (zipalign must be
+# able to align native libraries to 16 KiB). BUILD_TOOLS unset means: use the newest
+# installed set that satisfies that.
 #
 # Usage:
 #   ./tools/build.sh
-#   BASE=/path/to/base.apk BUILD_TOOLS=/opt/build-tools/34.0.0 ./tools/build.sh
+#   BASE=/path/to/base.apk BUILD_TOOLS=/opt/build-tools/35.0.0 ./tools/build.sh
 #
 # Every path can be overridden by an environment variable; the defaults are below.
 set -euo pipefail
@@ -51,9 +52,6 @@ OUT=${OUT:-$WORK/filemanager.apk}
 BUILD_TOOLS=${BUILD_TOOLS:-}
 JAVA=${JAVA:-java}
 PYTHON=${PYTHON:-python3}
-# versionCode for this build. Unset means "one more than the value in version-code.txt",
-# which is written back, so every build installs over the previous one. Set VERSION_CODE
-# to pin an exact value.
 # versionCode: derived from the base APK's versionCode plus the number of commits, so it
 # changes with every commit, is identical for a clean clone of the same commit, and never
 # rewrites a tracked file. Set VERSION_CODE to pin an exact value (required if the derived
