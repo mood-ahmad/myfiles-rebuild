@@ -2574,6 +2574,11 @@
 .method public onCreate(Landroid/os/Bundle;)V
     .locals 10
 
+    # One UI open/close transitions: the app ships res/anim/activity_open_enter
+    # and activity_open_exit but never applied them, and it is not Samsung-signed
+    # so the framework's basic-interaction engine does not animate it either.
+    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/MainActivity;->applyOneUiTransitions(Landroid/app/Activity;)V
+
     sget-object v0, Ljq/b;->k:Ljq/b;
 
     invoke-static {v0}, Lkotlin/jvm/internal/j;->b(Ljava/lang/Object;)V
@@ -4394,5 +4399,39 @@
 
     iput-object p1, p0, Lcom/sec/android/app/myfiles/ui/MainActivity;->logTag:Ljava/lang/String;
 
+    return-void
+.end method
+
+.method private static final applyOneUiTransitions(Landroid/app/Activity;)V
+    .locals 3
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x22
+
+    if-lt v0, v1, :cond_0
+
+    const v1, 0x7f010000
+
+    const v2, 0x7f010001
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0, v1, v2}, Landroid/app/Activity;->setOverrideActivityTransition(III)V
+
+    const/4 v0, 0x1
+
+    invoke-virtual {p0, v0, v1, v2}, Landroid/app/Activity;->setOverrideActivityTransition(III)V
+
+    goto :goto_0
+
+    :cond_0
+    const v1, 0x7f010000
+
+    const v2, 0x7f010001
+
+    invoke-virtual {p0, v1, v2}, Landroid/app/Activity;->overridePendingTransition(II)V
+
+    :goto_0
     return-void
 .end method
