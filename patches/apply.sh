@@ -50,7 +50,9 @@ run_patch() {
 # cannot be reviewed with git and breaks any CI step that uses git apply. Catch it here rather than
 # leave a patch that only one of the two tools accepts.
 for p in "${patches[@]}"; do
-  if grep -qx '+++ b/' "$p"; then
+  # git reads the path from the field before the first tab; a bare "+++ b/" there is what it refuses,
+  # whether or not a timestamp follows. Strip the timestamp first, then compare the path field.
+  if awk -F'\t' '/^\+\+\+ /{ if ($1 == "+++ b/") { print "bare"; exit } }' "$p" | grep -q bare; then
     echo "error: $(basename "$p") has a +++ line with no filename; git apply will refuse it." >&2
     echo "       Emit patches with tools/mkpatch.sh, which writes both names." >&2
     exit 1
