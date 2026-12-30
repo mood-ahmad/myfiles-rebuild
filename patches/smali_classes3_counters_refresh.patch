@@ -48,3 +48,73 @@ diff --git a/smali_classes3/tl/k1.smali b/smali_classes3/tl/k1.smali
  
      move-result-object p1
  
+# The receiver half of the counters fix: after an operation finishes, tell the home page to
+# recompute. The domain is derived from the operation id (qm/k.f) through the operation's first
+# source path (bh/h.H) and the volume that owns it (tl/p1.e); every step that can fail skips the
+# notification rather than guessing a domain. The Context is captured at method entry because
+# p0 and p1 are reused as strings further down.
+diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/OperationFinishReceiver.smali b/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/OperationFinishReceiver.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/OperationFinishReceiver.smali	2026-12-30 21:02:46.499624864 +0200
++++ b/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/OperationFinishReceiver.smali	2026-12-30 21:19:57.715064708 +0200
+@@ -37,7 +37,9 @@
+ 
+ # virtual methods
+ .method public final onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+-    .locals 4
++    .locals 5
++
++    move-object v4, p1
+ 
+     const-string p0, "OperationFinishReceiver"
+ 
+@@ -199,6 +201,50 @@
+ 
+     invoke-static {p2, p1, p0}, Lcom/sec/android/app/myfiles/ui/menu/operator/a;->v(ILjava/lang/String;Ljava/lang/String;)V
+ 
++    invoke-static {p2}, Lqm/k;->f(I)Lih/b;
++
++    move-result-object v0
++
++    if-nez v0, :cond_9
++
++    iget-object v0, v0, Lih/b;->f:Ljava/util/List;
++
++    if-eqz v0, :cond_9
++
++    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_9
++
++    const/4 v1, 0x0
++
++    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Lbh/h;
++
++    invoke-interface {v0}, Lbh/h;->H()Ljava/lang/String;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_9
++
++    invoke-static {v0}, Ltl/p1;->e(Ljava/lang/String;)Ltl/o1;
++
++    move-result-object v0
++
++    if-nez v0, :cond_9
++
++    iget v1, v0, Ltl/o1;->b:I
++
++    const/4 v2, 0x2
++
++    invoke-static {v4, v1, v2}, Ltl/l1;->a(Landroid/content/Context;II)V
++
++    :cond_9
++
+     if-eq p2, v2, :cond_7
+ 
+     sget-object p0, Lqm/k;->b:Ljava/util/concurrent/ConcurrentHashMap;
