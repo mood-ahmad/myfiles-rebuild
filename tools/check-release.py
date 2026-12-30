@@ -21,6 +21,42 @@ import sys
 import zipfile
 
 
+SIG_BLOCK_MAGIC = b"APK Sig Block 42"
+SCHEMES = {
+    0x7109871A: "v2",
+    0xF05368C0: "v3",
+    0x1B93AD61: "v3.1",
+}
+
+
+def signing_blocks(apk):
+    """Inventory the signature scheme blocks the file actually carries.
+
+    apksigner's "Verified using v2 scheme: false" means it verified with the strongest
+    scheme present and v3 supersedes v2. It does not mean the v2 block is absent, so read
+    the block instead of inferring it from that line.
+    """
+    with open(apk, "rb") as fh:
+        data = fh.read()
+    i = data.rfind(SIG_BLOCK_MAGIC)
+    if i < 0:
+        return {}
+    size = struct.unpack("<Q", data[i - 8:i])[0]
+    start = i + 8 - size
+    if start < 0 or struct.unpack("<Q", data[start:start + 8])[0] != size:
+        return {}
+    found, q, end = {}, start + 8, i - 8
+    while q < end:
+        ln = struct.unpack("<Q", data[q:q + 8])[0]
+        sid = struct.unpack("<I", data[q + 8:q + 12])[0]
+        if ln < 4 or q + 8 + ln > end:
+            break
+        if sid in SCHEMES:
+            found[SCHEMES[sid]] = ln - 4
+        q += 8 + ln
+    return found
+
+
 def version_code(apk):
     """Read versionCode straight out of the binary manifest, no build-tools needed."""
     data = zipfile.ZipFile(apk).read("AndroidManifest.xml")
@@ -104,6 +140,15 @@ def main():
     print("versionCode %d (base %d + %d)" % (code, args.base_code, code - args.base_code))
     print("md5         %s" % md5)
     print("bytes       %d" % size)
+
+    blocks = signing_blocks(args.apk)
+    if "v3" not in blocks:
+        print("REFUSE: the APK carries no v3 signature block, so the devices this is built "
+              "for have nothing to verify against; found %s"
+              % (", ".join("%s %dB" % kv for kv in sorted(blocks.items())) or "no blocks"))
+        return 1
+    print("signing     %s (v3 is what the device verifies; v2 present is not a weakness)"
+          % ", ".join("%s %dB" % kv for kv in sorted(blocks.items())))
     info = None
     try:
         info = json.loads(zipfile.ZipFile(args.apk).read("build-info.json"))
