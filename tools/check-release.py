@@ -158,6 +158,10 @@ def main():
               "it: that is an unverifiable artifact, not a bad one. Rebuild at the commit "
               "you mean to release.", file=sys.stderr)
         return 1
+    if info.get("dirty"):
+        print("REFUSE: the tree had uncommitted changes when this APK was built, so the file is not "
+              "the commit it names. Commit or stash, rebuild, and check again.")
+        return 1
     print("provenance  %s (%s commits, versionCode %s)"
           % (info.get("commit"), info.get("commits"), info.get("versionCode")))
     if info.get("commit") != sha:

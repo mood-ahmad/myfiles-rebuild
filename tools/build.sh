@@ -308,11 +308,14 @@ PY
 # against the tag instead of against a number that two histories can share.
 BUILD_COMMIT=$(git -C "$ROOT" rev-parse HEAD)
 BUILD_COMMITS=$(git -C "$ROOT" rev-list --count HEAD)
-"$PYTHON" - "$WORK/unsigned.apk" "$NEW_PKG" "$VERSION_CODE" "$BUILD_COMMIT" "$BUILD_COMMITS" "$BASE_MD5" <<'PY'
+# A build with uncommitted changes is not the commit it names. Record it here and let
+# check-release refuse the file, so a dirty build stays useful locally and can never ship.
+if [ -z "$(git -C "$ROOT" status --porcelain)" ]; then BUILD_DIRTY=false; else BUILD_DIRTY=true; fi
+"$PYTHON" - "$WORK/unsigned.apk" "$NEW_PKG" "$VERSION_CODE" "$BUILD_COMMIT" "$BUILD_COMMITS" "$BASE_MD5" "$BUILD_DIRTY" <<'PY'
 import json, sys, zipfile
-apk, pkg, code, commit, commits, base_md5 = sys.argv[1:7]
+apk, pkg, code, commit, commits, base_md5, dirty = sys.argv[1:8]
 info = {"package": pkg, "versionCode": int(code), "commit": commit,
-        "commits": int(commits), "base_md5": base_md5}
+        "commits": int(commits), "base_md5": base_md5, "dirty": dirty == "true"}
 with zipfile.ZipFile(apk, "a") as z:
     z.writestr("build-info.json", json.dumps(info, sort_keys=True, indent=1) + "\n")
 print("   build-info: %s (%s commits, versionCode %s)" % (commit[:12], commits, code))
