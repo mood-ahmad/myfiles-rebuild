@@ -13,9 +13,11 @@ TREE=$1; NEW=$2; shift 2
 for rel in "$@"; do
   [ -f "$TREE/$rel" ] || { echo "error: $TREE/$rel does not exist" >&2; exit 1; }
   [ -f "$NEW/$rel" ] || { echo "error: $NEW/$rel does not exist" >&2; exit 1; }
-  diff -q "$TREE/$rel" "$NEW/$rel" >/dev/null && continue
+  if diff -q "$TREE/$rel" "$NEW/$rel" >/dev/null; then continue; fi
   echo "diff --git a/$rel b/$rel"
   echo "--- a/$rel"
   echo "+++ b/$rel"
-  diff -u --label "a/$rel" --label "b/$rel" "$TREE/$rel" "$NEW/$rel" | tail -n +3
+  # diff exits 1 when the files differ, which under pipefail would end the script after the first
+  # file; the difference is the point here, so the status is deliberately ignored.
+  diff -u --label "a/$rel" --label "b/$rel" "$TREE/$rel" "$NEW/$rel" | tail -n +3 || true
 done

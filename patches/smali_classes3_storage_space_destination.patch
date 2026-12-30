@@ -1,13 +1,13 @@
 # StatFs-based space check for one directory, so a write can ask about the volume it is about to
 # write into instead of the data partition. d(String) answers the question; f(File) is the throwing
-# form the write paths call - it measures the file's directory (or the file itself when it is a
-# directory), does nothing when that directory does not exist yet, and throws the same Lch/f with
-# Lch/a->V the previous extract check threw when space is short. Same arithmetic as sn/a.b(): 5
-# percent of the volume total, clamped between 300 MB and 1 GB.
+# form the write paths call - it measures the nearest existing ancestor of the file's directory,
+# because a destination folder that does not exist yet lives on the same volume as the ancestor it
+# will be created under, and it returns silently only when no ancestor exists at all. Same
+# arithmetic as sn/a.b(): 5 percent of the volume total, clamped between 300 MB and 1 GB.
 diff --git a/smali_classes3/sn/a.smali b/smali_classes3/sn/a.smali
 --- a/smali_classes3/sn/a.smali
 +++ b/smali_classes3/sn/a.smali
-@@ -288,3 +288,133 @@
+@@ -288,3 +288,137 @@
  
      return-void
  .end method
@@ -117,7 +117,11 @@ diff --git a/smali_classes3/sn/a.smali b/smali_classes3/sn/a.smali
 +
 +    if-nez v1, :cond_3
 +
-+    return-void
++    invoke-virtual {v0}, Ljava/io/File;->getParentFile()Ljava/io/File;
++
++    move-result-object v0
++
++    goto :goto_0
 +
 +    :cond_3
 +    invoke-virtual {v0}, Ljava/io/File;->getPath()Ljava/lang/String;
