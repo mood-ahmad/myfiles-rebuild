@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,217 @@
+@@ -0,0 +1,261 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -218,6 +218,50 @@
 +
 +    return-void
 +.end method
++
++# The one-UI button shape. Losing it leaves the button with the shape its XML already gives it, so
++# the fallback is deliberately empty: a button that looks plain is a usable button.
++.method public static semSetButtonShapeEnabled(Landroid/widget/TextView;Z)V
++    .locals 3
++
++    :try_start_0
++    const-class v0, Landroid/widget/TextView;
++
++    const-string v1, "semSetButtonShapeEnabled"
++
++    sget-object v2, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
++
++    filled-new-array {v2}, [Ljava/lang/Class;
++
++    move-result-object v2
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
++
++    move-result-object v1
++
++    filled-new-array {v1}, [Ljava/lang/Object;
++
++    move-result-object v1
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    const-string v0, "semSetButtonShapeEnabled unavailable; the button keeps its XML shape"
++
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->fail(Ljava/lang/String;)V
++
++    return-void
++.end method
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 @@ -209,7 +209,7 @@
@@ -305,3 +349,85 @@
  
      invoke-virtual {p1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
  
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/search/FileListItemSearchRecent.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/search/FileListItemSearchRecent.smali
+@@ -404,7 +404,7 @@
+ 
+     const/4 v0, 0x1
+ 
+-    invoke-virtual {v2, v0}, Landroid/widget/TextView;->semSetButtonShapeEnabled(Z)V
++    invoke-static {v2, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetButtonShapeEnabled(Landroid/widget/TextView;Z)V
+ 
+     :cond_0
+     invoke-static {p1}, Lkotlin/jvm/internal/j;->b(Ljava/lang/Object;)V
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubList.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubList.smali
+@@ -1102,7 +1102,7 @@
+ 
+     const/4 v1, 0x1
+ 
+-    invoke-virtual {v0, v1}, Landroid/widget/Button;->semSetButtonShapeEnabled(Z)V
++    invoke-static {v0, v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetButtonShapeEnabled(Landroid/widget/TextView;Z)V
+ 
+     :cond_2
+     iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubList;->enterPageButton:Landroid/widget/Button;
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeGroupAdapter.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeGroupAdapter.smali
+@@ -659,7 +659,7 @@
+ 
+     const/4 p0, 0x1
+ 
+-    invoke-virtual {p1, p0}, Landroid/widget/TextView;->semSetButtonShapeEnabled(Z)V
++    invoke-static {p1, p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetButtonShapeEnabled(Landroid/widget/TextView;Z)V
+ 
+     return-void
+ 
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager.smali
+@@ -655,13 +655,13 @@
+ 
+     const/4 v1, 0x1
+ 
+-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->semSetButtonShapeEnabled(Z)V
++    invoke-static {v0, v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetButtonShapeEnabled(Landroid/widget/TextView;Z)V
+ 
+     iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager;->bottomViewBinding:Lah/o0;
+ 
+     iget-object v0, v0, Lah/o0;->G:Lcom/sec/android/app/myfiles/ui/widget/LimitedTextView;
+ 
+-    invoke-virtual {v0, v1}, Landroid/widget/TextView;->semSetButtonShapeEnabled(Z)V
++    invoke-static {v0, v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetButtonShapeEnabled(Landroid/widget/TextView;Z)V
+ 
+     :cond_0
+     iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager;->bottomViewBinding:Lah/o0;
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/PreviewCompressedActivity.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/PreviewCompressedActivity.smali
+@@ -1215,7 +1215,7 @@
+ 
+     const/4 v1, 0x1
+ 
+-    invoke-virtual {v0, v1}, Landroid/widget/Button;->semSetButtonShapeEnabled(Z)V
++    invoke-static {v0, v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetButtonShapeEnabled(Landroid/widget/TextView;Z)V
+ 
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/PreviewCompressedActivity;->getBottomMenu()Lah/v0;
+ 
+@@ -1223,7 +1223,7 @@
+ 
+     iget-object v0, v0, Lah/v0;->e:Landroid/widget/Button;
+ 
+-    invoke-virtual {v0, v1}, Landroid/widget/Button;->semSetButtonShapeEnabled(Z)V
++    invoke-static {v0, v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetButtonShapeEnabled(Landroid/widget/TextView;Z)V
+ 
+     :cond_0
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/PreviewCompressedActivity;->getBottomMenu()Lah/v0;
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/widget/SortByItemLayout.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/widget/SortByItemLayout.smali
+@@ -1744,7 +1744,7 @@
+ 
+     const/4 v0, 0x1
+ 
+-    invoke-virtual {p0, v0}, Landroid/widget/TextView;->semSetButtonShapeEnabled(Z)V
++    invoke-static {p0, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetButtonShapeEnabled(Landroid/widget/TextView;Z)V
+ 
+     :cond_0
+     return-void
