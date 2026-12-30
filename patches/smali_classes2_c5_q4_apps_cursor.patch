@@ -1,0 +1,10 @@
+--- a/smali_classes2/q4/g.smali
++++ b/smali_classes2/q4/g.smali
+@@ -539,6 +539,7 @@
+     :try_end_0
+     .catch Landroid/os/DeadObjectException; {:try_start_0 .. :try_end_0} :catch_5
+     .catch Landroid/os/BadParcelableException; {:try_start_0 .. :try_end_0} :catch_4
++    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_5
+ 
+     if-eqz v6, :cond_8
+ 
