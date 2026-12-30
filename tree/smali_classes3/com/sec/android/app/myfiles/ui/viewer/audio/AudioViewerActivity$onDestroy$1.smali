@@ -222,7 +222,7 @@
 
     if-eqz v1, :cond_0
 
-    const-string v3, "com.sec.android.app.myfiles.FileProvider"
+    const-string v3, "com.moodahmad.filez.manager.FileProvider"
 
     invoke-virtual {v1}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
 

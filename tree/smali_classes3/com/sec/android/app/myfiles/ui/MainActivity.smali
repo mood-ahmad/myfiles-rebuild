@@ -4087,12 +4087,6 @@
 
     invoke-super {p0}, Lh/p;->onStart()V
 
-    # One UI open/close transitions. Called here rather than in onCreate: onCreate
-    # has two exit paths and the content view is set by then, so onStart is the
-    # first point guaranteed to run after the view exists. overridePendingTransition
-    # only; this device's framework has no Activity.setOverrideActivityTransition.
-    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/MainActivity;->applyOneUiTransitions(Landroid/app/Activity;)V
-
     return-void
 .end method
 
@@ -4400,26 +4394,5 @@
 
     iput-object p1, p0, Lcom/sec/android/app/myfiles/ui/MainActivity;->logTag:Ljava/lang/String;
 
-    return-void
-.end method
-
-.method private static final applyOneUiTransitions(Landroid/app/Activity;)V
-    .locals 2
-
-    :try_start_0
-    const v0, 0x7f010000
-
-    const v1, 0x7f010001
-
-    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->overridePendingTransition(II)V
-    :try_end_0
-    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
-
-    goto :goto_0
-
-    :catch_0
-    move-exception v0
-
-    :goto_0
     return-void
 .end method

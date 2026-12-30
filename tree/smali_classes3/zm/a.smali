@@ -464,7 +464,7 @@
     goto :goto_0
 
     :cond_2
-    const-string v2, "com.sec.android.app.myfiles.FileProvider"
+    const-string v2, "com.moodahmad.filez.manager.FileProvider"
 
     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
@@ -1383,7 +1383,7 @@
     goto :goto_1
 
     :cond_3
-    const-string v5, "com.sec.android.app.myfiles.FileProvider"
+    const-string v5, "com.moodahmad.filez.manager.FileProvider"
 
     invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
