@@ -6,8 +6,12 @@ keystore/
 *.keystore
 *.jks
 
-# The decoded tree carries the APK's own META-INF metadata; the build/ rule above would
-# otherwise hide the one under META-INF/com/android/build/.
-!tree/META-INF/com/android/build/
-!tree/META-INF/com/android/build/gradle/
-!tree/META-INF/com/android/build/gradle/app-metadata.properties
+# The decoded tree carries the APK's own META-INF metadata; the build/ rule above would otherwise
+# hide the one under META-INF/com/android/build/. A fresh apktool decode puts META-INF inside its
+# "unknown" directory, so the exceptions name that path - the one the file actually lives at.
+!tree/unknown/META-INF/
+!tree/unknown/META-INF/com/
+!tree/unknown/META-INF/com/android/
+!tree/unknown/META-INF/com/android/build/
+!tree/unknown/META-INF/com/android/build/gradle/
+!tree/unknown/META-INF/com/android/build/gradle/app-metadata.properties
