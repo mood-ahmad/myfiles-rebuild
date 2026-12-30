@@ -57,6 +57,24 @@ def signing_blocks(apk):
     return found
 
 
+# The certificate every build must be signed with. It is the debug key this project has used for
+# every release, and it is what lets a new APK install over the previous one on the same phone.
+# The keystore itself is not in the repo (see docs/build-environment.md); this is its public
+# fingerprint, which is safe to record and is what the check below compares against.
+EXPECTED_CERT_SHA256 = "bb9ebb9aca85f2edfd98f70dd5242b0eccf7439df0e6ffd6c4c9113c82da11ff"
+
+
+def cert_sha256(apk, apksigner):
+    out = subprocess.run([apksigner, "verify", "--print-certs", apk],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        return None, (out.stdout + out.stderr).strip()
+    for line in out.stdout.splitlines():
+        if "certificate SHA-256 digest" in line:
+            return line.split(":", 1)[1].strip().replace(":", "").lower(), None
+    return None, "no certificate digest in apksigner output"
+
+
 def version_code(apk):
     """Read versionCode straight out of the binary manifest, no build-tools needed."""
     data = zipfile.ZipFile(apk).read("AndroidManifest.xml")
@@ -113,6 +131,7 @@ def main():
     ap.add_argument("--commit", required=True)
     ap.add_argument("--base-code", type=int, default=1560303000)
     ap.add_argument("--repo", default=".")
+    ap.add_argument("--apksigner", default=os.environ.get("APKSIGNER", "apksigner"))
     args = ap.parse_args()
 
     sha = subprocess.run(["git", "-C", args.repo, "rev-parse", args.commit],
@@ -149,6 +168,19 @@ def main():
         return 1
     print("signing     %s (v3 is what the device verifies; v2 present is not a weakness)"
           % ", ".join("%s %dB" % kv for kv in sorted(blocks.items())))
+
+    digest, why = cert_sha256(args.apk, args.apksigner)
+    if digest is None:
+        print("REFUSE: could not read the signing certificate (%s). Pass --apksigner or set "
+              "APKSIGNER to the apksigner from build-tools 35." % why, file=sys.stderr)
+        return 1
+    if digest != EXPECTED_CERT_SHA256:
+        print("REFUSE: this APK is signed by %s, not by the project certificate %s. It would not "
+              "install over the last build on the same phone. Use the keystore described in "
+              "docs/build-environment.md and rebuild." % (digest, EXPECTED_CERT_SHA256),
+              file=sys.stderr)
+        return 1
+    print("certificate %s (matches the project certificate)" % digest)
     info = None
     try:
         info = json.loads(zipfile.ZipFile(args.apk).read("build-info.json"))
