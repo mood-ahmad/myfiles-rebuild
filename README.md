@@ -32,7 +32,8 @@ First published build: release `v0.1.0` (`filemanager14.apk`).
 | `patches/` | five smali patches, applied by the build |
 | `tree/` | a decoded tree with the patches applied, kept as a reference copy; the build decodes its own |
 | `resources/` | the patched manifest and resource table produced earlier by hand, kept as a reference for the reproducibility checks |
-| `keystore/filemanager-debug.keystore` | debug signing key |
+
+The signing keystore is **not** in this repository. See Signing below.
 
 ## Requirements
 
@@ -52,9 +53,12 @@ BUILD_TOOLS=/path/to/android/build-tools/34.0.0 ./tools/build.sh
 Output: `build/filemanager.apk`. A full run takes about a minute and prints the size and
 md5 at the end.
 
-Every path is an environment variable with a default: `BASE`, `APKTOOL`, `PATCHES`,
-`KEYSTORE`, `WORK`, `TREE`, `OUT`, `BUILD_TOOLS`, `JAVA`, `PYTHON`, `OLD_PKG`, `NEW_PKG`,
-`DEX_API`, `KS_PASS`, `KEY_ALIAS`, `KEY_PASS`.
+Paths are environment variables with defaults: `BASE`, `APKTOOL`, `PATCHES`, `WORK`,
+`TREE`, `OUT`, `BUILD_TOOLS`, `JAVA`, `PYTHON`, `OLD_PKG`, `NEW_PKG`, `DEX_API`.
+
+Four have **no defaults and must be set**: `KEYSTORE` (path to the signing keystore),
+`KS_PASS`, `KEY_ALIAS`, `KEY_PASS`. The build stops with a clear message if one is
+missing. See Signing.
 
 What the script does:
 
@@ -77,12 +81,19 @@ What the script does:
 
 ## Reproducibility
 
-Both patchers reproduce the artefacts that were originally fixed by hand, byte for byte:
+The resource-table patcher reproduces the artefact that was originally fixed by hand, byte
+for byte:
 
 | Output | md5 |
 | --- | --- |
-| `patch_manifest.py` on the base APK | `096c96820634955ca452b45813d10606` (identical to `resources/AndroidManifest.xml`) |
 | `patch_arsc.py` on the base APK | `2294cf0790b60e90114511285685bdf6` (identical to `resources/resources.arsc`) |
+
+`patch_manifest.py` no longer matches `resources/AndroidManifest.xml`
+(`096c96820634955ca452b45813d10606`): that file was patched by hand for the package,
+the authorities and the permission declarations only, and the script now also rewrites
+`<uses-permission>` names and provider `readPermission`/`writePermission`, which is 12
+more attributes. `tools/verify_manifest.py` shows the difference: 12 attributes in the
+old file still referenced the old package, none in the new one.
 
 `patch_arsc.py` only overwrites the 128-character UTF-16 package name field in the
 `ResTable_package` header; no offset in the file moves, which is why the result is
@@ -175,6 +186,25 @@ An outside static audit of the notes repository raised five points. What was don
    dex -> repack -> align -> sign, with every path a parameter.
 5. **README did not record any of this.** This section, plus the caveats below.
 
+A second audit raised two more:
+
+6. **The keystore and its passwords were committed to a repository that is public.**
+   Fixed in the working tree: the keystore is out of git (`.gitignore` covers
+   `keystore/`, `*.keystore`, `*.jks`), a copy is kept outside the repository, and
+   `build.sh` takes `KEYSTORE`, `KS_PASS`, `KEY_ALIAS` and `KEY_PASS` from the
+   environment with no defaults. The README now describes how to create a keystore
+   instead of publishing one, and warns that a new signing key cannot update the
+   installed package in place. **The old keystore is still in this repository's history
+   (commits e3ce881..5e2bf32), so it must be treated as known.** Removing it from
+   history needs a rewrite and a force-push; rotating it needs an uninstall/reinstall
+   on the phone.
+7. **Permission references were not rewritten.** Fixed: `patch_manifest.py` now rewrites
+   `<permission>`, `<permission-group>`, `<permission-tree>`, `<uses-permission>`,
+   `<uses-permission-sdk-23>`, provider `readPermission`/`writePermission`, and
+   `android:permission` on components, always typed + raw. `tools/verify_manifest.py`
+   checks the result: 188 permission and provider attributes, none referencing the old
+   package, and it is a build step now, so a regression fails the build.
+
 ## Known caveats
 
 - `overridePendingTransition` set inside an activity affects the transitions that
@@ -192,8 +222,29 @@ An outside static audit of the notes repository raised five points. What was don
 
 ## Signing
 
-Debug keystore at `keystore/filemanager-debug.keystore`: store password `android`, key
-alias `dbg`, key password `android`, certificate SHA-256
-`BB:9E:BB:9A:CA:85:F2:ED:FD:98:F7:0D:D5:24:2B:0E:CC:F7:43:9D:F0:E6:FF:D6:C4:C9:11:3C:82:DA:11:FF`.
+The keystore is not in this repository. Create your own once and keep it somewhere
+outside git:
 
-Every build must be signed with the same key or the update install fails.
+```sh
+keytool -genkeypair -v -keystore filemanager.jks -alias dbg \
+  -keyalg RSA -keysize 2048 -validity 10000 \
+  -storepass <store-password> -keypass <key-password> \
+  -dname "CN=Android Debug,O=Android,C=US"
+```
+
+Then build with:
+
+```sh
+KEYSTORE=/path/to/filemanager.jks KS_PASS=... KEY_ALIAS=dbg KEY_PASS=... ./tools/build.sh
+```
+
+The build that is installed on the phone today was signed with a debug key whose
+certificate SHA-256 is
+`BB:9E:BB:9A:CA:85:F2:ED:FD:98:F7:0D:D5:24:2B:0E:CC:F7:43:9D:F0:E6:FF:D6:C4:C9:11:3C:82:DA:11:FF`.
+That key is kept outside the repository; it is what makes in-place updates of the
+installed package possible.
+
+**Changing the signing key means the installed package cannot be updated in place.**
+Android only accepts an update signed with the same certificate, so the app has to be
+uninstalled and reinstalled, which loses its data and settings. Every build must be
+signed with the same key.

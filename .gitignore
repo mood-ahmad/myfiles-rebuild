@@ -2,3 +2,6 @@ build/
 tree/build/
 __pycache__/
 *.pyc
+keystore/
+*.keystore
+*.jks
