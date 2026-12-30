@@ -16,7 +16,7 @@ which is public.
 
 - Installs and launches as a separate package; files list loads.
 - Several parts of the UI are still missing or unstable.
-- Manage storage no longer crashes: the entry takes the app's own unsupported path.
+- Manage storage opens Samsung's own storage screen: the entry sends `com.sec.android.app.myfiles.manage_storage.RUN_STORAGE_ANALYSIS` to `com.sec.android.app.myfiles` (the base APK's exported `ManageStorageActivity`), with the app's own screen as the fallback if that activity is absent. Shipped in v0.2.10; the landing has not been confirmed on a device.
 - Exactly one LAUNCHER entry (MainActivity with MAIN), enforced by a build check.
 - File sharing through our own FileProvider resolves our authority (see below).
 - Activity transitions **are** applied, through `overrideActivityTransition` (API 34+); an
@@ -406,7 +406,7 @@ contradictions (C1-C16). State at this commit:
 | H2 apktool failure classification too broad | fixed earlier and verified here: the match is `failed linking`, `adaptive-icon` or `aapt2: error` only |
 | H3 keystore passwords on argv | fixed: `--ks-pass file:` / `--key-pass file:` with mode-600 temp files, removed after signing |
 | H4 the leaked debug key still signs updates | not rotated, by decision. The key was in history while the repo was briefly public, so it must be treated as known; it is a debug key used only for this app's own installs. Any build handed to other people needs a fresh private key and an uninstall/reinstall plan |
-| H5 transition patch used the wrong API/lifecycle | fixed by deleting the patch: `overridePendingTransition` is a no-op at targetSdk 34+ and the replacement is missing from this framework |
+| H5 transition patch used the wrong API/lifecycle | fixed: the patch was rewritten, not deleted. `patches/smali_classes3_activity_transitions.patch` is in the tree and patches two files, calling `Activity.overrideActivityTransition(III)`, which is the API that exists on this framework at this targetSdk. The earlier attempt used `overridePendingTransition`, which is a no-op at targetSdk 34+ |
 | H6 authorities renamed in the manifest but hardcoded in smali | fixed: eight FileProvider authority sites rewritten, plus a build check over every dex |
 | H7 the `all(renamed)` authority skip | fixed earlier: unmappable authorities are a hard error, with `KEEP_AUTHORITIES` as the explicit exception |
 | H8 elements/attributes neither rewritten nor verified | partially: the verified set is package, authorities, provider read/writePermission, permission elements, uses-permission, component permission and the LAUNCHER entry. Not rewritten on purpose: component class names, intent action strings, meta-data keys (see Identity patching) |
@@ -433,7 +433,7 @@ re-enabling it needs the condition in the last column, not just a code change.
 | Samsung customization service (`PROVIDER_CHANGED`) | disabled | same reason: `CustomizationServiceReceiver` unexported, the sender is Samsung's Rubin provider and cannot reach a renamed package | same as above |
 | App update check against Galaxy Apps | disabled | `MenuAppUpdateChecker` returns early; the update path would install Samsung's package, not this one | a real update channel for this package |
 | Manage storage (Samsung AnalyzeStorage) | partly working | the app shows its own "not supported" screen. Samsung Settings' provider grants its permissions to Samsung-signed callers only, so the deep path cannot work | a Samsung signature, or a local implementation of the analysis |
-| Activity transitions | disabled | `setOverrideActivityTransition` does not exist in the device framework at this targetSdk and `overridePendingTransition` is a no-op | a framework API that exists on the target device |
+| Activity transitions | working | `Activity.overrideActivityTransition(III)` is the API on this framework and `patches/smali_classes3_activity_transitions.patch` calls it in two files; `overridePendingTransition` is a no-op at targetSdk 34+ and is not used. The name `setOverrideActivityTransition` appears nowhere in the tree - it was an error in this document | none; a device check of the animation is in the device check list |
 | Samsung search schema (`files_recent`, `files_cloud`) | working, in Samsung's namespace | the schema name is Samsung's, and the SCS provider may or may not accept a name that is not the caller's Samsung package; see Known limitations | a device test of a renamed schema |
 | Bixby app functions, app-icon-on-home, shortcuts | untested | the intents now resolve to this package, but nobody has exercised them on a device | the device check list in the release notes |
 
