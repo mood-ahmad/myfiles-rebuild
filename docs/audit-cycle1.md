@@ -1,5 +1,15 @@
 # Cycle 1 defects: what was checked, and what the code says
 
+## How to read a verdict
+
+- **confirmed** - I read the code at HEAD and the defect is there. It obliges a fix, and the row names what changed.
+- **refuted** - I read the code at HEAD and the claim does not hold. It obliges the reason, naming the code that makes it untrue, so the next person can check that one place instead of re-reading the whole path.
+- **documented** - it is real but it is deliberate, or it is the user's decision to keep. It obliges a written reason in the repo, not a code change.
+- **open** - not established yet, in either direction. It obliges nothing and promises nothing; the row says what the next step is.
+
+Nothing is marked refuted because a repro failed. A refutation here always points at the code that
+would have to be wrong for the claim to be right.
+
 One row per item from the consolidated list. A verdict is only written here after reading the
 code at HEAD; "refuted" means the claim does not hold at HEAD and says where it breaks. Line
 numbers are for the commit named in the row, because they move.
