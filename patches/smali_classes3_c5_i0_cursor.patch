@@ -1,0 +1,24 @@
+--- a/smali_classes3/di/i0.smali
++++ b/smali_classes3/di/i0.smali
+@@ -2101,9 +2101,13 @@
+ 
+     const/4 v13, 0x0
+ 
++    :try_start_space4
+     invoke-virtual {v1, v10, v13, v13, v13}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/CancellationSignal;)Landroid/database/Cursor;
+ 
+     move-result-object v1
++    :try_end_space4
++
++    .catch Ljava/lang/Exception; {:try_start_space4 .. :try_end_space4} :catch_space4
+ 
+     if-eqz v1, :cond_1e
+ 
+@@ -3393,4 +3397,7 @@
+         0x28979c -> :sswitch_1
+         0x292859 -> :sswitch_0
+     .end sparse-switch
++
++    :catch_space4
++    goto :cond_1e
+ .end method
