@@ -115,6 +115,23 @@ signature, and each one killed the process:
 
 Patching `tl.x1.l` at the source covers every caller of the user-info check.
 
+### Activity transitions (read before touching this)
+
+The app ships One UI transition animations (`res/anim/activity_open_enter.xml`,
+`activity_open_exit.xml`, ids `0x7f010000` / `0x7f010001`) but never applied them, and
+`MyFiles.Default` sets no `windowAnimationStyle`.
+
+`MainActivity.onStart` now calls `applyOneUiTransitions`, which calls
+`overridePendingTransition(activity_open_enter, activity_open_exit)` wrapped in a
+`catch (Throwable)` so a transition problem can never stop the activity from opening.
+`MainActivity1-4` extend `MainActivity` and inherit it.
+
+**Do not use `Activity.setOverrideActivityTransition`.** This device's Samsung Android 16
+framework does not ship it even though `SDK_INT` is 36; calling it throws
+`java.lang.NoSuchMethodError: No virtual method setOverrideActivityTransition(III)V in
+class Landroid/app/Activity;` and killed the app in build `1e4cbdf4`. An SDK_INT guard
+does not help, because the method is simply absent from `framework.jar`.
+
 ### Manage storage
 
 The Manage storage page reads its overview from
