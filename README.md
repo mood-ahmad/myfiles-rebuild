@@ -11,26 +11,75 @@ Goal: same UI and behaviour, own package identity, no Samsung signature requirem
 - Files list loads; several parts of the UI are still missing/unstable.
 - Open question: an extra launcher icon appears after install (unresolved).
 
-## Toolchain
+First working build: release `v0.1.0` (`filemanager14.apk`).
 
-- JDK 17
-- apktool 2.9.x
-- Android build-tools 36 (aapt2, zipalign, apksigner)
-- No Gradle/SDK build needed; we never recompile resources.
+## What is in the repo
 
-## Pipeline (this is what actually works on this APK)
+| Path | What it is |
+| --- | --- |
+| `base/myfiles-15.6.03.3.apk` | the original Samsung My Files APK, untouched (md5 `e57e65050d91daa89f08887cfff8eed8`) |
+| `tree/` | the apktool-decoded project: smali, smali_classes2, smali_classes3, res, assets, unknown, `apktool.yml`. `tree/lib` and `tree/build` are not stored (restored/produced at build time) |
+| `patches/` | the three smali patches, **already applied in `tree/`** |
+| `resources/AndroidManifest.xml` | patched binary manifest (package renamed) |
+| `resources/resources.arsc` | patched resource table (package renamed) |
+| `tools/apktool.jar` | apktool 2.11.1 |
+| `tools/build.sh` | the build |
+| `tools/axml.py`, `tools/patch_manifest.py` | the scripts that produce `resources/AndroidManifest.xml` from the base APK |
+| `keystore/filemanager-debug.keystore` | debug signing key |
 
-1. `apktool d` the original APK once (pristine copy).
-2. Apply the smali patches in `patches/` to the decoded tree.
-3. `apktool b` the tree. Resource compilation fails on purpose (aapt2 rejects `$` in
-   decoded resource file names and the targetSdk 37 dex version); the smali step still
-   writes `classes*.dex` into `build/apk/`.
-4. Repack the ORIGINAL zip, substituting:
-   - `AndroidManifest.xml` with the patched binary AXML
-   - `resources.arsc` with the patched resource table
-   - `classes.dex`, `classes2.dex`, `classes3.dex` with the rebuilt ones
-   and dropping `SEC-INF/*` plus two large unused assets.
-5. `zipalign -p -f 4`, then `apksigner sign` with the debug keystore.
+The tree and the patches agree: `tree/` already contains the patched smali. Re-applying
+`patches/` to a fresh decode of the base APK reproduces it.
+
+## Requirements
+
+- JDK 17 (apktool 2.11.1)
+- python3
+- Android build-tools with `zipalign` and `apksigner` (34.0.0 or newer)
+- No Gradle, no Android SDK build: resources are never recompiled.
+
+## Build
+
+```sh
+git clone https://github.com/mood-ahmad/myfiles-rebuild
+cd myfiles-rebuild
+BUILD_TOOLS=/path/to/android/build-tools/34.0.0 ./tools/build.sh
+```
+
+`BUILD_TOOLS` defaults to `$ANDROID_HOME/build-tools/34.0.0`. The result is
+`build/filemanager.apk`.
+
+What the script does:
+
+1. `java -jar tools/apktool.jar b tree` to rebuild the dex files into
+   `tree/build/apk/`. apktool also recompiles resources into a throwaway APK; that
+   result is discarded, because the build repacks the base APK with the patched
+   `resources.arsc`. On builds where resource compilation does fail (aapt2 rejecting
+   `$` in decoded file names), the smali step has already written the dex files, so
+   the build carries on.
+2. Repack the **original** APK, substituting `AndroidManifest.xml`,
+   `resources.arsc`, `classes.dex`, `classes2.dex` and `classes3.dex` from the patched
+   files, dropping `SEC-INF/*`, the original signatures and two large unused assets.
+   Native libs come from the base APK this way.
+3. `zipalign -p -f 4`, then `apksigner sign` with the debug keystore.
+
+`tree/apktool.yml` keeps `minSdkVersion: 33` on purpose: apktool 2.11.1 derives the
+dex version from it, and with the real value (36) it aborts with
+`dexVersion must be within [0, 999]`. The APK's real `minSdkVersion`/`targetSdkVersion`
+(36/37) come from `resources/AndroidManifest.xml`, so this only affects the dex header
+(dalvik 040).
+
+A full build takes about 35 s and produces a ~40.9 MB APK with package
+`com.moodahmad.filez.manager`, versionCode 1560303000, versionName 15.6.03.3.
+
+To redo the manifest from the base APK:
+
+```sh
+cd tools
+python3 patch_manifest.py   # writes /tmp/manifest_patched.bin
+```
+
+`patch_manifest.py` imports `axml` as a sibling module, so it has to run from inside
+`tools/`, and `SRC` points at the base APK path.
 
 ## Identity patching (two bugs that cost hours)
 
@@ -64,5 +113,10 @@ Patching `tl.x1.l` at the source covers every caller of the user-info check.
 
 ## Signing
 
-Debug keystore only (`filemanager-debug.keystore`, store/key password `android`,
-alias `dbg`). Every build must be signed with the same key or the update install fails.
+Debug keystore only, at `keystore/filemanager-debug.keystore`:
+
+- store password `android`
+- key alias `dbg`, key password `android`
+- SHA-256 `BB:9E:BB:9A:CA:85:F2:ED:FD:98:F7:0D:D5:24:2B:0E:CC:F7:43:9D:F0:E6:FF:D6:C4:C9:11:3C:82:DA:11:FF`
+
+Every build must be signed with the same key or the update install fails.
