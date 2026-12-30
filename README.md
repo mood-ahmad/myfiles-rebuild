@@ -10,6 +10,9 @@ Goal: same UI and behaviour, own package identity, no Samsung signature requirem
 - Installs and launches as a separate package.
 - Files list loads; several parts of the UI are still missing/unstable.
 - Open question: an extra launcher icon appears after install (unresolved).
+- Manage storage no longer crashes: the entry now takes the app's own unsupported
+  path (home screen opens, the reason is logged). The real Manage storage page needs
+  Samsung Settings' AnalyzeStorage provider, which is out of reach (see below).
 
 First working build: release `v0.1.0` (`filemanager14.apk`).
 
@@ -19,7 +22,7 @@ First working build: release `v0.1.0` (`filemanager14.apk`).
 | --- | --- |
 | `base/myfiles-15.6.03.3.apk` | the original Samsung My Files APK, untouched (md5 `e57e65050d91daa89f08887cfff8eed8`) |
 | `tree/` | the apktool-decoded project: smali, smali_classes2, smali_classes3, res, assets, unknown, `apktool.yml`. `tree/lib` and `tree/build` are not stored (restored/produced at build time) |
-| `patches/` | the three smali patches, **already applied in `tree/`** |
+| `patches/` | the four smali patches, **already applied in `tree/`** |
 | `resources/AndroidManifest.xml` | patched binary manifest (package renamed) |
 | `resources/resources.arsc` | patched resource table (package renamed) |
 | `tools/apktool.jar` | apktool 2.11.1 |
@@ -108,8 +111,26 @@ signature, and each one killed the process:
 | `MenuAppUpdateChecker.checkAppUpdate` / `checkAppUpdateStates` | stubbed to `return-void` |
 | `tl.x1.l(Context)` = `isMainUser()` -> `UserManager.semGetSemUserInfo` (needs `QUERY_USERS`) | stubbed to return `true` |
 | `xm.q.a(Context)` -> `SemEventDelegationManager` via `SemUnionManager` | stubbed to `return-void` |
+| Manage storage entry -> `ManageStorageHomeController.loadHomeSummary` -> Samsung Settings `MyFilesProvider` | support check forced to the unsupported branch (`rl/d.smali`) |
 
 Patching `tl.x1.l` at the source covers every caller of the user-info check.
+
+### Manage storage
+
+The Manage storage page reads its overview from
+`content://com.samsung.android.settings.managestorage/*`, served by
+`com.samsung.android.settings.analyzestorage.external.providers.MyFilesProvider`. That
+provider only grants `com.sec.android.app.myfiles.permission.READ/WRITE` to
+Samsung-signed callers, so opening it from this package throws
+`SecurityException: Permission Denial` inside the controller's coroutine and kills the
+process.
+
+`rl/d.smali` decides whether the entry opens the page (`Lrm/h;->e0`) or falls back.
+`patches/smali_classes3_rl_d_manage_storage.patch` forces the fallback: the entry logs
+"AnalyzeStorage is not supported in this mode, So MyFiles home screen will be opened."
+and opens the normal home screen. Replacing the data model with public APIs would mean
+rewriting the controller's sources (app sizes, total app size, sub-user capacity, app
+cache info all come from that provider), not a local patch.
 
 ## Signing
 
