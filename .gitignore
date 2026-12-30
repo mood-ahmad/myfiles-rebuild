@@ -5,3 +5,9 @@ __pycache__/
 keystore/
 *.keystore
 *.jks
+
+# The decoded tree carries the APK's own META-INF metadata; the build/ rule above would
+# otherwise hide the one under META-INF/com/android/build/.
+!tree/META-INF/com/android/build/
+!tree/META-INF/com/android/build/gradle/
+!tree/META-INF/com/android/build/gradle/app-metadata.properties
