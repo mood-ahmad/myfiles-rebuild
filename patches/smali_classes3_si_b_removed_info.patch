@@ -1,9 +1,8 @@
 # F1 and the write-time space check share si/b.smali, so they share one patch: a patch that
 # applies only after another patch to the same file cannot be dry-run against the pristine tree,
-# and apply.sh refuses an offset. The space check measures the volume the write lands on, once per
-# operation (flag on the task object), after ensuring the destination parent exists; the failure is
-# the same Lch/f with Lch/a->V the earlier extract check threw. An overwrite into an existing folder
-# creates nothing and is checked once.
+# and apply.sh refuses an offset. The check measures before it creates anything and sets its flag
+# only after the check passes, so a failed check does not leave a retry unguarded and a destination
+# that aborts for space does not keep directories the user did not ask for.
 diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
 --- a/smali_classes3/si/b.smali
 +++ b/smali_classes3/si/b.smali
@@ -24,7 +23,7 @@ diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
      :goto_2
      iget-object p0, p0, Lsi/b;->k:Lhh/r;
  
-@@ -1020,6 +1023,53 @@
+@@ -1020,6 +1023,36 @@
  
      iget-object v13, v5, Lih/h;->c:Ljava/lang/String;
  
@@ -32,49 +31,32 @@ diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
 +
 +    if-eqz v8, :cond_space_checked
 +
-+    const/4 v8, 0x1
-+
-+    iput-boolean v8, v1, Lsi/b;->spaceChecked:Z
-+
 +    invoke-static {v12}, Lzm/e;->a(Ljava/lang/String;)Lzm/c;
 +
 +    move-result-object v8
++
++    invoke-static {v8}, Lsn/a;->f(Ljava/io/File;)V
 +
 +    invoke-virtual {v8}, Ljava/io/File;->getParentFile()Ljava/io/File;
 +
 +    move-result-object v9
 +
-+    if-eqz v9, :cond_space_checked
++    if-eqz v9, :cond_space_flag
 +
 +    invoke-virtual {v9}, Ljava/io/File;->exists()Z
 +
 +    move-result v10
 +
-+    if-nez v10, :cond_space_parent_ok
++    if-nez v10, :cond_space_flag
 +
 +    invoke-virtual {v9}, Ljava/io/File;->mkdirs()Z
 +
-+    :cond_space_parent_ok
-+    invoke-virtual {v9}, Ljava/io/File;->getPath()Ljava/lang/String;
++    :cond_space_flag
++    const/4 v8, 0x1
 +
-+    move-result-object v10
-+
-+    invoke-static {v10}, Lsn/a;->d(Ljava/lang/String;)Z
-+
-+    move-result v10
-+
-+    if-eqz v10, :cond_space_checked
-+
-+    new-instance v10, Lch/f;
-+
-+    sget-object v11, Lch/a;->V:Lch/a;
-+
-+    invoke-direct {v10, v11}, Lch/c;-><init>(Lch/a;)V
-+
-+    throw v10
++    iput-boolean v8, v1, Lsi/b;->spaceChecked:Z
 +
 +    :cond_space_checked
-+
      sget-object v7, Lzm/c;->d:Lee/a;
  
      invoke-static {v12, v13}, Lzm/e;->b(Ljava/lang/String;Ljava/lang/String;)Lzm/c;

@@ -1,11 +1,13 @@
-# StatFs-based space check for one directory, so the extract path can ask about the volume it is
-# about to write to instead of the data partition. Same arithmetic as sn/a.b(): 5% of the volume
-# total, clamped between 300 MB and 1 GB. Returns false when the path is null or StatFs throws, so
-# an unreadable destination never blocks an extraction on a number nobody measured.
+# StatFs-based space check for one directory, so a write can ask about the volume it is about to
+# write into instead of the data partition. d(String) answers the question; f(File) is the throwing
+# form the write paths call - it measures the file's directory (or the file itself when it is a
+# directory), does nothing when that directory does not exist yet, and throws the same Lch/f with
+# Lch/a->V the previous extract check threw when space is short. Same arithmetic as sn/a.b(): 5
+# percent of the volume total, clamped between 300 MB and 1 GB.
 diff --git a/smali_classes3/sn/a.smali b/smali_classes3/sn/a.smali
 --- a/smali_classes3/sn/a.smali
 +++ b/smali_classes3/sn/a.smali
-@@ -288,3 +288,73 @@
+@@ -288,3 +288,133 @@
  
      return-void
  .end method
@@ -78,4 +80,64 @@ diff --git a/smali_classes3/sn/a.smali b/smali_classes3/sn/a.smali
 +    move-exception v1
 +
 +    return v0
++.end method
++
++.method public static f(Ljava/io/File;)V
++    .locals 3
++
++    if-nez p0, :cond_0
++
++    return-void
++
++    :cond_0
++    invoke-virtual {p0}, Ljava/io/File;->isDirectory()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_1
++
++    move-object v0, p0
++
++    goto :goto_0
++
++    :cond_1
++    invoke-virtual {p0}, Ljava/io/File;->getParentFile()Ljava/io/File;
++
++    move-result-object v0
++
++    :goto_0
++    if-nez v0, :cond_2
++
++    return-void
++
++    :cond_2
++    invoke-virtual {v0}, Ljava/io/File;->exists()Z
++
++    move-result v1
++
++    if-nez v1, :cond_3
++
++    return-void
++
++    :cond_3
++    invoke-virtual {v0}, Ljava/io/File;->getPath()Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lsn/a;->d(Ljava/lang/String;)Z
++
++    move-result v0
++
++    if-eqz v0, :cond_4
++
++    new-instance v0, Lch/f;
++
++    sget-object v1, Lch/a;->V:Lch/a;
++
++    invoke-direct {v0, v1}, Lch/c;-><init>(Lch/a;)V
++
++    throw v0
++
++    :cond_4
++    return-void
 +.end method
