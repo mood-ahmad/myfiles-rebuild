@@ -125,3 +125,39 @@ destination `File`, opens a `FileOutputStream` on it, and calls `cg/a.o0`, which
 loop and all destination cleanup. `C()` wraps `f()` and deletes the source when the copy
 succeeds. `A()` is the same-storage path and is the only place a rename failure turns into
 `ch/a->t` ("already exists").
+
+### Resource pipeline: what it costs, and the one recommendation
+
+Measured, not estimated: `apktool b` over the full tree succeeds (`/tmp/apktool-pkg2.log`), the
+rebuilt `resources.arsc` is 13,143,324 bytes against 13,079,804 shipped (+63,520), all 3,326
+resource ids our dex references resolve in the rebuilt table, and the 22 ids that differ are all
+`drawable/$name__N` duplicates that apktool re-created. The tree manifest's package attribute has to
+be renamed back before `apktool b`; feeding it the binary patched manifest fails with "Content is not
+allowed in prolog".
+
+What that means: the one real hazard of a resource rebuild is that ids move and a dex constant that
+points at the old id now points at a different resource or at nothing. That hazard is measurable
+rather than speculative, and `tools/check_resource_ids.py` measures it on every build. The cost is
+one extra build step per release (a few seconds) and a tree that is no longer byte-identical to the
+base APK in `resources.arsc`, which has to be said in the README rather than papered over.
+
+Recommendation, one line: keep the resource pipeline, gate it on a no-edit rebuild passing on the
+device first (v0.3.0-resources-test is exactly that build), and only then spend a build on the 126
+Arabic strings - never the two in the same APK, because a bad string table and a bad id table look
+identical from the phone.
+
+### F4 counters retry: what is left
+
+The retry needs the fragment and the input list to survive `executeFileCheck`, which overwrites `p0`
+with the result object and `p1` with the future iterator at its first two instructions. The design in
+this document stores the list in a field and re-enters once. The part not yet written is where the
+re-entry lives: the catch handlers are inside a method that has already spent every register it
+declares (`.locals 11`, all in use), so the retry has to be a call out of the handler to a new
+synthetic method that takes the field and returns a result, not an inline branch. Clearing the flag
+belongs at the top of `setFileListInfo`, which is called once per dialog with the data, and not in a
+lifecycle method this class does not override.
+
+The honest limit on proof: nothing in this environment can make a delete-check future fail on demand,
+so what a build proves is that the retry path exists, applies and is reachable in the dex. What
+settles that it fires is one logcat line from the phone on a genuine failure, which is why the patch
+should carry a `Log.w(TAG, ...)` marker at the re-entry rather than staying silent.

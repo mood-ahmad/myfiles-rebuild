@@ -36,7 +36,7 @@ which is public.
 | `tools/check-release.py` | refuses an APK whose versionCode does not match the commit it is tagged at |
 | `tools/build.sh` | the whole pipeline, original APK to signed, verified APK |
 | `tools/apktool.jar` | apktool 2.11.1 |
-| `patches/` | five smali patches and `apply.sh`, which dry-runs them all first and then applies them in order |
+| `patches/` | the smali patches and `apply.sh`, which dry-runs them all first and then applies them in order |
 | `tree/` | a clean decode of the base APK with no patches applied; the build decodes its own into `build/tree` |
 | `resources/AndroidManifest.xml` | the byte-exact original manifest from `base/myfiles-15.6.03.3.apk` (md5 `561a59429c6b2bfaae6d4e3096f18e28`) |
 | `resources/resources.arsc` | the resource table `patch_arsc.py` reproduces byte for byte (md5 `2294cf0790b60e90114511285685bdf6`) |
@@ -169,7 +169,7 @@ command is given so the next person can repeat it instead of trusting the senten
 | the resource table is reproduced byte for byte | `md5sum resources/resources.arsc` | `2294cf0790b60e90114511285685bdf6` |
 | the reference manifest is the original one | `md5sum resources/AndroidManifest.xml` | `561a59429c6b2bfaae6d4e3096f18e28` |
 | apktool version | `java -jar tools/apktool.jar --version` | `2.11.1` |
-| five smali patches | `ls patches/*.patch \| wc -l` | `5` |
+| every patch applies | `patches/apply.sh build/tree` (the build runs it; a failure stops the build) | exit 0 |
 | the manifest patcher rewrites 32 attributes | `python3 tools/patch_manifest.py --src base/myfiles-15.6.03.3.apk --out /tmp/m.xml` | `patches: 32 ... new strings: 20` |
 | ... and its two output md5s | `md5sum /tmp/m.xml`, with and without `--version-code 1560303002` | `c7c21d9b...` / `19bfcce3...` |
 | thirteen provider authorities are renamed | `patch_manifest.py --authority-map` | 13 entries |
