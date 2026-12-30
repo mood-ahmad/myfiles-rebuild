@@ -1,43 +1,63 @@
---- myfiles_dec/smali_classes3/rl/d.smali
-+++ mod/smali_classes3/rl/d.smali
-@@ -189,33 +189,13 @@
+--- a/smali_classes3/rl/d.smali
++++ b/smali_classes3/rl/d.smali
+@@ -189,33 +189,46 @@
  
      :cond_5
      :goto_0
 -    sget-object v1, Lz5/u;->b:Ltl/v;
--
--    if-eqz v1, :cond_6
--
--    sget-object v1, Lzj/d;->b:Landroid/content/Context;
--
--    if-eqz v1, :cond_6
--
--    sget-object v2, Ltl/d0;->g:Ltl/i1;
--
--    invoke-virtual {v2, v1}, Ltl/i1;->e(Landroid/content/Context;)Ltl/d0;
--
--    move-result-object v2
--
--    iget-boolean v2, v2, Ltl/d0;->b:Z
--
--    if-nez v2, :cond_6
--
--    invoke-static {v1}, Ltl/a;->a(Landroid/content/Context;)Z
--
--    move-result v1
--
--    if-nez v1, :cond_6
--
--    sget-object v1, Lrm/h;->e0:Lrm/h;
--
--    goto :goto_1
 +    # Manage storage is served by Samsung Settings' MyFilesProvider
 +    # (com.samsung.android.settings.analyzestorage), which only grants
 +    # com.sec.android.app.myfiles.permission.READ/WRITE to Samsung-signed
 +    # callers. This package can never hold those permissions, so always take
 +    # the app's own unsupported path instead of opening ManageStorageHomePage
 +    # (it crashed in ManageStorageHomeController.loadHomeSummary).
-+    goto :cond_6
++    :try_start_ms
++    new-instance v1, Landroid/content/Intent;
+ 
+-    if-eqz v1, :cond_6
++    const-string v2, "com.sec.android.app.myfiles.manage_storage.RUN_STORAGE_ANALYSIS"
+ 
+-    sget-object v1, Lzj/d;->b:Landroid/content/Context;
++    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+ 
+-    if-eqz v1, :cond_6
++    const-string v2, "com.sec.android.app.myfiles"
+ 
+-    sget-object v2, Ltl/d0;->g:Ltl/i1;
++    invoke-virtual {v1, v2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
+ 
+-    invoke-virtual {v2, v1}, Ltl/i1;->e(Landroid/content/Context;)Ltl/d0;
++    move-result-object v1
+ 
+-    move-result-object v2
++    const/high16 v2, 0x10000000
+ 
+-    iget-boolean v2, v2, Ltl/d0;->b:Z
++    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+ 
+-    if-nez v2, :cond_6
++    sget-object v2, Lzj/d;->b:Landroid/content/Context;
+ 
+-    invoke-static {v1}, Ltl/a;->a(Landroid/content/Context;)Z
++    invoke-virtual {v2, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
++    :try_end_ms
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_ms .. :try_end_ms} :catch_ms
++    .catch Ljava/lang/SecurityException; {:try_start_ms .. :try_end_ms} :catch_ms
+ 
+-    move-result v1
++    return-void
+ 
+-    if-nez v1, :cond_6
++    :catch_ms
++    move-exception v1
+ 
+-    sget-object v1, Lrm/h;->e0:Lrm/h;
++    const-string v1, "MyFilesManageStorage"
+ 
+-    goto :goto_1
++    const-string v2, "Samsung My Files is not installed or refused the intent; opening our home instead"
++
++    invoke-static {v1, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
  
      :cond_6
      const-string v1, "AnalyzeStorage is not supported in this mode, So MyFiles home screen will be opened."

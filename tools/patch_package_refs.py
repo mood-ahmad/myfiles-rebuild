@@ -95,6 +95,9 @@ KEEP = [
      "a packageName extra and a Runestone SDK call, both Samsung-side identification"),
     ("smali_classes3/xm/l.smali", OLD, 1,
      "a packageName extra with the old name as its default, sent to a Samsung SDK"),
+    ("smali_classes3/rl/d.smali", OLD, 1,
+     "the package pinned on the Manage storage intent: it must name Samsung's My Files, not us, or "
+     "the intent resolves back to our own activity of the same class name and nothing opens"),
 ]
 
 CONST = re.compile(r'^(\s*const-string(?:/jumbo)?\s+[vp]\d+,\s+")(.*)("\s*)$')
