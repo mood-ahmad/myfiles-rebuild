@@ -195,3 +195,33 @@ the resume path is a lookup, not a repaint, and the earlier sentence in this fil
 the refresh is wrong. What the home counters actually read from is `ok/o` (`b(II)`, `c()`, `d(I)`),
 reached through `ok/m` callback objects that `ok/o`'s own constructor creates; the next read is who
 invokes those callbacks after an operation completes. Nothing has been patched on this item.
+
+### The crash window in the copy path - its own item, not in the queue (open, not started)
+
+The audit's "a failed copy leaves a truncated destination" is refuted at HEAD. `si/b.C()` copies
+through `j()` and `f()`, deletes the *source* on success, and throws `ch/g` if that delete fails; the
+destination cleanup lives in `cg/a.o0` (`writeFileWithStream`), which deletes the destination on a
+failed copy, on cancellation, and again in its catchall. A failure path therefore cleans up, and a
+retry does not meet a half-written file. Same conclusion as F2 earlier in this document, re-derived
+from the audit's line number rather than from these notes.
+
+What is real is the crash window: if the process dies mid-write, no handler runs and a truncated
+destination survives next to an intact source. A delete-on-failure cannot close that; writing to a
+sibling temporary name and renaming on success can.
+
+Cost, so the decision is informed rather than assumed:
+
+- `cg/a.o0`'s write path changes: the destination it writes becomes a temporary sibling, and the
+  rename to the real name happens only after the write completes and flushes.
+- Callers that inspect the destination *during* a copy would see the temporary name instead. That is
+  the part to audit caller by caller, because progress, size and thumbnail code all read the
+  destination while the operation is running.
+- The cancellation and catchall handlers must delete the temporary file, not the destination - and
+  must not delete a destination that already existed before the copy (an overwrite case).
+- The same-storage fast path in `si/b.A()` (rename, no copy) must stay exactly as it is: it is already
+  atomic and touching it would make the change bigger than the defect.
+- Extract goes through the same writer, so the change reaches it too, which is why it is one change
+  and not four.
+
+Not started. It is a change to how every copy, move and extract writes, so it needs the user's
+decision and its own verification, not a slot in tonight's queue.
