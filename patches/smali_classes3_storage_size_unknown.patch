@@ -1,0 +1,31 @@
+# A negative used size means unknown, not zero. xm/l.s returns -1 for an unsupported domain,
+# missing cloud data, or any exception through the C5 catch. Without this the tile drew "1 B" at 0%
+# with the low-storage warning switched off: free space was computed as total + 1, the warning
+# comparison never tripped, and the draw path took the absolute value.
+#
+# Returning here leaves the text null and the rest of the usage info untouched, which is the path
+# StorageGraphViewHolder.setStorageInfo already has: it skips setUsageText and updateGraph when
+# nk/g.d is null, and setSubText hides on a null or empty string. So no free-space arithmetic runs on
+# a negative and nothing is drawn as a number.
+diff --git a/smali_classes3/ok/o.smali b/smali_classes3/ok/o.smali
+--- a/smali_classes3/ok/o.smali	2026-12-30 18:17:54.458921717 +0200
++++ b/	2026-12-30 21:49:40.653630222 +0200
+@@ -525,6 +525,18 @@
+ 
+     iput-wide v2, v0, Lnk/g;->a:J
+ 
++    const-wide/16 v4, 0x0
++
++    cmp-long v6, v2, v4
++
++    if-gez v6, :cond_7
++
++    iput-object v1, v0, Lnk/g;->d:Ljava/lang/String;
++
++    return-object v0
++
++    :cond_7
++
+     invoke-static {p1}, Lxm/l;->q(I)J
+ 
+     move-result-wide v2
