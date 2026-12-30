@@ -1,0 +1,81 @@
+# StatFs-based space check for one directory, so the extract path can ask about the volume it is
+# about to write to instead of the data partition. Same arithmetic as sn/a.b(): 5% of the volume
+# total, clamped between 300 MB and 1 GB. Returns false when the path is null or StatFs throws, so
+# an unreadable destination never blocks an extraction on a number nobody measured.
+diff --git a/smali_classes3/sn/a.smali b/smali_classes3/sn/a.smali
+--- a/smali_classes3/sn/a.smali
++++ b/smali_classes3/sn/a.smali
+@@ -288,3 +288,73 @@
+ 
+     return-void
+ .end method
++
++.method public static d(Ljava/lang/String;)Z
++    .locals 8
++
++    const/4 v0, 0x0
++
++    if-nez p0, :cond_0
++
++    return v0
++
++    :cond_0
++    :try_start_0
++    new-instance v1, Landroid/os/StatFs;
++
++    invoke-direct {v1, p0}, Landroid/os/StatFs;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v1}, Landroid/os/StatFs;->getAvailableBytes()J
++
++    move-result-wide v2
++
++    invoke-virtual {v1}, Landroid/os/StatFs;->getTotalBytes()J
++
++    move-result-wide v4
++
++    const-wide/16 v6, 0x5
++
++    mul-long/2addr v4, v6
++
++    const-wide/16 v6, 0x64
++
++    div-long/2addr v4, v6
++
++    const-wide/32 v6, 0x40000000
++
++    cmp-long v1, v4, v6
++
++    if-lez v1, :cond_1
++
++    move-wide v4, v6
++
++    goto :goto_0
++
++    :cond_1
++    const-wide/32 v6, 0x12c00000
++
++    cmp-long v1, v4, v6
++
++    if-gez v1, :cond_2
++
++    move-wide v4, v6
++
++    :cond_2
++    :goto_0
++    cmp-long v1, v2, v4
++
++    if-gez v1, :cond_3
++
++    const/4 v0, 0x1
++
++    :cond_3
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    return v0
++
++    :catch_0
++    move-exception v1
++
++    return v0
++.end method

@@ -1,6 +1,19 @@
+# The space check has to measure the volume the extraction writes to. sn/a.b() takes
+# Environment.getDataDirectory() for both numbers - 5% of /data clamped between 300 MB and 1 GB
+# against /data available - so an extract to a nearly full SD card passed and died partway.
+#
+# The destination is the operation item's ih/b.c: in sk/i.l, b goes to a MediaStore Downloads query
+# on the download_uri column (it is the archive) while c is turned into a File and checked with
+# xm/l0.H before use (it is the destination directory). The check runs at the top of sk/i.c, before
+# any work, and skips when the operation carries no destination rather than measuring /data.
+#
+# Registers stay at v15 or below for the field reads: this smali rejects iget-object with a
+# destination above v15 ("Invalid register: v16"), which is why the block sits at method entry
+# where v0-v3 are free, rather than next to the original call site.
+diff --git a/smali_classes3/sk/i.smali b/smali_classes3/sk/i.smali
 --- a/smali_classes3/sk/i.smali
 +++ b/smali_classes3/sk/i.smali
-@@ -202,7 +202,7 @@
+@@ -202,10 +202,38 @@
  .end method
  
  .method public c(Lsk/q;Landroid/os/Bundle;Lhk/a;)Lnl/k0;
@@ -9,25 +22,34 @@
  
      move-object/from16 v0, p0
  
-@@ -333,6 +333,21 @@
- 
-     if-eqz v14, :cond_e
- 
-+    invoke-static {}, Lsn/a;->b()Z
++    iget-object v1, v0, Lsk/i;->M:Lih/b;
 +
-+    move-result v16
++    if-nez v1, :cond_space_ok
 +
-+    if-eqz v16, :cond_space_ok
++    iget-object v2, v1, Lih/b;->c:Lbh/h;
 +
-+    new-instance v16, Lch/f;
++    if-eqz v2, :cond_space_ok
 +
-+    sget-object v17, Lch/a;->V:Lch/a;
++    invoke-interface {v2}, Lbh/h;->r()Ljava/lang/String;
 +
-+    invoke-direct/range {v16 .. v17}, Lch/c;-><init>(Lch/a;)V
++    move-result-object v2
 +
-+    throw v16
++    invoke-static {v2}, Lsn/a;->d(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :cond_space_ok
++
++    new-instance v2, Lch/f;
++
++    sget-object v3, Lch/a;->V:Lch/a;
++
++    invoke-direct {v2, v3}, Lch/c;-><init>(Lch/a;)V
++
++    throw v2
 +
 +    :cond_space_ok
-     sget v14, Lwg/a;->p2:I
++
+     move-object/from16 v1, p2
  
-     const/16 v15, 0x19a
+     iget-object v2, v0, Lsk/b;->e:Ljava/lang/Object;
