@@ -76,6 +76,11 @@ def main():
     unknown = {i: s for i, s in used.items() if i not in table}
     print("code       %d literals, %d of them resource ids in this table, %d not ids at all"
           % (len(used), len(plausible), len(unknown)))
+    if unknown:
+        print("           the %d are not resources: a 0x7f...... literal is also how Float.MAX_VALUE"
+              " (0x7f7fffff), Float.NaN (0x7fc00000) and similar constants appear in a const"
+              " instruction, so they are excluded rather than reported as broken references"
+              % len(unknown))
     missing = {}
     print("table      %s: %d ids" % (args.apk, len(table)))
     print("code       %s: %d distinct 0x7f ids referenced" % (args.tree, len(used)))

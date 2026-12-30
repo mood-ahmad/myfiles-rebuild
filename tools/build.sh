@@ -27,6 +27,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
 
+# Off by default. When 1, the repack takes the resources.arsc that apktool rebuilds from the tree
+# instead of the patched copy of the original table. That is the only way a change under res/ can
+# reach the APK, and it is also the only change in this build that can make the app unusable in a way
+# no code fix can rescue, so it stays behind a switch until a device has opened it.
+RESOURCE_REBUILD=${RESOURCE_REBUILD:-0}
 BASE=${BASE:-$ROOT/base/myfiles-15.6.03.3.apk}
 # The md5 of the base APK the project was built against. A different file fails here rather
 # than producing a subtly different APK; override it only if you know you have a new base.
@@ -244,6 +249,14 @@ echo "   pointing the app's package references at the new package"
 # ------------------------------------------------------------- 5. dex
 echo "== 5/7 rebuild the dex =="
 rm -rf "$TREE/build"
+# aapt2 stamps the resource table with the manifest's package, and the tree manifest is the original
+# one. Rename it for the rebuild and put it back, so every later step still sees the original.
+if [ "$RESOURCE_REBUILD" = "1" ]; then
+  cp "$TREE/AndroidManifest.xml" "$WORK/tree-manifest.orig"
+  sed -i "s/package=\"$OLD_PKG\"/package=\"$NEW_PKG\"/" "$TREE/AndroidManifest.xml"
+  grep -q "package=\"$NEW_PKG\"" "$TREE/AndroidManifest.xml" \
+    || die "could not rename the package in the tree manifest for the resource rebuild"
+fi
 set +e
 "$JAVA" -jar "$APKTOOL" b "$TREE" -o "$WORK/rebuild.apk" >"$LOG" 2>&1
 rc=$?
@@ -269,9 +282,25 @@ for f in "${DEXES[@]}"; do
 done
 echo "   ${#DEXES[@]} dex files"
 
+if [ "$RESOURCE_REBUILD" = "1" ]; then
+  mv "$WORK/tree-manifest.orig" "$TREE/AndroidManifest.xml"
+  "$PYTHON" - "$WORK/rebuild.apk" "$WORK/resources.rebuilt.arsc" <<'PY'
+import sys, zipfile
+src, out = sys.argv[1:3]
+data = zipfile.ZipFile(src).read("resources.arsc")
+open(out, "wb").write(data)
+print("   rebuilt resources.arsc: %d bytes" % len(data))
+PY
+  ARSC="$WORK/resources.rebuilt.arsc"
+  TABLE="rebuilt from the tree"
+else
+  ARSC="$WORK/resources.arsc"
+  TABLE="patched copy of the original"
+fi
+
 # ------------------------------------------------------------- 6. repack
 echo "== 6/7 repack from the original APK =="
-"$PYTHON" - "$BASE" "$WORK/AndroidManifest.xml" "$WORK/resources.arsc" \
+"$PYTHON" - "$BASE" "$WORK/AndroidManifest.xml" "$ARSC" \
   "$TREE/build/apk" "$WORK/unsigned.apk" <<'PY'
 import sys, zipfile, os
 orig, man, arsc, dexdir, out = sys.argv[1:6]
@@ -474,6 +503,7 @@ if grep -q "^unexported " "$WORK/patch-manifest.log" 2>/dev/null; then
   echo "components unexported in this build (see README, Feature matrix, for why):"
   grep "^unexported " "$WORK/patch-manifest.log" | sed 's/^unexported /  /'
 fi
+echo "   resources.arsc: $TABLE"
 echo "built $OUT ($(stat -c%s "$OUT") bytes)"
 echo "versionCode $VERSION_CODE"
 echo "md5 $(md5sum "$OUT" | cut -d' ' -f1)"
