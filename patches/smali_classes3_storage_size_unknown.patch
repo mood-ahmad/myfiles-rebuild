@@ -8,8 +8,8 @@
 # nk/g.d is null, and setSubText hides on a null or empty string. So no free-space arithmetic runs on
 # a negative and nothing is drawn as a number.
 diff --git a/smali_classes3/ok/o.smali b/smali_classes3/ok/o.smali
---- a/smali_classes3/ok/o.smali	2026-12-30 18:17:54.458921717 +0200
-+++ b/	2026-12-30 21:49:40.653630222 +0200
+--- a/smali_classes3/ok/o.smali
++++ b/smali_classes3/ok/o.smali
 @@ -525,6 +525,18 @@
  
      iput-wide v2, v0, Lnk/g;->a:J

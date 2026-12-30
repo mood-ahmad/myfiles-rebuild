@@ -45,6 +45,18 @@ run_patch() {
   return 0
 }
 
+# A patch whose +++ line carries no filename is accepted by patch(1), which falls back to the name on
+# the --- line, but git apply refuses it with "git diff header lacks filename information" - so it
+# cannot be reviewed with git and breaks any CI step that uses git apply. Catch it here rather than
+# leave a patch that only one of the two tools accepts.
+for p in "${patches[@]}"; do
+  if grep -qx '+++ b/' "$p"; then
+    echo "error: $(basename "$p") has a +++ line with no filename; git apply will refuse it." >&2
+    echo "       Emit patches with tools/mkpatch.sh, which writes both names." >&2
+    exit 1
+  fi
+done
+
 for p in "${patches[@]}"; do
   printf 'checking %s ... ' "$(basename "$p")"
   if run_patch dry-run "$TREE" "$p"; then
