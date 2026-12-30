@@ -15,7 +15,10 @@ tree. The public, binary-free version of the same work is
 - Files list loads; several parts of the UI are still missing or unstable.
 - Manage storage no longer crashes: the entry takes the app's own unsupported path.
 - Activity transitions are applied by the app itself.
-- Open question: an extra launcher icon appears after install (unresolved).
+- The three `androidx.test` invoker activities are removed from the manifest. They were
+  exported and each carried a LAUNCHER category, which is very likely where the extra
+  launcher icon came from; the built APK now reports exactly one launchable activity.
+  Not yet confirmed on the device.
 
 First published build: release `v0.1.0` (`filemanager14.apk`).
 
@@ -29,8 +32,8 @@ First published build: release `v0.1.0` (`filemanager14.apk`).
 | `tools/patch_arsc.py` | renames the package inside `resources.arsc` |
 | `tools/build.sh` | the whole pipeline, original APK to signed APK |
 | `tools/apktool.jar` | apktool 2.11.1 |
-| `patches/` | five smali patches, applied by the build |
-| `tree/` | a decoded tree with the patches applied, kept as a reference copy; the build decodes its own |
+| `patches/` | five smali patches and `apply.sh`, which dry-runs them all first and then applies them in order |
+| `tree/` | a decoded tree with the patches applied, kept as a reference copy; the build decodes its own and runs `patches/apply.sh` on it |
 | `resources/` | the patched manifest and resource table produced earlier by hand, kept as a reference for the reproducibility checks |
 
 The signing keystore is **not** in this repository. See Signing below.
@@ -68,15 +71,16 @@ What the script does:
    table to `build/resources.arsc`.
 3. `apktool d` decodes the original APK into `build/tree`, then the script sets
    `minSdkVersion` in `apktool.yml` (see the note below).
-4. Every patch in `patches/` is applied with `patch -p1`. A patch that does not apply
-   stops the build.
+4. `patches/apply.sh` dry-runs every patch first and stops if any of them does not
+   apply; then it applies them in order and stops at the first failure.
 5. `apktool b` rebuilds the dex. Resource compilation is not used: the APK is repacked
    from the original. The script checks that all three dex files exist, are non-empty
    and that `dexdump` parses each of them. Any failure other than the expected
    resource-compile one stops the build with apktool's real log.
 6. The original zip is repacked with the patched manifest, the patched table and the
-   rebuilt dex files, dropping `SEC-INF/*`, the original signatures and two large unused
-   assets. Native libraries come from the original APK this way.
+   rebuilt dex files, dropping `SEC-INF/*`, the original signatures and one redundant
+   native library (see "What is dropped" below). Everything else, including the ONNX
+   model asset and the rest of the native libraries, comes from the original APK.
 7. `zipalign -p -f 4`, then `apksigner sign` with the debug key.
 
 ## Reproducibility
@@ -104,6 +108,23 @@ characters here), because the string pool rewrite keeps every resource offset va
 from it and aborts with `dexVersion must be within [0, 999]` at the APK's real value
 (36). The APK's real `minSdkVersion`/`targetSdkVersion` (36/37) come from the patched
 manifest, so this only affects the dex header (dalvik 040).
+
+## What is dropped from the APK, and why
+
+- `SEC-INF/*` - Samsung's signed build metadata, which names the original package.
+- `META-INF/*.RSA`, `*.SF`, `*.MF` - the original signatures; the APK is re-signed.
+- `lib/arm64-v8a/libSPenONNXRuntime.so` (13 MB). The manifest declares
+  `<uses-native-library android:name="libSPenONNXRuntime.so" android:required="false"/>`,
+  so the platform provides it, and nothing in the dex loads it by name: the only
+  references to that string in the whole tree are that manifest line and the original
+  `META-INF` file list. Grep evidence: `grep -rn SPenONNXRuntime tree/` returns the
+  manifest line only.
+
+Everything else stays. In particular `assets/pdfda/rtdetr_doclaynet_toc_v1.13.7_quant.ort.onnx`
+(6.0 MB) is **kept**: `com.samsung.android.sdk.pdf.SpenPdfAIModelLoader` references
+`pdfda/rtdetr_doclaynet_toc_v1.13.7_quant.ort.onnx` and copies it out of the assets at
+runtime, so dropping it would break the PDF table-of-contents model. It was dropped in
+the earlier builds and is back from this build on.
 
 ## Identity patching: two bugs that cost hours
 
@@ -185,6 +206,26 @@ An outside static audit of the notes repository raised five points. What was don
    chain, original APK -> patched manifest -> patched table -> decode -> patches ->
    dex -> repack -> align -> sign, with every path a parameter.
 5. **README did not record any of this.** This section, plus the caveats below.
+
+A third audit raised five more:
+
+8. **Test-only activities in the release manifest.** Fixed: `patch_manifest.py` removes
+   the three `androidx.test.core.app.InstrumentationActivityInvoker$*` activity elements
+   (and their intent filters) from the binary manifest, by cutting their chunk range and
+   fixing the file size. `--keep-test-activities` puts them back for a test build. The
+   built APK reports one launchable activity instead of four.
+9. **versionCode never changed.** Fixed: `build.sh` writes a versionCode into the binary
+   manifest on every build. `VERSION_CODE` pins an exact value; unset means the base
+   APK's versionCode + 1, and the script prints which it used.
+10. **Dropped files were called "unused" without proof.** Checked, and the audit was
+    half right: the ONNX model asset is loaded at runtime by `SpenPdfAIModelLoader`, so
+    it is back; the native library is declared as a platform native library and is not
+    loaded by name anywhere, so it stays out. The evidence is in "What is dropped" above.
+11. **No single patch applier.** Fixed: `patches/apply.sh` dry-runs every patch first,
+    then applies them in order, stopping at the first failure.
+12. **Build hardening.** Fixed: `build.sh` refuses to run on a JDK below 17, passes
+    `--ks-key-alias` explicitly, and `patch_manifest.py` now fails hard on a provider
+    authority it cannot map instead of silently leaving it alone.
 
 A second audit raised two more:
 
