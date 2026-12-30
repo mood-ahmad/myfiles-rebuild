@@ -33,7 +33,6 @@ which is public.
 | `tools/build.sh` | the whole pipeline, original APK to signed, verified APK |
 | `tools/apktool.jar` | apktool 2.11.1 |
 | `patches/` | five smali patches and `apply.sh`, which dry-runs them all first and then applies them in order |
-| `version-code.txt` | the last versionCode used; the build bumps it after a successful build |
 | `tree/` | a decoded tree with the patches applied, kept as a reference copy; the build decodes its own |
 | `resources/` | the first hand-made patched manifest and resource table, kept only as a comparison point |
 
@@ -60,8 +59,7 @@ KEYSTORE=/path/to/key.jks KS_PASS=... KEY_ALIAS=dbg KEY_PASS=... ./tools/build.s
 `KEYSTORE`, `KS_PASS`, `KEY_ALIAS` and `KEY_PASS` have no defaults and must be set; the
 build stops with a message naming the missing one. Other paths are environment variables
 with defaults: `BASE`, `APKTOOL`, `PATCHES`, `WORK`, `TREE`, `OUT`, `BUILD_TOOLS`, `JAVA`,
-`PYTHON`, `OLD_PKG`, `NEW_PKG`, `DEX_API`, `VERSION_CODE`, `VERSION_FILE`,
-`MAIN_ACTIVITY`.
+`PYTHON`, `OLD_PKG`, `NEW_PKG`, `DEX_API`, `VERSION_CODE`, `MAIN_ACTIVITY`.
 
 What the script does:
 
@@ -90,9 +88,11 @@ What the script does:
    the rebuilt dex files with matching bytes, and no old FileProvider authority left in
    any dex.
 
-The versionCode comes from `version-code.txt`: the build reads the first integer on the
-first line, adds one, and writes the file back **after** a successful build, so a failed
-build burns nothing. `VERSION_CODE` pins an exact value instead.
+The versionCode is derived, not stored: base APK versionCode + the number of commits in
+`git rev-list --count HEAD`. It therefore changes with every commit, is identical for a
+clean clone of the same commit, and never rewrites a tracked file - a build leaves the
+working tree clean. Set `VERSION_CODE` to pin an exact value; you need to if the derived
+number would not be higher than the build already installed on the device.
 
 ## Reproducibility
 
