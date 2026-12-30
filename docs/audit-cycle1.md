@@ -225,3 +225,19 @@ Cost, so the decision is informed rather than assumed:
 
 Not started. It is a change to how every copy, move and extract writes, so it needs the user's
 decision and its own verification, not a slot in tonight's queue.
+
+### Search suggestions point at an authority that no longer exists (confirmed, queued behind the rebuild)
+
+`res/xml/searchable.xml` declares `android:searchSuggestAuthority="myfiles"`. The build rewrites the
+manifest's authorities through `patch_package_refs`, so the provider in the shipped manifest is
+`mYfiles`, while nothing touches the resource file - a grep over `tools/` and `patches/` finds no
+reference to `searchable.xml`. The result is a search widget whose suggestion provider name matches
+nothing in the APK.
+
+Confirmed at the source: the tree manifest still carries `android:authorities="myfiles"` for the
+suggestion provider, and the rename is applied at build time, so the divergence exists in the artifact
+rather than in the tree.
+
+Why it waits: it is a change under `res/`, and `tools/build.sh` copies the base APK's `resources.arsc`
+unless `RESOURCE_REBUILD=1`. A raw `res/xml` edit ships only through the rebuild path, so the fix lands
+with the resource pipeline after the no-edit rebuild has passed on the device - not as a smali patch.
