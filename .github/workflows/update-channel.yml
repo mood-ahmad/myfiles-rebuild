@@ -24,6 +24,42 @@ on:
   workflow_dispatch:
 
 jobs:
+  # The APK the user can install: a clean build with the project certificate, no diagnostic patch and no
+  # stripped native libraries. The emulator jobs need the opposite of both - the stub patch points the URL at
+  # a file on the device, and SMOKE_STRIP_NATIVE removes the arm64 libraries an x86_64 emulator cannot load -
+  # so shipping their artifact would hand him a build that is not the app.
+  apk:
+    name: apk (clean build, project certificate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KS_B64: ${{ secrets.KEYSTORE_B64 }}
+      KS_PASS: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Signing material
+        if: env.KS_B64 != ''
+        run: |
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+          echo "KEYSTORE=$RUNNER_TEMP/keystore.jks" >> "$GITHUB_ENV"
+      - name: Build
+        if: env.KS_B64 != ''
+        run: |
+          chmod +x tools/build.sh
+          ./tools/build.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apk-full
+          path: build/filemanager.apk
+          if-no-files-found: error
+
   update-channel:
     # Two emulator levels, because the app now guards API-34 calls and an api34-only harness cannot see a
     # defect that only exists below 34: on 33 the same pass proves the guard holds and the app still posts.
