@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c548fb29434f1f90063acab9c2005fb69b0af12d -->
+<!-- state_commit: b508bc64128c2975a5d998bec27f02a4fab72400 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -138,11 +138,13 @@ move, open-text, open-image, delete. `open-text` is settled by the screenshot: t
 own text under its title. `delete` is a move to the Trash, which is what the app is supposed to do, and the
 free-block delta in that row is noise.
 
-**The four `missing` routes are a fact about the build, now from the code as well as the walk.**
+**Three `missing` routes are a fact about the build, now from the code as well as the walk.**
 `res/xml/settings_home_page.xml` IS the settings screen, and it carries Cloud accounts, File management,
-Edit home, Advanced, Privacy and About My Files - there is no Storage, Notifications, General or Help
-preference in it at all, hidden or otherwise. About My Files does exist. Those four screens belong to
-milestone 2; `docs/port-milestone2.md` says what each one needs and what the resource table costs.
+Edit home, Advanced, Privacy and About My Files - there is no Notifications, General or Help preference in
+it at all, hidden or otherwise. About My Files does exist. Those three screens belong to milestone 2;
+`docs/port-milestone2.md` says what each one needs and what the resource table costs. Storage is no longer
+one of them: it was built as a port row in smali (no resource rebuild) and it is `ok` - see "The Storage row
+works on the device".
 
 **The judge can now be read by anyone.** The workflow publishes `walk/report.txt`, `walk/fileops.txt` and
 the dumps to a `ci-reports` branch and to the run page summary, using the job's own token
@@ -151,9 +153,12 @@ both runs above. An artifact still needs a token; the branch does not.
 
 **Two mechanisms in the walk that did not exist this morning.** `tools/ci/routes.expected.tsv` with
 `tools/ci/check_walk.py` freezes the expected STATUS per route, so a screen that stops opening fails the
-run. The `expect` column in `routes.tsv` freezes the expected TEXT, so a route that opens the wrong screen
-fails too - it is empty for every route today, which means it RECORDS into `walk/expect-candidates.tsv` and
-changes no verdict until those texts are reviewed and frozen into the table.
+run - in either direction, which is how a screen that STARTED working (settings/storage) turned a run red
+until the table recorded it. The `expect` column in `routes.tsv` freezes the expected TEXT, so a route that
+opens the wrong screen fails too. An empty `expect` still means RECORD rather than judge, but no `@first`
+route may be empty any more: `tools/tests/test_walk_routes.py` requires a promise on each of them, and a
+screen with no text to assert (the image viewer) promises `@blank-screen` and reports `unverified`, never
+`ok`.
 
 **This commit exists because the build refused the four before it.** They built, assembled, signed and were
 refused by the AGENTS.md freshness gate: "AGENTS.md was last changed at b2db70b4 and HEAD is 4 commits past
@@ -324,6 +329,14 @@ by'` on Images. Two holes, both now closed:
 - the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
   ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
   fallback now asks `is_navigation` too.
+
+### Green at both levels with the new promises (`b508bc64`)
+
+Runs `53038871996` (33) and `53038874463` (34), both **success**: 17 ok, 3 missing, 1 unverified, 0 crash,
+and all seven file operations `worked` at both levels. The unverified row is `home/images/first`, which
+promises `@blank-screen`; the three missing are Notifications, General and Help. `home/downloads/first` is
+**ok** with `Navigate up|walk-probe.txt|walk probe` - the text viewer showing the file's own content - and
+`settings/storage` is **ok** with the Manage storage page.
 
 ### The Storage row works on the device
 
