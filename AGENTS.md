@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 6da32d549c15ab6aa519e1f02454699b554b416a -->
+<!-- state_commit: 1e86087cf8fae778de9d894d0701120b9f3c99df -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -72,6 +72,11 @@ Proven, with the run that proves it:
   "Advanced" is the entry that opens a sub-screen. The four settings routes hang off `settings/advanced`
   from this commit; whether Storage, Notifications, General and Help are there is the next run's
   question, and the table says so rather than pretending.
+- **The settings screen has nothing below the fold.** Run `52916973889` added a scroll route
+  (`settings/bottom`): two swipes up the content column, then the dump, placed after the settings taps.
+  It reports the same twelve items the unscrolled dump shows, ending at "Use in-app viewer for supported
+  files". So the five `missing` settings routes are not below the fold: the entries are not in this
+  build's settings screen, and the `missing` rows are the report saying so.
 - **The settings screen has no Storage, Notifications, General, Help or About entry in this build.**
   Run `52913301735` tapped "Advanced" too and got the same `slow` row as "File management": both are
   section headers over switches. The four routes are parented to `settings` so the report says "no node
