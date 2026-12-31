@@ -186,6 +186,12 @@ record "selected" "screen" "$(texts selected)"
 
 # ---------------------------------------------------------------- 4. compress
 echo "== 4/6 start the compress =="
+# A long press puts the file into selection mode; the selection bar carries Move, Copy, Delete all and More
+# options, and Compress lives behind that overflow. (No Select all item exists in this bar.)
+tap_text "overflow" "More options" "More" || exit 1
+sleep 1
+dump "menu"
+record "menu" "screen" "$(texts menu)"
 tap_text "compress-menu" "Compress" || exit 1
 sleep 2
 dump "compress-dialog"
