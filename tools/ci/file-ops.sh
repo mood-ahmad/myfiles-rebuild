@@ -128,7 +128,17 @@ record "fileops/select" "ok" "the row selected and Delete is offered"
 # dialog, and deleting afterwards proves the list followed the new name. The field is cleared by
 # putting the caret at the end and sending a run of DELs, which needs no knowledge of what the dialog
 # pre-fills - a select-all would depend on the dialog selecting the whole name including its extension.
-centre=$(find_text "Rename") || { record "fileops/rename" "missing" "no Rename action after the long press: $(seen)"; exit 0; }
+# Rename is not on the selection toolbar itself. Run 52927277562's missing row listed what is there -
+# Cancel, Move, Copy, Share, Delete, More options - so the menu behind More options is where it lives.
+centre=$(find_text "Rename")
+if [ -z "$centre" ]; then
+  more=$(find_text "More options") || more=$(find_text "More")
+  [ -n "$more" ] || { record "fileops/rename" "missing" "no Rename and no More options on the selection toolbar: $(seen)"; exit 0; }
+  tap ${more% *} ${more#* }
+  sleep 2
+  dump || { record "fileops/rename" "dump-failed" "could not read the overflow menu"; exit 0; }
+  centre=$(find_text "Rename") || { record "fileops/rename" "missing" "no Rename in the overflow menu: $(seen)"; exit 0; }
+fi
 tap ${centre% *} ${centre#* }
 sleep 2
 dump || { record "fileops/rename" "dump-failed" "could not read the rename dialog"; exit 0; }
