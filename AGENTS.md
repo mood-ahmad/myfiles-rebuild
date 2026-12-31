@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: d3f51500b574d57689bf3ba30a6a5d203af77e82 -->
+<!-- state_commit: d6d1b4e2a1e8fa6749be1a7d414e5b221b08730c -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -259,6 +259,16 @@ hard way:
   `new-instance AirViewImp`. The 8 `SemHoverPopupWindow` class operands stay counted - the counter counts
   instructions, not reachability - so this buys crash-safety, not a counter win, and must not be reported
   as one.
+
+- A method Android does not have, called from the search screen: the judge run on d6d1b4e2 walked
+  `home/search` into "process gone after tapping Search", and the crash was
+  `java.lang.NoSuchMethodError: No interface method getFirst()Ljava/lang/Object; in class Ljava/util/SortedSet;`
+  from `SectionIndexerHandler.getSectionForPosition`. `getFirst` is a Java 21 SequencedCollection method;
+  Android's libcore has no such method on `SortedSet`, so it throws where it stands. `SortedSet.first()` is
+  the same answer and has existed since Java 1.2. The same class of call is still in three other places
+  (`ArrayList.removeLast` twice, `ArrayList.addFirst` once) and needs the same treatment; a grep for
+  `(getFirst|getLast|addFirst|addLast|removeFirst|removeLast|reversed)` on `List`/`ArrayList`/`SortedSet`
+  operands finds them, and it belongs in a build check the way the Samsung counters do.
 
 ## Verification discipline
 
