@@ -795,3 +795,29 @@ Measured on the 88-patch tree:
 
 Nothing to file. The notification surface is in better shape than the operation surface, and the reason is
 probably that it is small: three notify sites, each with its channel next to it.
+
+### Cancellation, and the settings intents: one clean, one lead that needs the Intent read
+
+**Cancellation is handled.** The write loop deletes the destination when the operation is cancelled -
+`cg/a.smali` carries the literal `"writeFileWithStream() ] Fail to delete dst file during cancellation."`
+(relative 479 in the method, absolute `:3943`), and the progress callback is invoked through `Lih/l;->d`
+(`:3746`). The same caveat as F-043 applies: if that delete fails, it is only logged. Nothing new to file.
+
+**The settings intents are a lead, and a loud one.** `tl/i1.c()` registers ten actions of the app's own
+namespace - `com.sec.android.app.myfiles.action.{ONE_DRIVE, GOOGLE_DRIVE, SHOW_CLOUD_IN_CATEGORIES,
+ALLOW_MOBILE_DATA_USAGE, SHOW_HIDDEN_SYSTEM_FILES, CUSTOMIZATION_SERVICE, PERMISSIONS, ABOUT_MYFILES,
+EDIT_HOME_LAYOUT, SELECT_TEXT}` - and `SettingHome` calls `startActivity` at `:1375`, `:2238`, `:2359` and
+`:3702` with **no** `ActivityNotFoundException` catch anywhere near them (0 occurrences within 60 lines
+either side). And the manifest declares none of those actions: the decoded `AndroidManifest.xml` has 0
+matches for `myfiles.action`, while `android.intent.action.MAIN` is present, so the extraction is sound.
+
+If those intents are implicit, every one of those rows throws `ActivityNotFoundException` when tapped and
+the app dies - which would be the largest defect found in this whole audit. I have **not** filed it as a
+row, because one read decides it and I ran out of room to make it: the `Intent` that reaches `startActivity`
+at `:1375` may set an explicit component or class, in which case no `<action>` declaration is needed and the
+missing actions mean nothing. The next read is exactly that - trace the `Intent` built for a settings row
+back to where its component or action is set - and then either file it with the four line numbers above or
+write the line that says the intents are explicit and this is a false alarm.
+
+That is the one thing in the register tonight that could change what he does next, so it goes first in the
+morning, ahead of F-044.
