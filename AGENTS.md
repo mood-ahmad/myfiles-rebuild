@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c890f223d7688bf5ef876d87d9c6c9fdbb6ac72a -->
+<!-- state_commit: f1da5787d8ea753f73af63e339500fd2fdf5ef25 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -331,6 +331,22 @@ by'` on Images. Two holes, both now closed:
 - the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
   ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
   fallback now asks `is_navigation` too.
+
+### Four more gates proved to fail
+
+The programme's fourth item: plant the fault, watch the gate refuse, revert. Done in copies of a fresh decode,
+so nothing in the tree moved:
+
+- `check_sequenced_collections.py` - a planted `List.getFirst()` call: names the site and the Android-era
+  equivalent, exit 1.
+- `check_classvalue_probe.py` - the `vu/l;->a:Z` probe renamed: "constructs a cache with no branch on the
+  vu/l probe flag", three sites, exit 1.
+- `check_class_refs.py` - `EventCallback.smali` deleted: names the class and the five sites that still point at
+  it, exit 1.
+- `check_walk.py` - a route removed from the table: "expected X, the walk never reported it", exit 1.
+
+The five that read a built APK - `check_resource_ids`, `check_content_authorities`, `check_manifest_refs`,
+`check_update_asset`, `check-release` - need a build with the fault planted, which is the next pass.
 
 ### The audit programme, and the first route it caught
 
