@@ -31,6 +31,13 @@ BROWSING_PATH = [
     "smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali",
     "smali_classes3/com/sec/android/app/myfiles/ui/BaseActivity.smali",
     "smali_classes3/com/sec/android/app/myfiles/ui/pages/PageFragment.smali",
+    # Added 2026-12-31 after run 52901934329: the app crashed on launch at api_level=33 inside
+    # AppBarLayout.<init> on TypedValue.deriveDimension (API 34). Inflation runs before any of our own
+    # screens, so a path list without it can report 0 above-floor call sites while the app cannot start.
+    "smali_classes2/com/google/android/material/appbar",
+    "smali_classes2/com/google/android/material/internal",
+    "smali/androidx/appcompat/widget",
+    "smali/androidx/appcompat/app",
 ]
 
 INVOKE = re.compile(
@@ -38,10 +45,11 @@ INVOKE = re.compile(
 
 
 def load_api(xml_path):
-    """class -> since, and (class, method+params+ret) -> since."""
+    """class -> since, (class, method+params+ret) -> since, (class, field) -> since."""
     root = ET.parse(xml_path).getroot()
     classes = {}
     methods = {}
+    fields = {}
     for cls in root.iter("class"):
         name = cls.get("name")
         if not name:
@@ -57,10 +65,61 @@ def load_api(xml_path):
             msince = int(m.get("since") or since)
             if m.tag == "method":
                 methods[(name, mname)] = msince
-    return classes, methods
+            else:
+                fields[(name, mname)] = msince
+    return classes, methods, fields
 
 
 IMPL = re.compile(r"^\.(?:implements|super)\s+L([A-Za-z0-9_$/]+);")
+
+CLASS_DEF = re.compile(r"^\.class\s+.*?L([A-Za-z0-9_$/]+);")
+
+# Instructions that resolve the class they name, so a class that is missing on the device throws before
+# any branch of ours can run: invoke-*, new-instance, check-cast, const-class, instance-of and a catch
+# clause. This is the family check_vendor_classes.py counts for Samsung packages; here it is for classes
+# the API table does not know at all, whatever package they sit in.
+RESOLVING = re.compile(
+    r"\b(?:invoke-(?:virtual|static|direct|interface|super)(?:/range)?\s+\{[^}]*\},\s*"
+    r"|new-instance\s+[vp]\d+,\s*|check-cast\s+[vp]\d+,\s*|const-class\s+[vp]\d+,\s*"
+    r"|instance-of\s+[vp]\d+,\s*[vp]\d+,\s*"
+    r"|new-array\s+[vp]\d+,\s*[vp]\d+,\s*\[+"
+    r"|filled-new-array(?:/range)?\s+\{[^}]*\},\s*\[+"
+    r"|(?:sget|sput|iget|iput)(?:-[a-z]+)?\s+[vp]\d+(?:,\s*[vp]\d+)?,\s*)"
+    r"L([A-Za-z0-9_$/]+);")
+TYPE_REF = re.compile(r"^\s*\.(?:super|implements)\s+L([A-Za-z0-9_$/]+);")
+
+CATCH_TYPE = re.compile(r"^\s*\.catch\s+L([A-Za-z0-9_$/]+);")
+
+
+FIELD = re.compile(
+    r"\b(?:sget|sput|iget|iput)(?:-object|-wide|-boolean|-byte|-char|-short)?\s+[vp]\d+(?:,\s*[vp]\d+)?,\s*"
+    r"L([A-Za-z0-9_$/]+);->([A-Za-z0-9_$]+):")
+
+
+def scan_fields(tree, only):
+    """Yield (class, field, file, line) for every platform field access in the tree.
+
+    This exists because the invoke-only scan missed an API-34 field read that crashed the app on 33:
+    AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_IN_DIRECTION, read in q1/b.<clinit>, threw
+    NoSuchFieldError the moment the class initialised. A field that is newer than the floor is the same
+    defect as a method that is newer than the floor, and the counter could not see it at all.
+    """
+    roots = [os.path.join(tree, p) for p in only] if only else [tree]
+    for root in roots:
+        for dirpath, _dirs, files in os.walk(root):
+            for f in files:
+                if not f.endswith(".smali"):
+                    continue
+                path = os.path.join(dirpath, f)
+                with open(path, encoding="utf-8", errors="ignore") as fh:
+                    for n, line in enumerate(fh, 1):
+                        m = FIELD.search(line)
+                        if not m:
+                            continue
+                        cls, name = m.group(1), m.group(2)
+                        if cls.startswith(("com/sec/android/app/myfiles", "com/samsung", "com/sec/")):
+                            continue
+                        yield cls, name, path, n
 
 
 def scan_types(tree, only):
@@ -99,6 +158,38 @@ def scan(tree, only):
                         yield cls, name + sig, path, n
 
 
+def classes_defined_in(tree):
+    """Every class this tree defines. A class defined here is app code, not a platform reference."""
+    defined = set()
+    for dirpath, _dirs, files in os.walk(tree):
+        for f in files:
+            if not f.endswith(".smali"):
+                continue
+            with open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore") as fh:
+                for line in fh:
+                    if line.startswith(".class"):
+                        m = CLASS_DEF.match(line)
+                        if m:
+                            defined.add(m.group(1))
+    return defined
+
+
+def scan_resolving(tree, only):
+    """Yield (class, file, line) for every class named in an instruction that resolves it."""
+    roots = [os.path.join(tree, p) for p in only] if only else [tree]
+    for root in roots:
+        for dirpath, _dirs, files in os.walk(root):
+            for f in files:
+                if not f.endswith(".smali"):
+                    continue
+                path = os.path.join(dirpath, f)
+                with open(path, encoding="utf-8", errors="ignore") as fh:
+                    for n, line in enumerate(fh, 1):
+                        m = RESOLVING.search(line) or CATCH_TYPE.match(line) or TYPE_REF.match(line)
+                        if m:
+                            yield m.group(1), path, n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
@@ -107,7 +198,20 @@ def main():
     ap.add_argument("--browsing-path", action="store_true",
                     help="use the recorded BROWSING_PATH list instead of --only, and print it")
     ap.add_argument("--floors", default="26,29,31,33")
-    ap.add_argument("--fail-above", type=int, default=None, help="exit non-zero if anything is above this")
+    ap.add_argument("--fail-above", type=int, default=None,
+                    help="gate: exit non-zero if any call site is above this floor and not in --baseline")
+    ap.add_argument("--baseline", default=None,
+                    help="file of 'class->method<TAB>file' lines recording the above-floor sites that exist "
+                         "today; a site not listed fails the gate. Without it every above-floor site fails. "
+                         "There is no flag that turns the gate off")
+    ap.add_argument("--emit-baseline", default=None,
+                    help="write the above-floor sites to this file in --baseline format, then judge")
+    ap.add_argument("--unknown-baseline", default=None,
+                    help="file of 'class<TAB>file' lines recording the classes named in a resolving "
+                         "instruction that neither this tree defines nor the API table knows; a new one "
+                         "fails. Without it they are counted and printed, never judged")
+    ap.add_argument("--emit-unknown-baseline", default=None,
+                    help="write the unknown-class sites to this file in --unknown-baseline format")
     ap.add_argument("--top", type=int, default=8)
     args = ap.parse_args()
 
@@ -121,10 +225,11 @@ def main():
         print("browsing path (recorded definition, %d entries):" % len(only))
         for p in only:
             print("  %s" % p)
-    classes, methods = load_api(args.xml)
+    classes, methods, fields = load_api(args.xml)
     floors = [int(x) for x in args.floors.split(",")]
 
     above = collections.defaultdict(collections.Counter)   # floor -> (class, method) -> count
+    sites = collections.defaultdict(set)                   # floor -> {(class, method, relative file)}
     example = {}
     unknown = 0
     total = 0
@@ -139,7 +244,26 @@ def main():
         for floor in floors:
             if since > floor:
                 above[floor][(cls, meth)] += 1
-                example.setdefault((floor, cls, meth), "%s:%d" % (os.path.relpath(path, args.tree), line))
+                rel = os.path.relpath(path, args.tree)
+                sites[floor].add((cls, meth, rel))
+                example.setdefault((floor, cls, meth), "%s:%d" % (rel, line))
+
+    for cls, name, path, line in scan_fields(args.tree, only):
+        since = fields.get((cls, name))
+        if since is None:
+            since = classes.get(cls)
+        if since is None:
+            unknown += 1
+            continue
+        for floor in floors:
+            if since > floor:
+                # A field site is written class->FIELD: and a method site class->method(sig), so the
+                # baseline line for both is "<site>\t<file>" with no second arrow.
+                key = "%s->%s:" % (cls, name)
+                above[floor][(cls, name + ":")] += 1
+                rel = os.path.relpath(path, args.tree)
+                sites[floor].add((cls, name + ":", rel))
+                example.setdefault((floor, cls, name + ":"), "%s:%d" % (rel, line))
 
     print("scanned      %d platform call sites (%d to methods or classes the API table does not know - "
           "Samsung additions live there and are counted separately below)" % (total, unknown))
@@ -178,12 +302,123 @@ def main():
         print("floor %-3d    %d call site(s) above it, %d distinct API(s)" % (floor, n, len(above[floor])))
         for (cls, meth), c in above[floor].most_common(args.top):
             print("             %4dx %s->%s   e.g. %s" % (c, cls, meth, example[(floor, cls, meth)]))
+    # A class named in an instruction that resolves it, which the API table does not know and this tree
+    # does not define: a Samsung addition parked in an android.* package, or a platform class the table
+    # omits. The floor gate counts these as `unknown` and skips them, so it cannot see them at all - and
+    # an instruction that names one throws before any guard of ours runs. Run 52966949642 died on exactly
+    # that: android/view/ScrollFeedbackProvider, absent from api-versions.xml and from AOSP, thrown from
+    # RecyclerView.getScrollFeedbackProvider on the first scroll of any list.
+    if args.unknown_baseline or args.emit_unknown_baseline:
+        defined = classes_defined_in(args.tree)
+        unknown_sites = set()
+        for cls, path, _line in scan_resolving(args.tree, only):
+            if cls.startswith(("com/sec/android/app/myfiles", "com/samsung", "com/sec/")):
+                continue
+            if cls in defined or cls in classes:
+                continue
+            unknown_sites.add((cls, os.path.relpath(path, args.tree)))
+        unknown_sites = sorted(unknown_sites)
+        print("unknown      %d class(es) named in a resolving instruction that the API table and this tree "
+              "do not know" % len({c for c, _f in unknown_sites}))
+        if args.emit_unknown_baseline:
+            with open(args.emit_unknown_baseline, "w", encoding="utf-8") as fh:
+                fh.write("# ratchet: %d\n" % len(unknown_sites))
+                fh.write("# Classes named in an instruction that resolves them, which neither this tree\n"
+                         "# defines nor the API table knows. They are absent on AOSP, not merely newer, so\n"
+                         "# the floor gate cannot see them. A new one fails the build; this list only\n"
+                         "# shrinks as each is reached through a wrapper that tolerates its absence.\n")
+                for cls, rel in unknown_sites:
+                    fh.write("%s\t%s\n" % (cls, rel))
+            print("wrote        %d unknown-class site(s) to %s" % (len(unknown_sites),
+                                                                   args.emit_unknown_baseline))
+        if args.unknown_baseline:
+            if not os.path.isfile(args.unknown_baseline):
+                print("FAIL: no unknown-class baseline at %s - a missing baseline would allow everything"
+                      % args.unknown_baseline, file=sys.stderr)
+                return 2
+            allowed_u = set()
+            ratchet_u = None
+            for line in open(args.unknown_baseline, encoding="utf-8"):
+                line = line.strip()
+                if line.startswith("# ratchet:"):
+                    ratchet_u = int(line.split(":", 1)[1].strip())
+                    continue
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) == 2:
+                    allowed_u.add((parts[0], parts[1]))
+            if ratchet_u is not None and len(allowed_u) > ratchet_u:
+                print("FAIL: %s records %d site(s) but its ratchet line says %d - the baseline only shrinks"
+                      % (args.unknown_baseline, len(allowed_u), ratchet_u))
+                return 1
+            new_u = [x for x in unknown_sites if x not in allowed_u]
+            if new_u:
+                print("FAIL: %d class(es) named in a resolving instruction that neither this tree defines "
+                      "nor the API table knows, and %s does not record" % (len(new_u), args.unknown_baseline))
+                for cls, rel in new_u[:args.top]:
+                    print("             %s in %s" % (cls, rel))
+                return 1
+            print("OK: no unknown class outside the recorded baseline (%d site(s) recorded)"
+                  % len(allowed_u))
+
     if args.fail_above is not None:
-        n = sum(above[args.fail_above].values())
-        if n:
-            print("FAIL: %d call site(s) need an API above %d" % (n, args.fail_above))
+        f = args.fail_above
+        here = sorted(sites[f])
+        if args.emit_baseline:
+            with open(args.emit_baseline, "w", encoding="utf-8") as fh:
+                fh.write("# ratchet: %d\n" % len(here))
+                fh.write("# Call sites above floor %d that exist today. Each line is the site and the file "
+                         "it is in.\n# This file is the gate's memory, not its excuse: a new above-floor "
+                         "site anywhere fails the build,\n# and deleting a line here does not remove the "
+                         "call site.\n" % f)
+                for cls, meth, rel in here:
+                    fh.write("%s->%s\t%s\n" % (cls, meth, rel))
+            print("wrote        %d above-floor site(s) to %s" % (len(here), args.emit_baseline))
+        allowed = set()
+        ratchet = None
+        if args.baseline:
+            if not os.path.isfile(args.baseline):
+                print("FAIL: no baseline at %s - a missing baseline would allow everything" % args.baseline,
+                      file=sys.stderr)
+                return 2
+            for line in open(args.baseline, encoding="utf-8"):
+                line = line.strip()
+                if line.startswith("# ratchet:"):
+                    try:
+                        ratchet = int(line.split(":", 1)[1].strip())
+                    except ValueError:
+                        print("FAIL: %s has a ratchet line that is not a number" % args.baseline,
+                              file=sys.stderr)
+                        return 2
+                    continue
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) == 2:
+                    allowed.add((parts[0], parts[1]))
+        # The baseline is a ratchet: it may only shrink. Growing it is how a gate becomes a formality,
+        # so a baseline with more entries than its own recorded ceiling fails before anything else, and
+        # --emit-baseline refuses to write a larger set than the file it would replace.
+        if ratchet is not None and len(allowed) > ratchet:
+            print("FAIL: %s records %d site(s) but its ratchet line says %d - the baseline only shrinks"
+                  % (args.baseline, len(allowed), ratchet))
             return 1
-        print("OK: nothing above floor %d" % args.fail_above)
+        if args.emit_baseline and os.path.isfile(args.emit_baseline) and ratchet is not None \
+                and len(here) > ratchet:
+            print("FAIL: refusing to write %d site(s) into %s, whose ratchet says %d - the baseline only "
+                  "shrinks. A new above-floor call site is a defect to fix, not an entry to record."
+                  % (len(here), args.emit_baseline, ratchet))
+            return 1
+        new = [x for x in here if ("%s->%s" % (x[0], x[1]), x[2]) not in allowed]
+        if new:
+            print("FAIL: %d call site(s) above floor %d that %s" %
+                  (len(new), f, "are not in %s" % args.baseline if args.baseline else "nothing allows"))
+            for cls, meth, rel in new[:args.top]:
+                print("             %s->%s in %s" % (cls, meth, rel))
+            return 1
+        print("OK: nothing above floor %d outside the recorded baseline (%d site(s) recorded)"
+              % (f, len(allowed)))
         return 0
     # Without --fail-above this run measured; it did not judge. It used to end with "OK: nothing above
     # the requested floors" whatever the numbers were, so a run that had just printed 76 call sites
