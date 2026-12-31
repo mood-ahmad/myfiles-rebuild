@@ -183,7 +183,15 @@ def main():
         if n:
             print("FAIL: %d call site(s) need an API above %d" % (n, args.fail_above))
             return 1
-    print("OK: nothing above the requested floors")
+        print("OK: nothing above floor %d" % args.fail_above)
+        return 0
+    # Without --fail-above this run measured; it did not judge. It used to end with "OK: nothing above
+    # the requested floors" whatever the numbers were, so a run that had just printed 76 call sites
+    # above floor 33 ended on a green word, and any caller reading the exit status as a gate took that
+    # as a pass. A summary line has to describe the run that produced it.
+    print("reported: %d call site(s) above floor %s in the widest floor measured; no --fail-above was "
+          "given, so nothing here is a pass or a failure"
+          % (sum(above[max(floors)].values()), max(floors)))
     return 0
 
 
