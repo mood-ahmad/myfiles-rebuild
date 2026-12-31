@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: bebda291b5b94d66b78f1460a92c6d7037f105a1 -->
+<!-- state_commit: 364b8de45f273ec9b0db75f19f8bebf122d5bf4f -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -128,11 +128,20 @@ constructor calls `ScrollFeedbackProvider.createProvider` - a static call that r
 on its first scroll. The walk could not have seen this before `8cb88ad9`: no swipe ever moved, so no list
 ever scrolled. **The crash was there the whole time the walk was green.**
 
-The fix keeps the feature where it exists and removes it below the floor: `p1/t`'s constructor builds the
-provider only when `SDK_INT >= 34`, and `b`/`c` return early when the wrapper is null instead of calling
-`iget-object` on it. `RecyclerView`'s six call sites are untouched - they do not null-check the provider,
-which is why returning null from `getScrollFeedbackProvider` is not an option. One patch,
-`patches/smali_classes2_p1_scroll_feedback_floor.patch`, dry-run at zero offset against `tree/`.
+**An `SDK_INT` guard is the wrong shape here**, because `android.view.ScrollFeedbackProvider` is not in
+the API-34 platform's own `api-versions.xml` at all: it is a class Samsung's framework adds, so a plain 34
+does not have it either and `>= 34` would move the crash rather than fix it. `p1/t`'s constructor asks for
+the class with `Class.forName` inside a `catch Throwable` - the pattern every other Samsung class in this
+port uses - and builds the provider only where it answers. `b`/`c` return early when the wrapper is null
+instead of calling `iget-object` on it. `RecyclerView`'s six call sites are untouched: they do not
+null-check the provider, which is why returning null from `getScrollFeedbackProvider` is not an option.
+One patch, `patches/smali_classes2_p1_scroll_feedback_floor.patch`, dry-run at zero offset against `tree/`.
+
+**The floor gate could not have caught this, and that is a hole worth naming.** `check_api_level.py` looks
+a class up in `api-versions.xml` and counts it as `unknown` and skips it when the class is not there - so a
+class that exists on Samsung's framework and nowhere on AOSP is invisible to the gate, and the app dies on
+it. `unknown` is not "fine": it is "this tool has no opinion", and for a class named in an instruction that
+resolves it, no opinion is the same as unguarded.
 
 ### Two crashes fixed today, and what re-applying needs
 

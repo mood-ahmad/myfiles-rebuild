@@ -1,7 +1,7 @@
 diff --git a/smali_classes2/p1/t.smali b/smali_classes2/p1/t.smali
 --- a/smali_classes2/p1/t.smali
 +++ b/smali_classes2/p1/t.smali
-@@ -9,10 +9,24 @@
+@@ -9,16 +9,32 @@
  
  # direct methods
  .method public constructor <init>(Landroid/view/ViewGroup;)V
@@ -10,24 +10,32 @@ diff --git a/smali_classes2/p1/t.smali b/smali_classes2/p1/t.smali
  
      invoke-direct {p0}, Ljava/lang/Object;-><init>()V
  
-+    # android.view.ScrollFeedbackProvider is API 34. i9/i's ViewGroup constructor calls
-+    # ScrollFeedbackProvider.createProvider, and naming that class in an instruction resolves it, so on
-+    # API 33 it throws NoClassDefFoundError from RecyclerView.getScrollFeedbackProvider the first time a
-+    # list scrolls (run 52966949642: FATAL EXCEPTION, scrollByInternal -> p1.t.a -> i9.i.<init>). Build the
-+    # provider only where the platform class exists; below 34 the field stays null and b/c return early.
-+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    # android.view.ScrollFeedbackProvider is not in the API-34 platform's own api-versions.xml, which is
++    # where every other class this port guards is looked up: it is a class Samsung's framework adds.
++    # i9/i's ViewGroup constructor calls ScrollFeedbackProvider.createProvider,
++    # and naming that class in an instruction resolves it, so where it is absent the call throws
++    # NoClassDefFoundError from RecyclerView.getScrollFeedbackProvider on the first scroll of any list
++    # (run 52966949642: scrollByInternal -> p1.t.a -> i9.i.<init>). An SDK_INT guard would be wrong here,
++    # because the class is missing on a plain 34 as well - so ask for the class itself, the way every
++    # other Samsung class in this port is reached, and build the provider only where it answers.
++    :try_start
++    const-string v0, "android.view.ScrollFeedbackProvider"
 +
-+    const/16 v1, 0x22
++    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++    :try_end
++    .catch Ljava/lang/Throwable; {:try_start .. :try_end} :done
 +
-+    if-ge v0, v1, :cond_0
-+
-+    return-void
-+
-+    :cond_0
      new-instance v0, Li9/i;
  
      invoke-direct {v0, p1}, Li9/i;-><init>(Landroid/view/ViewGroup;)V
-@@ -35,29 +49,41 @@
+ 
+     iput-object v0, p0, Lp1/t;->a:Li9/i;
+ 
++    :done
+     return-void
+ .end method
+ 
+@@ -35,29 +51,41 @@
  
  # virtual methods
  .method public final b(IIIZ)V
@@ -37,21 +45,21 @@ diff --git a/smali_classes2/p1/t.smali b/smali_classes2/p1/t.smali
 +    # A provider that was never built (API 33, see the constructor) has nothing to report to, and an
 +    # unguarded iget-object on the null wrapper is the NPE that would replace the crash this fixes.
 +    iget-object v0, p0, Lp1/t;->a:Li9/i;
-+
-+    if-eqz v0, :done
  
 -    iget-object p0, p0, Lp1/t;->a:Li9/i;
-+    iget-object v0, v0, Li9/i;->e:Ljava/lang/Object;
- 
--    iget-object p0, p0, Li9/i;->e:Ljava/lang/Object;
 +    if-eqz v0, :done
  
+-    iget-object p0, p0, Li9/i;->e:Ljava/lang/Object;
++    iget-object v0, v0, Li9/i;->e:Ljava/lang/Object;
+ 
 -    check-cast p0, Landroid/view/ScrollFeedbackProvider;
-+    check-cast v0, Landroid/view/ScrollFeedbackProvider;
++    if-eqz v0, :done
  
 -    invoke-interface {p0, p1, p2, p3, p4}, Landroid/view/ScrollFeedbackProvider;->onScrollLimit(IIIZ)V
-+    invoke-interface {v0, p1, p2, p3, p4}, Landroid/view/ScrollFeedbackProvider;->onScrollLimit(IIIZ)V
++    check-cast v0, Landroid/view/ScrollFeedbackProvider;
  
++    invoke-interface {v0, p1, p2, p3, p4}, Landroid/view/ScrollFeedbackProvider;->onScrollLimit(IIIZ)V
++
 +    :done
      return-void
  .end method
