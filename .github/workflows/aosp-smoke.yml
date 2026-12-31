@@ -140,5 +140,6 @@ jobs:
             walk/report.txt
             walk/crashes.txt
             walk/fileops.txt
+            walk/fileops-crash.txt
             walk/shots
           if-no-files-found: warn

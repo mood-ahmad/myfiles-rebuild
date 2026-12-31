@@ -48,6 +48,20 @@ tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
 record(){ printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$OUT/fileops.txt"; }
 
+# capture_crash: a crash here happens after the judge has already dumped logcat.txt, so without this
+# the stack trace is lost - which is exactly what run 52921277625 showed: a "crash" row and no
+# evidence to fix it with. The crash buffer goes to fileops-crash.txt and is appended to the walk's
+# crashes.txt, because a dead process is a dead process whichever step killed it.
+capture_crash() {
+  adb logcat -b crash -d </dev/null 2>/dev/null > "$OUT/fileops-crash.txt" || true
+  if [ -s "$OUT/fileops-crash.txt" ]; then
+    { echo "== crash during the file operation =="; cat "$OUT/fileops-crash.txt"; } >> "$OUT/crashes.txt"
+  else
+    adb logcat -d </dev/null 2>/dev/null | grep -A 40 "FATAL EXCEPTION" >> "$OUT/fileops-crash.txt" || true
+    [ -s "$OUT/fileops-crash.txt" ] && { echo "== crash during the file operation (logcat) =="; cat "$OUT/fileops-crash.txt"; } >> "$OUT/crashes.txt"
+  fi
+}
+
 # find_text: the centre of a node carrying this text, trying the exact label then a case-insensitive
 # variant, because this build's menus are not consistent about capitalisation.
 find_text() {
@@ -100,20 +114,20 @@ x=${centre% *}; y=${centre#* }
 adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
 sleep 2
 dump || { record "fileops/select" "dump-failed" "could not read the selection toolbar"; exit 0; }
-! alive && { record "fileops/select" "crash" "the process died on the long press"; exit 0; }
+! alive && { capture_crash; record "fileops/select" "crash" "the process died on the long press"; exit 0; }
 
 centre=$(find_text "Delete") || { record "fileops/select" "missing" "no Delete action after the long press" ; exit 0; }
 record "fileops/select" "ok" "the row selected and Delete is offered"
 tap ${centre% *} ${centre#* }
 sleep 2
 dump || { record "fileops/confirm" "dump-failed" "could not read the confirmation dialog"; exit 0; }
-! alive && { record "fileops/confirm" "crash" "the process died when Delete was tapped"; exit 0; }
+! alive && { capture_crash; record "fileops/confirm" "crash" "the process died when Delete was tapped"; exit 0; }
 # The confirmation dialog carries its own Delete/OK button. Without it the tap above already deleted,
 # which the next check finds out by looking at the list.
 centre=$(find_text "Delete") && tap ${centre% *} ${centre#* }
 sleep 3
 dump || { record "fileops/confirm" "dump-failed" "could not read the list after deleting"; exit 0; }
-! alive && { record "fileops/confirm" "crash" "the process died while deleting"; exit 0; }
+! alive && { capture_crash; record "fileops/confirm" "crash" "the process died while deleting"; exit 0; }
 
 if has_row "$NAME"; then
   record "fileops/delete" "failed" "$NAME is still listed after Delete"

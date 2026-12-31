@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: dbace332a1d289ebd8d16cd0ec4f4516f1b13881 -->
+<!-- state_commit: 93ff8faefc280b9ac658dc4f60b1ef697b95bfb1 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -95,7 +95,12 @@ Proven, with the run that proves it:
   instead of passing silently. Run `52920109159` came back "no Downloads entry on the home screen"
   because `am start` resumed the task on the settings screen the walk's last route had opened, so the
   script now force-stops the app and launches it cold, and backs out of a dialog before calling an
-  entry missing. Rename, copy and move are the next operations to add here.
+  entry missing. That fix worked and the next run found a real defect: run `52921277625` recorded
+  `fileops/download ok` and then `fileops/select crash - the process died on the long press`. Long-
+  pressing a file in Download kills the app at API 33, and no route had ever touched it. The run could
+  not say why: the judge dumps `logcat.txt` right after launch, so a crash during the file operation had
+  no stack trace. The script now captures the crash buffer into `walk/fileops-crash.txt` and appends it
+  to `walk/crashes.txt` before it records the row. Rename, copy and move come after that crash is fixed.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher
