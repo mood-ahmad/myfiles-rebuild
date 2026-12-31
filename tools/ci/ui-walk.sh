@@ -155,19 +155,35 @@ wait_for_change() {  # wait_for_change <previous sig>; 0 when the screen changed
 # screen's signature changed for a reason the table did not know about (a Settings category, a popup), and
 # five routes were reported `unreachable-parent` for weeks without ever being seen.
 relaunch_home() {
+  # A fixed two-second wait is not enough on this image, and when it is not enough the restore reports
+  # "could not return to <parent>" - which reads as an app finding and is not one. Poll instead.
   adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
   sleep 0.5
   adb shell am start -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1
-  sleep 2
-  ensure_app && dump
+  local i
+  for i in 1 2 3 4 5; do
+    sleep 2
+    if ensure_app && dump; then return 0; fi
+  done
+  return 1
 }
 
-tap_selector() {  # tap_selector <route>; 0 when a node was found and tapped
-  local route=$1 coords sel
+find_plain() {  # find_plain <text>: coordinates on the current screen only, never scrolling
+  $PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$1" 2>/dev/null
+}
+
+tap_selector() {  # tap_selector <route> [noswipe]; 0 when a node was found and tapped
+  local route=$1 mode=${2:-} coords sel
   sel=${SELECTOR[$route]:-}
   [ -n "$sel" ] || return 1
   if [ "$sel" = "@first" ]; then
     coords=$($PY tools/ci/uiauto.py first "$OUT/ui.xml" 2>/dev/null)
+  elif [ "$mode" = "noswipe" ]; then
+    # Restoring to an ancestor must never scroll. The screen it is standing on is the one it is trying to
+    # navigate, so a swipe there moves the very node it is about to tap and then taps whatever slid under
+    # those coordinates. Runs 52960832111 and 52960845802 recorded four "could not return to settings"
+    # rows from exactly that. Find the ancestor where it is, or say it is not there.
+    coords=$(find_plain "$sel")
   else
     coords=$(find_scrolled "$sel")
   fi
@@ -193,7 +209,7 @@ restore() {  # restore <parent route>
   relaunch_home || return 1
   for step in ${chain[@]+"${chain[@]}"}; do
     dump || return 1
-    tap_selector "$step" || return 1
+    tap_selector "$step" noswipe || return 1
   done
   dump || return 1
   return 0
