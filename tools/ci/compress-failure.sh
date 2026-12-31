@@ -258,3 +258,5 @@ exit 1
 # (touch: re-run the scenario against the KnoxCompat selection fix in f65af9c5)
 
 # (touch: run the non-incremental install scenario)
+
+# (touch: run the scenario against the corrected KnoxCompat guards)
