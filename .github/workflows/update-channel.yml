@@ -49,10 +49,11 @@ jobs:
         if: env.KS_B64 != ''
         run: |
           chmod +x tools/build.sh
-          # Two diagnostic patches, both CI-only and never in ORDER: one points the URL at the stub, one makes
-          # the worker's catch log the Throwable it swallows, so a rejected notification can be explained instead
-          # of guessed at. Production builds carry neither.
-          EXTRA_PATCHES="$PWD/tools/ci/update-stub.patch $PWD/tools/ci/update-log.patch" SMOKE_STRIP_NATIVE=1 ./tools/build.sh
+          # One diagnostic patch, CI-only and never in ORDER: it points the URL at the stub. The log patch is
+          # deliberately not applied here - run 52991730796 reached less far with it than without it, so the
+          # clean build is the experiment, and a diagnostic is added back only when it is needed to explain a
+          # failure the clean build reproduces.
+          EXTRA_PATCHES="$PWD/tools/ci/update-stub.patch" SMOKE_STRIP_NATIVE=1 ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
 
       - name: Enable KVM
