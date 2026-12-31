@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 9307a74b9b2d8ae11f58b676c906fd05603f9b24 -->
+<!-- state_commit: 26063eaed2d36d06edfcc460aa04ff87d08e5b7b -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -329,6 +329,26 @@ by'` on Images. Two holes, both now closed:
 - the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
   ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
   fallback now asks `is_navigation` too.
+
+### The pinned string id did not survive the rebuild, and the authorities were device-global
+
+Two fixes on top of the Notifications row, both found by a gate rather than by a device:
+
+- **`port_notifications_title` is resolved by name at runtime** (`getIdentifier("port_notifications_title",
+  "string", getPackageName())`), not from a pinned id. The pinned id was `0x7f1308c7`, and the update-channel
+  build at `547e1758` refused it: "0x7f1308c7 <- SettingHome.smali:4587 ... not in this table". The id the
+  decoded tree's `public.xml` names is not the id the REBUILT table assigns - the smoke build and the
+  update-channel build of the same tree produced two different answers, which is exactly what
+  `check_resource_ids` is for. Asking the shipped table by name cannot go stale. If the string is absent the
+  row is not added at all, so the walk reports the route `missing` instead of a row that looks right and says
+  nothing.
+- **The five provider authorities now sit under the package** (`com.mhmdahmd.myfiles.provider`, `.clipdata`,
+  `.maintenancemode`, `.searchcrafttest`, `.keywordcrafttest`), taken from the package at patch time rather
+  than written out. Authorities are device-global and compared as exact strings
+  (`ComponentResolver.assertProvidersNotDefined`), so the old case-flipped short names made any two builds of
+  this port collide on one phone with `INSTALL_FAILED_CONFLICTING_PROVIDER`. That is what blocked a new build
+  while an older one was installed - not the package id, not the certificate - and with the suffix taken from
+  the package, a `PACKAGE_SUFFIX` build gets its own authorities.
 
 ### The Notifications row opens the page that actually owns the switches
 
