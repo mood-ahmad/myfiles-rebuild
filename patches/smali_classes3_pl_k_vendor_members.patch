@@ -1,7 +1,7 @@
 diff --git a/smali_classes3/pl/k.smali b/smali_classes3/pl/k.smali
 --- a/smali_classes3/pl/k.smali
 +++ b/smali_classes3/pl/k.smali
-@@ -168,9 +168,15 @@
+@@ -168,8 +168,14 @@
  
      check-cast p0, Landroid/app/KeyguardManager;
  
@@ -9,26 +9,38 @@ diff --git a/smali_classes3/pl/k.smali b/smali_classes3/pl/k.smali
      invoke-virtual {p0, p1, v4}, Landroid/app/KeyguardManager;->semSetPendingIntentAfterUnlock(Landroid/app/PendingIntent;Landroid/content/Intent;)V
 +    :try_end_0
 +    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
- 
-     return-void
 +
-+    :catch_0
 +    return-void
+ 
++    :catch_0
+     return-void
  .end method
  
- .method public static b(Landroid/content/Context;)V
-@@ -209,7 +215,9 @@
+@@ -209,7 +215,13 @@
      :goto_1
      sput-boolean v0, Lpl/k;->a:Z
      :try_end_0
--    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 +    # Samsung-only method: on AOSP the call throws NoSuchMethodError, which is an Error, not an
-+    # Exception - so the guard the author wrote never caught it and the launch died here.
-+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++    # Exception, so the guard the author wrote never caught it and the launch died here. The existing
++    # handler stays as it is - it logs the exception and the log call takes an Exception - and a second
++    # handler swallows the Error, which is the "lid state unknown" answer this method already falls back
++    # to when the service is missing.
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_1
  
      return-void
  
-@@ -232,7 +240,13 @@
+@@ -223,6 +235,9 @@
+     invoke-static {v1, p0, v0}, Li3/q;->o(Ljava/lang/String;Ljava/lang/Exception;Ljava/lang/String;)V
+ 
+     return-void
++
++    :catch_1
++    return-void
+ .end method
+ 
+ .method public static c()V
+@@ -232,7 +247,13 @@
  
      const/4 v1, 0x0
  
