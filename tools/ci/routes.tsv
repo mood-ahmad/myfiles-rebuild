@@ -28,10 +28,10 @@
 
 home	-	-
 home/downloads	home	Downloads	File view
-home/downloads/first	home/downloads	@first
+home/downloads/first	home/downloads	@first	walk probe
 home/docs	home	Docs	TXT
 home/images	home	Images	File view
-home/images/first	home/images	@first
+home/images/first	home/images	@first	walk-probe.png
 home/audio	home	Audio	Audio files
 home/videos	home	Videos	
 # home/videos has no expect text: the only unique text on that screen is its empty state ("No videos"),

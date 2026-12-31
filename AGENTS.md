@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: e3b0d2d4f979a238318c1ce1f5f4cc2c31274a2d -->
+<!-- state_commit: 7e7e3f100be0b170355ff682bcb60d5b917caa9e -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -109,10 +109,10 @@ are authoritative.
 
 
 
-**Patch-format correction:** CI caught a stale unified-diff hunk count after the Storage intent was changed to target MainActivity. The hunk now declares the actual 60 added lines, and the navigation regression test also validates every hunk's declared old/new line counts.
+**Patch-format correction:** CI caught a stale unified-diff hunk count after the Storage intent was changed to target MainActivity. The original Settings row hunk was corrected to 61 added lines; the Settings-only page-selection extra extends it to 67. The navigation regression test validates every hunk's declared old/new line counts.
 
 
-**Latest route evidence:** the Settings crash no longer appears in the API-33/34 smoke artifacts. The remaining Storage route was a wrong-screen result, not a crash: the screenshot was HomePage. The route now uses MainActivity's recognized internal action and asserts `Large files`. The corresponding emulator run is still pending; do not claim the route is fixed until the screenshot/report confirms it.
+**Latest route evidence:** API-34 run `53028952982` had zero app crashes, but the Settings Storage route still landed on HomePage: the existing `MYFILES_MANAGE_STORAGE` action deliberately falls back to home when the analyzer-mode guard rejects the device. The Settings-only private extra now bypasses that guard and selects `Lrm/h.e0`, the same page selected by the working home tile; external intents retain their original fallback behavior. The API-33/34 rerun must confirm the `Large files` expectation before this is called fixed. The same run exposed two `@first` false positives (the All tab and app-bar Home button); commit `7e7e3f1` excludes those controls, and both routes now require unique post-open text.
 
 **Storage route correction after the first Settings smoke:** run `53024892622` confirmed the Settings crash was gone, but `settings/storage` was a false positive: its screenshot was the home screen, not Manage Storage. The first row intent launched a fresh `ManageStorageActivity`, while the app's launch manager routes `MYFILES_MANAGE_STORAGE` through `MainActivity.onNewIntent`. The row now targets the existing MainActivity with that exact action and `FLAG_ACTIVITY_SINGLE_TOP`, so the internal action handler routes to the storage page. The route expectation requires the unique `Large files` text, so a fallback to home cannot count as success.
 

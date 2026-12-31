@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 
 class ManageStorageNavigationTests(unittest.TestCase):
-    def test_storage_row_routes_existing_main_activity_through_internal_action(self):
+    def test_storage_row_routes_existing_main_activity_and_forces_the_home_tile_page(self):
         patch = os.path.join(ROOT, "patches", "smali_classes3_SettingHome_storage_row.patch")
         handler = os.path.join(ROOT, "tree", "smali_classes3", "com", "sec", "android", "app", "myfiles", "ui", "ActivityHandler.smali")
         launcher = os.path.join(ROOT, "tree", "smali_classes3", "rl", "d.smali")
@@ -18,11 +18,17 @@ class ManageStorageNavigationTests(unittest.TestCase):
         with open(launcher, encoding="utf-8") as fh:
             launcher_source = fh.read()
         action = "com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE"
+        extra = "com.mhmdahmd.myfiles.extra.SETTINGS_MANAGE_STORAGE"
         self.assertIn("Lcom/sec/android/app/myfiles/ui/MainActivity;", patch_source)
         self.assertIn('const-string v3, "' + action + '"', patch_source)
         self.assertIn("const/high16 v3, 0x20000000", patch_source)
+        self.assertIn('const-string v3, "' + extra + '"', patch_source)
+        self.assertIn("Intent;->putExtra(Ljava/lang/String;Z)", patch_source)
         self.assertIn('const-string v0, "' + action + '"', handler_source)
         self.assertIn('const-string v2, "' + action + '"', launcher_source)
+        self.assertIn('const-string v1, "' + extra + '"', patch_source)
+        self.assertIn("Intent;->getBooleanExtra(Ljava/lang/String;Z)Z", patch_source)
+        self.assertIn("sget-object v1, Lrm/h;->e0:Lrm/h;", patch_source)
 
     def test_patch_hunk_counts_match_actual_lines(self):
         patch = os.path.join(ROOT, "patches", "smali_classes3_SettingHome_storage_row.patch")
@@ -37,6 +43,13 @@ class ManageStorageNavigationTests(unittest.TestCase):
             new_count = sum(line.startswith((" ", "+")) for line in segment)
             self.assertEqual(old_count, int(match.group(2)))
             self.assertEqual(new_count, int(match.group(4)))
+
+    def test_first_file_routes_have_unique_post_open_expectations(self):
+        routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
+        with open(routes, encoding="utf-8") as fh:
+            rows = fh.read().splitlines()
+        self.assertIn("home/downloads/first\thome/downloads\t@first\twalk probe", rows)
+        self.assertIn("home/images/first\thome/images\t@first\twalk-probe.png", rows)
 
     def test_storage_route_requires_manage_storage_content_not_home_text(self):
         routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
