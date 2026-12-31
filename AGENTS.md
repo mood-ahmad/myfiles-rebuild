@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 3994997141de80d1eb97a04d88b27b23cb9a4ca5 -->
+<!-- state_commit: 4ef5ea5019632da353917660c70e9f2ef8182dcc -->
 <!-- state_date: 2026-12-31 -->
 
 ## What this is
@@ -42,7 +42,10 @@ functions - keep the whole car, change the motor. That is the port, and it happe
 Environment: JDK 17, build-tools 35 (the `zipalign -P 16` floor), the keystore. See
 `docs/build-environment.md`; `tools/check-env.sh` verifies all of it and says what to install.
 
-Signing: the key is **not** in the repository. It exists twice - at
+Signing: the **current** key is not in the repository. The retired debug key **is** in the repository's
+history - commit e3ce8811 added `myfiles-keystore/filemanager-debug.keystore`, and the repository is
+public, so that key must be treated as known to everyone. It is retired for that reason. Do not add a key
+to the tree again, and do not read "not in the repository" as "never was". It exists twice - at
 `/workspace/myfiles-keystore/filemanager-release.keystore` on the build machine with its password in a
 mode-600 file beside it, and as the four GitHub Actions secrets (`KEYSTORE_B64`,
 `KEYSTORE_STORE_PASSWORD`, `KEYSTORE_KEY_ALIAS`, `KEYSTORE_KEY_PASSWORD`). The repository carries only
@@ -113,7 +116,7 @@ This is the part that caught the real defects; keep it.
 Three milestones, in order.
 
 1. **Open and browse on a plain AOSP device.** Same UI. Measured cost: the browsing path needs no native
-   library; five hidden framework methods (all now behind wrappers in `HiddenApiCompat`); five Samsung
+   library; five hidden framework methods - three behind wrappers in `HiddenApiCompat` from this port, two (semGetMyUserId, semSetButtonShapeEnabled) wrapped earlier; one direct `semGetMyUserId` call site remains in the browsing path and six tree-wide, which must be wrapped before the floor moves; five Samsung
    SDK features to gate off; a storage-volume abstraction over AOSP `StorageManager`; and a floor of 30,
    chosen because 30 and 31 cost the same four call sites and 30 keeps one storage model
    (`MANAGE_EXTERNAL_STORAGE` does not exist below 30).
@@ -121,10 +124,14 @@ Three milestones, in order.
    S Pen viewers. 189 of the 194 non-app Samsung classes live here.
 3. **The rest**: the integrations that only make sense on a Samsung device.
 
-Measured numbers behind the plan, in `docs/port-milestone1.md`: 194 non-app Samsung classes tree-wide
+Measured numbers behind the plan, in `docs/port-milestone1.md`. Measure against `build/tree` (the patched
+tree), not `tree/` (the pristine decode) - an earlier set of numbers was taken against the pristine copy
+and undercounted what the wrappers had already fixed: 194 non-app Samsung classes tree-wide
 and 5 on the browsing path; 142 declared permissions of which 16 are referenced in code and none of the
-Samsung ones is on a browsing path; API call sites above a floor of 26/29/30/31/33 are
-23/18/4/4/- on the browsing path and 976/645/301/301/72 tree-wide.
+Samsung ones is on a browsing path; API call sites above a floor of 26/29/30/31/33 are 23/18/4/4/- on the browsing path - whose 12 entries are
+listed in `BROWSING_PATH` inside `tools/check_api_level.py` - and 976/645/432/305/72 tree-wide, plus 14
+class declarations above 30 (interfaces a class implements) and 68 Samsung `sem*` call sites that no API
+level can satisfy because those methods do not exist on AOSP at any level.
 
 The judge is `.github/workflows/aosp-smoke.yml`: a plain AOSP image (`target: default`), install, launch,
 logcat, screenshot. Two modes, and the run name says which ran:

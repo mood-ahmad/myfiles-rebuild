@@ -20,6 +20,19 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+# The recorded definition of "browsing path", so a number quoted from this tool can be reproduced by
+# anyone: the packages a user reaches when they open the app, see the home screen, open a folder, and
+# act on a file. It is a list, not a judgement, and it changes only when this line changes.
+BROWSING_PATH = [
+    "smali_classes3/si", "smali_classes3/ok", "smali_classes3/bh", "smali_classes3/ih",
+    "smali_classes3/cg", "smali_classes3/xm", "smali_classes3/jk",
+    "smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist",
+    "smali_classes3/com/sec/android/app/myfiles/ui/pages/home",
+    "smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali",
+    "smali_classes3/com/sec/android/app/myfiles/ui/BaseActivity.smali",
+    "smali_classes3/com/sec/android/app/myfiles/ui/pages/PageFragment.smali",
+]
+
 INVOKE = re.compile(
     r"invoke-(?:virtual|static|direct|interface|super)(?:/range)?\s+\{[^}]*\},\s*L([A-Za-z0-9_$/]+);->([A-Za-z0-9_$<>]+)(\([^)]*\)[A-Za-z0-9_$\[/;]+)")
 
@@ -47,6 +60,25 @@ def load_api(xml_path):
     return classes, methods
 
 
+IMPL = re.compile(r"^\.(?:implements|super)\s+L([A-Za-z0-9_$/]+);")
+
+
+def scan_types(tree, only):
+    """Class and interface declarations that extend or implement a platform type."""
+    roots = [os.path.join(tree, p) for p in only] if only else [tree]
+    for root in roots:
+        for dirpath, _dirs, files in os.walk(root):
+            for f in files:
+                if not f.endswith(".smali"):
+                    continue
+                path = os.path.join(dirpath, f)
+                with open(path, encoding="utf-8", errors="ignore") as fh:
+                    for n, line in enumerate(fh, 1):
+                        m = IMPL.match(line)
+                        if m:
+                            yield m.group(1), path, n
+
+
 def scan(tree, only):
     """Yield (class, method, file, line) for every platform call in the tree."""
     roots = [os.path.join(tree, p) for p in only] if only else [tree]
@@ -72,6 +104,8 @@ def main():
     ap.add_argument("--tree", required=True)
     ap.add_argument("--xml", required=True, help="platform data/api-versions.xml")
     ap.add_argument("--only", nargs="*", default=None, help="relative paths to restrict to")
+    ap.add_argument("--browsing-path", action="store_true",
+                    help="use the recorded BROWSING_PATH list instead of --only, and print it")
     ap.add_argument("--floors", default="26,29,31,33")
     ap.add_argument("--fail-above", type=int, default=None, help="exit non-zero if anything is above this")
     ap.add_argument("--top", type=int, default=8)
@@ -81,6 +115,12 @@ def main():
         print("error: no api-versions.xml at %s (it ships with each SDK platform)" % args.xml,
               file=sys.stderr)
         return 2
+    only = args.only
+    if args.browsing_path:
+        only = BROWSING_PATH
+        print("browsing path (recorded definition, %d entries):" % len(only))
+        for p in only:
+            print("  %s" % p)
     classes, methods = load_api(args.xml)
     floors = [int(x) for x in args.floors.split(",")]
 
@@ -88,7 +128,7 @@ def main():
     example = {}
     unknown = 0
     total = 0
-    for cls, meth, path, line in scan(args.tree, args.only):
+    for cls, meth, path, line in scan(args.tree, only):
         total += 1
         since = methods.get((cls, meth))
         if since is None:
@@ -101,7 +141,38 @@ def main():
                 above[floor][(cls, meth)] += 1
                 example.setdefault((floor, cls, meth), "%s:%d" % (os.path.relpath(path, args.tree), line))
 
-    print("scanned      %d platform call sites (%d to classes with no API table entry)" % (total, unknown))
+    print("scanned      %d platform call sites (%d to methods or classes the API table does not know - "
+          "Samsung additions live there and are counted separately below)" % (total, unknown))
+
+    # sem* methods on platform classes are Samsung additions: the table does not list them because they do
+    # not exist on AOSP at any level. They are not "above the floor", they are absent below it, which is a
+    # different failure with a different fix - a wrapper with a fallback, not an SDK_INT branch.
+    samsung = collections.Counter()
+    for cls, meth, path, line in scan(args.tree, only):
+        name = meth.split("(")[0]
+        if name.startswith("sem") and methods.get((cls, meth)) is None:
+            samsung[(cls, meth)] += 1
+    if samsung:
+        print("platform methods the API table does not know (absent on AOSP, not merely newer): %d call "
+              "site(s), %d distinct" % (sum(samsung.values()), len(samsung)))
+        for (cls, meth), c in samsung.most_common(args.top):
+            print("             %4dx %s->%s" % (c, cls, meth))
+
+    # Types declared as super or interface of our own classes: an interface that does not exist on the
+    # floor makes the class unloadable, which an invoke-only scan cannot see.
+    type_above = collections.Counter()
+    for cls, path, line in scan_types(args.tree, only):
+        since = classes.get(cls)
+        if since is None:
+            continue
+        for floor in floors:
+            if since > floor:
+                type_above[(floor, cls)] += 1
+    for floor in floors:
+        n = sum(v for (f, _c), v in type_above.items() if f == floor)
+        if n:
+            print("floor %-3d    %d class declaration(s) extend or implement a type newer than it: %s"
+                  % (floor, n, ", ".join("%s" % c for (f, c) in type_above if f == floor)))
     for floor in floors:
         n = sum(above[floor].values())
         print("floor %-3d    %d call site(s) above it, %d distinct API(s)" % (floor, n, len(above[floor])))
