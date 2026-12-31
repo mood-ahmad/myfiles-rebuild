@@ -9,7 +9,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,686 @@
+@@ -0,0 +1,826 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -692,6 +692,146 @@ new file mode 100644
 +
 +    :catch_0
 +    const/4 v0, 0x0
++
++    return v0
++.end method
++
++# android.os.SemSystemProperties is Samsung's system-property reader. AOSP has no such class, so the
++# instruction that names it throws NoClassDefFoundError before any guard runs. These three answer the
++# same questions reflectively and fall back to what the caller would get for a property that is not set:
++# the default it passed in, or the empty string.
++.method public static semGet(Ljava/lang/String;)Ljava/lang/String;
++    .locals 5
++
++    const-string v0, ""
++
++    if-nez p0, :done
++
++    :try_start_0
++    const-string v1, "android.os.SemSystemProperties"
++
++    const/4 v2, 0x0
++
++    invoke-static {v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;Z)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "get"
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    const-class p0, Ljava/lang/String;
++
++    aput-object p0, v3, v4
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x0
++
++    const/4 v3, 0x0
++
++    new-array v3, v3, [Ljava/lang/Object;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/String;
++
++    move-object v0, v1
++
++    :done
++    return-object v0
++
++    :catch_0
++    const-string v0, ""
++
++    return-object v0
++.end method
++
++.method public static semGetBoolean(Ljava/lang/String;Z)Z
++    .locals 5
++
++    move v0, p1
++
++    if-nez p0, :done
++
++    :try_start_0
++    const-string v1, "android.os.SemSystemProperties"
++
++    const/4 v2, 0x0
++
++    invoke-static {v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;Z)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "getBoolean"
++
++    const/4 v3, 0x2
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    const-class v0, Ljava/lang/String;
++
++    aput-object v0, v3, v4
++
++    const/4 v4, 0x1
++
++    sget-object v0, Ljava/lang/Boolean;->TYPE:Ljava/lang/Class;
++
++    aput-object v0, v3, v4
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Object;
++
++    const/4 v3, 0x0
++
++    aput-object p0, v2, v3
++
++    const/4 v3, 0x1
++
++    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
++
++    move-result-object v4
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x0
++
++    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Boolean;
++
++    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    move v0, p1
 +
 +    return v0
 +.end method

@@ -1,0 +1,30 @@
+diff --git a/smali_classes3/tl/v.smali b/smali_classes3/tl/v.smali
+--- a/smali_classes3/tl/v.smali
++++ b/smali_classes3/tl/v.smali
+@@ -64,7 +64,7 @@
+ 
+     const-string v1, "ro.build.type"
+ 
+-    invoke-static {v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGet(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+@@ -298,7 +298,7 @@
+ 
+     const-string v1, "ro.build.type"
+ 
+-    invoke-static {v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGet(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+@@ -335,7 +335,7 @@
+ 
+     const/4 v1, 0x1
+ 
+-    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
++    invoke-static {v0, v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetBoolean(Ljava/lang/String;Z)Z
+ 
+     move-result v0
+ 
