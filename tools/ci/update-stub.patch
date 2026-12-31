@@ -6,7 +6,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateChannel.sm
  # The URL is the project's own raw file, not a Samsung endpoint and not a store listing: it is the one place
  # this port controls, and changing what it serves is a commit rather than a release.
 -.field public static final URL:Ljava/lang/String; = "https://raw.githubusercontent.com/mood-ahmad/myfiles-rebuild/update-channel/update/version.json"
-+.field public static final URL:Ljava/lang/String; = "http://10.0.2.2:8099/version.json"
++.field public static final URL:Ljava/lang/String; = "file:///sdcard/version.json"
  
  .field public static final CHANNEL_ID:Ljava/lang/String; = "my_files_channel_update"
  

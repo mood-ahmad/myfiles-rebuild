@@ -25,21 +25,22 @@ adb shell am start -W -n "$ACT" </dev/null >/dev/null 2>&1
 sleep 8
 adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
 
-# pass 1: a stub that answers with a newer version code
-mkdir -p /tmp/stub
-cat > /tmp/stub/version.json <<'JSON'
+# pass 1: a stub that answers with a newer version code.
+# It is a file:// URL, not an http:// one, and that is deliberate: the app ships a network security config,
+# so cleartext HTTP to the runner is refused by the platform and the failure would be swallowed by the
+# worker's catch - a silent no-op that looks exactly like a working check that found nothing. A file URL goes
+# through the same URL/stream/JSON path with no transport policy in the way. What this pass therefore proves
+# is everything except TLS; what it does not prove is the transport, and that is said in the report.
+cat > /tmp/stub-version.json <<'JSON'
 { "versionCode": 999999999, "versionName": "stub-newer", "apk": "https://example.invalid/stub.apk", "sha256": "00" }
 JSON
-( cd /tmp/stub && python3 -m http.server 8099 >/dev/null 2>&1 ) &
-STUB=$!
-sleep 2
+adb push /tmp/stub-version.json /sdcard/version.json </dev/null >/dev/null 2>&1
 echo "== pass: reachable =="
 PKG="$PKG" ACT="$ACT" MODE=reachable OUT=update-channel bash tools/ci/update-channel.sh
 reachable=$?
-kill $STUB 2>/dev/null
-wait $STUB 2>/dev/null
 
 # pass 2: nothing listening on that port
+adb shell rm -f /sdcard/version.json </dev/null >/dev/null 2>&1
 echo "== pass: unreachable =="
 PKG="$PKG" ACT="$ACT" MODE=unreachable OUT=update-channel-unreachable bash tools/ci/update-channel.sh
 unreachable=$?
