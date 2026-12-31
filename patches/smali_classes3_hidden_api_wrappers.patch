@@ -9,7 +9,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,601 @@
+@@ -0,0 +1,638 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -610,6 +610,43 @@ new file mode 100644
 +    invoke-static {v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->fail(Ljava/lang/String;)V
 +
 +    return-object p0
++.end method
++
++# UserHandle.SEM_OWNER is the owner handle (user 0) on a Samsung device. AOSP has no such field, and the
++# equivalent is UserHandle.of(0): same user, same handle, resolved without naming the field anywhere an
++# instruction would look it up.
++.method public static semOwner()Landroid/os/UserHandle;
++    .locals 3
++
++    :try_start_0
++    const-class v0, Landroid/os/UserHandle;
++
++    const-string v1, "SEM_OWNER"
++
++    invoke-virtual {v0, v1}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/os/UserHandle;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-object v0
++
++    :catch_0
++    const/4 v0, 0x0
++
++    invoke-static {v0}, Landroid/os/UserHandle;->of(I)Landroid/os/UserHandle;
++
++    move-result-object v0
++
++    return-object v0
 +.end method
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali

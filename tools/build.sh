@@ -239,7 +239,8 @@ echo "== 4/7 apply the smali patches =="
 # launch (tl/d0's instance-of on SemPersonaManager). The count is a ratchet - it may fall as classes
 # are wrapped, never rise - so a new one fails the build instead of the phone.
 echo "   checking for Samsung class operands AOSP cannot resolve"
-"$PYTHON" "$ROOT/tools/check_vendor_classes.py" --tree "$TREE" --max "${VENDOR_MAX:-62}" --top 0 \
+"$PYTHON" "$ROOT/tools/check_vendor_classes.py" --tree "$TREE" --max "${VENDOR_MAX:-62}" \
+  --max-members "${VENDOR_MEMBER_MAX:-63}" --top 0 \
   || die "a patch added a Samsung-only class operand (see above)"
 
 # The manifest renamed this app's provider authorities; any code that builds a Uri

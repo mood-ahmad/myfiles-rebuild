@@ -32,6 +32,13 @@ KINDS = [
 ]
 CLASS_DEF = re.compile(r"L([^;\s]+);\s*$")
 
+# A Samsung member on a type AOSP does have: UserHandle.SEM_OWNER, View.semSetHoverPopupType. The class
+# resolves, the member does not, and the instruction throws NoSuchFieldError or NoSuchMethodError where it
+# stands - a third category, different from a Samsung class operand and from a platform API above the floor.
+MEMBER = re.compile(r"^\s*[sif]?[gs]et-\w+\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->([\w$<>]+):")
+INVOKE_M = re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->([\w$<>]+)\(")
+SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")
+
 
 def defined_classes(tree):
     out = set()
@@ -71,7 +78,9 @@ def main():
                     help="only count classes under this prefix (repeatable). Default: the Samsung ones")
     ap.add_argument("--all", action="store_true", help="count every class absent from the tree")
     ap.add_argument("--max", type=int, default=None,
-                    help="refuse (exit 1) when the site count is above this: the ratchet")
+                    help="refuse (exit 1) when the class-operand count is above this: the ratchet")
+    ap.add_argument("--max-members", type=int, default=None,
+                    help="refuse (exit 1) when the Samsung-member count is above this")
     args = ap.parse_args()
 
     prefixes = args.prefix if args.prefix is not None else ["com/samsung/", "com/sec/", "android/Sem"]
@@ -79,6 +88,8 @@ def main():
     aosp = aosp_classes(args.xml) if args.xml else set()
 
     by_kind = collections.Counter()
+    member_kind = collections.Counter()
+    member_sites = collections.defaultdict(list)
     by_class = collections.Counter()
     sites = collections.defaultdict(list)
     scanned = 0
@@ -95,6 +106,19 @@ def main():
                 for lineno, line in enumerate(fh, 1):
                     if "L" not in line:
                         continue
+                    for kind, rx in ((("field-member", MEMBER), ("method-member", INVOKE_M))
+                                     if aosp else ()):
+                        m = rx.match(line)
+                        if not m:
+                            continue
+                        owner, name = m.group(1), m.group(2)
+                        if owner not in aosp or not SAMSUNG_MEMBER.match(name):
+                            break
+                        member_kind[kind] += 1
+                        key = owner + "." + name
+                        if len(member_sites[key]) < 2:
+                            member_sites[key].append("%s:%d" % (rel, lineno))
+                        break
                     for kind, rx in KINDS:
                         m = rx.match(line)
                         if not m:
@@ -120,8 +144,22 @@ def main():
     for kind, _rx in KINDS:
         if by_kind[kind]:
             print("  %-12s %d" % (kind, by_kind[kind]))
+    mtotal = sum(member_kind.values())
+    print("Samsung members on types AOSP has: %d site(s), %d member(s)"
+          % (mtotal, len(member_sites)))
+    for kind in ("field-member", "method-member"):
+        if member_kind[kind]:
+            print("  %-14s %d" % (kind, member_kind[kind]))
+    for key, where in list(member_sites.items())[:args.top]:
+        print("    %s   e.g. %s" % (key, ", ".join(where)))
     for cls, n in by_class.most_common(args.top):
         print("  %3dx %s   e.g. %s" % (n, cls, ", ".join(sites[cls])))
+    if args.max_members is not None and mtotal > args.max_members:
+        print("REFUSE: %d Samsung member(s) above the ratchet of %d - a patch added a member AOSP does "
+              "not have" % (mtotal, args.max_members), file=sys.stderr)
+        return 1
+    if args.max_members is not None:
+        print("OK: %d Samsung member site(s), ratchet %d" % (mtotal, args.max_members))
     if args.max is not None and total > args.max:
         print("REFUSE: %d site(s) above the ratchet of %d - a patch added a Samsung class operand that "
               "AOSP cannot resolve" % (total, args.max), file=sys.stderr)

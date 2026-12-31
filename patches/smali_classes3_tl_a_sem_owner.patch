@@ -1,0 +1,14 @@
+diff --git a/smali_classes3/tl/a.smali b/smali_classes3/tl/a.smali
+--- a/smali_classes3/tl/a.smali
++++ b/smali_classes3/tl/a.smali
+@@ -57,7 +57,9 @@
+ 
+     if-eqz v0, :cond_1
+ 
+-    sget-object v2, Landroid/os/UserHandle;->SEM_OWNER:Landroid/os/UserHandle;
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semOwner()Landroid/os/UserHandle;
++
++    move-result-object v2
+ 
+     invoke-virtual {v0, v2}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+ 
