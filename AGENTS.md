@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: dd5804a64ecb14cb76311b2fac34f76b4902a4fd -->
+<!-- state_commit: 7c308b474d74bafba9ff128e8eed5cdcf516b0ae -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -403,6 +403,13 @@ This is the part that caught the real defects; keep it.
   the truncated zip still on disk under the user's chosen name - a file that looks real and opens with an
   error. The cleanup belongs in the failure path itself, not in a caller that may never see it.
 
+- The scenario resets ART before it launches anything: `cmd package compile --reset`, then `pm clear`,
+  then a verify-mode compile. An oat/vdex compiled from an earlier install of the same package name runs
+  that earlier code while every hash on disk matches, which is exactly the shape of "the code says this
+  cannot happen and the device says it did". Measured on 52925392089: the pulled APK's tl/d0.c calls
+  KnoxCompat.getKnoxInfoForApp at pc 0x05 and BaseBundle.getString at pc 0x09, where the crash is, and
+  getKnoxInfoForApp cannot return null on any path - so the next question is what ART executed, not what
+  the dex says.
 - When a crash contradicts the code, three questions get answered before the reading is blamed, because
   each has produced a false contradiction for someone: is the crash file this run's (one FATAL block, its
   timestamp inside the run's install-to-teardown window), is it the process we installed (the pid from the

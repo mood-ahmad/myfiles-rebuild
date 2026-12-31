@@ -50,6 +50,15 @@ fi
 
 # Same grants the smoke run makes, and for the same reason: this run measures the compress path, not
 # the permission wizard.
+# ART's own state, before anything else is believed. An oat/vdex compiled from an earlier install of the
+# same package name runs that earlier code while every hash on disk matches - which is exactly the shape
+# of "the code says this cannot happen and the device says it did". Resetting compilation forces ART to
+# derive from the installed dex; pm clear also drops any app data a previous run left behind.
+echo "== force ART to derive from the installed dex =="
+adb shell cmd package compile --reset "$PKG" </dev/null 2>&1 | tr -d '\r' | sed 's/^/  compile --reset: /'
+adb shell pm clear "$PKG" </dev/null 2>&1 | tr -d '\r' | sed 's/^/  pm clear: /'
+adb shell cmd package compile -f -m verify "$PKG" </dev/null 2>&1 | tr -d '\r' | sed 's/^/  compile verify: /'
+
 echo "== grant =="
 for perm in $(adb shell dumpsys package "$PKG" | sed -n 's/^ *\(android\.permission\.[A-Z_]*\).*/\1/p' | sort -u); do
   adb shell pm grant "$PKG" "$perm" 2>/dev/null
