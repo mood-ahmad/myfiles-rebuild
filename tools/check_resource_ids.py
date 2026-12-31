@@ -131,8 +131,14 @@ def main():
     # A 0x7f...... literal is not always a resource id: Float.MAX_VALUE is 0x7f7fffff and
     # Float.NaN is 0x7fc00000, and both appear in const instructions. Keep only the ids that at
     # least one table knows about, and report the rest separately as "not a resource id".
-    plausible = {i: s for i, s in used.items() if i in table}
-    unknown = {i: s for i, s in used.items() if i not in table}
+    # A resource id is 0x7fTTEEEE where TT is a type id the table defines; Float.MAX_VALUE
+    # (0x7f7fffff) and Float.NaN (0x7fc00000) carry 0x7f as their type byte, which no table defines.
+    # The decision has to be about the literal, not about the table: filtering on "is it in the table"
+    # puts every broken reference in the excluded set, which is what made the missing-id branch below
+    # unreachable.
+    type_ids = {(i >> 16) & 0xFF for i in table}
+    plausible = {i: s for i, s in used.items() if ((i >> 16) & 0xFF) in type_ids}
+    unknown = {i: s for i, s in used.items() if ((i >> 16) & 0xFF) not in type_ids}
     print("code       %d literals, %d of them resource ids in this table, %d not ids at all"
           % (len(used), len(plausible), len(unknown)))
     if unknown:
@@ -140,7 +146,7 @@ def main():
               " (0x7f7fffff), Float.NaN (0x7fc00000) and similar constants appear in a const"
               " instruction, so they are excluded rather than reported as broken references"
               % len(unknown))
-    missing = {}
+    missing = {i: s for i, s in plausible.items() if i not in table}
     print("table      %s: %d ids" % (args.apk, len(table)))
     print("code       %s: %d distinct 0x7f ids referenced" % (args.tree, len(used)))
     if missing:
