@@ -163,7 +163,10 @@ relaunch_home() {
   local i
   for i in 1 2 3 4 5; do
     sleep 2
-    if ensure_app && dump; then return 0; fi
+    # In front is not the same as drawn. Run 52964348422 restored for settings/storage against a home
+    # screen that was still rendering, the "More options" tap missed the bar it was not there yet, and the
+    # chain ended where it started. Wait for the home screen's own tiles before calling it ready.
+    if ensure_app && dump && [ -n "$(find_plain "Downloads")" ]; then return 0; fi
   done
   return 1
 }
@@ -214,12 +217,13 @@ restore() {  # restore <parent route>
     tap_selector "$step" noswipe || return 1
   done
   dump || return 1
-  # A chain that never left home is not a restore, and it used to pass as one: run 52959271982 recorded
-  # settings/storage as `ok` carrying the home screen's twelve texts, because the taps never opened
-  # Settings and the route's own selector ("Storage") then matched the home screen's "Storage" header. The
-  # four `unreachable-parent` rows after it were the walk working on home. Compare where the chain ended
-  # with where the relaunch left it, and say so instead of calling it a restore.
-  if [ "$(sig)" = "$home_sig" ]; then
+  # A chain that never left home is not a restore, and it used to pass as one: runs 52959271982 and
+  # 52964348422 recorded settings/storage as `ok` while the screenshot is the home screen
+  # (walk/shots/settings_storage.png), because the taps never opened Settings and the route's own selector
+  # ("Storage") then matched the home screen's "Storage" header. Comparing signatures is not enough - the
+  # one it compared against was taken from a half-drawn home. Home is the only screen in this app with no
+  # "Navigate up" affordance, so ask for that instead.
+  if [ -z "$(find_plain "Navigate up")" ]; then
     echo "restore left the app on the home screen, so $parent was never reached" >&2
     return 1
   fi

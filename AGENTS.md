@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 32d6b8a8a48d74e85ed752f6ddc4155776b43ff9 -->
+<!-- state_commit: 888b5f6e58b86034403b57eabf489254451e1c72 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -377,8 +377,10 @@ done. "The walk is clean and the numbers are at zero" is.
 - **A route can report `ok` on the wrong screen.** Run `52959271982` recorded `settings/storage` as `ok`
   carrying the home screen's twelve texts: the restore chain never opened Settings, and the route's own
   selector `Storage` then matched the home screen's "Storage" header. The four `unreachable-parent` rows
-  after it were the walk working on home, not a settings defect. `restore()` now compares the screen the
-  chain ended on with the one `relaunch_home` left it on and fails when the chain never moved.
+  after it were the walk working on home, not a settings defect. `restore()` now requires a "Navigate up"
+  affordance - home is the only screen without one - and fails when the chain never left home. The
+  signature comparison was not enough: the signature it compared against came from a half-drawn home, so
+  `relaunch_home` also waits for the home screen's own tiles before it calls the app ready.
 - **A walk can end green with the app already dead.** Same run: the walk reported `crashes: 0`, and the
   file-operation step then found `Application Error: com.moodahmad.filez.manager` in front, with no stack
   anywhere in the artifact - `crash-buffer.txt` and `logcat.txt` are captured at launch and the walk's
