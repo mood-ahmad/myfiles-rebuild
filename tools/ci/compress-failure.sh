@@ -74,8 +74,35 @@ tap_text() {
 # A step that fails may have failed because the app left the screen, so the crash buffer goes with the
 # dumps. Without it the next reader knows the app died but not where.
 keep_logcat() {
-  adb logcat -d -b crash </dev/null 2>/dev/null | tail -60 > "$OUT/crash-$1.txt"
+  adb logcat -d -b crash </dev/null 2>/dev/null | tail -80 > "$OUT/crash-$1.txt"
   adb logcat -d -t 400 </dev/null 2>/dev/null | grep -i "FATAL\|$PKG" | tail -40 > "$OUT/logcat-$1.txt"
+  diagnose "$1"
+}
+
+# A crash the code says cannot happen needs the three cheap questions answered before the reading is
+# blamed: is this crash from this run, is it the process we installed, and is there a second copy of the
+# package that could have launched instead. Each has produced a false contradiction for someone.
+diagnose() {
+  local step=$1 blocks ts pid
+  blocks=$(grep -c 'FATAL EXCEPTION' "$OUT/crash-$step.txt" 2>/dev/null || true)
+  ts=$(sed -n 's/^.* E AndroidRuntime: //p' "$OUT/crash-$step.txt" 2>/dev/null | head -0; grep -o '^[0-9-]* [0-9:.]*' "$OUT/crash-$step.txt" 2>/dev/null | head -1)
+  pid=$(sed -n 's/.*Process: [^,]*, PID: *\([0-9]*\).*/\1/p' "$OUT/crash-$step.txt" 2>/dev/null | head -1)
+  {
+    echo "step          $step"
+    echo "run started   ${RUN_STARTED:-<not recorded>}"
+    echo "step ended    $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    echo "crash blocks  ${blocks:-0}   (1 means one crash in this file; more means it is not this run's alone)"
+    echo "crash time    ${ts:-<none>}"
+    echo "crash pid     ${pid:-<none>}"
+    if [ -n "${pid:-}" ]; then
+      echo "apk mapped by pid $pid:"
+      adb shell "cat /proc/$pid/maps 2>/dev/null | grep -o '/data/app/[^ ]*base.apk' | sort -u" </dev/null 2>/dev/null | tr -d '\r' | sed 's/^/  /'
+    fi
+    echo "packages named $PKG, all users:"
+    adb shell "pm list packages -f --user all 2>/dev/null | grep $PKG" </dev/null 2>/dev/null | tr -d '\r' | sed 's/^/  /'
+    echo "users:"
+    adb shell "pm list users 2>/dev/null" </dev/null 2>/dev/null | tr -d '\r' | sed 's/^/  /'
+  } >> "$OUT/diagnose-$step.txt" 2>&1
 }
 
 long_press_first() {  # long_press_first <step>

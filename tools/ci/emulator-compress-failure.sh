@@ -12,6 +12,8 @@ APK=${APK:-build/filemanager.apk}
 ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 
 mkdir -p compress-failure
+RUN_STARTED=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+export RUN_STARTED
 
 echo "== install =="
 # --no-incremental on purpose: an incremental install streams the APK through incfs and the device can

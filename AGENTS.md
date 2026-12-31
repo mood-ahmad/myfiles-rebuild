@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: c040328485954c72f4b2d968035e5cc5380a2501 -->
+<!-- state_commit: dd5804a64ecb14cb76311b2fac34f76b4902a4fd -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -403,6 +403,11 @@ This is the part that caught the real defects; keep it.
   the truncated zip still on disk under the user's chosen name - a file that looks real and opens with an
   error. The cleanup belongs in the failure path itself, not in a caller that may never see it.
 
+- When a crash contradicts the code, three questions get answered before the reading is blamed, because
+  each has produced a false contradiction for someone: is the crash file this run's (one FATAL block, its
+  timestamp inside the run's install-to-teardown window), is it the process we installed (the pid from the
+  crash header, and which base.apk that pid had mapped), and is there a second copy of the package for
+  another user that could have launched instead. The scenario now records all three next to the dumps.
 - The compress scenario now proves which bytes the device ran before it believes any result: it records
   the sha256 of the APK it built and of the APK it pulls back off the device, plus `pm path` and the
   versionCode, and fails when the two differ. Measured on 29b42054: built and installed were both
