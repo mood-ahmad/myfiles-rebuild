@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali
-@@ -0,0 +1,426 @@
+@@ -0,0 +1,442 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;
 +.super Ljava/lang/Object;
 +.source "KnoxCompat.java"
@@ -149,102 +149,118 @@ new file mode 100644
 +.end method
 +
 +.method public static isSecureFolderId(I)Z
-+    .locals 5
++    .locals 6
 +
-+    const-string v0, "com.samsung.android.knox.SemPersonaManager"
++    const/4 v0, 0x0
 +
-+    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->cls(Ljava/lang/String;)Ljava/lang/Class;
++    :try_start_0
++    const-string v1, "com.samsung.android.knox.SemPersonaManager"
 +
-+    move-result-object v0
++    invoke-static {v1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->cls(Ljava/lang/String;)Ljava/lang/Class;
 +
-+    if-nez v0, :false
++    move-result-object v1
 +
-+    const-string v1, "isSecureFolderId"
++    if-nez v1, :done
 +
-+    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-+
-+    filled-new-array {v2}, [Ljava/lang/Class;
-+
-+    move-result-object v2
++    const-string v2, "isSecureFolderId"
 +
 +    const/4 v3, 0x1
 +
-+    new-array v3, v3, [Ljava/lang/Object;
++    new-array v3, v3, [Ljava/lang/Class;
 +
 +    const/4 v4, 0x0
++
++    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v5, v3, v4
++
++    const/4 v5, 0x1
++
++    new-array v5, v5, [Ljava/lang/Object;
 +
 +    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 +
 +    move-result-object p0
 +
-+    aput-object p0, v3, v4
++    aput-object p0, v5, v4
 +
-+    invoke-static {v0, v1, v2, v3}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->callStatic(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-static {v1, v2, v3, v5}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->callStatic(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    move-result-object v0
++    move-result-object v1
 +
-+    if-nez v0, :false
++    if-nez v1, :done
 +
-+    check-cast v0, Ljava/lang/Boolean;
++    check-cast v1, Ljava/lang/Boolean;
 +
-+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
++    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
 +
 +    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 +
++    :done
 +    return v0
 +
-+    :false
++    :catch_0
 +    const/4 v0, 0x0
 +
 +    return v0
 +.end method
 +
 +.method public static isDualAppId(I)Z
-+    .locals 5
++    .locals 6
 +
-+    const-string v0, "com.samsung.android.app.SemDualAppManager"
++    const/4 v0, 0x0
 +
-+    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->cls(Ljava/lang/String;)Ljava/lang/Class;
++    :try_start_0
++    const-string v1, "com.samsung.android.app.SemDualAppManager"
 +
-+    move-result-object v0
++    invoke-static {v1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->cls(Ljava/lang/String;)Ljava/lang/Class;
 +
-+    if-nez v0, :false
++    move-result-object v1
 +
-+    const-string v1, "isDualAppId"
++    if-nez v1, :done
 +
-+    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
-+
-+    filled-new-array {v2}, [Ljava/lang/Class;
-+
-+    move-result-object v2
++    const-string v2, "isDualAppId"
 +
 +    const/4 v3, 0x1
 +
-+    new-array v3, v3, [Ljava/lang/Object;
++    new-array v3, v3, [Ljava/lang/Class;
 +
 +    const/4 v4, 0x0
++
++    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v5, v3, v4
++
++    const/4 v5, 0x1
++
++    new-array v5, v5, [Ljava/lang/Object;
 +
 +    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 +
 +    move-result-object p0
 +
-+    aput-object p0, v3, v4
++    aput-object p0, v5, v4
 +
-+    invoke-static {v0, v1, v2, v3}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->callStatic(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-static {v1, v2, v3, v5}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->callStatic(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Class;[Ljava/lang/Object;)Ljava/lang/Object;
 +
-+    move-result-object v0
++    move-result-object v1
 +
-+    if-nez v0, :false
++    if-nez v1, :done
 +
-+    check-cast v0, Ljava/lang/Boolean;
++    check-cast v1, Ljava/lang/Boolean;
 +
-+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
++    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
 +
 +    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 +
++    :done
 +    return v0
 +
-+    :false
++    :catch_0
 +    const/4 v0, 0x0
 +
 +    return v0
