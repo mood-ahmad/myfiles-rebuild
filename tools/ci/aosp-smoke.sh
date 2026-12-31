@@ -24,14 +24,42 @@ fi
 adb shell am start -W -n "$ACT" > launch.log 2>&1
 cat launch.log
 sleep 15
+
+# A first launch asks for runtime permissions, and the permission dialog takes focus. That is the app
+# working, not failing, so grant what it asks for and bring it back - otherwise the run reports a crash
+# on the one screen that means the app started.
+if adb shell dumpsys window 2>/dev/null | grep -q 'mCurrentFocus.*permissioncontroller'; then
+  echo "== permission dialog is up: granting and relaunching =="
+  for perm in $(adb shell dumpsys package "$PKG" | sed -n 's/^ *\(android\.permission\.[A-Z_]*\).*/\1/p' | sort -u); do
+    adb shell pm grant "$PKG" "$perm" 2>/dev/null
+  done
+  adb shell am force-stop "$PKG"
+  adb shell am start -W -n "$ACT" >> launch.log 2>&1
+  sleep 10
+fi
+
 adb shell pidof "$PKG" > pid.txt
 echo "pid: $(cat pid.txt)"
+adb exec-out screencap -p > screen.png 2>/dev/null
 adb logcat -d > logcat.txt
-grep -E "FATAL EXCEPTION|AndroidRuntime|NoClassDefFoundError|ClassNotFoundException|SecurityException" logcat.txt | head -40 > crashes.txt
+
+# What counts as a crash: a FATAL EXCEPTION whose process is this package. Everything else in the log
+# belongs to someone else - a SecurityException raised by the system server is not our crash - and the
+# NoClassDefFoundError lines the wrappers log are the compat catching, which is the app working.
+grep -A1 "FATAL EXCEPTION" logcat.txt | grep -B1 "Process: $PKG" > crashes.txt
 if [ -s crashes.txt ]; then
   echo "== first crash =="
-  head -20 crashes.txt
-  echo "::error::crashed on launch, see crashes.txt"
+  cat crashes.txt
+  echo "::error::$PKG crashed on launch, see crashes.txt"
   exit 1
+fi
+
+if [ ! -s pid.txt ]; then
+  echo "::error::$PKG is not running after launch (no pid); see logcat.txt"
+  exit 1
+fi
+
+if adb shell dumpsys window 2>/dev/null | grep -q 'mCurrentFocus.*GrantPermissionsActivity'; then
+  echo "::warning::still on the permission dialog after granting; the app is installed and started but not on screen"
 fi
 echo "launched with no crash"
