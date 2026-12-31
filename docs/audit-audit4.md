@@ -672,27 +672,24 @@ Read and fine, so the next reader knows where the floor is:
 Not yet read, and named so the next pass starts here: the operation queue and whether two operations on
 one file can interleave, a permission revoked mid-operation, and a file deleted underneath a running copy.
 
-### The exception question, still open, and exactly where to pick it up
+### The exception question: closed, the exception cannot escape
 
-Not a finding row, because it is not proved. What is established from the tree:
+The `0x19` case is `:pswitch_3` at `k.smali:660`, and the packed-switch table maps value `0x19` to
+`pswitch_3`, not `pswitch_4` - the table skips `pswitch_9`, which is why counting entries landed one case
+out. Read properly, the case is the file-operation executor: it logs `"execute() ] start file operation"`
+(:687), runs the operation, and every throwable in it lands in a `.catchall` that routes to `:goto_d`
+(:833) or `:goto_10` (:859-862). `:goto_d` builds `"execute() ] file operation error : "` (:685) and
+`:goto_10` reaches `postExecuteInBackground(...)` (:891, :942) - the operation's callback - and when the
+result carries no error it is given `ch/g` built from the throwable's message (:868-874).
 
-- `OperationService.smali:1193-1195` submits the operation runnable to `hh/f0.a` and never keeps the
-  returned `Future`: the `submit` call has no `move-result`. An exception that escapes the runnable is
-  captured by that Future and observed by nobody.
-- `catch Ljava/lang/SecurityException` appears once in the whole app namespace - `MyFilesApplication` -
-  and nowhere in `si/b.smali`, `cg/a.smali` or `sk/*.smali`. So a permission revoked mid-operation reaches
-  the operation layer as an uncaught exception, which is exactly the shape above.
-- The runnable is `com/sec/android/app/myfiles/ui/settings/fragment/k`, constructed `(ILjava/lang/Object;)V`
-  with the id `0x19`. That class holds several synthetic lambdas behind one `run()`, which is a
-  `packed-switch` on that int, and the case for `0x19` is the operation. I mapped it by arithmetic from the
-  `packed-switch` table and landed on a UI lambda instead, which is how I know the mapping is not linear
-  from `0x0` and that this needs the table read properly rather than counted.
+So an exception thrown by an operation is caught, reported through the result object and the callback, and
+cannot reach the discarded `Future`. The "an operation can die with no error and the dialog never closes"
+hypothesis is **refuted**, and the `SecurityException` measurement is explained: the operation layer catches
+`Throwable` (`.catchall`), not typed exceptions, so a permission revoked mid-operation becomes a generic
+`ch/g` carrying the exception's message. The user sees an error - a generic one whose text is the raw
+message, and whose class is lost, which is a small reporting weakness, not a hang and not a silent death.
 
-The next read is therefore exact: `k.smali`'s `run()`, its `:pswitch_data_0` table read entry by entry,
-the case for `0x19`, and the catchalls that cover it - do they log and swallow, rethrow, or report through
-`qm/k`? If they swallow, an operation can die with no error and no dialog, and that is a row. If they
-report, this closes as "cannot escape" and the SecurityException measurement above is explained by the
-reporting being done with a `Throwable` catch rather than a typed one.
+That is the ending: not a row, and one more thing the tree does right.
 
-Until that read is done, this stays here rather than in the table, because a numbered row that says
+
 "maybe" is the thing this file is supposed to be the opposite of.
