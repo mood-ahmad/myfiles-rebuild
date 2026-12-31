@@ -1,0 +1,198 @@
+#!/usr/bin/env bash
+# Force a compress to fail on a real device, and then look for the archive it was writing.
+#
+# Why this exists: vj/g.a writes the zip straight to the destination path, so when the write stops
+# early the truncated file stays under the name the user chose - it looks like an archive and opens
+# with an error, which is worse than no file at all. The fix deletes the output on the three exits
+# that do not end in a finished archive. A static reading of the code cannot show that the delete
+# happens at run time on a device, so this script forces the failure and asks the filesystem.
+#
+# The failure is real, not simulated: it compresses a folder, waits until the archive has been created
+# and has grown, then deletes the source files underneath the running operation, so the read that
+# follows cannot succeed. Nothing here inspects the app's internals.
+#
+#   tools/ci/compress-failure.sh          # device must be booted with the app installed
+#
+# Output, all under $OUT (default "compress-failure"):
+#   report.txt        one line per step: step, status, what the device showed
+#   ui-<step>.xml     the uiautomator dump at that step, kept whether the step worked or not
+#   ui-<step>.png     a screenshot of the same moment
+#   listing-before.txt / listing-after.txt   the folder, as the device listed it
+#   logcat.txt        our process's log for the length of the run
+#
+# Exit status: 0 only when the archive was seen on disk and is gone after the failure. A run that
+# never saw the archive fails as well, because then it proves nothing.
+set -uo pipefail
+
+PKG=${PKG:?PKG must be set}
+ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
+OUT=${OUT:-compress-failure}
+PY=${PYTHON:-python3}
+FILES=${FILES:-3000}          # enough that writing the archive takes seconds, not milliseconds
+SIZE_KB=${SIZE_KB:-16}        # per file, from /dev/urandom so the data does not compress away
+DIR=${DIR:-/sdcard/Download/cfail}
+POLL_GROW=${POLL_GROW:-120}   # half-second polls waiting for the archive to appear and grow
+POLL_GONE=${POLL_GONE:-60}    # half-second polls waiting for it to disappear afterwards
+
+mkdir -p "$OUT"
+: > "$OUT/report.txt"
+
+record() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$OUT/report.txt"; }
+
+dump() {  # dump <step>
+  adb shell uiautomator dump /sdcard/ui.xml </dev/null >/dev/null 2>&1
+  adb pull /sdcard/ui.xml "$OUT/ui-$1.xml" </dev/null >/dev/null 2>&1
+  adb exec-out screencap -p </dev/null > "$OUT/ui-$1.png" 2>/dev/null
+}
+
+texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'|' -; }
+
+tap_xy() { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
+
+# tap_text <step> <label> [label...]: tap the first label that is on the screen. Fails loudly, with
+# the screen it was looking at kept, because a wrong label is the likeliest way this script breaks.
+tap_text() {
+  local step=$1; shift
+  local label xy
+  dump "$step"
+  for label in "$@"; do
+    xy=$($PY tools/ci/uiauto.py find "$OUT/ui-$step.xml" text "$label" 2>/dev/null)
+    if [ -n "$xy" ]; then
+      tap_xy $xy
+      record "$step" "tapped" "$label at $xy"
+      return 0
+    fi
+  done
+  record "$step" "missing" "none of: $* | on screen: $(texts "$step")"
+  echo "error: none of '$*' on screen at step $step" >&2
+  echo "       screen was: $(texts "$step")" >&2
+  return 1
+}
+
+long_press_first() {  # long_press_first <step>
+  local step=$1 xy
+  dump "$step"
+  # Any row will do: the files are named f0..fN, so the first one the dump shows is a source file.
+  xy=""
+  for name in f0 f1 f2; do
+    xy=$($PY tools/ci/uiauto.py find "$OUT/ui-$step.xml" text "$name" 2>/dev/null)
+    [ -n "$xy" ] && break
+  done
+  if [ -z "$xy" ]; then
+    record "$step" "missing" "no row to long-press | on screen: $(texts "$step")"
+    return 1
+  fi
+  set -- $xy
+  adb shell input swipe "$1" "$2" "$1" "$2" 900 </dev/null >/dev/null 2>&1
+  record "$step" "long-pressed" "$xy"
+}
+
+listing() { adb shell "ls -l $DIR" </dev/null 2>/dev/null | tr -d '\r'; }
+
+zip_state() {  # zip_state -> "<name> <size>" or empty
+  adb shell "ls -l $DIR/*.zip 2>/dev/null" </dev/null 2>/dev/null | tr -d '\r' \
+    | awk 'NF>=5 {print $NF, $5}' | head -1
+}
+
+# ---------------------------------------------------------------- 1. sources
+echo "== 1/6 build the source folder =="
+adb shell "rm -rf $DIR; mkdir -p $DIR" </dev/null >/dev/null 2>&1
+adb shell "i=0; while [ \$i -lt $FILES ]; do dd if=/dev/urandom of=$DIR/f\$i bs=1024 count=$SIZE_KB 2>/dev/null; i=\$((i+1)); done; echo done" \
+  </dev/null 2>/dev/null | tr -d '\r' | tail -1
+made=$(adb shell "ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r ')
+record "sources" "made" "$made files of ${SIZE_KB}KB"
+if [ "${made:-0}" -lt 100 ]; then
+  echo "::error::only ${made:-0} source files were created; the run cannot force a failure" >&2
+  exit 1
+fi
+
+# ---------------------------------------------------------------- 2. get there
+echo "== 2/6 open the folder =="
+adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
+sleep 4
+dump "launch"
+tap_text "storage" "Internal storage" "Internal storage  " || exit 1
+sleep 2
+tap_text "download" "Download" || exit 1
+sleep 2
+tap_text "folder" "cfail" || exit 1
+sleep 2
+dump "folder-open"
+record "folder-open" "screen" "$(texts folder-open)"
+
+# ---------------------------------------------------------------- 3. select all
+echo "== 3/6 select the files =="
+long_press_first "select" || exit 1
+sleep 1
+tap_text "overflow" "More options" "More" || exit 1
+sleep 1
+tap_text "select-all" "Select all" "Select All" || exit 1
+sleep 1
+dump "selected"
+record "selected" "screen" "$(texts selected)"
+
+# ---------------------------------------------------------------- 4. compress
+echo "== 4/6 start the compress =="
+tap_text "overflow2" "More options" "More" || exit 1
+sleep 1
+tap_text "compress-menu" "Compress" || exit 1
+sleep 2
+dump "compress-dialog"
+record "compress-dialog" "screen" "$(texts compress-dialog)"
+tap_text "compress-ok" "Compress" "OK" "Ok" "Save" || exit 1
+
+# ---------------------------------------------------------------- 5. watch the archive
+echo "== 5/6 wait for the archive to be written =="
+seen=""
+i=0
+while [ "$i" -lt "$POLL_GROW" ]; do
+  sleep 0.5
+  state=$(zip_state)
+  if [ -n "$state" ]; then
+    seen=$state
+    size=$(printf '%s' "$state" | awk '{print $2}')
+    if [ "${size:-0}" -gt 0 ] 2>/dev/null; then break; fi
+  fi
+  i=$((i+1))
+done
+listing > "$OUT/listing-before.txt"
+if [ -z "$seen" ]; then
+  record "archive" "never-seen" "no zip appeared in $DIR within $((POLL_GROW/2))s"
+  echo "::error::the archive was never seen on disk, so this run proves nothing" >&2
+  adb logcat -d -t 2000 </dev/null 2>/dev/null | grep -i "$PKG\|Compress\|zip" | tail -50 > "$OUT/logcat.txt"
+  exit 1
+fi
+record "archive" "seen" "$seen"
+echo "   archive on disk: $seen"
+
+# ---------------------------------------------------------------- 6. pull the rug
+echo "== 6/6 delete the sources under the running operation =="
+for _ in 1 2 3 4 5 6; do
+  adb shell "rm -rf $DIR/f*" </dev/null >/dev/null 2>&1
+  sleep 0.5
+done
+record "delete" "done" "$(adb shell "ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r ') files left"
+
+gone=""
+i=0
+while [ "$i" -lt "$POLL_GONE" ]; do
+  sleep 0.5
+  if [ -z "$(zip_state)" ]; then gone=yes; break; fi
+  i=$((i+1))
+done
+listing > "$OUT/listing-after.txt"
+dump "after"
+adb logcat -d -t 3000 </dev/null 2>/dev/null | grep -i "$PKG\|Compress\|Source file not found" | tail -80 > "$OUT/logcat.txt"
+
+if [ -n "$gone" ]; then
+  record "result" "gone" "the archive was there and is not any more"
+  echo "== the archive was seen ($seen) and is gone after the forced failure =="
+  exit 0
+fi
+
+record "result" "still-there" "$(zip_state)"
+echo "::error::the half-written archive survived the failure: $(zip_state)" >&2
+echo "   listing after:" >&2
+cat "$OUT/listing-after.txt" >&2
+exit 1

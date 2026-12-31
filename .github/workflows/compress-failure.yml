@@ -1,0 +1,110 @@
+name: compress-failure
+
+# One question, on a real device: when a compress fails after it has started writing, does the
+# half-written archive stay behind? The fix says it does not; a static reading cannot show that the
+# delete happens at run time, so this run forces the failure and lists the folder afterwards.
+#
+# Separate from aosp-smoke on purpose: that job walks the app and answers "does anything crash", this
+# one drives one destructive flow to its failure path and answers "what is left on disk". Mixing them
+# would make a red smoke job ambiguous, and the smoke scripts are not mine to edit.
+#
+# The script deletes the source files under the running operation, which is a real failure (the read
+# that follows cannot succeed), and then requires that the archive it watched being written is gone.
+# A run that never saw the archive fails too, because then it proves nothing.
+
+run-name: >-
+  compress-failure api${{ inputs.api_level || '34' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_level:
+        description: "AOSP API level to boot (33, 34, 35 - below 33 the APK cannot install)"
+        required: false
+        default: "34"
+
+jobs:
+  compress-failure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      KS_B64: ${{ secrets.KEYSTORE_B64 }}
+      KS_PASS: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Signing material
+        if: env.KS_B64 != ''
+        run: |
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+          echo "KEYSTORE=$RUNNER_TEMP/keystore.jks" >> "$GITHUB_ENV"
+
+      - name: Build the APK
+        if: env.KS_B64 != ''
+        run: |
+          chmod +x tools/build.sh
+          SMOKE_STRIP_NATIVE=1 ./tools/build.sh
+          echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
+
+      - name: No signing secrets
+        if: env.KS_B64 == ''
+        run: |
+          echo "::error::KEYSTORE_B64 is not set, so no APK was built and this run proves nothing."
+          exit 1
+
+      - name: Enable KVM
+        if: env.APK != ''
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install and force the failure
+        if: env.APK != ''
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.api_level }}
+          target: default
+          arch: x86_64
+          disable-animations: true
+          script: |
+            set -uo pipefail
+            PKG=com.moodahmad.filez.manager
+            adb install -r build/filemanager.apk > install.log 2>&1 || { tail -5 install.log; exit 1; }
+            # Same grants the smoke run makes, and for the same reason: this run measures the compress
+            # path, not the permission wizard.
+            for perm in $(adb shell dumpsys package "$PKG" | sed -n 's/^ *\(android\.permission\.[A-Z_]*\).*/\1/p' | sort -u); do
+              adb shell pm grant "$PKG" "$perm" 2>/dev/null
+            done
+            adb shell appops set "$PKG" MANAGE_EXTERNAL_STORAGE allow 2>/dev/null
+            adb shell am start -W -n "$PKG/com.sec.android.app.myfiles.ui.MainActivity" >/dev/null 2>&1
+            sleep 10
+            adb shell am force-stop "$PKG"
+            adb logcat -c
+            if ! PKG="$PKG" bash tools/ci/compress-failure.sh; then
+              echo "::error::the forced-failure run did not end with the archive gone; see compress-failure/report.txt"
+              exit 1
+            fi
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compress-failure-api${{ inputs.api_level }}
+          path: |
+            install.log
+            compress-failure/report.txt
+            compress-failure/listing-before.txt
+            compress-failure/listing-after.txt
+            compress-failure/logcat.txt
+            compress-failure/ui-*.xml
+            compress-failure/ui-*.png
+          if-no-files-found: warn
