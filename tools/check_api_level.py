@@ -45,10 +45,11 @@ INVOKE = re.compile(
 
 
 def load_api(xml_path):
-    """class -> since, and (class, method+params+ret) -> since."""
+    """class -> since, (class, method+params+ret) -> since, (class, field) -> since."""
     root = ET.parse(xml_path).getroot()
     classes = {}
     methods = {}
+    fields = {}
     for cls in root.iter("class"):
         name = cls.get("name")
         if not name:
@@ -64,10 +65,43 @@ def load_api(xml_path):
             msince = int(m.get("since") or since)
             if m.tag == "method":
                 methods[(name, mname)] = msince
-    return classes, methods
+            else:
+                fields[(name, mname)] = msince
+    return classes, methods, fields
 
 
 IMPL = re.compile(r"^\.(?:implements|super)\s+L([A-Za-z0-9_$/]+);")
+
+
+FIELD = re.compile(
+    r"\b(?:sget|sput|iget|iput)(?:-object|-wide|-boolean|-byte|-char|-short)?\s+[vp]\d+(?:,\s*[vp]\d+)?,\s*"
+    r"L([A-Za-z0-9_$/]+);->([A-Za-z0-9_$]+):")
+
+
+def scan_fields(tree, only):
+    """Yield (class, field, file, line) for every platform field access in the tree.
+
+    This exists because the invoke-only scan missed an API-34 field read that crashed the app on 33:
+    AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_IN_DIRECTION, read in q1/b.<clinit>, threw
+    NoSuchFieldError the moment the class initialised. A field that is newer than the floor is the same
+    defect as a method that is newer than the floor, and the counter could not see it at all.
+    """
+    roots = [os.path.join(tree, p) for p in only] if only else [tree]
+    for root in roots:
+        for dirpath, _dirs, files in os.walk(root):
+            for f in files:
+                if not f.endswith(".smali"):
+                    continue
+                path = os.path.join(dirpath, f)
+                with open(path, encoding="utf-8", errors="ignore") as fh:
+                    for n, line in enumerate(fh, 1):
+                        m = FIELD.search(line)
+                        if not m:
+                            continue
+                        cls, name = m.group(1), m.group(2)
+                        if cls.startswith(("com/sec/android/app/myfiles", "com/samsung", "com/sec/")):
+                            continue
+                        yield cls, name, path, n
 
 
 def scan_types(tree, only):
@@ -135,7 +169,7 @@ def main():
         print("browsing path (recorded definition, %d entries):" % len(only))
         for p in only:
             print("  %s" % p)
-    classes, methods = load_api(args.xml)
+    classes, methods, fields = load_api(args.xml)
     floors = [int(x) for x in args.floors.split(",")]
 
     above = collections.defaultdict(collections.Counter)   # floor -> (class, method) -> count
@@ -157,6 +191,21 @@ def main():
                 rel = os.path.relpath(path, args.tree)
                 sites[floor].add((cls, meth, rel))
                 example.setdefault((floor, cls, meth), "%s:%d" % (rel, line))
+
+    for cls, name, path, line in scan_fields(args.tree, only):
+        since = fields.get((cls, name))
+        if since is None:
+            since = classes.get(cls)
+        if since is None:
+            unknown += 1
+            continue
+        for floor in floors:
+            if since > floor:
+                key = "%s->%s:" % (cls, name)
+                above[floor][(key, "")] += 1
+                rel = os.path.relpath(path, args.tree)
+                sites[floor].add((key, "", rel))
+                example.setdefault((floor, key, ""), "%s:%d" % (rel, line))
 
     print("scanned      %d platform call sites (%d to methods or classes the API table does not know - "
           "Samsung additions live there and are counted separately below)" % (total, unknown))

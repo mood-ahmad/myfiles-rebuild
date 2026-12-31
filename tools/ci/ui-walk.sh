@@ -27,26 +27,43 @@ mkdir -p "$OUT/shots"
 : > "$OUT/crashes.txt"
 declare -A SIG
 
-dump()  { adb shell uiautomator dump /sdcard/ui.xml </dev/null >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" </dev/null >/dev/null 2>&1; }
+# dump: read the screen, and say whether it worked. A dump that silently failed used to leave the
+# previous route's ui.xml in place, so the walk compared and reported a screen that was not on the
+# device. Two attempts, then a non-zero return the caller has to deal with.
+dump()  {
+  local i
+  for i in 1 2; do
+    if adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
+      adb pull /sdcard/ui.xml "$OUT/ui.xml" </dev/null >/dev/null 2>&1
+      [ -s "$OUT/ui.xml" ] && return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+# focus: which window the device says is in front.
+focus() { adb shell dumpsys window </dev/null 2>/dev/null | grep -m1 -E 'mCurrentFocus|mFocusedApp' | tr -d '\r'; }
+
+# ensure_app: our package has to be the focused window before a screen is read or tapped. Run 52903529626
+# reported `home ok` with the launcher's own content and then thirteen `missing` routes: the walk was
+# reading whatever was in front, which was not the app. A walk that cannot tell whose screen it is looking
+# at cannot report on the app, so this returns non-zero and the route records `wrong-app`.
+ensure_app() {
+  local i
+  for i in 1 2 3 4 5; do
+    case "$(focus)" in *"$PKG"*) return 0 ;; esac
+    adb shell am start -W -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1
+    sleep 2
+  done
+  case "$(focus)" in *"$PKG"*) return 0 ;; esac
+  return 1
+}
 sig()   { $PY tools/ci/uiauto.py sig "$OUT/ui.xml" 2>/dev/null; }
 tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
 alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]; }
-# Which window has focus, and is it ours? A walk that does not ask this walks whatever is in front:
-# run 52903529626 reported "home ok" with the AOSP launcher's tiles as the home screen and thirteen
-# routes "missing" behind it. The app was fine; the harness was reading the launcher.
-foreground() { adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | tr -d '\r'; }
-on_top() { case "$(foreground)" in *"$PKG/"*) return 0 ;; esac; return 1; }
-
-launch(){
-  local i
-  adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
-  for i in 1 2 3 4 5 6 7 8; do
-    sleep 1
-    on_top && return 0
-  done
-  return 1
-}
+launch(){ adb shell am start -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1; sleep 3; ensure_app; }
 
 record() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/report.txt"; }
 
@@ -82,19 +99,18 @@ restore() {  # restore <parent route>; get back to that screen, or relaunch if i
     dump
   done
   # Back did not get there: start from a known place rather than walking from wherever we are.
-  launch
-  dump
+  launch || return 1
+  dump || return 1
   SIG[home]=$(sig)
   [ "$parent" = "home" ] && return 0
   return 1
 }
 
-if ! launch; then
-  echo "::error::the walk cannot start: $PKG is not the focused window after launch. focus=$(foreground)"
-  echo "A walk that reads another app's screen reports the app as broken. Stopping instead."
-  exit 1
+if ! launch || ! dump; then
+  printf 'home\twrong-app\t-\tcould not get %s in front: %s\n' "$PKG" "$(focus)" >> "$OUT/report.txt"
+  echo "walk aborted: $PKG is not the focused window" >&2
+  exit 2
 fi
-dump
 SIG[home]=$(sig)
 
 while IFS=$'\t' read -r route parent selector <&3; do
@@ -108,14 +124,20 @@ while IFS=$'\t' read -r route parent selector <&3; do
     fi
   fi
 
+  if ! ensure_app; then
+    shot "$route"
+    record "$route" "wrong-app" "-" "focus is not $PKG: $(focus)"
+    continue
+  fi
+
   if [ "$selector" = "-" ]; then
-    dump
+    dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice"; continue; }
     shot "$route"
     record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
     continue
   fi
 
-  dump
+  dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice"; continue; }
   local_before=$(sig)
   if [ "$selector" = "@first" ]; then
     coords=$($PY tools/ci/uiauto.py first "$OUT/ui.xml" 2>/dev/null)
@@ -146,7 +168,7 @@ while IFS=$'\t' read -r route parent selector <&3; do
     continue
   fi
 
-  dump
+  dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice"; continue; }
   SIG[$route]=$(sig)
   shot "$route"
   record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
@@ -162,5 +184,9 @@ echo "== crashes: $(grep -c 'FATAL EXCEPTION' "$OUT/crashes.txt" 2>/dev/null || 
 # not a reason to lose the nine screens behind it.
 if grep -q 'FATAL EXCEPTION' "$OUT/crashes.txt" 2>/dev/null; then
   exit 1
+fi
+if grep -qE $'\t(wrong-app|dump-failed)\t' "$OUT/report.txt" 2>/dev/null; then
+  echo "walk harness failed: it read the wrong window or could not read at all (wrong-app/dump-failed)" >&2
+  exit 2
 fi
 exit 0

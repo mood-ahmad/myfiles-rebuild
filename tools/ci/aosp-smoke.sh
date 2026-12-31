@@ -122,6 +122,10 @@ if [ "${WALK:-1}" = "1" ]; then
   # The walk is the gate now, so its verdict is this script's verdict. It used to be downgraded to a
   # warning here, which meant a run where every route crashed still ended green - the one outcome the
   # controls forbid, because a green judge is what everything else trusts.
+  if [ "$WALK_STATUS" -eq 2 ]; then
+    echo "::error::the walk harness failed: it read a window that was not the app, or could not read the screen at all (walk exit 2); see walk/report.txt for wrong-app/dump-failed routes"
+    exit 1
+  fi
   if [ "$WALK_STATUS" -ne 0 ]; then
     echo "::error::the walk recorded a crash in our process (walk exit $WALK_STATUS); see walk/crashes.txt"
     exit 1

@@ -1,0 +1,24 @@
+diff --git a/smali_classes2/q1/b.smali b/smali_classes2/q1/b.smali
+--- a/smali_classes2/q1/b.smali
++++ b/smali_classes2/q1/b.smali
+@@ -415,8 +415,20 @@
+ 
+     new-instance v0, Lq1/b;
+ 
++    sget v12, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v13, 0x22
++
++    const/4 v1, 0x0
++
++    if-lt v12, v13, :scroll_in_direction_34
++
++    goto :scroll_in_direction_done
++
++    :scroll_in_direction_34
+     sget-object v1, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_SCROLL_IN_DIRECTION:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
+ 
++    :scroll_in_direction_done
+     const v2, 0x102005e
+ 
+     invoke-direct/range {v0 .. v5}, Lq1/b;-><init>(Ljava/lang/Object;ILjava/lang/CharSequence;Lq1/m;Ljava/lang/Class;)V
