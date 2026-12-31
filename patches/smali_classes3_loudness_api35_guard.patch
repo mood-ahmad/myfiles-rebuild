@@ -1,10 +1,12 @@
-diff --git a/smali_classes3/di/s0.smali b/smali_classes3/di/s0.smali
---- a/smali_classes3/di/s0.smali
-+++ b/smali_classes3/di/s0.smali
-@@ -3033,6 +3033,12 @@
+--- a/smali_classes3/di/s0.smali	2026-12-31 20:53:01.080096617 +0200
++++ b/smali_classes3/di/s0.smali	2026-12-31 20:53:41.551685243 +0200
+@@ -3033,6 +3033,15 @@
  .method public p(I)V
      .locals 2
  
++    # LoudnessCodecController is API 35. On a device below it the class is absent, so the check-cast and
++    # the close() below resolve a class that does not exist. Leave before either: the controller this
++    # class wraps cannot have been created there.
 +    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 +
 +    const/16 v1, 0x23
@@ -14,21 +16,22 @@ diff --git a/smali_classes3/di/s0.smali b/smali_classes3/di/s0.smali
      iget-object v0, p0, Ldi/s0;->k:Ljava/lang/Object;
  
      check-cast v0, Landroid/media/LoudnessCodecController;
-@@ -3093,3 +3093,6 @@
+@@ -3092,4 +3101,7 @@
+ 
      :cond_2
      return-void
 +
 +    :cond_api35_unsupported
 +    return-void
  .end method
-diff --git a/smali_classes3/lj/f.smali b/smali_classes3/lj/f.smali
---- a/smali_classes3/lj/f.smali
-+++ b/smali_classes3/lj/f.smali
-@@ -160,5 +160,11 @@
-     iget-object p1, p0, Llj/f;->f:Ljava/lang/Object;
-     check-cast p1, Ldi/s0;
+--- a/smali_classes3/lj/f.smali	2026-12-31 20:53:01.158666167 +0200
++++ b/smali_classes3/lj/f.smali	2026-12-31 20:53:15.049408615 +0200
+@@ -163,6 +163,14 @@
  
      if-eqz p1, :cond_2
+ 
++    # Same API-35 boundary as di/s0.p(): below it the controller class is absent, and the read below
++    # resolves it.
 +    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
 +
 +    const/16 p3, 0x23
@@ -36,3 +39,5 @@ diff --git a/smali_classes3/lj/f.smali b/smali_classes3/lj/f.smali
 +    if-lt p2, p3, :cond_2
 +
      iget-object p2, p1, Ldi/s0;->k:Ljava/lang/Object;
+ 
+     check-cast p2, Landroid/media/LoudnessCodecController;
