@@ -37,6 +37,26 @@ texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'
 crash_lines() { adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' | grep -c "FATAL EXCEPTION" || true; }
 find_text() { $PY tools/ci/uiauto.py find "$OUT/ui-$1.xml" text "$2" 2>/dev/null; }
 tap() { adb shell input tap $1 $2 </dev/null >/dev/null 2>&1; }
+# The home screen puts Trash under the search bar: Trash is [72,576][115,627] and Search is [84,588][241,616],
+# so the centre of the Trash label lands inside the search field and the tap opens search. Tap the left edge of
+# the node instead, where nothing else is.
+tap_left() {
+  local step=$1 label=$2
+  local xy
+  xy=$($PY - "$OUT/ui-$step.xml" "$label" <<'PYEOF'
+import re, sys
+path, label = sys.argv[1], sys.argv[2]
+s = open(path, encoding="utf-8", errors="ignore").read()
+for m in re.finditer(r'<node[^>]*text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s):
+    if m.group(1) == label:
+        l, t, r, b = (int(m.group(i)) for i in range(2, 6))
+        print("%d %d" % (l + 8, (t + b) // 2))
+        break
+PYEOF
+)
+  [ -n "$xy" ] && { tap $xy; return 0; }
+  return 1
+}
 
 capture() {
   adb logcat -d -v threadtime > "$OUT/logcat.txt" 2>/dev/null || true
@@ -160,9 +180,13 @@ if goto_download "del"; then
     xy=$(find_text "del-sheet" "Delete")
     if [ -n "$xy" ]; then
       tap $xy; sleep 3; dump "del-confirm"
-      # a confirmation dialog may stand between the menu and the deletion
-      xy=$(find_text "del-confirm" "Delete")
-      [ -n "$xy" ] && { tap $xy; sleep 3; }
+      # The dialog says "Move 1 file to the Trash?" and its button is "Move to Trash", not "Delete" - the
+      # previous run looked for Delete, found nothing, left the dialog open and then force-stopped the app, so
+      # nothing was ever moved and the trash could not contain the file.
+      for label in "Move to Trash" "Delete" "OK"; do
+        xy=$(find_text "del-confirm" "$label")
+        [ -n "$xy" ] && { tap $xy; sleep 3; record "trash" "confirmed" "$label"; break; }
+      done
       record "trash" "deleted" "probe.txt sent to the trash through the app"
     else
       record "trash" "no delete" "no Delete in the selection sheet: $(texts del-sheet)"
@@ -172,9 +196,8 @@ if goto_download "del"; then
   fi
 fi
 start_app
-xy=$(find_text home "Trash")
-if [ -n "$xy" ]; then
-  tap $xy; sleep 6; dump "trash-open"; sleep 3; dump "trash-open-2"
+if tap_left home "Trash"; then
+  sleep 6; dump "trash-open"; sleep 3; dump "trash-open-2"
   record "trash" "opened" "$(texts trash-open-2)"
   if [ -n "$(find_text trash-open-2 "probe.txt")" ]; then
     record "trash" "identified" "the deleted probe.txt is listed inside it"
