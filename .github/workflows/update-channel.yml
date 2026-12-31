@@ -49,11 +49,11 @@ jobs:
         if: env.KS_B64 != ''
         run: |
           chmod +x tools/build.sh
-          # One diagnostic patch, CI-only and never in ORDER: it points the URL at the stub. The log patch is
-          # deliberately not applied here - run 52991730796 reached less far with it than without it, so the
-          # clean build is the experiment, and a diagnostic is added back only when it is needed to explain a
-          # failure the clean build reproduces.
-          EXTRA_PATCHES="$PWD/tools/ci/update-stub.patch" SMOKE_STRIP_NATIVE=1 ./tools/build.sh
+          # Two diagnostic patches, CI-only and never in ORDER: the stub points the URL at the runner, and the
+          # log patch writes two lines from UpdateWorker.post so a failure inside posting names itself instead
+          # of leaving the crash buffer empty. The clean build (1f0b6878) already ran and produced no
+          # notification with no crash, so the instrument is what this run is for.
+          EXTRA_PATCHES="$PWD/tools/ci/update-stub.patch $PWD/tools/ci/update-log.patch" SMOKE_STRIP_NATIVE=1 ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
 
       - name: Enable KVM
