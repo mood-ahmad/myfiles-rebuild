@@ -263,26 +263,29 @@ fi
 tap_xy $ok_xy
 record "compress-ok" "tapped" "confirm button at $ok_xy"
 if [ "$MODE" = "cancel" ]; then
-  # Cancelling is the exit a person actually uses, and it needs the operation to still be running: the
-  # first two runs of this scenario watched a 168MB archive finish inside two seconds, so the source has to
-  # be big enough to still be writing while the screen is read.
-  echo "== cancel: find the control while the operation is still running =="
-  for t in 1 2 3; do
-    sleep 1
-    dump "cancel-$t"
-    record "cancel-$t" "screen" "$(texts "cancel-$t")"
-  done
-  xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-1.xml" text "Cancel" 2>/dev/null)
-  if [ -z "$xy" ]; then xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-2.xml" text "Cancel" 2>/dev/null); fi
-  if [ -z "$xy" ]; then xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-3.xml" text "Cancel" 2>/dev/null); fi
+  # The operation lasts about 17 seconds on this device (executeFileOperation 11:38:51.912 -> history written
+  # 11:39:09.239 for 800MB), so it can be cancelled - but not from the file list, which shows the archive at
+  # its final size almost at once and offers no control. The app runs the work in OperationService and posts
+  # a notification for it, which is where a person would cancel from.
+  echo "== cancel: pull the shade and look for the operation's cancel =="
+  sleep 2
+  adb shell cmd statusbar expand-notifications </dev/null >/dev/null 2>&1
+  sleep 2
+  dump "cancel-shade"
+  record "cancel-shade" "screen" "$(texts cancel-shade)"
+  adb shell dumpsys notification --noredact </dev/null 2>/dev/null | tr -d '\r' | grep -i -A3 -B3 "myfiles\|compress" | head -60 > "$OUT/notification.txt"
+  xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-shade.xml" text "Cancel" 2>/dev/null)
+  if [ -z "$xy" ]; then xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-shade.xml" text "CANCEL" 2>/dev/null); fi
   if [ -n "$xy" ]; then
     tap_xy $xy
-    record "cancel" "tapped" "Cancel at $xy"
+    record "cancel" "tapped" "Cancel at $xy in the shade"
   else
-    adb shell input keyevent 4 </dev/null >/dev/null 2>&1
-    record "cancel" "back" "no Cancel on screen, pressed BACK instead"
+    adb shell cmd statusbar collapse </dev/null >/dev/null 2>&1
+    record "cancel" "no-control" "no Cancel in the shade either; the operation was left to finish"
   fi
-  sleep 3
+  sleep 2
+  adb shell cmd statusbar collapse </dev/null >/dev/null 2>&1
+  sleep 6
   dump "cancel-after"
   record "cancel-after" "screen" "$(texts cancel-after)"
   adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' > "$OUT/crash-cancel.txt"
