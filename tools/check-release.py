@@ -63,7 +63,7 @@ def signing_blocks(apk):
 # including v0.2.11 and is retired; builds signed with it will be refused from now on.
 # The keystore itself is not in the repo (see docs/build-environment.md); this is its public
 # fingerprint, which is safe to record and is what the check below compares against.
-EXPECTED_CERT_SHA256 = "7abf95a8dd2855f5693f94b494a8c35601abbc2b9e5d06b075e5e8f5ef84c4ad"
+EXPECTED_CERT_SHA256 = "ef5061bb012e96a5d24aa4b4f517f85111995ddb3ccb28774b5e0226275e9195"
 
 
 def cert_sha256(apk, apksigner):

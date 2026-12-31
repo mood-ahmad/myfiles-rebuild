@@ -9,7 +9,7 @@ is missing, so run that first; this page says why each one is required and where
 | JDK | Temurin/OpenJDK **17.0.21.1+2** | Adoptium: <https://adoptium.net/temurin/releases/?version=17>. Any 17.x JDK works; apktool and apksigner both need 11 or newer, and 17 is what has been tested |
 | Android build-tools | **35.0.0** | `sdkmanager "build-tools;35.0.0"` from the Android command-line tools. 35 is the minimum, not a preference: `zipalign -P 16` (16 KiB page alignment for native libraries) first appears there, and the build refuses a set whose zipalign cannot do it |
 | apktool | **2.9.3**, vendored | `tools/apktool.jar`, committed. Nothing to install |
-| signing keystore | release key generated 2026-12-31, alias `myfiles-release`, certificate SHA-256 `7abf95a8dd2855f5693f94b494a8c35601abbc2b9e5d06b075e5e8f5ef84c4ad`, valid to 2056-12-19 | **not in this repository, and must not be.** See below |
+| signing keystore | release key generated 2026-12-31, alias `myfiles-release`, certificate SHA-256 `ef5061bb012e96a5d24aa4b4f517f85111995ddb3ccb28774b5e0226275e9195`, valid to 2056-12-19 | **not in this repository, and must not be.** See below |
 
 ## Environment variables the build reads
 
