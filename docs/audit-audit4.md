@@ -545,14 +545,14 @@ Re-measured on `54a7a3bd` after the four ported commits, on the tree described a
 
 | number | this base | how |
 | --- | --- | --- |
-| patches applied | 86 in `ORDER`, 86 on disk | `patches/apply.sh`, every one at zero offset |
+| patches applied | 88 in `ORDER`, 88 on disk | `patches/apply.sh`, every one at zero offset |
 | unknown-class gate | 55 class(es), 84 pair(s), 455 instruction(s) | `tools/check_api_level.py` with android-34's `api-versions.xml` |
 | vendor class operands | 47 site(s), 13 class(es) | `tools/guards/check_vendor_classes.py`; `VENDOR_MAX` moved 45 -> 47 |
 | Samsung members on AOSP types | 13 site(s), 12 member(s) | same tool, `VENDOR_MEMBER_MAX` 13 |
 | manifest | 142 uses-permission in the base, 143 with `--add-permission android.permission.PACKAGE_USAGE_STATS`; size field 109,772 = the file length | the build's own `patch_manifest.py` invocation on `base/myfiles-15.6.03.3.apk` |
 | manifest verification | 189 permission/provider attributes checked, green | `tools/verify_manifest.py --exported-allowlist tools/exported-allowlist.txt` |
-| assembler | 58,935,446 bytes | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` on the tree with all 85 patches |
-| tests | 20 python tests and 1 shell test, all green | `python -m unittest discover -s tools/tests -p "test_*.py"`, then `bash tools/tests/test_*.sh` |
+| assembler | 58,935,418 bytes | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` on the tree with all 85 patches |
+| tests | 58 python tests and 1 shell test, all green | `python -m unittest discover -s tools/tests -p "test_*.py"`, then `bash tools/tests/test_*.sh` |
 | compat lookups | 54 in 7 compat classes, 54 documented | `tools/guards/check_hidden_api.py` against `docs/hidden-api-inventory.md` |
 | manifest fixtures | 11 of 11 | `tools/tests/test_verify_manifest.py` |
 
@@ -588,3 +588,27 @@ until he says so.
 They are in `proposals/` and not in `patches/` because `patches/apply.sh` refuses a patch on disk that
 `ORDER` does not name - "a patch on disk that ORDER does not name is an error" - so a proposal in
 `patches/` would fail every build until it was accepted or deleted. A patch file in `proposals/` is inert.
+
+## The eighth rebase: `81054a77`, and the unit his regeneration removed
+
+`370106c6` regenerated `tools/api-unknown-baseline.tsv` "for the wider operand scan" in the format the
+file had before this series touched it: two columns, `class<TAB>file`. It also reverted the gate to the
+pair as the unit. So F-038 was gone from main when this rebase started - not by a bad merge, but because
+the regenerated file and the older gate agree with each other and the instruction count is simply absent
+again. Measured at `81054a77`: `grep -c "instruction(s) now"` is 0 in both copies of the gate, and the
+baseline's rows have two fields.
+
+The port re-applies the unit and regenerates the baseline on this base's tree: 88 patches at zero offset,
+55 unknown classes, 84 pairs, 455 instructions, ratchet 84. Break-proof repeated: a second `const-class`
+of `SemUserInfo` in `tl/x1.smali` gives "3 instruction(s) now, 2 recorded", exit 1.
+
+The other thing this delta moved is the package id, twice: `com.moodahmad.myfiles` and then
+`com.mhmdahmd.myfiles`. The 15-permission drop names this app's own two permissions, and it had them
+spelled out, so the rename would have left exactly the silent failure the ordering note warns about - 13
+dropped, two behind, a count that looks plausible. They are now named from `${NEW_PKG}`, and the drop
+still reports 15 on this base with `verify_manifest` green.
+
+`settings/storage` left `missing` in this delta: `tools/ci/routes.expected.tsv` says `ok`, and the three
+published runs at `b842fe9d` (`run-53033139341-api34`, `run-53033137062-api33`, `run-53033127372-api33`)
+each report `settings/storage ok` with the other three still `missing`. One of the four screens has moved,
+with the walk evidence the condition asks for; the other three have not.

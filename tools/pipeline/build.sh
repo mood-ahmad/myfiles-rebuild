@@ -229,7 +229,9 @@ APP_ICON_ARG=""
 # package: the drop has to run after the rename, because this app's own MANAGE_TRASH and MANAGE_APP_DATA
 # are declared under the new package by then, and a drop that ran before it would silently leave those
 # two behind and report 13 instead of 15. The register's "The 126 permissions the code never spells"
-# lists all 15 and what each one bought.
+# lists all 15 and what each one bought. The two that belong to this app are named from ${NEW_PKG}, not
+# spelled out: the package id has already been renamed twice, and a spelled-out name goes stale silently -
+# the drop then finds 13 and leaves two behind with a count that looks plausible.
 "$PYTHON" "$ROOT/tools/patch_manifest.py" --min-sdk "${MIN_SDK:-33}" --src "$BASE" \
   --out "$WORK/AndroidManifest.xml" --old "$OLD_PKG" --new "$NEW_PKG" $APP_ICON_ARG \
   --version-code "$VERSION_CODE" --authority-map "$WORK/authority-map.json" \
@@ -244,8 +246,8 @@ APP_ICON_ARG=""
   --drop-permission android.permission.ACCESS_ALL_DOWNLOADS \
   --drop-permission android.permission.ACCESS_WIFI_STATE \
   --drop-permission com.android.launcher.permission.UNINSTALL_SHORTCUT \
-  --drop-permission com.moodahmad.filez.manager.permission.MANAGE_TRASH \
-  --drop-permission com.moodahmad.filez.manager.permission.MANAGE_APP_DATA \
+  --drop-permission "${NEW_PKG}.permission.MANAGE_TRASH" \
+  --drop-permission "${NEW_PKG}.permission.MANAGE_APP_DATA" \
   --drop-permission com.samsung.contacts.permission.TRASH_BIN \
   --drop-permission com.samsung.knox.securefolder.REMOTE_CONTENT_PROVIDER \
   --drop-permission com.samsung.android.spay.permission.READ_SPAY_SHARE \
