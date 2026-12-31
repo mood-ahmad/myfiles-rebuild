@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 1b6a654d9130216db957a73c9b5be5b48409a224 -->
+<!-- state_commit: 3a11fd99bba5e1216fe22800267cd32fb58722d7 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -46,7 +46,7 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 
 ## Where the work stands (2026-12-31)
 
-Head of `main`: **`1b6a654d`**.
+Head of `main`: **`3a11fd99`**.
 
 Proven, with the run that proves it:
 
@@ -64,6 +64,11 @@ Proven, with the run that proves it:
   `mFocusedApp` apart and counts a popup as ours only when the second names us, so a system dialog is
   still refused. Run `52910964466` on `cceaf106` is the proof: 14 ok, 0 crashes, `settings` reading
   `ok`, and `home/downloads/first` opening the file view off the seeded probe file.
+- **The settings table is set from the screen, not from a guess.** Run `52912254875` reports twelve
+  texts per screen now, and they show "File management" is a section header over switches, while
+  "Advanced" is the entry that opens a sub-screen. The four settings routes hang off `settings/advanced`
+  from this commit; whether Storage, Notifications, General and Help are there is the next run's
+  question, and the table says so rather than pretending.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher

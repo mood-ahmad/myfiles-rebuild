@@ -25,15 +25,16 @@ home/manage	home	Manage storage
 home/search	home	Search
 home/overflow	home	More options
 settings	home/overflow	Settings
-# The settings screen shows categories, not the entries themselves: run 52906613753 read
-# "Cloud accounts|OneDrive|Google Drive|File management" and every settings/<entry> route below came
-# back "no node matching". File management is the category the storage, notification, general and help
-# entries live behind, so it gets its own route and the entries hang off it. About My Files is not on
-# that screen at all in this build; it stays listed so the gap is visible in the report rather than
-# silently dropped from the table.
-settings/filemanagement	settings	File management
-settings/storage	settings/filemanagement	Storage
-settings/notifications	settings/filemanagement	Notifications
-settings/general	settings/filemanagement	General
-settings/help	settings/filemanagement	Help
+# Run 52912254875 read the settings screen with twelve texts instead of six, and it settles what the
+# table was guessing at: "File management" is a section header - tapping it changes nothing, which is
+# the `slow` row that run recorded - and the entries under it are switches ("Allow mobile data usage",
+# "Show hidden system files", "Show cloud files in categories", "Edit home", "Use in-app viewer for
+# supported files"), not the four screens below. "Advanced" is the one entry that opens a sub-screen, so
+# it gets its own route and the four screens hang off it. About My Files is not on the first screen at
+# all and stays listed so the gap is visible rather than dropped.
+settings/advanced	settings	Advanced
+settings/storage	settings/advanced	Storage
+settings/notifications	settings/advanced	Notifications
+settings/general	settings/advanced	General
+settings/help	settings/advanced	Help
 settings/about	settings	About My Files
