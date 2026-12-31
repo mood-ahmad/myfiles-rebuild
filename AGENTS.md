@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 1c1c9232ae64a5dba2b2f0f51cbbf250f86eea12 -->
+<!-- state_commit: 86a2785c51b9f78f5f0989e1f7cea324b73392be -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -446,6 +446,14 @@ This is the part that caught the real defects; keep it.
   one question - after a compress fails mid-write, is the archive it was writing still on disk - and it
   refuses to be green when the archive was never seen, because then the run proves nothing.
 
+- An inverted branch in a compat wrapper is not a guard: KnoxCompat.getKnoxInfoForApp was written with
+  `if-nez` where it meant `if-eqz` in all four places - the three "give up and use the default" checks and
+  the final "is the answer null" check. `if-nez` branches when the register is NOT zero, so a non-null
+  Context jumped straight to the default and returned null, and a null answer fell through to
+  `return-object v0`. The method therefore returned null on every AOSP path while reading like a method
+  that cannot. Found by instrumenting the caller and the callee (KNOXDIAG): the callee logged a return
+  and the caller logged a present bundle, and the crash sat between them - which is only possible when
+  the branch sense is backwards. The device crash at tl/d0.c was this, and nothing else.
 - A compat wrapper that answers null for a value type: `KnoxCompat.getKnoxInfoForApp` returned null when
   Knox was absent, and `tl/d0.c()` asked it "what version of Knox is this", then called
   `Bundle.getString` on the answer. Selecting a file in the list killed the app with a NullPointerException

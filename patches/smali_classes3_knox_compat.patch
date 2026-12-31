@@ -400,7 +400,7 @@ new file mode 100644
 +
 +    const/4 v0, 0x0
 +
-+    if-nez p0, :done
++    if-eqz p0, :done
 +
 +    const-string v1, "com.samsung.android.knox.SemPersonaManager"
 +
@@ -408,7 +408,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    if-nez v1, :done
++    if-eqz v1, :done
 +
 +    const-class v2, Landroid/content/Context;
 +
@@ -436,7 +436,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    if-nez v1, :done
++    if-eqz v1, :done
 +
 +    check-cast v1, Landroid/os/Bundle;
 +
@@ -444,7 +444,7 @@ new file mode 100644
 +
 +
 +    :done
-+    if-nez v0, :empty
++    if-eqz v0, :empty
 +
 +    return-object v0
 +
