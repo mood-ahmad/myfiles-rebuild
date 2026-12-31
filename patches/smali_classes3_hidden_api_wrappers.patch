@@ -9,7 +9,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,831 @@
+@@ -0,0 +1,1133 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -840,6 +840,308 @@ new file mode 100644
 +    move v0, p1
 +
 +    return v0
++.end method
++
++# The rest of the SemSystemProperties surface the app uses. Same rule as the two above: default in a
++# register, reflective call inside a catch for Throwable, every path returns, no unboxing without a
++# null check.
++
++# get(String, String): the caller's default is what a missing property yields.
++.method public static semGet2(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    .locals 6
++
++    move-object v0, p1
++
++    if-nez p0, :done
++
++    :try_start_0
++    const-string v1, "android.os.SemSystemProperties"
++
++    const/4 v2, 0x0
++
++    invoke-static {v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;Z)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "get"
++
++    const/4 v3, 0x2
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    const-class v5, Ljava/lang/String;
++
++    aput-object v5, v3, v4
++
++    const/4 v4, 0x1
++
++    aput-object v5, v3, v4
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Object;
++
++    const/4 v3, 0x0
++
++    aput-object p0, v2, v3
++
++    const/4 v3, 0x1
++
++    aput-object p1, v2, v3
++
++    const/4 v3, 0x0
++
++    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/String;
++
++    move-object v0, v1
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-object v0
++
++    :catch_0
++    move-object v0, p1
++
++    return-object v0
++.end method
++
++.method public static semGetInt(Ljava/lang/String;I)I
++    .locals 6
++
++    move v0, p1
++
++    if-nez p0, :done
++
++    :try_start_0
++    const-string v1, "android.os.SemSystemProperties"
++
++    const/4 v2, 0x0
++
++    invoke-static {v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;Z)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "getInt"
++
++    const/4 v3, 0x2
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    const-class v5, Ljava/lang/String;
++
++    aput-object v5, v3, v4
++
++    const/4 v4, 0x1
++
++    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v5, v3, v4
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Object;
++
++    const/4 v3, 0x0
++
++    aput-object p0, v2, v3
++
++    const/4 v3, 0x1
++
++    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v4
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x0
++
++    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Integer;
++
++    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    move v0, p1
++
++    return v0
++.end method
++
++.method public static semGetSalesCode()Ljava/lang/String;
++    .locals 5
++
++    const-string v0, ""
++
++    :try_start_0
++    const-string v1, "android.os.SemSystemProperties"
++
++    const/4 v2, 0x0
++
++    invoke-static {v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;Z)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "getSalesCode"
++
++    const/4 v3, 0x0
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x0
++
++    new-array v3, v2, [Ljava/lang/Object;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/String;
++
++    move-object v0, v1
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-object v0
++
++    :catch_0
++    const-string v0, ""
++
++    return-object v0
++.end method
++
++.method public static semGetCountryIso()Ljava/lang/String;
++    .locals 5
++
++    const-string v0, ""
++
++    :try_start_0
++    const-string v1, "android.os.SemSystemProperties"
++
++    const/4 v2, 0x0
++
++    invoke-static {v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;Z)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "getCountryIso"
++
++    const/4 v3, 0x0
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x0
++
++    new-array v3, v2, [Ljava/lang/Object;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/String;
++
++    move-object v0, v1
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-object v0
++
++    :catch_0
++    const-string v0, ""
++
++    return-object v0
++.end method
++
++.method public static semGetCountryCode()Ljava/lang/String;
++    .locals 5
++
++    const-string v0, ""
++
++    :try_start_0
++    const-string v1, "android.os.SemSystemProperties"
++
++    const/4 v2, 0x0
++
++    invoke-static {v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;Z)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "getCountryCode"
++
++    const/4 v3, 0x0
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x0
++
++    new-array v3, v2, [Ljava/lang/Object;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/String;
++
++    move-object v0, v1
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-object v0
++
++    :catch_0
++    const-string v0, ""
++
++    return-object v0
 +.end method
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali

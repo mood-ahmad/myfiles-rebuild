@@ -1,0 +1,138 @@
+diff --git a/smali_classes3/zi/e.smali b/smali_classes3/zi/e.smali
+--- a/smali_classes3/zi/e.smali
++++ b/smali_classes3/zi/e.smali
+@@ -34,7 +34,7 @@
+ 
+     const-string v0, ""
+ 
+-    invoke-static {p0, v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGet2(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+diff --git a/smali_classes3/tl/z.smali b/smali_classes3/tl/z.smali
+--- a/smali_classes3/tl/z.smali
++++ b/smali_classes3/tl/z.smali
+@@ -106,7 +106,7 @@
+ 
+     const-string v0, "ro.product.name"
+ 
+-    invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGet(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes3/com/samsung/android/sdk/ocr/SOCRecognizerBase.smali b/smali_classes3/com/samsung/android/sdk/ocr/SOCRecognizerBase.smali
+--- a/smali_classes3/com/samsung/android/sdk/ocr/SOCRecognizerBase.smali
++++ b/smali_classes3/com/samsung/android/sdk/ocr/SOCRecognizerBase.smali
+@@ -136,7 +136,7 @@
+     :try_start_0
+     const-string v1, "ro.build.version.oneui"
+ 
+-    invoke-static {v1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGet(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+diff --git a/smali_classes3/pl/d.smali b/smali_classes3/pl/d.smali
+--- a/smali_classes3/pl/d.smali
++++ b/smali_classes3/pl/d.smali
+@@ -10,7 +10,7 @@
+     const-string v0, "ro.build.characteristics"
+ 
+     :try_start_0
+-    invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGet(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -50,7 +50,7 @@
+     .locals 2
+ 
+     :try_start_0
+-    invoke-static {p0, p1}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0, p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGet2(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+@@ -88,7 +88,7 @@
+     .locals 2
+ 
+     :try_start_0
+-    invoke-static {p1, p0}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
++    invoke-static {p1, p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetInt(Ljava/lang/String;I)I
+ 
+     move-result p0
+     :try_end_0
+diff --git a/smali_classes3/pl/j.smali b/smali_classes3/pl/j.smali
+--- a/smali_classes3/pl/j.smali
++++ b/smali_classes3/pl/j.smali
+@@ -7,7 +7,7 @@
+ .method public static a()Z
+     .locals 2
+ 
+-    invoke-static {}, Landroid/os/SemSystemProperties;->getSalesCode()Ljava/lang/String;
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetSalesCode()Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -71,7 +71,7 @@
+ 
+     invoke-static {p0, v0}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
+ 
+-    invoke-static {}, Landroid/os/SemSystemProperties;->getSalesCode()Ljava/lang/String;
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetSalesCode()Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -158,7 +158,7 @@
+ 
+     const-string v0, "US"
+ 
+-    invoke-static {}, Landroid/os/SemSystemProperties;->getCountryIso()Ljava/lang/String;
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetCountryIso()Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+@@ -172,7 +172,7 @@
+ .method public static e()Z
+     .locals 2
+ 
+-    invoke-static {}, Landroid/os/SemSystemProperties;->getSalesCode()Ljava/lang/String;
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetSalesCode()Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+diff --git a/smali_classes2/com/samsung/android/lib/episode/EpisodeUtils.smali b/smali_classes2/com/samsung/android/lib/episode/EpisodeUtils.smali
+--- a/smali_classes2/com/samsung/android/lib/episode/EpisodeUtils.smali
++++ b/smali_classes2/com/samsung/android/lib/episode/EpisodeUtils.smali
+@@ -409,7 +409,7 @@
+ 
+     const-string v0, "ro.build.characteristics"
+ 
+-    invoke-static {v0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGet(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object v0
+ 
+@@ -433,7 +433,7 @@
+ 
+     const/4 v1, 0x0
+ 
+-    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getInt(Ljava/lang/String;I)I
++    invoke-static {v0, v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetInt(Ljava/lang/String;I)I
+ 
+     move-result v0
+ 
+diff --git a/smali_classes2/com/samsung/android/rubin/sdk/common/condition/CscChinaRepository.smali b/smali_classes2/com/samsung/android/rubin/sdk/common/condition/CscChinaRepository.smali
+--- a/smali_classes2/com/samsung/android/rubin/sdk/common/condition/CscChinaRepository.smali
++++ b/smali_classes2/com/samsung/android/rubin/sdk/common/condition/CscChinaRepository.smali
+@@ -43,7 +43,7 @@
+ .method public isChinaDevice()Z
+     .locals 2
+ 
+-    invoke-static {}, Landroid/os/SemSystemProperties;->getCountryCode()Ljava/lang/String;
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetCountryCode()Ljava/lang/String;
+ 
+     move-result-object p0
+ 
