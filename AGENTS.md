@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3487ce22ceba5d509e71abdb6723c1344b06f60c -->
+<!-- state_commit: 3f33828b7127241e75cfd360edd11efbec5767dd -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -118,7 +118,11 @@ Proven, with the run that proves it:
   before it counts the rows, instead of judging whatever happens to be in front. Run `52935012108` shows
   the re-entry working and the copy itself not happening: Download came back with one row, so either the
   confirm tap was not the picker's confirm or the copy landed somewhere else. The failed row now carries
-  the picker's own texts, captured while it was open, so the next run says which of the two it is.
+  the picker's own texts, captured while it was open, so the next run says which of the two it is. Run
+  `52936590330` answered: the picker says `Select folder ... Internal storage ... Download ... Copy here`.
+  It opens on the folder the file is already in, and copying a file into its own folder is a no-op the
+  app refuses. The step now walks the picker to Internal storage, into Documents, and copies there, then
+  re-enters Documents to count the copy before going back to Download to delete the original.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads

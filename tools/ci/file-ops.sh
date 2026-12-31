@@ -180,9 +180,10 @@ if has_row "$NEWNAME"; then
 else
   record "fileops/rename" "failed" "$NEWNAME is not in the list"
 fi
-# Copy, into the same folder: the destination picker opens on the folder it came from, so one confirm
-# is the whole operation and the result is a second row with the same name. Counting the rows is what
-# tells a copy from nothing happening - "the name is on screen" is true either way.
+# Copy to a different folder. The picker opens on the folder the file already lives in, and copying a
+# file into its own folder is a no-op the app refuses - run 52936590330 showed the picker's own words
+# ("Select folder ... Download ... Copy here") and one row afterwards, which is what that looks like.
+# So the destination is chosen deliberately: up to Internal storage, into Documents, then Copy here.
 centre=$(find_text "$NAME") || { record "fileops/copy" "missing" "the renamed row has no tappable node: $(seen)"; exit 0; }
 x=${centre% *}; y=${centre#* }
 adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
@@ -190,38 +191,59 @@ sleep 2
 dump || { record "fileops/copy" "dump-failed" "could not read the selection toolbar"; exit 0; }
 ! alive && { capture_crash; record "fileops/copy" "crash" "the process died on the long press before Copy"; exit 0; }
 centre=$(find_text "Copy") || { record "fileops/copy" "missing" "no Copy action after the long press: $(seen)"; exit 0; }
-before=$(rows_of "$NAME")
 tap ${centre% *} ${centre#* }
 sleep 3
 dump || { record "fileops/copy" "dump-failed" "could not read the destination picker"; exit 0; }
-# What the picker offered, kept for the row: run 52935012108 copied nothing and the failure row could
-# only describe the list it went back to, not the picker that decided it.
 picker=$(seen)
 ! alive && { capture_crash; record "fileops/copy" "crash" "the process died when Copy was tapped"; exit 0; }
-centre=$(find_bottom "Copy") || centre=$(find_bottom "Paste") || centre=$(find_bottom "Done") \
+centre=$(find_text "Internal storage") || { record "fileops/copy" "missing" "the picker has no Internal storage entry: $picker"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/copy" "dump-failed" "could not read Internal storage in the picker"; exit 0; }
+centre=$(find_text "Documents") || { record "fileops/copy" "missing" "Internal storage has no Documents folder in the picker: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/copy" "dump-failed" "could not read Documents in the picker"; exit 0; }
+picker="$picker >> $(seen)"
+centre=$(find_bottom "Copy here") || centre=$(find_bottom "Copy") || centre=$(find_bottom "Paste") \
   || { record "fileops/copy" "missing" "the destination picker offers no confirm button: $picker"; exit 0; }
 tap ${centre% *} ${centre#* }
 sleep 3
 ! alive && { capture_crash; record "fileops/copy" "crash" "the process died while copying"; exit 0; }
-# The picker is its own activity. Confirming it can leave the task on whatever it returns to - run
-# 52933520907 found the launcher - so the list is re-entered deliberately instead of judged from
-# whatever happens to be in front.
+# The picker is its own activity and confirming it can leave the task anywhere, so the destination is
+# re-entered deliberately and the copy is counted where it should have landed.
 adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
 sleep 1
 adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
 sleep 4
 dump || { record "fileops/copy" "dump-failed" "could not read the home screen after copying"; exit 0; }
-centre=$(find_text "Downloads") || centre=$(find_text "Download") \
-  || { record "fileops/copy" "missing" "no Downloads entry after the copy: $(seen)"; exit 0; }
+centre=$(find_text "Internal storage") || { record "fileops/copy" "missing" "no Internal storage on home after the copy: $(seen)"; exit 0; }
 tap ${centre% *} ${centre#* }
 sleep 2
-dump || { record "fileops/copy" "dump-failed" "could not read Download after copying"; exit 0; }
+dump || { record "fileops/copy" "dump-failed" "could not read Internal storage after copying"; exit 0; }
+centre=$(find_text "Documents") || { record "fileops/copy" "missing" "no Documents under Internal storage after the copy: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/copy" "dump-failed" "could not read Documents after copying"; exit 0; }
 after=$(rows_of "$NAME")
-if [ "$after" -gt "$before" ]; then
-  record "fileops/copy" "ok" "$NAME now appears $after time(s), was $before"
+if [ "$after" -ge 1 ]; then
+  record "fileops/copy" "ok" "$NAME is in Documents ($after row(s)); picker: $picker"
 else
-  record "fileops/copy" "failed" "$NAME still appears $after time(s) after Copy; the picker offered: $picker"
+  record "fileops/copy" "failed" "$NAME is not in Documents after Copy; picker: $picker"
 fi
+
+# Back to Download for the delete, from a cold start so no dialog is in the way.
+adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+sleep 1
+adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
+sleep 4
+dump || { record "fileops/delete" "dump-failed" "could not read the home screen before deleting"; exit 0; }
+centre=$(find_text "Downloads") || centre=$(find_text "Download") \
+  || { record "fileops/delete" "missing" "no Downloads entry before deleting: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/delete" "dump-failed" "could not read Download before deleting"; exit 0; }
+before=$(rows_of "$NAME")
 
 # Select the row again: the rename closed the selection, so the delete below starts from a fresh press.
 centre=$(find_text "$NAME") || { record "fileops/delete" "missing" "the renamed row has no tappable node: $(seen)"; exit 0; }
@@ -242,8 +264,8 @@ dump || { record "fileops/confirm" "dump-failed" "could not read the list after 
 ! alive && { capture_crash; record "fileops/confirm" "crash" "the process died while deleting"; exit 0; }
 
 left=$(rows_of "$NAME")
-if [ "$left" -lt "$after" ]; then
-  record "fileops/delete" "ok" "$NAME went from $after row(s) to $left"
+if [ "$left" -lt "$before" ]; then
+  record "fileops/delete" "ok" "$NAME went from $before row(s) to $left in Download"
 else
-  record "fileops/delete" "failed" "$NAME still appears $left time(s) after Delete"
+  record "fileops/delete" "failed" "$NAME still appears $left time(s) in Download after Delete"
 fi
