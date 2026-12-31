@@ -43,11 +43,11 @@ on:
       resource_rebuild:
         description: "Rebuild resources.arsc from the tree (1) instead of the patched original table (0)"
         required: false
-        default: "0"
+        default: "1"
       res_from_tree:
         description: "Take res/ from the tree in the repack (1). Meant to be used with resource_rebuild=1"
         required: false
-        default: "0"
+        default: "1"
       package_suffix:
         description: "Append this to the package id, e.g. .port, so a test build installs beside an earlier one"
         required: false

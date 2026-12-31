@@ -27,11 +27,17 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 
-# Off by default. When 1, the repack takes the resources.arsc that apktool rebuilds from the tree
-# instead of the patched copy of the original table. That is the only way a change under res/ can
-# reach the APK, and it is also the only change in this build that can make the app unusable in a way
-# no code fix can rescue, so it stays behind a switch until a device has opened it.
-RESOURCE_REBUILD=${RESOURCE_REBUILD:-0}
+# On by default since 2027-01-01, after the flagged runs proved it at both API levels (53043938258 /
+# 53043940871): the repack takes the resources.arsc that apktool rebuilds from the tree instead of the
+# patched copy of the original table, together with the compiled res/ below. That is the only way a
+# change under res/ can reach the APK, which is what a new settings page needs. Set it back to 0 to get
+# the previous artifact exactly; the flag work stays either way.
+RESOURCE_REBUILD=${RESOURCE_REBUILD:-1}
+# The other half of the same decision: the rebuilt table names decoded res/ paths, so the archive has to
+# carry the compiled res/ built from the same tree. Both default to 1 together; one without the other is
+# the mismatch that made the app die at launch. Exported because the repack reads it from the environment.
+RES_FROM_TREE=${RES_FROM_TREE:-1}
+export RES_FROM_TREE
 BASE=${BASE:-$ROOT/base/myfiles-15.6.03.3.apk}
 # The md5 of the base APK the project was built against. A different file fails here rather
 # than producing a subtly different APK; override it only if you know you have a new base.
