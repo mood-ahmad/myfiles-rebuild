@@ -325,6 +325,11 @@ refuses when HEAD has moved more than a few commits past that commit.
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.
+- The resource-id guard runs inside the build now, before the single gate, and its missing-id branch
+  can fail: `check_resource_ids.py` was listed in the tool table and called by nothing, and its
+  "MISSING: n id(s)" branch was unreachable because `missing` was a literal empty dict. Both fixed at
+  this commit; a wrong `0x7f......` literal introduced by a patch now stops the build instead of
+  throwing on the screen that reaches it.
 - The compat classes are `HiddenApiCompat`, `KnoxCompat` and `UserIdCompat`. Every method in them follows
   one rule, learned by breaking it four times in one night: default in a register from the first
   instruction, reflective call inside a catch for Throwable, every path returns, nothing from reflection
