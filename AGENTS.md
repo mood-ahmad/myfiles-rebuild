@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 74445808168243ccb8bec24f6326b1577c724077 -->
+<!-- state_commit: b7dd7d198284283b7296008ce8e06326f60f4ce2 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -38,6 +38,12 @@ Proven, with the run that proves it:
   used), Utilities > Manage storage, search bar with mic - the same screen the 34 judge showed, at the
   level the artifact claims. `minSdk` is 33 and the owner chose it: Android 13 stays supported.
 - **The fast judge at 34 is green** on the merged head `7db23d02` (run `52905494421`).
+- **A menu is not another app.** Run `52909540985` recorded `settings  wrong-app` with
+  `mCurrentFocus=Window{... PopupWindow:ed92112}` - a popup this app had just opened, whose focus line
+  carries no package at all. `on_top` reads `mCurrentFocus` and `mFocusedApp` separately and counts a
+  popup as ours only when the second names us, so a system dialog is still a refusal (its focus line
+  names the permission controller). That run also proved the new table and the probe file: 13 ok, and
+  `home/recent` read `Today|walk-probe.txt`, with `home/downloads/first` opening the file view.
 - **The route table reaches further than it did.** Run `52906613753` read the settings screen as
   "Cloud accounts|OneDrive|Google Drive|File management", which is why all five settings entries came
   back "no node matching": they sit behind File management, which is a route of its own now. The smoke

@@ -43,7 +43,28 @@ dump()  {
 }
 
 # focus: which window the device says is in front.
-focus() { adb shell dumpsys window </dev/null 2>/dev/null | grep -m1 -E 'mCurrentFocus|mFocusedApp' | tr -d '\r'; }
+focus() { adb shell dumpsys window </dev/null 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | tr -d '\r' | paste -sd' ' -; }
+
+# on_top: is our package the one on screen? A menu or a dropdown is its own window and its focus line
+# carries no package at all - `mCurrentFocus=Window{... PopupWindow:ed92112}` is what run 52909540985
+# recorded on the settings route, from a popup this app opened, and the walk called it `wrong-app`.
+# mFocusedApp still names the app that owns the popup, so a popup counts as ours when that line does.
+# A system dialog is not covered by this: the permission dialog's focus line names
+# com.google.android.permissioncontroller, and that has to stay a refusal.
+on_top() {
+  local f cur app
+  f=$(focus)
+  # The two lines are read apart on purpose: matching the package anywhere in the dump would accept the
+  # permission dialog, whose mFocusedApp is still our app while its mCurrentFocus is the system's.
+  cur=${f%%mFocusedApp=*}
+  app=${f#*mFocusedApp=}
+  [ "$app" = "$f" ] && app=""
+  case "$cur" in *"$PKG/"*) return 0 ;; esac
+  case "$cur" in
+    *"Window{"*"PopupWindow:"*) case "$app" in *"$PKG/"*) return 0 ;; esac ;;
+  esac
+  return 1
+}
 
 # ensure_app: our package has to be the focused window before a screen is read or tapped. Run 52903529626
 # reported `home ok` with the launcher's own content and then thirteen `missing` routes: the walk was
@@ -52,11 +73,11 @@ focus() { adb shell dumpsys window </dev/null 2>/dev/null | grep -m1 -E 'mCurren
 ensure_app() {
   local i
   for i in 1 2 3 4 5; do
-    case "$(focus)" in *"$PKG"*) return 0 ;; esac
+    on_top && return 0
     adb shell am start -W -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1
     sleep 2
   done
-  case "$(focus)" in *"$PKG"*) return 0 ;; esac
+  on_top && return 0
   return 1
 }
 sig()   { $PY tools/ci/uiauto.py sig "$OUT/ui.xml" 2>/dev/null; }
