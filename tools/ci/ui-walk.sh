@@ -137,6 +137,15 @@ while IFS=$'\t' read -r route parent selector <&3; do
 
   if [ "$selector" = "-" ]; then
     dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice"; continue; }
+    # A dump taken after the process died shows the crash dialog or the launcher, and recording that as
+    # "ok, blank" hides a crash behind an empty screen - which is what run 52907323745 did.
+  if ! alive; then
+    shot "$route"
+    crash_block
+    record "$route" "crash" "-" "process gone before the screen was read"
+    launch >/dev/null 2>&1 || true
+    continue
+  fi
     shot "$route"
     record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
     continue
@@ -174,6 +183,13 @@ while IFS=$'\t' read -r route parent selector <&3; do
   fi
 
   dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice"; continue; }
+  if ! alive; then
+    shot "$route"
+    crash_block
+    record "$route" "crash" "-" "process gone before the screen was read"
+    launch >/dev/null 2>&1 || true
+    continue
+  fi
   SIG[$route]=$(sig)
   shot "$route"
   record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
