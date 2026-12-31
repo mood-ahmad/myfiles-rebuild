@@ -25,22 +25,27 @@ adb shell am start -W -n "$ACT" </dev/null >/dev/null 2>&1
 sleep 8
 adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
 
-# pass 1: a stub that answers with a newer version code.
-# It is a file:// URL, not an http:// one, and that is deliberate: the app ships a network security config,
-# so cleartext HTTP to the runner is refused by the platform and the failure would be swallowed by the
-# worker's catch - a silent no-op that looks exactly like a working check that found nothing. A file URL goes
-# through the same URL/stream/JSON path with no transport policy in the way. What this pass therefore proves
-# is everything except TLS; what it does not prove is the transport, and that is said in the report.
-cat > /tmp/stub-version.json <<'JSON'
-{ "versionCode": 2000000000, "versionName": "stub-newer", "apk": "https://example.invalid/stub.apk", "sha256": "00" }
-JSON
-adb push /tmp/stub-version.json /sdcard/version.json </dev/null >/dev/null 2>&1
-echo "== pass: reachable =="
+# pass 1: the real update URL over https. The build reads
+# https://raw.githubusercontent.com/mood-ahmad/myfiles-rebuild/update-channel/update/version.json, which the
+# project publishes with the user's approval, and that file reports a versionCode above the installed one. So
+# this pass proves the transport - DNS, TLS, the stream, the JSON, the comparison and the notification - and
+# not a file:// stand-in for it.
+echo "== pass: reachable (real https) =="
 PKG="$PKG" ACT="$ACT" MODE=reachable OUT=update-channel bash tools/ci/update-channel.sh
 reachable=$?
 
-# pass 2: nothing listening on that port
-adb shell rm -f /sdcard/version.json </dev/null >/dev/null 2>&1
+# pass 2: the same https host answers 404. The APK installed here is built with tools/ci/update-404.patch,
+# which changes one string in UpdateChannel - the path - so the transport, the code path and the silence are
+# all the same as pass 1 except the server's answer.
+if [ -n "${APK_404:-}" ] && [ -f "${APK_404}" ]; then
+  adb install -r --no-incremental "$APK_404" > install-404.log 2>&1 || { tail -5 install-404.log; echo "::error::install of the 404 build failed"; exit 1; }
+  for perm in $(adb shell dumpsys package "$PKG" | sed -n 's/^ *\(android\.permission\.[A-Z_]*\).*/\1/p' | sort -u); do
+    adb shell pm grant "$PKG" "$perm" 2>/dev/null
+  done
+  adb shell appops set "$PKG" MANAGE_EXTERNAL_STORAGE allow 2>/dev/null
+else
+  echo "::warning::APK_404 is not set, so the second pass runs against the reachable build"
+fi
 echo "== pass: unreachable =="
 PKG="$PKG" ACT="$ACT" MODE=unreachable OUT=update-channel-unreachable bash tools/ci/update-channel.sh
 unreachable=$?
