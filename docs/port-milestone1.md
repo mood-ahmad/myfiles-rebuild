@@ -8,10 +8,13 @@ with a file behind it, not an estimate.
 
 ## Where the manifest's SDK levels come from
 
-The built APK declares `minSdkVersion 36`, `targetSdkVersion 37`, `compileSdkVersion 37`. All three
-come from the base APK's manifest, which the build copies and patches; no patch and no step in
-`tools/build.sh` changes them. `build.sh` writes `apktool.yml`'s `minSdkVersion` to 33 only so apktool
-emits a dex version it accepts - that value never reaches the shipped manifest.
+The built APK declares `minSdkVersion 30`, `targetSdkVersion 37`, `compileSdkVersion 37`, read back
+from the artifact with `aapt2 dump badging build/filemanager.apk`. targetSdk and compileSdk are the base
+APK's values, which the build copies. minSdk is the one SDK field the build changes:
+`tools/patch_manifest.py --min-sdk 30`, called by `build.sh` and overridable with `MIN_SDK`, writes it
+into the binary manifest, so the floor is a build parameter and not a property of the base APK.
+Separately, `build.sh` sets `apktool.yml`'s `minSdkVersion` to `DEX_API` (30) so apktool emits a dex
+version it accepts; that value never reaches the shipped manifest.
 
 ## The permission audit
 
@@ -60,9 +63,15 @@ sender or a provider the app calls - which is what the AOSP job is for.
 ## The judge
 
 `.github/workflows/aosp-smoke.yml` boots a plain AOSP image (`target: default`), builds the APK from
-this tree with the keystore secrets, installs it, launches `MainActivity`, and keeps the logcat,
-install log and a screenshot. With `minSdkVersion 36` the install is expected to fail on every AOSP
-image that exists today; that is the first fact the port has to change and the job proves it.
+this tree with the keystore secrets, installs it, launches `MainActivity`, and keeps the logcat, install
+log and a screenshot. It takes three inputs - `arch`, `strip_native`, `api_level` - and the run name says
+which judge ran.
+
+Run 52888895484 (x86_64, API 30, native libraries stripped) is the first one that got past install: the
+APK installed, `MainActivity` launched, and the process died in `MyFilesApplication.onCreate` with
+`java.lang.NoClassDefFoundError: Failed resolution of: Lcom/samsung/android/knox/SemPersonaManager;`,
+thrown by the `instance-of` in `tl/d0.<init>` and reached through `tl/i1.e`. That is a port defect, not a
+build defect: it is the first wall, and it is where milestone 1 now starts.
 
 ## Which API floor, measured
 
@@ -71,19 +80,27 @@ platform API arrived later - using the platform's own `api-versions.xml` (from
 `$ANDROID_HOME/platforms/android-<N>/data/api-versions.xml`, not vendored: a stale copy would answer the
 question wrongly).
 
-Measured on the tree at the time of writing:
+Measured on `build/tree` at commit c59e4ef9, with
+`tools/check_api_level.py --tree build/tree --xml <platform>/data/api-versions.xml`:
 
-| floor | browsing path | whole tree |
-| --- | --- | --- |
-| 26 | 23 call sites (20 distinct APIs) | 976 (462) |
-| 29 | 18 (17) | 645 (279) |
-| 31 | 4 (4) | 301 (107) |
-| 33 | - | 72 (41) |
+| floor | browsing path calls | browsing path declarations | whole tree calls | whole tree declarations |
+| --- | --- | --- | --- | --- |
+| 26 | 23 (20 APIs) | 2 | 980 (463) | 20 |
+| 29 | 18 (17) | 2 | 649 (280) | 18 |
+| 30 | 4 (4) | 1 | 432 (214) | 14 |
+| 31 | 4 (4) | 1 | 305 (108) | 11 |
+| 33 | 0 | 0 | 76 (42) | 3 |
 
-The browsing path's four above-31 calls, which are the whole cost of a floor of 31 there:
+A "declaration" is a class that extends or implements a type newer than the floor. It fails the same way
+a call site does - at class load - so a call-site count on its own undercounts the work. On the browsing
+path the one above 30 is `Geocoder$GeocodeListener`, implemented in `xm/s`.
+
+The browsing path's four above-30 calls, which are the whole cost of a floor of 30 there:
 `Geocoder$GeocodeListener.onError` and `Geocoder.getFromLocation(..., listener)` (`xm/s`, `xm/v`),
 `Bundle.getSerializable(String, Class)` (`xm/b`), `Intent.getParcelableExtra(String, Class)` (`xm/r`).
 
-That is the number the target should be chosen from: 31 is four changes on the browsing path, 29 is
-eighteen, 26 is twenty-three. The rest of the tree is a different order of magnitude - 301 above 31 -
-and that work belongs to the features the browsing milestone does not need.
+That is the number the target is chosen from: 30 and 31 cost the same four call sites and one class
+declaration on the browsing path, 29 costs eighteen, 26 costs twenty-three. 30 is the floor because
+`MANAGE_EXTERNAL_STORAGE` does not exist below it, so 30 keeps one storage model instead of two. The rest
+of the tree is a different order of magnitude - 305 above 31 - and that work belongs to the features the
+browsing milestone does not need.

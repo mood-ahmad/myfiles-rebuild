@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 4ef5ea5019632da353917660c70e9f2ef8182dcc -->
+<!-- state_commit: c59e4ef985960880226e3538221daffb45f04632 -->
 <!-- state_date: 2026-12-31 -->
 
 ## What this is
@@ -110,28 +110,103 @@ This is the part that caught the real defects; keep it.
 - A number that was true at one commit and quoted after it stopped being true (patch counts, permission
   counts, Samsung class counts).
 - A "fix" that made a check run earlier without changing which volume it measured.
+- A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
+
+## Two traps that cost the most time here
+
+**A Samsung class named in any instruction that resolves it.** Run 52888895484 installed the APK and
+launched `MainActivity`; the process then died in `MyFilesApplication.onCreate` with
+`java.lang.NoClassDefFoundError: Failed resolution of: Lcom/samsung/android/knox/SemPersonaManager;`,
+thrown from the `instance-of` in `tl/d0.<init>`. That code is already defensive: it asks for the
+`"persona"` system service, checks `instance-of`, and falls back to null when the check fails. None of
+that helps. `instance-of` resolves its class operand, so on AOSP the instruction throws before any branch
+is taken, and the `check-cast` below it is dead code. The one catch in the path (`tl/i1.e`) is Kotlin's
+synchronized `catchall`: it catches the error and rethrows it, and `MyFilesApplication.onCreate` calls it
+with no try/catch at all, so it reaches the main thread. Swallowing it instead would only mean throwing
+again on every later call, with the object never built. The same is true of `const-class`, `new-instance`, `check-cast`, and of a `catch` clause that names
+the missing type. What works: never name the class where an instruction will resolve it. Go through
+`Class.forName` inside a try/catch and `Class#isInstance`, or a helper that does, and treat "class absent"
+as the ordinary case. `tl/x1` names `SemPersonaManager` the same way and will crash the same way once the
+first one is fixed.
+
+**Editing the wrong tree.** `build/tree` is deleted and re-decoded from the base APK on every build, so a
+fix made there disappears and the next build is green and unchanged. `tree/` is the tracked pristine
+decode: the README's audit expects it to stay identical to a fresh decode, and patches are diffs against
+it. A change belongs in `patches/`, authored with `tools/mkpatch.sh` from a scratch copy of the tree, and
+nowhere else.
+
+## Doing one of the four floor-30 fixes (worked recipe)
+
+The four browsing-path call sites a floor of 30 has to remove, measured at commit c59e4ef9:
+
+| call | where | note |
+| --- | --- | --- |
+| `Geocoder$GeocodeListener.onError` | `smali_classes3/xm/s.smali:49` | `xm/s` also implements the listener, which is the one class declaration above 30 |
+| `Geocoder.getFromLocation(DDILGeocodeListener;)` | `smali_classes3/xm/v.smali:540` | the listener overload; the older overload without a listener still exists |
+| `Bundle.getSerializable(String, Class)` | `smali_classes3/xm/b.smali:608` | API 33; `getSerializable(String)` is the older form |
+| `Intent.getParcelableExtra(String, Class)` | `smali_classes3/xm/r.smali:190` | API 33; `getParcelableExtra(String)` is the older form |
+
+The steps, with the trap at each one:
+
+1. **Read the call site and everything sharing its state.** A fix that changes a type moves the caller's
+   cast and the callee's return type together.
+2. **Copy the tree to a scratch directory** (`cp -a build/tree /tmp/w`) and edit there. Never in `tree/`,
+   never in `build/tree`.
+3. **Check who already owns the file**: `grep -l '^+++ b/smali_classes3/xm/b.smali' patches/*.patch`.
+   `xm/b.smali` is already owned by `smali_classes3_hidden_api_wrappers.patch`. If a patch owns the file,
+   fold your change into that patch: a second patch touching the same file fails its dry run, because
+   `apply.sh` tests every patch against the pristine tree before applying any.
+4. **Author the patch** with `tools/mkpatch.sh tree /tmp/w <file>`, keeping the patch's header comment.
+5. **Keep registers low** (v0-v15) when the change adds an `iget-object`; this smali rejects a destination
+   above v15 whatever `.locals` says.
+6. **Rebuild** (`./tools/build.sh`, environment in `docs/build-environment.md`) and **re-measure**:
+   `tools/check_api_level.py --tree build/tree --xml ... --browsing-path --floors 30` must lose exactly
+   that one call site and nothing else. Deleting the call is not a fix; the count is a floor, not a score.
+7. **Prove it can fail**: revert the patch line, watch the check or the build report it, then restore.
+8. **Commit one fix at a time**, with the before and after numbers in the message, and update the
+   `state_commit` marker above if you changed this file.
+
+The Geocoder listener is also a *declaration* above the floor, so removing both call sites still leaves a
+class implementing an interface newer than 30. The checker reports declarations separately for that
+reason; a fix that only chases the call-site count will miss it.
 
 ## The port
 
 Three milestones, in order.
 
 1. **Open and browse on a plain AOSP device.** Same UI. Measured cost: the browsing path needs no native
-   library; five hidden framework methods - three behind wrappers in `HiddenApiCompat` from this port, two (semGetMyUserId, semSetButtonShapeEnabled) wrapped earlier; one direct `semGetMyUserId` call site remains in the browsing path and six tree-wide, which must be wrapped before the floor moves; five Samsung
-   SDK features to gate off; a storage-volume abstraction over AOSP `StorageManager`; and a floor of 30,
-   chosen because 30 and 31 cost the same four call sites and 30 keeps one storage model
-   (`MANAGE_EXTERNAL_STORAGE` does not exist below 30).
+   library; five hidden framework methods, all behind wrappers in `HiddenApiCompat` - three added by this
+   port (semGetAllowStorageCard, semSetChooserPopOverPosition, semSetPopOverOptions), two wrapped earlier
+   (semGetMyUserId, semSetButtonShapeEnabled); no direct `semGetMyUserId` call site anywhere now, in the
+   browsing path or tree-wide; five Samsung SDK features to gate off; a storage-volume abstraction over
+   AOSP `StorageManager`; and a floor of 30, chosen because 30 and 31 cost the same four call sites and 30
+   keeps one storage model (`MANAGE_EXTERNAL_STORAGE` does not exist below 30).
 2. **Replace the Samsung services**: the analyzer, the SCS search provider, the blur, Knox, Bixby, the
    S Pen viewers. 189 of the 194 non-app Samsung classes live here.
 3. **The rest**: the integrations that only make sense on a Samsung device.
 
 Measured numbers behind the plan, in `docs/port-milestone1.md`. Measure against `build/tree` (the patched
 tree), not `tree/` (the pristine decode) - an earlier set of numbers was taken against the pristine copy
-and undercounted what the wrappers had already fixed: 194 non-app Samsung classes tree-wide
-and 5 on the browsing path; 142 declared permissions of which 16 are referenced in code and none of the
-Samsung ones is on a browsing path; API call sites above a floor of 26/29/30/31/33 are 23/18/4/4/- on the browsing path - whose 12 entries are
-listed in `BROWSING_PATH` inside `tools/check_api_level.py` - and 976/645/432/305/72 tree-wide, plus 14
-class declarations above 30 (interfaces a class implements) and 68 Samsung `sem*` call sites that no API
-level can satisfy because those methods do not exist on AOSP at any level.
+and undercounted what the wrappers had already fixed: 194 non-app Samsung classes tree-wide and 5 on the
+browsing path; 142 declared permissions of which 16 are referenced in code and none of the Samsung ones is
+on a browsing path.
+
+Re-measured at commit c59e4ef9 on `build/tree` with
+`tools/check_api_level.py --tree build/tree --xml <platform>/data/api-versions.xml`:
+
+| floor | browsing path calls | browsing path declarations | tree calls | tree declarations |
+| --- | --- | --- | --- | --- |
+| 26 | 23 (20 APIs) | 2 | 980 (463) | 20 |
+| 29 | 18 (17) | 2 | 649 (280) | 18 |
+| 30 | 4 (4) | 1 | 432 (214) | 14 |
+| 31 | 4 (4) | 1 | 305 (108) | 11 |
+| 33 | 0 | 0 | 76 (42) | 3 |
+
+The browsing path is the 12 entries listed in `BROWSING_PATH` inside `tools/check_api_level.py`, written
+out there so anyone can reproduce the number instead of trusting it. A "declaration" is a class that
+extends or implements a type newer than the floor; it fails at class load the same way a call site fails,
+so the call-site count alone undercounts the work. 62 Samsung `sem*` call sites (33 distinct methods) no
+API level can satisfy, because those methods do not exist on AOSP at any level.
 
 The judge is `.github/workflows/aosp-smoke.yml`: a plain AOSP image (`target: default`), install, launch,
 logcat, screenshot. Two modes, and the run name says which ran:
@@ -144,20 +219,21 @@ refuses when HEAD has moved more than a few commits past that commit.
 
 ## Current state
 
-- `main`: the Samsung build, shipped as v0.2.11, signed with the retired key.
-- `port/aosp`: minSdk 30, the hidden-method wrappers in place, the API-level checker written, the AOSP
-  judge working through its own bugs.
-- Known open: the four above-30 API call sites; the five Samsung SDK features not yet gated; no storage
-  abstraction yet; no successful install on an AOSP image yet (the last attempt failed on ABI because
-  the strip input was not mapped to 1).
+- `main`: the Samsung build, shipped as v0.2.11, signed with the retired key. Everything built from
+  2026-12-31 on is signed with the release key.
+- `port/aosp`: minSdk 30, the hidden-method wrappers in place (0 direct `semGetMyUserId` call sites), the
+  API-level checker written, and the AOSP judge past install: run 52888895484 installed, launched, and
+  died in `MyFilesApplication.onCreate` on `SemPersonaManager` - see the trap section above.
+- Known open: that Knox class reference (`tl/d0`, `tl/x1`); the four above-30 API call sites; the five
+  Samsung SDK features not yet gated; no storage abstraction yet; no successful launch yet.
 - Item parked mid-work on `main`: the delete dialog's blocking count (`ConfirmDeleteDialogFragment`) -
   design agreed (count on a background executor, show only final numbers), not written.
 
 ## The next three steps
 
-1. Get the fast judge to install and launch: confirm `SMOKE_STRIP_NATIVE=1` really strips, read the
-   first crash, fix it.
-2. Gate the five Samsung SDK features off where the SDK is absent, naming the screen each disappears
-   from.
-3. Build the storage-volume abstraction over AOSP `StorageManager` behind the interface the Samsung
-   path uses today.
+1. Fix the launch crash: `tl/d0.<init>` and `tl/x1` must stop naming `SemPersonaManager` where an
+   instruction resolves it. Then re-run the fast judge and read the next crash; expect a queue of them,
+   each one a Samsung class reached from `Application.onCreate`.
+2. The four floor-30 call sites on the browsing path, one commit each, in the order of the table above.
+3. Gate the five Samsung SDK features off where the SDK is absent, naming the screen each disappears
+   from; then the storage-volume abstraction over AOSP `StorageManager`.

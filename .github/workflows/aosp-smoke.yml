@@ -1,10 +1,13 @@
 name: aosp-smoke
 
 # The judge for the port: a plain AOSP image, not a Samsung one and not a Google APIs image that
-# carries Samsung anything. It installs the APK built from this tree, launches it, and keeps the
-# logcat. The point is a repeatable before/after: today the manifest declares minSdkVersion 36, so
-# this job is expected to fail at install on every AOSP image that exists - that is the first fact
-# the port has to change, and the job proves it rather than assuming it.
+# carries Samsung anything. It builds the APK from this tree, installs it, launches MainActivity and
+# keeps the logcat, install log and a screenshot. The app declares minSdk 30, so the install succeeds
+# on any API 30+ image and what the job reports from there is the port's own state: run 52888895484
+# installed and launched, then died in MyFilesApplication.onCreate on a missing Knox class.
+# Two modes, and the run name says which ran: x86_64 with native libraries stripped is the fast judge
+# (Java and smali layer only, nothing native is exercised) and arm64-v8a without stripping is the real
+# one, the only one that can close milestone 1.
 
 run-name: >-
   aosp-smoke ${{ inputs.arch || 'x86_64' }} api${{ inputs.api_level || '34' }}
@@ -22,7 +25,7 @@ on:
         required: false
         default: "true"
       api_level:
-        description: "AOSP API level to boot (29, 31, 34, 35)"
+        description: "AOSP API level to boot (30, 31, 34, 35 - below 30 the APK cannot install)"
         required: false
         default: "34"
 

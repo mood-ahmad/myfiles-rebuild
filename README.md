@@ -133,7 +133,7 @@ The APK carries both the v2 and the v3 signature blocks (1370 bytes each on v0.2
 one signer certificate), and `apksigner` reports "Verified using v2 scheme: false"
 because it verifies with the strongest scheme present, where v3 supersedes v2, not
 because the v2 block is missing. `build.sh` disables only v1, so v2 and v3 are both on
-by default, which is fine: every device that can install this APK has minSdk 36, and
+by default, which is fine: every device that can install this APK has minSdk 30, and
 both blocks present is not a weakness. `check-release.py` prints the blocks it finds and
 refuses an APK with no v3 block.
 
@@ -222,10 +222,12 @@ appends the new strings and shifts every attribute offset by the pool delta. Onl
 `patch_arsc.py` has a length limit, 127 UTF-16 units, because it overwrites the fixed
 128-unit name field in the `ResTable_package` header in place.
 
-`apktool.yml` keeps `minSdkVersion: 33` because apktool 2.11.1 derives the dex version
-from it and aborts with `dexVersion must be within [0, 999]` at the APK's real value (36).
-The APK's real `minSdkVersion`/`targetSdkVersion` (36/37) come from the patched manifest,
-so this only affects the dex header (dalvik 040, where the original is 039).
+`build.sh` overwrites `apktool.yml`'s `minSdkVersion` with `DEX_API` (30 by default), because
+apktool 2.11.1 derives the dex version from that field and aborts with `dexVersion must be
+within [0, 999]` when it holds the base APK's real value, 36. The field steers only the dex
+header: the shipped `minSdkVersion`/`targetSdkVersion` (30/37) come from the patched manifest
+and from nothing else. Without the overwrite the build stops while writing dex, with a message
+about dexVersion that says nothing about the manifest, and no APK is produced.
 
 ## What is dropped from the APK, and why
 
@@ -405,7 +407,7 @@ contradictions (C1-C16). State at this commit:
 | H1 `verify_manifest.py` ignored rawValue | fixed: it now compares rawValue with the typed value and fails on a mismatch, and on an old-package rawValue |
 | H2 apktool failure classification too broad | fixed earlier and verified here: the match is `failed linking`, `adaptive-icon` or `aapt2: error` only |
 | H3 keystore passwords on argv | fixed: `--ks-pass file:` / `--key-pass file:` with mode-600 temp files, removed after signing |
-| H4 the leaked debug key still signs updates | not rotated, by decision. The key was in history while the repo was briefly public, so it must be treated as known; it is a debug key used only for this app's own installs. Any build handed to other people needs a fresh private key and an uninstall/reinstall plan |
+| H4 the leaked debug key still signs updates | rotated on 2026-12-31: a fresh release key replaced the debug key that had been in history while the repo was briefly public. The new fingerprint is recorded under Signing, the key lives outside the tree, and `check-release.py` refuses an APK signed by the old one. The cost is one uninstall on each phone that has an earlier build |
 | H5 transition patch used the wrong API/lifecycle | fixed: the patch was rewritten, not deleted. `patches/smali_classes3_activity_transitions.patch` is in the tree and patches two files, calling `Activity.overrideActivityTransition(III)`, which is the API that exists on this framework at this targetSdk. The earlier attempt used `overridePendingTransition`, which is a no-op at targetSdk 34+ |
 | H6 authorities renamed in the manifest but hardcoded in smali | fixed: eight FileProvider authority sites rewritten, plus a build check over every dex |
 | H7 the `all(renamed)` authority skip | fixed earlier: unmappable authorities are a hard error, with `KEEP_AUTHORITIES` as the explicit exception |
@@ -459,8 +461,8 @@ deferred until it can be verified on hardware.
 
 - The `isMainUser` / Samsung-API stubs change behaviour on Samsung-only paths and need
   per-screen testing.
-- The rebuilt dex files are dalvik 040 instead of the original 039. Harmless while
-  `minSdk` is 36, but it is a difference from the original APK.
+- The rebuilt dex files are dalvik 040 instead of the original 039. Harmless at `minSdk` 30,
+  which is the level dex 040 itself comes from, but it is a difference from the original APK.
 - `verify_manifest.py`'s "still contains the old package" note lists 95 attributes:
   component class names, intent action strings and meta-data keys. Those are intentional.
 - The extra launcher icon: the three exported test activities that carried LAUNCHER
@@ -480,18 +482,20 @@ keytool -genkeypair -v -keystore filemanager.jks -alias dbg \
 
 Then build with `KEYSTORE`, `KS_PASS`, `KEY_ALIAS` and `KEY_PASS` set.
 
-The build installed on the phone uses a debug key whose certificate SHA-256 is
-`BB:9E:BB:9A:CA:85:F2:ED:FD:98:F7:0D:D5:24:2B:0E:CC:F7:43:9D:F0:E6:FF:D6:C4:C9:11:3C:82:DA:11:FF`.
-It is kept outside the working tree. It is also in this repository's history: see below.
+The build is signed with a release key generated on 2026-12-31. Its certificate SHA-256 is
+`EF:50:61:BB:01:2E:96:A5:D2:4A:A4:B4:F5:17:F8:51:11:99:5D:DB:3C:CB:28:77:4B:5E:02:26:27:5E:91:95`
+(alias `myfiles-release`, 4096-bit RSA, valid to 2056-12-19). The key is kept outside the working
+tree, and the repository carries only that fingerprint: `tools/check-release.py` refuses an APK
+signed by any other certificate, so a build signed with the wrong key fails before it can ship.
 
 **Changing the signing key means the installed package cannot be updated in place.**
 Android only accepts an update signed with the same certificate, so the app has to be
-uninstalled and reinstalled, which loses its data and settings.
+uninstalled and reinstalled, which loses its data and settings. The 2026-12-31 rotation
+therefore costs one uninstall on every phone that has an earlier build.
 
-**The key in this repository's history must be treated as known.** The keystore was
-committed in `e3ce881..5e2bf32` and the repository was public for a short window on
-Dec 30 2026, so anyone who read it then has it. It stays in use for this app's own
-installs because rotating it now would cost an uninstall/reinstall on the phone. Any build
-handed to other people must be signed with a fresh private key that has never been in a
-repository, and that needs an uninstall/reinstall plan for every device that has the
-current build.
+**The retired key is in this repository's history and must be treated as known.** The keystore was
+committed in `e3ce881..5e2bf32` and the repository was public for a short window on Dec 30 2026, so
+anyone who read it then has it. That key's certificate is
+`BB:9E:BB:9A:CA:85:F2:ED:FD:98:F7:0D:D5:24:2B:0E:CC:F7:43:9D:F0:E6:FF:D6:C4:C9:11:3C:82:DA:11:FF`
+(alias `dbg`), it signed every release up to v0.2.11, and it was replaced for exactly that reason.
+Deleting it from the tree does not un-publish it; assume it is known.
