@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 9653afe4afb5fb325d77b4e45398fecf8c46c0d2 -->
+<!-- state_commit: dbace332a1d289ebd8d16cd0ec4f4516f1b13881 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -120,8 +120,11 @@ Proven, with the run that proves it:
 
 Not proven, and not to be described as proven:
 
-- **arm64 with native libraries** has never passed. The one attempt (`52899925352`) timed out booting the
-  emulator, which says nothing about the app.
+- **arm64 with native libraries** has never passed. Both attempts failed before the app ran: `52899925352`
+  timed out booting the emulator, and `52919791758` (`arch=arm64-v8a`, `strip_native=false`, headSha
+  `8a63c81c`) never saw the device at all - every poll answered `adb: device 'emulator-5554' not found`
+  and the job ended `Timeout waiting for emulator to boot`. That is the runner failing to start an arm64
+  emulator, not a finding about this app, and no arm64 claim can be made from either run.
 - **There is no verified local judge route.** No emulator has ever been booted on this machine (no Android
   SDK, no KVM), so the local commands below are untested here and are marked as such.
 
