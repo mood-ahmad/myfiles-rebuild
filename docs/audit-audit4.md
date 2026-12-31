@@ -707,9 +707,11 @@ better, that is a change to how `ch/g` is built, not to what is caught.
 
 ### The error paths: results that are thrown away
 
-Method: every `invoke` in the app namespace whose return type is a boolean, an int, a long or a String,
-checked for the `move-result` that would consume it - skipping the blank lines apktool writes between
-instructions, which is the detail that turns this scan from 176 hits into 3. Measured on the 88-patch tree
+Method, so it can be repeated exactly: every `invoke` in the app namespace whose return type is a boolean,
+an int, a long or a String, checked for the `move-result` that would consume it. The one detail that
+decides the result: **apktool writes a blank line between every instruction, so the `move-result` is not
+the next line - 176 hits before skipping blank lines, 3 after.** Any scan for a consumed return value that
+reads only the following line will be wrong by two orders of magnitude in this tree. Measured on the 88-patch tree
 at `d64459ce`:
 
 - `PdfImageExporter.smali:264` and `:274` - two `File.mkdirs()` calls whose result is discarded, building
@@ -725,3 +727,21 @@ values.
 The other half of that question - a failure reported as success - was answered above: the operation
 executor catches `Throwable` and reports it (`k.smali:660-942`), and a move whose source disappears reports
 failure although it succeeded (F-045), which is the opposite error and the one that is real.
+
+## The next surface, named before it is read
+
+`settings/general` and `settings/help` are the two rows of the four-screen milestone that have not moved,
+and `settings/storage` and `settings/notifications` moved this week - so the settings surface is both the
+live milestone and the place where a defect found today is one he can act on today. Next read, in this
+order:
+
+1. The settings screens themselves: `settings/general` and `settings/help` - what the shipped
+   `res/xml/settings_home_page.xml` declares, what `SettingHome.smali` builds, and whether the two rows
+   are missing because the preference is absent or because the route cannot reach it. That is a question
+   the tree answers without a device, and it is the one standing between him and the milestone.
+2. The notification service: what raises notifications, what happens when the channel is gone or the
+   permission is refused on 33+, and whether a failure there is reported or swallowed.
+3. Only then back to the operation layer for the shapes this pass did not reach.
+
+If something in 1 turns out to be a device question, it becomes a row with the device check named, not a
+guess - the same rule as everywhere else in this file.
