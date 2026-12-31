@@ -1,0 +1,261 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat.smali b/smali_classes3/com/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat.smali
+@@ -0,0 +1,185 @@
++.class public final Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;
++.super Ljava/lang/Object;
++.source "SemFloatingFeatureCompat.java"
++
++
++# Samsung's SemFloatingFeature is a framework class AOSP does not have. Naming it in an instruction -
++# invoke, check-cast, const-class - throws NoClassDefFoundError on a plain image before any guard
++# around the instruction can run, so every call site that reads a floating feature has to reach it
++# through reflection instead. "Class absent" is an ordinary answer here, and it yields the default the
++# feature would have on a device without it.
++#
++# On a Samsung device the same method is called on the same singleton with the same key: the answers do
++# not change there, which is the rule these compat classes exist under.
++
++.method private constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method private static instance()Ljava/lang/Object;
++    .locals 4
++
++    const/4 v0, 0x0
++
++    :try_start_0
++    const-string v1, "com.samsung.android.feature.SemFloatingFeature"
++
++    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "getInstance"
++
++    const/4 v3, 0x0
++
++    check-cast v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x0
++
++    check-cast v2, [Ljava/lang/Object;
++
++    invoke-virtual {v1, v2, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-object v0
++
++    :catch_0
++    const/4 v0, 0x0
++
++    return-object v0
++.end method
++
++.method private static read(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
++    .locals 5
++
++    const/4 v0, 0x0
++
++    if-nez p0, :done
++
++    :try_start_0
++    const/4 v1, 0x1
++
++    new-array v1, v1, [Ljava/lang/Class;
++
++    const/4 v2, 0x0
++
++    const-class v3, Ljava/lang/String;
++
++    aput-object v3, v1, v2
++
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v3
++
++    invoke-virtual {v3, p2, v1}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v3
++
++    const/4 v2, 0x1
++
++    new-array v2, v2, [Ljava/lang/Object;
++
++    const/4 v1, 0x0
++
++    aput-object p1, v2, v1
++
++    invoke-virtual {v3, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :catch_0
++    :done
++    return-object v0
++.end method
++
++.method public static getBoolean(Ljava/lang/String;)Z
++    .locals 2
++
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->instance()Ljava/lang/Object;
++
++    move-result-object v0
++
++    const-string v1, "getBoolean"
++
++    invoke-static {v0, p0, v1}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->read(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    if-eqz v0, :done
++
++    check-cast v0, Ljava/lang/Boolean;
++
++    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v1
++
++    :done
++    return v1
++.end method
++
++.method public static getInt(Ljava/lang/String;)I
++    .locals 2
++
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->instance()Ljava/lang/Object;
++
++    move-result-object v0
++
++    const-string v1, "getInt"
++
++    invoke-static {v0, p0, v1}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->read(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    if-eqz v0, :done
++
++    check-cast v0, Ljava/lang/Integer;
++
++    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
++
++    move-result v1
++
++    :done
++    return v1
++.end method
++
++.method public static getString(Ljava/lang/String;)Ljava/lang/String;
++    .locals 2
++
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->instance()Ljava/lang/Object;
++
++    move-result-object v0
++
++    const-string v1, "getString"
++
++    invoke-static {v0, p0, v1}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->read(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    if-eqz v0, :done
++
++    check-cast v0, Ljava/lang/String;
++
++    move-object v1, v0
++
++    :done
++    return-object v1
++.end method
+diff --git a/smali_classes3/af/c.smali b/smali_classes3/af/c.smali
+--- a/smali_classes3/af/c.smali
++++ b/smali_classes3/af/c.smali
+@@ -12,11 +12,7 @@
+ 
+     const-string p0, "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_FOLDABLE_TYPE_FOLD"
+ 
+-    invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, p0}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->getBoolean(Ljava/lang/String;)Z
+ 
+     move-result p0
+ 
+@@ -28,11 +24,7 @@
+ 
+     const-string p0, "SEC_FLOATING_FEATURE_CONTEXTSERVICE_ENABLE_SURVEY_MODE"
+ 
+-    invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, p0}, Lcom/samsung/android/feature/SemFloatingFeature;->getString(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->getString(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object p0
+ 
+@@ -42,11 +34,7 @@
+ .method public final p(Ljava/lang/String;)I
+     .locals 0
+ 
+-    invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0, p1}, Lcom/samsung/android/feature/SemFloatingFeature;->getInt(Ljava/lang/String;)I
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->getInt(Ljava/lang/String;)I
+ 
+     move-result p0
+ 
+diff --git a/smali_classes3/pl/c.smali b/smali_classes3/pl/c.smali
+--- a/smali_classes3/pl/c.smali
++++ b/smali_classes3/pl/c.smali
+@@ -8,11 +8,7 @@
+     .locals 2
+ 
+     :try_start_0
+-    invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, p0}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->getBoolean(Ljava/lang/String;)Z
+ 
+     move-result p0
+     :try_end_0
+@@ -48,11 +44,7 @@
+     .locals 2
+ 
+     :try_start_0
+-    invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, p0}, Lcom/samsung/android/feature/SemFloatingFeature;->getString(Ljava/lang/String;)Ljava/lang/String;
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/SemFloatingFeatureCompat;->getString(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object p0
+ 
