@@ -239,8 +239,13 @@ echo "== 4/7 apply the smali patches =="
 # launch (tl/d0's instance-of on SemPersonaManager). The count is a ratchet - it may fall as classes
 # are wrapped, never rise - so a new one fails the build instead of the phone.
 echo "   checking for Samsung class operands AOSP cannot resolve"
-"$PYTHON" "$ROOT/tools/check_vendor_classes.py" --tree "$TREE" --max "${VENDOR_MAX:-62}" \
-  --max-members "${VENDOR_MEMBER_MAX:-49}" --top 0 \
+# The two ratchets live in tools/ratchets.env, because tools/verify.sh holds a tree to the same numbers
+# and two copies of a number is how a number stops being true.
+. "$ROOT/tools/ratchets.env"
+: "${VENDOR_MAX:?tools/ratchets.env did not set VENDOR_MAX}"
+: "${VENDOR_MEMBER_MAX:?tools/ratchets.env did not set VENDOR_MEMBER_MAX}"
+"$PYTHON" "$ROOT/tools/check_vendor_classes.py" --tree "$TREE" --max "$VENDOR_MAX" \
+  --max-members "$VENDOR_MEMBER_MAX" --top 0 \
   || die "a patch added a Samsung-only class operand (see above)"
 
 # The manifest renamed this app's provider authorities; any code that builds a Uri
