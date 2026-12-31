@@ -752,20 +752,26 @@ guess - the same rule as everywhere else in this file.
 They never existed - see F-046, which carries the evidence and what each needs. Kept as a row rather than a
 paragraph so the milestone question has an id and a status instead of a note someone has to find.
 
-### Settings rows: what the tree answers, and where the scan stops
+### Settings rows: settled - two dispatch mechanisms, and no dead rows
 
-Measured on the 88-patch tree: `settings_home_page.xml` declares 25 keys; `tl/i1.smali`, the class that
-dispatches a settings click, compares 10 key strings (`key_about_page` and nine others). The gap is mostly
-explained without a defect: categories (`key_cloud`, `key_viewer_management`,
-`key_process_on_device_category_chn`), captions (`key_short_summary_caption`,
-`key_process_on_device_chn_caption`), a padding placeholder (`key_bottom_padding`) and a switch
-(`key_data_usage_switch`) are not click-dispatched rows at all.
+Read from the method entry, not by grepping constants. `SettingHome` handles its rows in two places:
 
-Where the scan stops, and why it stops there rather than filing: four declared rows with real titles -
-`key_contact_us`, `key_myfiles_labs`, `key_menu_use_in_app_viewer`, `key_show_on_apps` - appear as a string
-literal **nowhere** in the 17,246 smali files. That does not mean they are dead. It means the comparison is
-made against a resolved resource (`getString(R.string.pref_key_...)`) rather than a literal, and a scan for
-literals cannot see it. So this is a lead, not a row - and it is the same mistake F-042 was: searching for
-the shape of a mechanism instead of following the call. The next pass reads `tl/i1`'s dispatch from the
-method entry rather than by grepping its constants, and then either names the dead row or says the rows are
-handled and where.
+- `tl/i1.smali:255`, `c(Context)ArrayList`, builds a registry of **ten** (intent action, preference key)
+  pairs - `key_one_drive`, `key_google_drive`, `key_show_cloud_in_categories`,
+  `key_allow_mobile_data_usage`, `key_show_hidden_files`, `key_customization_service`, `key_permissions`,
+  `key_about_page`, `key_edit_home`, `key_select_text`. A row in this registry opens a screen through an
+  intent action.
+- `SettingHome.smali` compares the remaining rows by **resource id**: `pref_key_show_on_apps`
+  (`0x7f130698`), `pref_key_menu_use_in_app_viewer` (`0x7f13068a`), `pref_key_myfiles_labs` (`0x7f13068b`)
+  and `pref_key_contact_us` (`0x7f13067b`) each appear there as that constant. That is why none of the four
+  appears as a string literal anywhere in the tree - the comparison is against `getString(R.string....)`.
+
+So **there are no visible-but-dead settings rows**: every declared row with a title is handled by one of the
+two mechanisms, and the earlier scan's "missing" four were a limitation of the scan.
+
+**What a General and a Help row would have to be**, which is the shape of the milestone work and not a
+defect: a preference in `settings_home_page.xml` with a key and a title string; then either an entry in
+`tl/i1.c()`'s registry (an intent action plus the key) if the row opens a screen by intent, or a branch in
+`SettingHome.smali` comparing the key's resource id if it opens something in-process; and a route in
+`tools/ci/routes.tsv` with the `expect` text that proves the right screen opened. Storage and Notifications
+took the same two paths, which is why they read `ok`.
