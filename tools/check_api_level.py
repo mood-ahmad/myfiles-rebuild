@@ -81,7 +81,12 @@ CLASS_DEF = re.compile(r"^\.class\s+.*?L([A-Za-z0-9_$/]+);")
 RESOLVING = re.compile(
     r"\b(?:invoke-(?:virtual|static|direct|interface|super)(?:/range)?\s+\{[^}]*\},\s*"
     r"|new-instance\s+[vp]\d+,\s*|check-cast\s+[vp]\d+,\s*|const-class\s+[vp]\d+,\s*"
-    r"|instance-of\s+[vp]\d+,\s*[vp]\d+,\s*)L([A-Za-z0-9_$/]+);")
+    r"|instance-of\s+[vp]\d+,\s*[vp]\d+,\s*"
+    r"|new-array\s+[vp]\d+,\s*[vp]\d+,\s*\[+"
+    r"|filled-new-array(?:/range)?\s+\{[^}]*\},\s*\[+"
+    r"|(?:sget|sput|iget|iput)(?:-[a-z]+)?\s+[vp]\d+(?:,\s*[vp]\d+)?,\s*)"
+    r"L([A-Za-z0-9_$/]+);")
+TYPE_REF = re.compile(r"^\s*\.(?:super|implements)\s+L([A-Za-z0-9_$/]+);")
 
 CATCH_TYPE = re.compile(r"^\s*\.catch\s+L([A-Za-z0-9_$/]+);")
 
@@ -180,7 +185,7 @@ def scan_resolving(tree, only):
                 path = os.path.join(dirpath, f)
                 with open(path, encoding="utf-8", errors="ignore") as fh:
                     for n, line in enumerate(fh, 1):
-                        m = RESOLVING.search(line) or CATCH_TYPE.match(line)
+                        m = RESOLVING.search(line) or CATCH_TYPE.match(line) or TYPE_REF.match(line)
                         if m:
                             yield m.group(1), path, n
 

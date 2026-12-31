@@ -33,20 +33,22 @@ KINDS = [
     # the tree does not define are all platform types), so this changes no number - it closes the hole
     # before a patch finds it.
     ("filled-new-array", re.compile(r"^\s*filled-new-array(?:/range)?\s+\{[^}]*\},\s*\[+L([\w/$]+);")),
-    ("catch", re.compile(r"^\s*catch\s+L([\w/$]+);")),
+    ("catch", re.compile(r"^\s*\.catch\s+L([\w/$]+);")),
     ("invoke", re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->")),
-    # The suffix is optional on purpose: `sget v0, LFoo;->BAR:I` has no hyphen, and it resolves its
-    # owner exactly like `sget-object` does. Requiring the hyphen meant every plain sget/sput/iget/iput
-    # was invisible to this tool - it reported a clean tree while three bare reads of
-    # Build.VERSION.SEM_INT/SEM_PLATFORM_INT/SEM_FIRST_SDK_INT sat in it.
-    ("field", re.compile(r"^\s*[sif]?[gs]et(?:-\w+)?\s+[vp]\d+(?:,\s*[vp]\d+)?,\s*L([\w/$]+);->")),
+    # All four field access families resolve their owner: reads (sget/iget) and writes
+    # (sput/iput). The previous [gs]et expression only matched get/set, silently missing
+    # writes to Samsung-only owners.
+    ("field", re.compile(r"^\s*(?:sget|sput|iget|iput)(?:-[a-z]+)?\s+[vp]\d+(?:,\s*[vp]\d+)?,\s*L([\w/$]+);->")),
+    # A missing superclass/interface makes the declaring class fail verification before
+    # any method-level guard can run.
+    ("type-declaration", re.compile(r"^\s*\.(?:super|implements)\s+L([\w/$]+);")),
 ]
 CLASS_DEF = re.compile(r"L([^;\s]+);\s*$")
 
 # A Samsung member on a type AOSP does have: UserHandle.SEM_OWNER, View.semSetHoverPopupType. The class
 # resolves, the member does not, and the instruction throws NoSuchFieldError or NoSuchMethodError where it
 # stands - a third category, different from a Samsung class operand and from a platform API above the floor.
-MEMBER = re.compile(r"^\s*[sif]?[gs]et(?:-\w+)?\s+[vp]\d+(?:,\s*[vp]\d+)?,\s*L([\w/$]+);->([\w$<>]+):")
+MEMBER = re.compile(r"^\s*(?:sget|sput|iget|iput)(?:-[a-z]+)?\s+[vp]\d+(?:,\s*[vp]\d+)?,\s*L([\w/$]+);->([\w$<>]+):")
 INVOKE_M = re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->([\w$<>]+)\(")
 SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")
 

@@ -42,6 +42,59 @@ class VendorParameterRegisterTests(unittest.TestCase):
         self.assertIn("field-member", out)
         self.assertIn("REFUSE:", err)
 
+    def test_sput_field_write_counts_as_vendor_member(self):
+        result, out, err = self.run_checker(""".class public LExample;
+.super Ljava/lang/Object;
+.method public writeFlag()V
+    .locals 1
+    const/4 v0, 0x1
+    sput-boolean v0, Landroid/view/View;->SEM_FLAG:Z
+    return-void
+.end method
+""")
+        self.assertEqual(result, 1)
+        self.assertIn("field-member", out)
+        self.assertIn("REFUSE:", err)
+
+    def test_iput_field_write_counts_as_vendor_member(self):
+        result, out, err = self.run_checker(""".class public LExample;
+.super Ljava/lang/Object;
+.method public writeFlag()V
+    .locals 1
+    iput-boolean v0, p0, Landroid/view/View;->SEM_FLAG:Z
+    return-void
+.end method
+""")
+        self.assertEqual(result, 1)
+        self.assertIn("field-member", out)
+        self.assertIn("REFUSE:", err)
+
+    def test_catch_clause_vendor_type_counts_as_class_operand(self):
+        result, out, err = self.run_checker(""".class public LExample;
+.super Ljava/lang/Object;
+.method public run()V
+    .locals 0
+    :try_start
+    nop
+    :try_end
+    .catch Lcom/samsung/android/knox/EnterpriseDeviceManager; {:try_start .. :try_end} :catch_0
+    :catch_0
+    return-void
+.end method
+""")
+        self.assertEqual(result, 1)
+        self.assertIn("catch", out)
+        self.assertIn("REFUSE:", err)
+
+    def test_interface_declaration_vendor_type_counts_as_class_operand(self):
+        result, out, err = self.run_checker(""".class public LExample;
+.super Ljava/lang/Object;
+.implements Lcom/samsung/android/knox/EnterpriseDeviceManager;
+""")
+        self.assertEqual(result, 1)
+        self.assertIn("type-declaration", out)
+        self.assertIn("REFUSE:", err)
+
     def test_parameter_register_new_instance_counts_as_vendor_operand(self):
         result, out, err = self.run_checker(""".class public LExample;
 .super Ljava/lang/Object;

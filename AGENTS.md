@@ -51,6 +51,8 @@ answer with a command, never by trusting this paragraph:
 
 **Guard checker scope corrected:** `tools/check_guards.py` now scopes SDK reads and branch labels to the method containing the call, normalizes reversed comparison operands, and reports equality comparisons as UNKNOWN instead of treating them as valid lower-bound guards. Regression coverage lives in `tools/tests/test_check_guards.py` and runs with `python3 -m unittest discover -s tools/tests -p 'test_*.py'`; a push/PR workflow now runs that suite automatically.
 
+**Reference scanners closed over write and declaration operands:** `check_vendor_classes.py` now recognizes `sput`/`iput`, actual Smali `.catch` directives, and `.super`/`.implements` type declarations. `check_api_level.scan_resolving()` now includes field reads/writes, object-array creation, catch clauses, and superclass/interface declarations in the unknown-class baseline. Regression tests cover each form; ratchets are not raised to hide newly visible sites.
+
 **Vendor checker regression test repaired:** the implementation lives in `tools/guards/check_vendor_classes.py`; the old `tools/check_vendor_classes.py` path is a CLI shim and must not be imported as a module. The test imports the implementation directly and uses valid parameter-register fixtures.
 
 **API ownership gate tightened:** `check_api_ownership.py` now uses the shared API scanner and guard-polarity judge, covers method and field references, and fails on above-floor superclass/interface declarations in app-owned code. A method is counted as guarded only when the condition actually compares `SDK_INT` with the API level required by that member and the branch polarity is safe.
