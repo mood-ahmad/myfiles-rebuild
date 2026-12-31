@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: d04f46ad7d711002ded98a9dbc5e7ee4888d0fc1 -->
+<!-- state_commit: 3278188244b8e1bddd5198b245c02945828f8dc1 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -268,6 +268,18 @@ This is the part that caught the real defects; keep it.
   stood, and the counter said four because four is what was edited. A member is finished when
   `grep` of its name over the whole patched tree returns nothing but the wrapper, the constant strings
   and the compat; the file list that prompted the work is a lead, not the scope.
+- A Samsung field read on the Knox drag branch: `ll/h`'s drop handler read
+  `UserHandle.SEM_ALL` to address the "move to Knox" broadcast. The branch is entered when the
+  dragged path's user segment differs from the current user, so a ClipData from another app naming
+  `/storage/emulated/<other>/...` reaches it on a plain AOSP device, and the field read throws
+  `NoSuchFieldError` where it stands. Now read through `KnoxCompat.semAllUser()`; when it is null the
+  broadcast is skipped and the drop falls through to the ordinary move, which is what the branch
+  meant on a device with no Knox. No UI-walk route drags a file, so only the code showed this one.
+- A patch regenerated from one of its files: `smali_classes3_knox_compat.patch` holds two files
+  (`KnoxCompat.smali`, created by the patch, and `tl/d0.smali`, which it rewrites). Regenerating it
+  from the compat alone silently dropped the `tl/d0` hunk and the class counter went 60 -> 68 with
+  `SemPersonaManager` back at eight sites. Before regenerating a patch, list its files
+  (`grep '^diff --git'`) and account for every one.
 - A wrapper that existed and five call sites that did not use it: `HiddenApiCompat.semIsPopOver` was
   written for `Configuration.semIsPopOver`, `yl/b:77` used it, and six other sites still called the
   member directly - the insets path among them. A wrapper is not adopted by existing it; every call site
@@ -446,7 +458,7 @@ drops Android 13 as well and needs the owner's decision, not ours.
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
 - Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
-  across 14 classes, and 36 references to Samsung members on AOSP types (26 members). Both measured at the commit this marker
+  across 14 classes, and 35 references to Samsung members on AOSP types (25 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.

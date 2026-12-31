@@ -1,0 +1,26 @@
+diff --git a/smali_classes3/ll/h.smali b/smali_classes3/ll/h.smali
+--- a/smali_classes3/ll/h.smali
++++ b/smali_classes3/ll/h.smali
+@@ -903,7 +903,11 @@
+ 
+     invoke-virtual {v3, v9, v12}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+ 
+-    sget-object v9, Landroid/os/UserHandle;->SEM_ALL:Landroid/os/UserHandle;
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->semAllUser()Landroid/os/UserHandle;
++
++    move-result-object v9
++
++    if-eqz v9, :cond_knox_dnd
+ 
+     const-string v12, "com.sec.android.app.myfiles.permission.MOVE_TO_KNOX_BY_DND"
+ 
+@@ -913,6 +917,9 @@
+ 
+     goto :goto_6
+ 
++    :cond_knox_dnd
++    goto :goto_5
++
+     :cond_11
+     :goto_5
+     move v3, v8
