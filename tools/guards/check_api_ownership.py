@@ -128,6 +128,41 @@ def guarded_site(tree, rel, lineno, floor):
     return False
 
 
+SGET = re.compile(r"^\s*sget(?:-object|-boolean|-wide|-byte|-char|-short)?\s+[vp]\d+,\s*"
+                  r"L([A-Za-z0-9_$/]+);->([A-Za-z0-9_$]+):")
+
+
+def load_fields(xml_path):
+    """class -> (field name -> since). check_api_level.load_api keeps methods only, and a field added above
+    the floor is a NoSuchFieldError that no method scan can see - it is how ACTION_SCROLL_IN_DIRECTION
+    crashed a static initialiser on 33 while the method check reported nothing."""
+    import xml.etree.ElementTree as ET
+    root = ET.parse(xml_path).getroot()
+    out = {}
+    for cls in root.iter("class"):
+        name = cls.get("name")
+        if not name:
+            continue
+        csince = int(cls.get("since") or 1)
+        for m in cls:
+            if m.tag == "field" and m.get("name"):
+                out[(name, m.get("name"))] = int(m.get("since") or csince)
+    return out
+
+
+def scan_fields(tree, floor):
+    for dirpath, _dirs, files in os.walk(tree):
+        for f in files:
+            if not f.endswith(".smali"):
+                continue
+            path = os.path.join(dirpath, f)
+            with open(path, encoding="utf-8", errors="ignore") as fh:
+                for n, line in enumerate(fh, 1):
+                    m = SGET.match(line)
+                    if m:
+                        yield m.group(1), m.group(2), path, n
+
+
 def classify(rel_path):
     """(bucket, owner) for a file path inside the tree."""
     if APP_PACKAGE in rel_path:
@@ -196,6 +231,16 @@ def main(argv=None):
 
     # A call this project guards itself is not a site that can throw: it is the repair. Count it, but do
     # not call it debt, and say how many were guarded so the number cannot be read as "all clean".
+    fields = load_fields(args.xml)
+    frows = []
+    for cls, name, path, line in scan_fields(args.tree, args.floor):
+        since = fields.get((cls, name))
+        if since is None or since <= args.floor:
+            continue
+        rel = os.path.relpath(path, args.tree)
+        bucket, owner = classify(rel)
+        frows.append((bucket, owner, rel, line, cls, name, since))
+
     app_all = [r for r in rows if r[0] == "app"]
     guarded = [r for r in app_all if guarded_site(args.tree, r[2], r[3], args.floor)]
     app = [r for r in app_all if r not in guarded]
@@ -228,12 +273,23 @@ def main(argv=None):
         why = next((w for _p, o, w in LIBRARIES if o == owner), "")
         print("              %-46s %4d  %s" % (owner, count, why))
 
+    fguarded = [r for r in frows if r[0] == "app" and guarded_site(args.tree, r[2], r[3], args.floor)]
+    fapp = [r for r in frows if r[0] == "app" and r not in fguarded]
+    print("FIELDS        %d field read(s) above floor %d (%d in app code)   a field added above the floor "
+          "is NoSuchFieldError, and a method scan cannot see it; %d guarded"
+          % (len(frows), args.floor, len(fapp), len(fguarded)))
+    for r in frows[:args.top]:
+        print("              %-58s %s->%s  (since %d)" % ("%s:%d" % (r[2], r[3]), r[4], r[5], r[6]))
+
     print("UNATTRIBUTED  %d site(s)   R8 repackaged the class and the base ships no mapping.txt, so the "
           "owner cannot be read from the tree" % len(un))
     for owner, count in collections.Counter(r[2].split("/")[1] for r in un).most_common(args.top):
         print("              %-46s %4d" % ("package %s/" % owner, count))
 
     failed = False
+    if len(fapp) > 0:
+        print("FAIL: %d app-code field read(s) need an API above floor %d" % (len(fapp), args.floor))
+        failed = True
     if len(new_app) > args.fail_above_app:
         print("FAIL: %d app-code site(s) above floor %d, allowed %d"
               % (len(new_app), args.floor, args.fail_above_app))

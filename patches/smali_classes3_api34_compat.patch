@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali b/
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali
-@@ -0,0 +1,252 @@
+@@ -0,0 +1,272 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/Api34;
 +.super Ljava/lang/Object;
 +
@@ -254,4 +254,24 @@ new file mode 100644
 +    invoke-virtual {p0, p1, p2}, Landroid/widget/TextView;->setLineHeight(IF)V
 +    :old
 +    return-void
++.end method
++
++# AccessibilityAction.ACTION_SCROLL_IN_DIRECTION is a field added in API 34; reading a missing static field
++# is NoSuchFieldError, and it is read from a static initialiser, so the class cannot even load on 33. Below
++# 34 this builds the same action by id - the public (int, CharSequence) constructor has existed since 21 -
++# rather than borrowing another action's object, which would hand the accessibility framework an action whose
++# id and object disagree.
++.method public static scrollInDirection()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++    .locals 3
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    sget-object v0, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->ACTION_SCROLL_IN_DIRECTION:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++    return-object v0
++    :old
++    new-instance v0, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;
++    const v1, 0x102005e
++    const/4 v2, 0x0
++    invoke-direct {v0, v1, v2}, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;-><init>(ILjava/lang/CharSequence;)V
++    return-object v0
 +.end method

@@ -124,6 +124,16 @@ API34_CALLS = [
 CALL_RE = re.compile(r"^\s*invoke-(?:virtual|static|interface)\s+\{([^}]*)\},\s*(L[^;]+;->[^\s]+)$")
 
 
+# AccessibilityAction.ACTION_SCROLL_IN_DIRECTION is an API-34 FIELD, read from a static initialiser, so on 33
+# the class does not load at all. A field read has no call site to guard, so it becomes a call to Api34.
+FIELD_CALL = "smali_classes2/q1/b.smali"
+FIELD_BEFORE = ("    sget-object v1, Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;->"
+                "ACTION_SCROLL_IN_DIRECTION:Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;")
+FIELD_AFTER = ("    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/Api34;->"
+               "scrollInDirection()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;\n\n"
+               "    move-result-object v1")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
@@ -191,6 +201,19 @@ def main(argv=None):
             continue
         with open(path, "w", encoding="utf-8") as fh:
             fh.write("\n".join(lines))
+
+    path = os.path.join(args.tree, FIELD_CALL)
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    if FIELD_AFTER in text:
+        pass
+    elif text.count(FIELD_BEFORE) == 1:
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text.replace(FIELD_BEFORE, FIELD_AFTER, 1))
+        print("AccessibilityAction.ACTION_SCROLL_IN_DIRECTION: read through Api34")
+    else:
+        bad.append("%s: expected one ACTION_SCROLL_IN_DIRECTION read, found %d"
+                   % (FIELD_CALL, text.count(FIELD_BEFORE)))
 
     if bad:
         for b in bad:
