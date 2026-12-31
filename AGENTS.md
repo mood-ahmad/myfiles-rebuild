@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b508bc64128c2975a5d998bec27f02a4fab72400 -->
+<!-- state_commit: 5a107b83e7caaeaeabecfe1603d7a7cab1824afb -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -329,6 +329,25 @@ by'` on Images. Two holes, both now closed:
 - the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
   ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
   fallback now asks `is_navigation` too.
+
+### The resource half of the next settings page, behind a flag that defaults off
+
+Two commits, `c2303d33` and `5a107b83`, add `RES_FROM_TREE` to the repack step. It exists because the
+repack writes the ORIGINAL zip's entries, so nothing under the tree's `res/` ever reached the APK - and a new
+settings page needs a layout and strings that live exactly there. `RESOURCE_REBUILD=1` alone could not do it:
+the rebuilt table names decoded paths (`res/xml/settings_home_page.xml`) while the archive held the original
+short names (`res/0H.png`), so every reference resolved to a file that was not in the zip.
+
+`RES_FROM_TREE=1` makes the two agree: it takes `res/` from the apktool build's own `rebuild.apk` - compiled,
+not the tree's decoded text, because the first attempt shipped plain XML where the platform reads binary AXML
+and the app died at launch on `network_security_config` - and writes those entries into the archive, replacing
+the original of the same name and adding the ones the original does not have. If the flag is on and that APK
+carries no `res/`, the build stops and says so instead of shipping an archive the table cannot address.
+
+**Default off**, so the shipped build is byte-identical and the green head cannot move: on a normal build the
+only new code that runs is one `os.environ` read. Nothing is built with it until the owner says which of the
+three settings pages he wants; when he does, that page is a row in smali, a route, an expect text only that
+screen carries, and a device run to prove it.
 
 ### Green at both levels with the new promises (`b508bc64`)
 
