@@ -40,7 +40,8 @@ def short_class(name):
 
 
 NAV_DESCS = {"navigate up", "back", "close", "more options", "menu", "search",
-             "go to my files home", "file view", "folder view"}
+             "go to my files home", "file view", "folder view", "date, sort by", "sort by",
+             "name, sort by", "size, sort by", "type, sort by"}
 
 
 def is_navigation(node):
@@ -68,7 +69,10 @@ def is_navigation(node):
     # A button is chrome too: with the tab and the home button excluded, the topmost labelled clickable
     # node on the Downloads screen was the view-mode ImageButton at [270,96][310,126]. A row in this app
     # is a TextView or a layout, never an ImageButton.
-    if short_class(node.get("class") or "") in {"ImageButton", "Button"}:
+    # A Spinner is the view-mode or sort control: run 53033137062's first-log names both of them -
+    # class=Spinner desc='File view' on Downloads and class=Spinner desc='Date, Sort by' on Images. Tapping
+    # either opens a menu, which is a changed screen and the wrong one.
+    if short_class(node.get("class") or "") in {"ImageButton", "Button", "Spinner"}:
         return True
     centre = bounds_centre(node)
     return bool(centre) and centre[1] < 100
@@ -230,6 +234,8 @@ def main(argv):
                 if node.get("package") in IGNORE_PACKAGES:
                     continue
                 if node.get("clickable") != "true" or not label(node):
+                    continue
+                if is_navigation(node):
                     continue
                 centre = bounds_centre(node)
                 if not centre or centre[1] < 150:

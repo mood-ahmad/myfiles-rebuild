@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 8c97475ea3a1423351e10476681ce586588fcddc -->
+<!-- state_commit: b842fe9d8dd0879b01df616f17867889f04047ee -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -284,6 +284,19 @@ the one the owner used for `SectionIndexerHandler`: **the earlier entry in ORDER
 The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decode before believing the
 tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
 without anyone editing ORDER.
+
+### `@first`, third pass: the Spinners and the fallback
+
+Run `53033137062` (33) at `b842fe9d` still took chrome on both routes, and its first-logs name it exactly:
+`FALLBACK, no list on this screen: class=Spinner desc='File view'` on Downloads, and
+`container ScrollView holds 2 clickable labelled node(s); nearest the top is class=Spinner desc='Date, Sort
+by'` on Images. Two holes, both now closed:
+
+- the **fallback** path - taken when no scrollable container yields a row - never applied the chrome
+  exclusions at all, so it could only ever pick a control;
+- the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
+  ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
+  fallback now asks `is_navigation` too.
 
 ### The Storage row works on the device
 
