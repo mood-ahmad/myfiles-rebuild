@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: b654ef36d16c042dd5a6835fee20fdc7a3c03b94 -->
+<!-- state_commit: 62b010025d67599c69a4e61da0aa9b924f5147ff -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -488,6 +488,17 @@ drops Android 13 as well and needs the owner's decision, not ours.
 
 ## Current state
 
+- `RESOURCE_REBUILD=1` is settled by measurement, not by argument: a real rebuild (commit 62b01002)
+  produced a table with the same 10,647 entries as the original, and all 68 app-resource references
+  in the shipped manifest - themes, labels, the network-security config, the data-extraction rules -
+  resolve to the same names in both tables. The base manifest is therefore not mispointed by the
+  rebuilt arsc. Not verified on a device: nothing here has installed the rebuilt-resource APK.
+- The two `res/raw/msal_config_*_binary.json` files are dead, and the old package in their
+  `redirect_uri` is not a live defect: neither is named by any smali literal, neither has a field in
+  the MSAL `R$raw` class (only the three SDK defaults do), no XML refers to them, and the app performs
+  no MSAL sign-in of its own - every `msauth://` string in the tree belongs to the SDK. Wiring MSAL up
+  later would need a new app registration for this package and certificate; the files as they stand
+  cannot do it.
 - Floor 33 in the artifact. The fast judge is green: run 52899575728 installed, launched, and the app
   stayed up with the real My Files home screen on a plain AOSP API 34 image - tiles, Recent files,
   storage, the search bar.
