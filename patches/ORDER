@@ -1,0 +1,37 @@
+# The patches in this directory, in the order they are applied.
+#
+# patches/apply.sh reads this file instead of globbing *.patch, so the order is stated here and
+# not implied by the file names: renaming a patch used to move it in the sequence silently.
+# Every .patch in this directory must be named here, and every name here must exist as a file;
+# apply.sh refuses in both directions, so neither a new patch nor a rename can slip through.
+#
+# Order matters where one patch builds on another: the hidden-API wrappers define the classes
+# the call-site patches use, and a patch that adds a class has to be applied before anything that
+# calls it (tools/check_class_refs.py checks the result, but the order is what makes it possible).
+#
+# Adding a patch: add the file, add its name here where it belongs in the sequence.
+
+smali_classes2_c5_q4_apps_cursor.patch
+smali_classes3_activity_transitions.patch
+smali_classes3_c5_i0_cursor.patch
+smali_classes3_c5_storage_size_query.patch
+smali_classes3_c5_storage_size_s.patch
+smali_classes3_com_sec_android_app_myfiles_ui_menu_MenuAppUpdateChecker.patch
+smali_classes3_counters_refresh.patch
+smali_classes3_delete_dialog_interrupt.patch
+smali_classes3_extract_space_check.patch
+smali_classes3_hidden_api_wrappers.patch
+smali_classes3_knox_compat.patch
+smali_classes3_permission_activity_launcher.patch
+smali_classes3_pl_k_vendor_members.patch
+smali_classes3_rl_d_manage_storage.patch
+smali_classes3_sem_system_properties_sweep.patch
+smali_classes3_si_b_removed_info.patch
+smali_classes3_storage_size_unknown.patch
+smali_classes3_storage_space_destination.patch
+smali_classes3_tl_a_sem_owner.patch
+smali_classes3_tl_x1.patch
+smali_classes3_user_id_compat.patch
+smali_classes3_xm_q.patch
+smali_classes3_yl_b_sem_is_popover.patch
+smali_fileprovider_authority.patch
