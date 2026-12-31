@@ -1,0 +1,23 @@
+diff --git a/smali_classes3/wm/a.smali b/smali_classes3/wm/a.smali
+--- a/smali_classes3/wm/a.smali
++++ b/smali_classes3/wm/a.smali
+--- a/smali_classes3/wm/a.smali
++++ b/smali_classes3/wm/a.smali
+@@ -50,7 +50,7 @@
+ 
+     const/4 v3, 0x1
+ 
+-    invoke-virtual {v0, v2, v3}, Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;
++    invoke-static {v0, v2, v3}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetApplicationIconForIconTray(Landroid/content/pm/PackageManager;Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;
+ 
+     move-result-object v0
+ 
+@@ -293,7 +293,7 @@
+     if-eqz v10, :cond_5
+ 
+     :try_start_3
+-    invoke-virtual {v12, v9, v11}, Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;
++    invoke-static {v12, v9, v11}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetApplicationIconForIconTray(Landroid/content/pm/PackageManager;Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;
+ 
+     move-result-object v9
+ 

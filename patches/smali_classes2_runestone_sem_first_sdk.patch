@@ -1,0 +1,16 @@
+diff --git a/smali_classes2/com/samsung/android/rubin/sdk/common/condition/RunestoneLiteConditionKt.smali b/smali_classes2/com/samsung/android/rubin/sdk/common/condition/RunestoneLiteConditionKt.smali
+--- a/smali_classes2/com/samsung/android/rubin/sdk/common/condition/RunestoneLiteConditionKt.smali
++++ b/smali_classes2/com/samsung/android/rubin/sdk/common/condition/RunestoneLiteConditionKt.smali
+@@ -39,7 +39,11 @@
+ .method public static final isDeviceInitialVersionAboveUpsideCakeOS()Z
+     .locals 2
+ 
+-    sget v0, Landroid/os/Build$VERSION;->SEM_FIRST_SDK_INT:I
++    const-string v0, "SEM_FIRST_SDK_INT"
++
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semBuildVersionInt(Ljava/lang/String;)I
++
++    move-result v0
+ 
+     const/16 v1, 0x22
+ 

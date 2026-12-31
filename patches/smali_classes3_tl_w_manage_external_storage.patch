@@ -1,0 +1,14 @@
+diff --git a/smali_classes3/tl/w.smali b/smali_classes3/tl/w.smali
+--- a/smali_classes3/tl/w.smali
++++ b/smali_classes3/tl/w.smali
+--- a/smali_classes3/tl/w.smali
++++ b/smali_classes3/tl/w.smali
+@@ -68,7 +68,7 @@
+ 
+     iget-object v1, v4, Ltl/o1;->a:Ljava/lang/String;
+ 
+-    invoke-virtual {v3, v1, p2}, Landroid/os/storage/StorageManager;->semManageExternalStorage(Ljava/lang/String;I)V
++    invoke-static {v3, v1, p2}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semManageExternalStorage(Landroid/os/storage/StorageManager;Ljava/lang/String;I)V
+ 
+     invoke-static {p0, p1, p2}, Ltl/l1;->a(Landroid/content/Context;II)V
+ 

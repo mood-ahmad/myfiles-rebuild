@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali
-@@ -0,0 +1,442 @@
+@@ -0,0 +1,480 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;
 +.super Ljava/lang/Object;
 +.source "KnoxCompat.java"
@@ -443,6 +443,44 @@ new file mode 100644
 +    move-object v0, v1
 +
 +    :done
++    return-object v0
++.end method
++
++.method public static semAllUser()Landroid/os/UserHandle;
++    .locals 3
++
++    const/4 v0, 0x0
++
++    :try_start_0
++    const-string v1, "android.os.UserHandle"
++
++    const/4 v2, 0x1
++
++    invoke-static {v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;Z)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "SEM_ALL"
++
++    invoke-virtual {v1, v2}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v1
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v1, v2}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/os/UserHandle;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-object v0
++
++    :catch_0
++    const/4 v0, 0x0
++
 +    return-object v0
 +.end method
 diff --git a/smali_classes3/tl/d0.smali b/smali_classes3/tl/d0.smali

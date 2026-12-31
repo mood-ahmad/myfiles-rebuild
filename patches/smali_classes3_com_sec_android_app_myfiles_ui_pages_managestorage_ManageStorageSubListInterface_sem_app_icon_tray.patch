@@ -1,0 +1,14 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubListInterface.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubListInterface.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubListInterface.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubListInterface.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubListInterface.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubListInterface.smali
+@@ -251,7 +251,7 @@
+ 
+     if-eqz p3, :cond_2
+ 
+-    invoke-virtual {v0, p2, v2}, Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;
++    invoke-static {v0, p2, v2}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetApplicationIconForIconTray(Landroid/content/pm/PackageManager;Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;
+ 
+     move-result-object p0
+ 

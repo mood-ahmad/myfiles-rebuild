@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 3f450c8f94658ea1133d48b8edf7e63219f62773 -->
+<!-- state_commit: 2636863f6846b59da67d7522abd42361c79a27eb -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -213,7 +213,7 @@ hard way:
 | `tools/check_api_level.py` | counts, per candidate floor, the call sites that need a newer API, with file:line | turns "which minSdk" into a number instead of an opinion |
 | `tools/check_class_refs.py` | every class a patch introduces or references exists in the tree | `tree/` is re-decoded every build, so a class a patch adds exists only in that build |
 | `tools/check-env.sh` | JDK, build-tools (with `-P`), keystore, certificate fingerprint | a missing tool used to fail mid-build with a cryptic error |
-| `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 62 | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
+| `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 60 (`tools/ratchets.env`) | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
 | `tools/check_agents.py` | this file's `state_commit` is not stale | a file that describes the project must not quietly describe a past version of it |
 | `tools/verify.sh` | the same tree guards as the build (class references, the vendor ratchets, this file's marker, and the API-level and resource-id reports when their inputs are given), against a tree that is already decoded | every guard lived inside `build.sh`, so answering "is this tree clean" cost a full decode and repack, and a guard could not be shown to fire without one |
 | `tools/ratchets.env` | the two numbers `check_vendor_classes.py` is held to, in one place | `build.sh` and `tools/verify.sh` hold a tree to the same ratchets, and a second copy of a number is how a number stops being true |
@@ -245,6 +245,72 @@ This is the part that caught the real defects; keep it.
   counts, Samsung class counts).
 - A "fix" that made a check run earlier without changing which volume it measured.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
+- A guard whose pattern could not read the line it was guarding: `check_vendor_classes.py`'s field
+  regex required a hyphenated opcode (`sget-object`), so plain `sget`/`sput`/`iget`/`iput` never
+  matched. Three bare reads of `Build.VERSION.SEM_INT`, `SEM_PLATFORM_INT` and `SEM_FIRST_SDK_INT` sat
+  in the tree and the counter called it clean. Proved by deleting one and watching the count stay put,
+  then by making the suffix optional and watching it rise by exactly three.
+- A compat method that never reached the real method and looked fine: `semGetMyUserId` and
+  `semGetCallingUserId` asked for theirs with a null `Class[]`, `Class.getDeclaredMethod` threw
+  `NullPointerException` by contract, the surrounding catch swallowed it, and the fallback answered
+  correctly on every device - including the Samsung ones where the method exists. Nothing failed, so
+  nothing noticed. A wrapper has to be shown calling through, not shown not crashing.
+- A Samsung member on an AOSP type reached from the first gesture: `tl/t.c` read
+  `HapticFeedbackConstants.semGetVibrationIndex` directly, so the first long-press drag in the file
+  list threw `NoSuchMethodError` on every non-Samsung device.
+- A hover member on the row-bind path: `View.semSetHoverPopupType` was called directly from
+  FileListAdapterItemHelper's row bind and from three air-view targets, so every row bound on AOSP threw
+  NoSuchMethodError. It needed a wrapper that did not exist yet, not adoption of one that did - which is
+  why the counter moved by four and the previous line moved by six.
+- A member called done at the call sites that were found, not across the tree: the same patch routed
+  `View.semSetHoverPopupType` from four sites and left two more standing - `AirViewImp`'s
+  `setAirViewPopupListener(View)` and `af/i.c(I)V` - each still throwing `NoSuchMethodError` where it
+  stood, and the counter said four because four is what was edited. A member is finished when
+  `grep` of its name over the whole patched tree returns nothing but the wrapper, the constant strings
+  and the compat; the file list that prompted the work is a lead, not the scope.
+- A Samsung field read on the Knox drag branch: `ll/h`'s drop handler read
+  `UserHandle.SEM_ALL` to address the "move to Knox" broadcast. The branch is entered when the
+  dragged path's user segment differs from the current user, so a ClipData from another app naming
+  `/storage/emulated/<other>/...` reaches it on a plain AOSP device, and the field read throws
+  `NoSuchFieldError` where it stands. Now read through `KnoxCompat.semAllUser()`; when it is null the
+  broadcast is skipped and the drop falls through to the ordinary move, which is what the branch
+  meant on a device with no Knox. No UI-walk route drags a file, so only the code showed this one.
+- A patch regenerated from one of its files: `smali_classes3_knox_compat.patch` holds two files
+  (`KnoxCompat.smali`, created by the patch, and `tl/d0.smali`, which it rewrites). Regenerating it
+  from the compat alone silently dropped the `tl/d0` hunk and the class counter went 60 -> 68 with
+  `SemPersonaManager` back at eight sites. Before regenerating a patch, list its files
+  (`grep '^diff --git'`) and account for every one.
+- Six call sites, one member, and the fallback was the whole answer: `PackageManager.semGetApplicationIconForIconTray`
+  was called directly from the per-app storage rows (Manage storage, Free up space, the app-icon cache).
+  A wrapper that returns null would have been wrong twice over - two of the six hand the result straight to
+  `Intrinsics.checkNotNullExpressionValue`, so a null is an NPE one frame later. `HiddenApiCompat` now
+  falls back to the AOSP `getApplicationIcon(ApplicationInfo)`: same icon, no tray treatment, which is what
+  the row shows on a device that has no tray icon at all.
+- A `catch` that names exception types cannot see an Error: `tl/w.a(Context,int,int)` wraps
+  `StorageManager.semManageExternalStorage` in a try whose handlers are `IllegalArgumentException` and
+  `SecurityException`. `NoSuchMethodError` is an Error, so it passed both and killed the runnable that
+  called it. The member now goes through `HiddenApiCompat.semManageExternalStorage`, whose default is to
+  do nothing - which is what those handlers were already trying to say.
+- A wrapper that existed and was never called, while the class it wraps was still built by hand: the
+  dialog blur had `HiddenApiCompat.semSetBlurInfo` written for it and `AbsDialogStyleActivity` still did
+  `new-instance Landroid/view/SemBlurInfo$Builder` and its own `View.semSetBlurInfo`. A wrapper with no
+  callers is not a fix; grep for the wrapper's name the same way as for the member it wraps. The wrapper
+  now takes the "set the background colour" flag because one of the two branches deliberately did not set
+  it, and the private method whose signature named `SemBlurInfo` is gone.
+- A wrapper that existed and five call sites that did not use it: `HiddenApiCompat.semIsPopOver` was
+  written for `Configuration.semIsPopOver`, `yl/b:77` used it, and six other sites still called the
+  member directly - the insets path among them. A wrapper is not adopted by existing it; every call site
+  has to be pointed at it, and the counter is what shows which ones were not.
+- A Samsung decoder picked by a format code: `hm/a` chooses
+  `SemBitmapFactory.decodeFileDescriptor` for two image format constants and
+  `BitmapFactory.decodeFileDescriptor` for everything else, so the thumbnail path for those formats threw
+  `NoClassDefFoundError` on AOSP - the most-used code path in the file list. Guarded with a fallback to
+  the AOSP call, which is what the other branch already did.
+- A Samsung class constructed where nothing catches: `BubbleTipHelper.setQuickShareBubbleTip` did
+  `new-instance Lcom/samsung/android/widget/SemTipPopup;` with no try in the file, reached from
+  `LocalFileListPage.prepareMenu`, so the first file-list menu of a fresh install threw
+  `NoClassDefFoundError`. A class the tree does not contain cannot be constructed at all; the only
+  honest fix is to treat its absence as the ordinary case.
 
 - **A check that reports a clean path while the app cannot start.** The floor of 33 came from
   `check_api_level.py --browsing-path`, which reported 0 call sites above 33 - because the recorded path
@@ -448,8 +514,8 @@ have to open the app.
 - `tools/ci/ui-walk.sh` walks the app by a route table (`tools/ci/routes.tsv`): a screenshot per route,
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
-- Counters, ratcheted in `build.sh`: 60 class operands naming a Samsung class AOSP never has, across 14
-  classes, and 49 references to Samsung members on AOSP types. Both measured at the commit this marker
+- Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
+  across 14 classes, and 27 references to Samsung members on AOSP types (22 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.

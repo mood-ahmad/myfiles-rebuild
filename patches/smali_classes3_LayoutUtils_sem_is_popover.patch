@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/utils/LayoutUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/utils/LayoutUtils.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/utils/LayoutUtils.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/utils/LayoutUtils.smali
+@@ -1677,7 +1677,7 @@
+ 
+     move-result-object p0
+ 
+-    invoke-virtual {p0}, Landroid/content/res/Configuration;->semIsPopOver()Z
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semIsPopOver(Landroid/content/res/Configuration;)Z
+ 
+     move-result p0
+ 

@@ -1,0 +1,28 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewListenerHelper.smali b/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewListenerHelper.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewListenerHelper.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewListenerHelper.smali
+@@ -75,7 +75,7 @@
+ 
+     const/4 v0, 0x0
+ 
+-    invoke-virtual {p1, v0}, Landroid/view/View;->semSetHoverPopupType(I)V
++    invoke-static {p1, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetHoverPopupType(Landroid/view/View;I)V
+ 
+     iget-object p0, p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewListenerHelper;->thumbnailView:Lcom/sec/android/app/myfiles/ui/widget/thumbnail/ThumbnailView;
+ 
+@@ -85,13 +85,13 @@
+ 
+     move-result-object p1
+ 
+-    invoke-virtual {p1, v0}, Landroid/widget/ImageView;->semSetHoverPopupType(I)V
++    invoke-static {p1, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetHoverPopupType(Landroid/view/View;I)V
+ 
+     invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/widget/thumbnail/ThumbnailView;->getIconLayout()Landroid/widget/ImageView;
+ 
+     move-result-object p0
+ 
+-    invoke-virtual {p0, v0}, Landroid/widget/ImageView;->semSetHoverPopupType(I)V
++    invoke-static {p0, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetHoverPopupType(Landroid/view/View;I)V
+ 
+     :cond_0
+     return-void

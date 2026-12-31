@@ -35,14 +35,18 @@ KINDS = [
     ("filled-new-array", re.compile(r"^\s*filled-new-array(?:/range)?\s+\{[^}]*\},\s*\[+L([\w/$]+);")),
     ("catch", re.compile(r"^\s*catch\s+L([\w/$]+);")),
     ("invoke", re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->")),
-    ("field", re.compile(r"^\s*[sif]?(?:get|put)-\w+\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->")),
+    # The suffix is optional on purpose: `sget v0, LFoo;->BAR:I` has no hyphen, and it resolves its
+    # owner exactly like `sget-object` does. Requiring the hyphen meant every plain sget/sput/iget/iput
+    # was invisible to this tool - it reported a clean tree while three bare reads of
+    # Build.VERSION.SEM_INT/SEM_PLATFORM_INT/SEM_FIRST_SDK_INT sat in it.
+    ("field", re.compile(r"^\s*[sif]?[gs]et(?:-\w+)?\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->")),
 ]
 CLASS_DEF = re.compile(r"L([^;\s]+);\s*$")
 
 # A Samsung member on a type AOSP does have: UserHandle.SEM_OWNER, View.semSetHoverPopupType. The class
 # resolves, the member does not, and the instruction throws NoSuchFieldError or NoSuchMethodError where it
 # stands - a third category, different from a Samsung class operand and from a platform API above the floor.
-MEMBER = re.compile(r"^\s*[sif]?[gs]et-\w+\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->([\w$<>]+):")
+MEMBER = re.compile(r"^\s*[sif]?[gs]et(?:-\w+)?\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->([\w$<>]+):")
 INVOKE_M = re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->([\w$<>]+)\(")
 SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")
 

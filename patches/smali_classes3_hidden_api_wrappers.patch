@@ -1,15 +1,63 @@
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
-diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-new file mode 100644
-diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-new file mode 100644
-diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-new file mode 100644
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
+@@ -209,7 +209,7 @@
+     return-void
+ 
+     :cond_0
+-    invoke-virtual {p3, p5, p4}, Landroid/app/Dialog;->semSetAnchor(II)V
++    invoke-static {p3, p5, p4}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
+ 
+     invoke-virtual {p2, p4}, Lcom/sec/android/app/myfiles/ui/dialog/anchorview/AnchorViewLocation;->setY(I)V
+ 
+@@ -220,7 +220,7 @@
+ 
+     move-result p0
+ 
+-    invoke-virtual {p3, p5, p0}, Landroid/app/Dialog;->semSetAnchor(II)V
++    invoke-static {p3, p5, p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
+ 
+     return-void
+ .end method
+@@ -294,13 +294,13 @@
+ 
+     move-result p0
+ 
+-    invoke-virtual {p3, p5, p0}, Landroid/app/Dialog;->semSetAnchor(II)V
++    invoke-static {p3, p5, p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
+ 
+     return-void
+ 
+     :cond_1
+     :goto_0
+-    invoke-virtual {p3, p5, p4}, Landroid/app/Dialog;->semSetAnchor(II)V
++    invoke-static {p3, p5, p4}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
+ 
+     invoke-virtual {p2, p4}, Lcom/sec/android/app/myfiles/ui/dialog/anchorview/AnchorViewLocation;->setY(I)V
+ 
+@@ -330,7 +330,7 @@
+ 
+     move-result p1
+ 
+-    invoke-virtual {p4, p0, p1}, Landroid/app/Dialog;->semSetAnchor(II)V
++    invoke-static {p4, p0, p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
+ 
+     return-void
+ 
+@@ -512,7 +512,7 @@
+ 
+     const/4 v0, 0x1
+ 
+-    invoke-virtual {p0, p1, v0}, Landroid/app/Dialog;->semSetAnchor(Landroid/view/View;I)V
++    invoke-static {p0, p1, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;Landroid/view/View;I)V
+ 
+     sget-object p0, Ltq/z;->a:Ltq/z;
+ 
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,1226 @@
+@@ -0,0 +1,1534 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -386,8 +434,10 @@ new file mode 100644
 +# chain is reflective: building the object directly is what throws NoClassDefFoundError on a device
 +# without the class. When it is unavailable the dialog keeps the background colour its window
 +# already has, which is a plain dialog rather than a missing one.
-+.method public static semSetBlurInfo(Landroid/view/View;IIF)V
++.method public static semSetBlurInfo(Landroid/view/View;IIFZ)V
 +    .locals 6
++
++    if-nez p0, :done
 +
 +    :try_start_0
 +    const-string v0, "android.view.SemBlurInfo$Builder"
@@ -420,6 +470,8 @@ new file mode 100644
 +
 +    move-result-object v2
 +
++    if-eqz p4, :no_color
++
 +    const-string v1, "setBackgroundColor"
 +
 +    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -442,6 +494,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 +
++    :no_color
 +    const-string v1, "setColorCurvePreset"
 +
 +    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -528,6 +581,7 @@ new file mode 100644
 +    :try_end_0
 +    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 +
++    :done
 +    return-void
 +
 +    :catch_0
@@ -1236,61 +1290,308 @@ new file mode 100644
 +    return-object v0
 +.end method
 +
-diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
-@@ -209,7 +209,7 @@
-     return-void
- 
-     :cond_0
--    invoke-virtual {p3, p5, p4}, Landroid/app/Dialog;->semSetAnchor(II)V
-+    invoke-static {p3, p5, p4}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
- 
-     invoke-virtual {p2, p4}, Lcom/sec/android/app/myfiles/ui/dialog/anchorview/AnchorViewLocation;->setY(I)V
- 
-@@ -220,7 +220,7 @@
- 
-     move-result p0
- 
--    invoke-virtual {p3, p5, p0}, Landroid/app/Dialog;->semSetAnchor(II)V
-+    invoke-static {p3, p5, p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
- 
-     return-void
- .end method
-@@ -294,13 +294,13 @@
- 
-     move-result p0
- 
--    invoke-virtual {p3, p5, p0}, Landroid/app/Dialog;->semSetAnchor(II)V
-+    invoke-static {p3, p5, p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
- 
-     return-void
- 
-     :cond_1
-     :goto_0
--    invoke-virtual {p3, p5, p4}, Landroid/app/Dialog;->semSetAnchor(II)V
-+    invoke-static {p3, p5, p4}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
- 
-     invoke-virtual {p2, p4}, Lcom/sec/android/app/myfiles/ui/dialog/anchorview/AnchorViewLocation;->setY(I)V
- 
-@@ -330,7 +330,7 @@
- 
-     move-result p1
- 
--    invoke-virtual {p4, p0, p1}, Landroid/app/Dialog;->semSetAnchor(II)V
-+    invoke-static {p4, p0, p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;II)V
- 
-     return-void
- 
-@@ -512,7 +512,7 @@
- 
-     const/4 v0, 0x1
- 
--    invoke-virtual {p0, p1, v0}, Landroid/app/Dialog;->semSetAnchor(Landroid/view/View;I)V
-+    invoke-static {p0, p1, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetAnchor(Landroid/app/Dialog;Landroid/view/View;I)V
- 
-     sget-object p0, Ltq/z;->a:Ltq/z;
- 
++
++# HapticFeedbackConstants.semGetVibrationIndex(int) is Samsung's: it maps one of their internal
++# vibration indices to a HapticFeedbackConstants constant. AOSP has neither the method nor those
++# indices, so the instruction that names it throws NoSuchMethodError at the drag-start haptic in
++# tl/t.c - the first long-press drag in the file list, on a fresh install.
++# The fallback is HapticFeedbackConstants.LONG_PRESS (0), which is the standard constant for the same
++# gesture; performHapticFeedback with a Samsung index would be out of range on AOSP anyway.
++.method public static semGetVibrationIndex(I)I
++    .locals 6
++
++    :try_start_0
++    const-class v0, Landroid/view/HapticFeedbackConstants;
++
++    const-string v1, "semGetVibrationIndex"
++
++    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    filled-new-array {v2}, [Ljava/lang/Class;
++
++    move-result-object v2
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Object;
++
++    const/4 v4, 0x0
++
++    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v5
++
++    aput-object v5, v3, v4
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    check-cast v1, [Ljava/lang/Object;
++
++    invoke-virtual {v0, v1, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    if-nez v0, :absent
++
++    check-cast v0, Ljava/lang/Integer;
++
++    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return v0
++
++    :catch_0
++    move-exception v0
++
++    const-string v0, "semGetVibrationIndex unavailable; using HapticFeedbackConstants.LONG_PRESS"
++
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->fail(Ljava/lang/String;)V
++
++    :absent
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++# Build.VERSION.SEM_INT, SEM_PLATFORM_INT and SEM_FIRST_SDK_INT are Samsung's own version fields and do
++# not exist on AOSP, so a bare `sget` of one throws NoSuchFieldError where it stands. Three call sites
++# read them directly (af/i, ImageUpscaler, RunestoneLiteConditionKt) and one of them dies before it
++# reaches anything else. Reading by name and treating absence as 0 - the oldest version - keeps every
++# comparison on its "this device is too old" side, which is the true answer for a device without the
++# field.
++.method public static semBuildVersionInt(Ljava/lang/String;)I
++    .locals 4
++
++    :try_start_0
++    const-class v0, Landroid/os/Build$VERSION;
++
++    invoke-virtual {v0, p0}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return v0
++
++    :catch_0
++    move-exception v0
++
++    const-string v0, "a Samsung Build.VERSION field is absent; treating the device as the oldest version"
++
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->fail(Ljava/lang/String;)V
++
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++# View.semSetHoverPopupType(int) and ImageView.semSetHoverPopupType(int) are Samsung's: they choose
++# which hover popup an air-view target shows. AOSP has neither, and the member is read on the file
++# list's row bind and on every air-view target, so a direct call throws NoSuchMethodError there.
++# Reflection on the receiver's own class finds the member wherever Samsung declared it, and an absent
++# member means no hover popup - which is what a device without the feature shows anyway.
++.method public static semSetHoverPopupType(Landroid/view/View;I)V
++    .locals 4
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    const-string v1, "semSetHoverPopupType"
++
++    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    filled-new-array {v2}, [Ljava/lang/Class;
++
++    move-result-object v2
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x1
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v3
++
++    aput-object v3, v1, v2
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
++.end method
++
++.method public static semGetApplicationIconForIconTray(Landroid/content/pm/PackageManager;Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;
++    .locals 6
++
++    const/4 v0, 0x0
++
++    if-nez p0, :nullret
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "semGetApplicationIconForIconTray"
++
++    const/4 v3, 0x2
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    const-class v5, Landroid/content/pm/ApplicationInfo;
++
++    aput-object v5, v3, v4
++
++    const/4 v4, 0x1
++
++    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v5, v3, v4
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Object;
++
++    const/4 v3, 0x0
++
++    aput-object p1, v2, v3
++
++    const/4 v3, 0x1
++
++    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v4
++
++    aput-object v4, v2, v3
++
++    invoke-virtual {v1, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    check-cast v0, Landroid/graphics/drawable/Drawable;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    if-eqz v0, :fallback
++
++    return-object v0
++
++    :catch_0
++    const/4 v0, 0x0
++
++    :fallback
++    :try_start_1
++    invoke-virtual {p0, p1}, Landroid/content/pm/PackageManager;->getApplicationIcon(Landroid/content/pm/ApplicationInfo;)Landroid/graphics/drawable/Drawable;
++
++    move-result-object v0
++    :try_end_1
++    .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_1
++
++    return-object v0
++
++    :catch_1
++    const/4 v0, 0x0
++
++    :nullret
++    return-object v0
++.end method
++
++.method public static semManageExternalStorage(Landroid/os/storage/StorageManager;Ljava/lang/String;I)V
++    .locals 5
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    const-string v1, "semManageExternalStorage"
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Class;
++
++    const/4 v3, 0x0
++
++    sget-object v4, Ljava/lang/String;->TYPE:Ljava/lang/Class;
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x1
++
++    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v4, v2, v3
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x2
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    aput-object p1, v1, v2
++
++    const/4 v2, 0x1
++
++    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v3
++
++    aput-object v3, v1, v2
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
++.end method
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali

@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/utils/ScreenUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/utils/ScreenUtils.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/utils/ScreenUtils.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/utils/ScreenUtils.smali
+@@ -89,7 +89,7 @@
+     .locals 1
+ 
+     :try_start_0
+-    invoke-virtual {p1}, Landroid/content/res/Configuration;->semIsPopOver()Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semIsPopOver(Landroid/content/res/Configuration;)Z
+ 
+     move-result p0
+     :try_end_0

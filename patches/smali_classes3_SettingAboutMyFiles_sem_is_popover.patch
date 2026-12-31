@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingAboutMyFiles.smali b/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingAboutMyFiles.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingAboutMyFiles.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingAboutMyFiles.smali
+@@ -314,7 +314,7 @@
+ 
+     move-result-object v4
+ 
+-    invoke-virtual {v4}, Landroid/content/res/Configuration;->semIsPopOver()Z
++    invoke-static {v4}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semIsPopOver(Landroid/content/res/Configuration;)Z
+ 
+     move-result v4
+ 

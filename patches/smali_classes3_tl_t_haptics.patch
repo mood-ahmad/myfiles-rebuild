@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/tl/t.smali b/smali_classes3/tl/t.smali
+--- a/smali_classes3/tl/t.smali
++++ b/smali_classes3/tl/t.smali
+@@ -199,7 +199,7 @@
+ 
+     const/16 v0, 0x6c
+ 
+-    invoke-static {v0}, Landroid/view/HapticFeedbackConstants;->semGetVibrationIndex(I)I
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetVibrationIndex(I)I
+ 
+     move-result v0
+ 

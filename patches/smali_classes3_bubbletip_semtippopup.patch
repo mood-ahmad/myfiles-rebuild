@@ -1,0 +1,34 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/BubbleTipHelper.smali b/smali_classes3/com/sec/android/app/myfiles/ui/menu/BubbleTipHelper.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/menu/BubbleTipHelper.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/menu/BubbleTipHelper.smali
+@@ -182,6 +182,7 @@
+ 
+     aput v7, v5, v0
+ 
++    :try_start_tip
+     new-instance p3, Lcom/samsung/android/widget/SemTipPopup;
+ 
+     invoke-direct {p3, p2}, Lcom/samsung/android/widget/SemTipPopup;-><init>(Landroid/view/View;)V
+@@ -212,6 +213,12 @@
+ 
+     :cond_2
+     invoke-virtual {p3, v4}, Lcom/samsung/android/widget/SemTipPopup;->show(I)V
++    :try_end_tip
++    .catch Ljava/lang/NoClassDefFoundError; {:try_start_tip .. :try_end_tip} :catch_tip
++    .catch Ljava/lang/NoSuchMethodError; {:try_start_tip .. :try_end_tip} :catch_tip
++    .catch Ljava/lang/NoSuchFieldError; {:try_start_tip .. :try_end_tip} :catch_tip
++
++    :tip_skipped
+ 
+     invoke-static {p1}, Landroidx/preference/h0;->b(Landroid/content/Context;)Ljava/lang/String;
+ 
+@@ -235,4 +242,9 @@
+ 
+     :cond_3
+     return-void
++
++    :catch_tip
++    move-exception p3
++
++    goto :tip_skipped
+ .end method
