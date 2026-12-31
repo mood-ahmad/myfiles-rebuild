@@ -57,7 +57,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,2048 @@
+@@ -0,0 +1,2110 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -2103,6 +2103,68 @@ new file mode 100644
 +    invoke-static {p0, p1, p2, p3}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
 +
 +    move-result v0
++
++    return v0
++.end method
++
++# View.semUpdateClipData hands the platform a new ClipData mid-drag. AOSP has no equivalent, and the one
++# caller discards the result: on a device without the member the drag simply keeps the ClipData it
++# started with, which is what the AOSP drag path does anyway.
++.method public static semUpdateClipData(Landroid/view/View;Landroid/content/ClipData;)Z
++    .locals 5
++
++    const/4 v0, 0x0
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "semUpdateClipData"
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    const-class p1, Landroid/content/ClipData;
++
++    aput-object p1, v3, v4
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Object;
++
++    const/4 v4, 0x0
++
++    aput-object p1, v3, v4
++
++    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Boolean;
++
++    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    const/4 v0, 0x0
 +
 +    return v0
 +.end method

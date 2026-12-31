@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali b/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali
+@@ -515,7 +515,7 @@
+ 
+     if-eqz p1, :cond_0
+ 
+-    invoke-virtual {p0, p1}, Landroid/view/View;->semUpdateClipData(Landroid/content/ClipData;)Z
++    invoke-static {p0, p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semUpdateClipData(Landroid/view/View;Landroid/content/ClipData;)Z
+ 
+     :cond_0
+     return-void
