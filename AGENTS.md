@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: db345cfaee248f1f634f7e886275f7ad15199b3b -->
+<!-- state_commit: 6861128cc9e8e1cb4597d4b83edef9e2ab90f126 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -99,6 +99,16 @@ Proven, with the run that proves it:
   which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
   put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
   stated position`. A run that shows the long press surviving is next.
+- **The Copy picker no longer dies on launch at the floor.** Run `52931528591` reached
+  `fileops/copy crash - the process died when Copy was tapped`, and the stack was
+  `NoSuchMethodError: No virtual method overrideActivityTransition(III)V` in
+  `AbsDialogStyleActivity.onCreate`, reached from `CopyMovePathPickerActivity`. The call is API 34 and
+  `patches/smali_classes3_activity_transitions.patch` added it with no floor check, in both
+  `AbsDialogStyleActivity` and `MainActivity`; the walk never noticed because no route opens a
+  dialog-style activity. Both sites are guarded now (`SDK_INT >= 34`), the patch is regenerated from
+  pristine for both files and applies at zero offset, and the two call sites stay in
+  `tools/api-floor-baseline.tsv` because the gate counts call sites. The Copy and Move pickers are that
+  class, so this is the wall in front of both operations.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads
