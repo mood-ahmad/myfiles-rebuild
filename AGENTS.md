@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 41d747f15561aff4c4278af710fafc3d1d99e4c7 -->
+<!-- state_commit: 59efa38a3860a478aa10eae75007444524bf748e -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -170,7 +170,7 @@ nothing is the failure this project keeps paying for.
 
 The order inside `build.sh` matters and is not the order you would guess: the binary manifest and
 `resources.arsc` are patched in place on the base APK's own files before anything is decoded, then the APK
-is decoded to `build/tree`, then `patches/apply.sh` applies all 68 patches (each dry-run first, at zero
+is decoded to `build/tree`, then `patches/apply.sh` applies all 69 patches (each dry-run first, at zero
 offset, no fuzz), then the smali is compiled to dex, the zip is repacked, aligned and signed, and finally
 `tools/check-release.py` compares the artifact with the commit it names, the certificate with the project
 fingerprint and the tree's cleanliness.
@@ -260,7 +260,8 @@ or, with no SDK installed, from the platform zip:
     tools/check_vendor_classes.py --tree build/tree --top 20
     tools/check_resource_ids.py --apk build/filemanager.apk --tree build/tree --aapt2 <bt>/aapt2
 
-Ceilings live in `tools/ratchets.env` (`VENDOR_MAX`, `VENDOR_MEMBER_MAX`). They are ceilings, not targets:
+Ceilings live in `tools/ratchets.env` (`VENDOR_MAX` 68 sites / 15 classes, `VENDOR_MEMBER_MAX` 13 sites,
+both re-measured after the second port/aosp merge and both only going down from there). They are ceilings, not targets:
 they come down by hand as work lands, and a rise fails the build.
 
 ### Other documents, and what each is for
@@ -383,7 +384,7 @@ find out.
 
 ## How patches are authored and verified
 
-Patches are unified diffs against `tree/`, applied with `patch -p1 -F0`. There are 68, listed in
+Patches are unified diffs against `tree/`, applied with `patch -p1 -F0`. There are 69, listed in
 `patches/ORDER`.
 
 - **Author them with `tools/mkpatch.sh <pristine-tree> <edited-tree> <rel-paths...>`.** It writes the real
