@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 723b4161886fdb0ff69a74d89f88e23d8059b509 -->
+<!-- state_commit: 8861b40ea6ef380b47674a6b872d47d65c25b6b8 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -186,6 +186,20 @@ Consequences, and they matter:
 - `settings/notifications` is still `missing` after three real swipes, so that one is a measured absence
   now rather than an untested guess.
 - The four `unreachable-parent` rows above are new and are the restore path's problem, not the app's.
+
+### The fix both halves of a duplicate pair removed
+
+`setShortCriticalText` is Samsung's, not AOSP's, and it is called from `OperationService.onStartCommand`:
+unguarded, it throws `NoSuchMethodError` inside the service, the service dies, the operation never runs. It
+was fixed twice during the merge - once through `HiddenApiCompat.semSetShortCriticalText`, once with a
+`try/catch NoSuchMethodError` around the direct call - and both halves were then removed, each by a
+different hand cleaning up the duplicate. The tree kept the unguarded call and the file operations went red
+again with `My Files keeps stopping` on copy and move (run `53015013159`).
+
+The `HiddenApiCompat` route is the one restored: it was the one proven green before the merge, it keeps the
+call on a Samsung device, and it fails silently where the method is absent. The lesson is not "pick either
+half": **when a duplicate pair is resolved, check afterwards that the fix still exists in the tree** - the
+patch set applying cleanly says nothing about whether the thing it fixed is still fixed.
 
 ### Two mechanisms for one edit
 
