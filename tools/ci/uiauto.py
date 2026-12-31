@@ -114,6 +114,22 @@ def main(argv):
         print("%d %d" % best)
         return 0
 
+    if command == "find-id":
+        # find-id <dump> <resource-id suffix>: the button a dialog names, matched by id rather than by
+        # text. Text matching on a dialog is a trap: "Compress" also matches the title "Compress folder",
+        # and tapping the title does nothing at all while looking exactly like a tap that worked.
+        if len(argv) < 4:
+            print("find-id needs a resource id suffix", file=sys.stderr)
+            return 2
+        suffix = argv[-1]
+        for node in nodes(root):
+            if (node.get("resource-id") or "").endswith(suffix):
+                centre = bounds_centre(node)
+                if centre:
+                    print("%d %d" % centre)
+                    return 0
+        return 1
+
     if command == "find":
         if len(argv) < 4:
             print("find needs a value", file=sys.stderr)
