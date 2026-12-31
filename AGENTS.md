@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 49a02dd2d282f097a2f37c650c57f876b7a2f83b -->
+<!-- state_commit: 5da51610cc07e2690aa723766220b7b94b4e087d -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -107,6 +107,9 @@ are authoritative.
 
 **State marker repaired after CI caught it:** the Settings patch was committed after the update-channel edits, and the previous marker still pointed to the older tree. This commit resets it to the immediate parent so the build's freshness gate can validate the current documented state.
 
+
+
+**Patch-format correction:** CI caught a stale unified-diff hunk count after the Storage intent was changed to target MainActivity. The hunk now declares the actual 60 added lines, and the navigation regression test also validates every hunk's declared old/new line counts.
 
 **Storage route correction after the first Settings smoke:** run `53024892622` confirmed the Settings crash was gone, but `settings/storage` was a false positive: its screenshot was the home screen, not Manage Storage. The first row intent launched a fresh `ManageStorageActivity`, while the app's launch manager routes `MYFILES_MANAGE_STORAGE` through `MainActivity.onNewIntent`. The row now targets the existing MainActivity with that exact action and `FLAG_ACTIVITY_SINGLE_TOP`, so the internal action handler routes to the storage page. The route expectation requires the unique `Large files` text, so a fallback to home cannot count as success.
 

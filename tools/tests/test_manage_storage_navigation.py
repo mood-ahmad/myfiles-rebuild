@@ -1,4 +1,5 @@
 import os
+import re
 import unittest
 
 
@@ -22,6 +23,20 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertIn("const/high16 v3, 0x20000000", patch_source)
         self.assertIn('const-string v0, "' + action + '"', handler_source)
         self.assertIn('const-string v2, "' + action + '"', launcher_source)
+
+    def test_patch_hunk_counts_match_actual_lines(self):
+        patch = os.path.join(ROOT, "patches", "smali_classes3_SettingHome_storage_row.patch")
+        with open(patch, encoding="utf-8") as fh:
+            lines = fh.read().splitlines()
+        starts = [i for i, line in enumerate(lines) if line.startswith("@@ ")]
+        for index, start in enumerate(starts):
+            match = re.match(r"^@@ -(\\d+),(\\d+) \\+(\\d+),(\\d+) @@", lines[start])
+            self.assertIsNotNone(match)
+            segment = lines[start + 1 : starts[index + 1] if index + 1 < len(starts) else len(lines)]
+            old_count = sum(line.startswith((" ", "-")) for line in segment)
+            new_count = sum(line.startswith((" ", "+")) for line in segment)
+            self.assertEqual(old_count, int(match.group(2)))
+            self.assertEqual(new_count, int(match.group(4)))
 
     def test_storage_route_requires_manage_storage_content_not_home_text(self):
         routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
