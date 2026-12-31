@@ -688,6 +688,22 @@ if ! "$PYTHON" "$ROOT/tools/check_classvalue_probe.py" --tree "$TREE" > "$CV_REP
 fi
 grep -E "^OK:" "$CV_REPORT" || true
 
+# 11. reachability: a site above the floor in code no app component can reach is a different thing from
+#     one on the launch path, and reporting both the same way hides the second behind the first. This walks
+#     from every component the manifest declares and says which above-floor sites sit in classes nothing
+#     reaches. Informational on purpose - it is the ownership check that fails a build - but the number
+#     belongs in every build log, because "unattributed" is not the same as "unreachable".
+if [ -n "$API_XML" ]; then
+  REACH_REPORT=$WORK/verify-reachability.txt
+  if "$PYTHON" "$ROOT/tools/check_api_reachability.py" --tree "$TREE" --xml "$API_XML" \
+         --floor "${API_FLOOR:-33}" > "$REACH_REPORT" 2>&1; then
+    grep -E "^(roots|sites)" "$REACH_REPORT" | sed 's/^/   /' || true
+  else
+    grep -vE "^OK:" "$REACH_REPORT" | sed 's/^/   /' || true
+    echo "the reachability walk did not complete" >> "$PROBLEMS"
+  fi
+fi
+
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.
 if [ -s "$PROBLEMS" ]; then
