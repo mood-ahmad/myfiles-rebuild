@@ -14,7 +14,10 @@ ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 mkdir -p compress-failure
 
 echo "== install =="
-if ! adb install -r "$APK" > install.log 2>&1; then
+# --no-incremental on purpose: an incremental install streams the APK through incfs and the device can
+# run code from that stream, which is one way a run ends up executing something other than the file it
+# built. The hash check below cannot see that, because the APK on disk is the right one either way.
+if ! adb install -r --no-incremental "$APK" > install.log 2>&1; then
   tail -5 install.log
   echo "::error::install failed"
   exit 1
