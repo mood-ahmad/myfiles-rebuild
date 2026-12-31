@@ -199,8 +199,20 @@ centre=$(find_bottom "Copy") || centre=$(find_bottom "Paste") || centre=$(find_b
   || { record "fileops/copy" "missing" "the destination picker offers no confirm button: $(seen)"; exit 0; }
 tap ${centre% *} ${centre#* }
 sleep 3
-dump || { record "fileops/copy" "dump-failed" "could not read the list after copying"; exit 0; }
 ! alive && { capture_crash; record "fileops/copy" "crash" "the process died while copying"; exit 0; }
+# The picker is its own activity. Confirming it can leave the task on whatever it returns to - run
+# 52933520907 found the launcher - so the list is re-entered deliberately instead of judged from
+# whatever happens to be in front.
+adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+sleep 1
+adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
+sleep 4
+dump || { record "fileops/copy" "dump-failed" "could not read the home screen after copying"; exit 0; }
+centre=$(find_text "Downloads") || centre=$(find_text "Download") \
+  || { record "fileops/copy" "missing" "no Downloads entry after the copy: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/copy" "dump-failed" "could not read Download after copying"; exit 0; }
 after=$(rows_of "$NAME")
 if [ "$after" -gt "$before" ]; then
   record "fileops/copy" "ok" "$NAME now appears $after time(s), was $before"
