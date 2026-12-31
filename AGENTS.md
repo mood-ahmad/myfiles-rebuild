@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 8cdc1cf1 -->
+<!-- state_commit: 16cc305e1b1164eeb72717d0df42e9cd2c762eb8 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -51,22 +51,21 @@ answer with a command, never by trusting this paragraph:
 
 **Guard checker scope corrected:** `tools/check_guards.py` now scopes SDK reads and branch labels to the method containing the call, normalizes reversed comparison operands, and reports equality comparisons as UNKNOWN instead of treating them as valid lower-bound guards. Regression coverage lives in `tools/tests/test_check_guards.py` and runs with `python3 -m unittest discover -s tools/tests -p 'test_*.py'`; a push/PR workflow now runs that suite automatically.
 
+**Vendor checker regression test repaired:** the implementation lives in `tools/guards/check_vendor_classes.py`; the old `tools/check_vendor_classes.py` path is a CLI shim and must not be imported as a module. The test imports the implementation directly and uses valid parameter-register fixtures.
+
 **TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
-**PR #2 is not safe to merge yet (measured at `b1ac847`):** the port branch is 73 commits ahead and 147 behind
-`main`, and the PR is not mergeable. Its `Api34.deriveDimension` fallback calls `applyDimension`, the inverse
-conversion; its `check_api_ownership.py` accepts a constant plus a branch target after the call without proving
-that the comparison is against `SDK_INT` or has the correct polarity, and it scans method calls only (not
-fields or type declarations). Its `tools/pipeline/verify.sh` also drops the API-floor fail/baseline gate and
-the manifest-reference/content-authority checks. Do not import these pieces as-is.
+**Port branch integration status:** the 73-commit `port/aosp` work was integrated into `main` by merge
+commit `8cdc1cf1`, followed by a merge-back commit `b1a935bb` that carried the vendor-ratchet fix into
+the branch before the final merge commit `16cc305e`. GitHub PR #2 itself remains open and unmerged; do not
+treat its UI state as the source of truth for what is already in `main`. The current tree and commit graph
+are authoritative.
 
-**The update-channel feature in PR #2 is unverified and currently unreachable:** its URL names the
-`update-channel` branch, which does not exist, and the `releases/latest/download/myfiles.apk` endpoint has
-no latest release. The emulator scenario substitutes a local `file://` fixture, so it does not test the
-production HTTPS path. Its workflow also has no failing step when signing secrets are absent, so it can
-finish without building or testing an APK.
+**Update-channel status remains unverified:** the earlier audit found a missing branch URL, no latest release,
+and a local `file://` emulator fixture rather than a production HTTPS test. Recheck the actual endpoint,
+release and workflow before calling this feature operational.
 Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
-it is **`71b2b4c`**.
+it is **`16cc305e`**.
 
 **Green at both levels, with every operation proven on the device.** Runs `52988736373` (33) and
 `52988739462` (34) at `b2db70b4` both conclude **success**: 17 routes `ok`, 4 `missing`, 0 crash, and all
@@ -599,6 +598,7 @@ diffs against it.
 - A measurement taken against a stale copy, then reported as a property of HEAD.
 - A number that was true at one commit and quoted after it stopped being true.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
+- A regression test imported a legacy command-line shim as a Python module, causing argparse to exit during test discovery. Import the implementation module under `tools/guards/` instead.
 - A guard whose pattern could not read the line it was guarding: the field regex required a hyphenated
   opcode, so plain `sget`/`sput`/`iget`/`iput` never matched, and three bare `Build.VERSION.SEM_*` reads
   sat in the tree while the counter said clean. Proved by deleting one and watching the count stay put.

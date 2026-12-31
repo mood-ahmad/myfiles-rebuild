@@ -5,7 +5,8 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TOOLS_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(TOOLS_DIR, "guards"))
 import check_vendor_classes
 
 
@@ -31,22 +32,22 @@ class VendorParameterRegisterTests(unittest.TestCase):
         result, out, err = self.run_checker(""".class public LExample;
 .super Ljava/lang/Object;
 
-.method public readFlag()V
+.method public readFlag(Ljava/lang/Object;)V
     .locals 0
-    sget-boolean p0, Lcom/samsung/android/knox/EnterpriseDeviceManager;->SEM_FLAG:Z
+    sget-boolean p0, Landroid/view/View;->SEM_FLAG:Z
     return-void
 .end method
 """)
         self.assertEqual(result, 1)
         self.assertIn("field-member", out)
-        self.assertIn("field", out)
+        self.assertIn("field-member", out)
         self.assertIn("REFUSE:", err)
 
     def test_parameter_register_new_instance_counts_as_vendor_operand(self):
         result, out, err = self.run_checker(""".class public LExample;
 .super Ljava/lang/Object;
 
-.method public create()V
+.method public create(Ljava/lang/Object;)V
     .locals 0
     new-instance p0, Lcom/samsung/android/knox/EnterpriseDeviceManager;
     return-void
