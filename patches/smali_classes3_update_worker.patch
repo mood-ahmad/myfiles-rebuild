@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.smali
-@@ -0,0 +1,282 @@
+@@ -0,0 +1,304 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/menu/UpdateWorker;
 +.super Ljava/lang/Object;
 +.source "UpdateWorker.java"
@@ -224,6 +224,28 @@ new file mode 100644
 +    move-result-object v3
 +
 +    iget v3, v3, Landroid/content/pm/ApplicationInfo;->icon:I
++
++    # This APK carries no application icon at all (aapt2 badging shows icon=''), so the app's own icon id is
++    # zero and setSmallIcon(0) makes notify() reject the whole notification. Ask the framework for one of its
++    # own by name rather than hardcoding a resource id: a wrong literal would be a silent no-notification too.
++    if-eqz v3, :have_icon
++
++    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v3
++
++    const-string v4, "stat_sys_download"
++
++    const-string v5, "drawable"
++
++    const-string v6, "android"
++
++    invoke-virtual {v3, v4, v5, v6}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v3
++
++    :have_icon
++    if-eqz v3, :done
 +
 +    invoke-virtual {v2, v3}, Landroid/app/Notification$Builder;->setSmallIcon(I)Landroid/app/Notification$Builder;
 +
