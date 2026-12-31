@@ -32,11 +32,12 @@ import argparse
 import collections
 import importlib.util
 import os
-import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOLS = os.path.dirname(HERE)
+sys.path.insert(0, TOOLS)
+import check_guards
 
 APP_PACKAGE = "com/sec/android/app/myfiles/"
 
@@ -67,65 +68,28 @@ LIBRARIES = [
 
 
 def load_api_level_module():
-    path = os.path.join(HERE, "check_api_level.py")
+    # Use the full scanner shared with the API-floor and guard-polarity gates. The older
+    # tools/guards/check_api_level.py is method-only and cannot see fields.
+    path = os.path.join(TOOLS, "check_api_level.py")
     spec = importlib.util.spec_from_file_location("check_api_level", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-SDK_CONST = re.compile(r"^\s*const(?:/16|/4)?\s+(v\d+),\s*(0x22|34)\s*$")
-SDK_READ = "Landroid/os/Build$VERSION;->SDK_INT:I"
-BRANCH = re.compile(r"^\s*if-(ge|gt|le|lt)\s+(v\d+),\s*(v\d+),\s*:(\w+)\s*$")
+def guarded_site(tree, rel, lineno, required_api, kind="member"):
+    """Only accept a guard proven by the shared SDK_INT polarity checker.
 
-
-def guarded_site(tree, rel, lineno, floor):
-    """Is the call at this line protected by an SDK_INT comparison inside its own method?
-
-    The guard this project writes looks like:
-
-        sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-        const/16 v1, 0x22
-        if-ge v0, v1, :old
-        <call>
-        :old
-
-    so: a constant at the floor, a comparison against it, and a label that lands after the call. Anything
-    else - a guard in a caller, a try/catch, a feature flag - is not visible here, which is why an
-    unguarded verdict means "no guard in this method", not "reachable unguarded".
+    The old heuristic merely looked for a constant register and a branch target after
+    the site. It never proved that the other operand came from SDK_INT, that the branch
+    had the right polarity, or that the constant matched the API level being called.
+    Type declarations cannot be protected at a call site and are always unguarded here.
     """
-    try:
-        lines = open(os.path.join(tree, rel), encoding="utf-8", errors="ignore").read().split("\n")
-    except OSError:
+    if kind == "type":
         return False
-    start = 0
-    for i in range(min(lineno - 1, len(lines) - 1), -1, -1):
-        if lines[i].startswith(".method"):
-            start = i
-            break
-    end = len(lines)
-    for i in range(lineno - 1, len(lines)):
-        if lines[i].startswith(".end method"):
-            end = i
-            break
-    body = lines[start:end]
-    call = lineno - 1 - start
-    consts = set()
-    for i, line in enumerate(body[:call]):
-        m = SDK_CONST.match(line)
-        if m and int(m.group(2), 0) >= floor:
-            consts.add(m.group(1))
-    if not consts:
-        return False
-    for i, line in enumerate(body[:call]):
-        m = BRANCH.match(line)
-        if not m or m.group(3) not in consts:
-            continue
-        label = ":" + m.group(4)
-        for j in range(call + 1, len(body)):
-            if body[j].strip().startswith(label):
-                return True
-    return False
+    path = os.path.join(tree, rel)
+    verdict, _detail = check_guards.judge(tree, path, lineno, required_api)
+    return verdict == "OK"
 
 
 def classify(rel_path):
@@ -175,34 +139,52 @@ def main(argv=None):
         return 2
 
     cal = load_api_level_module()
-    classes, methods = cal.load_api(args.xml)
+    classes, methods, fields = cal.load_api(args.xml)
 
     rows = []
+    # Method and field references both resolve platform members at runtime. Keep them in
+    # the same ownership split, and use the same guard proof for either kind.
     for cls, meth, path, line in cal.scan(args.tree, None):
-        since = methods.get((cls, meth))
-        if since is None:
-            since = classes.get(cls)
+        since = methods.get((cls, meth), classes.get(cls))
         if since is None or since <= args.floor:
             continue
         rel = os.path.relpath(path, args.tree)
         bucket, owner = classify(rel)
-        rows.append((bucket, owner, rel, line, cls, meth, since))
+        rows.append((bucket, owner, rel, line, cls, meth, since, "member"))
+
+    for cls, name, path, line in cal.scan_fields(args.tree, None):
+        since = fields.get((cls, name), classes.get(cls))
+        if since is None or since <= args.floor:
+            continue
+        rel = os.path.relpath(path, args.tree)
+        bucket, owner = classify(rel)
+        rows.append((bucket, owner, rel, line, cls, name + ":", since, "member"))
+
+    # A superclass or interface newer than the floor makes its declaring class fail
+    # during verification/loading; a method-level SDK guard cannot make that declaration safe.
+    for cls, path, line in cal.scan_types(args.tree, None):
+        since = classes.get(cls)
+        if since is None or since <= args.floor:
+            continue
+        rel = os.path.relpath(path, args.tree)
+        bucket, owner = classify(rel)
+        rows.append((bucket, owner, rel, line, cls, "<type-declaration>", since, "type"))
 
     if args.print_baseline:
-        for bucket, _owner, rel, line, cls, meth, _since in rows:
-            if bucket == "app" and not guarded_site(args.tree, rel, line, args.floor):
+        for bucket, _owner, rel, line, cls, meth, since, kind in rows:
+            if bucket == "app" and not guarded_site(args.tree, rel, line, since, kind):
                 print("%s:%d %s->%s" % (rel, line, cls, meth))
         return 0
 
     # A call this project guards itself is not a site that can throw: it is the repair. Count it, but do
     # not call it debt, and say how many were guarded so the number cannot be read as "all clean".
     app_all = [r for r in rows if r[0] == "app"]
-    guarded = [r for r in app_all if guarded_site(args.tree, r[2], r[3], args.floor)]
+    guarded = [r for r in app_all if guarded_site(args.tree, r[2], r[3], r[6], r[7])]
     app = [r for r in app_all if r not in guarded]
     lib = [r for r in rows if r[0] == "library"]
     un = [r for r in rows if r[0] == "unattributed"]
 
-    print("floor %d, %d call site(s) above it in the whole tree" % (args.floor, len(rows)))
+    print("floor %d, %d reference site(s) above it in the whole tree" % (args.floor, len(rows)))
 
     baseline = read_baseline(args.baseline)
     new_app = []
@@ -213,13 +195,13 @@ def main(argv=None):
         else:
             new_app.append((key, r))
 
-    print("APP CODE      %d unguarded site(s), %d distinct API(s)   target 0%s"
+    print("APP CODE      %d unguarded reference site(s), %d distinct API(s)   target 0%s"
           % (len(app), len({(r[4], r[5]) for r in app}),
              "" if not args.baseline else ", %d recorded inherited" % (len(app) - len(new_app))))
     for key, r in sorted(new_app)[:args.top * 2]:
         print("              %-58s %s->%s  (since %d)" % (key.split(" ")[0], r[4], r[5], r[6]))
 
-    print("              %d more app-code site(s) are guarded by an SDK_INT check in their own method"
+    print("              %d more app-code member site(s) are guarded by a proven SDK_INT check; type declarations cannot be guarded"
           % len(guarded))
     by_owner = collections.Counter(r[1] for r in lib)
     print("LIBRARY       %d site(s), %d owner(s)   informational, exempt by the rule in LIBRARIES"

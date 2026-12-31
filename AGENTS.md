@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 16cc305e1b1164eeb72717d0df42e9cd2c762eb8 -->
+<!-- state_commit: bedb99c7ba2ef4f563a73a0989387103b48c7eda -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -52,6 +52,8 @@ answer with a command, never by trusting this paragraph:
 **Guard checker scope corrected:** `tools/check_guards.py` now scopes SDK reads and branch labels to the method containing the call, normalizes reversed comparison operands, and reports equality comparisons as UNKNOWN instead of treating them as valid lower-bound guards. Regression coverage lives in `tools/tests/test_check_guards.py` and runs with `python3 -m unittest discover -s tools/tests -p 'test_*.py'`; a push/PR workflow now runs that suite automatically.
 
 **Vendor checker regression test repaired:** the implementation lives in `tools/guards/check_vendor_classes.py`; the old `tools/check_vendor_classes.py` path is a CLI shim and must not be imported as a module. The test imports the implementation directly and uses valid parameter-register fixtures.
+
+**API ownership gate tightened:** `check_api_ownership.py` now uses the shared API scanner and guard-polarity judge, covers method and field references, and fails on above-floor superclass/interface declarations in app-owned code. A method is counted as guarded only when the condition actually compares `SDK_INT` with the API level required by that member and the branch polarity is safe.
 
 **TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
@@ -599,6 +601,7 @@ diffs against it.
 - A number that was true at one commit and quoted after it stopped being true.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
 - A regression test imported a legacy command-line shim as a Python module, causing argparse to exit during test discovery. Import the implementation module under `tools/guards/` instead.
+- An API-ownership heuristic treated any branch using a constant and a label after a call as a valid guard. It did not prove the other operand was `SDK_INT`, did not check branch direction, used the app floor instead of the member's introduction API, and ignored fields and type declarations. The ownership gate now delegates member proofs to `check_guards.py` and includes field/type references.
 - A guard whose pattern could not read the line it was guarding: the field regex required a hyphenated
   opcode, so plain `sget`/`sput`/`iget`/`iput` never matched, and three bare `Build.VERSION.SEM_*` reads
   sat in the tree while the counter said clean. Proved by deleting one and watching the count stay put.

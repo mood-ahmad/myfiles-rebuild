@@ -1,4 +1,4 @@
-# App-code call sites above the API floor that arrive with the base APK or with a patch and are not
+# App-code method/field/type reference sites above the API floor that arrive with the base APK or with a patch and are not
 # guarded in their own method. The rule: this file may only shrink. A site that is not listed fails the build
 # (tools/guards/check_api_ownership.py), and a line here that no longer matches anything is itself an error,
 # so an entry cannot outlive its fix. Regenerate with --print-baseline at floor 33.
