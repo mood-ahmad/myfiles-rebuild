@@ -33,7 +33,7 @@ declare -A SIG
 dump()  {
   local i
   for i in 1 2; do
-    if adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
+    if timeout 12s adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
       adb pull /sdcard/ui.xml "$OUT/ui.xml" </dev/null >/dev/null 2>&1
       [ -s "$OUT/ui.xml" ] && return 0
     fi
@@ -70,7 +70,7 @@ ensure_app() {
   local i
   for i in 1 2 3 4 5; do
     on_top && return 0
-    adb shell am start -W -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1
+    timeout 30s adb shell am start -W -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1
     sleep 2
   done
   on_top && return 0

@@ -47,7 +47,7 @@ declare -A RESULT   # op -> worked|failed|wall|blocked, so a later operation can
 dump() {
   local i
   for i in 1 2; do
-    if adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
+    if timeout 12s adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
       adb pull /sdcard/ui.xml "$OUT/ui-ops.xml" </dev/null >/dev/null 2>&1
       [ -s "$OUT/ui-ops.xml" ] && return 0
     fi

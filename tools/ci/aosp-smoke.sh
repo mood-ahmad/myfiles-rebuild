@@ -49,7 +49,7 @@ for perm in $(adb shell dumpsys package "$PKG" | sed -n 's/^ *\(android\.permiss
 done
 adb shell appops set "$PKG" MANAGE_EXTERNAL_STORAGE allow 2>/dev/null
 
-adb shell am start -W -n "$ACT" > launch.log 2>&1
+timeout 30s adb shell am start -W -n "$ACT" > launch.log 2>&1
 cat launch.log
 sleep 15
 
@@ -62,7 +62,7 @@ if adb shell dumpsys window 2>/dev/null | grep -q 'mCurrentFocus.*permissioncont
     adb shell pm grant "$PKG" "$perm" 2>/dev/null
   done
   adb shell am force-stop "$PKG"
-  adb shell am start -W -n "$ACT" >> launch.log 2>&1
+  timeout 30s adb shell am start -W -n "$ACT" >> launch.log 2>&1
   sleep 10
 fi
 

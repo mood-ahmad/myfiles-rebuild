@@ -30,7 +30,11 @@ capture() {
   adb shell dumpsys activity processes 2>/dev/null | grep -A3 "$PKG" | head -40 > "$OUT/process.txt" 2>/dev/null || true
 }
 trap capture EXIT
-dump() { adb shell uiautomator dump "/sdcard/ui-$1.xml" </dev/null >/dev/null 2>&1; adb pull "/sdcard/ui-$1.xml" "$OUT/ui-$1.xml" </dev/null >/dev/null 2>&1; }
+dump() {
+  timeout 12s adb shell uiautomator dump "/sdcard/ui-$1.xml" </dev/null >/dev/null 2>&1 || return 1
+  timeout 12s adb pull "/sdcard/ui-$1.xml" "$OUT/ui-$1.xml" </dev/null >/dev/null 2>&1 || return 1
+  [ -s "$OUT/ui-$1.xml" ]
+}
 texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'|' -; }
 tap_text() {
   local step=$1; shift
@@ -46,7 +50,7 @@ tap_text() {
 
 adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
 adb logcat -c </dev/null >/dev/null 2>&1
-adb shell am start -W -n "$ACT" </dev/null >/dev/null 2>&1
+timeout 30s adb shell am start -W -n "$ACT" </dev/null >/dev/null 2>&1
 sleep 6
 
 # The menu is what calls MenuManager.checkAppUpdate, so the check runs when the menu opens.
