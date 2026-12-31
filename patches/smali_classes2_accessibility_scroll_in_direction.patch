@@ -11,7 +11,7 @@ diff --git a/smali_classes2/q1/b.smali b/smali_classes2/q1/b.smali
 +
 +    const/4 v1, 0x0
 +
-+    if-lt v12, v13, :scroll_in_direction_34
++    if-ge v12, v13, :scroll_in_direction_34
 +
 +    goto :scroll_in_direction_done
 +
