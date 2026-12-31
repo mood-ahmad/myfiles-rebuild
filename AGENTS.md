@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 45578b64 -->
+<!-- state_commit: 7a3ddb9faedb185a8484d31eeda1005a99369bec -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -58,6 +58,9 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
   with no uninstall, forever. A device still holding an older build under a different package or key
   needs exactly one uninstall, once, and never again. Today's install failure was a rotation, not a
   build defect: the id and the key had both moved, and the phone refused the result.
+
+
+**Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2026-12-31)
 

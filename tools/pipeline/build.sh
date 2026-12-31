@@ -77,6 +77,7 @@ KEY_PASS=${KEY_PASS:-}
 WORK=${WORK:-$ROOT/build}
 TREE=${TREE:-$WORK/tree}
 OUT=${OUT:-$WORK/filemanager.apk}
+mkdir -p "$WORK"
 # The one copy of the id that the device steps read: a workflow that hardcodes it can drift from the
 # build, and then the APK installs under a name every later step looks for and does not find.
 printf '%s\n' "$NEW_PKG" > "$WORK/package-id.txt"
