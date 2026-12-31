@@ -9,7 +9,7 @@ diff --git a/smali_classes2/p1/i1.smali b/smali_classes2/p1/i1.smali
 +
 +    const/16 v4, 0x22
 +
-+    if-lt v3, v4, :overlays_34
++    if-ge v3, v4, :overlays_34
 +
 +    const/4 v3, 0x0
 +
