@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5fd0f87dd1a64e4a8f8aac901666c7b9555b551b -->
+<!-- state_commit: 8c97475ea3a1423351e10476681ce586588fcddc -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -284,6 +284,19 @@ the one the owner used for `SectionIndexerHandler`: **the earlier entry in ORDER
 The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decode before believing the
 tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
 without anyone editing ORDER.
+
+### The Storage row works on the device
+
+Run `53031725120` (34) at `5fd0f87d` reports `settings/storage` **ok** with the page's own text:
+`Navigate up|Manage storage|Internal storage|Internal storage|Details|27% used|2.2 GB / 8.0 GB|Large files|0 B|
+Duplicate files|0 B|Trash|0 B|No cleanup suggestions`. That is the first of the four missing settings entries
+built and proved on the device - the row sets `com.mhmdahmd.myfiles.extra.SETTINGS_MANAGE_STORAGE`, the
+launcher patch turns it into `rm/h.e0`, and the app opens its own Manage storage page.
+
+The same run went red on the two `@first` routes: both tapped the view-mode control and landed in the
+"Folder view|File view" menu. `is_navigation` now also rejects a node whose own TEXT is chrome ("File view",
+"Folder view") - the control is a TextView with no description, which is why the earlier desc-only rule let
+it through. The two screens' dumps are in tools/tests/test_uiauto_first.py.
 
 ### The invariant is a test now, not a habit
 

@@ -40,7 +40,7 @@ def short_class(name):
 
 
 NAV_DESCS = {"navigate up", "back", "close", "more options", "menu", "search",
-             "go to my files home"}
+             "go to my files home", "file view", "folder view"}
 
 
 def is_navigation(node):
@@ -53,7 +53,11 @@ def is_navigation(node):
     bounds=[0,28][60,88]. A control in the app bar is not a row, whatever contains it.
     """
     desc = (node.get("content-desc") or "").strip().lower()
-    if desc in NAV_DESCS:
+    # The label counts too, not just the description: the view-mode control is a TextView reading
+    # "File view" (or "Folder view" once toggled) with no description of its own. Run 53031725120's
+    # walk tapped it on both @first routes and got "Folder view|File view" - the menu - where the row
+    # was expected. Its text is chrome; a row's text is a file or folder name.
+    if desc in NAV_DESCS or (node.get("text") or "").strip().lower() in NAV_DESCS:
         return True
     # A tab is chrome, not a row: on the Downloads screen the "All" tab sits at [10,96][56,126], inside
     # the same ScrollView as the files, and it is the topmost labelled clickable node in it. Run
