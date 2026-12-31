@@ -6,11 +6,11 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/Set
  
  .method public onCreatePreferences(Landroid/os/Bundle;Ljava/lang/String;)V
 -    .locals 1
-+    .locals 4
++    .locals 5
  
      invoke-super {p0, p1, p2}, Lcom/sec/android/app/myfiles/ui/settings/fragment/SettingPreferenceFragment;->onCreatePreferences(Landroid/os/Bundle;Ljava/lang/String;)V
  
-@@ -4490,6 +4490,116 @@
+@@ -4490,6 +4490,138 @@
  
      invoke-virtual {p0, p1}, Landroidx/preference/c0;->addPreferencesFromResource(I)V
  
@@ -80,11 +80,35 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/Set
 +    # opens the page that does control it: the system's per-app notification settings for this
 +    # package, where the switches really govern this app's channels. It is the smallest honest
 +    # page, and it cannot report a state that is not the system's.
++    #
++    # The title is resolved by name, not by a constant id. Adding a string to the tree does not move
++    # the existing string ids, but the new entry does not keep the id public.xml gave it either: two
++    # builds of the same tree disagreed, and check_resource_ids failed the second one with
++    # "0x7f1308c7 ... not in this table". A name lookup asks the shipped table for whatever id it
++    # assigned, and if the string is not there the row is not added at all rather than added blank.
 +    invoke-virtual {p0}, Landroidx/fragment/app/l0;->getContext()Landroid/content/Context;
 +
 +    move-result-object v2
 +
 +    if-eqz v2, :cond_port_notifications
++
++    invoke-virtual {v2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++
++    move-result-object v3
++
++    const-string v0, "port_notifications_title"
++
++    const-string v1, "string"
++
++    invoke-virtual {v2}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
++
++    move-result-object v4
++
++    invoke-virtual {v3, v0, v1, v4}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
++
++    move-result v4
++
++    if-eqz v4, :cond_port_notifications
 +
 +    new-instance v1, Landroid/content/Intent;
 +
@@ -108,9 +132,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/Set
 +
 +    invoke-virtual {v0, v3}, Landroidx/preference/Preference;->setKey(Ljava/lang/String;)V
 +
-+    const v3, 0x7f1308c7
-+
-+    invoke-virtual {v0, v3}, Landroidx/preference/Preference;->setTitle(I)V
++    invoke-virtual {v0, v4}, Landroidx/preference/Preference;->setTitle(I)V
 +
 +    invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setIntent(Landroid/content/Intent;)V
 +
@@ -127,7 +149,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/Set
      invoke-virtual {p0}, Landroidx/fragment/app/l0;->getContext()Landroid/content/Context;
  
      move-result-object p1
-@@ -4557,7 +4667,7 @@
+@@ -4557,7 +4689,7 @@
  
      move-result-object p2
  
@@ -144,13 +166,4 @@ diff --git a/res/values/strings.xml b/res/values/strings.xml
      <string name="yubikit_prompt_wait">Please wait…</string>
      <string name="zip_estimated_dialog_continue_button">Continue</string>
 +    <string name="port_notifications_title">Notifications</string>
- </resources>
-diff --git a/res/values/public.xml b/res/values/public.xml
---- a/res/values/public.xml
-+++ b/res/values/public.xml
-@@ -10647,4 +10647,5 @@
-     <public type="xml" name="select_language" id="0x7f160012" />
-     <public type="xml" name="settings_home_page" id="0x7f160013" />
-     <public type="xml" name="settings_mobile_data_page" id="0x7f160014" />
-+    <public type="string" name="port_notifications_title" id="0x7f1308c7" />
  </resources>
