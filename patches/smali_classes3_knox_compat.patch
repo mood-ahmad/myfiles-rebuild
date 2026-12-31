@@ -500,3 +500,12 @@ diff --git a/smali_classes3/tl/d0.smali b/smali_classes3/tl/d0.smali
      invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
  
      move-result-object p0
+@@ -750,7 +757,7 @@
+ 
+     move-result-object v4
+ 
+-    invoke-interface {v4}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {v4}, Lcom/sec/android/app/myfiles/ui/compat/StreamCompat;->toList(Ljava/util/stream/Stream;)Ljava/util/List;
+ 
+     move-result-object v6
+     :try_end_0
