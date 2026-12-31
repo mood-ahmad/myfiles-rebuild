@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b54eb666168772ea981ac50c8eae562a16a4c0cc -->
+<!-- state_commit: 656197516e6968beee306025eb1da4d03862d8b7 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -248,7 +248,12 @@ Not proven, and not to be described as proven:
   emulator was started, but an arm64 image on an x86_64 host has no hardware acceleration, so it boots
   under emulation and 600 seconds is not enough. The workflow now gives an arm64 run a 2400-second boot
   timeout and a 90-minute job, so a slow boot can be told apart from a broken one; the real fix is an
-  arm64 runner or a device, and that is a decision about where this runs, not about the app.
+  arm64 runner or a device, and that is a decision about where this runs, not about the app. That
+  experiment has now run: `52949031231` (headSha `a598b4e8`) was given 2400 seconds and still ended
+  `Timeout waiting for emulator to boot` after 41 minutes, with `adb: device 'emulator-5554' not found`
+  on every poll from the first to the last. The arm64 emulator does not come up on an x86_64 runner at
+  all - this is not slowness to wait out - so the arm64 bar cannot be closed on this CI and no amount of
+  timeout will change that.
 - **There is no verified local judge route.** No emulator has ever been booted on this machine (no Android
   SDK, no KVM), so the local commands below are untested here and are marked as such.
 
