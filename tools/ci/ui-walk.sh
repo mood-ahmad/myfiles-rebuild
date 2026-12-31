@@ -98,7 +98,22 @@ is_blank() { $PY tools/ci/uiauto.py blank "$OUT/ui.xml" 2>/dev/null; }
 
 SCROLLS=${WALK_SCROLLS:-3}      # swipes to try before calling a node absent
 
-swipe_up() { adb shell input swipe 540 1500 540 500 300 </dev/null >/dev/null 2>&1; sleep 0.8; }
+# The swipe has to be inside the screen, and the screen is not always 1080x1920: the emulator this
+# runs on reports 320x640, so a hard-coded "540 1500 to 540 500" starts and ends off the display and
+# scrolls nothing. That is why the settings screen looked like it ended where its dump ended - the
+# scroll never happened. Coordinates are computed from `wm size` instead, with the dump as the fallback.
+screen_size() {
+  adb shell wm size </dev/null 2>/dev/null | tr -d '\r' | sed -n 's/.*: *\([0-9][0-9]*\)x\([0-9][0-9]*\).*/\1 \2/p' | head -1
+}
+swipe_up() {
+  local size w h cx top bottom
+  size=$(screen_size)
+  w=${size% *}; h=${size#* }
+  case "$w$h" in ''|*[!0-9]*) w=320; h=640 ;; esac
+  cx=$((w / 2)); top=$((h * 4 / 5)); bottom=$((h / 4))
+  adb shell input swipe "$cx" "$top" "$cx" "$bottom" 300 </dev/null >/dev/null 2>&1
+  sleep 0.8
+}
 
 # find_scrolled <text>: the coordinates of a node, scrolling up to $SCROLLS times to find it.
 # Sets SCROLLED to the number of swipes it took, so a `missing` line can say how hard it looked.
@@ -225,9 +240,9 @@ while IFS=$'\t' read -r route parent selector <&3; do
   # screen's report ends at the last switch it shows and cannot say whether "About My Files" is below
   # it or absent from the build. Two swipes up the content column, then the usual dump.
   if [ "$selector" = "@scroll" ]; then
-    adb shell input swipe 540 1500 540 500 300 </dev/null >/dev/null 2>&1
+    swipe_up
     sleep 1
-    adb shell input swipe 540 1500 540 500 300 </dev/null >/dev/null 2>&1
+    swipe_up
     sleep 1
     dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice after scrolling"; continue; }
     shot "$route"

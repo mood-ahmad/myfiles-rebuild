@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: fb8b66a1176cba8a33db2d1129a3becc32621d7c -->
+<!-- state_commit: d3783920b966887af95d589f85b6e7d5fc42d616 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -128,6 +128,14 @@ Proven, with the run that proves it:
   which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
   put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
   stated position`. A run that shows the long press surviving is next.
+- **Every swipe in the harness was off the screen, and that invalidates two earlier findings.** The
+  emulator reports `320x640` - the dump's own bounds end at `[320,640]` - and both scripts scrolled with
+  hard-coded coordinates like `540 1600 to 540 800`, which start and end outside that display. Nothing
+  scrolled, ever. So (1) the five file-operation failures on `ops-folder` are rows below the first
+  screenful that no scroll could reach, and (2) the earlier conclusion that the settings screen "has
+  nothing below the fold" rested on two swipes that never happened - that finding is withdrawn, not
+  corrected. Both scripts now compute the swipe from `adb shell wm size`, with the dump's bounds as the
+  fallback, and a long press on empty space uses the same computed centre.
 - **The listing was not missing the folder; the dump was cut off above it.** Run `52956104450` made
   `ops-folder`, and its create dump carries the row (`ops-folder | Dec 31 11:35 AM | 0 items`, 27 texts).
   Every later step's dump is 22 texts and ends at `Movies ... Internal storage` - the folder list

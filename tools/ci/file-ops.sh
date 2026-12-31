@@ -101,6 +101,31 @@ find_bottom() {
   $PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$1" --last 2>/dev/null
 }
 tap_node() { local c=$1; [ -n "$c" ] || return 1; tap ${c% *} ${c#* }; sleep 1.5; }
+# swipe_up: scroll the list, computed from the device's own screen size. This emulator reports
+# 320x640, so the hard-coded "540 1600 to 540 800" started and ended off the display and scrolled
+# nothing - which is why every row below the first screenful read as absent.
+screen_size() {
+  adb shell wm size </dev/null 2>/dev/null | tr -d '\r' | sed -n 's/.*: *\([0-9][0-9]*\)x\([0-9][0-9]*\).*/\1 \2/p' | head -1
+}
+swipe_up() {
+  local size w h cx top bottom
+  size=$(screen_size)
+  w=${size% *}; h=${size#* }
+  case "$w$h" in ''|*[!0-9]*) w=320; h=640 ;; esac
+  cx=$((w / 2)); top=$((h * 4 / 5)); bottom=$((h / 4))
+  adb shell input swipe "$cx" "$top" "$cx" "$bottom" 300 </dev/null >/dev/null 2>&1
+  sleep 1
+}
+# press_center: a long press in the middle of the list, for the empty-space menu. The fixed
+# "540 900" was off a 320x640 screen like the swipes were.
+press_center() {
+  local size w h
+  size=$(screen_size)
+  w=${size% *}; h=${size#* }
+  case "$w$h" in ''|*[!0-9]*) w=320; h=640 ;; esac
+  adb shell input swipe $((w / 2)) $((h / 2)) $((w / 2)) $((h / 2)) 800 </dev/null >/dev/null 2>&1
+  sleep 2
+}
 long_press_node() { local c=$1; [ -n "$c" ] || return 1; adb shell input swipe ${c% *} ${c#* } ${c% *} ${c#* } 800 </dev/null >/dev/null 2>&1; sleep 2; }
 tap_any() {  # first label that exists on the current screen
   local t c
@@ -144,7 +169,7 @@ find_scroll() {  # find_scroll <label> [max swipes]: look, then scroll until the
   while :; do
     c=$(find_text "$want") && { printf '%s\n' "$c"; return 0; }
     [ "$i" -ge "$max" ] && return 1
-    adb shell input swipe 540 1600 540 800 300 </dev/null >/dev/null 2>&1
+    swipe_up
     sleep 1
     dump || return 1
     i=$((i + 1))
@@ -169,7 +194,7 @@ pick_destination() {  # pick_destination <folder>: get the copy/move picker onto
     c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
   fi
   while [ "$swipes" -lt 3 ]; do
-    adb shell input swipe 540 1600 540 700 300 </dev/null >/dev/null 2>&1
+    swipe_up
     sleep 1; dump || true
     swipes=$((swipes + 1))
     c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
@@ -193,7 +218,7 @@ op_create_folder() {
     }
   fi
   if [ -z "${c:-}" ]; then
-    adb shell input swipe 540 900 540 900 800 </dev/null >/dev/null 2>&1
+    press_center
     sleep 2; dump || true
     tap_any "Create folder" "New folder" || { record create-folder "wall" "no create-folder entry in the overflow or on a long press; screen: $(seen)" "no directory check made"; return; }
   fi
