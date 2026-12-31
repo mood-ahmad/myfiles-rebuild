@@ -8,8 +8,13 @@
 # (`adb shell ls`). A screen that reports "Moved" while the file sat still is the class of claim this
 # project has been burned by, so the device check is the verdict and the screen text is the evidence.
 #
+# Every operation runs inside Internal storage (the real folder browser), not in a category page like
+# Downloads. Run 52949237609 showed why: the category page's overflow offers Select | View | Trash |
+# Settings and no Create folder at all, because a category is a saved query and not a folder. The app can
+# create folders; it just cannot do it there.
+#
 # Operations, in order, each on files this script owns:
-#   create-folder   make a folder in Download, check the directory exists
+#   create-folder   make a folder in Internal storage, check the directory exists
 #   rename          rename it, check the new path exists and the old one does not
 #   copy            copy the probe file into the folder, check it exists in both places
 #   move            move the probe file into the folder, check it left the source
@@ -17,16 +22,17 @@
 #   open-image      open the probe png, check the viewer shows something and did not crash
 #   delete          delete the folder, check it is gone from the filesystem
 #
-# Output under $OPS_OUT (default "walk"): fileops.txt, one line per operation with both evidences, and
-# the ui.xml each step read. Exit status: 0 when every operation worked, 1 when one did not, 2 when the
-# harness could not read the screen or the app was not in front.
+# Output under $OPS_OUT (default "walk"): fileops.txt, one line per operation with both evidences, the
+# ui.xml each operation read (ui-ops-<op>.xml), and a screenshot of each viewer step (ops-<op>.png).
+# Exit status: 0 when every operation worked, 1 when one did not, 2 when the harness could not read the
+# screen or the app was not in front.
 set -uo pipefail
 
 PKG=${PKG:?PKG must be set}
 ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 OUT=${OPS_OUT:-walk}
 PY=${PYTHON:-python3}
-DL=/sdcard/Download
+ROOT=/sdcard
 NAME=${OPS_FILE:-walk-probe.txt}
 PNG=${OPS_PNG:-walk-probe.png}
 FOLDER=${OPS_FOLDER:-ops-folder}
@@ -60,7 +66,11 @@ alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]
 tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
 seen()  { $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd'|' - | cut -c1-400; }
-record(){ printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/fileops.txt"; }
+shot()  { adb exec-out screencap -p </dev/null > "$OUT/ops-$1.png" 2>/dev/null; }
+record(){  # record <op> <result> <screen> <device>
+  printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/fileops.txt"
+  [ -s "$OUT/ui-ops.xml" ] && cp "$OUT/ui-ops.xml" "$OUT/ui-ops-$1.xml"
+}
 fail()  { record "$1" "failed" "$2" "$3"; FAILED=1; }
 
 capture_crash() {
@@ -85,9 +95,10 @@ find_text() {
   [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
   return 1
 }
-find_bottom() {  # the lowest match: a dialog's confirm button sits below its title
-  local want=$1
-  $PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$want" --last 2>/dev/null
+# The lowest match: a dialog's confirm button sits below its title, and both carry the same word. Taking
+# the first match tapped the title and left the dialog open.
+find_bottom() {
+  $PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$1" --last 2>/dev/null
 }
 tap_node() { local c=$1; [ -n "$c" ] || return 1; tap ${c% *} ${c#* }; sleep 1.5; }
 long_press_node() { local c=$1; [ -n "$c" ] || return 1; adb shell input swipe ${c% *} ${c#* } ${c% *} ${c#* } 800 </dev/null >/dev/null 2>&1; sleep 2; }
@@ -95,6 +106,13 @@ tap_any() {  # first label that exists on the current screen
   local t c
   for t in "$@"; do
     c=$(find_text "$t") && { tap_node "$c"; printf '%s' "$t"; return 0; }
+  done
+  return 1
+}
+tap_confirm() {  # the confirm button of a dialog or a menu, never its title
+  local t c
+  for t in "$@"; do
+    c=$(find_bottom "$t") && { tap_node "$c"; printf '%s' "$t"; return 0; }
   done
   return 1
 }
@@ -107,13 +125,15 @@ launch_home() {
   dump || return 1
   return 0
 }
-open_downloads() {
+open_storage() {  # the real folder browser: home -> Internal storage
   launch_home || return 1
   local c
-  c=$(find_text "Downloads") || c=$(find_text "Download") || return 1
+  c=$(find_text "Internal storage") || { c=$(find_text "More options") && { tap_node "$c"; sleep 1; dump || true; c=$(find_text "Internal storage"); }; }
+  [ -n "${c:-}" ] || return 1
   tap_node "$c"
-  sleep 1.5
+  sleep 2
   dump || return 1
+  # a real folder browser has a breadcrumb/up control and lists folders; a category page does not
   return 0
 }
 select_row() {  # select_row <name>
@@ -124,34 +144,61 @@ select_row() {  # select_row <name>
   alive || return 2
   return 0
 }
+pick_destination() {  # pick_destination <folder>: get the copy/move picker onto the folder we made
+  # The picker opens wherever the app decides, which may be the storage root rather than the folder we
+  # came from. Look, then walk in, then scroll: concluding "no such folder" from one screen is the
+  # mistake the walk made with its Settings children, and it would read here as the app failing to copy.
+  local c swipes=0
+  c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
+  if c=$(find_text "Internal storage"); then
+    tap_node "$c"; sleep 2; dump || true
+    c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
+  fi
+  while [ "$swipes" -lt 3 ]; do
+    adb shell input swipe 540 1600 540 700 300 </dev/null >/dev/null 2>&1
+    sleep 1; dump || true
+    swipes=$((swipes + 1))
+    c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
+  done
+  return 1
+}
 
 # ---------------------------------------------------------------- the operations
 
 op_create_folder() {
-  local c
-  open_downloads || { record create-folder "wall" "could not open Download" "no directory check made"; return; }
-  c=$(find_text "More options") || c=$(find_text "More") \
-    || { record create-folder "wall" "no overflow on the Download screen: $(seen)" "no directory check made"; return; }
-  tap_node "$c"; dump || true
-  local menu; menu=$(seen)
-  tap_any "Create folder" "New folder" "Create Folder" "New Folder" \
-    || { record create-folder "wall" "overflow offers no create-folder entry; menu: $menu" "no directory check made"; return; }
-  sleep 1
+  local c screen
+  open_storage || { record create-folder "wall" "could not open Internal storage" "no directory check made"; return; }
+  c=$(find_text "More options") || c=$(find_text "More")
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 1; dump || true
+    tap_any "Create folder" "New folder" || {
+      # the overflow has no create entry on this screen; the empty-space menu is the other route the app
+      # ships (contextual_background_menu carries the same item)
+      back; sleep 1; dump || true
+      c=$(find_text "Create folder")
+    }
+  fi
+  if [ -z "${c:-}" ]; then
+    adb shell input swipe 540 900 540 900 800 </dev/null >/dev/null 2>&1
+    sleep 2; dump || true
+    tap_any "Create folder" "New folder" || { record create-folder "wall" "no create-folder entry in the overflow or on a long press; screen: $(seen)" "no directory check made"; return; }
+  fi
+  sleep 1; dump || true
   adb shell input text "$FOLDER" </dev/null >/dev/null 2>&1
   sleep 1; dump || true
-  tap_any "Create" "OK" "Done" "Save" || { record create-folder "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
+  tap_confirm "Create" "OK" "Done" "Save" || { record create-folder "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
   sleep 2; dump || true
-  local screen; screen=$(seen)
-  if exists "$DL/$FOLDER"; then
-    record create-folder "worked" "$screen" "ls -d $DL/$FOLDER exists"
+  screen=$(seen)
+  if exists "$ROOT/$FOLDER"; then
+    record create-folder "worked" "$screen" "ls -d $ROOT/$FOLDER exists"
   else
-    fail create-folder "$screen" "ls $DL: $(listing "$DL")"
+    fail create-folder "$screen" "ls $ROOT: $(listing "$ROOT")"
   fi
 }
 
 op_rename() {
   local c rc screen
-  open_downloads || { record rename "wall" "could not open Download" "no device check made"; return; }
+  open_storage || { record rename "wall" "could not open Internal storage" "no device check made"; return; }
   select_row "$FOLDER"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail rename "the process died selecting $FOLDER" ""; return; }
   [ $rc -ne 0 ] && { fail rename "$FOLDER has no row to select: $(seen)" ""; return; }
@@ -167,92 +214,78 @@ op_rename() {
   adb shell input keyevent KEYCODE_MOVE_END $dels </dev/null >/dev/null 2>&1
   adb shell input text "$RENAMED" </dev/null >/dev/null 2>&1
   sleep 1; dump || true
-  tap_any "Rename" "OK" "Done" "Save" || { fail rename "the rename dialog offers no confirm: $(seen)" ""; return; }
+  tap_confirm "Rename" "OK" "Done" "Save" || { fail rename "the rename dialog offers no confirm: $(seen)" ""; return; }
   sleep 2; dump || true
   screen=$(seen)
-  if exists "$DL/$RENAMED" && ! exists "$DL/$FOLDER"; then
+  if exists "$ROOT/$RENAMED" && ! exists "$ROOT/$FOLDER"; then
     record rename "worked" "$screen" "ls -d shows $RENAMED and no $FOLDER"
   else
-    fail rename "$screen" "ls $DL: $(listing "$DL")"
+    fail rename "$screen" "ls $ROOT: $(listing "$ROOT")"
   fi
 }
 
-pick_destination() {  # pick_destination <folder>: get the copy/move picker onto the folder we made
-  # The picker opens wherever the app decides, which may be the storage root rather than Download. Look,
-  # then walk in, then scroll: concluding "no such folder" from one screen is the mistake the walk made
-  # with its Settings children, and it would read here as the app failing to copy.
-  local c swipes=0
-  c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
-  if c=$(find_text "Download") || c=$(find_text "Downloads"); then
-    tap_node "$c"; sleep 2; dump || true
-    c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
-  fi
-  while [ "$swipes" -lt 3 ]; do
-    adb shell input swipe 540 1600 540 700 300 </dev/null >/dev/null 2>&1
-    sleep 1; dump || true
-    swipes=$((swipes + 1))
-    c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
-  done
-  return 1
-}
 op_copy() {
   local c rc screen
-  open_downloads || { record copy "wall" "could not open Download" "no device check made"; return; }
+  open_storage || { record copy "wall" "could not open Internal storage" "no device check made"; return; }
   select_row "$NAME"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail copy "the process died selecting $NAME" ""; return; }
   [ $rc -ne 0 ] && { fail copy "$NAME has no row to select: $(seen)" ""; return; }
   c=$(find_text "Copy") || { fail copy "no Copy action on the selection toolbar: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  # the destination: the picker opens somewhere; get to the folder we created, then confirm there
-  c=$(pick_destination "$RENAMED") || { fail copy "the destination picker has no $RENAMED folder after entering Download and 3 swipes: $(seen)" ""; return; }
+  c=$(pick_destination "$RENAMED") || { fail copy "the destination picker has no $RENAMED folder after entering Internal storage and 3 swipes: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  tap_any "Paste here" "Paste" "Copy here" "Move here" "Done" "OK" \
+  tap_confirm "Copy here" "Paste here" "Paste" "Copy" "Done" "OK" \
     || { fail copy "no paste/confirm action in the destination: $(seen)" ""; return; }
   sleep 3; dump || true
   screen=$(seen)
-  if exists "$DL/$RENAMED/$NAME" && exists "$DL/$NAME"; then
-    record copy "worked" "$screen" "ls shows $NAME in $DL and in $DL/$RENAMED"
+  if exists "$ROOT/$RENAMED/$NAME" && exists "$ROOT/$NAME"; then
+    record copy "worked" "$screen" "ls shows $NAME in $ROOT and in $ROOT/$RENAMED"
   else
-    fail copy "$screen" "ls $DL/$RENAMED: $(listing "$DL/$RENAMED"); ls $DL: $(listing "$DL")"
+    fail copy "$screen" "ls $ROOT/$RENAMED: $(listing "$ROOT/$RENAMED"); ls $ROOT: $(listing "$ROOT")"
   fi
 }
 
 op_move() {
   local c rc screen
-  open_downloads || { record move "wall" "could not open Download" "no device check made"; return; }
+  open_storage || { record move "wall" "could not open Internal storage" "no device check made"; return; }
   select_row "$NAME"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail move "the process died selecting $NAME" ""; return; }
   [ $rc -ne 0 ] && { fail move "$NAME has no row to select: $(seen)" ""; return; }
   c=$(find_text "Move") || { fail move "no Move action on the selection toolbar: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  c=$(pick_destination "$RENAMED") || { fail move "the destination picker has no $RENAMED folder after entering Download and 3 swipes: $(seen)" ""; return; }
+  c=$(pick_destination "$RENAMED") || { fail move "the destination picker has no $RENAMED folder after entering Internal storage and 3 swipes: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  tap_any "Move here" "Move" "Paste here" "Done" "OK" \
+  tap_confirm "Move here" "Move" "Paste here" "Done" "OK" \
     || { fail move "no move-here/confirm action in the destination: $(seen)" ""; return; }
   sleep 3; dump || true
   screen=$(seen)
-  if exists "$DL/$RENAMED/$NAME" && ! exists "$DL/$NAME"; then
-    record move "worked" "$screen" "$NAME is in $DL/$RENAMED and gone from $DL"
+  if exists "$ROOT/$RENAMED/$NAME" && ! exists "$ROOT/$NAME"; then
+    record move "worked" "$screen" "$NAME is in $ROOT/$RENAMED and gone from $ROOT"
   else
-    fail move "$screen" "ls $DL/$RENAMED: $(listing "$DL/$RENAMED"); ls $DL: $(listing "$DL")"
+    fail move "$screen" "ls $ROOT/$RENAMED: $(listing "$ROOT/$RENAMED"); ls $ROOT: $(listing "$ROOT")"
   fi
 }
 
 op_open_text() {
-  local c screen
-  open_downloads || { record open-text "wall" "could not open Download" "no device check made"; return; }
-  # the move already took the file out of Download, so the text file lives inside the folder now; opening
-  # it means walking in, which is also the folder-opens check
+  local c screen i
+  open_storage || { record open-text "wall" "could not open Internal storage" "no device check made"; return; }
+  # the move already took the file out of the root, so it lives inside the folder now; opening it means
+  # walking in, which is also the folder-opens check
   c=$(find_text "$RENAMED") || { fail open-text "no $RENAMED folder to walk into: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
   c=$(find_text "$NAME") || { fail open-text "$NAME has no row inside $RENAMED: $(seen)" ""; return; }
   tap_node "$c"; sleep 4; dump || true
   if ! alive; then capture_crash; fail open-text "the process died opening $NAME" ""; return; fi
+  shot open-text
   screen=$(seen)
+  for i in 1 2 3; do
+    printf '%s' "$screen" | grep -qi 'walk probe' && break
+    sleep 2; dump || true; screen=$(seen)
+  done
   if printf '%s' "$screen" | grep -qi 'walk probe'; then
-    record open-text "worked" "$screen" "the viewer shows the file's own text"
+    record open-text "worked" "$screen" "the viewer shows the file's own text (ops-open-text.png)"
   else
-    fail open-text "$screen" "the viewer did not show the text 'walk probe'"
+    fail open-text "$screen" "the viewer opened on $NAME but the screen shows no text from the file; see ops-open-text.png"
   fi
   back; sleep 2; back; sleep 2
 }
@@ -265,13 +298,14 @@ op_open_image() {
   c=$(find_text "$PNG") || { fail open-image "$PNG has no row in Images: $(seen)" ""; return; }
   tap_node "$c"; sleep 4; dump || true
   if ! alive; then capture_crash; fail open-image "the process died opening $PNG" ""; return; fi
+  shot open-image
   screen=$(seen)
   # An image viewer has no text to assert on; what it must do is show something and stay up. The
   # screenshot is the evidence, and a blank dump with the process alive is a pass with a named caveat.
   if [ -n "$screen" ]; then
-    record open-image "worked" "$screen" "the viewer opened and the process stayed up (content judged from the screenshot)"
+    record open-image "worked" "$screen" "the viewer opened and the process stayed up (content judged from ops-open-image.png)"
   else
-    record open-image "worked" "(no text nodes)" "the viewer opened, the process stayed up, the screen is image-only"
+    record open-image "worked" "(no text nodes)" "the viewer opened, the process stayed up, the screen is image-only (ops-open-image.png)"
   fi
   back; sleep 2
 }
@@ -279,36 +313,40 @@ op_open_image() {
 op_delete() {
   local c rc screen before after
   before=$(freeblocks)
-  open_downloads || { record delete "wall" "could not open Download" "no device check made"; return; }
+  open_storage || { record delete "wall" "could not open Internal storage" "no device check made"; return; }
   select_row "$RENAMED"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail delete "the process died selecting $RENAMED" ""; return; }
   [ $rc -ne 0 ] && { fail delete "$RENAMED has no row to select: $(seen)" ""; return; }
-  c=$(find_text "Delete") || { fail delete "no Delete action on the selection toolbar: $(seen)" ""; return; }
+  c=$(find_text "Delete") || c=$(find_text "Trash")
+  [ -n "$c" ] || { fail delete "no Delete action on the selection toolbar: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  c=$(find_bottom "Delete") && tap_node "$c"
+  tap_confirm "Delete" "Trash" "OK" "Remove" || true
   sleep 3; dump || true
   if ! alive; then capture_crash; fail delete "the process died while deleting" ""; return; fi
   screen=$(seen)
   after=$(freeblocks)
-  if ! exists "$DL/$RENAMED"; then
-    record delete "worked" "$screen" "$DL/$RENAMED is gone (free blocks $before -> $after)"
+  if ! exists "$ROOT/$RENAMED"; then
+    record delete "worked" "$screen" "$ROOT/$RENAMED is gone (free blocks $before -> $after)"
   else
-    fail delete "$screen" "$DL/$RENAMED still exists"
+    fail delete "$screen" "$ROOT/$RENAMED still exists"
   fi
 }
 
 # ---------------------------------------------------------------- the run
 
 echo "== file operations =="
-adb shell mkdir -p "$DL" </dev/null >/dev/null 2>&1
+adb shell mkdir -p "$ROOT/Download" </dev/null >/dev/null 2>&1
 printf 'walk probe\n' > /tmp/walk-probe.txt
-adb push /tmp/walk-probe.txt "$DL/$NAME" </dev/null >/dev/null 2>&1
+adb push /tmp/walk-probe.txt "$ROOT/$NAME" </dev/null >/dev/null 2>&1
+adb push /tmp/walk-probe.txt "$ROOT/Download/$NAME" </dev/null >/dev/null 2>&1
 printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==' \
   | base64 -d > /tmp/walk-probe.png
 adb shell mkdir -p /sdcard/Pictures </dev/null >/dev/null 2>&1
+adb push /tmp/walk-probe.png "$ROOT/$PNG" </dev/null >/dev/null 2>&1
 adb push /tmp/walk-probe.png "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
-adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
-adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$DL/$NAME" </dev/null >/dev/null 2>&1
+for p in "$ROOT/$NAME" "$ROOT/Download/$NAME" "$ROOT/$PNG" "/sdcard/Pictures/$PNG"; do
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$p" </dev/null >/dev/null 2>&1
+done
 
 if ! launch_home; then
   echo "::error::the app is not in front before the operations: $(focus)"

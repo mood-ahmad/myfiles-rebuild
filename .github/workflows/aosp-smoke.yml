@@ -142,5 +142,7 @@ jobs:
             walk/fileops.txt
             walk/fileops-crash.txt
             walk/ui-ops.xml
+            walk/ui-ops-*.xml
+            walk/ops-*.png
             walk/shots
           if-no-files-found: warn
