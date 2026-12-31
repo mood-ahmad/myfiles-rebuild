@@ -309,6 +309,8 @@ orig, man, arsc, dexdir, out = sys.argv[1:6]
 # ships next to it), which a smali grep cannot see, so removing it was a
 # UnsatisfiedLinkError waiting to happen. 13 MB is the cheaper price.
 drop = set()
+import os as _os
+strip_native = _os.environ.get("SMOKE_STRIP_NATIVE") == "1"
 import re
 dex = {n: open(os.path.join(dexdir, n), 'rb').read()
        for n in os.listdir(dexdir) if re.fullmatch(r'classes\d*\.dex', n)}
@@ -321,6 +323,8 @@ with zipfile.ZipFile(out, 'w') as zout:
     for it in zin.infolist():
         n = it.filename
         if n in drop or n.startswith('SEC-INF/'):
+            continue
+        if strip_native and n.startswith('lib/'):
             continue
         if n.startswith('META-INF/') and n.upper().endswith(('.RSA', '.SF', '.MF')):
             continue
@@ -409,7 +413,8 @@ sigs = sorted(n for n in no
               if n.startswith('META-INF/') and n.upper().endswith(('.RSA', '.SF', '.MF')))
 if sigs:
     problems.append('signature files are present although v1 signing is off: %s' % sigs)
-missing = [n for n in nb if n.startswith('lib/') and n not in no]
+strip_native = os.environ.get("SMOKE_STRIP_NATIVE") == "1"
+missing = [] if strip_native else [n for n in nb if n.startswith('lib/') and n not in no]
 if missing:
     problems.append('missing native libraries: %s' % missing)
 dexes = sorted(n for n in os.listdir(dexdir) if re.fullmatch(r'classes\d*\.dex', n))
@@ -422,6 +427,9 @@ extra_dex = [n for n in no if re.fullmatch(r'classes\d*\.dex', n) and n not in d
 if extra_dex:
     problems.append('unexpected dex files: %s' % extra_dex)
 libs = len([n for n in no if n.startswith('lib/')])
+if os.environ.get("SMOKE_STRIP_NATIVE") == "1":
+    print("   native libraries: STRIPPED for a smoke build (SMOKE_STRIP_NATIVE=1) - this APK tests "
+          "the Java and smali layer only, and every .so the base APK ships is absent from it")
 print("   contents: %d entries, %d dex, %d native libraries, SEC-INF absent, old signatures absent"
       % (len(no), len(dexes), libs))
 # Every native library must sit on a 16 KiB boundary. A 4 KiB-aligned .so installs
@@ -494,7 +502,7 @@ if [ -s "$PROBLEMS" ]; then
   sed 's/^/   FAIL: /' "$PROBLEMS" >&2
   exit 1
 fi
-echo "   OK: the APK carries exactly the rebuilt dex files and every native library,"
+echo "   OK: the APK carries exactly the rebuilt dex files and the native libraries it is supposed to,"
 echo "       the manifest passed every check, and no authority the manifest renamed"
 echo "       survives in the tree or in a dex"
 

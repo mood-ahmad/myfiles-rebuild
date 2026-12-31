@@ -6,9 +6,21 @@ name: aosp-smoke
 # this job is expected to fail at install on every AOSP image that exists - that is the first fact
 # the port has to change, and the job proves it rather than assuming it.
 
+run-name: >-
+  aosp-smoke ${{ inputs.arch || 'x86_64' }} api${{ inputs.api_level || '34' }}
+  ${{ (inputs.strip_native == 'false' && 'real (native libs present)') || 'fast (java layer only)' }}
+
 on:
   workflow_dispatch:
     inputs:
+      arch:
+        description: "Emulator arch: x86_64 (fast, needs native libs stripped) or arm64-v8a (real, slow)"
+        required: false
+        default: "x86_64"
+      strip_native:
+        description: "Strip native libraries from the APK for the smoke build (fast judge only)"
+        required: false
+        default: "true"
       api_level:
         description: "AOSP API level to boot (29, 31, 34, 35)"
         required: false
@@ -41,7 +53,7 @@ jobs:
         if: env.KS_B64 != ''
         run: |
           chmod +x tools/build.sh
-          ./tools/build.sh
+          SMOKE_STRIP_NATIVE=${{ inputs.strip_native }} ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
 
       - name: No signing secrets
@@ -65,7 +77,7 @@ jobs:
         with:
           api-level: ${{ inputs.api_level }}
           target: default          # plain AOSP: no Google APIs, no Samsung
-          arch: x86_64
+          arch: ${{ inputs.arch }}
           disable-animations: true
           script: bash tools/ci/aosp-smoke.sh
 
