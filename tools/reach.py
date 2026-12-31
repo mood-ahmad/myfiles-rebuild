@@ -68,15 +68,21 @@ def main():
                             edges[(cls, meth)].add((tcls, tmeth + tsig))
 
     cls, meth = args.entry.split(":", 1)
-    if "(" not in meth:
-        meth += "()V"
-    start = (cls, meth)
-    if start[0] not in known:
+    if cls not in known:
         print("error: %s is not a class in %s" % (cls, args.tree), file=sys.stderr)
         return 1
+    if "(" in meth:
+        starts = [(cls, meth)]
+    else:
+        # an overloaded name means every overload: onCreate(Bundle) is the one that matters here, and
+        # guessing which overload the caller meant would quietly walk the wrong tree.
+        starts = [(c, m) for m in known[cls] if m.split("(")[0] == meth for c in [cls]]
+    if not starts:
+        print("error: %s has no method %s" % (cls, meth), file=sys.stderr)
+        return 1
 
-    seen = {start}
-    queue = [start]
+    seen = set(starts)
+    queue = list(starts)
     while queue:
         key = queue.pop()
         for target in edges.get(key, ()):
