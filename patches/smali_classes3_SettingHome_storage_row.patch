@@ -9,7 +9,7 @@
  
      invoke-super {p0, p1, p2}, Lcom/sec/android/app/myfiles/ui/settings/fragment/SettingPreferenceFragment;->onCreatePreferences(Landroid/os/Bundle;Ljava/lang/String;)V
  
-@@ -4490,6 +4490,47 @@
+@@ -4490,6 +4490,52 @@
  
      invoke-virtual {p0, p1}, Landroidx/preference/c0;->addPreferencesFromResource(I)V
  
@@ -18,6 +18,11 @@
 +    # there rather than adding a string - myfiles_storage, the name the app already uses for this page -
 +    # and opens the same Manage storage activity the home screen's Utilities tile opens, which is this
 +    # app's own page, not Samsung's. Preference.setIntent is enough: no listener, no new class.
++    #
++    # The add call is PreferenceGroup.f(Preference): this APK's androidx.preference is R8-renamed, so
++    # addPreference has no such name in it. Calling the readable name is what crashed the settings screen
++    # with NoSuchMethodError in run 53023539252; f() is the same method - it checks its own list for the
++    # preference and appends it - and returns void, not boolean.
 +    invoke-virtual {p0}, Landroidx/fragment/app/l0;->getContext()Landroid/content/Context;
 +
 +    move-result-object v2
