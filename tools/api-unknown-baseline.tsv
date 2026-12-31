@@ -1,89 +1,86 @@
-# ratchet: 84
+# ratchet: 79
 # Classes named in an instruction that resolves them, which neither this tree
 # defines nor the API table knows. They are absent on AOSP, not merely newer, so
-# the floor gate cannot see them. A new one fails the build; this list only
-# shrinks as each is reached through a wrapper that tolerates its absence.
-android/content/pm/SemUserInfo	smali_classes3/tl/x1.smali
-android/graphics/RuntimeXfermode	smali_classes2/o1/l.smali
-android/graphics/pdf/content/PdfPageTextContent	smali_classes3/xi/w.smali
-android/media/LoudnessCodecController	smali_classes2/o3/j0.smali
-android/media/LoudnessCodecController	smali_classes3/di/s0.smali
-android/media/LoudnessCodecController	smali_classes3/lj/f.smali
-android/media/LoudnessCodecController$OnLoudnessCodecUpdateListener	smali_classes2/r3/g.smali
-android/os/VibrationEffect$SemMagnitudeType	smali_classes3/af/i.smali
-android/view/ScrollFeedbackProvider	smali_classes2/i9/i.smali
-android/view/ScrollFeedbackProvider	smali_classes2/p1/t.smali
-android/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener	smali_classes3/ge/a.smali
-android/widget/HoverPopupWindow	smali_classes3/ze/b.smali
-androidx/graphics/lowlatency/BufferInfo	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL$mFrontBufferRendererCallbacks$1.smali
-androidx/graphics/lowlatency/GLFrontBufferedRenderer	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL.smali
-androidx/graphics/lowlatency/GLFrontBufferedRenderer$Callback	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL$mFrontBufferRendererCallbacks$1.smali
-androidx/graphics/lowlatency/GLFrontBufferedRenderer$Callback	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL.smali
-com/android/extensions/appfunctions/AppFunctionException	smali_classes2/z8/c.smali
-com/android/extensions/appfunctions/AppFunctionService	smali_classes2/com/google/android/appfunctions/service/MainAppFunctionService.smali
-com/android/extensions/appfunctions/ExecuteAppFunctionRequest	smali_classes2/z8/d.smali
-com/android/extensions/appfunctions/ExecuteAppFunctionResponse	smali_classes2/z8/e.smali
-com/google/crypto/tink/subtle/Ed25519Sign	smali_classes2/com/nimbusds/jose/crypto/Ed25519Signer.smali
-com/google/crypto/tink/subtle/Ed25519Sign$KeyPair	smali_classes2/com/nimbusds/jose/jwk/gen/OctetKeyPairGenerator.smali
-com/google/crypto/tink/subtle/Ed25519Verify	smali_classes2/com/nimbusds/jose/crypto/Ed25519Verifier.smali
-com/google/crypto/tink/subtle/X25519	smali_classes2/com/nimbusds/jose/crypto/X25519Encrypter.smali
-com/google/crypto/tink/subtle/X25519	smali_classes2/com/nimbusds/jose/crypto/impl/ECDH.smali
-com/google/crypto/tink/subtle/X25519	smali_classes2/com/nimbusds/jose/jwk/gen/OctetKeyPairGenerator.smali
-com/microsoft/device/display/DisplayMask	smali_classes2/com/microsoft/identity/common/internal/ui/DualScreenActivity.smali
-libcore/io/Memory	smali_classes2/ca/h0.smali
-libcore/io/Memory	smali_classes2/com/google/android/gms/internal/auth/c0.smali
-libcore/io/Memory	smali_classes2/com/google/android/gms/internal/auth/v1.smali
-org/apache/http/client/config/RequestConfig	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpRequest.smali
-org/apache/http/client/config/RequestConfig$Builder	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpRequest.smali
-org/apache/http/client/methods/HttpPatch	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali
-org/apache/http/config/RegistryBuilder	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport$SocketFactoryRegistryHandler.smali
-org/apache/http/conn/socket/PlainConnectionSocketFactory	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport$SocketFactoryRegistryHandler.smali
-org/apache/http/conn/ssl/SSLConnectionSocketFactory	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport$SocketFactoryRegistryHandler.smali
-org/apache/http/conn/ssl/SSLConnectionSocketFactory	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali
-org/apache/http/impl/client/CloseableHttpClient	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali
-org/apache/http/impl/client/HttpClientBuilder	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport.smali
-org/apache/http/impl/client/HttpClientBuilder	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali
-org/apache/http/impl/conn/PoolingHttpClientConnectionManager	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport.smali
-org/apache/http/impl/conn/SystemDefaultRoutePlanner	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport.smali
-org/apache/http/impl/conn/SystemDefaultRoutePlanner	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali
-org/bouncycastle/asn1/pkcs/PrivateKeyInfo	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali
-org/bouncycastle/asn1/x509/AlgorithmIdentifier	smali_classes2/com/nimbusds/jose/jwk/ECKey.smali
-org/bouncycastle/asn1/x509/SubjectPublicKeyInfo	smali_classes2/com/nimbusds/jose/jwk/ECKey.smali
-org/bouncycastle/asn1/x509/SubjectPublicKeyInfo	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali
-org/bouncycastle/cert/X509CertificateHolder	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali
-org/bouncycastle/cert/X509CertificateHolder	smali_classes2/com/nimbusds/jose/util/X509CertChainUtils.smali
-org/bouncycastle/cert/jcajce/JcaX509CertificateHolder	smali_classes2/com/nimbusds/jose/jwk/ECKey.smali
-org/bouncycastle/crypto/InvalidCipherTextException	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali
-org/bouncycastle/crypto/engines/AESEngine	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali
-org/bouncycastle/crypto/modes/GCMBlockCipher	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali
-org/bouncycastle/crypto/params/AEADParameters	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali
-org/bouncycastle/crypto/params/KeyParameter	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali
-org/bouncycastle/jcajce/provider/BouncyCastleFipsProvider	smali_classes2/com/nimbusds/jose/crypto/bc/BouncyCastleFIPSProviderSingleton.smali
-org/bouncycastle/jce/provider/BouncyCastleProvider	smali_classes2/com/nimbusds/jose/crypto/bc/BouncyCastleProviderSingleton.smali
-org/bouncycastle/jsse/BCSSLParameters	smali_classes3/iv/h.smali
-org/bouncycastle/jsse/BCSSLSocket	smali_classes3/iv/h.smali
-org/bouncycastle/jsse/provider/BouncyCastleJsseProvider	smali_classes3/hv/d.smali
-org/bouncycastle/openssl/PEMKeyPair	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali
-org/bouncycastle/openssl/PEMParser	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali
-org/bouncycastle/openssl/PEMParser	smali_classes2/com/nimbusds/jose/util/X509CertChainUtils.smali
-org/bouncycastle/openssl/jcajce/JcaPEMKeyConverter	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali
-org/conscrypt/Conscrypt	smali_classes3/hv/e.smali
-org/conscrypt/Conscrypt	smali_classes3/hv/g.smali
-org/conscrypt/Conscrypt	smali_classes3/iv/i.smali
-org/conscrypt/Conscrypt	smali_classes3/iv/j.smali
-org/conscrypt/Conscrypt$Version	smali_classes3/hv/e.smali
-org/conscrypt/ConscryptHostnameVerifier	smali_classes3/hv/f.smali
-org/conscrypt/ConscryptHostnameVerifier	smali_classes3/hv/g.smali
-org/openjsse/net/ssl/OpenJSSE	smali_classes3/hv/l.smali
-sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/k1.smali
-sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/m1.smali
-sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/n0.smali
-sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/n1.smali
-sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/o1.smali
-sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/c1.smali
-sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/r1.smali
-sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/s1.smali
-sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/t1.smali
-sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/v1.smali
-sun/misc/Unsafe	smali_classes2/lc/i.smali
-sun/misc/Unsafe	smali_classes2/lc/j.smali
+# the floor gate cannot see them. A new pair fails the build, and so does a
+# second instruction added to a pair already here - the third column is the
+# number of instructions in that file naming that class. This list only shrinks
+# as each is reached through a wrapper that tolerates its absence.
+android/content/pm/SemUserInfo	smali_classes3/tl/x1.smali	2
+android/graphics/RuntimeXfermode	smali_classes2/o1/l.smali	2
+android/graphics/pdf/content/PdfPageTextContent	smali_classes3/xi/w.smali	5
+android/media/LoudnessCodecController	smali_classes2/o3/j0.smali	2
+android/media/LoudnessCodecController	smali_classes3/di/s0.smali	4
+android/media/LoudnessCodecController	smali_classes3/lj/f.smali	6
+android/view/ScrollFeedbackProvider	smali_classes2/i9/i.smali	1
+android/view/ScrollFeedbackProvider	smali_classes2/p1/t.smali	4
+android/widget/HoverPopupWindow	smali_classes3/ze/b.smali	1
+androidx/graphics/lowlatency/BufferInfo	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL$mFrontBufferRendererCallbacks$1.smali	4
+androidx/graphics/lowlatency/GLFrontBufferedRenderer	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL.smali	7
+androidx/graphics/lowlatency/GLFrontBufferedRenderer$Callback	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL.smali	1
+com/android/extensions/appfunctions/AppFunctionException	smali_classes2/z8/c.smali	2
+com/android/extensions/appfunctions/AppFunctionService	smali_classes2/com/google/android/appfunctions/service/MainAppFunctionService.smali	3
+com/android/extensions/appfunctions/ExecuteAppFunctionRequest	smali_classes2/z8/d.smali	4
+com/android/extensions/appfunctions/ExecuteAppFunctionResponse	smali_classes2/z8/e.smali	2
+com/google/crypto/tink/subtle/Ed25519Sign	smali_classes2/com/nimbusds/jose/crypto/Ed25519Signer.smali	3
+com/google/crypto/tink/subtle/Ed25519Sign$KeyPair	smali_classes2/com/nimbusds/jose/jwk/gen/OctetKeyPairGenerator.smali	3
+com/google/crypto/tink/subtle/Ed25519Verify	smali_classes2/com/nimbusds/jose/crypto/Ed25519Verifier.smali	3
+com/google/crypto/tink/subtle/X25519	smali_classes2/com/nimbusds/jose/crypto/X25519Encrypter.smali	2
+com/google/crypto/tink/subtle/X25519	smali_classes2/com/nimbusds/jose/crypto/impl/ECDH.smali	1
+com/google/crypto/tink/subtle/X25519	smali_classes2/com/nimbusds/jose/jwk/gen/OctetKeyPairGenerator.smali	2
+com/microsoft/device/display/DisplayMask	smali_classes2/com/microsoft/identity/common/internal/ui/DualScreenActivity.smali	2
+libcore/io/Memory	smali_classes2/ca/h0.smali	1
+libcore/io/Memory	smali_classes2/com/google/android/gms/internal/auth/c0.smali	1
+libcore/io/Memory	smali_classes2/com/google/android/gms/internal/auth/v1.smali	1
+org/apache/http/client/config/RequestConfig	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpRequest.smali	1
+org/apache/http/client/config/RequestConfig$Builder	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpRequest.smali	6
+org/apache/http/client/methods/HttpPatch	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali	2
+org/apache/http/config/RegistryBuilder	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport$SocketFactoryRegistryHandler.smali	4
+org/apache/http/conn/socket/PlainConnectionSocketFactory	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport$SocketFactoryRegistryHandler.smali	1
+org/apache/http/conn/ssl/SSLConnectionSocketFactory	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport$SocketFactoryRegistryHandler.smali	2
+org/apache/http/conn/ssl/SSLConnectionSocketFactory	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali	1
+org/apache/http/impl/client/CloseableHttpClient	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali	3
+org/apache/http/impl/client/HttpClientBuilder	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport.smali	9
+org/apache/http/impl/client/HttpClientBuilder	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali	10
+org/apache/http/impl/conn/PoolingHttpClientConnectionManager	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport.smali	3
+org/apache/http/impl/conn/SystemDefaultRoutePlanner	smali_classes2/com/google/api/client/googleapis/apache/v2/GoogleApacheHttpTransport.smali	2
+org/apache/http/impl/conn/SystemDefaultRoutePlanner	smali_classes2/com/google/api/client/http/apache/v2/ApacheHttpTransport.smali	2
+org/bouncycastle/asn1/pkcs/PrivateKeyInfo	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali	2
+org/bouncycastle/asn1/x509/AlgorithmIdentifier	smali_classes2/com/nimbusds/jose/jwk/ECKey.smali	1
+org/bouncycastle/asn1/x509/SubjectPublicKeyInfo	smali_classes2/com/nimbusds/jose/jwk/ECKey.smali	1
+org/bouncycastle/asn1/x509/SubjectPublicKeyInfo	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali	2
+org/bouncycastle/cert/X509CertificateHolder	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali	3
+org/bouncycastle/cert/X509CertificateHolder	smali_classes2/com/nimbusds/jose/util/X509CertChainUtils.smali	3
+org/bouncycastle/cert/jcajce/JcaX509CertificateHolder	smali_classes2/com/nimbusds/jose/jwk/ECKey.smali	3
+org/bouncycastle/crypto/InvalidCipherTextException	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali	4
+org/bouncycastle/crypto/engines/AESEngine	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali	3
+org/bouncycastle/crypto/modes/GCMBlockCipher	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali	9
+org/bouncycastle/crypto/params/AEADParameters	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali	2
+org/bouncycastle/crypto/params/KeyParameter	smali_classes2/com/nimbusds/jose/crypto/impl/LegacyAESGCM.smali	4
+org/bouncycastle/jcajce/provider/BouncyCastleFipsProvider	smali_classes2/com/nimbusds/jose/crypto/bc/BouncyCastleFIPSProviderSingleton.smali	2
+org/bouncycastle/jce/provider/BouncyCastleProvider	smali_classes2/com/nimbusds/jose/crypto/bc/BouncyCastleProviderSingleton.smali	2
+org/bouncycastle/jsse/BCSSLParameters	smali_classes3/iv/h.smali	1
+org/bouncycastle/jsse/BCSSLSocket	smali_classes3/iv/h.smali	5
+org/bouncycastle/jsse/provider/BouncyCastleJsseProvider	smali_classes3/hv/d.smali	2
+org/bouncycastle/openssl/PEMKeyPair	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali	2
+org/bouncycastle/openssl/PEMParser	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali	3
+org/bouncycastle/openssl/PEMParser	smali_classes2/com/nimbusds/jose/util/X509CertChainUtils.smali	3
+org/bouncycastle/openssl/jcajce/JcaPEMKeyConverter	smali_classes2/com/nimbusds/jose/jwk/PEMEncodedKeyParser.smali	6
+org/conscrypt/Conscrypt	smali_classes3/hv/e.smali	1
+org/conscrypt/Conscrypt	smali_classes3/hv/g.smali	8
+org/conscrypt/Conscrypt	smali_classes3/iv/i.smali	1
+org/conscrypt/Conscrypt	smali_classes3/iv/j.smali	4
+org/conscrypt/Conscrypt$Version	smali_classes3/hv/e.smali	5
+org/conscrypt/ConscryptHostnameVerifier	smali_classes3/hv/g.smali	1
+org/openjsse/net/ssl/OpenJSSE	smali_classes3/hv/l.smali	2
+sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/k1.smali	2
+sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/m1.smali	8
+sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/n0.smali	121
+sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/n1.smali	9
+sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/o1.smali	2
+sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/c1.smali	66
+sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/r1.smali	2
+sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/s1.smali	4
+sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/t1.smali	4
+sun/misc/Unsafe	smali_classes2/com/google/android/gms/internal/auth/v1.smali	17
+sun/misc/Unsafe	smali_classes2/lc/i.smali	2
+sun/misc/Unsafe	smali_classes2/lc/j.smali	12
