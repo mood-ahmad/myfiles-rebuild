@@ -112,7 +112,7 @@ new file mode 100644
 +
 +    const/4 v0, 0x0
 +
-+    if-nez p0, :done
++    if-eqz p0, :done
 +
 +    const-string v1, "com.samsung.android.knox.SemPersonaManager"
 +
@@ -120,7 +120,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    if-nez v1, :done
++    if-eqz v1, :done
 +
 +    :try_start_0
 +    const-string v2, "persona"
@@ -160,7 +160,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    if-nez v1, :done
++    if-eqz v1, :done
 +
 +    const-string v2, "isSecureFolderId"
 +
@@ -188,7 +188,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    if-nez v1, :done
++    if-eqz v1, :done
 +
 +    check-cast v1, Ljava/lang/Boolean;
 +
@@ -219,7 +219,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    if-nez v1, :done
++    if-eqz v1, :done
 +
 +    const-string v2, "isDualAppId"
 +
@@ -247,7 +247,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    if-nez v1, :done
++    if-eqz v1, :done
 +
 +    check-cast v1, Ljava/lang/Boolean;
 +
@@ -280,7 +280,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    if-nez v1, :done
++    if-eqz v1, :done
 +
 +    const-string v2, "getDualAppProfileId"
 +
@@ -294,7 +294,7 @@ new file mode 100644
 +
 +    move-result-object v1
 +
-+    if-nez v1, :done
++    if-eqz v1, :done
 +
 +    check-cast v1, Ljava/lang/Integer;
 +
@@ -320,7 +320,7 @@ new file mode 100644
 +
 +    if-eqz p0, :done
 +
-+    if-nez p1, :done
++    if-eqz p1, :done
 +
 +    const-class v1, Landroid/content/Context;
 +
@@ -342,7 +342,7 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    if-nez p0, :done
++    if-eqz p0, :done
 +
 +    check-cast p0, Ljava/util/ArrayList;
 +
@@ -385,7 +385,7 @@ new file mode 100644
 +
 +    move-result-object p0
 +
-+    if-nez p0, :done
++    if-eqz p0, :done
 +
 +    check-cast p0, Ljava/util/List;
 +
