@@ -95,3 +95,4 @@ smali_classes3_update_channel.patch
 smali_classes3_update_worker.patch
 smali_classes3_menu_manager_update_channel.patch
 smali_classes2_za_x_plain_back_callback.patch
+smali_classes3_version_field_reads.patch

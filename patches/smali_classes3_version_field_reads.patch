@@ -1,0 +1,133 @@
+--- /dev/null
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/VersionFieldsCompat.smali	2026-12-31 20:05:47.434885674 +0200
+@@ -0,0 +1,65 @@
++.class public final Lcom/sec/android/app/myfiles/ui/compat/VersionFieldsCompat;
++.super Ljava/lang/Object;
++.source "VersionFieldsCompat.java"
++
++
++# Configuration.semDisplayDeviceType and Configuration.semDesktopModeEnabled are Samsung's own fields on a
++# framework class AOSP also has. A direct iget on either throws NoSuchFieldError on a device that does not
++# have them, and both are read on paths the file list reaches: SpenConfiguration.isMainDisplay and
++# isSubDisplay, and the desktop-mode check in af/a. Read by name and treat absence as 0 - the value AOSP's
++# own Configuration reports for a display type or a desktop mode it does not have.
++.method public static semDisplayDeviceType(Landroid/content/res/Configuration;)I
++    .locals 2
++
++    :try_start_0
++    const-class v0, Landroid/content/res/Configuration;
++
++    const-string v1, "semDisplayDeviceType"
++
++    invoke-virtual {v0, v1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return v0
++
++    :catch_0
++    move-exception v0
++
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method public static semDesktopModeEnabled(Landroid/content/res/Configuration;)I
++    .locals 2
++
++    :try_start_0
++    const-class v0, Landroid/content/res/Configuration;
++
++    const-string v1, "semDesktopModeEnabled"
++
++    invoke-virtual {v0, v1}, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p0}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return v0
++
++    :catch_0
++    move-exception v0
++
++    const/4 v0, 0x0
++
++    return v0
++.end method
+--- a/smali_classes3/com/samsung/android/sdk/scs/base/feature/Feature.smali	2026-12-31 20:00:51.743985572 +0200
++++ b/smali_classes3/com/samsung/android/sdk/scs/base/feature/Feature.smali	2026-12-31 20:05:47.435129474 +0200
+@@ -1823,7 +1823,11 @@
+     goto :goto_0
+ 
+     :cond_0
+-    sget p0, Landroid/os/Build$VERSION;->SEM_PLATFORM_INT:I
++    const-string p0, "SEM_PLATFORM_INT"
++
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semBuildVersionInt(Ljava/lang/String;)I
++
++    move-result p0
+ 
+     const v1, 0x24a54
+ 
+@@ -1836,7 +1840,11 @@
+ 
+     :cond_2
+     :goto_0
+-    sget p0, Landroid/os/Build$VERSION;->SEM_PLATFORM_INT:I
++    const-string p0, "SEM_PLATFORM_INT"
++
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semBuildVersionInt(Ljava/lang/String;)I
++
++    move-result p0
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+     .catch Ljava/lang/NoSuchFieldError; {:try_start_0 .. :try_end_0} :catch_0
+--- a/smali_classes3/af/a.smali	2026-12-31 20:00:51.655121582 +0200
++++ b/smali_classes3/af/a.smali	2026-12-31 20:05:47.435254634 +0200
+@@ -24,7 +24,9 @@
+ 
+     move-result-object p0
+ 
+-    iget p0, p0, Landroid/content/res/Configuration;->semDesktopModeEnabled:I
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/VersionFieldsCompat;->semDesktopModeEnabled(Landroid/content/res/Configuration;)I
++
++    move-result p0
+ 
+     const/4 v0, 0x1
+ 
+--- a/smali_classes3/com/samsung/android/sdk/pen/view/SpenConfiguration$Companion.smali	2026-12-31 20:00:51.696670962 +0200
++++ b/smali_classes3/com/samsung/android/sdk/pen/view/SpenConfiguration$Companion.smali	2026-12-31 20:05:47.435358554 +0200
+@@ -950,7 +950,9 @@
+ 
+     invoke-static {p1, p0}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
+ 
+-    iget p0, p1, Landroid/content/res/Configuration;->semDisplayDeviceType:I
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/VersionFieldsCompat;->semDisplayDeviceType(Landroid/content/res/Configuration;)I
++
++    move-result p0
+ 
+     if-nez p0, :cond_0
+ 
+@@ -1026,7 +1028,9 @@
+ 
+     invoke-static {p1, p0}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
+ 
+-    iget p0, p1, Landroid/content/res/Configuration;->semDisplayDeviceType:I
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/VersionFieldsCompat;->semDisplayDeviceType(Landroid/content/res/Configuration;)I
++
++    move-result p0
+ 
+     const/4 p1, 0x5
+ 
