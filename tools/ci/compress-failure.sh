@@ -31,6 +31,7 @@ PY=${PYTHON:-python3}
 FILES=${FILES:-3000}          # enough that writing the archive takes seconds, not milliseconds
 SIZE_KB=${SIZE_KB:-16}        # per file, from /dev/urandom so the data does not compress away
 DIR=${DIR:-/sdcard/Download/cfail}
+PARENT=${PARENT:-/sdcard/Download}
 POLL_GROW=${POLL_GROW:-120}   # half-second polls waiting for the archive to appear and grow
 POLL_GONE=${POLL_GONE:-60}    # half-second polls waiting for it to disappear afterwards
 
@@ -66,7 +67,15 @@ tap_text() {
   record "$step" "missing" "none of: $* | on screen: $(texts "$step")"
   echo "error: none of '$*' on screen at step $step" >&2
   echo "       screen was: $(texts "$step")" >&2
+  keep_logcat "$step"
   return 1
+}
+
+# A step that fails may have failed because the app left the screen, so the crash buffer goes with the
+# dumps. Without it the next reader knows the app died but not where.
+keep_logcat() {
+  adb logcat -d -b crash </dev/null 2>/dev/null | tail -60 > "$OUT/crash-$1.txt"
+  adb logcat -d -t 400 </dev/null 2>/dev/null | grep -i "FATAL\|$PKG" | tail -40 > "$OUT/logcat-$1.txt"
 }
 
 long_press_first() {  # long_press_first <step>
@@ -74,7 +83,7 @@ long_press_first() {  # long_press_first <step>
   dump "$step"
   # Any row will do: the files are named f0..fN, so the first one the dump shows is a source file.
   xy=""
-  for name in f0 f1 f2; do
+  for name in cfail; do
     xy=$($PY tools/ci/uiauto.py find "$OUT/ui-$step.xml" text "$name" 2>/dev/null)
     [ -n "$xy" ] && break
   done
@@ -87,10 +96,10 @@ long_press_first() {  # long_press_first <step>
   record "$step" "long-pressed" "$xy"
 }
 
-listing() { adb shell "ls -l $DIR" </dev/null 2>/dev/null | tr -d '\r'; }
+listing() { adb shell "ls -l $PARENT; echo ---; ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r'; }
 
 zip_state() {  # zip_state -> "<name> <size>" or empty
-  adb shell "ls -l $DIR/*.zip 2>/dev/null" </dev/null 2>/dev/null | tr -d '\r' \
+  adb shell "ls -l $PARENT/*.zip 2>/dev/null" </dev/null 2>/dev/null | tr -d '\r' \
     | awk 'NF>=5 {print $NF, $5}' | head -1
 }
 
@@ -116,10 +125,10 @@ tap_text "storage" "Internal storage" "Internal storage  " || exit 1
 sleep 2
 tap_text "download" "Download" || exit 1
 sleep 2
-tap_text "folder" "cfail" || exit 1
-sleep 2
-dump "folder-open"
-record "folder-open" "screen" "$(texts folder-open)"
+# The folder is compressed from its parent, not from inside it: a 3000-row list is a lot of view work
+# for the long press, and the archive lands next to the folder where it is easy to watch.
+dump "parent-open"
+record "parent-open" "screen" "$(texts parent-open)"
 
 # ---------------------------------------------------------------- 3. select all
 echo "== 3/6 select the files =="
@@ -158,7 +167,7 @@ while [ "$i" -lt "$POLL_GROW" ]; do
 done
 listing > "$OUT/listing-before.txt"
 if [ -z "$seen" ]; then
-  record "archive" "never-seen" "no zip appeared in $DIR within $((POLL_GROW/2))s"
+  record "archive" "never-seen" "no zip appeared in $PARENT within $((POLL_GROW/2))s"
   echo "::error::the archive was never seen on disk, so this run proves nothing" >&2
   adb logcat -d -t 2000 </dev/null 2>/dev/null | grep -i "$PKG\|Compress\|zip" | tail -50 > "$OUT/logcat.txt"
   exit 1

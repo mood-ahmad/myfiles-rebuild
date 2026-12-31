@@ -101,6 +101,8 @@ jobs:
             compress-failure/listing-before.txt
             compress-failure/listing-after.txt
             compress-failure/logcat.txt
+            compress-failure/crash-*.txt
+            compress-failure/logcat-*.txt
             compress-failure/ui-*.xml
             compress-failure/ui-*.png
           if-no-files-found: warn
