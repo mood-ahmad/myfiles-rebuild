@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: ad06c93f9a530cec4002782156b4f62b88b6535e -->
+<!-- state_commit: 9e6d1c6a029d84497fd05d1822be437774852498 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -45,6 +45,8 @@ since and the answer is to merge it into `main` - not to leave it live as a seco
 it. `port/aosp` is kept as a marker and is never force-pushed.
 
 ## Where the work stands (2026-12-31, 18:05 EET)
+
+**Offline verifier coverage corrected:** `tools/verify.sh` now enforces the API-floor baseline and guard-polarity check when `API_XML` is supplied, and the resource-id, manifest-reference and content-authority checks when a built APK and its authority map are supplied. Missing optional inputs are reported as SKIPPED; this script does not replace the full signed-artifact checks in `build.sh`.
 
 **TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
@@ -234,13 +236,14 @@ at a time.
     tools/check-env.sh                                            # names what is missing, exits 1
     python3 tools/check_vendor_classes.py --tree tree --top 20    # Samsung-class counter, works on tree/
     python3 tools/check_agents.py --repo .                        # this file's marker
-    tools/verify.sh <decoded-tree>                                # every guard, on a tree you have decoded
+    API_XML=<sdk>/platforms/android-34/data/api-versions.xml tools/verify.sh <decoded-tree>  # source + API gates
+    APK=build/filemanager.apk AUTHORITY_MAP=build/authority-map.json AAPT2=<bt>/aapt2 tools/verify.sh <decoded-tree>  # APK gates
 
-`tools/check_api_level.py` and `tools/check_guards.py` need the platform's own `api-versions.xml` and
-**exit 2 without it**, so they are not in the list above; how to get the table is two sections down.
-`tools/verify.sh` with no argument looks for `build/tree` and exits 1 telling you to build first or pass a
-tree. Every guard here fails rather than skips when its input is missing - a guard that cannot run and says
-nothing is the failure this project keeps paying for.
+`tools/check_api_level.py` and `tools/check_guards.py` need the platform's own `api-versions.xml`.
+Without `API_XML`, `tools/verify.sh` reports those gates as SKIPPED; with it, the API-floor baseline and
+guard-polarity checks run. APK-dependent resource and authority checks also require `APK`, `AAPT2` and the
+build's `AUTHORITY_MAP`; skipped gates are printed explicitly. `tools/verify.sh` with no argument looks
+for `build/tree` and exits 1 telling you to build first or pass a tree.
 
 ### Build (needs the keystore; a stranger cannot do this)
 
@@ -260,7 +263,10 @@ Gates `build.sh` runs before its single gate, in order: class references (`check
 ratchets (`check_vendor_classes.py` with `tools/ratchets.env`), this file's marker (`check_agents.py`), the
 API floor and guard polarity (`check_api_level.py`, `check_guards.py`), content:// authorities
 (`check_content_authorities.py`), manifest resource references (`check_manifest_refs.py`), and resource ids
-(`check_resource_ids.py`). `tools/verify.sh` runs the same set against a tree you already have.
+(`check_resource_ids.py`). `tools/verify.sh` runs the source-tree gates against an existing decode, then runs the API-floor and
+guard-polarity gates when `API_XML` is supplied, and the resource/authority gates when the built APK,
+`AAPT2` and authority map are supplied. It is not a substitute for `build.sh`'s final manifest, archive,
+signing and release-provenance checks.
 
 `ALLOW_FOREIGN_CERT=1` relaxes only the certificate comparison, for a local build signed with a throwaway
 key. The workflow never sets it.
@@ -351,7 +357,7 @@ or, with no SDK installed, from the platform zip:
 
 ### The counters
 
-    tools/verify.sh                                   # every guard, both ratchets, the marker
+    tools/verify.sh                                   # source-tree gates; optional API/APK gates need their inputs
     tools/check_vendor_classes.py --tree build/tree --top 20
     tools/check_resource_ids.py --apk build/filemanager.apk --tree build/tree --aapt2 <bt>/aapt2
 
