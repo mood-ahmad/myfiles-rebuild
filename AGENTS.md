@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 260f70b250da9f2f7be7dcc451016d57ab9c5ac3 -->
+<!-- state_commit: 54a7a3bdfe404597b491ae27bad4102b489e875f -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -394,24 +394,27 @@ or, with no SDK installed, from the platform zip:
 
 - a call site above the floor that the baseline does not list **fails the build**;
 - a missing baseline file is exit 2, not a pass; a missing `api-versions.xml` fails the build too;
-- the baseline opens with `# ratchet: 43` and **may only shrink**: the tool fails when the file holds more
+- the baseline opens with `# ratchet: 44` and **may only shrink**: the tool fails when the file holds more
   entries than that number, and `--emit-baseline` refuses to write a larger set than the file it replaces.
-  It has shrunk twice: 55 -> 45 when the thirteen `Stream.toList()` sites became one compat call, and
-  45 -> 43 when `Activity.overrideActivityTransition(III)` gave way to the API-1 `overridePendingTransition`
-  in `MainActivity` and `AbsDialogStyleActivity`. **What that cost:** on 34 and up the open and close
-  transitions can no longer carry different animations. This app set both to the same pair
-  (`0x7f010000` / `0x7f010001`), so nothing visible changed here - which is the whole reason this was the
-  cheapest site to take. A site where the two calls differ is a different tradeoff and does not qualify.
+  Its history, because the number has moved in both directions and each move has a reason:
+  - 55 -> 45: the thirteen `Stream.toList()` sites became one compat call.
+  - 45 -> 43: the two `overrideActivityTransition` sites became the API-1 `overridePendingTransition`.
+  - 43 -> 46: the port/aosp merge brought the owner's `Api34` compat class, which gathers three API-34
+    calls behind one guard each instead of at the call sites. That supersedes the 45 -> 43 change above:
+    the platform call is kept on 34 and up, one guard covers it, and the site is recorded inside the
+    class. A merge is the only thing allowed to move this number up, and it says so here.
+  - 46 -> 44: `Api34.streamToList` and `Api34.deriveDimension` had no callers left once the patches
+    converted those sites, so both methods went and their lines with them.
 - a site is recorded once per file, so a *second* call site of the same method in an already-listed file
   would not fail the gate. Counting per call site is a known gap, not a feature.
-- **What the remaining 43 are, measured by the file each line names.** None of them is in
-  `com/sec/android/app/myfiles`: the app's own source has no above-floor call site left, and the two
-  transitions sites were the last. The rest is bundled code - 22 in obfuscated bundled classes
+- **What the remaining 44 are, measured by the file each line names.** One is the app's own: the guarded
+  call inside `ui/compat/Api34.smali`. The other 43 are bundled code - 22 in obfuscated bundled classes
   (`smali_classes2`/`3`: `o3`, `p1`, `q1`, `c9`, `e7`, `m3`, `vu`, `sg`, `ao`), 8 in androidx, 8 in
   Microsoft's identity/FIDO library, 5 in the Samsung SDK (SCS `ImageUpscaler`, Bixby2). So the ratchet is
-  no longer a queue of app fixes: every line past 43 costs a library fork or a capability, and the spec's
-  "every remaining line explained" is met by saying which of those each line is. The command that produces
-  this split is the baseline file itself - `cut -f2 tools/api-floor-baseline.tsv | sort | uniq -c`.
+  no longer a queue of app fixes: every line past the compat class costs a library fork or a capability,
+  and the spec's "every remaining line explained" is met by saying which of those each line is. The
+  command that produces this split is the baseline file itself -
+  `cut -f2 tools/api-floor-baseline.tsv | sort | uniq -c`.
 
 ### The counters
 
@@ -419,9 +422,10 @@ or, with no SDK installed, from the platform zip:
     tools/check_vendor_classes.py --tree build/tree --top 20
     tools/check_resource_ids.py --apk build/filemanager.apk --tree build/tree --aapt2 <bt>/aapt2
 
-Ceilings live in `tools/ratchets.env` (`VENDOR_MAX` 68 sites / 15 classes, `VENDOR_MEMBER_MAX` 13 sites,
-both re-measured after the second port/aosp merge and both only going down from there). They are ceilings, not targets:
-they come down by hand as work lands, and a rise fails the build.
+Ceilings live in `tools/ratchets.env` and are **45 class operands across 12 classes** and **13 member
+sites across 12 members**, both measured with the command above on a freshly patched tree. They are
+ceilings, not targets: they come down by hand as work lands, and a rise fails the build. The number in the
+file is the arbiter - quote the measurement, not this paragraph.
 
 ### Other documents, and what each is for
 
