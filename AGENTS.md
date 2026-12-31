@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: ca0d8037c925b24b237080040c139235e65f3eff -->
+<!-- state_commit: ae5f1d9528376fe2ccc789697e978b4c640dca8a -->
 <!-- state_date: 2026-12-31 -->
 
 ## What this is
@@ -261,37 +261,24 @@ refuses when HEAD has moved more than a few commits past that commit.
 
 ## Current state
 
-- `main`: the Samsung build, shipped as v0.2.11, signed with the retired key. Everything built from
-  2026-12-31 on is signed with the release key.
-- `port/aosp`: minSdk 33, the hidden-method wrappers in place (0 direct `semGetMyUserId` call sites), the
-  API-level checker written, and the AOSP judge past install: run 52888895484 installed, launched, and
-  died in `MyFilesApplication.onCreate` on `SemPersonaManager` - see the trap section above.
-- Known open: that Knox class reference (`tl/d0`, `tl/x1`); the four above-30 API call sites; the five
-  Samsung SDK features not yet gated; no storage abstraction yet; no successful launch yet.
-- Item parked mid-work on `main`: the delete dialog's blocking count (`ConfirmDeleteDialogFragment`) -
-  design agreed (count on a background executor, show only final numbers), not written.
-
-## Working with the owner
-
-- Nothing reaches him unless it has been verified first. A fix that has not been proven to fire is not a
-  fix, and a check that cannot fail has not checked anything.
-- No guessing. Find the confirmed cause before writing the change, and when the cause is not confirmed,
-  say that in the same sentence as the finding.
-- Say what is solved and what is not, together. "Fixed" has been said here before when it was not, and
-  that costs more than the delay would have.
-- Quality before speed. He has said plainly that time is not the constraint as long as the work is clean.
-- No change without a clear request from him. Discussing an idea is not a request to build it.
-- When he points at a specific place, touch that place and not the neighbourhood.
-- Every piece of work is matched to a real source, and it ends up on GitHub rather than on someone's
-  machine.
-- When a decision is his - device support, a visible behaviour change, anything that costs him something -
-  put the trade-off to him in numbers and let him choose. Never choose quietly on his behalf.
+- Floor 33. The artifact reports it: `aapt2 dump badging` says `minSdkVersion:'33'`. Android 11 and 12
+  cannot install it, which was a deliberate trade for dropping a whole class of structural wall.
+- The app now gets through `Application.onCreate`, through `MainActivity.onCreate`'s permission and
+  manager setup, and into the activity itself on a plain AOSP API 34 image. It does not yet survive a
+  full launch: each judge run ends at the next Samsung member the code touches, and each one is fixed
+  and re-measured.
+- Counters, both ratcheted in `build.sh`: 62 class operands naming a Samsung class AOSP never has
+  (16 classes), and 63 references to Samsung members on AOSP types (34 members). A guard around a call
+  is not a wrapper: the site stays counted until it goes through a compat.
+- The judge's harness now grants permissions up front, treats only a FATAL EXCEPTION in our own process
+  as a crash, and takes the screenshot it always promised.
 
 ## The next three steps
 
-1. Fix the launch crash: `tl/d0.<init>` and `tl/x1` must stop naming `SemPersonaManager` where an
-   instruction resolves it. Then re-run the fast judge and read the next crash; expect a queue of them,
-   each one a Samsung class reached from `Application.onCreate`.
-2. The four floor-30 call sites on the browsing path, one commit each, in the order of the table above.
-3. Gate the five Samsung SDK features off where the SDK is absent, naming the screen each disappears
-   from; then the storage-volume abstraction over AOSP `StorageManager`.
+1. Keep walking the launch path: each judge run names the next Samsung member, and each one gets the
+   same treatment - a reflective wrapper with a stated default, or a guard whose fallback already
+   existed. `tools/check_vendor_classes.py --top 40` is the queue, ordered by how often each member
+   appears.
+2. When the fast judge is green end to end, run the real judge: arm64 with native libraries present,
+   same commit. That is the only run that can close milestone 1.
+3. Then the voice-search replacement, the four gates, and the storage-volume abstraction.
