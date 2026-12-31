@@ -92,11 +92,11 @@ shot() {  # shot <route>
   adb exec-out screencap -p </dev/null > "$OUT/shots/${1//\//_}.png" 2>/dev/null
 }
 
-# Twelve, not six: the settings screen's own report read "Cloud accounts|OneDrive|Google Drive|File
-# management" and stopped, which is why the table was changed on a guess about what "File management"
-# was. A report that truncates the screen it is describing hides exactly the evidence the next change
-# needs.
-texts() { $PY tools/ci/uiauto.py texts "$OUT/ui.xml" 2>/dev/null | head -12 | paste -sd'|' -; }
+# Twenty, not six and not twelve. Six hid the settings screen's own content behind "File management",
+# and twelve was exactly the number of items that screen has - so a report of twelve cannot say whether
+# the list ends there or was cut. The cap has to sit above what the screen shows, or the next question
+# ("is About My Files below the fold?") cannot be answered from the artifact.
+texts() { $PY tools/ci/uiauto.py texts "$OUT/ui.xml" 2>/dev/null | head -20 | paste -sd'|' -; }
 
 is_blank() { $PY tools/ci/uiauto.py blank "$OUT/ui.xml" 2>/dev/null; }
 

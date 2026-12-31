@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c893d048918bd3a2c874b618fd2defa9ffd06c49 -->
+<!-- state_commit: c1c1da7135ddcdb7ca39138d0160525238f8994c -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -46,7 +46,7 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 
 ## Where the work stands (2026-12-31)
 
-Head of `main`: **`c893d048`**.
+Head of `main`: **`c1c1da71`**.
 
 Proven, with the run that proves it:
 
@@ -66,8 +66,9 @@ Proven, with the run that proves it:
   `mFocusedApp` apart and counts a popup as ours only when the second names us, so a system dialog is
   still refused. Run `52910964466` on `cceaf106` is the proof: 14 ok, 0 crashes, `settings` reading
   `ok`, and `home/downloads/first` opening the file view off the seeded probe file.
-- **The settings table is set from the screen, not from a guess.** Run `52912254875` reports twelve
-  texts per screen now, and they show "File management" is a section header over switches, while
+- **The settings table is set from the screen, not from a guess.** The walk reports up to twenty
+  texts per screen now - twelve was exactly the number of items the settings screen has, so a report
+  of twelve could not say whether the list ended there. Run `52912254875` reported twelve, and they show "File management" is a section header over switches, while
   "Advanced" is the entry that opens a sub-screen. The four settings routes hang off `settings/advanced`
   from this commit; whether Storage, Notifications, General and Help are there is the next run's
   question, and the table says so rather than pretending.
