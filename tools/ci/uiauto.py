@@ -89,6 +89,35 @@ def find_all(root, value):
     return out
 
 
+def bounds(node):
+    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
+    if not m:
+        return None
+    return tuple(int(v) for v in m.groups())
+
+
+def area(node):
+    b = bounds(node)
+    return 0 if not b else max(0, b[2] - b[0]) * max(0, b[3] - b[1])
+
+
+def scrollables(root):
+    out = []
+    for node in nodes(root):
+        if node.get("scrollable") != "true":
+            continue
+        if bounds(node):
+            out.append(node)
+    return out
+
+
+def contains(outer, inner):
+    o, i = bounds(outer), bounds(inner)
+    if not o or not i:
+        return False
+    return i[0] >= o[0] and i[1] >= o[1] and i[2] <= o[2] and i[3] <= o[3]
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__.strip(), file=sys.stderr)
@@ -112,19 +141,39 @@ def main(argv):
         return 0 if len(visible_labels(root)) < 2 else 1
 
     if command == "first":
-        # The first real list row: clickable, carrying a label, and below the toolbar. Used by routes
-        # that open "whatever the first item in this list is", which is what a file manager shows.
+        # The first real list row: clickable, carrying a label, and INSIDE the list that scrolls.
+        # The old rule was "the topmost clickable labelled node below y=150", and on the Images and
+        # Downloads screens the view-mode control sits exactly there: both `@first` routes tapped it,
+        # opened the "Folder view | File view" menu, changed the screen, and reported ok without ever
+        # opening a file. The list container is what tells a row from a toolbar control, and the dump
+        # marks it scrollable.
         best = None
-        for node in nodes(root):
-            if node.get("package") in IGNORE_PACKAGES:
+        for container in sorted(scrollables(root), key=lambda c: -area(c)):
+            inside = [n for n in nodes(root)
+                      if n.get("clickable") == "true" and label(n)
+                      and n.get("package") not in IGNORE_PACKAGES
+                      and contains(container, n)]
+            if not inside:
                 continue
-            if node.get("clickable") != "true" or not label(node):
-                continue
-            centre = bounds_centre(node)
-            if not centre or centre[1] < 150:
-                continue
-            if best is None or centre[1] < best[1]:
+            # The row nearest the top of the list, which is the first one a person would tap.
+            row = min(inside, key=lambda n: bounds_centre(n)[1])
+            centre = bounds_centre(row)
+            if centre:
                 best = centre
+                break
+        if not best:
+            # No scrollable list on this screen: fall back to the toolbar rule rather than returning
+            # nothing, and say so, because a screen without a list is a different question.
+            for node in nodes(root):
+                if node.get("package") in IGNORE_PACKAGES:
+                    continue
+                if node.get("clickable") != "true" or not label(node):
+                    continue
+                centre = bounds_centre(node)
+                if not centre or centre[1] < 150:
+                    continue
+                if best is None or centre[1] < best[1]:
+                    best = centre
         if not best:
             return 1
         print("%d %d" % best)

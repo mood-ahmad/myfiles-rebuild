@@ -27,25 +27,31 @@
 # home/install already covers. One route, one screen, and a selector that matches the shipped text.
 
 home	-	-
-home/downloads	home	Downloads
+home/downloads	home	Downloads	File view
 home/downloads/first	home/downloads	@first
-home/docs	home	Docs
-home/images	home	Images
+home/docs	home	Docs	TXT
+home/images	home	Images	File view
 home/images/first	home/images	@first
-home/audio	home	Audio
-home/videos	home	Videos
+home/audio	home	Audio	Audio files
+home/videos	home	Videos	
+# home/videos has no expect text: the only unique text on that screen is its empty state ("No videos"),
+# which is a fact about the device's contents, not about the screen - the day a video lands there the
+# expectation breaks for a reason that has nothing to do with the app. Its breadcrumb reads "Videos",
+# the same word as the home tile, so it cannot tell the two screens apart. Left empty on purpose.
 # No `home/apk` route. The home screen has no APK tile in this build: run 52917983181's twenty-text
 # report lists Downloads, Docs, Images, Audio, Videos, Install files, Recent files, Storage, Internal
 # storage, Utilities, Manage storage, Trash and Search, and nothing else. "Install files" is the APK
 # entry and `home/install` already walks it, so a route for a tile that does not exist only ever
 # reported "no node matching".
-home/install	home	Install files
-home/recent	home	Recent files
-home/storage	home	Internal storage
-home/manage	home	Manage storage
-home/search	home	Search
-home/overflow	home	More options
-settings	home/overflow	Settings
+home/install	home	Install files	Installation files
+home/recent	home	Recent files	
+# home/recent has no expect text: its only distinguishing label is the date-group header ("Today"),
+# which is content, not structure, and the screen carries no breadcrumb of its own. Left empty on purpose.
+home/storage	home	Internal storage	Essentials
+home/manage	home	Manage storage	Large files
+home/search	home	Search	Filters
+home/overflow	home	More options	Settings
+settings	home/overflow	Settings	My Files settings
 # What two runs settled about the settings screen, so nobody guesses a third time. Run 52912254875 read
 # twelve texts and run 52913301735 confirmed it: the screen is two section headers over switches -
 # "File management" (Allow mobile data usage, Show hidden system files, Show cloud files in categories,
@@ -65,7 +71,7 @@ settings/storage	settings	Storage
 settings/notifications	settings	Notifications
 settings/general	settings	General
 settings/help	settings	Help
-settings/about	settings	About My Files
+settings/about	settings	About My Files	App info
 # @scroll: two swipes up the content column, then a dump. It answers questions a plain dump cannot,
 # like whether "About My Files" sits below the fold of the settings screen or is absent from the build.
 settings/bottom	settings	@scroll
