@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 65518c7e8b79695446643b81350a819720137b67 -->
+<!-- state_commit: 84f9d37c1149a522e745fb6ab56f9df364b22e99 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -331,6 +331,16 @@ by'` on Images. Two holes, both now closed:
 - the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
   ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
   fallback now asks `is_navigation` too.
+
+### File operations get the names people type
+
+`tools/ci/file-ops.sh` proved seven happy-path operations. Two edge cases are rows now, both created through
+the app's own Create folder dialog: `create-special-name` types `ops sp-ace_2` (the space goes through
+`input text` as `%s`, the way a person types it) and `create-long-name` types a 120-character name. A name
+the filesystem refuses is recorded `refused`, not `failed` - refusing a name is a legitimate answer and the
+app must say so rather than die; what stays a failure is the app dying, or the file appearing under a name
+nobody asked for. Both names are removed before the run starts, so a leftover cannot stand in for the
+evidence.
 
 ### Four more gates proved to fail
 

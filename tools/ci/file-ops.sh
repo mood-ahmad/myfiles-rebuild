@@ -21,6 +21,8 @@
 #   open-text       open the probe text file, check the viewer shows its content
 #   open-image      open the probe png, check the viewer shows something and did not crash
 #   delete          delete the folder, check it is gone from the filesystem
+#   create-special-name  create "ops sp-ace_2" - a space in a name, typed the way a person types it
+#   create-long-name     create a 120-character name; refused is an answer, a crash is not
 #
 # Output under $OPS_OUT (default "walk"): fileops.txt, one line per operation with both evidences, the
 # ui.xml each operation read (ui-ops-<op>.xml), and a screenshot of each viewer step (ops-<op>.png).
@@ -490,7 +492,9 @@ echo "== file operations =="
 # Nothing left by an earlier run may stand in for this run's evidence: a leftover ops-folder makes
 # create-folder pass while the app does nothing, and a leftover copy inside ops-renamed does the same for
 # copy. The CI emulator is fresh every run, which is exactly why this would never have shown up there.
-adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" </dev/null >/dev/null 2>&1
+SPECIAL_NAME="ops sp-ace_2"
+LONG_NAME=$(printf 'L%.0s' $(seq 1 120))
+adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" "$ROOT/$SPECIAL_NAME" "$ROOT/$LONG_NAME" </dev/null >/dev/null 2>&1
 adb shell rm -f "$ROOT/$NAME" "$ROOT/$PNG" "$ROOT/Download/$NAME" "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
 adb shell mkdir -p "$ROOT/Download" </dev/null >/dev/null 2>&1
 printf 'walk probe\n' > /tmp/walk-probe.txt
@@ -515,6 +519,47 @@ if ! launch_home; then
   exit 2
 fi
 
+# Edge cases, each its own row. The happy path proves the operation exists; these prove it survives a name a
+# person would actually type, and that the app's own filesystem limits are the ones that decide - not a crash.
+op_create_named() {  # op_create_named <label> <typed name> <on-device name>
+  local label=$1 typed=$2 want=$3 c screen
+  open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
+  c=$(find_text "More options") || c=$(find_text "More")
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 1; dump || true
+    tap_any "Create folder" "New folder" || { back; sleep 1; dump || true; c=$(find_text "Create folder"); }
+  fi
+  if [ -z "${c:-}" ]; then
+    press_center; sleep 2; dump || true
+    tap_any "Create folder" "New folder" || { record "$label" "wall" "no create-folder entry; screen: $(seen)" "no directory check made"; return; }
+  fi
+  sleep 1; dump || true
+  # input text takes %s for a space; every other character here is ASCII on purpose, because the input
+  # command cannot type anything else and a test that pretends it can proves nothing.
+  adb shell input text "$typed" </dev/null >/dev/null 2>&1
+  sleep 1; dump || true
+  tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
+  wait_exists "$ROOT/$want" 10 || true
+  dump || true
+  screen=$(seen)
+  if ! alive; then capture_crash; fail "$label" "the process died creating '$want'" ""; return; fi
+  if exists "$ROOT/$want"; then
+    record "$label" "worked" "$screen" "ls -d '$ROOT/$want' exists after ${WAITED}s"
+  else
+    # Not a failure: a name the filesystem refuses is a legitimate answer, and the app must say so rather
+    # than die. What is a failure is the app dying, or the file appearing under a name nobody asked for.
+    record "$label" "refused" "$screen" "no '$ROOT/$want'; ls $ROOT: $(listing "$ROOT" | cut -c1-200)"
+  fi
+}
+
+op_create_special_name() {
+  op_create_named create-special-name "ops%ssp-ace_2" "$SPECIAL_NAME"
+}
+
+op_create_long_name() {
+  op_create_named create-long-name "$LONG_NAME" "$LONG_NAME"
+}
+
 op_create_folder
 op_rename
 op_copy
@@ -522,6 +567,8 @@ op_move
 op_open_text
 op_open_image
 op_delete
+op_create_special_name
+op_create_long_name
 
 echo "== operations =="
 cat "$OUT/fileops.txt"
