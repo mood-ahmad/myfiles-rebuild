@@ -45,6 +45,14 @@ echo "== pass: unreachable =="
 PKG="$PKG" ACT="$ACT" MODE=unreachable OUT=update-channel-unreachable bash tools/ci/update-channel.sh
 unreachable=$?
 
+# The paths the update passes never touch, and where the API-34 guards actually live: the text viewer
+# (em/b, the viewer's own toList), a bottom sheet (za/d), and a drag (tl/t). Run after the update passes so
+# the notification evidence is collected first and a crash here cannot hide it.
+echo "== pass: viewer, sheet, drag =="
+PKG="$PKG" ACT="$ACT" OUT=app-paths bash tools/ci/emulator-app-paths.sh
+paths=$?
+
 echo "reachable pass: $reachable"
 echo "unreachable pass: $unreachable"
-[ "$reachable" = 0 ] && [ "$unreachable" = 0 ]
+echo "paths pass: $paths"
+[ "$reachable" = 0 ] && [ "$unreachable" = 0 ] && [ "$paths" = 0 ]

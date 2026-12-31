@@ -15,6 +15,7 @@ on:
       - tools/ci/update-stub.patch
       - tools/ci/update-log.patch
       - tools/ci/emulator-update-channel.sh
+      - tools/ci/emulator-app-paths.sh
       - patches/smali_classes3_update_channel.patch
       - patches/smali_classes3_update_worker.patch
       - patches/smali_classes3_menu_manager_update_channel.patch
@@ -90,4 +91,5 @@ jobs:
             install.log
             update-channel/**
             update-channel-unreachable/**
+            app-paths/**
           if-no-files-found: warn
