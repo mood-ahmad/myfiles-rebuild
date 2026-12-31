@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: df0f6b9c1a2c953e568ea72a667be967a90becb0 -->
+<!-- state_commit: ba3fc0c9b745c07749805360a9ccf91d780f655c -->
 <!-- state_date: 2026-12-31 -->
 
 ## What this is
@@ -28,16 +28,23 @@ functions - keep the whole car, change the motor. That is the port, and it happe
 
 `tools/build.sh` (run from the repository root):
 
-1. decodes `base/myfiles-15.6.03.3.apk` into `build/tree` with the vendored `tools/apktool.jar`;
-2. runs `tools/patch_manifest.py` on the binary manifest: package rename, authorities, permissions,
-   versionCode, and (for the port) `--min-sdk 30`;
-3. applies `patches/*.patch` through `patches/apply.sh` - every patch must apply at zero offset and
-   with no fuzz;
-4. compiles the smali to dex with apktool, or recompiles `res/` when `RESOURCE_REBUILD=1`;
-5. repacks the original zip with the patched manifest, the patched (or rebuilt) `resources.arsc` and
+The order matters, and it is not the order you would guess: the manifest and the resource table are
+patched before the APK is ever decoded, because both are patched in place on the base APK's own files.
+
+0. preconditions: `tools/check-env.sh` - JDK 17, build-tools with `zipalign -P`, `aapt2`, `dexdump`,
+   apktool, the keystore and its certificate fingerprint;
+1. `tools/patch_manifest.py` on the binary manifest: package rename, authorities, permissions,
+   versionCode, and `--min-sdk 33`;
+2. `tools/patch_arsc.py` on `resources.arsc` - the package-name and string-pool rewrite. Miss this and
+   the APK still builds, and resource lookups resolve to the old package at run time;
+3. decodes `base/myfiles-15.6.03.3.apk` into `build/tree` with the vendored `tools/apktool.jar`;
+4. applies `patches/*.patch` through `patches/apply.sh` - every patch must apply at zero offset and
+   with no fuzz - then the class-reference, vendor-class and authority checks;
+5. compiles the smali to dex with apktool, or recompiles `res/` when `RESOURCE_REBUILD=1`;
+6. repacks the original zip with the patched manifest, the patched (or rebuilt) `resources.arsc` and
    the new dex files;
-6. `zipalign -P 16` and `apksigner` with the release keystore;
-7. verifies the artifact and refuses to finish if anything is wrong.
+7. `zipalign -P 16` and `apksigner` with the release keystore, then verifies the artifact and refuses
+   to finish if anything is wrong - including `check-release.py`'s certificate and provenance gates.
 
 Environment: JDK 17, build-tools 35 (the `zipalign -P 16` floor), the keystore. See
 `docs/build-environment.md`; `tools/check-env.sh` verifies all of it and says what to install.
@@ -201,6 +208,13 @@ Three milestones, in order.
    S Pen viewers. 189 of the 194 non-app Samsung classes live here.
 3. **The rest**: the integrations that only make sense on a Samsung device.
 
+To measure anything here you need `tools/check_api_level.py` and the platform's own
+`api-versions.xml`, which is not vendored (5 MB of SDK data that belongs to the SDK, and a stale copy
+would answer the question wrongly). It ships with every SDK platform at
+`$ANDROID_HOME/platforms/android-<N>/data/api-versions.xml`; without an installed platform, download
+`https://dl.google.com/android/repository/platform-34-ext7_r03.zip` and take `android-34/data/api-versions.xml`
+from it. The tool is not wired into `build.sh` because it needs that file; run it by hand.
+
 Measured numbers behind the plan, in `docs/port-milestone1.md`. Measure against `build/tree` (the patched
 tree), not `tree/` (the pristine decode) - an earlier set of numbers was taken against the pristine copy
 and undercounted what the wrappers had already fixed: 194 non-app Samsung classes tree-wide and 5 on the
@@ -248,6 +262,22 @@ refuses when HEAD has moved more than a few commits past that commit.
   Samsung SDK features not yet gated; no storage abstraction yet; no successful launch yet.
 - Item parked mid-work on `main`: the delete dialog's blocking count (`ConfirmDeleteDialogFragment`) -
   design agreed (count on a background executor, show only final numbers), not written.
+
+## Working with the owner
+
+- Nothing reaches him unless it has been verified first. A fix that has not been proven to fire is not a
+  fix, and a check that cannot fail has not checked anything.
+- No guessing. Find the confirmed cause before writing the change, and when the cause is not confirmed,
+  say that in the same sentence as the finding.
+- Say what is solved and what is not, together. "Fixed" has been said here before when it was not, and
+  that costs more than the delay would have.
+- Quality before speed. He has said plainly that time is not the constraint as long as the work is clean.
+- No change without a clear request from him. Discussing an idea is not a request to build it.
+- When he points at a specific place, touch that place and not the neighbourhood.
+- Every piece of work is matched to a real source, and it ends up on GitHub rather than on someone's
+  machine.
+- When a decision is his - device support, a visible behaviour change, anything that costs him something -
+  put the trade-off to him in numbers and let him choose. Never choose quietly on his behalf.
 
 ## The next three steps
 

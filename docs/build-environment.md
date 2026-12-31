@@ -8,7 +8,7 @@ is missing, so run that first; this page says why each one is required and where
 | --- | --- | --- |
 | JDK | Temurin/OpenJDK **17.0.21.1+2** | Adoptium: <https://adoptium.net/temurin/releases/?version=17>. Any 17.x JDK works; apktool and apksigner both need 11 or newer, and 17 is what has been tested |
 | Android build-tools | **35.0.0** | `sdkmanager "build-tools;35.0.0"` from the Android command-line tools. 35 is the minimum, not a preference: `zipalign -P 16` (16 KiB page alignment for native libraries) first appears there, and the build refuses a set whose zipalign cannot do it |
-| apktool | **2.9.3**, vendored | `tools/apktool.jar`, committed. Nothing to install |
+| apktool | **2.11.1**, vendored | `tools/apktool.jar`, committed. Nothing to install |
 | signing keystore | release key generated 2026-12-31, alias `myfiles-release`, certificate SHA-256 `ef5061bb012e96a5d24aa4b4f517f85111995ddb3ccb28774b5e0226275e9195`, valid to 2056-12-19 | **not in this repository, and must not be.** See below |
 
 ## Environment variables the build reads
@@ -17,8 +17,8 @@ is missing, so run that first; this page says why each one is required and where
 | --- | --- | --- |
 | `KEYSTORE` | yes | path to the keystore file |
 | `KS_PASS` | yes | store password |
-| `KEY_ALIAS` | yes | `dbg` for the project key |
-| `KEY_PASS` | yes | key password |
+| `KEY_ALIAS` | yes | `myfiles-release` for the project key |
+| `KEY_PASS` | yes | key password (same value as `KS_PASS` for the current key) |
 | `JAVA_HOME` | no | used if set; the build falls back to `java` on `PATH` |
 | `BUILD_TOOLS` | no | path to a build-tools set; without it the build searches `$ANDROID_HOME/build-tools` and `$ANDROID_SDK_ROOT/build-tools` for the newest set whose zipalign can align to 16 KiB |
 | `APKTOOL` | no | defaults to `tools/apktool.jar` |

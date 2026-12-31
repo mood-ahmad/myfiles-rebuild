@@ -25,8 +25,12 @@ if [ -z "$java" ]; then
 else
   v=$("$java" -version 2>&1 | head -1)
   say "java" "$v  ($java)"
+  # build.sh is written and tested against 17, and the toolchain it drives (apktool 2.11.1, build-tools
+  # 35) is the combination that produced every APK here. Anything else is untested, so say so plainly
+  # rather than letting a build fail later in a place that looks unrelated.
   case "$v" in
-    *'"1.8'*|*' 8.'*|*' 9.'*|*' 10.'*) bad "java" "JDK 11 or newer is required; apktool and apksigner will not run on this one." ;;
+    *'"17.'*) : ;;
+    *) bad "java" "JDK 17 is what this build is tested against; $v is not. Set JAVA_HOME to a JDK 17." ;;
   esac
 fi
 
@@ -62,6 +66,18 @@ else
     *) bad "build-tools" "this zipalign has no -P option, so native libraries cannot be aligned to
                       16 KiB. Use build-tools 35 or newer." ;;
   esac
+fi
+
+# the two build-tools binaries build.sh calls by name
+if [ -n "$bt" ]; then
+  for tool in aapt2 dexdump; do
+    if [ -x "$bt/$tool" ]; then
+      say "$tool" "$bt/$tool"
+    else
+      bad "$tool" "missing from $bt. build.sh calls it, so the build stops without it; install the
+                   full build-tools package rather than a partial copy."
+    fi
+  done
 fi
 
 # keystore
