@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 176d8d53685227abd5b5edd1500cf31a7dd7e928 -->
+<!-- state_commit: e3b0d2d4f979a238318c1ce1f5f4cc2c31274a2d -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -284,6 +284,24 @@ the one the owner used for `SectionIndexerHandler`: **the earlier entry in ORDER
 The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decode before believing the
 tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
 without anyone editing ORDER.
+
+### `@first` was tapping chrome, and one route said ok on the home screen
+
+Run `53028950813` (33) at `176d8d53`: `home/downloads/first` reported `slow` ("no change within 10s") and
+`home/images/first` reported **`ok` standing on the home screen**. Both first-log files name the node the
+selector picked - `class=TextView text='All' desc='All, Tab' bounds=[10,96][56,126]` on Downloads, and
+`class=ImageButton desc='Go to My Files home' bounds=[18,94][55,131]` on Images. `first` took "the clickable
+labelled node nearest the top of the scroll container", and the tab strip and the app bar's home button are
+inside that container; the up-arrow exclusion added earlier only caught `desc='Navigate up'` and anything
+above y=100, and both of these sit at y=111 and y=112.
+
+`is_navigation` now also rejects a `content-desc` ending in `", Tab"`, the app bar's home button, and
+`ImageButton`/`Button` classes - a row in this app is a TextView or a layout. `tools/tests/test_uiauto_first.py`
+holds both dumps from that run's first-logs and asserts the row below the chrome.
+
+The `ok` on the home screen is the part that matters beyond this fix: `home/images/first` has no frozen
+expect text, so a route that opens the wrong screen still reports success. The `@first` routes need expect
+texts before they can be trusted.
 
 ### A hunk count that says 60 for a 61-line hunk
 

@@ -39,7 +39,8 @@ def short_class(name):
     return name.rsplit(".", 1)[-1]
 
 
-NAV_DESCS = {"navigate up", "back", "close", "more options", "menu", "search"}
+NAV_DESCS = {"navigate up", "back", "close", "more options", "menu", "search",
+             "go to my files home"}
 
 
 def is_navigation(node):
@@ -51,7 +52,19 @@ def is_navigation(node):
     screen - run 53025913838's walk/first-*.txt names it: class=ImageButton desc='Navigate up'
     bounds=[0,28][60,88]. A control in the app bar is not a row, whatever contains it.
     """
-    if (node.get("content-desc") or "").strip().lower() in NAV_DESCS:
+    desc = (node.get("content-desc") or "").strip().lower()
+    if desc in NAV_DESCS:
+        return True
+    # A tab is chrome, not a row: on the Downloads screen the "All" tab sits at [10,96][56,126], inside
+    # the same ScrollView as the files, and it is the topmost labelled clickable node in it. Run
+    # 53028950813's walk/first-home_downloads_first.txt names it: class=TextView text='All'
+    # desc='All, Tab'. Tapping it changes nothing, so the route reported "slow".
+    if desc.endswith(", tab"):
+        return True
+    # A button is chrome too: with the tab and the home button excluded, the topmost labelled clickable
+    # node on the Downloads screen was the view-mode ImageButton at [270,96][310,126]. A row in this app
+    # is a TextView or a layout, never an ImageButton.
+    if short_class(node.get("class") or "") in {"ImageButton", "Button"}:
         return True
     centre = bounds_centre(node)
     return bool(centre) and centre[1] < 100
