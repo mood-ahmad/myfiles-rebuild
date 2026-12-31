@@ -235,14 +235,25 @@ if tap_clear home "Trash"; then
   adb shell ls -l /sdcard/Download/probe.txt </dev/null 2>&1 | tr -d '\r' > "$OUT/trash-download-after.txt"
   record "trash" "in download after delete" "$(head -1 "$OUT/trash-download-after.txt" | cut -c1-120)"
   # this adb rejects --projection, so ask for whole rows instead
-  adb shell content query --uri content://media/external/file --where "_display_name LIKE 'probe%'" </dev/null 2>&1 | tr -d '\r' | head -5 > "$OUT/trash-mediastore.txt"
+  # no spaces in the where clause: adb shell splits its arguments, so "_display_name LIKE 'probe%'" arrives as
+  # three of them and content prints its usage instead of an answer, which is what the last two runs recorded.
+  adb shell content query --uri content://media/external/file --where _display_name=probe.txt </dev/null 2>&1 | tr -d '\r' | head -5 > "$OUT/trash-mediastore.txt"
   record "trash" "mediastore" "$(paste -sd'|' - < "$OUT/trash-mediastore.txt" | cut -c1-220)"
   adb shell content query --uri content://media/external/file --where "is_trashed=1" </dev/null 2>&1 | tr -d '\r' | head -5 > "$OUT/trash-mediastore-trashed.txt"
   record "trash" "mediastore trashed rows" "$(paste -sd'|' - < "$OUT/trash-mediastore-trashed.txt" | cut -c1-220)"
   # A file that is in no folder and in no trash has to be somewhere, so look for it by name across the volume
   # and list the hidden directories at the root - a Samsung trash keeps the file under a dot directory.
-  adb shell find /sdcard -iname '*probe*' </dev/null 2>/dev/null | tr -d '\r' | head -8 > "$OUT/trash-find.txt"
+  # /sdcard is a symlink, and find does not descend into a symlink it was handed as the starting point, so the
+  # empty result in run 53036825763 proved nothing. Search the real path, and list the folder the file came from
+  # and the places a Samsung trash would keep it.
+  adb shell find /storage/emulated/0 -iname '*probe*' </dev/null 2>/dev/null | tr -d '\r' | head -8 > "$OUT/trash-find.txt"
   record "trash" "find on volume" "$(paste -sd'|' - < "$OUT/trash-find.txt" | cut -c1-220)"
+  adb shell ls -la /sdcard/Download </dev/null 2>&1 | tr -d '\r' | head -12 > "$OUT/trash-download-ls.txt"
+  record "trash" "download folder now" "$(paste -sd'|' - < "$OUT/trash-download-ls.txt" | cut -c1-220)"
+  adb shell ls -la /storage/emulated/0/.Trash /storage/emulated/0/Android/.Trash /storage/emulated/0/.trash </dev/null 2>&1 | tr -d '\r' | head -12 > "$OUT/trash-dirs.txt"
+  record "trash" "trash dirs" "$(paste -sd'|' - < "$OUT/trash-dirs.txt" | cut -c1-260)"
+  adb shell ls -la /storage/emulated/0 </dev/null 2>&1 | tr -d '\r' | head -20 > "$OUT/trash-root-real.txt"
+  record "trash" "volume root real" "$(paste -sd'|' - < "$OUT/trash-root-real.txt" | cut -c1-300)"
   adb shell ls -la /sdcard </dev/null 2>/dev/null | tr -d '\r' | head -25 > "$OUT/trash-root-ls.txt"
   record "trash" "volume root" "$(paste -sd'|' - < "$OUT/trash-root-ls.txt" | cut -c1-300)"
   # The trash page reads a provider called sectrash. Whether this image has it decides whether an empty trash
