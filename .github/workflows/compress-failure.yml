@@ -79,7 +79,8 @@ jobs:
         if: env.APK != ''
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: ${{ inputs.api_level }}
+          # A push has no inputs, so the default has to be here as well as in run-name.
+          api-level: ${{ inputs.api_level || '34' }}
           target: default
           arch: x86_64
           disable-animations: true
