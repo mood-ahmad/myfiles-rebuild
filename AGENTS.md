@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: ce2148e9ad0cb6079a1dd0dbd3399a6f2fd6c514 -->
+<!-- state_commit: cd1fbafc9a38496b6793723fa3ca0982686e38e5 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -511,6 +511,14 @@ drops Android 13 as well and needs the owner's decision, not ours.
   under, and neither is Samsung's any more. Fixing the sign-in itself needs an Azure app registration
   for this package and certificate, which is the owner's decision; what this tree can do is fail with a
   message instead of a crash.
+  The tree half is already closed, checked rather than assumed: `ij/c.b` is called from exactly two
+  places and both catch what MSAL throws - `ij/d.a(Context)` inside a try whose handler is
+  `catch Lcom/microsoft/identity/client/exception/MsalException;` (it logs the class, errorCode and
+  errorMsg as "refreshToken()] ... during refresh"), and `i3/o` (phaseMSALClientSignIn) inside
+  `catch Ljava/lang/Exception;` (it logs "phaseMSALClientSignIn()] exception occur : ..."). No third
+  caller exists, and no other class calls createMultipleAccountPublicClientApplication. So a failed
+  sign-in is a logged error and an empty account list, not a crash - which is what the port can do
+  without an app registration.
 - Floor 33 in the artifact. The fast judge is green: run 52899575728 installed, launched, and the app
   stayed up with the real My Files home screen on a plain AOSP API 34 image - tiles, Recent files,
   storage, the search bar.
