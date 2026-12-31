@@ -99,11 +99,12 @@ def judge(tree, path, line, need):
 
     const_at = None
     const_val = None
-    for j in range(sdk_at, cj):
+    # Smali often loads the constant before reading SDK_INT. Search from the
+    # method start, retaining the last matching const assignment before the branch.
+    for j in range(method_start + 1, cj):
         m = CONST.match(lines[j])
         if m and m.group(1) in (a, b) and m.group(1) != sdk_reg:
             const_at, const_val = j, int(m.group(2), 0)
-            break
     if const_at is None:
         return "UNKNOWN", "comparison at line %d is not against a constant" % (cj + 1)
     if const_val != need:

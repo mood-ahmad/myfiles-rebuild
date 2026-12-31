@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 6e8e5040b90ab77a6e1e368b76ac569c5374fb51 -->
+<!-- state_commit: 9582dd845867d5233e3b048ec10490d02bbb0d1e -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -48,7 +48,7 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 
 **Offline verifier coverage corrected:** `tools/verify.sh` now enforces the API-floor baseline and guard-polarity check when `API_XML` is supplied, and the resource-id, manifest-reference and content-authority checks when a built APK and its authority map are supplied. Missing optional inputs are reported as SKIPPED; this script does not replace the full signed-artifact checks in `build.sh`.
 
-**Guard checker scope corrected:** `tools/check_guards.py` now scopes SDK reads and branch labels to the method containing the call, normalizes reversed comparison operands, and reports equality comparisons as UNKNOWN instead of treating them as valid lower-bound guards. Regression coverage lives in `tools/tests/test_check_guards.py` and runs with `python3 -m unittest discover -s tools/tests -p 'test_*.py'`.
+**Guard checker scope corrected:** `tools/check_guards.py` now scopes SDK reads and branch labels to the method containing the call, normalizes reversed comparison operands, and reports equality comparisons as UNKNOWN instead of treating them as valid lower-bound guards. Regression coverage lives in `tools/tests/test_check_guards.py` and runs with `python3 -m unittest discover -s tools/tests -p 'test_*.py'`; a push/PR workflow now runs that suite automatically.
 
 **TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
