@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3149d3b612f879ac5e301c2303ee527e68477acc -->
+<!-- state_commit: 1b6a654d9130216db957a73c9b5be5b48409a224 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -46,7 +46,7 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 
 ## Where the work stands (2026-12-31)
 
-Head of `main`: **`3149d3b6`**.
+Head of `main`: **`1b6a654d`**.
 
 Proven, with the run that proves it:
 
@@ -58,6 +58,12 @@ Proven, with the run that proves it:
   a green run. **No 33 run has ever been green.** Do not describe the floor as proven beyond launching.
 - **The fast judge at 34 is green** on earlier heads (`52905494421` at `7db23d02`). The 34 run on the
   current head is `52911296563`.
+- **A popup this app opened is not another app.** Run `52909540985` recorded
+  `settings  wrong-app` because the overflow menu's focus line carries no package
+  (`mCurrentFocus=Window{... PopupWindow:ed92112}`). `on_top` now reads `mCurrentFocus` and
+  `mFocusedApp` apart and counts a popup as ours only when the second names us, so a system dialog is
+  still refused. Run `52910964466` on `cceaf106` is the proof: 14 ok, 0 crashes, `settings` reading
+  `ok`, and `home/downloads/first` opening the file view off the seeded probe file.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher
