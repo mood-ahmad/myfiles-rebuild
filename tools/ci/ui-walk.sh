@@ -345,7 +345,22 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
   dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice"; continue; }
   local_before=$(sig)
   if [ "$selector" = "@first" ]; then
-    coords=$($PY tools/ci/uiauto.py first "$OUT/ui.xml" 2>/dev/null)
+    # What the rule picked, and the screen it picked it on, both on the record. A route whose tap
+    # leaves the list and a route whose tap lands on the right row look identical in the report
+    # line - they are only distinguishable from the node the rule chose and the screen it saw.
+    firstlog="$OUT/first-$(printf '%s' "$route" | tr '/' '_').txt"
+    # Standing in the right place is a precondition, not a detail: `@first` taps "the first row",
+    # and the first row of the wrong screen is still a row. The parent route promised a text of its
+    # own, so require it here - before the tap - and say which text was missing when it is not.
+    pexp=$(expect_of "$parent")
+    if [ -n "$pexp" ] && ! texts | grep -qF -- "$pexp"; then
+      shot "$route"
+      record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+        "before the tap the screen is not where parent '$parent' left off (no '$pexp'): $(texts)"
+      continue
+    fi
+    coords=$($PY tools/ci/uiauto.py first "$OUT/ui.xml" 2>"$firstlog")
+    printf 'pre-tap screen: %s\n' "$(texts)" >> "$firstlog"
   else
     coords=$(find_scrolled "$selector")
   fi

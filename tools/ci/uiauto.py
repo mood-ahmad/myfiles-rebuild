@@ -34,6 +34,11 @@ def nodes(root):
         yield node
 
 
+def short_class(name):
+    """The class without its package: the package prefix is the same on every row of a dump."""
+    return name.rsplit(".", 1)[-1]
+
+
 def label(node):
     return (node.get("text") or "").strip() or (node.get("content-desc") or "").strip()
 
@@ -148,6 +153,7 @@ def main(argv):
         # opening a file. The list container is what tells a row from a toolbar control, and the dump
         # marks it scrollable.
         best = None
+        why = "no scrollable container carried a clickable labelled node"
         for container in sorted(scrollables(root), key=lambda c: -area(c)):
             inside = [n for n in nodes(root)
                       if n.get("clickable") == "true" and label(n)
@@ -160,6 +166,11 @@ def main(argv):
             centre = bounds_centre(row)
             if centre:
                 best = centre
+                why = ("container %s %s holds %d clickable labelled node(s); nearest the top is "
+                       "class=%s text=%r desc=%r bounds=%s"
+                       % (short_class(container.get("class") or "?"), container.get("bounds"),
+                          len(inside), short_class(row.get("class") or "?"), row.get("text") or "",
+                          row.get("content-desc") or "", row.get("bounds")))
                 break
         if not best:
             # No scrollable list on this screen: fall back to the toolbar rule rather than returning
@@ -174,8 +185,15 @@ def main(argv):
                     continue
                 if best is None or centre[1] < best[1]:
                     best = centre
+                    why = ("FALLBACK, no list on this screen: class=%s text=%r desc=%r bounds=%s"
+                           % (short_class(node.get("class") or "?"), node.get("text") or "",
+                              node.get("content-desc") or "", node.get("bounds")))
         if not best:
+            # Said out loud: a route that finds nothing to tap and a route whose tap was decided by a
+            # fallback rule are different facts, and only the first is visible from the exit code.
+            sys.stderr.write("first: nothing to tap - %s\n" % why)
             return 1
+        sys.stderr.write("first: %s\n" % why)
         print("%d %d" % best)
         return 0
 
