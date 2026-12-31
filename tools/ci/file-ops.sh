@@ -37,7 +37,6 @@ NAME=${OPS_FILE:-walk-probe.txt}
 PNG=${OPS_PNG:-walk-probe.png}
 FOLDER=${OPS_FOLDER:-ops-folder}
 RENAMED=${OPS_RENAMED:-ops-renamed}
-MOVE_NAME=${OPS_MOVE_FILE:-ops-move.txt}
 
 mkdir -p "$OUT"
 : > "$OUT/fileops.txt"
@@ -285,6 +284,12 @@ op_copy() {
   screen=$(seen)
   if exists "$ROOT/$RENAMED/$NAME" && exists "$ROOT/$NAME"; then
     record copy "worked" "$screen" "ls shows $NAME in $ROOT and in $ROOT/$RENAMED"
+    # The copy's verdict is recorded from the device above, so the copy has served its purpose. Leaving it
+    # there turns the next step into a question instead of a move: three runs recorded "You already have a
+    # file named walk-probe.txt in the destination folder. Skip | Replace | Rename" as a failed move, and a
+    # fourth, moving a file of its own, never reached the picker. Clear the copy out of the destination so
+    # the move starts from an empty folder and is judged by where the file ends up.
+    adb shell rm -f "$ROOT/$RENAMED/$NAME" </dev/null >/dev/null 2>&1
   else
     fail copy "$screen" "ls $ROOT/$RENAMED: $(listing "$ROOT/$RENAMED"); ls $ROOT: $(listing "$ROOT")"
   fi
@@ -292,16 +297,10 @@ op_copy() {
 
 op_move() {
   local c rc screen
-  # A move of the file the copy step just put in the destination is a question, not a move: the app asks
-  # "You already have a file named walk-probe.txt in the destination folder. Skip | Replace | Rename" and
-  # answering it correctly depends on the build. Runs 52971380792, 52971384015 and 52973763017 all recorded
-  # that dialog as a failed move. The move is judged by where a file ends up, not by which file it is, so
-  # it gets one of its own and never meets the copy.
-  adb shell "echo ops-move > $ROOT/$MOVE_NAME" </dev/null >/dev/null 2>&1
   open_storage || { record move "wall" "could not open Internal storage" "no device check made"; return; }
-  select_row "$MOVE_NAME"; rc=$?
-  [ $rc -eq 2 ] && { capture_crash; fail move "the process died selecting $MOVE_NAME" ""; return; }
-  [ $rc -ne 0 ] && { fail move "$MOVE_NAME has no row to select: $(seen)" ""; return; }
+  select_row "$NAME"; rc=$?
+  [ $rc -eq 2 ] && { capture_crash; fail move "the process died selecting $NAME" ""; return; }
+  [ $rc -ne 0 ] && { fail move "$NAME has no row to select: $(seen)" ""; return; }
   c=$(find_text "Move") || { fail move "no Move action on the selection toolbar: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
   c=$(pick_destination "$RENAMED") || { fail move "the destination picker has no $RENAMED folder after entering Internal storage and 3 swipes: $(seen)" ""; return; }
@@ -317,8 +316,8 @@ op_move() {
     tap_node "$c"; sleep 3; dump || true
   fi
   screen=$(seen)
-  if exists "$ROOT/$RENAMED/$MOVE_NAME" && ! exists "$ROOT/$MOVE_NAME"; then
-    record move "worked" "$screen" "$MOVE_NAME is in $ROOT/$RENAMED and gone from $ROOT"
+  if exists "$ROOT/$RENAMED/$NAME" && ! exists "$ROOT/$NAME"; then
+    record move "worked" "$screen" "$NAME is in $ROOT/$RENAMED and gone from $ROOT"
   else
     fail move "$screen" "ls $ROOT/$RENAMED: $(listing "$ROOT/$RENAMED"); ls $ROOT: $(listing "$ROOT")"
   fi
