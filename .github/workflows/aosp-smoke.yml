@@ -175,6 +175,7 @@ jobs:
             walk/after-walk-*
             walk/after-ops-*
             walk/expect-candidates.tsv
+            walk/first-*.txt
           if-no-files-found: warn
 
       # An artifact is only readable by someone holding a token: even on a public repository the download
