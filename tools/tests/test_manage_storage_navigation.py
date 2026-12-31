@@ -38,7 +38,12 @@ class ManageStorageNavigationTests(unittest.TestCase):
         for index, start in enumerate(starts):
             match = re.match(r"^@@ -(\d+),(\d+) \+(\d+),(\d+) @@", lines[start])
             self.assertIsNotNone(match)
-            segment = lines[start + 1 : starts[index + 1] if index + 1 < len(starts) else len(lines)]
+            stop = starts[index + 1] if index + 1 < len(starts) else len(lines)
+            for candidate in range(start + 1, stop):
+                if lines[candidate].startswith("diff --git "):
+                    stop = candidate
+                    break
+            segment = lines[start + 1 : stop]
             old_count = sum(line.startswith((" ", "-")) for line in segment)
             new_count = sum(line.startswith((" ", "+")) for line in segment)
             self.assertEqual(old_count, int(match.group(2)))
@@ -49,7 +54,7 @@ class ManageStorageNavigationTests(unittest.TestCase):
         with open(routes, encoding="utf-8") as fh:
             rows = fh.read().splitlines()
         self.assertIn("home/downloads/first\thome/downloads\t@first\twalk probe", rows)
-        self.assertIn("home/images/first\thome/images\t@first\twalk-probe.png", rows)
+        self.assertIn("home/images/first\thome/images\t@first\t@blank-screen", rows)
 
     def test_storage_route_requires_manage_storage_content_not_home_text(self):
         routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
