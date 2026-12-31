@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 582489a88b0b2418e0a1d61fc40b6daae3b552e1 -->
+<!-- state_commit: 8a63c81cc7516fa27b3b5febc2397e4b354521d8 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -286,6 +286,14 @@ Each one exists because it failed first.
 3. **Shrink the API floor baseline, one site per fix, each with its run.** Bar: the count and the ratchet
    come down together and no fix is a stub. `TextView.setLineHeight(IF)` is the known hard one: no faithful
    pre-34 equivalent, so it needs a decision, not a substitute.
+   - **Parked, not pending: the three velocity sites in `p1/c.smali`.** They are guarded and the guard is
+     verified (run `52917983181`, `OK 4, INVERTED 0`). They could leave the baseline by deleting the 34
+     path and calling the API-1 overloads always, which would take the count from 45 to 42. That was
+     offered and refused, and the reason belongs here: on 34 and up the per-device fling values would
+     become the default ones, so the number would fall because behaviour was quietly reduced. A baseline
+     that records a real guarded site is honest; a smaller one bought that way is worse than the number it
+     improves. If the baseline ever has to reach zero as a release gate, that is a decision with a cost
+     that goes to the owner with the tradeoff named, not a fix folded into a shrink.
 4. **Re-run the fast judge at 34 after each of the above.** Bar: still green, so a 33 fix is shown not to
    have broken the level we already had.
 5. **arm64 with native libraries.** Bar: a green run with `arch=arm64-v8a strip_native=false`.
