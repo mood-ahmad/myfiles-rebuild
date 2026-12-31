@@ -57,7 +57,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,2141 @@
+@@ -0,0 +1,2188 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -2199,6 +2199,53 @@ new file mode 100644
 +
 +    return v0
 +.end method
++
++# Notification.Builder.setShortCriticalText(String) is Samsung's: on AOSP the invoke throws
++# NoSuchMethodError where it stands, which is what killed OperationService when a compress started
++# (crash-compress-run.txt, run 52945299191: at b1.g.a, from OperationService.onStartCommand). The wrapper
++# takes Objects so the call site does not have to prove the register's type to the verifier.
++.method public static semSetShortCriticalText(Ljava/lang/Object;Ljava/lang/Object;)V
++    .locals 5
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    const-string v1, "setShortCriticalText"
++
++    const/4 v2, 0x1
++
++    new-array v2, v2, [Ljava/lang/Class;
++
++    const/4 v3, 0x0
++
++    const-class v4, Ljava/lang/String;
++
++    aput-object v4, v2, v3
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x1
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    aput-object p1, v1, v2
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    return-void
++.end method
++
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
