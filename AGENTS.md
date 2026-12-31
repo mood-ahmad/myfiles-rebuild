@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7b5769a341233c572149b6c180b207cf30d47025 -->
+<!-- state_commit: 3487ce22ceba5d509e71abdb6723c1344b06f60c -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -115,7 +115,10 @@ Proven, with the run that proves it:
   `52933520907` proves the guard: the Copy picker launches, nothing crashes, and the step reaches the
   destination picker's confirm. What it then found was the launcher - the picker is its own activity and
   confirming it left the task there - so the copy step force-stops, relaunches and re-enters Download
-  before it counts the rows, instead of judging whatever happens to be in front.
+  before it counts the rows, instead of judging whatever happens to be in front. Run `52935012108` shows
+  the re-entry working and the copy itself not happening: Download came back with one row, so either the
+  confirm tap was not the picker's confirm or the copy landed somewhere else. The failed row now carries
+  the picker's own texts, captured while it was open, so the next run says which of the two it is.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads

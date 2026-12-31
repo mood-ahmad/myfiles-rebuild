@@ -194,9 +194,12 @@ before=$(rows_of "$NAME")
 tap ${centre% *} ${centre#* }
 sleep 3
 dump || { record "fileops/copy" "dump-failed" "could not read the destination picker"; exit 0; }
+# What the picker offered, kept for the row: run 52935012108 copied nothing and the failure row could
+# only describe the list it went back to, not the picker that decided it.
+picker=$(seen)
 ! alive && { capture_crash; record "fileops/copy" "crash" "the process died when Copy was tapped"; exit 0; }
 centre=$(find_bottom "Copy") || centre=$(find_bottom "Paste") || centre=$(find_bottom "Done") \
-  || { record "fileops/copy" "missing" "the destination picker offers no confirm button: $(seen)"; exit 0; }
+  || { record "fileops/copy" "missing" "the destination picker offers no confirm button: $picker"; exit 0; }
 tap ${centre% *} ${centre#* }
 sleep 3
 ! alive && { capture_crash; record "fileops/copy" "crash" "the process died while copying"; exit 0; }
@@ -217,7 +220,7 @@ after=$(rows_of "$NAME")
 if [ "$after" -gt "$before" ]; then
   record "fileops/copy" "ok" "$NAME now appears $after time(s), was $before"
 else
-  record "fileops/copy" "failed" "$NAME still appears $after time(s) after Copy: $(seen)"
+  record "fileops/copy" "failed" "$NAME still appears $after time(s) after Copy; the picker offered: $picker"
 fi
 
 # Select the row again: the rename closed the selection, so the delete below starts from a fresh press.
