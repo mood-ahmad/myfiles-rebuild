@@ -708,6 +708,19 @@ if ! "$PYTHON" "$ROOT/tools/check_resource_files.py" --apk "$OUT" --tree "$TREE"
 fi
 grep -E "^OK:" "$FILES_REPORT" || true
 
+# 5c. every reflective lookup in a compat wrapper must be written down in
+#     docs/hidden-api-inventory.md. The wrappers are reflective on purpose, so a wrong class name, a
+#     wrong method name or a wrong parameter list fails quietly at run time: the lookup returns nothing
+#     and the fallback runs. Nothing else in the build notices a typo that turns a feature off on every
+#     device, including the ones that have it.
+HIDDEN_REPORT=$WORK/verify-hidden-api.txt
+if ! "$PYTHON" "$ROOT/tools/check_hidden_api.py" --tree "$TREE" > "$HIDDEN_REPORT" 2>&1; then
+  grep -vE "^UNDOCUMENTED" "$HIDDEN_REPORT" | sed 's/^/   /' || true
+  grep -E "^UNDOCUMENTED" "$HIDDEN_REPORT" | head -20 | sed 's/^/   /' || true
+  echo "a compat wrapper looks up a member docs/hidden-api-inventory.md does not name" >> "$PROBLEMS"
+fi
+grep -E "documented," "$HIDDEN_REPORT" || true
+
 # 6. every content:// literal in the tree must name an authority the built manifest
 #    declares, or another app's. A near miss - the wrong case, an old name a patch put
 #    back by hand - does not throw: query() falls through to NO_MATCH and the feature is

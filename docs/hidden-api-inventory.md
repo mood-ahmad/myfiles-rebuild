@@ -24,13 +24,14 @@ an order of magnitude, which is what happened in the room's "21 calls" figure: t
 as distinct hidden framework members, and it is not 21 call sites.
 
 ## Hidden framework APIs (21)
-
+## Hidden framework APIs (46)
 | Member | Signature | Sites | Files |
 | --- | --- | --- | --- |
 | `android.app.Activity.semOverridePendingTransition` | `(II)V` | 1 | `BixbyActivity$showNetWorkSettingDialog$1.smali` |
 | `android.app.Dialog.semSetAnchor` | `(Landroid/view/View;)V` | 1 | `DialogUtils$setDialogAnchorView$1.smali` |
 | `android.app.Dialog.semSetAnchor` | `(II)V` | 5 | `DialogUtils.smali` |
 | `android.app.Dialog.semSetAnchor` | `(Landroid/view/View;I)V` | 1 | `DialogUtils.smali` |
+| `android.app.Notification$Builder.setShortCriticalText` | `(Ljava/lang/String;)` | 1 | `HiddenApiCompat.smali` |
 | `android.content.pm.PackageManager.semGetApplicationIconForIconTray` | `(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;` | 3 | `FreeUpSpaceListItemAdapter.smali`, `ManageStorageOtherAppListAdapter.smali`, `ManageStorageSubListInterface.smali` |
 | `android.content.res.Configuration.semIsPopOver` | `()Z` | 6 | `NetworkStorageManageActivity.smali`, `SettingAboutMyFiles.smali`, `SettingHome.smali`, `LayoutUtils.smali`, `ScreenUtils.smali` |
 | `android.os.UserHandle.semGetMyUserId` | `()I` | 2 | `MyFilesProvider.smali`, `SettingsIndexablesProvider.smali` |
@@ -48,6 +49,41 @@ as distinct hidden framework members, and it is not 21 call sites.
 | `android.widget.EditText.semRequestAccessibilityFocus` | `()Z` | 2 | `MyFilesSearchView.smali`, `SearchCurrentFolderChipDelegator.smali` |
 | `android.widget.ImageView.semSetHoverPopupType` | `(I)V` | 3 | `FileListAdapterItemHelper.smali`, `AirViewListenerHelper.smali` |
 | `android.widget.TextView.semSetButtonShapeEnabled` | `(Z)V` | 5 | `CopyMoveBottomViewManager.smali`, `HomeGroupAdapter.smali`, `FileListItemSearchRecent.smali`, `SortByItemLayout.smali` |
+| `android.os.SemSystemProperties.get` | `(Ljava/lang/String;)` | 1 | `HiddenApiCompat.smali` |
+| `android.os.SemSystemProperties.getBoolean` | `(Ljava/lang/String;Z)` | 1 | `HiddenApiCompat.smali` |
+| `android.os.SemSystemProperties.get` | `(Ljava/lang/String;Ljava/lang/String;)` | 1 | `HiddenApiCompat.smali` |
+| `android.os.SemSystemProperties.getInt` | `(Ljava/lang/String;I)` | 1 | `HiddenApiCompat.smali` |
+| `android.os.SemSystemProperties.getSalesCode` | `-` | 1 | `HiddenApiCompat.smali` |
+| `android.os.SemSystemProperties.getCountryIso` | `-` | 1 | `HiddenApiCompat.smali` |
+| `android.os.SemSystemProperties.getCountryCode` | `-` | 1 | `HiddenApiCompat.smali` |
+| `com.samsung.android.os.SemTemperatureManager.getThermistor` | `(I)` | 1 | `HiddenApiCompat.smali` |
+| `com.samsung.android.view.SemWindowManager.getInstance` | `-` | 1 | `SemWindowManagerCompat.smali` |
+| `com.samsung.android.view.SemWindowManager.isFolded` | `-` | 1 | `SemWindowManagerCompat.smali` |
+| `getTemperature` | `-` | 1 | `HiddenApiCompat.smali` |
+| `android.view.HapticFeedbackConstants.semGetVibrationIndex` | `-` | 1 | `HiddenApiCompat.smali` |
+| `semManageExternalStorage` | `(I)` | 1 | `HiddenApiCompat.smali` |
+| `semSetPendingIntentAfterUnlock` | `(Landroid/app/PendingIntent;Landroid/content/Intent;)` | 1 | `HiddenApiCompat.smali` |
+| `semGetLidState` | `-` | 1 | `HiddenApiCompat.smali` |
+| `android.view.PointerIcon.semSetDefaultPointerIcon` | `(ILandroid/view/PointerIcon;)` | 1 | `HiddenApiCompat.smali` |
+| `semGetSystemFeatureLevel` | `(Ljava/lang/String;)` | 1 | `HiddenApiCompat.smali` |
+| `android.provider.Settings$System.semGetIntForUser` | `(Landroid/content/ContentResolver;Ljava/lang/String;II)` | 1 | `HiddenApiCompat.smali` |
+| `android.content.pm.SemUserInfo.getUserHandle` | `-` | 1 | `HiddenApiCompat.smali` |
+| `com.samsung.android.feature.SemFloatingFeature.getInstance` | `-` | 1 | `SemFloatingFeatureCompat.smali` |
+| `getString` | `(Ljava/lang/String;)Ljava/lang/String;` | 1 | `SemFloatingFeatureCompat.smali` |
+| `com.samsung.android.knox.SemPersonaManager.isSecureFolderId` | `(I)` | 1 | `KnoxCompat.smali` |
+| `com.samsung.android.app.SemDualAppManager.isDualAppId` | `(I)` | 1 | `KnoxCompat.smali` |
+| `com.samsung.android.app.SemDualAppManager.getDualAppProfileId` | `-` | 1 | `KnoxCompat.smali` |
+| `getMoveToKnoxMenuList` | `-` | 1 | `KnoxCompat.smali` |
+| `getKnoxIds` | `-` | 1 | `KnoxCompat.smali` |
+| `com.samsung.android.knox.SemPersonaManager.getKnoxInfoForApp` | `-` | 1 | `KnoxCompat.smali` |
+| `android.os.UserHandle.semGetIdentifier` | `-` | 1 | `UserIdCompat.smali` |
+| `android.os.UserHandle.semOf` | `(I)` | 1 | `UserIdCompat.smali` |
+| `android.os.UserManager.semGetUsers` | `-` | 1 | `UserIdCompat.smali` |
+| `android.os.UserManager.semIsGuestUser` | `-` | 1 | `UserIdCompat.smali` |
+| `android.content.Context.semCreatePackageContextAsUser` | `(Ljava/lang/String;ILandroid/os/UserHandle;)` | 1 | `UserIdCompat.smali` |
+
+A `-` in Signature means the parameter list cannot be established from the tree: the wrapper hands the object in as `java.lang.Object` and the call site builds no typed argument array. The row documents the member name only, and `tools/check_hidden_api.py` checks the name.
+
 
 ## Samsung platform classes not bundled in the APK (12)
 
@@ -124,7 +160,7 @@ turns a crash into a wrong screen, which is worse because it is silent.
 
 The wrapper is reflective, so a typo in a lookup name or a signature string is a permanent
 silent fallback. The build therefore checks every wrapped member's class name, method name and
-signature string against this inventory before it compiles: see `tools/check-hidden-api.py`.
+signature string against this inventory before it compiles: see `tools/check_hidden_api.py`, which runs as check 8 of `tools/verify.sh`.
 
 
 ### The wrapper pattern, once

@@ -83,7 +83,13 @@ def main():
 
         # Idempotent at the function, not by re-running the tool: patch_manifest is written to run once
         # on the base APK, and its authority rules refuse a manifest whose package is already renamed.
-        import patch_manifest
+        # Load the real module by path: "import patch_manifest" can resolve to the shim at tools/,
+        # which runs the real file as __main__ when imported, and another test may already have put
+        # that shim in sys.modules.
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("patch_manifest_real", TOOL)
+        patch_manifest = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(patch_manifest)
         once = open(added, "rb").read()
         twice_bytes, added_again = patch_manifest.add_uses_permission(once, [PERM])
         checks.append((added_again == [], "adding the same permission again adds nothing"))
