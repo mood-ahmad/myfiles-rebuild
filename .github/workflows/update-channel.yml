@@ -40,6 +40,22 @@ jobs:
       KEY_PASS: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+      # Every step below is gated on the signing material being present, so without the secrets this
+      # job skips the build, skips the device and still reports success - a green run that proves
+      # nothing. This makes that state a failure with the reason, instead of a pass that has to be
+      # noticed. The secret names are the ones this workflow reads at the top of the file.
+      - name: Refuse to go green without signing material
+        run: |
+          missing=""
+          [ -n "${KS_B64:-}" ] || missing="$missing KEYSTORE_B64"
+          [ -n "${KS_PASS:-}" ] || missing="$missing KEYSTORE_STORE_PASSWORD"
+          [ -n "${KEY_ALIAS:-}" ] || missing="$missing KEYSTORE_KEY_ALIAS"
+          [ -n "${KEY_PASS:-}" ] || missing="$missing KEYSTORE_KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::missing signing secret(s):$missing. Every build and device step in this workflow is gated on them, so without them the job would skip all its work and still report success."
+            exit 1
+          fi
+
 
       - uses: actions/setup-java@v4
         with:
@@ -90,4 +106,4 @@ jobs:
             install.log
             update-channel/**
             update-channel-unreachable/**
-          if-no-files-found: warn
+          if-no-files-found: error
