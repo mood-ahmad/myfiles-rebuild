@@ -20,6 +20,11 @@ home/images	home	Images
 home/images/first	home/images	@first
 home/audio	home	Audio
 home/videos	home	Videos
+# No `home/apk` route. The home screen has no APK tile in this build: run 52917983181's twenty-text
+# report lists Downloads, Docs, Images, Audio, Videos, Install files, Recent files, Storage, Internal
+# storage, Utilities, Manage storage, Trash and Search, and nothing else. "Install files" is the APK
+# entry and `home/install` already walks it, so a route for a tile that does not exist only ever
+# reported "no node matching".
 home/install	home	Install files
 home/recent	home	Recent files
 home/storage	home	Internal storage
@@ -27,15 +32,20 @@ home/manage	home	Manage storage
 home/search	home	Search
 home/overflow	home	More options
 settings	home/overflow	Settings
-# The settings screen shows categories, not the entries themselves: run 52906613753 read
-# "Cloud accounts|OneDrive|Google Drive|File management" and every settings/<entry> route below came
-# back "no node matching". File management is the category the storage, notification, general and help
-# entries live behind, so it gets its own route and the entries hang off it. About My Files is not on
-# that screen at all in this build; it stays listed so the gap is visible in the report rather than
-# silently dropped from the table.
-settings/filemanagement	settings	File management
-settings/storage	settings/filemanagement	Storage
-settings/notifications	settings/filemanagement	Notifications
-settings/general	settings/filemanagement	General
-settings/help	settings/filemanagement	Help
+# What two runs settled about the settings screen, so nobody guesses a third time. Run 52912254875 read
+# twelve texts and run 52913301735 confirmed it: the screen is two section headers over switches -
+# "File management" (Allow mobile data usage, Show hidden system files, Show cloud files in categories,
+# Edit home) and "Advanced" (Use in-app viewer for supported files). Tapping either header changes
+# nothing, which is the `slow` row both runs recorded.
+#
+# So Storage, Notifications, General, Help and About My Files are not on this screen in this build. They
+# are parented to `settings` rather than to a header, so the report says "no node matching" - the entry
+# is not there - instead of a chain of unreachable-parent rows that hides the finding.
+settings/storage	settings	Storage
+settings/notifications	settings	Notifications
+settings/general	settings	General
+settings/help	settings	Help
 settings/about	settings	About My Files
+# @scroll: two swipes up the content column, then a dump. It answers questions a plain dump cannot,
+# like whether "About My Files" sits below the fold of the settings screen or is absent from the build.
+settings/bottom	settings	@scroll

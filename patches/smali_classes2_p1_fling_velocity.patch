@@ -1,0 +1,110 @@
+diff --git a/smali_classes2/p1/c.smali b/smali_classes2/p1/c.smali
+--- a/smali_classes2/p1/c.smali
++++ b/smali_classes2/p1/c.smali
+@@ -55,7 +55,7 @@
+ 
+ # virtual methods
+ .method public final a(Landroid/view/MotionEvent;I)V
+-    .locals 8
++    .locals 10
+ 
+     invoke-virtual {p1}, Landroid/view/MotionEvent;->getSource()I
+ 
+@@ -106,10 +106,25 @@
+ 
+     move-result v7
+ 
++    sget v8, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v9, 0x22
++
++    if-lt v8, v9, :min_fling_33
++
+     invoke-virtual {v2, v6, p2, v7}, Landroid/view/ViewConfiguration;->getScaledMinimumFlingVelocity(III)I
+ 
+     move-result v6
+ 
++    goto :min_fling_done
++
++    :min_fling_33
++    invoke-virtual {v2}, Landroid/view/ViewConfiguration;->getScaledMinimumFlingVelocity()I
++
++    move-result v6
++
++    :min_fling_done
++
+     aput v6, v3, v5
+ 
+     invoke-virtual {p1}, Landroid/view/MotionEvent;->getDeviceId()I
+@@ -120,10 +135,25 @@
+ 
+     move-result v7
+ 
++    sget v8, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v9, 0x22
++
++    if-lt v8, v9, :max_fling_33
++
+     invoke-virtual {v2, v6, p2, v7}, Landroid/view/ViewConfiguration;->getScaledMaximumFlingVelocity(III)I
+ 
+     move-result v2
+ 
++    goto :max_fling_done
++
++    :max_fling_33
++    invoke-virtual {v2}, Landroid/view/ViewConfiguration;->getScaledMaximumFlingVelocity()I
++
++    move-result v2
++
++    :max_fling_done
++
+     aput v2, v3, v4
+ 
+     iput v0, p0, Lp1/c;->f:I
+@@ -185,10 +215,45 @@
+ 
+     invoke-static {p1}, Landroidx/activity/b;->s(Ljava/lang/Object;)V
+ 
++    sget v8, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v9, 0x22
++
++    if-lt v8, v9, :axis_33
++
+     invoke-virtual {v1, p2}, Landroid/view/VelocityTracker;->getAxisVelocity(I)F
+ 
+     move-result p1
+ 
++    goto :axis_done
++
++    :axis_33
++    const/4 p1, 0x0
++
++    if-nez p2, :axis_y
++
++    invoke-virtual {v1}, Landroid/view/VelocityTracker;->getXVelocity()F
++
++    move-result p1
++
++    goto :axis_done
++
++    :axis_y
++    const/4 v8, 0x1
++
++    if-ne p2, v8, :axis_none
++
++    invoke-virtual {v1}, Landroid/view/VelocityTracker;->getYVelocity()F
++
++    move-result p1
++
++    goto :axis_done
++
++    :axis_none
++    const/4 p1, 0x0
++
++    :axis_done
++
+     iget-object p2, p0, Lp1/c;->b:Lp1/d;
+ 
+     invoke-interface {p2}, Lp1/d;->e()F

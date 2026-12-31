@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 2be1e58c4c0685afad4c795bec7d6ba1436ce7ff -->
+<!-- state_commit: 83f3e17a56e45664c87449f5f2d30eaf98ee53bc -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -46,22 +46,90 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 
 ## Where the work stands (2026-12-31)
 
-Head of `main`: **`3149d3b6`**.
+Head of `main`: **`c1c1da71`**.
 
 Proven, with the run that proves it:
 
-- **The app launches on Android 13 (API 33) and shows the real home screen.** Run `52908862094`
-  (`api_level=33`) - its walk report's first line is
-  `home  ok  content  My Files|More options|Downloads|Docs|Images|Audio`, which is the app's own home
-  screen, and the run's `screen.png` is the same screen. **That run is red overall** - it recorded crashes
-  further down the walk - so the launch evidence is a screenshot and a walk line inside a failing run, not
-  a green run. **No 33 run has ever been green.** Do not describe the floor as proven beyond launching.
+- **The 33 walk is green with every gap named.** Run `52918906542` (`api_level=33`, headSha `582489a8`,
+  `sdk.txt` reading `33`): 16 routes `ok`, 5 `missing`, 0 crashes, conclusion `success`. The five are
+  the settings entries the scroll route proved absent, and nothing else is unnamed. `home/images/first`
+  is `ok` in that run because the walk seeds a real 1x1 PNG into `Pictures` and the Images list shows it
+  (`walk-probe.png`, 70 B) before the route taps the first row.
+- **The walk at API 33 is green.** Run `52915065609` (`api_level=33`, headSha `c893d048`, artifact
+  `sdk.txt` reading `33`): 14 routes `ok`, 0 crashes, run conclusion `success`. Its first line is
+  `home  ok  content  My Files|More options|Downloads|Docs|Images|Audio|Videos|Install files|Recent
+  files|Storage|Internal storage|26% used`, and `home/downloads/first` opened the file view off the
+  probe file. The 7 `missing` routes are named gaps, not failures: no images and no APKs on the image,
+  and the five settings entries that are not on this build's settings screen. Before this run the best
+  33 result was 8 ok / 5 crash, so the floor claim now rests on a green walk rather than on a
+  screenshot inside a red one.
 - **The fast judge at 34 is green** on earlier heads (`52905494421` at `7db23d02`). The 34 run on the
   current head is `52911296563`.
+- **A popup this app opened is not another app.** Run `52909540985` recorded
+  `settings  wrong-app` because the overflow menu's focus line carries no package
+  (`mCurrentFocus=Window{... PopupWindow:ed92112}`). `on_top` now reads `mCurrentFocus` and
+  `mFocusedApp` apart and counts a popup as ours only when the second names us, so a system dialog is
+  still refused. Run `52910964466` on `cceaf106` is the proof: 14 ok, 0 crashes, `settings` reading
+  `ok`, and `home/downloads/first` opening the file view off the seeded probe file.
+- **The settings table is set from the screen, not from a guess.** The walk reports up to twenty
+  texts per screen now - twelve was exactly the number of items the settings screen has, so a report
+  of twelve could not say whether the list ended there. Run `52912254875` reported twelve, and they show "File management" is a section header over switches, while
+  "Advanced" is the entry that opens a sub-screen. The four settings routes hang off `settings/advanced`
+  from this commit; whether Storage, Notifications, General and Help are there is the next run's
+  question, and the table says so rather than pretending.
+- **The settings screen has nothing below the fold.** Run `52916973889` added a scroll route
+  (`settings/bottom`): two swipes up the content column, then the dump, placed after the settings taps.
+  It reports the same twelve items the unscrolled dump shows, ending at "Use in-app viewer for supported
+  files". So the five `missing` settings routes are not below the fold: the entries are not in this
+  build's settings screen, and the `missing` rows are the report saying so.
+- **The settings screen has no Storage, Notifications, General, Help or About entry in this build.**
+  Run `52913301735` tapped "Advanced" too and got the same `slow` row as "File management": both are
+  section headers over switches. The four routes are parented to `settings` so the report says "no node
+  matching" - the entry is not there - rather than a chain of unreachable-parent rows that reads as a
+  harness problem. That is an app finding, not a table problem, and it is the honest current state.
+- **A long press on a file no longer has to crash.** The delete step found the defect (run `52921277625`)
+  and the next run captured the stack (`52922321769`, `walk/fileops-crash.txt`): `tl/d0.c()` calls
+  `SemPersonaManager.getKnoxInfoForApp`, which returns null on AOSP, and then reads a key off that null
+  bundle. Its only catch is `NoClassDefFoundError`, which covers the class being absent, not the call
+  returning nothing - so the selection menu died with `NullPointerException` on the long press. `c()` now
+  branches to its own catch when the bundle is null, which returns false, and `updateKnoxMenu` already
+  treats false as "no Knox menu" and returns. `d()` in the same class already had that null check, so
+  this makes the two agree. The patch is `patches/smali_classes3_tl_d0_knox_info.patch`, and the tree
+  assembles with it (three dex, `dexdump` ok). It is applied after `smali_classes3_knox_compat.patch`,
+  which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
+  put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
+  stated position`. A run that shows the long press surviving is next.
+- **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
+  operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
+  taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads
+  `walk/fileops.txt`. A crash in it fails the run, the same as a walk crash. Its rows are a report until
+  a run shows they can be trusted, and a step that cannot find its node says so ("no node matching")
+  instead of passing silently. Run `52920109159` came back "no Downloads entry on the home screen"
+  because `am start` resumed the task on the settings screen the walk's last route had opened, so the
+  script now force-stops the app and launches it cold, and backs out of a dialog before calling an
+  entry missing. That fix worked and the next run found a real defect: run `52921277625` recorded
+  `fileops/download ok` and then `fileops/select crash - the process died on the long press`. Long-
+  pressing a file in Download kills the app at API 33, and no route had ever touched it. The run could
+  not say why: the judge dumps `logcat.txt` right after launch, so a crash during the file operation had
+  no stack trace. The script now captures the crash buffer into `walk/fileops-crash.txt` and appends it
+  to `walk/crashes.txt` before it records the row. Rename, copy and move come after that crash is fixed.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher
   focused, dump failing, process dead).
+- **The fling helper no longer calls API-34 methods at the floor.** `smali_classes2/p1/c.smali` asked
+  `ViewConfiguration` for its per-device minimum and maximum fling velocity with the three-argument
+  overloads and `VelocityTracker.getAxisVelocity(axis)`, all added in 34. A fling at API 33 would have
+  thrown `NoSuchMethodError` there. Each call now sits behind an SDK_INT check and falls back to the
+  API-1 overloads: `getScaledMinimumFlingVelocity()` and `getScaledMaximumFlingVelocity()` on the same
+  `ViewConfiguration`, and `getXVelocity()`/`getYVelocity()` for axis 0 and axis 1, with any other axis
+  returning 0. The first version of this patch had the branch backwards - `if-ge` sent SDK_INT 33 into
+  the 34 call - and `check_guards.py` failed the build on it in run `52917685652` with "3 guard(s) send
+  the floor into the call they were written to avoid". It is `if-lt` now, and the local guard check
+  reads `OK 4, INVERTED 0`. The three call sites stay in `tools/api-floor-baseline.tsv`: the gate counts call sites,
+  not branches, and shrinking those lines means deleting the 34 path, which would drop the per-device
+  values on 34 and up. `tools/check_guards.py` reports the guarded site as OK, so the floor no longer
+  reaches the call it was written to avoid. The patched tree assembles: three dex files, `dexdump` ok.
 - **The API floor is a gate, not a report**: above-floor call sites not in `tools/api-floor-baseline.tsv`
   fail the build; a missing baseline or a missing platform table fails it too; and `tools/check_guards.py`
   fails it when a guard sends the floor *into* the call it was written to avoid (that mistake was made
@@ -69,10 +137,11 @@ Proven, with the run that proves it:
 
 Not proven, and not to be described as proven:
 
-- **A green walk at 33.** The last full walk (`52908862094`) was 8 ok / 5 crash / 2 missing /
-  5 unreachable-parent / 1 wrong-app.
-- **arm64 with native libraries** has never passed. The one attempt (`52899925352`) timed out booting the
-  emulator, which says nothing about the app.
+- **arm64 with native libraries** has never passed. Both attempts failed before the app ran: `52899925352`
+  timed out booting the emulator, and `52919791758` (`arch=arm64-v8a`, `strip_native=false`, headSha
+  `8a63c81c`) never saw the device at all - every poll answered `adb: device 'emulator-5554' not found`
+  and the job ended `Timeout waiting for emulator to boot`. That is the runner failing to start an arm64
+  emulator, not a finding about this app, and no arm64 claim can be made from either run.
 - **There is no verified local judge route.** No emulator has ever been booted on this machine (no Android
   SDK, no KVM), so the local commands below are untested here and are marked as such.
 
@@ -253,6 +322,14 @@ Each one exists because it failed first.
 3. **Shrink the API floor baseline, one site per fix, each with its run.** Bar: the count and the ratchet
    come down together and no fix is a stub. `TextView.setLineHeight(IF)` is the known hard one: no faithful
    pre-34 equivalent, so it needs a decision, not a substitute.
+   - **Parked, not pending: the three velocity sites in `p1/c.smali`.** They are guarded and the guard is
+     verified (run `52917983181`, `OK 4, INVERTED 0`). They could leave the baseline by deleting the 34
+     path and calling the API-1 overloads always, which would take the count from 45 to 42. That was
+     offered and refused, and the reason belongs here: on 34 and up the per-device fling values would
+     become the default ones, so the number would fall because behaviour was quietly reduced. A baseline
+     that records a real guarded site is honest; a smaller one bought that way is worse than the number it
+     improves. If the baseline ever has to reach zero as a release gate, that is a decision with a cost
+     that goes to the owner with the tradeoff named, not a fix folded into a shrink.
 4. **Re-run the fast judge at 34 after each of the above.** Bar: still green, so a 33 fix is shown not to
    have broken the level we already had.
 5. **arm64 with native libraries.** Bar: a green run with `arch=arm64-v8a strip_native=false`.

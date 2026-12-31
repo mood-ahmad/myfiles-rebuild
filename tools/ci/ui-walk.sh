@@ -88,7 +88,11 @@ shot() {  # shot <route>
   adb exec-out screencap -p </dev/null > "$OUT/shots/${1//\//_}.png" 2>/dev/null
 }
 
-texts() { $PY tools/ci/uiauto.py texts "$OUT/ui.xml" 2>/dev/null | head -6 | paste -sd'|' -; }
+# Twenty, not six and not twelve. Six hid the settings screen's own content behind "File management",
+# and twelve was exactly the number of items that screen has - so a report of twelve cannot say whether
+# the list ends there or was cut. The cap has to sit above what the screen shows, or the next question
+# ("is About My Files below the fold?") cannot be answered from the artifact.
+texts() { $PY tools/ci/uiauto.py texts "$OUT/ui.xml" 2>/dev/null | head -20 | paste -sd'|' -; }
 
 is_blank() { $PY tools/ci/uiauto.py blank "$OUT/ui.xml" 2>/dev/null; }
 
@@ -188,6 +192,21 @@ while IFS=$'\t' read -r route parent selector <&3; do
   if ! ensure_app; then
     shot "$route"
     record "$route" "wrong-app" "-" "focus is not $PKG: $(focus)"
+    continue
+  fi
+
+  # @scroll: reach what is below the fold. uiautomator dumps only what is laid out, so an entry that
+  # sits under the visible area of a list is invisible to a plain dump - which is why the settings
+  # screen's report ends at the last switch it shows and cannot say whether "About My Files" is below
+  # it or absent from the build. Two swipes up the content column, then the usual dump.
+  if [ "$selector" = "@scroll" ]; then
+    adb shell input swipe 540 1500 540 500 300 </dev/null >/dev/null 2>&1
+    sleep 1
+    adb shell input swipe 540 1500 540 500 300 </dev/null >/dev/null 2>&1
+    sleep 1
+    dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice after scrolling"; continue; }
+    shot "$route"
+    record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
     continue
   fi
 
