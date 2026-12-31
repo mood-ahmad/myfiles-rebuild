@@ -114,7 +114,14 @@ def main():
     ap.add_argument("--browsing-path", action="store_true",
                     help="use the recorded BROWSING_PATH list instead of --only, and print it")
     ap.add_argument("--floors", default="26,29,31,33")
-    ap.add_argument("--fail-above", type=int, default=None, help="exit non-zero if anything is above this")
+    ap.add_argument("--fail-above", type=int, default=None,
+                    help="gate: exit non-zero if any call site is above this floor and not in --baseline")
+    ap.add_argument("--baseline", default=None,
+                    help="file of 'class->method<TAB>file' lines recording the above-floor sites that exist "
+                         "today; a site not listed fails the gate. Without it every above-floor site fails. "
+                         "There is no flag that turns the gate off")
+    ap.add_argument("--emit-baseline", default=None,
+                    help="write the above-floor sites to this file in --baseline format, then judge")
     ap.add_argument("--top", type=int, default=8)
     args = ap.parse_args()
 
@@ -132,6 +139,7 @@ def main():
     floors = [int(x) for x in args.floors.split(",")]
 
     above = collections.defaultdict(collections.Counter)   # floor -> (class, method) -> count
+    sites = collections.defaultdict(set)                   # floor -> {(class, method, relative file)}
     example = {}
     unknown = 0
     total = 0
@@ -146,7 +154,9 @@ def main():
         for floor in floors:
             if since > floor:
                 above[floor][(cls, meth)] += 1
-                example.setdefault((floor, cls, meth), "%s:%d" % (os.path.relpath(path, args.tree), line))
+                rel = os.path.relpath(path, args.tree)
+                sites[floor].add((cls, meth, rel))
+                example.setdefault((floor, cls, meth), "%s:%d" % (rel, line))
 
     print("scanned      %d platform call sites (%d to methods or classes the API table does not know - "
           "Samsung additions live there and are counted separately below)" % (total, unknown))
@@ -186,11 +196,39 @@ def main():
         for (cls, meth), c in above[floor].most_common(args.top):
             print("             %4dx %s->%s   e.g. %s" % (c, cls, meth, example[(floor, cls, meth)]))
     if args.fail_above is not None:
-        n = sum(above[args.fail_above].values())
-        if n:
-            print("FAIL: %d call site(s) need an API above %d" % (n, args.fail_above))
+        f = args.fail_above
+        here = sorted(sites[f])
+        if args.emit_baseline:
+            with open(args.emit_baseline, "w", encoding="utf-8") as fh:
+                fh.write("# Call sites above floor %d that exist today. Each line is the site and the file "
+                         "it is in.\n# This file is the gate's memory, not its excuse: a new above-floor "
+                         "site anywhere fails the build,\n# and deleting a line here does not remove the "
+                         "call site.\n" % f)
+                for cls, meth, rel in here:
+                    fh.write("%s->%s\t%s\n" % (cls, meth, rel))
+            print("wrote        %d above-floor site(s) to %s" % (len(here), args.emit_baseline))
+        allowed = set()
+        if args.baseline:
+            if not os.path.isfile(args.baseline):
+                print("FAIL: no baseline at %s - a missing baseline would allow everything" % args.baseline,
+                      file=sys.stderr)
+                return 2
+            for line in open(args.baseline, encoding="utf-8"):
+                line = line.strip()
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) == 2:
+                    allowed.add((parts[0], parts[1]))
+        new = [x for x in here if ("%s->%s" % (x[0], x[1]), x[2]) not in allowed]
+        if new:
+            print("FAIL: %d call site(s) above floor %d that %s" %
+                  (len(new), f, "are not in %s" % args.baseline if args.baseline else "nothing allows"))
+            for cls, meth, rel in new[:args.top]:
+                print("             %s->%s in %s" % (cls, meth, rel))
             return 1
-        print("OK: nothing above floor %d" % args.fail_above)
+        print("OK: nothing above floor %d outside the recorded baseline (%d site(s) recorded)"
+              % (f, len(allowed)))
         return 0
     # Without --fail-above this run measured; it did not judge. It used to end with "OK: nothing above
     # the requested floors" whatever the numbers were, so a run that had just printed 76 call sites
