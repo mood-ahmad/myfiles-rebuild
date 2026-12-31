@@ -630,3 +630,18 @@ Re-measured at this base, on the tree with all 88 patches: 55 unknown classes / 
 instructions, 47 vendor operands / 13 classes, 13 Samsung members, 54 of 54 compat lookups, 2,042 = 2,042
 resource files, 15 permissions dropped with `verify_manifest` green, and the tree assembles at 58,936,001
 bytes.
+
+## The tenth rebase: `9307a74b`
+
+He fixed the three red tests himself, and better than this branch did: `547e1758` finds the SettingHome
+patch by the smali file it touches instead of by its name, so a rename cannot break them again. This
+branch's version of that fix is dropped rather than carried - two fixes for one defect is a defect.
+
+`settings/notifications` left `missing` in this delta: the four rows now read storage `ok`, notifications
+`ok`, general `missing`, help `missing`. Two of the four screens have moved, and F-022's trigger has still
+not fired.
+
+Re-measured on the 88-patch tree at this base, unchanged from `1fb26f86`: 55 unknown classes / 84 pairs /
+455 instructions, 47 vendor operands / 13 classes, 13 Samsung members, 54 of 54 compat lookups,
+2,042 = 2,042 resource files, 15 permissions dropped with `verify_manifest` green, assembler 58,936,001
+bytes, 58 python tests and the shell test green.
