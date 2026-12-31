@@ -380,9 +380,9 @@ fi
 # ------------------------------------------------------------- 6. repack
 echo "== 6/7 repack from the original APK =="
 "$PYTHON" - "$BASE" "$WORK/AndroidManifest.xml" "$ARSC" \
-  "$TREE/build/apk" "$WORK/unsigned.apk" <<'PY'
+  "$TREE/build/apk" "$WORK/unsigned.apk" "$TREE" <<'PY'
 import sys, zipfile, os
-orig, man, arsc, dexdir, out = sys.argv[1:6]
+orig, man, arsc, dexdir, out, tree = sys.argv[1:7]
 # Nothing but Samsung's own metadata and signatures is dropped. libSPenONNXRuntime.so
 # stays: a native library can be dlopen'd by another .so (libSPenPDFDocumentAnalyzer.so
 # ships next to it), which a smali grep cannot see, so removing it was a
@@ -395,6 +395,13 @@ dex = {n: open(os.path.join(dexdir, n), 'rb').read()
        for n in os.listdir(dexdir) if re.fullmatch(r'classes\d*\.dex', n)}
 man = open(man, 'rb').read()
 arsc = open(arsc, 'rb').read()
+res_from_tree = _os.environ.get("RES_FROM_TREE") == "1"
+tree_res = {}
+if res_from_tree:
+    for root, _dirs, files in _os.walk(_os.path.join(tree, "res")):
+        for f in files:
+            full = _os.path.join(root, f)
+            tree_res[_os.path.relpath(full, tree)] = open(full, "rb").read()
 zin = zipfile.ZipFile(orig)
 # ABI directories. The base APK ships 26 libraries for arm64-v8a and exactly one for armeabi-v7a
 # (libDiagMonKey.so). An APK that declares a 32-bit ABI installs on a 32-bit device and then dies with
@@ -434,10 +441,33 @@ with zipfile.ZipFile(out, 'w') as zout:
         data = man if n == 'AndroidManifest.xml' else \
                arsc if n == 'resources.arsc' else \
                dex.get(n, zin.read(n))
+        if res_from_tree and n.startswith('res/') and n in tree_res:
+            continue  # the tree's copy replaces it below, once, with its real name
         zi = zipfile.ZipInfo(n, date_time=it.date_time)
         zi.compress_type = it.compress_type
         zi.external_attr = it.external_attr
         zout.writestr(zi, data)
+
+    # RES_FROM_TREE=1: the tree's res/ goes into the archive as it is, replacing the original
+    # entry of the same name and adding the ones the original does not have. This is the half
+    # that RESOURCE_REBUILD=1 was missing: a table rebuilt from the tree names decoded paths
+    # (res/xml/settings_home_page.xml), while the repack carried the original zip's short-named
+    # res/ (res/0H.png), so every reference resolved to a file that was not there and the app
+    # died on its first resource load. The fix is to make the two agree, not to teach either one
+    # to tolerate the other: with this on, the names the table says are the names the zip holds.
+    #
+    # Off by default, so a normal build is byte-for-byte what it was. On its own it changes
+    # nothing the table knows about - it is meant to be used with RESOURCE_REBUILD=1.
+    if res_from_tree:
+        written = 0
+        for rel in sorted(tree_res):
+            data = tree_res[rel]
+            zi = zipfile.ZipInfo(rel, date_time=(1980, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            zi.external_attr = 0o644 << 16
+            zout.writestr(zi, data)
+            written += 1
+        print("   res/ from the tree: %d entries written (RES_FROM_TREE=1)" % written)
 PY
 
 # Provenance: the APK carries the commit it was built from, so a release can be checked
