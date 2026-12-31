@@ -1,7 +1,7 @@
 diff --git a/smali_classes2/com/google/android/material/appbar/a0.smali b/smali_classes2/com/google/android/material/appbar/a0.smali
 --- a/smali_classes2/com/google/android/material/appbar/a0.smali
 +++ b/smali_classes2/com/google/android/material/appbar/a0.smali
-@@ -77,9 +77,9 @@
+@@ -77,8 +77,9 @@
  
      int-to-float v4, v1
  
