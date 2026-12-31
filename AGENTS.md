@@ -158,6 +158,8 @@ hard way:
 | `tools/check-env.sh` | JDK, build-tools (with `-P`), keystore, certificate fingerprint | a missing tool used to fail mid-build with a cryptic error |
 | `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 62 | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
 | `tools/check_agents.py` | this file's `state_commit` is not stale | a file that describes the project must not quietly describe a past version of it |
+| `tools/verify.sh` | the same tree guards as the build (class references, the vendor ratchets, this file's marker, and the API-level and resource-id reports when their inputs are given), against a tree that is already decoded | every guard lived inside `build.sh`, so answering "is this tree clean" cost a full decode and repack, and a guard could not be shown to fire without one |
+| `tools/ratchets.env` | the two numbers `check_vendor_classes.py` is held to, in one place | `build.sh` and `tools/verify.sh` hold a tree to the same ratchets, and a second copy of a number is how a number stops being true |
 
 ## Verification discipline
 
@@ -350,6 +352,7 @@ refuses when HEAD has moved more than a few commits past that commit.
   artifact that produced it. `crashes.txt` holds the complete exception block from `adb logcat -b crash`,
   not the two-line marker that used to be the only thing kept.
 - The arm64 run with native libraries present has not passed yet. That is the one that closes milestone 1.
+- `tools/verify.sh` answers "is this tree still clean" without a build, and `tools/ratchets.env` holds
 
 ## The next three steps
 
