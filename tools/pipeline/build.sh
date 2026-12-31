@@ -642,6 +642,34 @@ if ! "$PYTHON" "$ROOT/tools/check_sequenced_collections.py" --tree "$TREE" \
 fi
 grep -E "^OK:" "$SEQ_REPORT" || true
 
+# 9. the API floor, split by who owns the calling file. One number for the whole tree made a library's
+#    call look like our debt, and the obvious repair for a count is to fork the library. Our own code may
+#    not gain a call the floor cannot serve; a library site is named with its owner and what blocks
+#    moving it; a class R8 repackaged with no mapping.txt ships is reported as unattributed, never as
+#    either. tools/api-app-baseline.txt records the sites that arrive with the base APK and may only
+#    shrink.
+API_XML=${API_XML:-}
+if [ -z "$API_XML" ]; then
+  for base in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}"; do
+    if [ -n "$base" ] && [ -f "$base/platforms/android-34/data/api-versions.xml" ]; then
+      API_XML=$base/platforms/android-34/data/api-versions.xml
+      break
+    fi
+  done
+fi
+if [ -n "$API_XML" ]; then
+  API_REPORT=$WORK/verify-api-ownership.txt
+  if ! "$PYTHON" "$ROOT/tools/check_api_ownership.py" --tree "$TREE" --xml "$API_XML" \
+         --floor "${API_FLOOR:-33}" --baseline "$ROOT/tools/api-app-baseline.txt" \
+         > "$API_REPORT" 2>&1; then
+    grep -vE "^OK:" "$API_REPORT" | sed 's/^/   /' || true
+    echo "an app-code call site needs an API above the floor" >> "$PROBLEMS"
+  fi
+  grep -E "^(floor|APP CODE|LIBRARY|UNATTRIBUTED|OK)" "$API_REPORT" | sed 's/^/   /' || true
+else
+  echo "   SKIPPED: no api-versions.xml (set API_XML); the API-floor split did not run"
+fi
+
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.
 if [ -s "$PROBLEMS" ]; then

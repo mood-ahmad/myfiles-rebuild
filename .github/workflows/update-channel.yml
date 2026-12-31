@@ -24,6 +24,13 @@ on:
 
 jobs:
   update-channel:
+    # Two emulator levels, because the app now guards API-34 calls and an api34-only harness cannot see a
+    # defect that only exists below 34: on 33 the same pass proves the guard holds and the app still posts.
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [33, 34]
+    name: update-channel api${{ matrix.api }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -68,7 +75,7 @@ jobs:
         if: env.APK != ''
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: default
           arch: x86_64
           disable-animations: true
@@ -78,7 +85,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: update-channel
+          name: update-channel-api${{ matrix.api }}
           path: |
             install.log
             update-channel/**

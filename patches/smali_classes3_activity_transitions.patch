@@ -20,11 +20,11 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
 +
 +    const v12, 0x7f010001
 +
-+    invoke-virtual {p0, v10, v11, v12}, Landroid/app/Activity;->overrideActivityTransition(III)V
++    invoke-static {p0, v10, v11, v12}, Lcom/sec/android/app/myfiles/ui/compat/Api34;->overrideTransition(Landroid/app/Activity;III)V
 +
 +    const/4 v10, 0x1
 +
-+    invoke-virtual {p0, v10, v11, v12}, Landroid/app/Activity;->overrideActivityTransition(III)V
++    invoke-static {p0, v10, v11, v12}, Lcom/sec/android/app/myfiles/ui/compat/Api34;->overrideTransition(Landroid/app/Activity;III)V
 +
  
      iget-object p1, p0, Lcom/sec/android/app/myfiles/ui/MainActivity;->logTag:Ljava/lang/String;
@@ -151,11 +151,11 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/AbsDialogStyleActivit
 +
 +    const v5, 0x7f010001
 +
-+    invoke-virtual {p0, v3, v4, v5}, Landroid/app/Activity;->overrideActivityTransition(III)V
++    invoke-static {p0, v3, v4, v5}, Lcom/sec/android/app/myfiles/ui/compat/Api34;->overrideTransition(Landroid/app/Activity;III)V
 +
 +    const/4 v3, 0x1
 +
-+    invoke-virtual {p0, v3, v4, v5}, Landroid/app/Activity;->overrideActivityTransition(III)V
++    invoke-static {p0, v3, v4, v5}, Lcom/sec/android/app/myfiles/ui/compat/Api34;->overrideTransition(Landroid/app/Activity;III)V
 +
  
      return-void

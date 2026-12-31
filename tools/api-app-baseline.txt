@@ -1,0 +1,8 @@
+# App-code call sites above the API floor that arrive with the base APK or with a patch and are not
+# guarded in their own method. The rule: this file may only shrink. A site that is not listed fails the build
+# (tools/guards/check_api_ownership.py), and a line here that no longer matches anything is itself an error,
+# so an entry cannot outlive its fix. Regenerate with --print-baseline at floor 33.
+#
+# EMPTY as of the commit that added the Api34 guard: the four overrideActivityTransition calls and the two
+# Stream.toList calls in the app's own package are guarded now, and the check counts a guarded call as the
+# repair, not as debt. Anything that appears here next is a regression.

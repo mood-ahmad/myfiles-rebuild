@@ -10,7 +10,6 @@
 # calls it (tools/check_class_refs.py checks the result, but the order is what makes it possible).
 #
 # Adding a patch: add the file, add its name here where it belongs in the sequence.
-
 smali_classes2_c5_q4_apps_cursor.patch
 smali_classes2_runestone_sem_first_sdk.patch
 smali_classes3_AccessibilityUtils_vendor_members.patch
@@ -75,3 +74,5 @@ smali_classes3_name_check_unknown_is_collision.patch
 smali_classes3_update_channel.patch
 smali_classes3_update_worker.patch
 smali_classes3_menu_manager_update_channel.patch
+smali_classes3_api34_compat.patch
+smali_com_sec_android_app_myfiles_ui_viewer_document_text_web_d_api34_guard.patch
