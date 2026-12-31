@@ -18,7 +18,7 @@ diff --git a/smali_classes2/p1/c.smali b/smali_classes2/p1/c.smali
 +
 +    const/16 v9, 0x22
 +
-+    if-ge v8, v9, :min_fling_33
++    if-lt v8, v9, :min_fling_33
 +
      invoke-virtual {v2, v6, p2, v7}, Landroid/view/ViewConfiguration;->getScaledMinimumFlingVelocity(III)I
  
@@ -44,7 +44,7 @@ diff --git a/smali_classes2/p1/c.smali b/smali_classes2/p1/c.smali
 +
 +    const/16 v9, 0x22
 +
-+    if-ge v8, v9, :max_fling_33
++    if-lt v8, v9, :max_fling_33
 +
      invoke-virtual {v2, v6, p2, v7}, Landroid/view/ViewConfiguration;->getScaledMaximumFlingVelocity(III)I
  
@@ -70,7 +70,7 @@ diff --git a/smali_classes2/p1/c.smali b/smali_classes2/p1/c.smali
 +
 +    const/16 v9, 0x22
 +
-+    if-ge v8, v9, :axis_33
++    if-lt v8, v9, :axis_33
 +
      invoke-virtual {v1, p2}, Landroid/view/VelocityTracker;->getAxisVelocity(I)F
  

@@ -87,7 +87,10 @@ Proven, with the run that proves it:
   thrown `NoSuchMethodError` there. Each call now sits behind an SDK_INT check and falls back to the
   API-1 overloads: `getScaledMinimumFlingVelocity()` and `getScaledMaximumFlingVelocity()` on the same
   `ViewConfiguration`, and `getXVelocity()`/`getYVelocity()` for axis 0 and axis 1, with any other axis
-  returning 0. The three call sites stay in `tools/api-floor-baseline.tsv`: the gate counts call sites,
+  returning 0. The first version of this patch had the branch backwards - `if-ge` sent SDK_INT 33 into
+  the 34 call - and `check_guards.py` failed the build on it in run `52917685652` with "3 guard(s) send
+  the floor into the call they were written to avoid". It is `if-lt` now, and the local guard check
+  reads `OK 4, INVERTED 0`. The three call sites stay in `tools/api-floor-baseline.tsv`: the gate counts call sites,
   not branches, and shrinking those lines means deleting the 34 path, which would drop the per-device
   values on 34 and up. `tools/check_guards.py` reports the guarded site as OK, so the floor no longer
   reaches the call it was written to avoid. The patched tree assembles: three dex files, `dexdump` ok.
