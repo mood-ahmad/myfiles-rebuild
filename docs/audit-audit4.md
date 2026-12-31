@@ -751,3 +751,21 @@ guess - the same rule as everywhere else in this file.
 
 They never existed - see F-046, which carries the evidence and what each needs. Kept as a row rather than a
 paragraph so the milestone question has an id and a status instead of a note someone has to find.
+
+### Settings rows: what the tree answers, and where the scan stops
+
+Measured on the 88-patch tree: `settings_home_page.xml` declares 25 keys; `tl/i1.smali`, the class that
+dispatches a settings click, compares 10 key strings (`key_about_page` and nine others). The gap is mostly
+explained without a defect: categories (`key_cloud`, `key_viewer_management`,
+`key_process_on_device_category_chn`), captions (`key_short_summary_caption`,
+`key_process_on_device_chn_caption`), a padding placeholder (`key_bottom_padding`) and a switch
+(`key_data_usage_switch`) are not click-dispatched rows at all.
+
+Where the scan stops, and why it stops there rather than filing: four declared rows with real titles -
+`key_contact_us`, `key_myfiles_labs`, `key_menu_use_in_app_viewer`, `key_show_on_apps` - appear as a string
+literal **nowhere** in the 17,246 smali files. That does not mean they are dead. It means the comparison is
+made against a resolved resource (`getString(R.string.pref_key_...)`) rather than a literal, and a scan for
+literals cannot see it. So this is a lead, not a row - and it is the same mistake F-042 was: searching for
+the shape of a mechanism instead of following the call. The next pass reads `tl/i1`'s dispatch from the
+method entry rather than by grepping its constants, and then either names the dead row or says the rows are
+handled and where.
