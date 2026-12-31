@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: eba0f6686e345c189a422bdb18e80aa90c123d05 -->
+<!-- state_commit: 6963565de1dcd578637ce741d74691c130bdf5c1 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -408,6 +408,12 @@ This is the part that caught the real defects; keep it.
   sometimes has to see inside a method it cannot explain, and the alternative - adding the probe to the
   patch set - is how a logging build ends up shipped. The first user is `tools/ci/diag/knox-probe.patch`,
   which logs which branch of KnoxCompat.getKnoxInfoForApp runs.
+- `cmd package compile --reset` and `pm clear` do not remove a vdex/oat ART already holds for the package,
+  and a stale vdex runs the code it was built from while every hash on disk matches. Measured on
+  52928834082: the installed APK carries the KNOXDIAG probe, ART was reset and cleared, the crash still
+  happened at tl/d0.c pc 0x09, and the probe never logged - i.e. the running tl/d0 was not the one in the
+  APK's classes3.dex, which is the only dex that defines it. The scenario now deletes /data/dalvik-cache
+  and the package's profile after `adb root`, before the launch.
 - The scenario resets ART before it launches anything: `cmd package compile --reset`, then `pm clear`,
   then a verify-mode compile. An oat/vdex compiled from an earlier install of the same package name runs
   that earlier code while every hash on disk matches, which is exactly the shape of "the code says this

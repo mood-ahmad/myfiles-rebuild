@@ -58,6 +58,12 @@ echo "== force ART to derive from the installed dex =="
 adb shell cmd package compile --reset "$PKG" </dev/null 2>&1 | tr -d '\r' | sed 's/^/  compile --reset: /'
 adb shell pm clear "$PKG" </dev/null 2>&1 | tr -d '\r' | sed 's/^/  pm clear: /'
 adb shell cmd package compile -f -m verify "$PKG" </dev/null 2>&1 | tr -d '\r' | sed 's/^/  compile verify: /'
+# compile --reset and pm clear do not remove the vdex/oat ART may already hold for this package, and a
+# stale vdex runs the code it was built from while every hash on disk matches. The emulator image is
+# debuggable, so remove the compiled artifacts outright.
+adb root </dev/null >/dev/null 2>&1
+sleep 2
+adb shell 'rm -rf /data/dalvik-cache/* 2>/dev/null; rm -rf /data/misc/profiles/cur/0/'"$PKG"' 2>/dev/null; ls /data/dalvik-cache 2>/dev/null | wc -l' </dev/null 2>&1 | tr -d '\r' | sed 's/^/  dalvik-cache entries left: /'
 
 echo "== grant =="
 for perm in $(adb shell dumpsys package "$PKG" | sed -n 's/^ *\(android\.permission\.[A-Z_]*\).*/\1/p' | sort -u); do
