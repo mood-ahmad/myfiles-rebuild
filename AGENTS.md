@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d0fd6190b2fb3197ada4d04eaafab7fff19e2214 -->
+<!-- state_commit: ca9262aa162f8d52284307a9f435dc3911a00884 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -44,21 +44,39 @@ At `3149d3b6` that command prints `merged` and `0`. If it ever prints otherwise,
 since and the answer is to merge it into `main` - not to leave it live as a second trunk and not to delete
 it. `port/aosp` is kept as a marker and is never force-pushed.
 
-## Where the work stands (2026-12-31, 14:15 EET)
+## Where the work stands (2026-12-31, 18:05 EET)
 
 Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
-it is **`8cb88ad9`**.
+it is **`ca9262a`**.
 
-**Green at both levels.** Runs `52984828219` (33) and `52984830926` (34) at `d0fd6190` both conclude
-**success**: 17 ok, 4 missing, 0 crash, all seven file operations `worked` with device evidence, and both
-crash buffers empty. The walk's report is now checked against `tools/ci/routes.expected.tsv`, so a route
-that stops opening fails the run instead of shortening the report.
+**Green at both levels, with every operation proven on the device.** Runs `52988736373` (33) and
+`52988739462` (34) at `b2db70b4` both conclude **success**: 17 routes `ok`, 4 `missing`, 0 crash, and all
+seven file operations `worked` at BOTH levels with a device line behind each - create-folder, rename, copy,
+move, open-text, open-image, delete. `open-text` is settled by the screenshot: the viewer shows the file's
+own text under its title. `delete` is a move to the Trash, which is what the app is supposed to do, and the
+free-block delta in that row is noise.
 
-**In one paragraph.** The app builds, installs and runs on plain AOSP at API 33 and 34. The screen walk is
-green: 16 routes `ok`, 0 crashes. The run is still **red**, and the reason is the gate below it: the file
-operations run as part of the same job now, and that step exits before it drives anything, for a harness
-reason fixed in this commit. Two of the seven file operations are proven on the device, four have no
-verdict yet, and one is unsettled.
+**The four `missing` routes are a fact about the build, now from the code as well as the walk.**
+`res/xml/settings_home_page.xml` IS the settings screen, and it carries Cloud accounts, File management,
+Edit home, Advanced, Privacy and About My Files - there is no Storage, Notifications, General or Help
+preference in it at all, hidden or otherwise. About My Files does exist. Those four screens belong to
+milestone 2; `docs/port-milestone2.md` says what each one needs and what the resource table costs.
+
+**The judge can now be read by anyone.** The workflow publishes `walk/report.txt`, `walk/fileops.txt` and
+the dumps to a `ci-reports` branch and to the run page summary, using the job's own token
+(`permissions: contents: write`). Verified: `ci-reports` exists with `run-<id>-api<level>/` directories for
+both runs above. An artifact still needs a token; the branch does not.
+
+**Two mechanisms in the walk that did not exist this morning.** `tools/ci/routes.expected.tsv` with
+`tools/ci/check_walk.py` freezes the expected STATUS per route, so a screen that stops opening fails the
+run. The `expect` column in `routes.tsv` freezes the expected TEXT, so a route that opens the wrong screen
+fails too - it is empty for every route today, which means it RECORDS into `walk/expect-candidates.tsv` and
+changes no verdict until those texts are reviewed and frozen into the table.
+
+**This commit exists because the build refused the four before it.** They built, assembled, signed and were
+refused by the AGENTS.md freshness gate: "AGENTS.md was last changed at b2db70b4 and HEAD is 4 commits past
+it (limit 2)". The gate is right, and the lesson is that a push of several commits has to carry this file
+with it.
 
 ### The last two runs, in full
 
