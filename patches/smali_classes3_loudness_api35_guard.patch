@@ -15,7 +15,7 @@ diff --git a/smali_classes3/di/s0.smali b/smali_classes3/di/s0.smali
  
      check-cast v0, Landroid/media/LoudnessCodecController;
 @@ -3093,3 +3093,6 @@
-    :cond_2
+     :cond_2
      return-void
 +
 +    :cond_api35_unsupported
@@ -29,7 +29,6 @@ diff --git a/smali_classes3/lj/f.smali b/smali_classes3/lj/f.smali
      check-cast p1, Ldi/s0;
  
      if-eqz p1, :cond_2
-+
 +    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
 +
 +    const/16 p3, 0x23
