@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: fd9ce6f27db3f5636f2d7f741e5e159cafdbe6b1 -->
+<!-- state_commit: c890f223d7688bf5ef876d87d9c6c9fdbb6ac72a -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -331,6 +331,23 @@ by'` on Images. Two holes, both now closed:
 - the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
   ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
   fallback now asks `is_navigation` too.
+
+### The audit programme, and the first route it caught
+
+The owner's standing instruction: the project does not stop while problems exist, and the ones that matter are
+the ones nobody has looked for. `docs/audit-programme.md` is that search, written down and ranked the same way
+as the ledger - route assertions, guard failure paths, AGENTS.md claims, gate failure proofs, dead and
+duplicated mechanisms, the full logcat and crash buffers, file operations under edge cases, and ratchet drift.
+
+Its first item found four routes that were expected `ok` with nothing asserted: `home`, `home/videos`,
+`home/recent` and `settings/bottom`. Three now promise a text only their screen carries - `Utilities`, the
+Videos empty-state sentence, and `About My Files` (which sits below the fold, so it also proves the scroll).
+`home/recent` has no such text - its only distinguishing label is the date header, which is content - so it
+reports `unverified`.
+
+And the walk itself now refuses to call that `ok`: an empty expect column records `unverified` with "no expect
+text: nothing on this screen was asserted", the same shape as `@blank-screen`. `tools/tests/test_walk_routes.py`
+holds it: no route may be expected `ok` without a promise.
 
 ### The pinned string id did not survive the rebuild, and the authorities were device-global
 

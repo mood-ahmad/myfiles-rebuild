@@ -466,6 +466,15 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
   fi
   SIG[$route]=$(sig)
   shot "$route"
+  if [ -z "$(expect_of "$route")" ]; then
+    # No promise was recorded for this route, so nothing on the screen was checked. That is not an `ok`:
+    # "the screen changed and the process lived" is how home/images/first once read ok while standing on
+    # the home screen. A route with nothing to assert reports `unverified`, and the owner's rule is that no
+    # route may be green on nothing.
+    record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+      "no expect text: nothing on this screen was asserted: $(texts)"
+    continue
+  fi
   if [ "$(expect_of "$route")" = "@blank-screen" ]; then
     # The tap is proved by the screen going blank while the process stays up, which is not the same as
     # the right screen opening. A green line has to assert something, so this one does not claim ok.

@@ -33,14 +33,14 @@
 # home/apk was removed: it asked for a tile reading "APK" and the tile says "Install files", which
 # home/install already covers. One route, one screen, and a selector that matches the shipped text.
 
-home	-	-
+home	-	-	Utilities
 home/downloads	home	Downloads	File view
 home/downloads/first	home/downloads	@first	walk probe
 home/docs	home	Docs	TXT
 home/images	home	Images	File view
 home/images/first	home/images	@first	@blank-screen
 home/audio	home	Audio	Audio files
-home/videos	home	Videos	
+home/videos	home	Videos	Keep track of all the movies and videos on your phone here.
 # home/videos has no expect text: the only unique text on that screen is its empty state ("No videos"),
 # which is a fact about the device's contents, not about the screen - the day a video lands there the
 # expectation breaks for a reason that has nothing to do with the app. Its breadcrumb reads "Videos",
@@ -81,4 +81,4 @@ settings/help	settings	Help
 settings/about	settings	About My Files	App info
 # @scroll: two swipes up the content column, then a dump. It answers questions a plain dump cannot,
 # like whether "About My Files" sits below the fold of the settings screen or is absent from the build.
-settings/bottom	settings	@scroll
+settings/bottom	settings	@scroll	About My Files

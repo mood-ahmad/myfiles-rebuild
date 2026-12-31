@@ -38,6 +38,19 @@ class WalkRouteTests(unittest.TestCase):
                 self.assertEqual(expected.get(route, [None, None])[1], "unverified",
                                  "%s promises a blank screen and must not claim ok" % route)
 
+    def test_no_route_is_expected_ok_without_a_promise(self):
+        routes = rows(ROUTES)
+        expected = rows(EXPECTED)
+        bare = [route for route, want in expected.items()
+                if len(want) > 1 and want[1] == "ok"
+                and not (len(routes.get(route, [])) > 3 and routes[route][3].strip())]
+        self.assertEqual(bare, [], "an ok line has to assert something: %s" % ", ".join(bare))
+
+    def test_the_walk_reports_unverified_when_nothing_was_promised(self):
+        with open(WALK, encoding="utf-8") as fh:
+            walk = fh.read()
+        self.assertIn('no expect text: nothing on this screen was asserted', walk)
+
     def test_the_walk_reports_unverified_for_a_blank_screen(self):
         with open(WALK, encoding="utf-8") as fh:
             walk = fh.read()
