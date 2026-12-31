@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/FileListAdapterItemHelper.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/FileListAdapterItemHelper.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/FileListAdapterItemHelper.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/FileListAdapterItemHelper.smali
+@@ -630,7 +630,7 @@
+ 
+     const/4 p0, 0x1
+ 
+-    invoke-virtual {p3, p0}, Landroid/widget/ImageView;->semSetHoverPopupType(I)V
++    invoke-static {p3, p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetHoverPopupType(Landroid/view/View;I)V
+ 
+     :cond_0
+     return-void

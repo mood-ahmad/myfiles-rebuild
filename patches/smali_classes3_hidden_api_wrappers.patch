@@ -9,7 +9,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,1333 @@
+@@ -0,0 +1,1385 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -1342,6 +1342,58 @@ new file mode 100644
 +    const/4 v0, 0x0
 +
 +    return v0
++.end method
++
++# View.semSetHoverPopupType(int) and ImageView.semSetHoverPopupType(int) are Samsung's: they choose
++# which hover popup an air-view target shows. AOSP has neither, and the member is read on the file
++# list's row bind and on every air-view target, so a direct call throws NoSuchMethodError there.
++# Reflection on the receiver's own class finds the member wherever Samsung declared it, and an absent
++# member means no hover popup - which is what a device without the feature shows anyway.
++.method public static semSetHoverPopupType(Landroid/view/View;I)V
++    .locals 4
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    const-string v1, "semSetHoverPopupType"
++
++    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    filled-new-array {v2}, [Ljava/lang/Class;
++
++    move-result-object v2
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x1
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v3
++
++    aput-object v3, v1, v2
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
 +.end method
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
