@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 26063eaed2d36d06edfcc460aa04ff87d08e5b7b -->
+<!-- state_commit: 3ce0816bc889fd536e310e2763b887f94796996d -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -358,8 +358,10 @@ switch would control nothing while looking like it did. The row opens the page t
 `android.settings.APP_NOTIFICATION_SETTINGS` for this package, so every switch behind it is the system's real
 one and the row cannot report a state that is not the system's. Same shape as the Storage row - a
 `Preference` with `setIntent`, added in `onCreatePreferences`, no listener, no new class - plus one new
-string, `port_notifications_title`, added with an explicit id in `public.xml` so the code's constant resolves
-to it (`check_resource_ids` is what fails if the rebuild moves it).
+string, `port_notifications_title`, resolved by name at runtime (`getIdentifier`), not by a constant id: an
+id pinned in `public.xml` is not the id the rebuilt table gives the entry, and `check_resource_ids` failed a
+build for exactly that. If the lookup returns 0 the row is not added at all, so a missing label shows up as a
+missing route instead of a row that looks right and says nothing.
 
 The Storage row and this one are one patch (`smali_classes3_SettingHome_settings_rows.patch`) because
 `apply.sh` dry-runs every patch against the unpatched tree: two patches editing one file can never both pass
@@ -369,6 +371,30 @@ that dry run. That is the same invariant `tools/tests/test_patch_set.py` now hol
 `test_setting_home_storage_row` named the patch file, so renaming it made them fail on a missing path rather
 than on anything the patch does - a red Python check for a correct change. They find the patch that owns
 `SettingHome.smali` now, by content, so a rename cannot break them again.
+
+### A push build is a real build now (`435b7a2f`), and a dropped label fails it (`9546ec74`)
+
+The flag flip set the two inputs' defaults to 1, but the step that passes them to the build fell back to
+`'0'` when the input was empty - and on a push event every input is empty. Every push-triggered run since the
+flip therefore built with `RESOURCE_REBUILD=0`: run 53053239856 printed "resources.arsc: patched copy of the
+original" while its dispatched siblings printed "rebuilt from the tree". The fallback is the shipped default
+now, so a push run is the same build as a dispatched one.
+
+That bug is why the Notifications row went missing from a build that was otherwise green: with the patched
+copy of the original table, a string added under `res/values/` is not in the table at all, so the row's title
+resolves to nothing and the row is absent. Guard 7b, `tools/guards/check_string_entries.py`, reads the
+shipped table's own entries for type `string` (packages, type chunks, entry keys - not the key pool, which
+can carry a name whose entry is absent) and fails the build naming every string the tree declares that is not
+there. It is proved to fail on the flags-off APK from 53053239856 (naming `port_notifications_title`) and to
+pass on the flags-on APK from 53048542430.
+
+### A red walk names its own cause (`3ce0816b`)
+
+Run 53053239856 failed with "the walk recorded a crash in our process" while `crashes.txt` and
+`crash-buffer.txt` were both empty: the walk had exited 1 on a route, not on a crash, and the artifact left
+nobody able to tell which. A non-zero walk exit now prints the routes that are not ok, whether the app
+process is still up, and writes `walk/logcat-at-failure.txt` (300 lines) and `walk/failed-routes.txt` into the
+evidence directory. The error line says "crashed" only when `crashes.txt` holds a FATAL EXCEPTION.
 
 ### Both flags are the default now (`b849b570`)
 
