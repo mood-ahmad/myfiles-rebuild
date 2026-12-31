@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 19b654a08ffc63810cbc79f88b623bbcb20d4a29 -->
+<!-- state_commit: c893d048918bd3a2c874b618fd2defa9ffd06c49 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -46,16 +46,18 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 
 ## Where the work stands (2026-12-31)
 
-Head of `main`: **`19b654a0`**.
+Head of `main`: **`c893d048`**.
 
 Proven, with the run that proves it:
 
-- **The app launches on Android 13 (API 33) and shows the real home screen.** Run `52908862094`
-  (`api_level=33`) - its walk report's first line is
-  `home  ok  content  My Files|More options|Downloads|Docs|Images|Audio`, which is the app's own home
-  screen, and the run's `screen.png` is the same screen. **That run is red overall** - it recorded crashes
-  further down the walk - so the launch evidence is a screenshot and a walk line inside a failing run, not
-  a green run. **No 33 run has ever been green.** Do not describe the floor as proven beyond launching.
+- **The walk at API 33 is green.** Run `52915065609` (`api_level=33`, headSha `c893d048`, artifact
+  `sdk.txt` reading `33`): 14 routes `ok`, 0 crashes, run conclusion `success`. Its first line is
+  `home  ok  content  My Files|More options|Downloads|Docs|Images|Audio|Videos|Install files|Recent
+  files|Storage|Internal storage|26% used`, and `home/downloads/first` opened the file view off the
+  probe file. The 7 `missing` routes are named gaps, not failures: no images and no APKs on the image,
+  and the five settings entries that are not on this build's settings screen. Before this run the best
+  33 result was 8 ok / 5 crash, so the floor claim now rests on a green walk rather than on a
+  screenshot inside a red one.
 - **The fast judge at 34 is green** on earlier heads (`52905494421` at `7db23d02`). The 34 run on the
   current head is `52911296563`.
 - **A popup this app opened is not another app.** Run `52909540985` recorded
@@ -85,8 +87,8 @@ Proven, with the run that proves it:
 
 Not proven, and not to be described as proven:
 
-- **A green walk at 33.** The last full walk (`52908862094`) was 8 ok / 5 crash / 2 missing /
-  5 unreachable-parent / 1 wrong-app.
+- **A 33 walk with no named gaps.** Green is not clean: 7 routes are still `missing`, and each needs
+  either the entry to exist or a line in this file saying why it cannot.
 - **arm64 with native libraries** has never passed. The one attempt (`52899925352`) timed out booting the
   emulator, which says nothing about the app.
 - **There is no verified local judge route.** No emulator has ever been booted on this machine (no Android
