@@ -543,11 +543,21 @@ Re-measured on `54a7a3bd` after the four ported commits, on the tree described a
 | manifest | 142 uses-permission in the base, 143 with `--add-permission android.permission.PACKAGE_USAGE_STATS`; size field 109,772 = the file length | the build's own `patch_manifest.py` invocation on `base/myfiles-15.6.03.3.apk` |
 | manifest verification | 189 permission/provider attributes checked, green | `tools/verify_manifest.py --exported-allowlist tools/exported-allowlist.txt` |
 | assembler | 58,935,154 bytes | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` on the tree with all 85 patches |
-| tests | 16 python tests and 1 shell test, all green | `python -m unittest discover -s tools/tests -p "test_*.py"`, then `bash tools/tests/test_*.sh` |
+| tests | 20 python tests and 1 shell test, all green | `python -m unittest discover -s tools/tests -p "test_*.py"`, then `bash tools/tests/test_*.sh` |
+| compat lookups | 54 in 7 compat classes, 54 documented | `tools/guards/check_hidden_api.py` against `docs/hidden-api-inventory.md` |
+| manifest fixtures | 11 of 11 | `tools/tests/test_verify_manifest.py` |
 
-Still not re-measured on this base, and therefore still quoting `d78e7a88` numbers above: the resource-file
-count (2,042), the 52/52 compat lookups, the manifest fixtures (11/11), and every walk status in the harness
-sections - those last ones need a device, not a base.
+Every number in the table above is measured on this base. The one thing that is not, and cannot be, is the
+walk's own statuses: those need a device, and the harness sections say which rows are pending that way.
+
+Three guards were lost in the reorg, and all three are back: `check_resource_files.py` (restored whole,
+`658e1c99`), `check_hidden_api.py` (`1a01057a`, which also needed the inventory's lost rows put back), and
+the eleven manifest fixtures (`67575d01`). Restoring the fixtures found a live defect rather than a missing
+test: `verify_manifest.py` on this base still decided `android:exported` with `bool(data_value)`, so a
+manifest edited rather than compiled read the string "false" as exported. That is F-019, fixed there.
+
+A guard that vanishes in a reorg is a finding, not a gap in a number: each of the three was a check that
+could fail and no longer could, and nothing in the build said so.
 
 Dropped, with the reason, rather than ported: the name-agnostic member rule. `tools/guards/check_platform_surface.py`
 already answers that question better - it reads android.jar's class files and walks supers, and its docstring records why
@@ -558,3 +568,14 @@ the repo already has. What did port from that area is the `android/Sem` class ru
 Sem class in an `android/` subpackage (`android/content/pm/SemUserInfo`, two operands in `smali_classes3/tl/x1.smali`).
 
 Ported since: `--add-permission` (`d7c4a11b`), `judge_expect`'s third outcome and the walk dumps (`f0ef282b`).
+
+## Proposals: what needs his decision, and where it lives
+
+`proposals/` holds the changes that are his to accept: `001-drop-dead-permissions.patch` (the 15
+permissions judged dead, with a row each on what would stop working), and `002a`/`002b` for F-041 (the
+duplicate `check_api_level.py`). None of them is applied, wired, or in `patches/ORDER`, and none will be
+until he says so.
+
+They are in `proposals/` and not in `patches/` because `patches/apply.sh` refuses a patch on disk that
+`ORDER` does not name - "a patch on disk that ORDER does not name is an error" - so a proposal in
+`patches/` would fail every build until it was accepted or deleted. A patch file in `proposals/` is inert.
