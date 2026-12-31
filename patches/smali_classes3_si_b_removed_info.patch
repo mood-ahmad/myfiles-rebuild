@@ -15,6 +15,32 @@ diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
  .field public final k:Lhh/r;
  
  .field public n:Lih/a;
+#
+# A move whose source is already gone has succeeded, not failed (F-045). After the copy this method
+# deletes the source and throws ch/g (ch/a.K) when File.delete() returns false; a source deleted by the
+# user, another app or the media scanner while the copy held an open descriptor makes that delete fail
+# although the move did everything it was asked. The second hunk asks first: if the source is already
+# gone, the state the move wanted is true, so it takes the success path. The delete and its throw are
+# untouched, which is why this is one added condition and not a rewrite.
+@@ -425,6 +425,18 @@
+ 
+     if-eqz v0, :cond_4
+ 
++    # The move wanted the source gone. If it is already gone - deleted by the user, another app or the
++    # media scanner while this copy held an open descriptor - there is nothing to delete and nothing
++    # failed. v2 is free here: it last held the null listener passed to j() and f().
++    invoke-virtual {v1}, Ljava/io/File;->exists()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_delete_source
++
++    goto :goto_2
++
++    :cond_delete_source
+     invoke-virtual {v1}, Ljava/io/File;->delete()Z
+ 
+     move-result v1
 @@ -445,6 +447,7 @@
      throw p0
  
