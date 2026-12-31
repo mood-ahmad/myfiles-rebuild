@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 1c8618e59709cabcbf277a335d590b669c289c62 -->
+<!-- state_commit: 77029e214dcdcb951aa965c8fd2355587352b3ae -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -411,6 +411,15 @@ This is the part that caught the real defects; keep it.
   in the file, so if it ever reaches `main` the dispatch path starts working by itself. The job answers
   one question - after a compress fails mid-write, is the archive it was writing still on disk - and it
   refuses to be green when the archive was never seen, because then the run proves nothing.
+
+- A compat wrapper that answers null for a value type: `KnoxCompat.getKnoxInfoForApp` returned null when
+  Knox was absent, and `tl/d0.c()` asked it "what version of Knox is this", then called
+  `Bundle.getString` on the answer. Selecting a file in the list killed the app with a NullPointerException
+  in `AbsMenuUpdateOperator.updateKnoxMenu` -> `tl/d0.c` - found by the forced-failure scenario, which
+  long-presses a row on its way to the compress menu. The catch in `tl/d0.c` names
+  `NoClassDefFoundError`, which is the right guard for a missing class and no guard at all for a null
+  return. A wrapper that stands in for an absent class must answer a value of the declared kind: an
+  empty Bundle, an empty list, a zero - never null.
 
 ## Two traps that cost the most time here
 

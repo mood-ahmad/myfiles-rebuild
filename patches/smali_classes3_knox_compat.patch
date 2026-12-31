@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali
-@@ -0,0 +1,480 @@
+@@ -0,0 +1,494 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;
 +.super Ljava/lang/Object;
 +.source "KnoxCompat.java"
@@ -442,7 +442,21 @@ new file mode 100644
 +
 +    move-object v0, v1
 +
++
 +    :done
++    if-nez v0, :empty
++
++    return-object v0
++
++    # Absent Knox is not a missing answer, it is an empty one. Returning null here put a null Bundle in
++    # the hands of every caller that asked "what version of Knox is this", and tl/d0.c() dereferenced it
++    # straight away - which is how selecting a file in the list killed the app on AOSP. A Bundle-returning
++    # compat wrapper must not answer null.
++    :empty
++    new-instance v0, Landroid/os/Bundle;
++
++    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
++
 +    return-object v0
 +.end method
 +
