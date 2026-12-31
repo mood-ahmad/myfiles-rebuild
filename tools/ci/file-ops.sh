@@ -492,7 +492,12 @@ adb shell mkdir -p "$ROOT/Download" </dev/null >/dev/null 2>&1
 printf 'walk probe\n' > /tmp/walk-probe.txt
 adb push /tmp/walk-probe.txt "$ROOT/$NAME" </dev/null >/dev/null 2>&1
 adb push /tmp/walk-probe.txt "$ROOT/Download/$NAME" </dev/null >/dev/null 2>&1
-printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==' \
+# 64x64, four quadrants (red, green, blue, white). The probe used to be a 1x1 PNG, which made the
+# open-image verdict impossible to fail: the screenshot was a black screen with one dark pixel, so
+# "the viewer opened and the process stayed up" could not tell a rendered image from an empty screen.
+# This one is 140 bytes and unmistakable in a 320x640 screenshot, so the row's evidence can now
+# contradict it.
+printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAU0lEQVR42u3PMREAAAgDsfpXhivQwNAtf28g2aR6pjwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwPs2oR0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAwLsDdIcNWtPJNHMAAAAASUVORK5CYII=' \
   | base64 -d > /tmp/walk-probe.png
 adb shell mkdir -p /sdcard/Pictures </dev/null >/dev/null 2>&1
 adb push /tmp/walk-probe.png "$ROOT/$PNG" </dev/null >/dev/null 2>&1
