@@ -107,3 +107,35 @@ route reporting `ok`, the screen's own text in `walk/report.txt`, and a screensh
 For Notifications and General, a route is not enough - both change behaviour, so the proof is a
 follow-up action (a copy that raises no notification; a list that reopens in the chosen view) judged on
 the device, in the same shape as `tools/ci/file-ops.sh`.
+
+## The vendor operand ratchet, class by class
+
+**Measured** at `370106c6` with `tools/check_vendor_classes.py --tree <fresh decode> --max 45 --max-members 13`:
+45 instructions name a class that is in neither the tree nor the AOSP API table, across 12 classes, plus 13
+Samsung member sites on types AOSP does have. The ratchet holds both numbers down; this section says what
+each remaining operand actually costs, so the next person does not re-measure it.
+
+| class | sites | where | guarded how |
+|---|---|---|---|
+| `SemHoverPopupWindow` | 8 | `AirViewImp`, `af/d`, `af/i` | `AirViewImp` probes the exact interface with `Class.forName` before the only construction; the type declaration is the one the gate counts as a guarded declaration |
+| `SemTipPopup` | 6 | `BubbleTipHelper` | `try`/`catch NoClassDefFoundError` around construction and every call |
+| `SemDvfsManager` | 4 | `com/samsung/android/sdk/pen/.../SpenDvfsManager` | inside the S Pen SDK, which only runs on a device that has S Pen |
+| `SemRemoteContentManager` | 4 | `tl/d0` (Knox move path) | `instance-of` before the cast; the calls sit in a `try` that catches `Exception` |
+| `SemBitmapFactory` | 3 | `hm/a`, `hm/i`, `wm/b` | `try`/`catch NoClassDefFoundError` + `NoSuchMethodError`, falls back to `BitmapFactory` |
+| `SemPathRenderingDrawable` | 3 | `wm/a` (live-translation SDK) | `instance-of` then null-check; inside a Samsung-only SDK |
+| `SemMultiWindowManager` | 3 | `xm/i0` | `try`/`catch NoClassDefFoundError`, returns 0 and logs |
+| `SemDesktopModeManager` / `State` | 4 | `af/b` | every construction of `af/b` is inside a `try` that catches `Exception` and `Error` |
+| `SemCscFeature` | 2 | `pl/b` | `try`/`catch NoClassDefFoundError` |
+| `SemExtendedFormat` | 1 | `zm/b` | inside a method with its own `catch` |
+| `SemFloatingFeature` | 7 | `scs` C2PA classes | inside the SCS SDK, never on a browsing path |
+
+**Read.** Every one of these classes exists on the Samsung devices this app is built for, so none of them
+is a crash on the target device; they are absent on AOSP, which is the test bed, not the product. The
+sites that are not inside a `try` are all inside a Samsung-only SDK that cannot run where the class is
+missing. The ratchet therefore stays where it is: it is a count of Samsung coupling in the tree, not a
+list of bugs, and lowering it means rewriting vendored SDK code, which this port does not do.
+
+What the ratchet did catch, and what it is for, is the other direction: a class the app calls that is
+missing on the device it is being lowered to. That is how `ScrollFeedbackProvider` (API 34, absent at 33)
+and `AccessibilityManager$HighContrastTextStateChangeListener` (same, reached from the S Pen SDK's
+`SpenConfiguration`) were found.
