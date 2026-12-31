@@ -43,6 +43,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify production HTTPS manifest and pinned release asset
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           curl --fail --silent --show-error --location --retry 3 \
             https://raw.githubusercontent.com/mood-ahmad/myfiles-rebuild/main/update/version.json \

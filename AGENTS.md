@@ -81,6 +81,9 @@ are authoritative.
 
 **API-35 Loudness references guarded:** Android adds `LoudnessCodecController` in API 35. The port's audio controller lifecycle (`di/s0.p(I)`) and codec-configuration callback (`lj/f.a(...)`) both named that class directly without a floor guard. The ordered patch now branches around those references below API 35, and `check_vendor_classes.py` structurally requires the correct `SDK_INT >= 35` branch in both methods; regression tests reject an inverted branch and an API-34 threshold. This protects the optional loudness feature without raising the app floor or hiding the reference in the unknown-class baseline.
 
+
+**Update-channel CI follow-up:** the first run of the new production check exposed two harness defects, not an app defect: the Releases API check hit GitHub's unauthenticated rate limit, and the CI-only stub patch still expected the retired `update-channel` URL after the production URL moved to `main`. The workflow now authenticates its read-only API request with `github.token`, and the fixture patch targets the current main URL. The rerun is required before marking the workflow green.
+
 **Update-channel correction (2026-12-31):** the app's manifest URL now targets the writable `main`
 branch, and the device workflow triggers on `main` rather than the owner's scratch branch `port/aosp`.
 The current Releases API shows only prereleases; therefore `update/version.json` is deliberately disabled
