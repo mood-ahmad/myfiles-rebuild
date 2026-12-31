@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Which instructions name a class this APK does not contain, and AOSP does not have?
+
+A class that is missing at run time does not fail where you would expect. It fails at the instruction
+that resolves it: `instance-of`, `check-cast`, `const-class`, `new-instance`, a `catch` handler, and any
+invoke or field access that names the class as its owner. A guard written after such an instruction is
+dead code, because the throw happens before the branch.
+
+This walks the smali, keeps the class operands that the tree does not define, drops the ones AOSP does
+have (the platform's own api-versions.xml is the list), and reports the rest by kind. That count is the
+size of the defect class, not the number of crashes seen so far.
+
+  tools/check_vendor_classes.py --tree build/tree --xml <platform>/data/api-versions.xml
+  tools/check_vendor_classes.py --tree build/tree --xml ... --only smali_classes3/tl smali_classes3/xm
+"""
+import argparse
+import collections
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+KINDS = [
+    ("instance-of", re.compile(r"^\s*instance-of\s+v\d+,\s*v\d+,\s*L([\w/$]+);")),
+    ("check-cast", re.compile(r"^\s*check-cast\s+v\d+,\s*L([\w/$]+);")),
+    ("const-class", re.compile(r"^\s*const-class\s+v\d+,\s*L([\w/$]+);")),
+    ("new-instance", re.compile(r"^\s*new-instance\s+v\d+,\s*L([\w/$]+);")),
+    ("new-array", re.compile(r"^\s*new-array\s+v\d+,\s*v\d+,\s*\[+L([\w/$]+);")),
+    ("catch", re.compile(r"^\s*catch\s+L([\w/$]+);")),
+    ("invoke", re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->")),
+    ("field", re.compile(r"^\s*[sif]?(?:get|put)-\w+\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->")),
+]
+CLASS_DEF = re.compile(r"L([^;\s]+);\s*$")
+
+
+def defined_classes(tree):
+    out = set()
+    for root, _dirs, files in os.walk(tree):
+        for name in files:
+            if not name.endswith(".smali"):
+                continue
+            path = os.path.join(root, name)
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if line.startswith(".class"):
+                        m = CLASS_DEF.search(line)
+                        if m:
+                            out.add(m.group(1))
+                        break
+    return out
+
+
+def aosp_classes(xml_path):
+    out = set()
+    for cls in ET.parse(xml_path).getroot().iter("class"):
+        name = cls.get("name")
+        if name:
+            out.add(name)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--xml", required=True)
+    ap.add_argument("--only", nargs="*", default=None, help="relative paths to restrict to")
+    ap.add_argument("--top", type=int, default=10)
+    ap.add_argument("--prefix", action="append", default=None,
+                    help="only count classes under this prefix (repeatable). Default: the Samsung ones")
+    ap.add_argument("--all", action="store_true", help="count every class absent from the tree")
+    args = ap.parse_args()
+
+    prefixes = args.prefix if args.prefix is not None else ["com/samsung/", "com/sec/", "android/Sem"]
+    have = defined_classes(args.tree)
+    aosp = aosp_classes(args.xml)
+
+    by_kind = collections.Counter()
+    by_class = collections.Counter()
+    sites = collections.defaultdict(list)
+    scanned = 0
+    for root, _dirs, files in os.walk(args.tree):
+        for name in sorted(files):
+            if not name.endswith(".smali"):
+                continue
+            path = os.path.join(root, name)
+            rel = os.path.relpath(path, args.tree)
+            if args.only and not any(rel == o or rel.startswith(o.rstrip("/") + "/") for o in args.only):
+                continue
+            scanned += 1
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                for lineno, line in enumerate(fh, 1):
+                    if "L" not in line:
+                        continue
+                    for kind, rx in KINDS:
+                        m = rx.match(line)
+                        if not m:
+                            continue
+                        cls = m.group(1)
+                        if cls in have or cls in aosp:
+                            break
+                        if cls.startswith(("java/", "javax/", "kotlin/")):
+                            break
+                        if not args.all and not any(cls.startswith(pre) for pre in prefixes):
+                            break
+                        by_kind[kind] += 1
+                        by_class[cls] += 1
+                        if len(sites[cls]) < 3:
+                            sites[cls].append("%s:%d" % (rel, lineno))
+                        break
+
+    print("scanned %d smali file(s); %d class(es) defined in the tree, %d in the AOSP API table"
+          % (scanned, len(have), len(aosp)))
+    total = sum(by_kind.values())
+    print("instructions naming a class absent from both: %d site(s), %d class(es)"
+          % (total, len(by_class)))
+    for kind, _rx in KINDS:
+        if by_kind[kind]:
+            print("  %-12s %d" % (kind, by_kind[kind]))
+    for cls, n in by_class.most_common(args.top):
+        print("  %3dx %s   e.g. %s" % (n, cls, ", ".join(sites[cls])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

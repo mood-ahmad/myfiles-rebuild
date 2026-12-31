@@ -1,6 +1,15 @@
 diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
 --- a/smali_classes3/tl/x1.smali
 +++ b/smali_classes3/tl/x1.smali
+@@ -20,7 +20,7 @@
+     return-object p2
+ 
+     :cond_0
+-    invoke-static {p1}, Lcom/samsung/android/app/SemDualAppManager;->isDualAppId(I)Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isDualAppId(I)Z
+ 
+     move-result p0
+ 
 @@ -54,7 +54,7 @@
      .locals 2
  
@@ -10,6 +19,81 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
  
      move-result p0
      :try_end_0
+@@ -118,7 +118,7 @@
+ 
+     move-result p1
+ 
+-    invoke-static {p1}, Lcom/samsung/android/knox/SemPersonaManager;->isSecureFolderId(I)Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isSecureFolderId(I)Z
+ 
+     move-result v1
+ 
+@@ -303,7 +303,7 @@
+ 
+     move-result v3
+ 
+-    invoke-static {v3}, Lcom/samsung/android/knox/SemPersonaManager;->isSecureFolderId(I)Z
++    invoke-static {v3}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isSecureFolderId(I)Z
+ 
+     move-result v3
+ 
+@@ -313,7 +313,7 @@
+ 
+     move-result v2
+ 
+-    invoke-static {v2}, Lcom/samsung/android/app/SemDualAppManager;->isDualAppId(I)Z
++    invoke-static {v2}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isDualAppId(I)Z
+ 
+     move-result v2
+ 
+@@ -416,7 +416,7 @@
+ .method public final f(I)Z
+     .locals 0
+ 
+-    invoke-static {p1}, Lcom/samsung/android/app/SemDualAppManager;->isDualAppId(I)Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isDualAppId(I)Z
+ 
+     move-result p0
+ 
+@@ -426,11 +426,11 @@
+ .method public final g()Z
+     .locals 0
+ 
+-    invoke-static {}, Lcom/samsung/android/app/SemDualAppManager;->getDualAppProfileId()I
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->getDualAppProfileId()I
+ 
+     move-result p0
+ 
+-    invoke-static {p0}, Lcom/samsung/android/app/SemDualAppManager;->isDualAppId(I)Z
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isDualAppId(I)Z
+ 
+     move-result p0
+ 
+@@ -544,13 +544,13 @@
+     :goto_2
+     if-nez v2, :cond_2
+ 
+-    invoke-static {v0}, Lcom/samsung/android/app/SemDualAppManager;->isDualAppId(I)Z
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isDualAppId(I)Z
+ 
+     move-result v2
+ 
+     if-nez v2, :cond_2
+ 
+-    invoke-static {v0}, Lcom/samsung/android/knox/SemPersonaManager;->isSecureFolderId(I)Z
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isSecureFolderId(I)Z
+ 
+     move-result v0
+ 
+@@ -636,7 +636,7 @@
+ 
+     move-result p1
+ 
+-    invoke-static {p1}, Lcom/samsung/android/knox/SemPersonaManager;->isSecureFolderId(I)Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isSecureFolderId(I)Z
+ 
+     move-result p1
+ 
 @@ -734,159 +734,17 @@
  .end method
  
@@ -171,6 +255,15 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
  
 -    invoke-static {}, Landroid/os/UserHandle;->semGetMyUserId()I
 +    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetMyUserId()I
+ 
+     move-result p0
+ 
+@@ -907,7 +765,7 @@
+ .method public final n(I)Z
+     .locals 0
+ 
+-    invoke-static {p1}, Lcom/samsung/android/knox/SemPersonaManager;->isSecureFolderId(I)Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isSecureFolderId(I)Z
  
      move-result p0
  
