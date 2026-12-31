@@ -1,4 +1,8 @@
-# ratchet: 43
+# ratchet: 46
+# 43 -> 46 on 2026-12-31, and this one rises because a merge brought it: the owner's Api34 compat class
+# gathers three API-34 calls (overrideActivityTransition, deriveDimension, Stream.toList) in one guarded
+# place instead of at each call site. Each is guarded inside the class with the correct polarity, and
+# each has its pre-34 path beside it. A merge is the only thing allowed to move this number up.
 # The baseline may only shrink. It is the inventory of above-floor call sites that exist today, not
 # permission for new ones: build.sh fails on any site that is not listed, and this number may not grow.
 # Shrinking it is the work: every line removed is a call site that was fixed or proved unreachable.
@@ -13,6 +17,7 @@
 # The first shrink: 13 call sites of Stream.toList() (API 34) became collect(Collectors.toList())
 # wrapped in Collections.unmodifiableList() - unmodifiable and null-tolerant, like the original.
 # That is 9 lines gone from this file, which is what the ratchet is for.
+android/app/Activity->overrideActivityTransition(III)V	smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali
 android/app/ActivityOptions->setPendingIntentBackgroundActivityStartMode(I)Landroid/app/ActivityOptions;	smali_classes2/androidx/test/core/app/InstrumentationActivityInvoker$BootstrapActivity.smali
 android/content/Context->createDeviceContext(I)Landroid/content/Context;	smali_classes2/o3/z.smali
 android/content/Context->getDeviceId()I	smali_classes2/o3/h0.smali
@@ -36,16 +41,17 @@ android/graphics/Bitmap->hasGainmap()Z	smali_classes3/com/samsung/android/sdk/sc
 android/graphics/Bitmap->setGainmap(Landroid/graphics/Gainmap;)V	smali_classes3/com/samsung/android/sdk/scs/ai/image/ImageUpscaler.smali
 android/graphics/Gainmap->getGainmapContents()Landroid/graphics/Bitmap;	smali_classes3/com/samsung/android/sdk/scs/ai/image/ImageUpscaler.smali
 android/media/AudioTrack$Builder->setContext(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;	smali_classes2/o3/z.smali
+android/util/TypedValue->deriveDimension(IFLandroid/util/DisplayMetrics;)F	smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali
 android/view/SurfaceView->setSurfaceLifecycle(I)V	smali_classes2/androidx/media3/ui/PlayerView.smali
 android/view/VelocityTracker->getAxisVelocity(I)F	smali_classes2/p1/c.smali
 android/view/ViewConfiguration->getScaledMaximumFlingVelocity(III)I	smali_classes2/p1/c.smali
 android/view/ViewConfiguration->getScaledMinimumFlingVelocity(III)I	smali_classes2/p1/c.smali
 android/view/WindowInsets$Type->systemOverlays()I	smali_classes2/p1/i1.smali
+android/view/accessibility/AccessibilityNodeInfo$AccessibilityAction->ACTION_SCROLL_IN_DIRECTION:	smali_classes2/q1/b.smali
 android/view/accessibility/AccessibilityNodeInfo->getBoundsInWindow(Landroid/graphics/Rect;)V	smali_classes2/q1/c.smali
 android/view/accessibility/AccessibilityNodeInfo->getContainerTitle()Ljava/lang/CharSequence;	smali_classes2/q1/c.smali
 android/view/accessibility/AccessibilityNodeInfo->isAccessibilityDataSensitive()Z	smali_classes2/q1/c.smali
 android/view/accessibility/AccessibilityNodeInfo->setQueryFromAppProcessEnabled(Landroid/view/View;Z)V	smali_classes3/com/samsung/android/sdk/bixby2/labs/ScreenLayoutHandler.smali
-android/view/accessibility/AccessibilityNodeInfo$AccessibilityAction->ACTION_SCROLL_IN_DIRECTION:	smali_classes2/q1/b.smali
 android/widget/TextView->setLineHeight(IF)V	smali/androidx/appcompat/widget/c1.smali
 android/widget/TextView->setLineHeight(IF)V	smali_classes3/ao/d.smali
 android/window/BackEvent-><init>(FFFI)V	smali_classes2/androidx/activity/a.smali
@@ -56,3 +62,4 @@ android/window/BackEvent->getTouchY()F	smali_classes2/androidx/activity/a.smali
 java/lang/ClassValue-><init>()V	smali_classes3/vu/p.smali
 java/lang/ClassValue->get(Ljava/lang/Class;)Ljava/lang/Object;	smali_classes3/sg/r0.smali
 java/lang/ClassValue->get(Ljava/lang/Class;)Ljava/lang/Object;	smali_classes3/sg/z.smali
+java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali

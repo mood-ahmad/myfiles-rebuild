@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 18032de71238ccf45c0cdd14f197dda302ec8424 -->
+<!-- state_commit: b3bffae71170879d7fcffa9a2066fb3f1d62871b -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -176,6 +176,24 @@ Consequences, and they matter:
 - `settings/notifications` is still `missing` after three real swipes, so that one is a measured absence
   now rather than an untested guess.
 - The four `unreachable-parent` rows above are new and are the restore path's problem, not the app's.
+
+### Duplicate patches the merge left behind
+
+Merging `port/aosp` into `main` put **pairs of patches that fix the same lines** into `patches/`, and
+`apply.sh` cannot apply both halves of a pair - it dry-runs every patch against the pristine tree, so the
+second one fails and the build stops before it starts. One half of each pair stays, and the rule used is
+the one the owner used for `SectionIndexerHandler`: **the earlier entry in ORDER stays**.
+
+- `b1/g.smali`: `setShortCriticalText` through `HiddenApiCompat`, or a `try/catch NoSuchMethodError`
+  around the direct call. Kept `smali_classes2_b1_short_critical_text.patch` (line 17).
+- `appbar/a0.smali`: `TypedValue.deriveDimension` inlined as the px-to-dp division, or routed through
+  `Api34.deriveDimension`. Kept `smali_classes2_material_typed_value.patch` (line 14).
+- `viewer/.../web/d.smali`: `StreamCompat.toList` or `Api34.streamToList`. Kept the `StreamCompat` one
+  (line 83), which is what the other twelve stream patches use.
+
+The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decode before believing the
+tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
+without anyone editing ORDER.
 
 ### A patch that `git apply` takes and `patch` does not
 

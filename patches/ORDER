@@ -78,7 +78,6 @@ smali_classes3_xm_n_sem_temperature.patch
 smali_classes3_xm_q.patch
 smali_classes3_yl_b_sem_is_popover.patch
 # The wrapper catches absence of Samsung's API; do not also wrap the direct call with try/catch.
-smali_classes2_b1_g_sem_short_critical.patch
 smali_fileprovider_authority.patch
 smali_stream_to_list_smali_classes3_com_sec_android_app_myfiles_ui_viewer_document_text_web_d.patch
 smali_stream_to_list_smali_classes3_di_d.patch
@@ -95,6 +94,4 @@ smali_classes3_name_check_unknown_is_collision.patch
 smali_classes3_update_channel.patch
 smali_classes3_update_worker.patch
 smali_classes3_menu_manager_update_channel.patch
-smali_com_sec_android_app_myfiles_ui_viewer_document_text_web_d_api34_guard.patch
-smali_classes2_material_appbar_derive_dimension.patch
 smali_classes2_za_x_plain_back_callback.patch
