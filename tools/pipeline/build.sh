@@ -714,6 +714,12 @@ if ! "$PYTHON" "$ROOT/tools/check_classvalue_probe.py" --tree "$TREE" > "$CV_REP
 fi
 grep -E "^OK:" "$CV_REPORT" || true
 
+# 11. the name in update/version.json is the name this script writes. The app fetches the update from
+#     that URL, so a name nothing produces is an update that can never arrive.
+if ! "$PYTHON" "$ROOT/tools/guards/check_update_asset.py" >> "$PROBLEMS" 2>&1; then
+  echo "update/version.json names an APK the pipeline does not build" >> "$PROBLEMS"
+fi
+
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.
 if [ -s "$PROBLEMS" ]; then

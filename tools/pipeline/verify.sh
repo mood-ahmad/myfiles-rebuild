@@ -60,6 +60,12 @@ fi
 out=$("$PYTHON" "$ROOT/tools/check_agents.py" --repo "$ROOT" 2>&1)
 if [ $? -eq 0 ]; then say "agents" "OK"; else say "agents" "STALE"; printf '%s\n' "$out"; fail=1; fi
 
+# 3b. The name in update/version.json must be the name the pipeline builds. The app reads that file to
+#     decide whether to offer an update and where to fetch it; a name that is never produced is a link to
+#     nothing, and nothing else in the repo compares the two.
+out=$("$PYTHON" "$ROOT/tools/guards/check_update_asset.py" 2>&1)
+if [ $? -eq 0 ]; then say "update asset" "OK"; else say "update asset" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then
