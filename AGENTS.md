@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: cc105e6ce5a44c4efbfabee1dc1671e3c602f34a -->
+<!-- state_commit: 9efb283088b45d9874a75b1b0585e06027b206b0 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -245,6 +245,14 @@ This is the part that caught the real defects; keep it.
   counts, Samsung class counts).
 - A "fix" that made a check run earlier without changing which volume it measured.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
+- A compat method that never reached the real method and looked fine: `semGetMyUserId` and
+  `semGetCallingUserId` asked for theirs with a null `Class[]`, `Class.getDeclaredMethod` threw
+  `NullPointerException` by contract, the surrounding catch swallowed it, and the fallback answered
+  correctly on every device - including the Samsung ones where the method exists. Nothing failed, so
+  nothing noticed. A wrapper has to be shown calling through, not shown not crashing.
+- A Samsung member on an AOSP type reached from the first gesture: `tl/t.c` read
+  `HapticFeedbackConstants.semGetVibrationIndex` directly, so the first long-press drag in the file
+  list threw `NoSuchMethodError` on every non-Samsung device.
 
 ## Two traps that cost the most time here
 
@@ -408,8 +416,8 @@ drops Android 13 as well and needs the owner's decision, not ours.
 - `tools/ci/ui-walk.sh` walks the app by a route table (`tools/ci/routes.tsv`): a screenshot per route,
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
-- Counters, ratcheted in `build.sh`: 60 class operands naming a Samsung class AOSP never has, across 14
-  classes, and 49 references to Samsung members on AOSP types. Both measured at the commit this marker
+- Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
+  across 14 classes, and 48 references to Samsung members on AOSP types. Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.

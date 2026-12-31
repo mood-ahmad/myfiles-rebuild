@@ -9,7 +9,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,1226 @@
+@@ -0,0 +1,1295 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -1236,6 +1236,75 @@ new file mode 100644
 +    return-object v0
 +.end method
 +
++
++# HapticFeedbackConstants.semGetVibrationIndex(int) is Samsung's: it maps one of their internal
++# vibration indices to a HapticFeedbackConstants constant. AOSP has neither the method nor those
++# indices, so the instruction that names it throws NoSuchMethodError at the drag-start haptic in
++# tl/t.c - the first long-press drag in the file list, on a fresh install.
++# The fallback is HapticFeedbackConstants.LONG_PRESS (0), which is the standard constant for the same
++# gesture; performHapticFeedback with a Samsung index would be out of range on AOSP anyway.
++.method public static semGetVibrationIndex(I)I
++    .locals 6
++
++    :try_start_0
++    const-class v0, Landroid/view/HapticFeedbackConstants;
++
++    const-string v1, "semGetVibrationIndex"
++
++    sget-object v2, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    filled-new-array {v2}, [Ljava/lang/Class;
++
++    move-result-object v2
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Object;
++
++    const/4 v4, 0x0
++
++    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v5
++
++    aput-object v5, v3, v4
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    check-cast v1, [Ljava/lang/Object;
++
++    invoke-virtual {v0, v1, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    if-nez v0, :absent
++
++    check-cast v0, Ljava/lang/Integer;
++
++    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return v0
++
++    :catch_0
++    move-exception v0
++
++    const-string v0, "semGetVibrationIndex unavailable; using HapticFeedbackConstants.LONG_PRESS"
++
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->fail(Ljava/lang/String;)V
++
++    :absent
++    const/4 v0, 0x0
++
++    return v0
++.end method
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
