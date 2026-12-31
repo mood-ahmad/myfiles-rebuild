@@ -160,6 +160,21 @@ while IFS=$'\t' read -r route parent selector <&3; do
     continue
   fi
 
+  # @scroll: reach what is below the fold. uiautomator dumps only what is laid out, so an entry that
+  # sits under the visible area of a list is invisible to a plain dump - which is why the settings
+  # screen's report ends at the last switch it shows and cannot say whether "About My Files" is below
+  # it or absent from the build. Two swipes up the content column, then the usual dump.
+  if [ "$selector" = "@scroll" ]; then
+    adb shell input swipe 540 1500 540 500 300 </dev/null >/dev/null 2>&1
+    sleep 1
+    adb shell input swipe 540 1500 540 500 300 </dev/null >/dev/null 2>&1
+    sleep 1
+    dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice after scrolling"; continue; }
+    shot "$route"
+    record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
+    continue
+  fi
+
   if [ "$selector" = "-" ]; then
     dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice"; continue; }
     # A dump taken after the process died shows the crash dialog or the launcher, and recording that as

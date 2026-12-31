@@ -39,3 +39,6 @@ settings/notifications	settings	Notifications
 settings/general	settings	General
 settings/help	settings	Help
 settings/about	settings	About My Files
+# @scroll: two swipes up the content column, then a dump. It answers questions a plain dump cannot,
+# like whether "About My Files" sits below the fold of the settings screen or is absent from the build.
+settings/bottom	settings	@scroll
