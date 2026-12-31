@@ -19,7 +19,7 @@ diff --git a/smali_classes3/di/d.smali b/smali_classes3/di/d.smali
 +
 +    move-result-object v9
 +
-+    invoke-interface {p0}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++    invoke-interface {p0, v9}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
 +
 +    move-result-object p0
 +
