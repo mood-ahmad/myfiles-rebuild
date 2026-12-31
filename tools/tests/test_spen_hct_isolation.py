@@ -23,14 +23,17 @@ class SpenHighContrastIsolationTests(unittest.TestCase):
         self.assertNotIn("->addHighContrastTextStateChangeListener(", added)
         self.assertNotIn("->removeHighContrastTextStateChangeListener(", added)
 
-    def test_api_34_listener_is_confined_to_lazy_reflection_helper(self):
+    def test_api_34_listener_and_callback_are_loaded_only_by_reflection(self):
         section = self.patch.split("diff --git a/smali_classes3/ge/b.smali", 1)[1]
         added = "\n".join(line[1:] for line in section.splitlines() if line.startswith("+") and not line.startswith("+++"))
         self.assertIn('const-string v1, "android.view.accessibility.AccessibilityManager$HighContrastTextStateChangeListener"', added)
-        self.assertIn("new-instance v4, Lge/a;", added)
+        self.assertIn('const-string v4, "ge.a"', added)
+        self.assertIn("Ljava/lang/Class;->getConstructor", added)
+        self.assertIn("Ljava/lang/reflect/Constructor;->newInstance", added)
         self.assertIn('const-string v4, "addHighContrastTextStateChangeListener"', added)
         self.assertIn('const-string v4, "removeHighContrastTextStateChangeListener"', added)
         self.assertEqual(added.count("Ljava/lang/Class;->getMethod"), 2)
+        self.assertNotIn("Lge/a;", added)
         self.assertNotIn("AccessibilityManager$HighContrastTextStateChangeListener;", added)
         self.assertNotIn("->addHighContrastTextStateChangeListener(", added)
         self.assertNotIn("->removeHighContrastTextStateChangeListener(", added)

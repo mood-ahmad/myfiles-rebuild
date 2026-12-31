@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d64459ce8155bcbcfcd0b56e78a3b7582c39fc3a -->
+<!-- state_commit: fd9ce6f27db3f5636f2d7f741e5e159cafdbe6b1 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -100,7 +100,7 @@ the branch before the final merge commit `16cc305e`. GitHub PR #2 itself remains
 treat its UI state as the source of truth for what is already in `main`. The current tree and commit graph
 are authoritative.
 
-**Android 14 S Pen listener isolated from the API-33 class verifier (2027-01-01):** `SpenConfiguration` no longer declares the API-34 `HighContrastTextStateChangeListener` as a field type or directly invokes its add/remove methods. It stores the listener as `Object` and delegates to `ge/b` only when `SDK_INT >= 34`. The helper resolves the API-34 interface and methods by reflection, and only then constructs the existing `ge/a` callback class. API 33 therefore does not load the callback class or resolve the missing interface. The helper catches reflective failures; the existing initial secure-setting read remains the fallback state. Regression coverage is in `tools/tests/test_spen_hct_isolation.py`; API-33 and API-34 emulator runs are required before this is called verified.
+**Android 14 S Pen listener isolated from the API-33 class verifier (2027-01-01):** `SpenConfiguration` no longer declares the API-34 `HighContrastTextStateChangeListener` as a field type or directly invokes its add/remove methods. It stores the listener as `Object` and delegates to `ge/b` only when `SDK_INT >= 34`. The helper resolves the API-34 interface, methods, and existing `ge/a` callback class by reflection, without a direct callback-class reference. API 33 therefore does not load the callback class or resolve the missing interface. The helper catches reflective failures; the existing initial secure-setting read remains the fallback state. Regression coverage is in `tools/tests/test_spen_hct_isolation.py`; API-33 and API-34 emulator runs are required before this is called verified.
 
 **API-35 Loudness references guarded:** Android adds `LoudnessCodecController` in API 35. The port's audio controller lifecycle (`di/s0.p(I)`) and codec-configuration callback (`lj/f.a(...)`) both named that class directly without a floor guard. The ordered patch now branches around those references below API 35, and `check_vendor_classes.py` structurally requires the correct `SDK_INT >= 35` branch in both methods; regression tests reject an inverted branch and an API-34 threshold. This protects the optional loudness feature without raising the app floor or hiding the reference in the unknown-class baseline.
 

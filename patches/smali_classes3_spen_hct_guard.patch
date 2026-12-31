@@ -144,7 +144,7 @@ diff --git a/smali_classes3/ge/b.smali b/smali_classes3/ge/b.smali
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/ge/b.smali
-@@ -0,0 +1,150 @@
+@@ -0,0 +1,176 @@
 +.class public final Lge/b;
 +.super Ljava/lang/Object;
 +.source "SourceFile"
@@ -194,27 +194,53 @@ new file mode 100644
 +
 +    move-result-object v3
 +
-+    new-instance v4, Lge/a;
++    const-string v4, "ge.a"
 +
-+    invoke-direct {v4, p1}, Lge/a;-><init>(Lcom/samsung/android/sdk/pen/view/SpenConfiguration;)V
++    invoke-static {v4}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 +
-+    invoke-virtual {p0}, Landroid/content/Context;->getMainExecutor()Ljava/util/concurrent/Executor;
++    move-result-object v4
 +
-+    move-result-object v5
++    const/4 v5, 0x1
 +
-+    const/4 v6, 0x2
++    new-array v5, v5, [Ljava/lang/Class;
 +
-+    new-array v6, v6, [Ljava/lang/Object;
++    const-class v6, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;
 +
 +    const/4 v2, 0x0
 +
-+    aput-object v5, v6, v2
++    aput-object v6, v5, v2
++
++    invoke-virtual {v4, v5}, Ljava/lang/Class;->getConstructor([Ljava/lang/Class;)Ljava/lang/reflect/Constructor;
++
++    move-result-object v4
++
++    const/4 v5, 0x1
++
++    new-array v5, v5, [Ljava/lang/Object;
++
++    aput-object p1, v5, v2
++
++    invoke-virtual {v4, v5}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v4
++
++    invoke-virtual {p0}, Landroid/content/Context;->getMainExecutor()Ljava/util/concurrent/Executor;
++
++    move-result-object v6
++
++    const/4 v5, 0x2
++
++    new-array v5, v5, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    aput-object v6, v5, v2
 +
 +    const/4 v2, 0x1
 +
-+    aput-object v4, v6, v2
++    aput-object v4, v5, v2
 +
-+    invoke-virtual {v3, v0, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    invoke-virtual {v3, v0, v5}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 +
 +    return-object v4
 +
