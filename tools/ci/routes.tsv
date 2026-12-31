@@ -26,7 +26,6 @@ home/search	home	Search
 home/overflow	home	More options
 settings	home/overflow	Settings
 settings/about	settings	About My Files
-settings/about/back	settings/about	-
 settings/storage	settings	Storage
 settings/notifications	settings	Notifications
 settings/general	settings	General

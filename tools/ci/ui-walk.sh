@@ -27,17 +27,17 @@ mkdir -p "$OUT/shots"
 : > "$OUT/crashes.txt"
 declare -A SIG
 
-dump()  { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" >/dev/null 2>&1; }
+dump()  { adb shell uiautomator dump /sdcard/ui.xml </dev/null >/dev/null 2>&1; adb pull /sdcard/ui.xml "$OUT/ui.xml" </dev/null >/dev/null 2>&1; }
 sig()   { $PY tools/ci/uiauto.py sig "$OUT/ui.xml" 2>/dev/null; }
-tap()   { adb shell input tap "$1" "$2" >/dev/null 2>&1; }
-back()  { adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; }
-alive() { [ -n "$(adb shell pidof "$PKG" 2>/dev/null | tr -d '\r')" ]; }
-launch(){ adb shell am start -n "$ACT" >/dev/null 2>&1; sleep 3; }
+tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
+back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
+alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]; }
+launch(){ adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1; sleep 3; }
 
 record() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/report.txt"; }
 
 shot() {  # shot <route>
-  adb exec-out screencap -p > "$OUT/shots/${1//\//_}.png" 2>/dev/null
+  adb exec-out screencap -p </dev/null > "$OUT/shots/${1//\//_}.png" 2>/dev/null
 }
 
 texts() { $PY tools/ci/uiauto.py texts "$OUT/ui.xml" 2>/dev/null | head -6 | paste -sd'|' -; }
@@ -45,7 +45,7 @@ texts() { $PY tools/ci/uiauto.py texts "$OUT/ui.xml" 2>/dev/null | head -6 | pas
 is_blank() { $PY tools/ci/uiauto.py blank "$OUT/ui.xml" 2>/dev/null; }
 
 crash_block() {
-  adb logcat -d -t 400 2>/dev/null | grep -A6 "FATAL EXCEPTION" | grep -B1 -A5 "Process: $PKG" >> "$OUT/crashes.txt"
+  adb logcat -d -t 400 </dev/null 2>/dev/null | grep -A6 "FATAL EXCEPTION" | grep -B1 -A5 "Process: $PKG" >> "$OUT/crashes.txt"
 }
 
 wait_for_change() {  # wait_for_change <previous sig>; 0 when the screen changed, 1 when it did not
@@ -79,7 +79,7 @@ launch
 dump
 SIG[home]=$(sig)
 
-while IFS=$'\t' read -r route parent selector; do
+while IFS=$'\t' read -r route parent selector <&3; do
   case "$route" in ''|'#'*) continue;; esac
   parent=${parent%%$'\r'}; selector=${selector%%$'\r'}
 
@@ -132,7 +132,7 @@ while IFS=$'\t' read -r route parent selector; do
   SIG[$route]=$(sig)
   shot "$route"
   record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
-done < "$ROUTES"
+done 3< "$ROUTES"
 
 echo "== walk report =="
 cat "$OUT/report.txt"
