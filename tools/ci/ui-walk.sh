@@ -129,6 +129,9 @@ judge_expect() {
 }
 
 SCROLLS=${WALK_SCROLLS:-3}      # swipes to try before calling a node absent
+# The bottom strip belongs to the system UI, not the app: a node whose centre is inside it cannot be
+# tapped reliably. The emulator screen is 320x640 and the navigation bar is the last ~80 px.
+SAFE_BOTTOM=${SAFE_BOTTOM:-560}
 
 # The swipe has to be inside the screen, and the screen is not always 1080x1920: the emulator this
 # runs on reports 320x640, so a hard-coded "540 1500 to 540 500" starts and ends off the display and
@@ -163,9 +166,31 @@ find_scrolled() {
     SCROLLED=$i
     printf '%s' "$i" > "$OUT/.scrolled"
     coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
-    [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+    if [ -n "$coords" ]; then
+      # A row that is found but sits in the bottom strip is not tappable: its centre is under the
+      # navigation bar, so the tap lands on Home and the route reports the home screen - which is what
+      # settings/storage did (the Storage row renders at the very bottom of Settings, and tapping it
+      # went home). Scroll once more and re-find rather than tap a coordinate that belongs to the
+      # system UI.
+      if ! tap_below_fold "$coords"; then
+        swipe_up
+        dump || return 1
+        SCROLLED=$((SCROLLED + 1))
+        printf '%s' "$SCROLLED" > "$OUT/.scrolled"
+        coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
+        [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+        continue
+      fi
+      printf '%s\n' "$coords"; return 0
+    fi
   done
   return 1
+}
+
+# tap_below_fold <"x y">: true unless the y sits inside the strip that belongs to the system UI.
+tap_below_fold() {
+  local y=${1##* }
+  [ "${y:-0}" -lt "$SAFE_BOTTOM" ] 2>/dev/null
 }
 
 crash_block() {
