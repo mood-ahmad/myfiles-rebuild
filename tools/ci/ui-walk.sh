@@ -106,9 +106,14 @@ restore() {  # restore <parent route>; get back to that screen, or relaunch if i
   return 1
 }
 
-if ! launch || ! dump; then
+if ! launch; then
   printf 'home\twrong-app\t-\tcould not get %s in front: %s\n' "$PKG" "$(focus)" >> "$OUT/report.txt"
-  echo "walk aborted: $PKG is not the focused window" >&2
+  echo "walk aborted: $PKG is not the focused window: $(focus)" >&2
+  exit 2
+fi
+if ! dump; then
+  printf 'home\tdump-failed\t-\tuiautomator dump failed twice at the start\n' >> "$OUT/report.txt"
+  echo "walk aborted: the app is in front but uiautomator could not dump the screen" >&2
   exit 2
 fi
 SIG[home]=$(sig)
