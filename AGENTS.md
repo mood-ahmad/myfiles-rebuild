@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: fbf0b9bc9f02a22ba20a3607310838372117fb6c -->
+<!-- state_commit: 5f2af86c8ecc82c526665f33f9116633033908f1 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -338,6 +338,14 @@ or, with no SDK installed, from the platform zip:
   cheapest site to take. A site where the two calls differ is a different tradeoff and does not qualify.
 - a site is recorded once per file, so a *second* call site of the same method in an already-listed file
   would not fail the gate. Counting per call site is a known gap, not a feature.
+- **What the remaining 43 are, measured by the file each line names.** None of them is in
+  `com/sec/android/app/myfiles`: the app's own source has no above-floor call site left, and the two
+  transitions sites were the last. The rest is bundled code - 22 in obfuscated bundled classes
+  (`smali_classes2`/`3`: `o3`, `p1`, `q1`, `c9`, `e7`, `m3`, `vu`, `sg`, `ao`), 8 in androidx, 8 in
+  Microsoft's identity/FIDO library, 5 in the Samsung SDK (SCS `ImageUpscaler`, Bixby2). So the ratchet is
+  no longer a queue of app fixes: every line past 43 costs a library fork or a capability, and the spec's
+  "every remaining line explained" is met by saying which of those each line is. The command that produces
+  this split is the baseline file itself - `cut -f2 tools/api-floor-baseline.tsv | sort | uniq -c`.
 
 ### The counters
 
