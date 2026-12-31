@@ -1,7 +1,11 @@
 # Proposals: decisions for the owner, not shipped code
 
-Nothing in this directory is applied, wired, or in `patches/ORDER`. These are the changes that need the
-owner's decision, written so he can read the whole change before anything runs.
+**Status: 001 and 002b are applied** (commits `df7ca8a8` and `d93cdc66`); 002a was declined. The patch
+files stay here as the record of what was proposed and accepted. Anything added to this directory from
+now on is unapplied until it says otherwise.
+
+These are the changes that needed the owner's decision, written so he could read the whole change before
+anything ran.
 
 They are here and not in `patches/` on purpose: `patches/apply.sh` refuses a patch on disk that `ORDER`
 does not name ("a patch on disk that ORDER does not name is an error"), so a proposal sitting in
