@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 27a2f7f49ddbc8711d57d2682f4a9a0ff6379233 -->
+<!-- state_commit: f7fe1c4e0aca6d0174acbd2e5465cd05fd026808 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -284,6 +284,19 @@ the one the owner used for `SectionIndexerHandler`: **the earlier entry in ORDER
 The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decode before believing the
 tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
 without anyone editing ORDER.
+
+### Two patches on the same lines, again
+
+`c87fe8e0` added an `rl/d.smali` hunk to `smali_classes3_SettingHome_storage_row.patch`, and
+`smali_classes3_rl_d_manage_storage.patch` already rewrites that exact block. The second patch to run found
+no context left: `Hunk #1 FAILED at 190` on a clean decode, and the build died at step 4 again - the third
+time tonight that a patch, not a program, stopped main.
+
+The row's edit and the launcher's edit are now one patch each, in the files they belong to:
+`smali_classes3_SettingHome_storage_row.patch` touches SettingHome only, and
+`smali_classes3_rl_d_manage_storage.patch` carries both the unsupported-path guard and the extra check that
+sends our own row to `rm/h.e0` - the page type the home screen's Manage storage tile uses. One file, one
+patch, which is what the spec says and what the collision keeps proving.
 
 ### An ok line has to assert something
 

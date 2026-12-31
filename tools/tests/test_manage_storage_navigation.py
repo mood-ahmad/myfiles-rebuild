@@ -26,9 +26,15 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertIn("Intent;->putExtra(Ljava/lang/String;Z)", patch_source)
         self.assertIn('const-string v0, "' + action + '"', handler_source)
         self.assertIn('const-string v2, "' + action + '"', launcher_source)
-        self.assertIn('const-string v1, "' + extra + '"', patch_source)
-        self.assertIn("Intent;->getBooleanExtra(Ljava/lang/String;Z)Z", patch_source)
-        self.assertIn("sget-object v1, Lrm/h;->e0:Lrm/h;", patch_source)
+        # The read side lives in the patch that owns rl/d, not in the row's patch: one file, one patch.
+        # Two patches touching the same lines is what stopped the build at 24ed23d3 - the second one's
+        # context no longer existed by the time it ran.
+        with open(os.path.join(ROOT, "patches", "smali_classes3_rl_d_manage_storage.patch"),
+                  encoding="utf-8") as fh:
+            launcher_patch_source = fh.read()
+        self.assertIn('const-string v1, "' + extra + '"', launcher_patch_source)
+        self.assertIn("Intent;->getBooleanExtra(Ljava/lang/String;Z)Z", launcher_patch_source)
+        self.assertIn("sget-object v1, Lrm/h;->e0:Lrm/h;", launcher_patch_source)
 
     def test_patch_hunk_counts_match_actual_lines(self):
         patch = os.path.join(ROOT, "patches", "smali_classes3_SettingHome_storage_row.patch")
@@ -54,6 +60,9 @@ class ManageStorageNavigationTests(unittest.TestCase):
         with open(routes, encoding="utf-8") as fh:
             rows = fh.read().splitlines()
         self.assertIn("home/downloads/first\thome/downloads\t@first\twalk probe", rows)
+        # The image viewer's dump carries no nodes, so "walk-probe.png" would be satisfied by the LIST
+        # the route starts on - the row's own label - and would pass without the viewer opening. The
+        # route promises a blank screen instead and reports unverified, which is the honest verdict.
         self.assertIn("home/images/first\thome/images\t@first\t@blank-screen", rows)
 
     def test_storage_route_requires_manage_storage_content_not_home_text(self):

@@ -1,10 +1,37 @@
+diff --git a/smali_classes3/rl/d.smali b/smali_classes3/rl/d.smali
 --- a/smali_classes3/rl/d.smali
 +++ b/smali_classes3/rl/d.smali
-@@ -189,33 +189,46 @@
+@@ -189,33 +189,65 @@
  
      :cond_5
      :goto_0
 -    sget-object v1, Lz5/u;->b:Ltl/v;
++    # Our own Settings row asks for the supported page. Samsung's provider is not reachable from this
++    # package (see below), but the app's own ManageStorageActivity renders its home page from the
++    # app's data, which is what the home screen's Manage storage tile opens. The extra is set only by
++    # the settings row in smali_classes3_SettingHome_storage_row.patch.
++    const-string v1, "com.mhmdahmd.myfiles.extra.SETTINGS_MANAGE_STORAGE"
+ 
+-    if-eqz v1, :cond_6
++    const/4 v2, 0x0
+ 
+-    sget-object v1, Lzj/d;->b:Landroid/content/Context;
++    invoke-virtual {p3, v1, v2}, Landroid/content/Intent;->getBooleanExtra(Ljava/lang/String;Z)Z
+ 
+-    if-eqz v1, :cond_6
++    move-result v1
+ 
+-    sget-object v2, Ltl/d0;->g:Ltl/i1;
++    if-eqz v1, :cond_port_settings_storage
+ 
+-    invoke-virtual {v2, v1}, Ltl/i1;->e(Landroid/content/Context;)Ltl/d0;
++    sget-object v1, Lrm/h;->e0:Lrm/h;
+ 
+-    move-result-object v2
++    goto :goto_1
+ 
+-    iget-boolean v2, v2, Ltl/d0;->b:Z
++    :cond_port_settings_storage
 +    # Manage storage is served by Samsung Settings' MyFilesProvider
 +    # (com.samsung.android.settings.analyzestorage), which only grants
 +    # com.sec.android.app.myfiles.permission.READ/WRITE to Samsung-signed
@@ -14,47 +41,40 @@
 +    :try_start_ms
 +    new-instance v1, Landroid/content/Intent;
  
--    if-eqz v1, :cond_6
+-    if-nez v2, :cond_6
 +    const-string v2, "com.sec.android.app.myfiles.manage_storage.RUN_STORAGE_ANALYSIS"
  
--    sget-object v1, Lzj/d;->b:Landroid/content/Context;
+-    invoke-static {v1}, Ltl/a;->a(Landroid/content/Context;)Z
 +    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
  
--    if-eqz v1, :cond_6
+-    move-result v1
 +    const-string v2, "com.sec.android.app.myfiles"
  
--    sget-object v2, Ltl/d0;->g:Ltl/i1;
+-    if-nez v1, :cond_6
 +    invoke-virtual {v1, v2}, Landroid/content/Intent;->setPackage(Ljava/lang/String;)Landroid/content/Intent;
  
--    invoke-virtual {v2, v1}, Ltl/i1;->e(Landroid/content/Context;)Ltl/d0;
+-    sget-object v1, Lrm/h;->e0:Lrm/h;
 +    move-result-object v1
  
--    move-result-object v2
+-    goto :goto_1
 +    const/high16 v2, 0x10000000
- 
--    iget-boolean v2, v2, Ltl/d0;->b:Z
++
 +    invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
- 
--    if-nez v2, :cond_6
++
 +    sget-object v2, Lzj/d;->b:Landroid/content/Context;
- 
--    invoke-static {v1}, Ltl/a;->a(Landroid/content/Context;)Z
++
 +    invoke-virtual {v2, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
 +    :try_end_ms
 +    .catch Landroid/content/ActivityNotFoundException; {:try_start_ms .. :try_end_ms} :catch_ms
 +    .catch Ljava/lang/SecurityException; {:try_start_ms .. :try_end_ms} :catch_ms
- 
--    move-result v1
++
 +    return-void
- 
--    if-nez v1, :cond_6
++
 +    :catch_ms
 +    move-exception v1
- 
--    sget-object v1, Lrm/h;->e0:Lrm/h;
++
 +    const-string v1, "MyFilesManageStorage"
- 
--    goto :goto_1
++
 +    const-string v2, "Samsung My Files is not installed or refused the intent; opening our home instead"
 +
 +    invoke-static {v1, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
