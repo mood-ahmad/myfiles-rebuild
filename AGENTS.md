@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: a942bb3c -->
+<!-- state_commit: 2e561988d62a5d1d793c73dc8fee9ecbfcbfcba5 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -455,6 +455,9 @@ have to open the app.
   `classes*.dex`, and the embedded `build-info.json`) are uploaded, so a crash can be tied to the exact
   artifact that produced it. `crashes.txt` holds the complete exception block from `adb logcat -b crash`,
   not the two-line marker that used to be the only thing kept.
+- The judge's verdict is the walk's verdict: a walk that records a crash in our process, or reaches no
+  route at all, now fails the run instead of printing a warning. Before this, a walk exiting non-zero
+  left the judge green.
 - The arm64 run with native libraries present has not passed yet. That is the one that closes milestone 1.
 - `tools/verify.sh` answers "is this tree still clean" without a build, and `tools/ratchets.env` holds
 
