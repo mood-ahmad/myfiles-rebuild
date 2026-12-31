@@ -116,6 +116,15 @@ echo "launched with no crash"
 # each, crashes recorded against the screen they happened on, and the walk carrying on past them.
 if [ "${WALK:-1}" = "1" ]; then
   echo "== walking the app =="
+  # A walk over an empty device only ever reaches empty states: every "@first" route comes back "no
+  # node matching" because there is no row to tap, so the file list, the row rendering and the viewer
+  # path are never exercised. One small file in Download is enough to give the list a row; it is named
+  # so it is obvious in a screenshot that the walk put it there.
+  adb shell mkdir -p /sdcard/Download </dev/null >/dev/null 2>&1
+  printf 'walk probe\n' > /tmp/walk-probe.txt
+  adb push /tmp/walk-probe.txt /sdcard/Download/walk-probe.txt </dev/null >/dev/null 2>&1
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
+    -d file:///sdcard/Download/walk-probe.txt </dev/null >/dev/null 2>&1
   PKG="$PKG" ACT="$ACT" bash tools/ci/ui-walk.sh
   WALK_STATUS=$?
   echo "walk exit: $WALK_STATUS"
