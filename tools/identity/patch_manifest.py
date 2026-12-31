@@ -382,6 +382,66 @@ def add_uses_permission(data, permissions):
     return bytes(out), missing
 
 
+def drop_uses_permission(data, permissions):
+    """Remove <uses-permission> elements by name, and say which were removed.
+
+    The inverse of add_uses_permission, and the same walk: every chunk is read, a start element named
+    uses-permission whose android:name is in the set is spliced out together with its matching end
+    element, and the document size is corrected by the number of bytes removed. A permission that is
+    not declared is not an error - the base APK is not this build's contract, and a permission already
+    gone is the state this asks for.
+    """
+    if not permissions:
+        return data, []
+    pool = axml.parse_pool(data, 8)
+    strings = pool["strings"]
+    want = set(permissions)
+    total = struct.unpack_from("<I", data, 4)[0]
+    out = bytearray()
+    pos = pool["end"]
+    copied_to = pool["end"]
+    removed = []
+    while pos < total:
+        ctype, _hsz, csize = struct.unpack_from("<HHI", data, pos)
+        if csize <= 0:
+            raise SystemExit("error: bad chunk size at %d" % pos)
+        matched = False
+        if ctype == RES_XML_START_ELEMENT:
+            name = strings[struct.unpack_from("<I", data, pos + 20)[0]]
+            if name == "uses-permission":
+                acount = struct.unpack_from("<H", data, pos + 28)[0]
+                astart = struct.unpack_from("<H", data, pos + 24)[0]
+                for i in range(acount):
+                    a = pos + 16 + astart + i * 20
+                    _ns, aname, _raw, _vs, _r0, dtype, dval = struct.unpack_from("<IIIHBBI", data, a)
+                    if dtype == 0x03 and strings[aname] == "name" and strings[dval] in want:
+                        matched = True
+                        removed.append(strings[dval])
+                    if dtype == 0x03 and strings[aname] == "name":
+                        break
+        if matched:
+            end = pos + csize
+            while end < total:
+                etype, _ehsz, esize = struct.unpack_from("<HHI", data, end)
+                if esize <= 0:
+                    raise SystemExit("error: bad chunk size at %d" % end)
+                end += esize
+                if etype == RES_XML_END_ELEMENT:
+                    break
+            out += data[copied_to:pos]
+            pos = end
+            copied_to = end
+            continue
+        pos += csize
+    if not removed:
+        return data, []
+    out += data[copied_to:total]
+    body = bytearray(data[0:pool["end"]])
+    body += out
+    struct.pack_into("<I", body, 4, len(body))
+    return bytes(body), removed
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--src", required=True,
@@ -406,6 +466,9 @@ def main(argv=None):
                    help="remove this activity element entirely (repeatable)")
     p.add_argument("--keep-test-activities", action="store_true",
                    help="do not remove the androidx.test invoker activities")
+    p.add_argument("--drop-permission", action="append", default=None, metavar="NAME",
+                   help="remove a uses-permission the base APK declares (repeatable); a permission "
+                        "already gone is not an error")
     p.add_argument("--add-permission", action="append", default=None, metavar="NAME",
                    help="declare a uses-permission the base APK does not carry (repeatable); a "
                         "permission already declared is left alone")
@@ -590,6 +653,9 @@ def main(argv=None):
         out = bytearray(insert_reference_attribute(bytes(out), pool_out, "application", "icon", icon_id))
         print("application icon: android:icon=0x%08x (string index %d)" % (icon_id, icon_idx))
 
+    out, dropped = drop_uses_permission(bytes(out), list(args.drop_permission or []))
+    for name in dropped:
+        print("dropped uses-permission %s" % name)
     out, added = add_uses_permission(bytes(out), list(args.add_permission or []))
     out = bytearray(out)
     for name in added:

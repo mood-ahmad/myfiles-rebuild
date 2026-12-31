@@ -225,10 +225,30 @@ echo "== 1/7 patch AndroidManifest.xml =="
 APP_ICON_ID=${APP_ICON_ID-0x7f100000}
 APP_ICON_ARG=""
 [ "$APP_ICON_ID" = "0" ] || APP_ICON_ARG="--app-icon-id $APP_ICON_ID"
+# The 15 permissions the app never uses are dropped here, in the same invocation that renames the
+# package: the drop has to run after the rename, because this app's own MANAGE_TRASH and MANAGE_APP_DATA
+# are declared under the new package by then, and a drop that ran before it would silently leave those
+# two behind and report 13 instead of 15. The register's "The 126 permissions the code never spells"
+# lists all 15 and what each one bought.
 "$PYTHON" "$ROOT/tools/patch_manifest.py" --min-sdk "${MIN_SDK:-33}" --src "$BASE" \
   --out "$WORK/AndroidManifest.xml" --old "$OLD_PKG" --new "$NEW_PKG" $APP_ICON_ARG \
   --version-code "$VERSION_CODE" --authority-map "$WORK/authority-map.json" \
   --add-permission android.permission.PACKAGE_USAGE_STATS \
+  --drop-permission android.permission.INTERACT_ACROSS_USERS_FULL \
+  --drop-permission android.permission.DELETE_PACKAGES \
+  --drop-permission android.permission.DELETE_CACHE_FILES \
+  --drop-permission android.permission.INTERNAL_DELETE_CACHE_FILES \
+  --drop-permission android.permission.UPDATE_DEVICE_STATS \
+  --drop-permission android.permission.MOUNT_UNMOUNT_FILESYSTEMS \
+  --drop-permission android.permission.MOUNT_FORMAT_FILESYSTEMS \
+  --drop-permission android.permission.ACCESS_ALL_DOWNLOADS \
+  --drop-permission android.permission.ACCESS_WIFI_STATE \
+  --drop-permission com.android.launcher.permission.UNINSTALL_SHORTCUT \
+  --drop-permission com.moodahmad.filez.manager.permission.MANAGE_TRASH \
+  --drop-permission com.moodahmad.filez.manager.permission.MANAGE_APP_DATA \
+  --drop-permission com.samsung.contacts.permission.TRASH_BIN \
+  --drop-permission com.samsung.knox.securefolder.REMOTE_CONTENT_PROVIDER \
+  --drop-permission com.samsung.android.spay.permission.READ_SPAY_SHARE \
   --unexport com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeReceiver \
   --unexport com.sec.android.app.myfiles.presenter.receiver.CustomizationServiceReceiver \
   | tee "$WORK/patch-manifest.log"
