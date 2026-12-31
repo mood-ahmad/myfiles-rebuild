@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 670263e70c6fc201e9b5c3d170a36af3e5c083e8 -->
+<!-- state_commit: 0adadc47aa4be916baeb212caecd23e97df532f6 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -130,7 +130,11 @@ Proven, with the run that proves it:
   refused, slow, or never submitted. Run `52940033897` shows that screen was the launcher, with the app
   still alive, so the question is now whether the file exists at all rather than what the app draws: the
   step reads `/sdcard/Documents` with `ls` and judges the copy on that, and a row says both what the
-  filesystem holds and what the app showed.
+  filesystem holds and what the app showed. Run `52941703297` settled it: `/sdcard/Documents` came back
+  empty and the screen was the launcher, so the copy does not happen at all - the confirm closes the
+  picker, the task leaves, and no file is written. What the process said while it tried is now captured
+  from logcat into `walk/fileops-copy-log.txt` (uploaded with the artifact) and its first exception goes
+  in the row, because no screen can answer why.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads

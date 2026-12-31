@@ -215,6 +215,11 @@ sleep 8
 ! alive && { capture_crash; record "fileops/copy" "crash" "the process died while copying"; exit 0; }
 dump || { record "fileops/copy" "dump-failed" "could not read the screen after copying"; exit 0; }
 after_confirm=$(seen)
+# Why the copy did not happen is not visible on any screen: run 52941703239 left the launcher and
+# /sdcard/Documents stayed empty. What the process said while it tried is the only evidence left, so
+# the tail of logcat goes to a file the artifact carries and its first exception into the row.
+adb logcat -d -t 800 </dev/null 2>/dev/null | grep -iE "myfiles|exception|error" | tail -60 > "$OUT/fileops-copy-log.txt" || true
+copy_log=$(grep -iE "exception|error" "$OUT/fileops-copy-log.txt" 2>/dev/null | head -3 | paste -sd'|' - | cut -c1-400)
 # Navigate rather than restart: the picker returns to the list it came from, and a restart would both
 # lose that state and risk killing the write.
 centre=$(find_text "Navigate up") && { tap ${centre% *} ${centre#* }; sleep 2; dump || true; }
@@ -243,7 +248,7 @@ if printf '%s' "$fs" | grep -qF "$NAME"; then
 elif [ "$after" -ge 1 ]; then
   record "fileops/copy" "ok" "$NAME is in Documents ($after row(s)); picker: $picker"
 else
-  record "fileops/copy" "failed" "$NAME is not in /sdcard/Documents ($fs); screen after the confirm: $after_confirm"
+  record "fileops/copy" "failed" "$NAME is not in /sdcard/Documents ($fs); log: $copy_log"
 fi
 
 # Back to Download for the delete, from a cold start so no dialog is in the way.
