@@ -242,51 +242,48 @@ if grep -q "FATAL EXCEPTION\|AndroidRuntime" "$OUT/crash-compress-run.txt" 2>/de
 fi
 record "compress-alive" "alive" "no crash block after the confirm tap"
 
-# ---------------------------------------------------------------- 5. watch the archive
-echo "== 5/6 wait for the archive to be written =="
+# ---------------------------------------------------------------- 5. pull the rug at once
+# Two runs in a row the archive was finished before the first poll saw it (49.51MB from 3000 small files,
+# then 167MB from 40 x 4MB), because this device zips random data at roughly 80MB/s and a half-second poll
+# is far too slow to catch it mid-write. So the sources go the instant the operation starts, before anything
+# is polled: the compressor enumerates a folder that is emptying under it, which is the failure this
+# scenario exists to produce.
+echo "== 5/6 delete the sources the moment the operation starts =="
+adb shell "rm -rf $DIR/f*" </dev/null >/dev/null 2>&1
+record "delete" "done" "$(adb shell "ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r ') files left immediately after the confirm tap"
+
+# ---------------------------------------------------------------- 6. did the archive appear, and is it gone
+echo "== 6/6 watch the archive from the moment the operation started =="
 seen=""
+last=""
 i=0
 while [ "$i" -lt "$POLL_GROW" ]; do
-  sleep 0.5
   state=$(zip_state)
   if [ -n "$state" ]; then
-    seen=$state
-    size=$(printf '%s' "$state" | awk '{print $2}')
-    if [ "${size:-0}" -gt 0 ] 2>/dev/null; then break; fi
+    last=$state
+    if [ -z "$seen" ]; then
+      seen=$state
+      record "archive" "seen" "$seen"
+      echo "   archive appeared: $seen"
+    fi
+  elif [ -n "$seen" ]; then
+    break
   fi
-  i=$((i+1))
-done
-listing > "$OUT/listing-before.txt"
-if [ -z "$seen" ]; then
-  record "archive" "never-seen" "no zip appeared in $PARENT within $((POLL_GROW/2))s"
-  echo "::error::the archive was never seen on disk, so this run proves nothing" >&2
-  adb logcat -d -t 2000 </dev/null 2>/dev/null | grep -i "$PKG\|Compress\|zip" | tail -50 > "$OUT/logcat.txt"
-  exit 1
-fi
-record "archive" "seen" "$seen"
-echo "   archive on disk: $seen"
-
-# ---------------------------------------------------------------- 6. pull the rug
-echo "== 6/6 delete the sources under the running operation =="
-for _ in 1 2 3 4 5 6; do
-  adb shell "rm -rf $DIR/f*" </dev/null >/dev/null 2>&1
-  sleep 0.5
-done
-record "delete" "done" "$(adb shell "ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r ') files left; archive was $seen when the delete started"
-
-gone=""
-i=0
-while [ "$i" -lt "$POLL_GONE" ]; do
-  sleep 0.5
-  if [ -z "$(zip_state)" ]; then gone=yes; break; fi
+  sleep 0.2
   i=$((i+1))
 done
 listing > "$OUT/listing-after.txt"
 dump "after"
-adb logcat -d -t 3000 </dev/null 2>/dev/null | grep -i "$PKG\|Compress\|Source file not found" | tail -80 > "$OUT/logcat.txt"
+adb logcat -d -t 3000 </dev/null 2>/dev/null | grep -i "$PKG\|Compress\|Source file not found\|zip" | tail -80 > "$OUT/logcat.txt"
 
-if [ -n "$gone" ]; then
-  record "result" "gone" "the archive was there and is not any more"
+if [ -z "$seen" ]; then
+  record "archive" "never-created" "no zip appeared at all; the operation failed before it wrote anything"
+  echo "::error::the archive was never created, so there is nothing to clean up and this run proves nothing" >&2
+  exit 1
+fi
+
+if [ -z "$(zip_state)" ]; then
+  record "result" "gone" "the archive was seen ($seen) and is not there any more"
   echo "== the archive was seen ($seen) and is gone after the forced failure =="
   exit 0
 fi
