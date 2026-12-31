@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 485140cd6133d5f909e8a8eafc339e8e5d74b0fb -->
+<!-- state_commit: d94328959ddd05da0e1d6223e122b4e91069e883 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -54,6 +54,8 @@ answer with a command, never by trusting this paragraph:
 **Reference scanners closed over write and declaration operands:** `check_vendor_classes.py` now recognizes `sput`/`iput`, actual Smali `.catch` directives, and `.super`/`.implements` type declarations. `check_api_level.scan_resolving()` now includes field reads/writes, object-array creation, catch clauses, and superclass/interface declarations in the unknown-class baseline. Regression tests cover each form; ratchets are not raised to hide newly visible sites.
 
 **Vendor gate diagnostics:** the build now prints the offending Samsung class operands when a ratchet fails (`--top 50`), rather than suppressing every class name with `--top 0`. A failure must identify the class and source site before it can be fixed; the ratchet itself is unchanged.
+
+**API-34 patch helper corrected:** `patch_api34_calls.py` is now a single, syntactically valid, idempotent back-callback guard. Its regression tests cover the original shape, already-patched shape, and an unexpected shape that must fail closed. Stream.toList edits remain owned by `patches/ORDER`.
 
 **Vendor checker regression test repaired:** the implementation lives in `tools/guards/check_vendor_classes.py`; the old `tools/check_vendor_classes.py` path is a CLI shim and must not be imported as a module. The test imports the implementation directly and uses valid parameter-register fixtures.
 
