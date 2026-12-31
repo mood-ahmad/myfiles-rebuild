@@ -98,4 +98,4 @@ smali_classes3_version_field_reads.patch
 smali_classes2_b1_g_sem_short_critical.patch
 smali_classes3_spen_hct_guard.patch
 smali_classes3_loudness_api35_guard.patch
-smali_classes3_SettingHome_storage_row.patch
+smali_classes3_SettingHome_settings_rows.patch
