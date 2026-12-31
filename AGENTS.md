@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b965257a6486b924228ff780908e6c11398b45af -->
+<!-- state_commit: ad06c93f9a530cec4002782156b4f62b88b6535e -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -450,6 +450,12 @@ Each one exists because it failed first.
      answer its `NoClassDefFoundError` path gives, and the Kotlin check still runs for real values. With
      that, the piece is back in: five call sites through `SemFloatingFeatureCompat`, class operands 55 ->
      45 across 13 classes, ceiling 55 -> 45 in the same commit. `SemLog` stays: five operands, proven.
+   - **`SemWindowManager` is gone from the file-list path.** Two sites in `bj/e.smali` read
+     `SemWindowManager.getInstance().isFolded()` behind a foldable flag. Naming the class in an instruction
+     resolves it, so on AOSP the read throws before the flag can be trusted; both now call
+     `SemWindowManagerCompat.isFolded()`, which reaches the class by reflection and answers "not folded"
+     where it is absent - the same answer Samsung's own call gives on a slab phone. Measured on a freshly
+     patched tree: class operands 45 -> 41 across 12 classes, `VENDOR_MAX` 45 -> 41 in the same commit.
    - **First milestone-2 piece: `SemLog` is gone.** Five call sites across `smali_classes2/nd/a.smali` and
      `smali_classes2/zc/a.smali` logged through `com.samsung.android.util.SemLog`, which AOSP does not
      have; they now call `android.util.Log` with the same two- and three-argument shapes. Measured
