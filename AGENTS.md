@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 8ac7d61bd419bd2afd66fee7409f81be4a69cf49 -->
+<!-- state_commit: 7c583775861b22940fd5607ba945026246a2666d -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -95,7 +95,10 @@ Proven, with the run that proves it:
   branches to its own catch when the bundle is null, which returns false, and `updateKnoxMenu` already
   treats false as "no Knox menu" and returns. `d()` in the same class already had that null check, so
   this makes the two agree. The patch is `patches/smali_classes3_tl_d0_knox_info.patch`, and the tree
-  assembles with it (three dex, `dexdump` ok). A run that shows the long press surviving is next.
+  assembles with it (three dex, `dexdump` ok). It is applied after `smali_classes3_knox_compat.patch`,
+  which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
+  put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
+  stated position`. A run that shows the long press surviving is next.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads
