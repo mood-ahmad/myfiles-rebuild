@@ -13,7 +13,7 @@ home/manage	ok
 home/search	ok
 home/overflow	ok
 settings	ok
-settings/storage	missing
+settings/storage	ok
 settings/notifications	missing
 settings/general	missing
 settings/help	missing
