@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 77f0096c6a7a79cb1eda8b7cc65fc97e05b56a3f -->
+<!-- state_commit: 31e3a528e017df1f12558a49c07632cf89473905 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -44,9 +44,11 @@ At `3149d3b6` that command prints `merged` and `0`. If it ever prints otherwise,
 since and the answer is to merge it into `main` - not to leave it live as a second trunk and not to delete
 it. `port/aosp` is kept as a marker and is never force-pushed.
 
-## Where the work stands (2026-12-31, 18:05 EET)
+## Where the work stands (2026-12-31)
 
 **Offline verifier coverage corrected:** `tools/verify.sh` now enforces the API-floor baseline and guard-polarity check when `API_XML` is supplied, and the resource-id, manifest-reference and content-authority checks when a built APK and its authority map are supplied. Missing optional inputs are reported as SKIPPED; this script does not replace the full signed-artifact checks in `build.sh`.
+
+**Guard checker scope corrected:** `tools/check_guards.py` now scopes SDK reads and branch labels to the method containing the call, normalizes reversed comparison operands, and reports equality comparisons as UNKNOWN instead of treating them as valid lower-bound guards. Regression coverage lives in `tools/tests/test_check_guards.py` and runs with `python3 -m unittest discover -s tools/tests -p 'test_*.py'`.
 
 **TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
@@ -610,6 +612,7 @@ diffs against it.
   so on 33 it jumped straight to the method it was written to avoid; the same mistake was then made again
   with `ACTION_SCROLL_IN_DIRECTION`. Both times the patch applied, the build was green and the counter was
   satisfied. `check_guards.py` exists because of these two.
+- **A guard analyzer that searched labels across an entire Smali file.** Methods reuse labels such as `:cond_0`; a label in an earlier method could make a forward branch look backward and hide an inverted guard as `UNKNOWN`. The analyzer now scopes labels to the containing method and has regression tests for repeated labels and reversed operands.
 - **A replacement that compiled and could not run**: `Stream.toList()` was replaced with
   `Stream.collect(...)` passing one register where the call takes two. apktool assembled it, every counter
   passed, and the verifier rejected the class at app start.

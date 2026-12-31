@@ -45,18 +45,33 @@ def load_lines(path, cache):
 def judge(tree, path, line, need):
     """Return (verdict, detail) for the call at 1-based `line` in `path`.
 
-    `need` is the API level the call site requires - not the floor. A guard has to be written against the
-    level the member arrived at, so a call that needs 34 is correctly guarded by `SDK_INT >= 34` even
-    when the floor is 33. Comparing against the floor instead was this checker's first bug: it called
-    every real guard UNKNOWN.
+    The comparison and its target label are method-local in Smali. Labels such as
+    :cond_0 are routinely reused by different methods in the same file, so searching
+    the whole file can mistake a forward branch for a backward jump and hide an
+    inverted guard as UNKNOWN.
     """
     cache = judge.cache
     lines = load_lines(path, cache)
     i = line - 1
     if i < 0 or i >= len(lines):
         return "UNKNOWN", "line out of range"
-    lo = max(0, i - 80)
-    # nearest SDK_INT read before the call
+
+    # Restrict every part of the analysis to the method containing the call.
+    method_start = None
+    for j in range(i, -1, -1):
+        if lines[j].lstrip().startswith(".method "):
+            method_start = j
+            break
+    method_end = None
+    for j in range(i + 1, len(lines)):
+        if lines[j].strip().startswith(".end method"):
+            method_end = j
+            break
+    if method_start is None or method_end is None:
+        return "UNKNOWN", "call is not inside a complete method"
+
+    lo = max(method_start, i - 80)
+    # nearest SDK_INT read before the call, but never from a previous method
     sdk_reg = None
     sdk_at = None
     for j in range(i - 1, lo - 1, -1):
@@ -66,6 +81,7 @@ def judge(tree, path, line, need):
             break
     if sdk_reg is None:
         return "UNGUARDED", "no SDK_INT read in the 80 lines before it"
+
     # the constant it is compared against, and the conditional that does the comparing
     cond = None
     for j in range(sdk_at + 1, i + 1):
@@ -76,7 +92,11 @@ def judge(tree, path, line, need):
     if cond is None:
         return "UNKNOWN", "SDK_INT read at line %d but no plain comparison against it" % (sdk_at + 1)
     cj, kind, a, b, label = cond
-    # the floor constant has to be the other side of the comparison
+
+    # Equality comparisons cannot prove an SDK lower-bound guard.
+    if kind not in ("if-lt", "if-le", "if-gt", "if-ge"):
+        return "UNKNOWN", "comparison at line %d is not an ordered SDK_INT comparison" % (cj + 1)
+
     const_at = None
     const_val = None
     for j in range(sdk_at, cj):
@@ -88,31 +108,41 @@ def judge(tree, path, line, need):
         return "UNKNOWN", "comparison at line %d is not against a constant" % (cj + 1)
     if const_val != need:
         return "UNKNOWN", "guarded at %d, but the call needs %d" % (const_val, need)
-    # where does the jump target start, and where does that block end?
-    start = None
-    for j, text in enumerate(lines):
-        if LABEL.match(text) and LABEL.match(text).group(1) == label:
-            if j > cj:
-                start = j
-                break
-            start = -1  # a backward jump: a loop, not a guard
+
+    # Normalize the comparison direction: if SDK_INT is the right operand, the
+    # relational operator has the opposite meaning for SDK_INT.
+    sdk_is_left = (a == sdk_reg)
+    if sdk_is_left:
+        jumps_when_below = kind in ("if-lt", "if-le")
+        jumps_when_at_or_above = kind in ("if-ge", "if-gt")
+    else:
+        jumps_when_below = kind in ("if-gt", "if-ge")
+        jumps_when_at_or_above = kind in ("if-lt", "if-le")
+
+    # Labels are local to this method. A repeated :cond_0 in an earlier method
+    # must not shadow the target of this branch.
+    target = None
+    for j in range(method_start + 1, method_end):
+        m = LABEL.match(lines[j])
+        if m and m.group(1) == label:
+            target = j
             break
-    if start is None:
+    if target is None:
         return "UNKNOWN", "the target label %s is not in this method" % label
-    if start == -1:
+    if target <= cj:
         return "UNKNOWN", "the branch at line %d jumps backwards" % (cj + 1)
-    end = len(lines)
-    for j in range(start + 1, len(lines)):
-        if LABEL.match(lines[j]) or lines[j].startswith(".end method"):
-            end = j
+
+    block_end = method_end
+    for j in range(target + 1, method_end):
+        if LABEL.match(lines[j]):
+            block_end = j
             break
-    in_jump = start <= i < end
-    jumps_when_below = kind in ("if-lt", "if-le")
-    jumps_when_at_or_above = kind in ("if-ge", "if-gt")
+    in_jump = target <= i < block_end
+
     if jumps_when_below and in_jump:
-        return "INVERTED", "line %d jumps to %s when SDK_INT < %d and the call is in that block" % (cj + 1, label, need)
+        return "INVERTED", "line %d jumps to %s below API %d and the call is in that block" % (cj + 1, label, need)
     if jumps_when_at_or_above and not in_jump:
-        return "INVERTED", "line %d jumps to %s when SDK_INT >= %d and the call falls through" % (cj + 1, label, need)
+        return "INVERTED", "line %d jumps to %s at/above API %d and the call falls through" % (cj + 1, label, need)
     return "OK", "guarded by line %d (%s)" % (cj + 1, kind)
 
 
