@@ -55,16 +55,18 @@ class UnknownUnit(unittest.TestCase):
 
     def test_one_instruction_matching_the_recorded_count_passes(self):
         make_tree(self.tree, ["const-class v0, Lcom/example/Ghost;"])
-        code, out = self.run_gate(self.write_baseline(["com/example/Ghost\tsmali/Own.smali\t1"]))
+        code, out = self.run_gate(self.write_baseline(["com/example/Ghost\tsmali/Own.smali\t1",
+                                 "java/lang/Object\tsmali/Own.smali\t1"]))
         self.assertEqual(code, 0, out)
-        self.assertIn("1 instruction(s)", out)
+        self.assertIn("2 pair(s)", out)
 
     def test_second_instruction_in_a_recorded_pair_fails(self):
         # The pair is in the baseline; only the number of instructions changed. The old
         # gate, whose unit was the pair, passed exactly this tree.
         make_tree(self.tree, ["const-class v0, Lcom/example/Ghost;",
                               "new-instance v1, Lcom/example/Ghost;"])
-        code, out = self.run_gate(self.write_baseline(["com/example/Ghost\tsmali/Own.smali\t1"]))
+        code, out = self.run_gate(self.write_baseline(["com/example/Ghost\tsmali/Own.smali\t1",
+                                 "java/lang/Object\tsmali/Own.smali\t1"]))
         self.assertEqual(code, 1, out)
         self.assertIn("2 instruction(s) now, 1 recorded", out)
 
@@ -77,7 +79,8 @@ class UnknownUnit(unittest.TestCase):
     def test_unknown_class_outside_the_baseline_still_fails(self):
         make_tree(self.tree, ["const-class v0, Lcom/example/Ghost;",
                               "const-class v1, Lcom/example/Other;"])
-        code, out = self.run_gate(self.write_baseline(["com/example/Ghost\tsmali/Own.smali\t1"]))
+        code, out = self.run_gate(self.write_baseline(["com/example/Ghost\tsmali/Own.smali\t1",
+                                 "java/lang/Object\tsmali/Own.smali\t1"]))
         self.assertEqual(code, 1, out)
         self.assertIn("com/example/Other", out)
 

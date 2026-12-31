@@ -551,7 +551,7 @@ Re-measured on `54a7a3bd` after the four ported commits, on the tree described a
 | Samsung members on AOSP types | 13 site(s), 12 member(s) | same tool, `VENDOR_MEMBER_MAX` 13 |
 | manifest | 142 uses-permission in the base, 143 with `--add-permission android.permission.PACKAGE_USAGE_STATS`; size field 109,772 = the file length | the build's own `patch_manifest.py` invocation on `base/myfiles-15.6.03.3.apk` |
 | manifest verification | 189 permission/provider attributes checked, green | `tools/verify_manifest.py --exported-allowlist tools/exported-allowlist.txt` |
-| assembler | re-measured at `5ac2ce4e` after the rebase | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` on the tree with all 85 patches |
+| assembler | 58,935,446 bytes | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` on the tree with all 85 patches |
 | tests | 20 python tests and 1 shell test, all green | `python -m unittest discover -s tools/tests -p "test_*.py"`, then `bash tools/tests/test_*.sh` |
 | compat lookups | 54 in 7 compat classes, 54 documented | `tools/guards/check_hidden_api.py` against `docs/hidden-api-inventory.md` |
 | manifest fixtures | 11 of 11 | `tools/tests/test_verify_manifest.py` |
