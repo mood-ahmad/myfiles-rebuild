@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 1aaf8e2c1d58febe2910670b451fc69116efe8ce -->
+<!-- state_commit: 84f83f2125cda54be7ab0f9046bfac0f83c340a8 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -213,7 +213,7 @@ hard way:
 | `tools/check_api_level.py` | counts, per candidate floor, the call sites that need a newer API, with file:line | turns "which minSdk" into a number instead of an opinion |
 | `tools/check_class_refs.py` | every class a patch introduces or references exists in the tree | `tree/` is re-decoded every build, so a class a patch adds exists only in that build |
 | `tools/check-env.sh` | JDK, build-tools (with `-P`), keystore, certificate fingerprint | a missing tool used to fail mid-build with a cryptic error |
-| `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 62 | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
+| `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 60 (`tools/ratchets.env`) | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
 | `tools/check_agents.py` | this file's `state_commit` is not stale | a file that describes the project must not quietly describe a past version of it |
 | `tools/verify.sh` | the same tree guards as the build (class references, the vendor ratchets, this file's marker, and the API-level and resource-id reports when their inputs are given), against a tree that is already decoded | every guard lived inside `build.sh`, so answering "is this tree clean" cost a full decode and repack, and a guard could not be shown to fire without one |
 | `tools/ratchets.env` | the two numbers `check_vendor_classes.py` is held to, in one place | `build.sh` and `tools/verify.sh` hold a tree to the same ratchets, and a second copy of a number is how a number stops being true |
