@@ -70,6 +70,17 @@ def is_navigation(node):
     return bool(centre) and centre[1] < 100
 
 
+FILE_NAME = re.compile(r"[^\s/\\]+\.[A-Za-z0-9]{1,6}$")
+
+
+def looks_like_file(node):
+    """True when the node's label is a file name, which is what a row in a file list shows."""
+    for value in ((node.get("text") or "").strip(), (node.get("content-desc") or "").strip()):
+        if value and FILE_NAME.search(value):
+            return True
+    return False
+
+
 def label(node):
     return (node.get("text") or "").strip() or (node.get("content-desc") or "").strip()
 
@@ -193,8 +204,12 @@ def main(argv):
                       and not is_navigation(n)]
             if not inside:
                 continue
-            # The row nearest the top of the list, which is the first one a person would tap.
-            row = min(inside, key=lambda n: bounds_centre(n)[1])
+            # A file name is what a row in a file list carries; a filter chip, a toolbar control and a
+            # floating button do not. Run 53028952982 shows why this is needed on top of "inside the
+            # list, nearest the top": with the up-arrow excluded the rule picked the "All" filter chip
+            # in Downloads (class=TextView desc='All, Tab' bounds=[10,96]...) and the "Go to My Files
+            # home" button in Images, and both routes tapped something that was not a row.
+            row = min(inside, key=lambda n: (0 if looks_like_file(n) else 1, bounds_centre(n)[1]))
             centre = bounds_centre(row)
             if centre:
                 best = centre
