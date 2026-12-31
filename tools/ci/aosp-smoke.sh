@@ -157,6 +157,17 @@ if [ "${WALK:-1}" = "1" ]; then
   fi
   echo "walk reached $WALK_OK route(s) with no crash"
 
+  # The walk can leave the app dead behind it: run 52959271982 reached sixteen routes, reported no crash,
+  # and then file-ops found an "Application Error: com.moodahmad.filez.manager" window in front. The stack
+  # was nowhere in the artifact, because crash-buffer.txt and logcat.txt are captured at launch and the
+  # walk's own crash scan reads only those. Read the buffers again here and again after the operations, so
+  # a crash that happens during the walk or the file operations is attributable instead of anonymous.
+  dump_crash() {
+    adb logcat -b crash -d > "${WALK_OUT:-walk}/$1-crash-buffer.txt" 2>/dev/null
+    adb logcat -d -t 3000 > "${WALK_OUT:-walk}/$1-logcat-tail.txt" 2>/dev/null
+  }
+  dump_crash after-walk
+
   # Screens are not operations. This deletes the probe file through the app's own menus and checks the
   # row is gone; its rows are a report until a run shows they can be trusted, but a crash in it fails the
   # run the same way a walk crash does, because a dead process is a dead process.
@@ -166,6 +177,7 @@ if [ "${WALK:-1}" = "1" ]; then
   PKG="$PKG" ACT="$ACT" OPS_OUT="${WALK_OUT:-walk}" bash tools/ci/file-ops.sh
   OPS_STATUS=$?
   echo "file operations exit: $OPS_STATUS"
+  dump_crash after-ops
   if [ "$OPS_STATUS" -eq 2 ]; then
     echo "::error::the file-operations harness could not run: the app was not in front or the screen could not be read; see walk/fileops.txt"
     exit 1

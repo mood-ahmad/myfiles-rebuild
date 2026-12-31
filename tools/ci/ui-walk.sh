@@ -207,11 +207,22 @@ restore() {  # restore <parent route>
     r=${PARENT[$r]:-}
   done
   relaunch_home || return 1
+  local home_sig
+  home_sig=$(sig)
   for step in ${chain[@]+"${chain[@]}"}; do
     dump || return 1
     tap_selector "$step" noswipe || return 1
   done
   dump || return 1
+  # A chain that never left home is not a restore, and it used to pass as one: run 52959271982 recorded
+  # settings/storage as `ok` carrying the home screen's twelve texts, because the taps never opened
+  # Settings and the route's own selector ("Storage") then matched the home screen's "Storage" header. The
+  # four `unreachable-parent` rows after it were the walk working on home. Compare where the chain ended
+  # with where the relaunch left it, and say so instead of calling it a restore.
+  if [ "$(sig)" = "$home_sig" ]; then
+    echo "restore left the app on the home screen, so $parent was never reached" >&2
+    return 1
+  fi
   return 0
 }
 

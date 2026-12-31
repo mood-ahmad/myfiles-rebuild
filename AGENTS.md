@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: ecf5a4cae93c0b2d4ad5c69afd7d683de3cf0ebb -->
+<!-- state_commit: 078f1baa7ce772725180dd10e471d29325f198e5 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -225,6 +225,7 @@ The artifact carries:
     walk/report.txt           # one line per route
     walk/crashes.txt          # complete FATAL EXCEPTION blocks in our package
     walk/shots/*.png          # one screenshot per route
+    walk/after-walk-crash-buffer.txt  walk/after-ops-crash-buffer.txt   # read again after each stage
 
 `walk/report.txt` statuses, all of them: `ok`, `blank` (as the third column), `slow`, `missing`,
 `unreachable-parent`, `crash`, `wrong-app` (the app was not the focused window), `dump-failed`
@@ -373,6 +374,15 @@ done. "The walk is clean and the numbers are at zero" is.
 
 ## Known defects in the harness
 
+- **A route can report `ok` on the wrong screen.** Run `52959271982` recorded `settings/storage` as `ok`
+  carrying the home screen's twelve texts: the restore chain never opened Settings, and the route's own
+  selector `Storage` then matched the home screen's "Storage" header. The four `unreachable-parent` rows
+  after it were the walk working on home, not a settings defect. `restore()` now compares the screen the
+  chain ended on with the one `relaunch_home` left it on and fails when the chain never moved.
+- **A walk can end green with the app already dead.** Same run: the walk reported `crashes: 0`, and the
+  file-operation step then found `Application Error: com.moodahmad.filez.manager` in front, with no stack
+  anywhere in the artifact - `crash-buffer.txt` and `logcat.txt` are captured at launch and the walk's
+  crash scan reads only those. Both buffers are read again after the walk and after the operations.
 - The route table has stale selectors: `home/apk` looks for a tile whose text is "Install files", so it
   reports `missing`.
 - A popup this app opens (the overflow menu) legitimately owns focus, and the walk used to call that
