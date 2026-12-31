@@ -281,7 +281,18 @@ if [ "$MODE" = "cancel" ]; then
   record "cancel-wait" "dialog-gone" "waited $((i/2))s for the dialog to close"
   adb shell cmd statusbar expand-notifications </dev/null >/dev/null 2>&1
   sleep 2
-  dump "cancel-shade"
+  # uiautomator returns an empty file while the shade is animating, and an empty dump is not evidence that
+  # the notification is missing. So: retry the dump, keep a screenshot either way, and only call the shade
+  # empty when a screenshot confirms nothing is there.
+  n=0
+  while [ "$n" -lt 4 ]; do
+    dump "cancel-shade"
+    if [ -s "$OUT/ui-cancel-shade.xml" ] && ! grep -q "<hierarchy" "$OUT/ui-cancel-shade.xml"; then :; fi
+    if [ -s "$OUT/ui-cancel-shade.xml" ] && grep -q "node" "$OUT/ui-cancel-shade.xml" 2>/dev/null; then break; fi
+    sleep 1
+    n=$((n+1))
+  done
+  adb exec-out screencap -p > "$OUT/shade.png" 2>/dev/null
   record "cancel-shade" "screen" "$(texts cancel-shade)"
   adb shell dumpsys notification --noredact </dev/null 2>/dev/null | tr -d '\r' | grep -i -A6 "Compressing\|myfiles" | head -80 > "$OUT/notification.txt"
   if grep -q "Compressing items" "$OUT/ui-cancel-shade.xml" 2>/dev/null; then
