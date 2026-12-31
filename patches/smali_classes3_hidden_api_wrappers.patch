@@ -1,8 +1,6 @@
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 @@ -209,7 +209,7 @@
      return-void
  
@@ -59,7 +57,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,1528 @@
+@@ -0,0 +1,1534 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -436,8 +434,10 @@ new file mode 100644
 +# chain is reflective: building the object directly is what throws NoClassDefFoundError on a device
 +# without the class. When it is unavailable the dialog keeps the background colour its window
 +# already has, which is a plain dialog rather than a missing one.
-+.method public static semSetBlurInfo(Landroid/view/View;IIF)V
++.method public static semSetBlurInfo(Landroid/view/View;IIFZ)V
 +    .locals 6
++
++    if-nez p0, :done
 +
 +    :try_start_0
 +    const-string v0, "android.view.SemBlurInfo$Builder"
@@ -470,6 +470,8 @@ new file mode 100644
 +
 +    move-result-object v2
 +
++    if-eqz p4, :no_color
++
 +    const-string v1, "setBackgroundColor"
 +
 +    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -492,6 +494,7 @@ new file mode 100644
 +
 +    invoke-virtual {v1, v2, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 +
++    :no_color
 +    const-string v1, "setColorCurvePreset"
 +
 +    sget-object v3, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
@@ -578,6 +581,7 @@ new file mode 100644
 +    :try_end_0
 +    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 +
++    :done
 +    return-void
 +
 +    :catch_0
@@ -1591,8 +1595,6 @@ new file mode 100644
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
 @@ -84,7 +84,7 @@
  
      check-cast p0, Landroid/app/Dialog;
@@ -1603,8 +1605,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$se
      return-void
  .end method
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/RecentAdapter.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/RecentAdapter.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/RecentAdapter.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/RecentAdapter.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/RecentAdapter.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/RecentAdapter.smali
 @@ -543,7 +543,7 @@
@@ -1619,8 +1619,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/Re
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeCategoryAdapter.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeCategoryAdapter.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeCategoryAdapter.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeCategoryAdapter.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeCategoryAdapter.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeCategoryAdapter.smali
 @@ -428,7 +428,7 @@
      move-result p0
  
@@ -1631,8 +1629,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/Ho
      invoke-virtual {p1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
  
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/search/FileListItemSearchRecent.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/search/FileListItemSearchRecent.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/search/FileListItemSearchRecent.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/search/FileListItemSearchRecent.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/search/FileListItemSearchRecent.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/search/FileListItemSearchRecent.smali
 @@ -404,7 +404,7 @@
@@ -1647,8 +1643,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/search
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubList.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubList.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubList.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubList.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubList.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/ManageStorageSubList.smali
 @@ -1102,7 +1102,7 @@
  
      const/4 v1, 0x1
@@ -1661,8 +1655,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/managestorage/M
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeGroupAdapter.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeGroupAdapter.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeGroupAdapter.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeGroupAdapter.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeGroupAdapter.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/HomeGroupAdapter.smali
 @@ -659,7 +659,7 @@
  
      const/4 p0, 0x1
@@ -1673,8 +1665,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/home/Ho
      return-void
  
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager.smali b/smali_classes3/com/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager.smali
 @@ -655,13 +655,13 @@
@@ -1694,8 +1684,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/manager/CopyMoveBotto
      :cond_0
      iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/manager/CopyMoveBottomViewManager;->bottomViewBinding:Lah/o0;
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/PreviewCompressedActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/PreviewCompressedActivity.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/PreviewCompressedActivity.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/PreviewCompressedActivity.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/PreviewCompressedActivity.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/PreviewCompressedActivity.smali
 @@ -1215,7 +1215,7 @@
@@ -1719,8 +1707,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/PreviewCompressedActi
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/widget/SortByItemLayout.smali b/smali_classes3/com/sec/android/app/myfiles/ui/widget/SortByItemLayout.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/widget/SortByItemLayout.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/widget/SortByItemLayout.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/widget/SortByItemLayout.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/widget/SortByItemLayout.smali
 @@ -1744,7 +1744,7 @@
  
      const/4 v0, 0x1
@@ -1731,8 +1717,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/widget/SortByItemLayo
      :cond_0
      return-void
 diff --git a/smali_classes3/xm/b.smali b/smali_classes3/xm/b.smali
---- a/smali_classes3/xm/b.smali
-+++ b/smali_classes3/xm/b.smali
 --- a/smali_classes3/xm/b.smali
 +++ b/smali_classes3/xm/b.smali
 @@ -462,7 +462,7 @@
@@ -1756,8 +1740,6 @@ diff --git a/smali_classes3/xm/b.smali b/smali_classes3/xm/b.smali
 diff --git a/smali_classes3/xm/m0.smali b/smali_classes3/xm/m0.smali
 --- a/smali_classes3/xm/m0.smali
 +++ b/smali_classes3/xm/m0.smali
---- a/smali_classes3/xm/m0.smali
-+++ b/smali_classes3/xm/m0.smali
 @@ -276,7 +276,7 @@
      :goto_0
      if-eqz p0, :cond_2
@@ -1768,8 +1750,6 @@ diff --git a/smali_classes3/xm/m0.smali b/smali_classes3/xm/m0.smali
      move-result p0
  
 diff --git a/smali_classes3/com/sec/android/app/myfiles/external/providers/MyFilesProvider.smali b/smali_classes3/com/sec/android/app/myfiles/external/providers/MyFilesProvider.smali
---- a/smali_classes3/com/sec/android/app/myfiles/external/providers/MyFilesProvider.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/external/providers/MyFilesProvider.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/external/providers/MyFilesProvider.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/external/providers/MyFilesProvider.smali
 @@ -51,7 +51,7 @@
@@ -1784,8 +1764,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/external/providers/MyFil
 diff --git a/smali_classes3/com/sec/android/app/myfiles/external/providers/SettingsIndexablesProvider.smali b/smali_classes3/com/sec/android/app/myfiles/external/providers/SettingsIndexablesProvider.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/external/providers/SettingsIndexablesProvider.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/external/providers/SettingsIndexablesProvider.smali
---- a/smali_classes3/com/sec/android/app/myfiles/external/providers/SettingsIndexablesProvider.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/external/providers/SettingsIndexablesProvider.smali
 @@ -288,7 +288,7 @@
  
      if-nez v6, :cond_0
@@ -1798,8 +1776,6 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/external/providers/Setti
 diff --git a/smali_classes3/tl/h.smali b/smali_classes3/tl/h.smali
 --- a/smali_classes3/tl/h.smali
 +++ b/smali_classes3/tl/h.smali
---- a/smali_classes3/tl/h.smali
-+++ b/smali_classes3/tl/h.smali
 @@ -330,7 +330,7 @@
  
      invoke-static {v1, v0}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
@@ -1810,8 +1786,6 @@ diff --git a/smali_classes3/tl/h.smali b/smali_classes3/tl/h.smali
      move-result v0
  
 diff --git a/smali_classes3/xm/p.smali b/smali_classes3/xm/p.smali
---- a/smali_classes3/xm/p.smali
-+++ b/smali_classes3/xm/p.smali
 --- a/smali_classes3/xm/p.smali
 +++ b/smali_classes3/xm/p.smali
 @@ -140,7 +140,7 @@
