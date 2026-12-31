@@ -209,3 +209,5 @@ exit 1
 # (touch: the push trigger runs this scenario; see the on: block)
 
 # (touch: the push trigger runs this scenario; see the on: block)
+
+# (touch: re-run the scenario against the KnoxCompat selection fix in f65af9c5)
