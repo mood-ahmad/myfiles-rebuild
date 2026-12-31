@@ -208,16 +208,24 @@ picker="$picker >> $(seen)"
 centre=$(find_bottom "Copy here") || centre=$(find_bottom "Copy") || centre=$(find_bottom "Paste") \
   || { record "fileops/copy" "missing" "the destination picker offers no confirm button: $picker"; exit 0; }
 tap ${centre% *} ${centre#* }
-sleep 3
+# Give the copy time to finish before anything else touches the process. A force-stop three seconds
+# after the confirm is what run 52938389354 did, and the file never arrived in Documents - the write
+# may still have been in flight.
+sleep 8
 ! alive && { capture_crash; record "fileops/copy" "crash" "the process died while copying"; exit 0; }
-# The picker is its own activity and confirming it can leave the task anywhere, so the destination is
-# re-entered deliberately and the copy is counted where it should have landed.
-adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
-sleep 1
-adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
-sleep 4
-dump || { record "fileops/copy" "dump-failed" "could not read the home screen after copying"; exit 0; }
-centre=$(find_text "Internal storage") || { record "fileops/copy" "missing" "no Internal storage on home after the copy: $(seen)"; exit 0; }
+dump || { record "fileops/copy" "dump-failed" "could not read the screen after copying"; exit 0; }
+after_confirm=$(seen)
+# Navigate rather than restart: the picker returns to the list it came from, and a restart would both
+# lose that state and risk killing the write.
+centre=$(find_text "Navigate up") && { tap ${centre% *} ${centre#* }; sleep 2; dump || true; }
+centre=$(find_text "Internal storage") || {
+  adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+  sleep 1
+  adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
+  sleep 4
+  dump || { record "fileops/copy" "dump-failed" "could not read the home screen after copying"; exit 0; }
+  centre=$(find_text "Internal storage") || { record "fileops/copy" "missing" "no Internal storage after the copy: $(seen)"; exit 0; }
+}
 tap ${centre% *} ${centre#* }
 sleep 2
 dump || { record "fileops/copy" "dump-failed" "could not read Internal storage after copying"; exit 0; }
@@ -229,7 +237,7 @@ after=$(rows_of "$NAME")
 if [ "$after" -ge 1 ]; then
   record "fileops/copy" "ok" "$NAME is in Documents ($after row(s)); picker: $picker"
 else
-  record "fileops/copy" "failed" "$NAME is not in Documents after Copy; picker: $picker"
+  record "fileops/copy" "failed" "$NAME is not in Documents after Copy; after the confirm: $after_confirm"
 fi
 
 # Back to Download for the delete, from a cold start so no dialog is in the way.

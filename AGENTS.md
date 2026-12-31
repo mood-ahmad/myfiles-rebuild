@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3f33828b7127241e75cfd360edd11efbec5767dd -->
+<!-- state_commit: b39887a0f8053fcb2c503d5e79a63daa548912fc -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -122,7 +122,12 @@ Proven, with the run that proves it:
   `52936590330` answered: the picker says `Select folder ... Internal storage ... Download ... Copy here`.
   It opens on the folder the file is already in, and copying a file into its own folder is a no-op the
   app refuses. The step now walks the picker to Internal storage, into Documents, and copies there, then
-  re-enters Documents to count the copy before going back to Download to delete the original.
+  re-enters Documents to count the copy before going back to Download to delete the original. Run
+  `52938389354` shows the picker navigation working - the second dump is inside Documents - and the file
+  still not arriving, with the original then deleted correctly. The step now waits eight seconds after
+  the confirm instead of three, navigates back up instead of force-stopping the process that may still
+  be writing, and records the screen the confirm left behind, so the next run says whether the copy was
+  refused, slow, or never submitted.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads
