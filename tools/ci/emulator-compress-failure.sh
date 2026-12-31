@@ -11,10 +11,35 @@ PKG=${PKG:-com.moodahmad.filez.manager}
 APK=${APK:-build/filemanager.apk}
 ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 
+mkdir -p compress-failure
+
 echo "== install =="
 if ! adb install -r "$APK" > install.log 2>&1; then
   tail -5 install.log
   echo "::error::install failed"
+  exit 1
+fi
+
+# Which bytes ran. A judge that measures a stale install reports on a program nobody built, and the
+# result reads exactly like a result - so the hash of the file we built and the hash of the file the
+# device installed are compared here, before anything else is believed. This stays in the scenario: a
+# run that cannot answer it is a run that proves nothing.
+echo "== the bytes on the device =="
+built=$(sha256sum "$APK" | awk '{print $1}')
+apkpath=$(adb shell pm path "$PKG" </dev/null 2>/dev/null | tr -d '\r' | sed -n 's/^package://p' | head -1)
+version=$(adb shell dumpsys package "$PKG" </dev/null 2>/dev/null | tr -d '\r' | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1)
+installed=""
+if [ -n "$apkpath" ]; then
+  adb pull "$apkpath" compress-failure/installed-base.apk </dev/null >/dev/null 2>&1
+  installed=$(sha256sum compress-failure/installed-base.apk 2>/dev/null | awk '{print $1}')
+fi
+{
+  echo "built      $built  $APK"
+  echo "installed  ${installed:-<pull failed>}  ${apkpath:-<pm path returned nothing>}"
+  echo "versionCode ${version:-<not reported>}"
+} | tee compress-failure/installed.txt
+if [ "$built" != "${installed:-none}" ]; then
+  echo "::error::the device is not running the APK this run built; every result from here would be about something else"
   exit 1
 fi
 

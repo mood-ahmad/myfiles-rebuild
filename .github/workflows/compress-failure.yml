@@ -97,6 +97,7 @@ jobs:
           name: compress-failure-api${{ inputs.api_level }}
           path: |
             install.log
+            compress-failure/installed.txt
             compress-failure/report.txt
             compress-failure/listing-before.txt
             compress-failure/listing-after.txt
