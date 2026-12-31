@@ -71,3 +71,15 @@ if adb shell dumpsys window 2>/dev/null | grep -q 'mCurrentFocus.*GrantPermissio
   echo "::warning::still on the permission dialog after granting; the app is installed and started but not on screen"
 fi
 echo "launched with no crash"
+
+# The launch proves one screen. The walk proves the app: every route in tools/ci/routes.tsv, a screenshot
+# each, crashes recorded against the screen they happened on, and the walk carrying on past them.
+if [ "${WALK:-1}" = "1" ]; then
+  echo "== walking the app =="
+  PKG="$PKG" ACT="$ACT" bash tools/ci/ui-walk.sh
+  WALK_STATUS=$?
+  echo "walk exit: $WALK_STATUS"
+  if [ "$WALK_STATUS" -ne 0 ]; then
+    echo "::warning::the walk recorded at least one crash in our process; see walk/crashes.txt"
+  fi
+fi

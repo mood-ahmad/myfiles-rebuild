@@ -1,0 +1,33 @@
+# The walk: one route per line, and the table is data so a new screen is a line, not a script change.
+#
+#   route                 parent                selector
+#   <route>               <parent route|->     <text to tap | @first>
+#
+# Routes are walked in file order. Before each one the walk goes back to its parent by comparing screen
+# signatures, so a route never depends on what the previous route left on screen. A route id is also its
+# screenshot name and the name a defect is reported under, which is why it reads like a path.
+#
+# @first means "the first real list row on this screen" - a folder in a category, a file in a folder.
+
+home	-	-
+home/downloads	home	Downloads
+home/downloads/first	home/downloads	@first
+home/docs	home	Docs
+home/images	home	Images
+home/images/first	home/images	@first
+home/audio	home	Audio
+home/videos	home	Videos
+home/apk	home	APK
+home/install	home	Install files
+home/recent	home	Recent files
+home/storage	home	Internal storage
+home/manage	home	Manage storage
+home/search	home	Search
+home/overflow	home	More options
+settings	home/overflow	Settings
+settings/about	settings	About My Files
+settings/about/back	settings/about	-
+settings/storage	settings	Storage
+settings/notifications	settings	Notifications
+settings/general	settings	General
+settings/help	settings	Help

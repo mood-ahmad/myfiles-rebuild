@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Read a uiautomator dump and answer the questions the walk needs.
+
+The walk is driven by a route table, and every step of it comes down to four questions about the screen
+that is showing: what is on it, is there a node with this text or description, where is that node, and is
+this the same screen I was on a moment ago. uiautomator dump writes one XML file; this turns it into
+those answers so the shell script stays a shell script.
+
+  uiauto.py texts  ui.xml            every visible text and content-desc, one per line
+  uiauto.py sig    ui.xml            a short signature of the screen (stable across re-dumps)
+  uiauto.py find   ui.xml text "Images"   "x y" centre of the first matching node, exit 1 if none
+  uiauto.py blank  ui.xml            exit 0 when the screen carries no real text (status bar ignored)
+
+A node matches on text first, then content-desc, both case-insensitively and by substring, because the
+labels in this app are long ("Internal storage 2.2 GB / 8.0 GB") and the table should be able to name a
+short part of them.
+"""
+import hashlib
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+# The status bar and the navigation bar are on every screen and would make every signature identical.
+IGNORE_PACKAGES = ("com.android.systemui",)
+TRIVIAL = {"", " ", "•", "·"}
+
+
+def load(path):
+    return ET.parse(path).getroot()
+
+
+def nodes(root):
+    for node in root.iter("node"):
+        yield node
+
+
+def label(node):
+    return (node.get("text") or "").strip() or (node.get("content-desc") or "").strip()
+
+
+def visible_labels(root):
+    out = []
+    for node in nodes(root):
+        if node.get("package") in IGNORE_PACKAGES:
+            continue
+        if node.get("visible-to-user") == "false":
+            continue
+        text = label(node)
+        if text not in TRIVIAL:
+            out.append(text)
+    return out
+
+
+def bounds_centre(node):
+    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", node.get("bounds") or "")
+    if not m:
+        return None
+    x1, y1, x2, y2 = (int(v) for v in m.groups())
+    return (x1 + x2) // 2, (y1 + y2) // 2
+
+
+def find(root, value):
+    needle = value.strip().lower()
+    for node in nodes(root):
+        if node.get("package") in IGNORE_PACKAGES:
+            continue
+        for attr in ("text", "content-desc"):
+            hay = (node.get(attr) or "").strip().lower()
+            if hay and needle in hay:
+                centre = bounds_centre(node)
+                if centre:
+                    return centre
+    return None
+
+
+def main(argv):
+    if len(argv) < 3:
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    command, path = argv[1], argv[2]
+    root = load(path)
+
+    if command == "texts":
+        for text in visible_labels(root):
+            print(text)
+        return 0
+
+    if command == "sig":
+        joined = "\n".join(sorted(visible_labels(root)))
+        print(hashlib.sha1(joined.encode("utf-8")).hexdigest()[:12])
+        return 0
+
+    if command == "blank":
+        # A screen with fewer than two real labels is the app showing nothing: one label is a title or a
+        # toolbar, and a working screen always carries more than that.
+        return 0 if len(visible_labels(root)) < 2 else 1
+
+    if command == "first":
+        # The first real list row: clickable, carrying a label, and below the toolbar. Used by routes
+        # that open "whatever the first item in this list is", which is what a file manager shows.
+        best = None
+        for node in nodes(root):
+            if node.get("package") in IGNORE_PACKAGES:
+                continue
+            if node.get("clickable") != "true" or not label(node):
+                continue
+            centre = bounds_centre(node)
+            if not centre or centre[1] < 150:
+                continue
+            if best is None or centre[1] < best[1]:
+                best = centre
+        if not best:
+            return 1
+        print("%d %d" % best)
+        return 0
+
+    if command == "find":
+        if len(argv) < 4:
+            print("find needs a value", file=sys.stderr)
+            return 2
+        # find <dump> [text|desc] <value>: the kind is documentation, the match is text then desc
+        centre = find(root, argv[-1])
+        if not centre:
+            return 1
+        print("%d %d" % centre)
+        return 0
+
+    print("unknown command: %s" % command, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

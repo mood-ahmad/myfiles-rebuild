@@ -99,6 +99,8 @@ jobs:
             pid.txt
             crashes.txt
             logcat.txt
-            crashes.txt
             screen.png
+            walk/report.txt
+            walk/crashes.txt
+            walk/shots
           if-no-files-found: warn
