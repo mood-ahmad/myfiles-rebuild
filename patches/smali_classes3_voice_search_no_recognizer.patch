@@ -1,7 +1,70 @@
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/SearchViewManager.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/SearchViewManager.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/SearchViewManager.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/SearchViewManager.smali
-@@ -738,10 +738,20 @@
+@@ -609,6 +609,62 @@
+         }
+     .end annotation
+ 
++    # Voice search needs something on the device to answer the intent. A plain AOSP image answers neither
++    # android.speech.action.RECOGNIZE_SPEECH nor Samsung's honeyvoice action, and the tap used to move the
++    # user onto the search page first and then do nothing at all - a screen change with no result, which is
++    # worse than a dead button. Resolve the two actions this method can launch before anything is opened;
++    # when neither resolves, say so once and stay on the screen the user was on. The microphone itself
++    # stays where it is, because the port keeps the shipped layout, and the ActivityNotFoundException
++    # catch below stays as the belt for the case where a handler exists but still refuses the launch.
++    invoke-virtual {p1}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v1
++
++    const/4 v3, 0x0
++
++    new-instance v2, Landroid/content/Intent;
++
++    const-string v0, "android.speech.action.RECOGNIZE_SPEECH"
++
++    invoke-direct {v2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v1, v2, v3}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
++
++    move-result-object v2
++
++    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_voice_available
++
++    new-instance v2, Landroid/content/Intent;
++
++    const-string v0, "samsung.honeyboard.honeyvoice.action.RECOGNIZE_SPEECH"
++
++    invoke-direct {v2, v0}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v1, v2, v3}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/util/List;
++
++    move-result-object v2
++
++    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_voice_available
++
++    const-string v0, "Voice search is not available on this device"
++
++    invoke-static {p1, v0, v3}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
++
++    return-void
++
++    :cond_voice_available
+     invoke-direct {p0, p2}, Lcom/sec/android/app/myfiles/ui/pages/SearchViewManager;->openSearchPage(Ljk/a;)V
+ 
+     iget-object p2, p0, Lcom/sec/android/app/myfiles/ui/pages/SearchViewManager;->searchView:Lcom/sec/android/app/myfiles/ui/widget/MyFilesSearchView;
+@@ -738,10 +794,20 @@
  
      if-eqz p0, :cond_8
  
