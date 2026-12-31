@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 37df210e8e65d695cdad59220d1d96c150861a82 -->
+<!-- state_commit: 1a770fbdf3bf99a7562ee3bba5fb97f00a4bb906 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -245,6 +245,11 @@ This is the part that caught the real defects; keep it.
   counts, Samsung class counts).
 - A "fix" that made a check run earlier without changing which volume it measured.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
+- A guard whose pattern could not read the line it was guarding: `check_vendor_classes.py`'s field
+  regex required a hyphenated opcode (`sget-object`), so plain `sget`/`sput`/`iget`/`iput` never
+  matched. Three bare reads of `Build.VERSION.SEM_INT`, `SEM_PLATFORM_INT` and `SEM_FIRST_SDK_INT` sat
+  in the tree and the counter called it clean. Proved by deleting one and watching the count stay put,
+  then by making the suffix optional and watching it rise by exactly three.
 - A compat method that never reached the real method and looked fine: `semGetMyUserId` and
   `semGetCallingUserId` asked for theirs with a null `Class[]`, `Class.getDeclaredMethod` threw
   `NullPointerException` by contract, the surrounding catch swallowed it, and the fallback answered
@@ -422,7 +427,7 @@ drops Android 13 as well and needs the owner's decision, not ours.
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
 - Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
-  across 14 classes, and 48 references to Samsung members on AOSP types. Both measured at the commit this marker
+  across 14 classes, and 51 references to Samsung members on AOSP types (32 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.
