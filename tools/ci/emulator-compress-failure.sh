@@ -15,6 +15,22 @@ mkdir -p compress-failure
 RUN_STARTED=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 export RUN_STARTED
 
+echo "== platform surface =="
+# Ask the device which framework calls this tree cannot make. It runs before the scenario so a build that
+# calls a member the platform does not have is reported as that, rather than as whatever it crashes into
+# later. Exit 2 means the check could not run; the scenario still runs, because the two questions are
+# separate, but the run is marked failed either way.
+if sh tools/ci/platform-surface.sh build/tree; then
+  echo "   no missing platform members"
+else
+  status=$?
+  if [ "$status" = 2 ]; then
+    echo "::error::the platform-surface check could not run (no framework.jar); its result is unknown"
+  else
+    echo "::error::the tree calls platform members the device does not have - see platform-surface/report.txt"
+  fi
+fi
+
 echo "== install =="
 # --no-incremental on purpose: an incremental install streams the APK through incfs and the device can
 # run code from that stream, which is one way a run ends up executing something other than the file it

@@ -199,17 +199,20 @@ record "selected" "screen" "$(texts selected)"
 # what it opened, and unlink does not take that away. The failure that is deterministic is running out of
 # space: the archive is written to its destination path as it goes, so filling the sdcard to a few tens of
 # megabytes leaves the write to fail part way through with ENOSPC.
-echo "== 4/6 leave the operation almost no space =="
+echo "== 4/6 leave the operation just enough space to start =="
+# The app checks free space before it starts and refuses politely: "Not enough space - Free up at least
+# 168MB of storage space to compress this folder." So a disk that is obviously full proves nothing. What is
+# left free has to clear that check and then run out during the write, which is what the eater below does:
+# it starts the moment the confirm tap lands and eats whatever the check did not.
 free_kb=$(adb shell "df /sdcard | tail -1 | awk '{print \$4}'" </dev/null 2>/dev/null | tr -d '\r ')
 record "space" "before" "${free_kb:-?} KB free before the filler"
-if [ -n "${free_kb:-}" ] && [ "$free_kb" -gt 120000 ]; then
-  fill_mb=$(( (free_kb - 40000) / 1024 ))
-  echo "   filling ${fill_mb}MB, leaving about 40MB free"
+if [ -n "${free_kb:-}" ] && [ "$free_kb" -gt 260000 ]; then
+  fill_mb=$(( (free_kb - 180000) / 1024 ))
+  echo "   filling ${fill_mb}MB, leaving about 180MB - enough for the 168MB estimate, not enough to finish"
   adb shell "dd if=/dev/zero of=$PARENT/filler bs=1M count=$fill_mb 2>/dev/null; sync" </dev/null >/dev/null 2>&1
 fi
 free_kb=$(adb shell "df /sdcard | tail -1 | awk '{print \$4}'" </dev/null 2>/dev/null | tr -d '\r ')
 record "space" "after" "${free_kb:-?} KB free with the filler in place"
-
 
 echo "== 5/6 start the compress =="
 # A long press puts the file into selection mode; the selection bar carries Move, Copy, Delete all and More
@@ -236,6 +239,9 @@ if [ -z "$ok_xy" ]; then
 fi
 tap_xy $ok_xy
 record "compress-ok" "tapped" "confirm button at $ok_xy"
+# The write starts the moment this tap lands, so the space eater starts here too - not after the dump.
+adb shell "dd if=/dev/zero of=$PARENT/eater bs=1M count=400 2>/dev/null" </dev/null >/dev/null 2>&1 &
+record "eater" "started" "consuming the remaining space during the write"
 sleep 2
 dump "compress-after-ok"
 if $PY tools/ci/uiauto.py find "$OUT/ui-compress-after-ok.xml" text "Compress folder" >/dev/null 2>&1; then
@@ -245,6 +251,11 @@ if $PY tools/ci/uiauto.py find "$OUT/ui-compress-after-ok.xml" text "Compress fo
   exit 1
 fi
 record "compress-after-ok" "closed" "dialog gone: $(texts compress-after-ok)"
+if printf '%s' "$(texts compress-after-ok)" | grep -qi "not enough space"; then
+  record "space" "refused" "the app refused before starting: $(texts compress-after-ok)"
+  echo "::error::the app refused to start for lack of space, so no write was attempted" >&2
+  exit 1
+fi
 
 # The compress starts an OperationService and then does the work off the main thread. Two runs in a row the
 # UI process died within 30ms of executeFileOperation and the launcher came back; pidof is no use for
