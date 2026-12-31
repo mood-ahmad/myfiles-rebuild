@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 59efa38a3860a478aa10eae75007444524bf748e -->
+<!-- state_commit: d2167819a42b87c59b4390dc1506b5f808c39e0e -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -438,7 +438,11 @@ diffs against it.
 - A Samsung member on an AOSP type reached from the first gesture (`semGetVibrationIndex` on the drag).
 - A member called done at the call sites that were found, not across the tree (the hover-popup sweep).
 - A Samsung field read on the Knox drag branch (`UserHandle.SEM_ALL`), now through `KnoxCompat.semAllUser()`.
-- A patch regenerated from one of its files, dropping the other hunk (`knox_compat`, 60 -> 68).
+- A patch regenerated from one of its files, dropping the other hunk (`knox_compat`, 60 -> 68). That one
+  was not a measurement to accept: the dropped hunk was the file's KnoxCompat conversions, so eight
+  `SemPersonaManager` operands came back into `tl/d0.smali` and the class is not on AOSP at all. The
+  section is regenerated from pristine again - conversions, the `Stream.toList` fix and the null guard
+  together - the file has zero `SemPersonaManager` operands, and the class ceiling returns to 60.
 - Six call sites, one member, and a null fallback that would have been an NPE one frame later
   (`semGetApplicationIconForIconTray` -> AOSP `getApplicationIcon`).
 - A `catch` naming exception types cannot see an `Error`: `NoSuchMethodError` from
