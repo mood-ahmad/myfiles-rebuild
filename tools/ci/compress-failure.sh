@@ -224,19 +224,19 @@ if $PY tools/ci/uiauto.py find "$OUT/ui-compress-after-ok.xml" text "Compress fo
 fi
 record "compress-after-ok" "closed" "dialog gone: $(texts compress-after-ok)"
 
-# The compress starts an OperationService and then does the work off the main thread. A process that dies
-# here leaves the launcher on screen and nothing else behind, so the crash buffer is captured the moment it
-# happens instead of being reconstructed from a filtered log later.
+# The compress starts an OperationService and then does the work off the main thread. Two runs in a row the
+# UI process died within 30ms of executeFileOperation and the launcher came back; pidof is no use for
+# spotting that, because the restarted service answers to the same package name. So the crash buffer is
+# taken unconditionally here, and it is the buffer that decides.
 sleep 2
-alive_pid=$(adb shell pidof $PKG </dev/null 2>/dev/null | tr -d '\r')
-if [ -z "$alive_pid" ]; then
-  record "compress-alive" "died" "the process was gone two seconds after the confirm tap"
-  adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' > "$OUT/crash-compress-run.txt"
-  adb logcat -d </dev/null 2>/dev/null | tr -d '\r' > "$OUT/full-logcat-compress-run.txt"
-  echo "::error::the app died when the compress started (see crash-compress-run.txt)" >&2
+adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' > "$OUT/crash-compress-run.txt"
+adb logcat -d </dev/null 2>/dev/null | tr -d '\r' > "$OUT/full-logcat-compress-run.txt"
+if grep -q "FATAL EXCEPTION\|AndroidRuntime" "$OUT/crash-compress-run.txt" 2>/dev/null; then
+  record "compress-alive" "crashed" "AndroidRuntime in the crash buffer; see crash-compress-run.txt"
+  echo "::error::the app crashed when the compress started (see crash-compress-run.txt)" >&2
   exit 1
 fi
-record "compress-alive" "alive" "pid $alive_pid"
+record "compress-alive" "alive" "no crash block after the confirm tap"
 
 # ---------------------------------------------------------------- 5. watch the archive
 echo "== 5/6 wait for the archive to be written =="
