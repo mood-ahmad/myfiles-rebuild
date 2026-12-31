@@ -56,12 +56,29 @@ jobs:
       # newest platform makes that file present and current; the gate fails the build when it is missing
       # rather than skipping itself, so this step is what keeps the gate a gate.
       - name: Platform table for the API floor gate
+        if: env.KS_B64 != ''
         run: |
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SM" ] || SM=$(command -v sdkmanager || true)
+          # The runner image does not always ship cmdline-tools in that one directory. The first
+          # version of this step decided from that single path, found nothing, and stopped the judge
+          # before the emulator ever booted (run 52904649151) - so look for the tool before declaring
+          # it absent, and install it if it really is not there.
+          if [ ! -x "$SM" ]; then
+            SM=$(find "$SDK" -maxdepth 5 -type f -name sdkmanager 2>/dev/null | head -1)
+          fi
           if [ -z "$SM" ] || [ ! -x "$SM" ]; then
-            echo "::error::no sdkmanager on this runner, so the API floor table cannot be installed and the gate cannot run. PATH=$PATH ANDROID_HOME=${ANDROID_HOME:-unset}"
+            echo "no sdkmanager under $SDK; installing the command-line tools"
+            curl -fsSL -o /tmp/cmdline-tools.zip \
+              https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+            mkdir -p "$SDK/cmdline-tools"
+            unzip -q /tmp/cmdline-tools.zip -d "$SDK/cmdline-tools"
+            mv "$SDK/cmdline-tools/cmdline-tools" "$SDK/cmdline-tools/latest"
+            SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          if [ ! -x "$SM" ]; then
+            echo "::error::sdkmanager is absent and could not be installed, so the API floor table cannot be fetched and the gate cannot run"
             exit 1
           fi
           yes | "$SM" --licenses > /dev/null 2>&1 || true
