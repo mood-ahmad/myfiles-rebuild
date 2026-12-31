@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: bc070e53594d057e7d78675cfe3b9701db0b38e4 -->
+<!-- state_commit: c968efa03d4f7e42ea6e7fe77e2b1699ff448071 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -258,6 +258,10 @@ This is the part that caught the real defects; keep it.
 - A Samsung member on an AOSP type reached from the first gesture: `tl/t.c` read
   `HapticFeedbackConstants.semGetVibrationIndex` directly, so the first long-press drag in the file
   list threw `NoSuchMethodError` on every non-Samsung device.
+- A wrapper that existed and five call sites that did not use it: `HiddenApiCompat.semIsPopOver` was
+  written for `Configuration.semIsPopOver`, `yl/b:77` used it, and six other sites still called the
+  member directly - the insets path among them. A wrapper is not adopted by existing it; every call site
+  has to be pointed at it, and the counter is what shows which ones were not.
 - A Samsung decoder picked by a format code: `hm/a` chooses
   `SemBitmapFactory.decodeFileDescriptor` for two image format constants and
   `BitmapFactory.decodeFileDescriptor` for everything else, so the thumbnail path for those formats threw
@@ -432,7 +436,7 @@ drops Android 13 as well and needs the owner's decision, not ours.
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
 - Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
-  across 14 classes, and 48 references to Samsung members on AOSP types (29 members). Both measured at the commit this marker
+  across 14 classes, and 42 references to Samsung members on AOSP types (29 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.

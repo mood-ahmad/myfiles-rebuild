@@ -1,0 +1,21 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/NetworkStorageManageActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/NetworkStorageManageActivity.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/NetworkStorageManageActivity.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/NetworkStorageManageActivity.smali
+@@ -1114,7 +1114,7 @@
+ 
+     move-result-object v0
+ 
+-    invoke-virtual {v0}, Landroid/content/res/Configuration;->semIsPopOver()Z
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semIsPopOver(Landroid/content/res/Configuration;)Z
+ 
+     move-result v0
+ 
+@@ -2027,7 +2027,7 @@
+ 
+     invoke-super {p0, p1}, Lh/p;->onConfigurationChanged(Landroid/content/res/Configuration;)V
+ 
+-    invoke-virtual {p1}, Landroid/content/res/Configuration;->semIsPopOver()Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semIsPopOver(Landroid/content/res/Configuration;)Z
+ 
+     move-result p1
+ 

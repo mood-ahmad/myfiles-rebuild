@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingHome.smali b/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingHome.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingHome.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingHome.smali
+@@ -4557,7 +4557,7 @@
+ 
+     move-result-object p2
+ 
+-    invoke-virtual {p2}, Landroid/content/res/Configuration;->semIsPopOver()Z
++    invoke-static {p2}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semIsPopOver(Landroid/content/res/Configuration;)Z
+ 
+     move-result p2
+ 
