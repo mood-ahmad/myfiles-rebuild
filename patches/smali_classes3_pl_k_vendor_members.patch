@@ -1,0 +1,44 @@
+diff --git a/smali_classes3/pl/k.smali b/smali_classes3/pl/k.smali
+--- a/smali_classes3/pl/k.smali
++++ b/smali_classes3/pl/k.smali
+@@ -168,9 +168,15 @@
+ 
+     check-cast p0, Landroid/app/KeyguardManager;
+ 
++    :try_start_0
+     invoke-virtual {p0, p1, v4}, Landroid/app/KeyguardManager;->semSetPendingIntentAfterUnlock(Landroid/app/PendingIntent;Landroid/content/Intent;)V
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+ 
+     return-void
++
++    :catch_0
++    return-void
+ .end method
+ 
+ .method public static b(Landroid/content/Context;)V
+@@ -209,7 +215,9 @@
+     :goto_1
+     sput-boolean v0, Lpl/k;->a:Z
+     :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++    # Samsung-only method: on AOSP the call throws NoSuchMethodError, which is an Error, not an
++    # Exception - so the guard the author wrote never caught it and the launch died here.
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+ 
+     return-void
+ 
+@@ -232,7 +240,13 @@
+ 
+     const/4 v1, 0x0
+ 
++    :try_start_0
+     invoke-static {v0, v1}, Landroid/view/PointerIcon;->semSetDefaultPointerIcon(ILandroid/view/PointerIcon;)V
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+ 
+     return-void
++
++    :catch_0
++    return-void
+ .end method
