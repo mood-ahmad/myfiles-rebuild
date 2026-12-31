@@ -78,6 +78,14 @@ DEFAULT_REMOVE = (
 
 LAUNCHER_CATEGORY = "android.intent.category.LAUNCHER"
 
+# <uses-feature> declarations that describe Samsung's firmware rather than hardware. They are store
+# filtering only, and the one this manifest carries has no required="false", so it hides the app from
+# every device that is not One UI. Removed rather than relaxed: a feature that says "this device runs
+# Samsung's firmware" is not a property this port wants to declare.
+SAMSUNG_SOFTWARE_FEATURES = (
+    "com.samsung.feature.samsung_experience_mobile",
+)
+
 ATTR_RAW = 8    # offset of rawValue inside a ResXMLTree_attribute
 ATTR_DATA = 16  # offset of the typed data value
 
@@ -169,8 +177,14 @@ def strip_launcher(data, keep):
     return cut_ranges(data, cuts)
 
 
-def remove_elements(data, names):
-    """Remove every element whose name is in ``names``, with its whole subtree."""
+def remove_elements(data, names, element="activity"):
+    """Remove every ``element`` whose android:name is in ``names``, with its whole subtree.
+
+    ``element`` is a parameter because the same machinery removes two different kinds of declaration:
+    the androidx.test invoker activities, and the Samsung software features in <uses-feature>. Both are
+    a whole element matched by its android:name, and both are declarations this package must not carry
+    on a device that is not Samsung's.
+    """
     pool = axml.parse_pool(data, 8)
     strings = pool["strings"]
     total = struct.unpack_from("<I", data, 4)[0]
@@ -193,7 +207,7 @@ def remove_elements(data, names):
                 if dtype == 0x03 and strings[aname] == "name":
                     value = strings[dval]
                     break
-            if name == "activity" and value in names:
+            if name == element and value in names:
                 depth = 1
                 p = pos + csize
                 while p < total and depth:
@@ -400,6 +414,17 @@ def main(argv=None):
     out, removed = remove_elements(bytes(out), set(remove))
     for start, end in removed:
         print("removed element at %d (%d bytes)" % (start, end - start))
+
+    # <uses-feature android:name="com.samsung.feature.samsung_experience_mobile"/> carries no
+    # required="false", so its default required=true limits store visibility to One UI devices - while
+    # the two other uses-feature entries in this manifest both say required="false". uses-feature is
+    # store-filtering metadata, not runtime: removing it changes nothing on a device and stops the
+    # filter. A feature named com.samsung.feature.* describes Samsung's firmware, which this port is
+    # explicitly not for.
+    out, removed = remove_elements(bytes(out), set(SAMSUNG_SOFTWARE_FEATURES),
+                                   element="uses-feature")
+    for start, end in removed:
+        print("removed uses-feature at %d (%d bytes)" % (start, end - start))
 
     out, stripped = strip_launcher(bytes(out), args.keep_launcher)
     for start, end in stripped:

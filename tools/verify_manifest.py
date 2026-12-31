@@ -179,6 +179,12 @@ def main(argv=None):
                 # A misspelled package installs as a different app. Check the value,
                 # not only that it is no longer the old one.
                 bad.append("manifest@package = %r, expected %r" % (value, args.new))
+            if elem == "uses-feature" and attr == "name" and value.startswith("com.samsung.feature."):
+                # These describe Samsung's firmware, and the one this manifest carried said
+                # required=true by default - store filtering that hides the app from every device that
+                # is not One UI. patch_manifest.py removes them; this is what notices if a future
+                # base APK or a repack puts one back.
+                bad.append("uses-feature@name = %r survived; it filters the app to Samsung devices" % value)
             if target:
                 checked += 1
                 parts = [x.strip() for x in value.split(";")]

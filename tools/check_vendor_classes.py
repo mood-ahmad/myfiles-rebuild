@@ -26,6 +26,13 @@ KINDS = [
     ("const-class", re.compile(r"^\s*const-class\s+v\d+,\s*L([\w/$]+);")),
     ("new-instance", re.compile(r"^\s*new-instance\s+v\d+,\s*L([\w/$]+);")),
     ("new-array", re.compile(r"^\s*new-array\s+v\d+,\s*v\d+,\s*\[+L([\w/$]+);")),
+    # filled-new-array names its component type too, and it resolves it the same way: on AOSP the
+    # instruction throws NoClassDefFoundError before any guard after it runs. It was missing from this
+    # table, so a patch that introduced one would have raised the real count without raising the one the
+    # ratchet checks. There is no such site in the tree today (the 44 classes filled-new-array names and
+    # the tree does not define are all platform types), so this changes no number - it closes the hole
+    # before a patch finds it.
+    ("filled-new-array", re.compile(r"^\s*filled-new-array(?:/range)?\s+\{[^}]*\},\s*\[+L([\w/$]+);")),
     ("catch", re.compile(r"^\s*catch\s+L([\w/$]+);")),
     ("invoke", re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->")),
     ("field", re.compile(r"^\s*[sif]?(?:get|put)-\w+\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->")),
@@ -38,6 +45,10 @@ CLASS_DEF = re.compile(r"L([^;\s]+);\s*$")
 MEMBER = re.compile(r"^\s*[sif]?[gs]et-\w+\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->([\w$<>]+):")
 INVOKE_M = re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->([\w$<>]+)\(")
 SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")
+
+# This app's own classes. They are absent from the tree for a different reason - R8 removed them from
+# the shipped APK - and a reference to one is a build defect that tools/check_class_refs.py reports.
+APP_NAMESPACES = ("com/sec/android/app/myfiles/", "com/moodahmad/")
 
 
 def defined_classes(tree):
@@ -138,8 +149,17 @@ def main():
                             break
                         if cls.startswith(("java/", "javax/", "kotlin/")):
                             break
-                        if not args.all and not any(cls.startswith(pre) for pre in prefixes):
-                            break
+                        if not args.all:
+                            # The app's own package starts with com/sec/, so a class the tree lacks in
+                            # its own namespace used to land here and be counted as a Samsung class
+                            # operand: a reference to com/sec/android/app/myfiles/nonexistent/Ghost moved
+                            # the count from 60 to 61 and was reported as a Samsung class. That defect is
+                            # check_class_refs.py's to report, and this ratchet must not be spent on it -
+                            # a count that mixes two defects stops being a count of either.
+                            if cls.startswith(APP_NAMESPACES):
+                                break
+                            if not any(cls.startswith(pre) for pre in prefixes):
+                                break
                         by_kind[kind] += 1
                         by_class[cls] += 1
                         if len(sites[cls]) < 3:

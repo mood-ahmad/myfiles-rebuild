@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
-# Apply every patch in this directory to a decoded apktool tree.
+# Apply every patch in this directory to a decoded apktool tree, in the order ORDER states.
 #
 # Every patch is dry-run first; if any one of them does not apply cleanly the script
-# stops before changing anything. Then the patches are applied in name order and the
-# script stops at the first failure.
+# stops before changing anything. Then the patches are applied in the order ORDER gives
+# and the script stops at the first failure.
+#
+# Why an explicit ORDER file and not a glob: the order used to be whatever the shell's
+# glob produced, which is name order. That made the order an invisible property of the
+# file names, so renaming a patch - to fix a typo, to group it, to describe it better -
+# silently moved it in the sequence, and two patches that both touch one file would then
+# fail their dry run with nothing pointing at the rename that caused it. ORDER is checked
+# in both directions: a patch on disk that ORDER does not name is an error (a new patch
+# cannot be silently skipped), and a name in ORDER with no file behind it is an error
+# (a rename cannot be silently accepted).
 #
 # "Cleanly" is meant strictly: a patch that applies only with an offset or with fuzz is
 # a failure. patch accepts up to two lines of fuzz by default, which lets a patch land in
@@ -13,16 +22,54 @@
 # Usage:
 #   ./patches/apply.sh build/tree
 #   ./patches/apply.sh /path/to/tree /path/to/patches
+#   ./patches/apply.sh /path/to/tree /path/to/patches /path/to/ORDER
 set -euo pipefail
 
-TREE=${1:?usage: apply.sh <decoded-tree> [patch-dir]}
+TREE=${1:?usage: apply.sh <decoded-tree> [patch-dir] [order-file]}
 DIR=${2:-$(cd "$(dirname "$0")" && pwd)}
+ORDER=${3:-$DIR/ORDER}
 
 [ -d "$TREE" ] || { echo "error: no such tree: $TREE" >&2; exit 1; }
+[ -f "$ORDER" ] || { echo "error: no order file: $ORDER (it names the patches and their order)" >&2; exit 1; }
 
+# The order file: one patch filename per line, # starts a comment, blank lines ignored.
+listed=()
+while IFS= read -r line; do
+  line=${line%%#*}
+  line=$(printf '%s' "$line" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+  [ -n "$line" ] || continue
+  listed+=("$line")
+done < "$ORDER"
+[ ${#listed[@]} -gt 0 ] || { echo "error: $ORDER names no patches" >&2; exit 1; }
+
+# A name repeated in ORDER would apply one patch twice; the second application fails its dry run,
+# which reads as "a patch broke" rather than "the list is wrong", so say it here instead.
+dupes=$(printf '%s\n' "${listed[@]}" | sort | uniq -d)
+[ -z "$dupes" ] || { echo "error: $ORDER names these more than once: $dupes" >&2; exit 1; }
+
+patches=()
+for name in "${listed[@]}"; do
+  [ -f "$DIR/$name" ] || {
+    echo "error: $ORDER names '$name', which is not in $DIR." >&2
+    echo "       A patch that was renamed or removed has to be renamed or removed here too," >&2
+    echo "       or the order it was applied in changes without anyone noticing." >&2
+    exit 1
+  }
+  patches+=("$DIR/$name")
+ done
+
+# And the other direction: a .patch sitting in the directory that ORDER does not name would never
+# be applied, and the build would stay green while shipping without it.
 shopt -s nullglob
-patches=("$DIR"/*.patch)
-[ ${#patches[@]} -gt 0 ] || { echo "error: no patches in $DIR" >&2; exit 1; }
+for f in "$DIR"/*.patch; do
+  base=$(basename "$f")
+  found=0
+  for name in "${listed[@]}"; do [ "$name" = "$base" ] && { found=1; break; }; done
+  [ "$found" = 1 ] || {
+    echo "error: $base is in $DIR but not in $ORDER, so it would never be applied." >&2
+    exit 1
+  }
+done
 
 # run_patch <dry-run|apply> <tree> <patch>
 # Returns 0 only if patch succeeded and reported neither an offset nor fuzz.

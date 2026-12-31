@@ -28,9 +28,14 @@ else
   # build.sh is written and tested against 17, and the toolchain it drives (apktool 2.11.1, build-tools
   # 35) is the combination that produced every APK here. Anything else is untested, so say so plainly
   # rather than letting a build fail later in a place that looks unrelated.
-  case "$v" in
-    *'"17.'*) : ;;
-    *) bad "java" "JDK 17 is what this build is tested against; $v is not. Set JAVA_HOME to a JDK 17." ;;
+  # build.sh requires 17 or newer and the README says the same, so failing a newer JDK here made the
+  # two disagree: a machine with 21 was told the environment was NOT READY by this script and built
+  # the APK with build.sh. 17 is what every release has been cut with, so anything newer is accepted
+  # and named as untested rather than refused.
+  major=$(printf '%s' "$v" | sed -n 's/.*version "\([0-9]*\).*/\1/p' | head -1)
+  case "$major" in
+    1[7-9]|[2-9][0-9]) [ "$major" = 17 ] || say "java" "note: $major is newer than the 17 this project has been tested on; build.sh accepts it" ;;
+    *) bad "java" "JDK 17 or newer is required (build.sh refuses anything lower); $v is not." ;;
   esac
 fi
 
@@ -93,8 +98,16 @@ else
     [ -n "${!v:-}" ] || bad "keystore" "$v is not set."
   done
   if [ -n "${KS_PASS:-}" ] && [ -n "${KEY_ALIAS:-}" ]; then
-    if [ -n "$java" ] && command -v keytool >/dev/null 2>&1 || [ -x "$(dirname "$java")/keytool" ]; then
-      kt=$(command -v keytool || echo "$(dirname "$java")/keytool")
+    kt=$(command -v keytool 2>/dev/null || true)
+    [ -n "$kt" ] || { [ -n "$java" ] && [ -x "$(dirname "$java")/keytool" ] && kt="$(dirname "$java")/keytool"; }
+    # Without this branch the whole certificate check disappeared when keytool was not on PATH, and
+    # the script went on to print "environment: ready" for a keystore it never looked at. The
+    # certificate is the one thing here that decides whether the APK can install over the last build,
+    # so its absence is a failure, not a skip.
+    if [ -z "$kt" ]; then
+      bad "keystore" "keytool was not found, so the certificate could not be checked. It ships with the
+                     JDK: put \$JAVA_HOME/bin on PATH."
+    else
       fp=$("$kt" -list -v -keystore "$KEYSTORE" -storepass "$KS_PASS" -alias "$KEY_ALIAS" 2>/dev/null \
            | sed -n 's/^[[:space:]]*SHA256: //p' | head -1 | tr -d ':' | tr 'A-F' 'a-f')
       if [ -z "$fp" ]; then

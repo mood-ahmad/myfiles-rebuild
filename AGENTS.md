@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 535723e29e1c1b2a709e0fd89fe1e90854b4d381 -->
+<!-- state_commit: 89cb413cbfaba8b7a186df4e8f0b09cdf236d20f -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -102,6 +102,12 @@ patched before the APK is ever decoded, because both are patched in place on the
    the new dex files;
 7. `zipalign -P 16` and `apksigner` with the release keystore, then verifies the artifact and refuses
    to finish if anything is wrong - including `check-release.py`'s certificate and provenance gates.
+   That gate is a call `build.sh` makes itself, not a step someone remembers: it compares the
+   versionCode with the commit count of the commit the APK names, the certificate with the project
+   certificate, and `build-info.json` with both. `ALLOW_FOREIGN_CERT=1` relaxes **only** the certificate
+   comparison, for a local build signed with a throwaway key (the project key exists only in the CI
+   secrets); it prints what it skipped, the workflow never sets it, and the APK it lets through must not
+   be released.
 
 Environment: JDK 17, build-tools 35 (the `zipalign -P 16` floor), the keystore. See
 `docs/build-environment.md`; `tools/check-env.sh` verifies all of it and says what to install.
@@ -129,6 +135,10 @@ hard way:
 - **One file, one patch.** `apply.sh` dry-runs every patch against the pristine tree before applying
   any of them, so a patch that only applies *after* another patch to the same file fails its dry run.
   Fold both changes into one patch instead.
+- **The order is `patches/ORDER`, not the file names.** `apply.sh` reads that file and refuses in both
+  directions: a name in ORDER with no file behind it (a rename), and a `.patch` in the directory that
+  ORDER does not name (a new patch that would never be applied). Adding a patch means adding its name
+  to ORDER where it belongs in the sequence.
 - **Regenerate, never hand-edit, when the tree moves.** A hunk with an offset is a failure now, not a
   warning - that is deliberate.
 - **New classes** are created by a patch with a `--- /dev/null` section. `mkpatch.sh` cannot produce
@@ -140,14 +150,16 @@ hard way:
 
 | tool | guards | why it exists |
 | --- | --- | --- |
-| `patches/apply.sh` | every patch applies at zero offset, no fuzz, no bare `+++` header, no offset in the output | a patch that landed 142 lines off used to print "ok"; the build was green and wrong |
-| `tools/check-release.py` | v3 block present, signing certificate matches the project fingerprint, `build-info.json` provenance matches the commit, tree was clean at build time | an APK that is not the commit it names, or cannot install over the last one, must never ship |
+| `patches/apply.sh` | every patch applies at zero offset, no fuzz, no bare `+++` header, no offset in the output; the patch list and its order come from `patches/ORDER`, checked in both directions | a patch that landed 142 lines off used to print "ok"; the build was green and wrong. The order used to be name order, so renaming a patch moved it in the sequence silently |
+| `tools/check-release.py` | v3 block present, signing certificate matches the project fingerprint, `build-info.json` provenance matches the commit, tree was clean at build time; **run by `build.sh` itself** | an APK that is not the commit it names, or cannot install over the last one, must never ship. It existed for releases and nothing called it, so a wrong keystore secret could sign an APK the judge would install on a fresh emulator and call healthy |
 | `tools/check_resource_ids.py` | every resource id the code uses resolves in the table it ships with; no locale key without a default in `values/` | aapt2 silently drops a defaultless locale key; the ids that move on a rebuild are drawables |
 | `tools/check_api_level.py` | counts, per candidate floor, the call sites that need a newer API, with file:line | turns "which minSdk" into a number instead of an opinion |
 | `tools/check_class_refs.py` | every class a patch introduces or references exists in the tree | `tree/` is re-decoded every build, so a class a patch adds exists only in that build |
 | `tools/check-env.sh` | JDK, build-tools (with `-P`), keystore, certificate fingerprint | a missing tool used to fail mid-build with a cryptic error |
 | `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 62 | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
 | `tools/check_agents.py` | this file's `state_commit` is not stale | a file that describes the project must not quietly describe a past version of it |
+| `tools/verify.sh` | the same tree guards as the build (class references, the vendor ratchets, this file's marker, and the API-level and resource-id reports when their inputs are given), against a tree that is already decoded | every guard lived inside `build.sh`, so answering "is this tree clean" cost a full decode and repack, and a guard could not be shown to fire without one |
+| `tools/ratchets.env` | the two numbers `check_vendor_classes.py` is held to, in one place | `build.sh` and `tools/verify.sh` hold a tree to the same ratchets, and a second copy of a number is how a number stops being true |
 
 ## Verification discipline
 
@@ -320,15 +332,27 @@ refuses when HEAD has moved more than a few commits past that commit.
 - `tools/ci/ui-walk.sh` walks the app by a route table (`tools/ci/routes.tsv`): a screenshot per route,
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
-- Counters, ratcheted in `build.sh`: 62 class operands naming a Samsung class AOSP never has, and 49
-  references to Samsung members on AOSP types. A guard around a call is not a wrapper; the site stays
+- Counters, ratcheted in `build.sh`: 60 class operands naming a Samsung class AOSP never has, across 14
+  classes, and 49 references to Samsung members on AOSP types. Both measured at the commit this marker
+  names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
+  history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.
+- The resource-id guard runs inside the build now, before the single gate, and its missing-id branch
+  can fail: `check_resource_ids.py` was listed in the tool table and called by nothing, and its
+  "MISSING: n id(s)" branch was unreachable because `missing` was a literal empty dict. Both fixed at
+  this commit; a wrong `0x7f......` literal introduced by a patch now stops the build instead of
+  throwing on the screen that reaches it.
 - The compat classes are `HiddenApiCompat`, `KnoxCompat` and `UserIdCompat`. Every method in them follows
   one rule, learned by breaking it four times in one night: default in a register from the first
   instruction, reflective call inside a catch for Throwable, every path returns, nothing from reflection
   is unboxed without a null check. A VerifyError or an NPE inside a compat is invisible to a green build;
   only the judge finds it.
+- The harness also keeps the bytes it tested: the APK and `apk-sha256.txt` (APK hash, sha256 of every
+  `classes*.dex`, and the embedded `build-info.json`) are uploaded, so a crash can be tied to the exact
+  artifact that produced it. `crashes.txt` holds the complete exception block from `adb logcat -b crash`,
+  not the two-line marker that used to be the only thing kept.
 - The arm64 run with native libraries present has not passed yet. That is the one that closes milestone 1.
+- `tools/verify.sh` answers "is this tree still clean" without a build, and `tools/ratchets.env` holds
 
 ## The next three steps
 
