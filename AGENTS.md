@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: dfd26c63c1be7114b386f481cd110b87690c555e -->
+<!-- state_commit: e972a543f86fa763c71ef6089c09ec103a07e17b -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -99,6 +99,19 @@ Proven, with the run that proves it:
   which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
   put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
   stated position`. A run that shows the long press surviving is next.
+- **The Copy picker no longer dies on launch at the floor.** Run `52931528591` reached
+  `fileops/copy crash - the process died when Copy was tapped`, and the stack was
+  `NoSuchMethodError: No virtual method overrideActivityTransition(III)V` in
+  `AbsDialogStyleActivity.onCreate`, reached from `CopyMovePathPickerActivity`. The call is API 34 and
+  `patches/smali_classes3_activity_transitions.patch` added it with no floor check, in both
+  `AbsDialogStyleActivity` and `MainActivity`; the walk never noticed because no route opens a
+  dialog-style activity. Both sites are guarded now (`SDK_INT >= 34`), the patch is regenerated from
+  pristine for both files and applies at zero offset, and the two call sites stay in
+  `tools/api-floor-baseline.tsv` because the gate counts call sites. The Copy and Move pickers are that
+  class, so this is the wall in front of both operations. The first version of that guard had the branch
+  the wrong way round - `if-lt` sent SDK_INT 33 into the call - and run `52933176122` refused it with
+  "4 guard(s) send the floor into the call they were written to avoid", the same mistake the fling guard
+  made earlier today. It is `if-ge` now: 34 and up runs the call, the floor jumps past it.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads
@@ -112,7 +125,24 @@ Proven, with the run that proves it:
   pressing a file in Download kills the app at API 33, and no route had ever touched it. The run could
   not say why: the judge dumps `logcat.txt` right after launch, so a crash during the file operation had
   no stack trace. The script now captures the crash buffer into `walk/fileops-crash.txt` and appends it
-  to `walk/crashes.txt` before it records the row. Rename, copy and move come after that crash is fixed.
+  to `walk/crashes.txt` before it records the row. That crash is fixed (run `52924686821`: `select ok`,
+  `delete ok`, `walk-probe.txt` gone from the list, 0 crashes), so the script now renames the row before
+  it deletes it: Rename, clear the field with a run of DELs, type `walk-probe-renamed.txt`, confirm, check
+  the list carries the new name, then long-press that row and delete it. That run, `52926119894`, came
+  back `fileops/rename missing - no Rename action after the long press`, and could not say what the
+  toolbar does offer - the one fact needed to fix it. Every `missing` row now carries the texts that
+  were on the screen, and the next run, `52927277562`, answered: the toolbar is `Cancel | Move | Copy |
+  Share | Delete | More options`, so Rename lives behind More options and the step taps through it.
+  Run `52928475240` then renamed the file and got the delete row wrong: the dump it judged showed the
+  rename dialog still open, with `Cancel | Rename` under the new name, because the confirm tap had hit
+  the dialog's title and the field itself carries the new name - so the rename "succeeded" while the
+  dialog was still up. The confirm tap now takes the lowest match on the screen (`uiauto.py find-bottom`)
+  and the row is only judged once the dialog is gone. Run `52930004135` then read clean end to end:
+  `download ok`, `select ok`, `rename ok` ("walk-probe.txt is now walk-probe-renamed.txt"), `delete ok`
+  ("walk-probe-renamed.txt is gone from the list"), 16 routes ok, 0 crashes. Copy is the next operation,
+  into the same folder, and the row is judged by counting the rows that carry the name before and after -
+  a copy is a second row with the same name, so "the name is on screen" cannot tell one from two.
+  Copy and move come after rename has a run behind it.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher

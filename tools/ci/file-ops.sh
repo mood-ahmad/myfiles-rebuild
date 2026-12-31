@@ -48,6 +48,11 @@ tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
 record(){ printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$OUT/fileops.txt"; }
 
+# seen: the texts on the screen that is in front, for a row that says a node is missing. Run
+# 52926119894 recorded "no Rename action after the long press" and could not say what the toolbar
+# does offer, which is the one thing needed to fix it. A missing row now carries what was there.
+seen() { $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd'|' - | cut -c1-400; }
+
 # capture_crash: a crash here happens after the judge has already dumped logcat.txt, so without this
 # the stack trace is lost - which is exactly what run 52921277625 showed: a "crash" row and no
 # evidence to fix it with. The crash buffer goes to fileops-crash.txt and is appended to the walk's
@@ -77,6 +82,20 @@ find_text() {
   return 1
 }
 
+# find_bottom: like find_text, but the lowest match. A dialog shows its title and its confirm button
+# with the same word, and the button is below the field; taking the first match tapped the title and
+# left the dialog open in run 52928475240.
+find_bottom() {
+  local value=$1 centre
+  centre=$($PY tools/ci/uiauto.py find-bottom "$OUT/ui-ops.xml" text "$value" 2>/dev/null) && { echo "$centre"; return 0; }
+  centre=$($PY tools/ci/uiauto.py find-bottom "$OUT/ui-ops.xml" desc "$value" 2>/dev/null) && { echo "$centre"; return 0; }
+  return 1
+}
+
+# rows_of: how many rows on the screen carry this name. A copy of a file in the same folder is another
+# row with the same name, so "the row is there" cannot tell one from two - counting can.
+rows_of() { seen | grep -o "$1" | wc -l | tr -d ' '; }
+
 has_row() { grep -q "text=\"$1\"" "$OUT/ui-ops.xml" 2>/dev/null || $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | grep -qx "$1"; }
 
 # Start from a cold launch, so the screen is the app's home screen and not whatever the walk left
@@ -98,26 +117,104 @@ for attempt in 1 2 3; do
   sleep 2
   dump || break
 done
-[ -n "$centre" ] || { record "fileops/start" "missing" "no Downloads entry on the home screen"; exit 0; }
+[ -n "$centre" ] || { record "fileops/start" "missing" "no Downloads entry on the home screen: $(seen)"; exit 0; }
 tap ${centre% *} ${centre#* }
 sleep 2
 dump || { record "fileops/download" "dump-failed" "could not read the Download list"; exit 0; }
 if ! has_row "$NAME"; then
-  record "fileops/download" "missing" "the probe file is not in Download, so there is nothing to act on"
+  record "fileops/download" "missing" "the probe file is not in Download, so there is nothing to act on: $(seen)"
   exit 0
 fi
 record "fileops/download" "ok" "$NAME is listed"
 
 # long press the row: same point, 800 ms. A plain tap would open the file instead of selecting it.
-centre=$(find_text "$NAME") || { record "fileops/select" "missing" "the row has no tappable node"; exit 0; }
+centre=$(find_text "$NAME") || { record "fileops/select" "missing" "the row has no tappable node: $(seen)"; exit 0; }
 x=${centre% *}; y=${centre#* }
 adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
 sleep 2
 dump || { record "fileops/select" "dump-failed" "could not read the selection toolbar"; exit 0; }
 ! alive && { capture_crash; record "fileops/select" "crash" "the process died on the long press"; exit 0; }
 
-centre=$(find_text "Delete") || { record "fileops/select" "missing" "no Delete action after the long press" ; exit 0; }
+centre=$(find_text "Delete") || { record "fileops/select" "missing" "no Delete action after the long press: $(seen)" ; exit 0; }
 record "fileops/select" "ok" "the row selected and Delete is offered"
+
+# Rename first, then delete the renamed row: rename is the operation that needs the app's own text
+# dialog, and deleting afterwards proves the list followed the new name. The field is cleared by
+# putting the caret at the end and sending a run of DELs, which needs no knowledge of what the dialog
+# pre-fills - a select-all would depend on the dialog selecting the whole name including its extension.
+# Rename is not on the selection toolbar itself. Run 52927277562's missing row listed what is there -
+# Cancel, Move, Copy, Share, Delete, More options - so the menu behind More options is where it lives.
+centre=$(find_text "Rename")
+if [ -z "$centre" ]; then
+  more=$(find_text "More options") || more=$(find_text "More")
+  [ -n "$more" ] || { record "fileops/rename" "missing" "no Rename and no More options on the selection toolbar: $(seen)"; exit 0; }
+  tap ${more% *} ${more#* }
+  sleep 2
+  dump || { record "fileops/rename" "dump-failed" "could not read the overflow menu"; exit 0; }
+  centre=$(find_text "Rename") || { record "fileops/rename" "missing" "no Rename in the overflow menu: $(seen)"; exit 0; }
+fi
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/rename" "dump-failed" "could not read the rename dialog"; exit 0; }
+! alive && { capture_crash; record "fileops/rename" "crash" "the process died when Rename was tapped"; exit 0; }
+DELS=$(printf 'KEYCODE_DEL %.0s' $(seq 1 40))
+adb shell input keyevent KEYCODE_MOVE_END $DELS </dev/null >/dev/null 2>&1
+adb shell input text "$NEWNAME" </dev/null >/dev/null 2>&1
+sleep 1
+dump || { record "fileops/rename" "dump-failed" "could not read the dialog after typing"; exit 0; }
+centre=$(find_bottom "Rename") || centre=$(find_bottom "OK") || centre=$(find_bottom "Save") \
+  || { record "fileops/rename" "missing" "the rename dialog offers no confirm button: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 3
+dump || { record "fileops/rename" "dump-failed" "could not read the list after renaming"; exit 0; }
+! alive && { capture_crash; record "fileops/rename" "crash" "the process died while renaming"; exit 0; }
+# The dialog has to be gone before the list means anything: its text field carries the new name too,
+# so a dump taken while it is open "shows" the rename that has not happened yet.
+if seen | grep -qi 'rename file'; then
+  record "fileops/rename" "failed" "the rename dialog is still open after the confirm tap: $(seen)"
+  exit 0
+fi
+if has_row "$NEWNAME"; then
+  record "fileops/rename" "ok" "$NAME is now $NEWNAME"
+  NAME=$NEWNAME
+else
+  record "fileops/rename" "failed" "$NEWNAME is not in the list"
+fi
+# Copy, into the same folder: the destination picker opens on the folder it came from, so one confirm
+# is the whole operation and the result is a second row with the same name. Counting the rows is what
+# tells a copy from nothing happening - "the name is on screen" is true either way.
+centre=$(find_text "$NAME") || { record "fileops/copy" "missing" "the renamed row has no tappable node: $(seen)"; exit 0; }
+x=${centre% *}; y=${centre#* }
+adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
+sleep 2
+dump || { record "fileops/copy" "dump-failed" "could not read the selection toolbar"; exit 0; }
+! alive && { capture_crash; record "fileops/copy" "crash" "the process died on the long press before Copy"; exit 0; }
+centre=$(find_text "Copy") || { record "fileops/copy" "missing" "no Copy action after the long press: $(seen)"; exit 0; }
+before=$(rows_of "$NAME")
+tap ${centre% *} ${centre#* }
+sleep 3
+dump || { record "fileops/copy" "dump-failed" "could not read the destination picker"; exit 0; }
+! alive && { capture_crash; record "fileops/copy" "crash" "the process died when Copy was tapped"; exit 0; }
+centre=$(find_bottom "Copy") || centre=$(find_bottom "Paste") || centre=$(find_bottom "Done") \
+  || { record "fileops/copy" "missing" "the destination picker offers no confirm button: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 3
+dump || { record "fileops/copy" "dump-failed" "could not read the list after copying"; exit 0; }
+! alive && { capture_crash; record "fileops/copy" "crash" "the process died while copying"; exit 0; }
+after=$(rows_of "$NAME")
+if [ "$after" -gt "$before" ]; then
+  record "fileops/copy" "ok" "$NAME now appears $after time(s), was $before"
+else
+  record "fileops/copy" "failed" "$NAME still appears $after time(s) after Copy: $(seen)"
+fi
+
+# Select the row again: the rename closed the selection, so the delete below starts from a fresh press.
+centre=$(find_text "$NAME") || { record "fileops/delete" "missing" "the renamed row has no tappable node: $(seen)"; exit 0; }
+x=${centre% *}; y=${centre#* }
+adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
+sleep 2
+dump || { record "fileops/delete" "dump-failed" "could not read the selection toolbar"; exit 0; }
+centre=$(find_text "Delete") || { record "fileops/delete" "missing" "no Delete action after the long press: $(seen)"; exit 0; }
 tap ${centre% *} ${centre#* }
 sleep 2
 dump || { record "fileops/confirm" "dump-failed" "could not read the confirmation dialog"; exit 0; }
@@ -129,8 +226,9 @@ sleep 3
 dump || { record "fileops/confirm" "dump-failed" "could not read the list after deleting"; exit 0; }
 ! alive && { capture_crash; record "fileops/confirm" "crash" "the process died while deleting"; exit 0; }
 
-if has_row "$NAME"; then
-  record "fileops/delete" "failed" "$NAME is still listed after Delete"
+left=$(rows_of "$NAME")
+if [ "$left" -lt "$after" ]; then
+  record "fileops/delete" "ok" "$NAME went from $after row(s) to $left"
 else
-  record "fileops/delete" "ok" "$NAME is gone from the list"
+  record "fileops/delete" "failed" "$NAME still appears $left time(s) after Delete"
 fi

@@ -73,6 +73,22 @@ def find(root, value):
     return None
 
 
+def find_all(root, value):
+    needle = value.strip().lower()
+    out = []
+    for node in nodes(root):
+        if node.get("package") in IGNORE_PACKAGES:
+            continue
+        for attr in ("text", "content-desc"):
+            hay = (node.get(attr) or "").strip().lower()
+            if hay and needle in hay:
+                centre = bounds_centre(node)
+                if centre:
+                    out.append(centre)
+                    break
+    return out
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__.strip(), file=sys.stderr)
@@ -111,6 +127,20 @@ def main(argv):
                 best = centre
         if not best:
             return 1
+        print("%d %d" % best)
+        return 0
+
+    if command == "find-bottom":
+        # The lowest match on the screen. A dialog that carries its title and its confirm button as the
+        # same word ("Rename file" ... "Rename") puts both in one dump, and the button is the lower one;
+        # taking the first match tapped the title and left the dialog open, which run 52928475240 shows.
+        if len(argv) < 4:
+            print("find-bottom needs a value", file=sys.stderr)
+            return 2
+        matches = find_all(root, argv[-1])
+        if not matches:
+            return 1
+        best = max(matches, key=lambda c: c[1])
         print("%d %d" % best)
         return 0
 
