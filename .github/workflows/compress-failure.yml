@@ -100,6 +100,7 @@ jobs:
             compress-failure/installed.txt
             compress-failure/installed-base.apk
             compress-failure/diagnose-*.txt
+            compress-failure/alive-*.txt
             compress-failure/report.txt
             compress-failure/listing-before.txt
             compress-failure/listing-after.txt

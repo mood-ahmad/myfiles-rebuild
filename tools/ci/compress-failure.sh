@@ -159,6 +159,20 @@ record "parent-open" "screen" "$(texts parent-open)"
 
 # ---------------------------------------------------------------- 3. select all
 echo "== 3/6 select the files =="
+# While the process is alive: which pid is it, and which base.apk does it have mapped. Asked here and not
+# after a crash, because a dead process has no maps - the first version of this check came back empty for
+# exactly that reason.
+pid=$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r ')
+{
+  echo "pid          ${pid:-<not running>}"
+  echo "pm path      $(adb shell pm path "$PKG" </dev/null 2>/dev/null | tr -d '\r' | head -1)"
+  if [ -n "${pid:-}" ]; then
+    echo "mapped apks:"
+    adb shell "cat /proc/$pid/maps 2>/dev/null | grep -o '/data/app/[^ ]*\\.apk' | sort -u" </dev/null 2>/dev/null | tr -d '\r' | sed 's/^/  /'
+  fi
+} > "$OUT/alive-$step.txt" 2>&1
+cat "$OUT/alive-$step.txt"
+record "alive" "recorded" "$(tr '\n' ' ' < "$OUT/alive-$step.txt" | cut -c1-160)"
 long_press_first "select" || exit 1
 sleep 1
 tap_text "overflow" "More options" "More" || exit 1
