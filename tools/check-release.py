@@ -134,6 +134,14 @@ def main():
     ap.add_argument("--base-code", type=int, default=1560303000)
     ap.add_argument("--repo", default=".")
     ap.add_argument("--apksigner", default=os.environ.get("APKSIGNER", "apksigner"))
+    # The certificate comparison is the one check a local build cannot satisfy: the project keystore
+    # lives only in the CI secrets, so a build made to test the pipeline is signed with a throwaway key.
+    # This flag relaxes exactly that comparison and nothing else - the v3 block, the provenance file,
+    # the commit, the versionCode and the dirty flag are still checked, because a local build that is
+    # not the commit it names is wrong whatever key signed it. It is not a release path: the APK it
+    # lets through cannot install over the last build on the same phone.
+    ap.add_argument("--allow-foreign-cert", action="store_true",
+                    help="skip ONLY the certificate comparison (local pipeline tests, never a release)")
     args = ap.parse_args()
 
     sha = subprocess.run(["git", "-C", args.repo, "rev-parse", args.commit],
@@ -177,12 +185,19 @@ def main():
               "APKSIGNER to the apksigner from build-tools 35." % why, file=sys.stderr)
         return 1
     if digest != EXPECTED_CERT_SHA256:
-        print("REFUSE: this APK is signed by %s, not by the project certificate %s. It would not "
-              "install over the last build on the same phone. Use the keystore described in "
-              "docs/build-environment.md and rebuild." % (digest, EXPECTED_CERT_SHA256),
-              file=sys.stderr)
-        return 1
-    print("certificate %s (matches the project certificate)" % digest)
+        if args.allow_foreign_cert:
+            print("certificate %s (FOREIGN: the project certificate is %s; the comparison was "
+                  "skipped because --allow-foreign-cert was passed, so this APK must not be "
+                  "released and cannot install over the last build)"
+                  % (digest, EXPECTED_CERT_SHA256))
+        else:
+            print("REFUSE: this APK is signed by %s, not by the project certificate %s. It would not "
+                  "install over the last build on the same phone. Use the keystore described in "
+                  "docs/build-environment.md and rebuild." % (digest, EXPECTED_CERT_SHA256),
+                  file=sys.stderr)
+            return 1
+    else:
+        print("certificate %s (matches the project certificate)" % digest)
     info = None
     try:
         info = json.loads(zipfile.ZipFile(args.apk).read("build-info.json"))

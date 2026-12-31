@@ -532,6 +532,28 @@ echo "   OK: the APK carries exactly the rebuilt dex files and the native librar
 echo "       the manifest passed every check, and no authority the manifest renamed"
 echo "       survives in the tree or in a dex"
 
+# The artifact is not finished until its own provenance agrees with it. check-release.py compares the
+# versionCode the APK carries with the commit count of the commit it names, the signing certificate with
+# the project certificate, the embedded build-info with both, and refuses a build made from a dirty
+# tree. It existed as a command someone ran by hand, which meant nothing ran it: a CI build with a wrong
+# keystore secret would sign an APK that the judge then installs on a fresh emulator and reports
+# healthy, and the wrong certificate would not surface until a phone refused to update.
+#
+# ALLOW_FOREIGN_CERT=1 relaxes the certificate comparison and nothing else, for a local build signed
+# with a throwaway key (the project key is only in the CI secrets). The workflow never sets it, and the
+# two lines it prints say plainly what was skipped and what that costs.
+echo "== release check =="
+RELEASE_CHECK=(--apk "$OUT" --commit "$(git -C "$ROOT" rev-parse HEAD)" --repo "$ROOT"
+               --apksigner "$BUILD_TOOLS/apksigner")
+if [ "${ALLOW_FOREIGN_CERT:-0}" = "1" ]; then
+  echo "   WARNING: ALLOW_FOREIGN_CERT=1 - the signing certificate was NOT compared with the project"
+  echo "   WARNING: certificate. This build tests the pipeline only: it will not install over the last"
+  echo "   WARNING: build on a phone and must never be released."
+  RELEASE_CHECK+=(--allow-foreign-cert)
+fi
+"$PYTHON" "$ROOT/tools/check-release.py" "${RELEASE_CHECK[@]}" \
+  || die "the release check refused this APK (see above)"
+
 echo
 if grep -q "^unexported " "$WORK/patch-manifest.log" 2>/dev/null; then
   echo "components unexported in this build (see README, Feature matrix, for why):"
