@@ -1,7 +1,9 @@
+import json
 import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import MagicMock, patch
 
 GUARDS = os.path.join(os.path.dirname(os.path.dirname(__file__)), "guards")
 sys.path.insert(0, GUARDS)
@@ -51,9 +53,27 @@ class UpdateAssetTests(unittest.TestCase):
             self.assertIn("non-negative integer", check_update_asset.validate_manifest(data, self.build))
 
     def test_enabled_prerelease_is_rejected(self):
-        self.assertIn("prerelease", check_update_asset.verify_remote_release(
-            dict(self.manifest, versionCode=1), token=None
-        ) or "prerelease")
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = json.dumps({
+            "draft": False, "prerelease": True,
+            "assets": [{"name": "filemanager.apk",
+                        "digest": "sha256:" + self.manifest["sha256"]}],
+        }).encode("utf-8")
+        with patch.object(check_update_asset.urllib.request, "urlopen", return_value=response):
+            error = check_update_asset.verify_remote_release(dict(self.manifest, versionCode=1))
+        self.assertIn("prerelease", error)
+
+    def test_remote_digest_mismatch_is_rejected(self):
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = json.dumps({
+            "draft": False, "prerelease": True,
+            "assets": [{"name": "filemanager.apk", "digest": "sha256:" + "0" * 64}],
+        }).encode("utf-8")
+        with patch.object(check_update_asset.urllib.request, "urlopen", return_value=response):
+            error = check_update_asset.verify_remote_release(self.manifest)
+        self.assertIn("digest mismatch", error)
 
 
 if __name__ == "__main__":

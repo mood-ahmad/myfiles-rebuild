@@ -3,13 +3,12 @@ name: update-channel
 # Does the update channel work on a device, and does it stay quiet when it cannot reach one?
 #
 # Two passes in one emulator session. The first builds with tools/ci/update-stub.patch, which points the URL
-# at a stub server on the runner (10.0.2.2 is the host as the emulator sees it) that answers with a version
-# code above the installed one: the app must post exactly one notification. The second runs with nothing
-# listening: the app must post nothing and must not crash. Both passes judge from dumpsys notification and the
-# crash buffer, not from the code.
+# at a JSON file pushed to the emulator with a versionCode above the installed one: the app must post exactly
+# one notification. The second removes that file: the app must post nothing and must not crash. A separate
+# runner-side check verifies the production HTTPS manifest and pinned release asset.
 on:
   push:
-    branches: [port/aosp]
+    branches: [main]
     paths:
       - tools/ci/update-channel.sh
       - tools/ci/update-stub.patch
@@ -19,6 +18,9 @@ on:
       - patches/smali_classes3_update_worker.patch
       - patches/smali_classes3_menu_manager_update_channel.patch
       - .github/workflows/update-channel.yml
+      - update/version.json
+      - tools/guards/check_update_asset.py
+      - tools/pipeline/build.sh
       - AGENTS.md
   workflow_dispatch:
 
@@ -40,6 +42,12 @@ jobs:
       KEY_PASS: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+      - name: Verify production HTTPS manifest and pinned release asset
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://raw.githubusercontent.com/mood-ahmad/myfiles-rebuild/main/update/version.json \
+            --output "$RUNNER_TEMP/version.json"
+          python3 tools/guards/check_update_asset.py --version-json "$RUNNER_TEMP/version.json" --check-remote
       # Every step below is gated on the signing material being present, so without the secrets this
       # job skips the build, skips the device and still reports success - a green run that proves
       # nothing. This makes that state a failure with the reason, instead of a pass that has to be
