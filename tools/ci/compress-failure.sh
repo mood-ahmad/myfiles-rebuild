@@ -177,19 +177,15 @@ pid=$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r ')
 } > "$OUT/alive-parent.txt" 2>&1
 cat "$OUT/alive-parent.txt"
 record "alive" "recorded" "$(tr '\n' ' ' < "$OUT/alive-parent.txt" | cut -c1-160)"
+# A long press on a row opens the context menu, which already carries Compress - there is no select-all
+# step to find, and one row is all this needs.
 long_press_first "select" || exit 1
-sleep 1
-tap_text "overflow" "More options" "More" || exit 1
-sleep 1
-tap_text "select-all" "Select all" "Select All" || exit 1
 sleep 1
 dump "selected"
 record "selected" "screen" "$(texts selected)"
 
 # ---------------------------------------------------------------- 4. compress
 echo "== 4/6 start the compress =="
-tap_text "overflow2" "More options" "More" || exit 1
-sleep 1
 tap_text "compress-menu" "Compress" || exit 1
 sleep 2
 dump "compress-dialog"
