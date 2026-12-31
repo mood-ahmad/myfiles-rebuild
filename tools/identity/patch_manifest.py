@@ -43,14 +43,23 @@ RES_STRING_POOL = 0x0001
 RES_XML_START_ELEMENT = 0x0102
 RES_XML_END_ELEMENT = 0x0103
 
-# Authority / permission names that carry the old package prefix in a different shape
-# and therefore cannot be derived by prefix substitution.
-DEFAULT_AUTH_MAP = {
-    "myfiles": "mYfiles",
-    "myfilesClipData": "mYfilesClipData",
-    "myfilesSupportMaintenanceMode": "mYfilesSupportMaintenanceMode",
-    "MyFilesKeywordCraftTest": "MFilesKeywordCraftTest2",
-    "MyFilesSearchCraftTest": "MFilesSearchCraftTest2",
+# Authorities that cannot be derived by prefix substitution, as a suffix under the new package.
+#
+# They used to be renamed to case-flipped short names (myfiles -> mYfiles). That avoided Samsung's
+# own app, whose manifest declares myfiles, myfilesClipData, myfilesSupportMaintenanceMode,
+# MyFilesSearchCraftTest and MyFilesKeywordCraftTest - but nothing else. Every build of this port
+# declares the same five, and provider authorities are device-global and compared as exact strings
+# (ComponentResolver.assertProvidersNotDefined looks them up in an ArrayMap<String, ParsedProvider>,
+# and only allows a same-package install), so any two of our packages on one phone collide:
+# INSTALL_FAILED_CONFLICTING_PROVIDER, which the phone shows as "package conflicts with an existing
+# package". Putting them under the new package makes a build depend on nothing but its own package
+# name, so a new build installs over an older one and the .t2 test package can sit beside it.
+DEFAULT_AUTH_SUFFIX = {
+    "myfiles": ".provider",
+    "myfilesClipData": ".clipdata",
+    "myfilesSupportMaintenanceMode": ".maintenancemode",
+    "MyFilesKeywordCraftTest": ".keywordcrafttest",
+    "MyFilesSearchCraftTest": ".searchcrafttest",
 }
 
 # Authorities that belong to a third-party SDK, not to us. They are only *queried* here
@@ -339,8 +348,8 @@ def main(argv=None):
             return new
         if s.startswith(old + "."):
             return new + s[len(old):]
-        if s in DEFAULT_AUTH_MAP:
-            return DEFAULT_AUTH_MAP[s]
+        if s in DEFAULT_AUTH_SUFFIX:
+            return new + DEFAULT_AUTH_SUFFIX[s]
         return None
 
     patches = []  # (offset, new_string_index)
