@@ -34,7 +34,7 @@ ORDER=${3:-$DIR/ORDER}
 
 # The order file: one patch filename per line, # starts a comment, blank lines ignored.
 listed=()
-while IFS= read -r line; do
+while IFS= read -r line || [ -n "$line" ]; do
   line=${line%%#*}
   line=$(printf '%s' "$line" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
   [ -n "$line" ] || continue
@@ -82,8 +82,11 @@ run_patch() {
     printf '%s\n' "$out" >&2
     return $rc
   fi
+  # The two phrases patch itself prints when it moved a hunk: "Hunk #1 succeeded at 42 (offset 3 lines)."
+  # and "with fuzz 1". Matching the bare words caught any patch whose file NAME contained "hunk" or
+  # "offset", because patch echoes the name it is checking - a false failure that reads like a real one.
   case "$out" in
-    *"offset"*|*"fuzz"*|*"Hunk"*|*"hunk"*)
+    *"(offset "*|*"with fuzz"*)
       echo "error: $(basename "$file") did not apply at its stated position:" >&2
       printf '%s\n' "$out" >&2
       return 1
