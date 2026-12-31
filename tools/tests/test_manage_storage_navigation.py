@@ -5,10 +5,30 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+def setting_home_patch():
+    """The patch that owns SettingHome.smali, whatever it is called.
+
+    Naming the file in a test is how a rename breaks the suite: 1fb26f86 renamed
+    smali_classes3_SettingHome_storage_row.patch to smali_classes3_SettingHome_settings_rows.patch when the
+    Notifications row joined the Storage row, and three tests failed on the missing path rather than on
+    anything the patch does. tools/tests/test_patch_set.py already guarantees one patch per file, so the
+    file's own name is the identifier that stays true.
+    """
+    wanted = "smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingHome.smali"
+    for name in sorted(os.listdir(os.path.join(ROOT, "patches"))):
+        if not name.endswith(".patch"):
+            continue
+        path = os.path.join(ROOT, "patches", name)
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            if wanted in fh.read():
+                return path
+    raise AssertionError("no patch touches SettingHome.smali")
+
+
 
 class ManageStorageNavigationTests(unittest.TestCase):
     def test_storage_row_routes_existing_main_activity_and_forces_the_home_tile_page(self):
-        patch = os.path.join(ROOT, "patches", "smali_classes3_SettingHome_storage_row.patch")
+        patch = setting_home_patch()
         handler = os.path.join(ROOT, "tree", "smali_classes3", "com", "sec", "android", "app", "myfiles", "ui", "ActivityHandler.smali")
         launcher = os.path.join(ROOT, "tree", "smali_classes3", "rl", "d.smali")
         with open(patch, encoding="utf-8") as fh:
@@ -37,7 +57,7 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertIn("sget-object v1, Lrm/h;->e0:Lrm/h;", launcher_patch_source)
 
     def test_patch_hunk_counts_match_actual_lines(self):
-        patch = os.path.join(ROOT, "patches", "smali_classes3_SettingHome_storage_row.patch")
+        patch = setting_home_patch()
         with open(patch, encoding="utf-8") as fh:
             lines = fh.read().splitlines()
         starts = [i for i, line in enumerate(lines) if line.startswith("@@ ")]

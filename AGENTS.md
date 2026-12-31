@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b849b5709892ab25d974f05467aa4836a53f4206 -->
+<!-- state_commit: 9307a74b9b2d8ae11f58b676c906fd05603f9b24 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -329,6 +329,26 @@ by'` on Images. Two holes, both now closed:
 - the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
   ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
   fallback now asks `is_navigation` too.
+
+### The Notifications row opens the page that actually owns the switches
+
+`1fb26f86` adds the second settings entry. There is no notification settings page in this build - no activity
+in the manifest, no `PageType` member, and no preference the app's notification code reads - so an in-app
+switch would control nothing while looking like it did. The row opens the page that does control it:
+`android.settings.APP_NOTIFICATION_SETTINGS` for this package, so every switch behind it is the system's real
+one and the row cannot report a state that is not the system's. Same shape as the Storage row - a
+`Preference` with `setIntent`, added in `onCreatePreferences`, no listener, no new class - plus one new
+string, `port_notifications_title`, added with an explicit id in `public.xml` so the code's constant resolves
+to it (`check_resource_ids` is what fails if the rebuild moves it).
+
+The Storage row and this one are one patch (`smali_classes3_SettingHome_settings_rows.patch`) because
+`apply.sh` dry-runs every patch against the unpatched tree: two patches editing one file can never both pass
+that dry run. That is the same invariant `tools/tests/test_patch_set.py` now holds.
+
+**The rename broke three tests, and that is the lesson worth keeping.** `test_manage_storage_navigation` and
+`test_setting_home_storage_row` named the patch file, so renaming it made them fail on a missing path rather
+than on anything the patch does - a red Python check for a correct change. They find the patch that owns
+`SettingHome.smali` now, by content, so a rename cannot break them again.
 
 ### Both flags are the default now (`b849b570`)
 
