@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7b5769a341233c572149b6c180b207cf30d47025 -->
+<!-- state_commit: 72a4a660e0c420ad51eb3a30e53ebaab31950f43 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -99,6 +99,20 @@ Proven, with the run that proves it:
   which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
   put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
   stated position`. A run that shows the long press surviving is next.
+- **The copy operation works now, and so does everything before it.** Run `52945221676` (api 33,
+  headSha `f2e21979`): 16 routes ok, 5 missing, 0 crashes, and `download ok`, `select ok`, `rename ok`,
+  `copy ok` ("walk-probe-renamed.txt is in /sdcard/Documents"), `delete ok`. The guard around
+  `Notification.Builder.setShortCriticalText` is what unlocked it: the operation service had been dying
+  before any file was written. Rename, copy and delete are proven operations now, not assumptions.
+- **The copy operation never ran, and the reason was in logcat.** Run `52943276512` captured it:
+  `NoSuchMethodError: No virtual method setShortCriticalText(String)` at
+  `OperationService.onStartCommand`, then `Force finishing activity ... MainActivity`, then the service
+  restarting with `initOperation fail(1)` and no file written. `setShortCriticalText` is Samsung's
+  extension on `Notification.Builder`, not AOSP's, and it is the foreground notification of the file
+  operation. The one call site (`smali_classes2/b1/g.smali`) is now inside a try/catch for
+  `NoSuchMethodError` that continues past it, so a Samsung device keeps the call and the floor steps
+  over it. The tree assembles with the patch (three dex, `dexdump` ok). A run that copies the file is
+  next.
 - **The Copy picker no longer dies on launch at the floor.** Run `52931528591` reached
   `fileops/copy crash - the process died when Copy was tapped`, and the stack was
   `NoSuchMethodError: No virtual method overrideActivityTransition(III)V` in
@@ -115,7 +129,26 @@ Proven, with the run that proves it:
   `52933520907` proves the guard: the Copy picker launches, nothing crashes, and the step reaches the
   destination picker's confirm. What it then found was the launcher - the picker is its own activity and
   confirming it left the task there - so the copy step force-stops, relaunches and re-enters Download
-  before it counts the rows, instead of judging whatever happens to be in front.
+  before it counts the rows, instead of judging whatever happens to be in front. Run `52935012108` shows
+  the re-entry working and the copy itself not happening: Download came back with one row, so either the
+  confirm tap was not the picker's confirm or the copy landed somewhere else. The failed row now carries
+  the picker's own texts, captured while it was open, so the next run says which of the two it is. Run
+  `52936590330` answered: the picker says `Select folder ... Internal storage ... Download ... Copy here`.
+  It opens on the folder the file is already in, and copying a file into its own folder is a no-op the
+  app refuses. The step now walks the picker to Internal storage, into Documents, and copies there, then
+  re-enters Documents to count the copy before going back to Download to delete the original. Run
+  `52938389354` shows the picker navigation working - the second dump is inside Documents - and the file
+  still not arriving, with the original then deleted correctly. The step now waits eight seconds after
+  the confirm instead of three, navigates back up instead of force-stopping the process that may still
+  be writing, and records the screen the confirm left behind, so the next run says whether the copy was
+  refused, slow, or never submitted. Run `52940033897` shows that screen was the launcher, with the app
+  still alive, so the question is now whether the file exists at all rather than what the app draws: the
+  step reads `/sdcard/Documents` with `ls` and judges the copy on that, and a row says both what the
+  filesystem holds and what the app showed. Run `52941703297` settled it: `/sdcard/Documents` came back
+  empty and the screen was the launcher, so the copy does not happen at all - the confirm closes the
+  picker, the task leaves, and no file is written. What the process said while it tried is now captured
+  from logcat into `walk/fileops-copy-log.txt` (uploaded with the artifact) and its first exception goes
+  in the row, because no screen can answer why.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads
@@ -175,7 +208,12 @@ Not proven, and not to be described as proven:
   timed out booting the emulator, and `52919791758` (`arch=arm64-v8a`, `strip_native=false`, headSha
   `8a63c81c`) never saw the device at all - every poll answered `adb: device 'emulator-5554' not found`
   and the job ended `Timeout waiting for emulator to boot`. That is the runner failing to start an arm64
-  emulator, not a finding about this app, and no arm64 claim can be made from either run.
+  emulator, not a finding about this app, and no arm64 claim can be made from either run. The log says
+  why: the image `system-images;android-34;default;arm64-v8a` installed, the AVD was created and the
+  emulator was started, but an arm64 image on an x86_64 host has no hardware acceleration, so it boots
+  under emulation and 600 seconds is not enough. The workflow now gives an arm64 run a 2400-second boot
+  timeout and a 90-minute job, so a slow boot can be told apart from a broken one; the real fix is an
+  arm64 runner or a device, and that is a decision about where this runs, not about the app.
 - **There is no verified local judge route.** No emulator has ever been booted on this machine (no Android
   SDK, no KVM), so the local commands below are untested here and are marked as such.
 
