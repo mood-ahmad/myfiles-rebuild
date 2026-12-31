@@ -83,7 +83,14 @@ jobs:
       KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
       KEY_PASS: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
     steps:
+      # Full history here too: run 53035370714 still cloned one commit and refused on "state_commit ... not a
+      # commit in this repository", because d6a6c68d added fetch-depth to the apk job's checkout only. My first
+      # attempt at this commit (06bcbe32) asserted on a pattern that also matched the already-patched block and
+      # changed nothing, so the commit before this one says "the second checkout now asks for the full history"
+      # while it did not. This one does.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-java@v4
         with:
