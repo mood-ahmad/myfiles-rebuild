@@ -52,6 +52,16 @@ jobs:
           printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/keystore.jks"
           echo "KEYSTORE=$RUNNER_TEMP/keystore.jks" >> "$GITHUB_ENV"
 
+      # The API floor gate inside build.sh reads the platform's own api-versions.xml. Installing the
+      # newest platform makes that file present and current; the gate fails the build when it is missing
+      # rather than skipping itself, so this step is what keeps the gate a gate.
+      - name: Platform table for the API floor gate
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" > /dev/null
+          echo "API_XML=$ANDROID_HOME/platforms/android-34/data/api-versions.xml" >> "$GITHUB_ENV"
+          test -f "$ANDROID_HOME/platforms/android-34/data/api-versions.xml"
+
       - name: Build the APK
         if: env.KS_B64 != ''
         run: |

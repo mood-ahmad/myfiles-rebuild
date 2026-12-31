@@ -582,6 +582,36 @@ if ! "$PYTHON" "$ROOT/tools/check_resource_ids.py" --apk "$OUT" --tree "$TREE" \
 fi
 grep -E "^OK:" "$IDS_REPORT" || true
 
+# 6. the API floor. The artifact declares minSdk 33, so a call site above 33 is a call that throws
+#    NoSuchMethodError on a device the artifact claims to support - and the two that did exactly that
+#    (TypedValue.deriveDimension, WindowInsets.Type.systemOverlays) both crashed the app on launch at
+#    api_level=33. This gate fails on any above-floor call site that tools/api-floor-baseline.tsv does
+#    not record, so a new one cannot land, and there is no flag here that turns it off. The table it
+#    reads is the platform's own api-versions.xml: it is not vendored, because a stale copy would answer
+#    the question wrongly. Absence of the table fails the build rather than skipping the check.
+API_TABLE=${API_XML:-}
+if [ -z "$API_TABLE" ]; then
+  for d in ${ANDROID_SDK_ROOT:-} ${ANDROID_HOME:-} ${HOME:-}/Android/Sdk /opt/android-sdk /usr/local/lib/android/sdk; do
+    for v in 37 36 35 34 33; do
+      if [ -f "$d/platforms/android-$v/data/api-versions.xml" ]; then
+        API_TABLE="$d/platforms/android-$v/data/api-versions.xml"
+        break 2
+      fi
+    done
+  done
+fi
+API_REPORT=$WORK/verify-api-floor.txt
+if [ -z "$API_TABLE" ] || [ ! -f "$API_TABLE" ]; then
+  echo "no platform api-versions.xml, so the API floor gate could not run (set API_XML to <sdk>/platforms/android-34/data/api-versions.xml)" >> "$PROBLEMS"
+else
+  if ! "$PYTHON" "$ROOT/tools/check_api_level.py" --tree "$TREE" --xml "$API_TABLE" --floors 33 \
+         --fail-above 33 --baseline "$ROOT/tools/api-floor-baseline.tsv" > "$API_REPORT" 2>&1; then
+    grep -E "^(FAIL|  )" "$API_REPORT" | sed 's/^/   /' || true
+    echo "a call site needs an API above the declared floor 33 and is not in tools/api-floor-baseline.tsv" >> "$PROBLEMS"
+  fi
+  grep -E "^OK: nothing above floor" "$API_REPORT" || true
+fi
+
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.
 if [ -s "$PROBLEMS" ]; then
