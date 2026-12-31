@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: be3a09f97ce48a4062c6b2647843753001b83770 -->
+<!-- state_commit: c7cca9ff4cf90164fd7e06489e3a2d1052b67c4a -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -58,13 +58,17 @@ verdict yet, and one is unsettled.
 ### The last two runs, in full
 
 - 33: run **`52960832111`**, 34: run **`52960845802`**, both at `8cb88ad9`, both conclusion **failure**.
-- Walk at `f5954d6c`: **16 ok, 4 missing, 1 unreachable-parent, 0 crash.** The four missing are the four
-  settings entries (`settings/storage`, `notifications`, `general`, `help`), each "no node matching ... after
-  3 swipe(s) up" - a measured absence now that the swipes move, and the settings screenshot agrees: the
-  screen is Cloud accounts, File management, Advanced and nothing else. The one unreachable-parent is
-  `settings` itself: `restore()` demands a "Navigate up" from its parent `home/overflow`, and a popup on the
-  home screen has none. That check now exempts a popup parent and asks for the popup's own "Settings" item
-  instead.
+- Walk at `c7cca9ff` (runs `52973763017` at 33, `52973765586` at 34): **17 ok, 4 missing, 0
+  unreachable-parent, 0 crash.** The four missing are the four settings entries (`settings/storage`,
+  `notifications`, `general`, `help`), each "no node matching ... after 3 swipe(s) up" - a measured absence
+  now that the swipes move, and the settings screenshot agrees: the screen is Cloud accounts, File
+  management, Advanced and nothing else. `settings` itself is `ok` again after `restore()` stopped
+  demanding a "Navigate up" from `home/overflow`, which is a popup on the home screen and has none.
+- **The move row had never been a move.** Three runs recorded the same thing: the copy step had already put
+  a file of that name in the destination, so the app asked "Skip | Replace | Rename" and the harness
+  recorded the question as a failure. Answering it is build-dependent, so the move now uses a file of its
+  own (`ops-move.txt`) and never meets the copy: a move is judged by where a file ends up, not by which
+  file it is.
 - File operations: **the harness now drives all seven and six are proven on the device.** Runs
   `52971380792` (33) and `52971384015` (34) at `f5954d6c`, the commit that removed the scroll-feedback
   crash: `create-folder worked`, `rename worked`, `copy worked`, `open-text worked` (the viewer shows the
