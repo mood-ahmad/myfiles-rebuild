@@ -50,7 +50,7 @@
 +
 +    if-eqz v1, :cond_port_storage
 +
-+    invoke-virtual {v1, v0}, Landroidx/preference/PreferenceGroup;->addPreference(Landroidx/preference/Preference;)Z
++    invoke-virtual {v1, v0}, Landroidx/preference/PreferenceGroup;->f(Landroidx/preference/Preference;)V
 +
 +    :cond_port_storage
 +

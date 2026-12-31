@@ -84,6 +84,9 @@ are authoritative.
 
 **Update-channel CI follow-up:** the first run of the new production check exposed two harness defects, not an app defect: the Releases API check hit GitHub's unauthenticated rate limit, and the CI-only stub patch still expected the retired `update-channel` URL after the production URL moved to `main`. The workflow now authenticates its read-only API request with `github.token`, and the fixture patch targets the current main URL. The rerun is required before marking the workflow green.
 
+
+**Settings crash found and fixed in source patch:** the API-34 device walk (run `53023539252`, artifact `aosp-smoke-api34`) opened the app but crashed when Settings was tapped. The crash was `NoSuchMethodError` for `PreferenceGroup.addPreference(Preference): boolean`. The shipped AndroidX class in `tree/smali_classes2/androidx/preference/PreferenceGroup.smali` exposes the obfuscated method `f(Preference): void`, and the added Storage-row patch called the nonexistent source-level name. The patch now calls the actual method and a regression test checks both the target declaration and call. Re-run the API-33/34 device walk before treating Settings as fixed.
+
 **Update-channel correction (2026-12-31):** the app's manifest URL now targets the writable `main`
 branch, and the device workflow triggers on `main` rather than the owner's scratch branch `port/aosp`.
 The current Releases API shows only prereleases; therefore `update/version.json` is deliberately disabled
