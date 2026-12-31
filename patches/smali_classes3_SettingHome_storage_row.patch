@@ -16,8 +16,9 @@
 +    # The Storage row. The port needs a way into the storage page from Settings, and this build has none:
 +    # the base APK's settings screen has no Storage preference at all. The row reuses what is already
 +    # there rather than adding a string - myfiles_storage, the name the app already uses for this page -
-+    # and opens the same Manage storage activity the home screen's Utilities tile opens, which is this
-+    # app's own page, not Samsung's. Preference.setIntent is enough: no listener, no new class.
++    # and sends the app's internal MYFILES_MANAGE_STORAGE action to the existing MainActivity. Its onNewIntent
++    # handler routes to the same page used by the home tile; SINGLE_TOP is required to deliver it in place.
++    # Preference.setIntent is enough: no listener, no new class.
 +    #
 +    # The add call is PreferenceGroup.f(Preference): this APK's androidx.preference is R8-renamed, so
 +    # addPreference has no such name in it. Calling the readable name is what crashed the settings screen

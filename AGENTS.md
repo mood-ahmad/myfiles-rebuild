@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5da51610cc07e2690aa723766220b7b94b4e087d -->
+<!-- state_commit: 3b21ce17b9bcabd07b7235aca776fa6a059fa00f -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -101,7 +101,7 @@ are authoritative.
 **API-35 Loudness references guarded:** Android adds `LoudnessCodecController` in API 35. The port's audio controller lifecycle (`di/s0.p(I)`) and codec-configuration callback (`lj/f.a(...)`) both named that class directly without a floor guard. The ordered patch now branches around those references below API 35, and `check_vendor_classes.py` structurally requires the correct `SDK_INT >= 35` branch in both methods; regression tests reject an inverted branch and an API-34 threshold. This protects the optional loudness feature without raising the app floor or hiding the reference in the unknown-class baseline.
 
 
-**Update-channel CI follow-up:** the first run of the new production check exposed two harness defects, not an app defect: the Releases API check hit GitHub's unauthenticated rate limit, and the CI-only stub patch still expected the retired `update-channel` URL after the production URL moved to `main`. The workflow now authenticates its read-only API request with `github.token`, and the fixture patch targets the current main URL. The rerun is required before marking the workflow green.
+**Update-channel CI follow-up:** the first run of the new production check exposed two harness defects, not an app defect: the Releases API check hit GitHub's unauthenticated rate limit, and the CI-only stub patch still expected the retired `update-channel` URL after the production URL moved to `main`. The workflow now authenticates its read-only API request with `github.token`, and the fixture patch targets the current main URL. Rerun `53027833951` passed on API 33 and 34: the reachable fixture produced one update notification, the unreachable fixture produced none, and both passes had empty crash reports. The production HTTPS manifest and pinned-release digest check also passed.
 
 
 
@@ -110,6 +110,9 @@ are authoritative.
 
 
 **Patch-format correction:** CI caught a stale unified-diff hunk count after the Storage intent was changed to target MainActivity. The hunk now declares the actual 60 added lines, and the navigation regression test also validates every hunk's declared old/new line counts.
+
+
+**Latest route evidence:** the Settings crash no longer appears in the API-33/34 smoke artifacts. The remaining Storage route was a wrong-screen result, not a crash: the screenshot was HomePage. The route now uses MainActivity's recognized internal action and asserts `Large files`. The corresponding emulator run is still pending; do not claim the route is fixed until the screenshot/report confirms it.
 
 **Storage route correction after the first Settings smoke:** run `53024892622` confirmed the Settings crash was gone, but `settings/storage` was a false positive: its screenshot was the home screen, not Manage Storage. The first row intent launched a fresh `ManageStorageActivity`, while the app's launch manager routes `MYFILES_MANAGE_STORAGE` through `MainActivity.onNewIntent`. The row now targets the existing MainActivity with that exact action and `FLAG_ACTIVITY_SINGLE_TOP`, so the internal action handler routes to the storage page. The route expectation requires the unique `Large files` text, so a fallback to home cannot count as success.
 
