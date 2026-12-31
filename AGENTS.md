@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 364b8de45f273ec9b0db75f19f8bebf122d5bf4f -->
+<!-- state_commit: f5954d6cf724ff34617f1ce1caa601a95efdd929 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -137,11 +137,17 @@ instead of calling `iget-object` on it. `RecyclerView`'s six call sites are unto
 null-check the provider, which is why returning null from `getScrollFeedbackProvider` is not an option.
 One patch, `patches/smali_classes2_p1_scroll_feedback_floor.patch`, dry-run at zero offset against `tree/`.
 
-**The floor gate could not have caught this, and that is a hole worth naming.** `check_api_level.py` looks
+**The floor gate could not have caught this, so it now can.** `check_api_level.py` looks
 a class up in `api-versions.xml` and counts it as `unknown` and skips it when the class is not there - so a
 class that exists on Samsung's framework and nowhere on AOSP is invisible to the gate, and the app dies on
 it. `unknown` is not "fine": it is "this tool has no opinion", and for a class named in an instruction that
 resolves it, no opinion is the same as unguarded.
+
+So `check_api_level.py` now has a second baseline, `tools/api-unknown-baseline.tsv`: every class named in
+an instruction that resolves it (invoke, `new-instance`, `check-cast`, `const-class`, `instance-of`, a
+catch clause) which neither the tree defines nor the API table knows. Today that is 54 classes over 88
+sites, `ScrollFeedbackProvider` among them, and it only shrinks. The gate is proved to fail: delete its
+line and the tool names `android/view/ScrollFeedbackProvider in smali_classes2/p1/t.smali` and exits 1.
 
 ### Two crashes fixed today, and what re-applying needs
 

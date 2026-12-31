@@ -72,6 +72,19 @@ def load_api(xml_path):
 
 IMPL = re.compile(r"^\.(?:implements|super)\s+L([A-Za-z0-9_$/]+);")
 
+CLASS_DEF = re.compile(r"^\.class\s+.*?L([A-Za-z0-9_$/]+);")
+
+# Instructions that resolve the class they name, so a class that is missing on the device throws before
+# any branch of ours can run: invoke-*, new-instance, check-cast, const-class, instance-of and a catch
+# clause. This is the family check_vendor_classes.py counts for Samsung packages; here it is for classes
+# the API table does not know at all, whatever package they sit in.
+RESOLVING = re.compile(
+    r"\b(?:invoke-(?:virtual|static|direct|interface|super)(?:/range)?\s+\{[^}]*\},\s*"
+    r"|new-instance\s+[vp]\d+,\s*|check-cast\s+[vp]\d+,\s*|const-class\s+[vp]\d+,\s*"
+    r"|instance-of\s+[vp]\d+,\s*[vp]\d+,\s*)L([A-Za-z0-9_$/]+);")
+
+CATCH_TYPE = re.compile(r"^\s*\.catch\s+L([A-Za-z0-9_$/]+);")
+
 
 FIELD = re.compile(
     r"\b(?:sget|sput|iget|iput)(?:-object|-wide|-boolean|-byte|-char|-short)?\s+[vp]\d+(?:,\s*[vp]\d+)?,\s*"
@@ -140,6 +153,38 @@ def scan(tree, only):
                         yield cls, name + sig, path, n
 
 
+def classes_defined_in(tree):
+    """Every class this tree defines. A class defined here is app code, not a platform reference."""
+    defined = set()
+    for dirpath, _dirs, files in os.walk(tree):
+        for f in files:
+            if not f.endswith(".smali"):
+                continue
+            with open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore") as fh:
+                for line in fh:
+                    if line.startswith(".class"):
+                        m = CLASS_DEF.match(line)
+                        if m:
+                            defined.add(m.group(1))
+    return defined
+
+
+def scan_resolving(tree, only):
+    """Yield (class, file, line) for every class named in an instruction that resolves it."""
+    roots = [os.path.join(tree, p) for p in only] if only else [tree]
+    for root in roots:
+        for dirpath, _dirs, files in os.walk(root):
+            for f in files:
+                if not f.endswith(".smali"):
+                    continue
+                path = os.path.join(dirpath, f)
+                with open(path, encoding="utf-8", errors="ignore") as fh:
+                    for n, line in enumerate(fh, 1):
+                        m = RESOLVING.search(line) or CATCH_TYPE.match(line)
+                        if m:
+                            yield m.group(1), path, n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
@@ -156,6 +201,12 @@ def main():
                          "There is no flag that turns the gate off")
     ap.add_argument("--emit-baseline", default=None,
                     help="write the above-floor sites to this file in --baseline format, then judge")
+    ap.add_argument("--unknown-baseline", default=None,
+                    help="file of 'class<TAB>file' lines recording the classes named in a resolving "
+                         "instruction that neither this tree defines nor the API table knows; a new one "
+                         "fails. Without it they are counted and printed, never judged")
+    ap.add_argument("--emit-unknown-baseline", default=None,
+                    help="write the unknown-class sites to this file in --unknown-baseline format")
     ap.add_argument("--top", type=int, default=8)
     args = ap.parse_args()
 
@@ -246,6 +297,66 @@ def main():
         print("floor %-3d    %d call site(s) above it, %d distinct API(s)" % (floor, n, len(above[floor])))
         for (cls, meth), c in above[floor].most_common(args.top):
             print("             %4dx %s->%s   e.g. %s" % (c, cls, meth, example[(floor, cls, meth)]))
+    # A class named in an instruction that resolves it, which the API table does not know and this tree
+    # does not define: a Samsung addition parked in an android.* package, or a platform class the table
+    # omits. The floor gate counts these as `unknown` and skips them, so it cannot see them at all - and
+    # an instruction that names one throws before any guard of ours runs. Run 52966949642 died on exactly
+    # that: android/view/ScrollFeedbackProvider, absent from api-versions.xml and from AOSP, thrown from
+    # RecyclerView.getScrollFeedbackProvider on the first scroll of any list.
+    if args.unknown_baseline or args.emit_unknown_baseline:
+        defined = classes_defined_in(args.tree)
+        unknown_sites = set()
+        for cls, path, _line in scan_resolving(args.tree, only):
+            if cls.startswith(("com/sec/android/app/myfiles", "com/samsung", "com/sec/")):
+                continue
+            if cls in defined or cls in classes:
+                continue
+            unknown_sites.add((cls, os.path.relpath(path, args.tree)))
+        unknown_sites = sorted(unknown_sites)
+        print("unknown      %d class(es) named in a resolving instruction that the API table and this tree "
+              "do not know" % len({c for c, _f in unknown_sites}))
+        if args.emit_unknown_baseline:
+            with open(args.emit_unknown_baseline, "w", encoding="utf-8") as fh:
+                fh.write("# ratchet: %d\n" % len(unknown_sites))
+                fh.write("# Classes named in an instruction that resolves them, which neither this tree\n"
+                         "# defines nor the API table knows. They are absent on AOSP, not merely newer, so\n"
+                         "# the floor gate cannot see them. A new one fails the build; this list only\n"
+                         "# shrinks as each is reached through a wrapper that tolerates its absence.\n")
+                for cls, rel in unknown_sites:
+                    fh.write("%s\t%s\n" % (cls, rel))
+            print("wrote        %d unknown-class site(s) to %s" % (len(unknown_sites),
+                                                                   args.emit_unknown_baseline))
+        if args.unknown_baseline:
+            if not os.path.isfile(args.unknown_baseline):
+                print("FAIL: no unknown-class baseline at %s - a missing baseline would allow everything"
+                      % args.unknown_baseline, file=sys.stderr)
+                return 2
+            allowed_u = set()
+            ratchet_u = None
+            for line in open(args.unknown_baseline, encoding="utf-8"):
+                line = line.strip()
+                if line.startswith("# ratchet:"):
+                    ratchet_u = int(line.split(":", 1)[1].strip())
+                    continue
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split("\t")
+                if len(parts) == 2:
+                    allowed_u.add((parts[0], parts[1]))
+            if ratchet_u is not None and len(allowed_u) > ratchet_u:
+                print("FAIL: %s records %d site(s) but its ratchet line says %d - the baseline only shrinks"
+                      % (args.unknown_baseline, len(allowed_u), ratchet_u))
+                return 1
+            new_u = [x for x in unknown_sites if x not in allowed_u]
+            if new_u:
+                print("FAIL: %d class(es) named in a resolving instruction that neither this tree defines "
+                      "nor the API table knows, and %s does not record" % (len(new_u), args.unknown_baseline))
+                for cls, rel in new_u[:args.top]:
+                    print("             %s in %s" % (cls, rel))
+                return 1
+            print("OK: no unknown class outside the recorded baseline (%d site(s) recorded)"
+                  % len(allowed_u))
+
     if args.fail_above is not None:
         f = args.fail_above
         here = sorted(sites[f])

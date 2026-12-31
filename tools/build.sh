@@ -604,10 +604,14 @@ API_REPORT=$WORK/verify-api-floor.txt
 if [ -z "$API_TABLE" ] || [ ! -f "$API_TABLE" ]; then
   echo "no platform api-versions.xml, so the API floor gate could not run (set API_XML to <sdk>/platforms/android-34/data/api-versions.xml)" >> "$PROBLEMS"
 else
+  # The second baseline is the family the floor baseline cannot see: a class the API table does not know
+  # and this tree does not define, named in an instruction that resolves it. Run 52966949642 died on one
+  # of those (android/view/ScrollFeedbackProvider) after every gate in this file had passed.
   if ! "$PYTHON" "$ROOT/tools/check_api_level.py" --tree "$TREE" --xml "$API_TABLE" --floors 33 \
-         --fail-above 33 --baseline "$ROOT/tools/api-floor-baseline.tsv" > "$API_REPORT" 2>&1; then
+         --fail-above 33 --baseline "$ROOT/tools/api-floor-baseline.tsv" \
+         --unknown-baseline "$ROOT/tools/api-unknown-baseline.tsv" > "$API_REPORT" 2>&1; then
     grep -E "^(FAIL|  )" "$API_REPORT" | sed 's/^/   /' || true
-    echo "a call site needs an API above the declared floor 33 and is not in tools/api-floor-baseline.tsv" >> "$PROBLEMS"
+    echo "a call site needs an API above the declared floor 33 and is not in tools/api-floor-baseline.tsv, or names a class neither this tree defines nor the API table knows and is not in tools/api-unknown-baseline.tsv" >> "$PROBLEMS"
   fi
   grep -E "^OK: nothing above floor" "$API_REPORT" || true
   # And the guard around each of those sites has to be the right way round. Twice in one night a guard
