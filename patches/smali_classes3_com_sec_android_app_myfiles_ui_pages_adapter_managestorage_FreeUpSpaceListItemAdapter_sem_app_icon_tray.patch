@@ -1,0 +1,14 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/managestorage/FreeUpSpaceListItemAdapter.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/managestorage/FreeUpSpaceListItemAdapter.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/managestorage/FreeUpSpaceListItemAdapter.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/managestorage/FreeUpSpaceListItemAdapter.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/managestorage/FreeUpSpaceListItemAdapter.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/managestorage/FreeUpSpaceListItemAdapter.smali
+@@ -243,7 +243,7 @@
+ 
+     const/4 v4, 0x1
+ 
+-    invoke-virtual {v0, v1, v4}, Landroid/content/pm/PackageManager;->semGetApplicationIconForIconTray(Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;
++    invoke-static {v0, v1, v4}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetApplicationIconForIconTray(Landroid/content/pm/PackageManager;Landroid/content/pm/ApplicationInfo;I)Landroid/graphics/drawable/Drawable;
+ 
+     move-result-object v5
+ 
