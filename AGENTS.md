@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b842fe9d8dd0879b01df616f17867889f04047ee -->
+<!-- state_commit: 81054a775735c7218c3b3e5caeec4f87cc6c8b08 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -284,6 +284,19 @@ the one the owner used for `SectionIndexerHandler`: **the earlier entry in ORDER
 The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decode before believing the
 tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
 without anyone editing ORDER.
+
+### `@first`, fourth pass: a row's label is not a clickable node
+
+Run `53034502955` (33) at `81054a77` showed the rule's model was wrong, not just its exclusion list. Downloads
+reported "nothing to tap - no scrollable container carried a clickable labelled node" while both files were
+plainly on the screen: in this app the clickable node is the row's parent layout, which carries no label, and
+the label sits on a TextView inside it that reports `clickable=false`. Images took `class=ImageView
+desc='Descending'`, the sort-direction toggle.
+
+So `first` no longer requires `clickable`. It takes the topmost labelled node inside the list that is not
+chrome, preferring one that looks like a file name (his rule), and taps its centre - which is what a person
+does. `ImageView` joins the chrome classes, and "ascending"/"descending" join the chrome labels. The two dumps
+in tools/tests/test_uiauto_first.py now carry non-clickable rows and the Descending toggle, and both pass.
 
 ### `@first`, third pass: the Spinners and the fallback
 

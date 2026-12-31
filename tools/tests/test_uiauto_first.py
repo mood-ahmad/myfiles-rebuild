@@ -19,8 +19,8 @@ DOWNLOADS = """<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
       <node index="2" text="" content-desc="File view" clickable="true" class="android.widget.ImageButton" package="com.mhmdahmd.myfiles" bounds="[270,96][310,126]" />
       <node index="5" text="File view" content-desc="" clickable="true" class="android.widget.TextView" package="com.mhmdahmd.myfiles" bounds="[18,140][110,170]" />
       <node index="6" text="" content-desc="File view" clickable="true" class="android.widget.Spinner" package="com.mhmdahmd.myfiles" bounds="[10,136][112,184]" />
-      <node index="3" text="walk-probe.txt" content-desc="walk-probe.txt, Shell, 11 B" clickable="true" class="android.widget.TextView" package="com.mhmdahmd.myfiles" bounds="[10,150][300,200]" />
-      <node index="4" text="walk-probe.png" content-desc="walk-probe.png, Shell, 70 B" clickable="true" class="android.widget.TextView" package="com.mhmdahmd.myfiles" bounds="[10,210][300,260]" />
+      <node index="3" text="walk-probe.txt" content-desc="walk-probe.txt, Shell, 11 B" clickable="false" class="android.widget.TextView" package="com.mhmdahmd.myfiles" bounds="[10,150][300,200]" />
+      <node index="4" text="walk-probe.png" content-desc="walk-probe.png, Shell, 70 B" clickable="false" class="android.widget.TextView" package="com.mhmdahmd.myfiles" bounds="[10,210][300,260]" />
     </node>
   </node>
 </hierarchy>
@@ -35,7 +35,8 @@ IMAGES = """<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
       <node index="0" text="" content-desc="Go to My Files home" clickable="true" class="android.widget.ImageButton" package="com.mhmdahmd.myfiles" bounds="[18,94][55,131]" />
       <node index="2" text="File view" content-desc="" clickable="true" class="android.widget.TextView" package="com.mhmdahmd.myfiles" bounds="[18,140][110,170]" />
       <node index="3" text="" content-desc="Date, Sort by" clickable="true" class="android.widget.Spinner" package="com.mhmdahmd.myfiles" bounds="[192,138][271,176]" />
-      <node index="1" text="walk-probe.png" content-desc="walk-probe.png, 70 B" clickable="true" class="android.widget.TextView" package="com.mhmdahmd.myfiles" bounds="[10,160][300,230]" />
+      <node index="1" text="walk-probe.png" content-desc="walk-probe.png, 70 B" clickable="false" class="android.widget.TextView" package="com.mhmdahmd.myfiles" bounds="[10,160][300,230]" />
+      <node index="4" text="" content-desc="Descending" clickable="true" class="android.widget.ImageView" package="com.mhmdahmd.myfiles" bounds="[272,141][320,173]" />
     </node>
   </node>
 </hierarchy>

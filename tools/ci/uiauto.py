@@ -41,7 +41,7 @@ def short_class(name):
 
 NAV_DESCS = {"navigate up", "back", "close", "more options", "menu", "search",
              "go to my files home", "file view", "folder view", "date, sort by", "sort by",
-             "name, sort by", "size, sort by", "type, sort by"}
+             "name, sort by", "size, sort by", "type, sort by", "ascending", "descending"}
 
 
 def is_navigation(node):
@@ -72,7 +72,7 @@ def is_navigation(node):
     # A Spinner is the view-mode or sort control: run 53033137062's first-log names both of them -
     # class=Spinner desc='File view' on Downloads and class=Spinner desc='Date, Sort by' on Images. Tapping
     # either opens a menu, which is a changed screen and the wrong one.
-    if short_class(node.get("class") or "") in {"ImageButton", "Button", "Spinner"}:
+    if short_class(node.get("class") or "") in {"ImageButton", "Button", "Spinner", "ImageView"}:
         return True
     centre = bounds_centre(node)
     return bool(centre) and centre[1] < 100
@@ -205,8 +205,14 @@ def main(argv):
         best = None
         why = "no scrollable container carried a clickable labelled node"
         for container in sorted(scrollables(root), key=lambda c: -area(c)):
+            # `clickable` is NOT required. On this app's file list the clickable node is the row's
+            # parent layout, which carries no label, and the label sits on a TextView inside it that
+            # reports clickable=false. Run 53034502955 is the evidence: with clickable required, after
+            # the chrome was excluded, the Downloads list held no candidate at all ("nothing to tap")
+            # while the rows were plainly on the screen. A tap at the label's centre still lands on the
+            # row, which is what a person does.
             inside = [n for n in nodes(root)
-                      if n.get("clickable") == "true" and label(n)
+                      if label(n)
                       and n.get("package") not in IGNORE_PACKAGES
                       and contains(container, n)
                       and not is_navigation(n)]
@@ -233,7 +239,7 @@ def main(argv):
             for node in nodes(root):
                 if node.get("package") in IGNORE_PACKAGES:
                     continue
-                if node.get("clickable") != "true" or not label(node):
+                if not label(node):
                     continue
                 if is_navigation(node):
                     continue
