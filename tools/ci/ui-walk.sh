@@ -96,6 +96,29 @@ texts() { $PY tools/ci/uiauto.py texts "$OUT/ui.xml" 2>/dev/null | head -20 | pa
 
 is_blank() { $PY tools/ci/uiauto.py blank "$OUT/ui.xml" 2>/dev/null; }
 
+# expect_of <route>: the text this route promises will be on the screen after its tap.
+expect_of() { printf '%s' "${EXPECT[$1]:-}"; }
+
+# judge_expect <route>: 0 when the promise is kept, or when no promise has been recorded yet - in which
+# case this screen's own texts are written to walk/expect-candidates.tsv for the review pass that freezes
+# them into the table. A route recorded ok because the screen changed and the process lived says nothing
+# about WHICH screen it is: that is how settings/storage read ok with the home screen in its screenshot.
+# `empty:<text>` is the promise for a route whose point is an empty section: the section must carry its
+# own empty-state text, not merely have no rows.
+judge_expect() {
+  local route=$1 want
+  want=$(expect_of "$route")
+  case "$want" in
+    '')
+      printf '%s\t%s\n' "$route" "$(texts)" >> "$OUT/expect-candidates.tsv"
+      return 0 ;;
+    empty:*)
+      find_plain "${want#empty:}" >/dev/null && return 0
+      return 1 ;;
+  esac
+  find_plain "$want" >/dev/null
+}
+
 SCROLLS=${WALK_SCROLLS:-3}      # swipes to try before calling a node absent
 
 # The swipe has to be inside the screen, and the screen is not always 1080x1920: the emulator this
@@ -251,16 +274,18 @@ if ! dump; then
 fi
 SIG[home]=$(sig)
 
-declare -A PARENT SELECTOR
-while IFS=$'\t' read -r r p sel <&3; do
+declare -A PARENT SELECTOR EXPECT
+while IFS=$'\t' read -r r p sel exp <&3; do
   case "$r" in ''|'#'*) continue;; esac
   PARENT[${r%%$'\r'}]=${p%%$'\r'}
   SELECTOR[${r%%$'\r'}]=${sel%%$'\r'}
+  EXPECT[${r%%$'\r'}]=${exp%%$'\r'}
 done 3< "$ROUTES"
+: > "$OUT/expect-candidates.tsv"
 
-while IFS=$'\t' read -r route parent selector <&3; do
+while IFS=$'\t' read -r route parent selector expect <&3; do
   case "$route" in ''|'#'*) continue;; esac
-  parent=${parent%%$'\r'}; selector=${selector%%$'\r'}
+  parent=${parent%%$'\r'}; selector=${selector%%$'\r'}; expect=${expect%%$'\r'}
 
   if [ "$parent" != "-" ]; then
     if ! restore "$parent"; then
@@ -280,11 +305,22 @@ while IFS=$'\t' read -r route parent selector <&3; do
   # screen's report ends at the last switch it shows and cannot say whether "About My Files" is below
   # it or absent from the build. Two swipes up the content column, then the usual dump.
   if [ "$selector" = "@scroll" ]; then
+    local_before=$(sig)
     swipe_up
     sleep 1
     swipe_up
     sleep 1
     dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice after scrolling"; continue; }
+    # What this route promises is not a new screen but movement: the point is what is below the fold, so
+    # two swipes that leave the screen identical prove nothing and must not read as ok. A scroll route is
+    # how the settings screen's own contents were once declared absent after two swipes that never
+    # happened, so the movement is checked rather than assumed.
+    if [ "$(sig)" = "$local_before" ]; then
+      shot "$route"
+      record "$route" "stuck" "$(is_blank && echo blank || echo content)" \
+        "the list did not move: two swipes left the screen unchanged, so nothing below the fold was reached"
+      continue
+    fi
     shot "$route"
     record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
     continue
@@ -316,7 +352,15 @@ while IFS=$'\t' read -r route parent selector <&3; do
 
   if [ -z "$coords" ]; then
     if [ "$selector" = "@first" ]; then
-      # Nothing to open is a fact about the screen, not a broken selector: the category has no items.
+      # Nothing to open is a fact about the screen only when the screen says so. With `empty:<text>` in
+      # the expect column the section has to carry its own empty-state text; without one this is the
+      # recording pass, and the screen's texts go to the candidates file to be reviewed and frozen.
+      if ! judge_expect "$route"; then
+        shot "$route"
+        record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+          "no row to open, and the screen carries no '$(expect_of "$route")' to justify calling it empty: $(texts)"
+        continue
+      fi
       shot "$route"
       record "$route" "empty" "$(is_blank && echo blank || echo content)" "no list row to open: $(texts)"
       continue
@@ -356,6 +400,13 @@ while IFS=$'\t' read -r route parent selector <&3; do
     launch >/dev/null 2>&1 || true
     continue
   fi
+  if ! judge_expect "$route"; then
+    shot "$route"
+    record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+      "expected '$(expect_of "$route")' on the screen after tapping '$selector'; screen: $(texts)"
+    SIG[$route]=$(sig)
+    continue
+  fi
   SIG[$route]=$(sig)
   shot "$route"
   record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
@@ -370,6 +421,10 @@ echo "== crashes: $(grep -c 'FATAL EXCEPTION' "$OUT/crashes.txt" 2>/dev/null || 
 # The walk fails only when the app died: a missing route or a slow screen is a finding for the report,
 # not a reason to lose the nine screens behind it.
 if grep -q 'FATAL EXCEPTION' "$OUT/crashes.txt" 2>/dev/null; then
+  exit 1
+fi
+if grep -qE $'\t(wrong-screen|stuck)\t' "$OUT/report.txt" 2>/dev/null; then
+  echo "walk failed: a route could not prove the screen it names, or a scroll route never moved" >&2
   exit 1
 fi
 if grep -qE $'\t(wrong-app|dump-failed)\t' "$OUT/report.txt" 2>/dev/null; then

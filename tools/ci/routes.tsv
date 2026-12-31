@@ -1,7 +1,7 @@
 # The walk: one route per line, and the table is data so a new screen is a line, not a script change.
 #
-#   route                 parent                selector
-#   <route>               <parent route|->     <text to tap | @first>
+#   route                 parent                selector              expect
+#   <route>               <parent route|->     <text to tap | @first>  <text that must be on the screen after the tap>
 #
 # Routes are walked in file order. Before each one the walk goes back to its parent by comparing screen
 # signatures, so a route never depends on what the previous route left on screen. A route id is also its
@@ -9,6 +9,20 @@
 #
 # @first means "the first real list row on this screen" - a folder in a category, a file in a folder.
 # A screen with no rows reports `empty`, not `missing`: the category is empty, the selector is fine.
+#
+# The fourth column is the route's promise: the text that proves the screen after the tap is the screen
+# this route names. A route is `ok` only when that text is on it; when it is not, the row is `wrong-screen`
+# and the walk fails, because "the screen changed and the process lived" is not evidence of which screen
+# it is - that is how settings/storage once read ok with the home screen in its screenshot.
+#   - an empty fourth column means RECORD, not judge: the screen's own texts are written to
+#     walk/expect-candidates.tsv so they can be reviewed once and frozen into this file. Nothing is
+#     judged until a text is here, and a text invented from prose would lock the error in rather than
+#     catch it, so the first pass records and the second enforces.
+#   - `empty:<text>` is the promise for a route that exists to show an empty section: the section must
+#     carry its own empty-state text, not merely have no rows.
+#   - `@scroll` promises movement instead of a new screen: its row is `stuck` when two swipes leave the
+#     screen identical, because that is the state in which a list's contents were once called absent.
+#   - `@first` promises the section's empty-state text when it finds nothing to open.
 # home/apk was removed: it asked for a tile reading "APK" and the tile says "Install files", which
 # home/install already covers. One route, one screen, and a selector that matches the shipped text.
 
