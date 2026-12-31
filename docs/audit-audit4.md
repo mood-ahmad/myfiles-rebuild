@@ -551,7 +551,7 @@ Re-measured on `54a7a3bd` after the four ported commits, on the tree described a
 | Samsung members on AOSP types | 13 site(s), 12 member(s) | same tool, `VENDOR_MEMBER_MAX` 13 |
 | manifest | 142 uses-permission in the base, 143 with `--add-permission android.permission.PACKAGE_USAGE_STATS`; size field 109,772 = the file length | the build's own `patch_manifest.py` invocation on `base/myfiles-15.6.03.3.apk` |
 | manifest verification | 189 permission/provider attributes checked, green | `tools/verify_manifest.py --exported-allowlist tools/exported-allowlist.txt` |
-| assembler | 58,935,418 bytes | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` on the tree with all 85 patches |
+| assembler | 58,936,001 bytes | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` on the tree with all 85 patches |
 | tests | 58 python tests and 1 shell test, all green | `python -m unittest discover -s tools/tests -p "test_*.py"`, then `bash tools/tests/test_*.sh` |
 | compat lookups | 54 in 7 compat classes, 54 documented | `tools/guards/check_hidden_api.py` against `docs/hidden-api-inventory.md` |
 | manifest fixtures | 11 of 11 | `tools/tests/test_verify_manifest.py` |
@@ -612,3 +612,21 @@ still reports 15 on this base with `verify_manifest` green.
 published runs at `b842fe9d` (`run-53033139341-api34`, `run-53033137062-api33`, `run-53033127372-api33`)
 each report `settings/storage ok` with the other three still `missing`. One of the four screens has moved,
 with the walk evidence the condition asks for; the other three have not.
+
+## The ninth rebase: `1fb26f86`, and three tests his rename broke
+
+The delta is settings work: a Notifications row, the repack flags, and a patch renamed from
+`smali_classes3_SettingHome_storage_row.patch` to `smali_classes3_SettingHome_settings_rows.patch`.
+The rename left three of his own tests pointing at the old name, and they fail on his tree, not only on
+this branch: at `1fb26f86` with no port applied, `python -m unittest discover -s tools/tests -p "test_*.py"`
+runs 48 and reports 3 errors, all `FileNotFoundError: .../smali_classes3_SettingHome_storage_row.patch`
+in `test_manage_storage_navigation.py` (twice) and `test_setting_home_storage_row.py`. The three
+references are updated here, and 58 tests pass.
+
+`settings/notifications` is still `missing` in `tools/ci/routes.expected.tsv`, so one of the four screens
+has moved and three have not; F-022's trigger has not fired.
+
+Re-measured at this base, on the tree with all 88 patches: 55 unknown classes / 84 pairs / 455
+instructions, 47 vendor operands / 13 classes, 13 Samsung members, 54 of 54 compat lookups, 2,042 = 2,042
+resource files, 15 permissions dropped with `verify_manifest` green, and the tree assembles at 58,936,001
+bytes.
