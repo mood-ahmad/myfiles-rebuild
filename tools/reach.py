@@ -1,39 +1,97 @@
-import os, re, sys, collections
+#!/usr/bin/env python3
+"""Which methods does a screen actually reach?
 
-cls_of={}; methods=collections.defaultdict(set); edges=collections.defaultdict(set); lines_of={}
-ap=argparse.ArgumentParser(); ap.add_argument('--tree', default='build/tree'); ap.add_argument('--entry', default='com/sec/android/app/myfiles/ui/MainActivity:onCreate'); a=ap.parse_args(); T=a.tree
-meth_re=re.compile(r'^\.method .*?([\w$<>]+)\(([^)]*)\)(\S+)$')
-inv_re=re.compile(r'L([\w/$]+);->([\w$<>]+)(\([^)]*\)\S+?)')
-for root,_d,fs in os.walk(T):
-    for f in fs:
-        if not f.endswith('.smali'): continue
-        p=os.path.join(root,f); rel=os.path.relpath(p,T)
-        c=None; m=None
-        for i,line in enumerate(open(p,errors='replace'),1):
-            if line.startswith('.class'):
-                mm=re.search(r'L([\w/$]+);',line)
-                if mm: c=mm.group(1); cls_of[rel]=c
-            elif line.startswith('.method'):
-                mm=meth_re.match(line.strip())
-                m=(mm.group(1)+'('+mm.group(2)+')'+mm.group(3)) if mm else None
-                if c and m: methods[c].add(m); lines_of[(c,m)]=rel
-            elif line.startswith('.end method'):
-                m=None
-            elif m and 'invoke-' in line:
-                for tc,tm,tp in inv_re.findall(line):
-                    edges[(c,m)].add((tc,tm+tp))
-cls, meth = a.entry.split(':'); start=(cls, meth if '(' in meth else meth+'()V')
-seen={start}; q=[start]
-while q:
-    k=q.pop()
-    for t in edges.get(k,()):
-        if t[0] in methods and t not in seen:
-            seen.add(t); q.append(t)
-print("reachable methods from %s:" % a.entry, len(seen))
-# which files hold them
-files=set()
-for (c,m) in seen:
-    r=lines_of.get((c,m))
-    if r: files.add(r)
-print("files:", len(files))
-print('\n'.join(sorted(files)))
+A class-level reachability check is useless in this APK: almost every class is reachable from
+MainActivity, so "reachable" stops meaning anything at 11669 classes. This walks methods instead, from one
+entry point, over the invoke edges in the smali, and prints the files it reaches.
+
+  tools/reach.py --tree build/tree
+  tools/reach.py --tree build/tree --entry com/sec/android/app/myfiles/ui/MainActivity:onCreate
+
+It exists because the launch path kept producing one Samsung member per judge run, at four minutes a run.
+With this, the vendor sites that are actually on the startup path can be listed and wrapped in one batch.
+
+  tools/reach.py --tree build/tree > /tmp/reach.txt
+  tools/check_vendor_classes.py --tree build/tree --xml ... --top 200 > /tmp/vendor.txt
+  # then intersect: the vendor entries whose example files are in /tmp/reach.txt are the batch
+"""
+import argparse
+import collections
+import os
+import re
+import sys
+
+METHOD = re.compile(r"^\.method .*?([\w$<>]+)\(([^)]*)\)(\S+)$")
+INVOKE = re.compile(r"L([\w/$]+);->([\w$<>]+)(\([^)]*\)\S+?)")
+CLASS = re.compile(r"L([\w/$]+);")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="method-level reachability over the smali")
+    ap.add_argument("--tree", default="build/tree")
+    ap.add_argument("--entry", default="com/sec/android/app/myfiles/ui/MainActivity:onCreate",
+                    help="<class>:<method>, method may omit its signature")
+    ap.add_argument("--quiet", action="store_true", help="print the counts only")
+    args = ap.parse_args()
+
+    known = collections.defaultdict(set)
+    file_of = {}
+    edges = collections.defaultdict(set)
+
+    for root, _dirs, files in os.walk(args.tree):
+        for name in files:
+            if not name.endswith(".smali"):
+                continue
+            path = os.path.join(root, name)
+            rel = os.path.relpath(path, args.tree)
+            cls = None
+            meth = None
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if line.startswith(".class"):
+                        m = CLASS.search(line)
+                        if m:
+                            cls = m.group(1)
+                        continue
+                    if line.startswith(".method"):
+                        m = METHOD.match(line.strip())
+                        meth = "%s(%s)%s" % (m.group(1), m.group(2), m.group(3)) if m else None
+                        if cls and meth:
+                            known[cls].add(meth)
+                            file_of[(cls, meth)] = rel
+                        continue
+                    if line.startswith(".end method"):
+                        meth = None
+                        continue
+                    if meth and "invoke-" in line:
+                        for tcls, tmeth, tsig in INVOKE.findall(line):
+                            edges[(cls, meth)].add((tcls, tmeth + tsig))
+
+    cls, meth = args.entry.split(":", 1)
+    if "(" not in meth:
+        meth += "()V"
+    start = (cls, meth)
+    if start[0] not in known:
+        print("error: %s is not a class in %s" % (cls, args.tree), file=sys.stderr)
+        return 1
+
+    seen = {start}
+    queue = [start]
+    while queue:
+        key = queue.pop()
+        for target in edges.get(key, ()):
+            if target[0] in known and target not in seen:
+                seen.add(target)
+                queue.append(target)
+
+    reached = {file_of[k] for k in seen if k in file_of}
+    print("reachable methods from %s: %d" % (args.entry, len(seen)), file=sys.stderr)
+    print("files: %d" % len(reached), file=sys.stderr)
+    if not args.quiet:
+        for rel in sorted(reached):
+            print(rel)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
