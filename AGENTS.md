@@ -102,6 +102,12 @@ patched before the APK is ever decoded, because both are patched in place on the
    the new dex files;
 7. `zipalign -P 16` and `apksigner` with the release keystore, then verifies the artifact and refuses
    to finish if anything is wrong - including `check-release.py`'s certificate and provenance gates.
+   That gate is a call `build.sh` makes itself, not a step someone remembers: it compares the
+   versionCode with the commit count of the commit the APK names, the certificate with the project
+   certificate, and `build-info.json` with both. `ALLOW_FOREIGN_CERT=1` relaxes **only** the certificate
+   comparison, for a local build signed with a throwaway key (the project key exists only in the CI
+   secrets); it prints what it skipped, the workflow never sets it, and the APK it lets through must not
+   be released.
 
 Environment: JDK 17, build-tools 35 (the `zipalign -P 16` floor), the keystore. See
 `docs/build-environment.md`; `tools/check-env.sh` verifies all of it and says what to install.
@@ -129,6 +135,10 @@ hard way:
 - **One file, one patch.** `apply.sh` dry-runs every patch against the pristine tree before applying
   any of them, so a patch that only applies *after* another patch to the same file fails its dry run.
   Fold both changes into one patch instead.
+- **The order is `patches/ORDER`, not the file names.** `apply.sh` reads that file and refuses in both
+  directions: a name in ORDER with no file behind it (a rename), and a `.patch` in the directory that
+  ORDER does not name (a new patch that would never be applied). Adding a patch means adding its name
+  to ORDER where it belongs in the sequence.
 - **Regenerate, never hand-edit, when the tree moves.** A hunk with an offset is a failure now, not a
   warning - that is deliberate.
 - **New classes** are created by a patch with a `--- /dev/null` section. `mkpatch.sh` cannot produce
@@ -140,8 +150,8 @@ hard way:
 
 | tool | guards | why it exists |
 | --- | --- | --- |
-| `patches/apply.sh` | every patch applies at zero offset, no fuzz, no bare `+++` header, no offset in the output | a patch that landed 142 lines off used to print "ok"; the build was green and wrong |
-| `tools/check-release.py` | v3 block present, signing certificate matches the project fingerprint, `build-info.json` provenance matches the commit, tree was clean at build time | an APK that is not the commit it names, or cannot install over the last one, must never ship |
+| `patches/apply.sh` | every patch applies at zero offset, no fuzz, no bare `+++` header, no offset in the output; the patch list and its order come from `patches/ORDER`, checked in both directions | a patch that landed 142 lines off used to print "ok"; the build was green and wrong. The order used to be name order, so renaming a patch moved it in the sequence silently |
+| `tools/check-release.py` | v3 block present, signing certificate matches the project fingerprint, `build-info.json` provenance matches the commit, tree was clean at build time; **run by `build.sh` itself** | an APK that is not the commit it names, or cannot install over the last one, must never ship. It existed for releases and nothing called it, so a wrong keystore secret could sign an APK the judge would install on a fresh emulator and call healthy |
 | `tools/check_resource_ids.py` | every resource id the code uses resolves in the table it ships with; no locale key without a default in `values/` | aapt2 silently drops a defaultless locale key; the ids that move on a rebuild are drawables |
 | `tools/check_api_level.py` | counts, per candidate floor, the call sites that need a newer API, with file:line | turns "which minSdk" into a number instead of an opinion |
 | `tools/check_class_refs.py` | every class a patch introduces or references exists in the tree | `tree/` is re-decoded every build, so a class a patch adds exists only in that build |
@@ -335,6 +345,10 @@ refuses when HEAD has moved more than a few commits past that commit.
   instruction, reflective call inside a catch for Throwable, every path returns, nothing from reflection
   is unboxed without a null check. A VerifyError or an NPE inside a compat is invisible to a green build;
   only the judge finds it.
+- The harness also keeps the bytes it tested: the APK and `apk-sha256.txt` (APK hash, sha256 of every
+  `classes*.dex`, and the embedded `build-info.json`) are uploaded, so a crash can be tied to the exact
+  artifact that produced it. `crashes.txt` holds the complete exception block from `adb logcat -b crash`,
+  not the two-line marker that used to be the only thing kept.
 - The arm64 run with native libraries present has not passed yet. That is the one that closes milestone 1.
 
 ## The next three steps
