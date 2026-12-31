@@ -21,11 +21,11 @@ import sys
 import xml.etree.ElementTree as ET
 
 KINDS = [
-    ("instance-of", re.compile(r"^\s*instance-of\s+v\d+,\s*v\d+,\s*L([\w/$]+);")),
-    ("check-cast", re.compile(r"^\s*check-cast\s+v\d+,\s*L([\w/$]+);")),
-    ("const-class", re.compile(r"^\s*const-class\s+v\d+,\s*L([\w/$]+);")),
-    ("new-instance", re.compile(r"^\s*new-instance\s+v\d+,\s*L([\w/$]+);")),
-    ("new-array", re.compile(r"^\s*new-array\s+v\d+,\s*v\d+,\s*\[+L([\w/$]+);")),
+    ("instance-of", re.compile(r"^\s*instance-of\s+[vp]\d++,\s*[vp]\d++,\s*L([\w/$]+);")),
+    ("check-cast", re.compile(r"^\s*check-cast\s+[vp]\d++,\s*L([\w/$]+);")),
+    ("const-class", re.compile(r"^\s*const-class\s+[vp]\d++,\s*L([\w/$]+);")),
+    ("new-instance", re.compile(r"^\s*new-instance\s+[vp]\d++,\s*L([\w/$]+);")),
+    ("new-array", re.compile(r"^\s*new-array\s+[vp]\d++,\s*[vp]\d++,\s*\[+L([\w/$]+);")),
     # filled-new-array names its component type too, and it resolves it the same way: on AOSP the
     # instruction throws NoClassDefFoundError before any guard after it runs. It was missing from this
     # table, so a patch that introduced one would have raised the real count without raising the one the
@@ -39,14 +39,14 @@ KINDS = [
     # owner exactly like `sget-object` does. Requiring the hyphen meant every plain sget/sput/iget/iput
     # was invisible to this tool - it reported a clean tree while three bare reads of
     # Build.VERSION.SEM_INT/SEM_PLATFORM_INT/SEM_FIRST_SDK_INT sat in it.
-    ("field", re.compile(r"^\s*[sif]?[gs]et(?:-\w+)?\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->")),
+    ("field", re.compile(r"^\s*[sif]?[gs]et(?:-\w+)?\s+[vp]\d++(?:,\s*[vp]\d++)?,\s*L([\w/$]+);->")),
 ]
 CLASS_DEF = re.compile(r"L([^;\s]+);\s*$")
 
 # A Samsung member on a type AOSP does have: UserHandle.SEM_OWNER, View.semSetHoverPopupType. The class
 # resolves, the member does not, and the instruction throws NoSuchFieldError or NoSuchMethodError where it
 # stands - a third category, different from a Samsung class operand and from a platform API above the floor.
-MEMBER = re.compile(r"^\s*[sif]?[gs]et(?:-\w+)?\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->([\w$<>]+):")
+MEMBER = re.compile(r"^\s*[sif]?[gs]et(?:-\w+)?\s+[vp]\d++(?:,\s*[vp]\d++)?,\s*L([\w/$]+);->([\w$<>]+):")
 INVOKE_M = re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->([\w$<>]+)\(")
 SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")
 

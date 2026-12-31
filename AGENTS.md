@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 71b2b4c9bc50e2e9b46e8f283e73379ff230ae60 -->
+<!-- state_commit: 5767c486ad5351dcde46ca92cf3cfafb3e869176 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -50,6 +50,8 @@ read-only source of work, not a second trunk.
 **Offline verifier coverage corrected:** `tools/verify.sh` now enforces the API-floor baseline and guard-polarity check when `API_XML` is supplied, and the resource-id, manifest-reference and content-authority checks when a built APK and its authority map are supplied. Missing optional inputs are reported as SKIPPED; this script does not replace the full signed-artifact checks in `build.sh`.
 
 **Guard checker scope corrected:** `tools/check_guards.py` now scopes SDK reads and branch labels to the method containing the call, normalizes reversed comparison operands, and reports equality comparisons as UNKNOWN instead of treating them as valid lower-bound guards. Regression coverage lives in `tools/tests/test_check_guards.py` and runs with `python3 -m unittest discover -s tools/tests -p 'test_*.py'`; a push/PR workflow now runs that suite automatically.
+
+**Vendor operand scan corrected:** `tools/check_vendor_classes.py` now recognizes parameter registers (`p0`, `p1`, etc.) as well as local registers (`v0`, `v1`, etc.) for type-resolving instructions and field accesses. Regression coverage is in `tools/tests/test_check_vendor_classes.py`.
 
 **TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
@@ -599,6 +601,7 @@ diffs against it.
 - A measurement taken against a stale copy, then reported as a property of HEAD.
 - A number that was true at one commit and quoted after it stopped being true.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
+- A vendor-class ratchet that only matched `v` registers: valid Smali using a parameter register (`p0`) could name a missing Samsung class without increasing the count. The scan now accepts both register namespaces and has a regression test.
 - A guard whose pattern could not read the line it was guarding: the field regex required a hyphenated
   opcode, so plain `sget`/`sput`/`iget`/`iput` never matched, and three bare `Build.VERSION.SEM_*` reads
   sat in the tree while the counter said clean. Proved by deleting one and watching the count stay put.
