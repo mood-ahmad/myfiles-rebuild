@@ -74,3 +74,4 @@ smali_fileprovider_authority.patch
 smali_classes3_name_check_unknown_is_collision.patch
 smali_classes3_update_channel.patch
 smali_classes3_update_worker.patch
+smali_classes3_menu_manager_update_channel.patch

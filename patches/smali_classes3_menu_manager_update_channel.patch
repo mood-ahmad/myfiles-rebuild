@@ -1,0 +1,17 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/MenuManager.smali b/smali_classes3/com/sec/android/app/myfiles/ui/menu/MenuManager.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/menu/MenuManager.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/menu/MenuManager.smali
+@@ -989,4 +989,13 @@
+     invoke-virtual {p0, p1}, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->checkAppUpdate(Landroid/view/Menu;)V
++
++    # The checker's own body is empty and stays empty: the real check lives in UpdateChannel, which starts a
++    # thread and returns. Called here because this is the method the menu actually invokes.
++    invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->getContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/menu/UpdateChannel;->check(Landroid/content/Context;)V
++
+ 
+     return-void
+ .end method
