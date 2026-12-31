@@ -118,6 +118,40 @@ dump || { record "fileops/select" "dump-failed" "could not read the selection to
 
 centre=$(find_text "Delete") || { record "fileops/select" "missing" "no Delete action after the long press" ; exit 0; }
 record "fileops/select" "ok" "the row selected and Delete is offered"
+
+# Rename first, then delete the renamed row: rename is the operation that needs the app's own text
+# dialog, and deleting afterwards proves the list followed the new name. The field is cleared by
+# putting the caret at the end and sending a run of DELs, which needs no knowledge of what the dialog
+# pre-fills - a select-all would depend on the dialog selecting the whole name including its extension.
+centre=$(find_text "Rename") || { record "fileops/rename" "missing" "no Rename action after the long press"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/rename" "dump-failed" "could not read the rename dialog"; exit 0; }
+! alive && { capture_crash; record "fileops/rename" "crash" "the process died when Rename was tapped"; exit 0; }
+DELS=$(printf 'KEYCODE_DEL %.0s' $(seq 1 40))
+adb shell input keyevent KEYCODE_MOVE_END $DELS </dev/null >/dev/null 2>&1
+adb shell input text "$NEWNAME" </dev/null >/dev/null 2>&1
+sleep 1
+dump || { record "fileops/rename" "dump-failed" "could not read the dialog after typing"; exit 0; }
+centre=$(find_text "Rename") || centre=$(find_text "OK") || centre=$(find_text "Save") \
+  || { record "fileops/rename" "missing" "the rename dialog offers no confirm button"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 3
+dump || { record "fileops/rename" "dump-failed" "could not read the list after renaming"; exit 0; }
+! alive && { capture_crash; record "fileops/rename" "crash" "the process died while renaming"; exit 0; }
+if has_row "$NEWNAME"; then
+  record "fileops/rename" "ok" "$NAME is now $NEWNAME"
+  NAME=$NEWNAME
+else
+  record "fileops/rename" "failed" "$NEWNAME is not in the list"
+fi
+# Select the row again: the rename closed the selection, so the delete below starts from a fresh press.
+centre=$(find_text "$NAME") || { record "fileops/delete" "missing" "the renamed row has no tappable node"; exit 0; }
+x=${centre% *}; y=${centre#* }
+adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
+sleep 2
+dump || { record "fileops/delete" "dump-failed" "could not read the selection toolbar"; exit 0; }
+centre=$(find_text "Delete") || { record "fileops/delete" "missing" "no Delete action after the long press"; exit 0; }
 tap ${centre% *} ${centre#* }
 sleep 2
 dump || { record "fileops/confirm" "dump-failed" "could not read the confirmation dialog"; exit 0; }

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: dfd26c63c1be7114b386f481cd110b87690c555e -->
+<!-- state_commit: e9654b620bcacde5df9137ec1796e51bc1211150 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -112,7 +112,11 @@ Proven, with the run that proves it:
   pressing a file in Download kills the app at API 33, and no route had ever touched it. The run could
   not say why: the judge dumps `logcat.txt` right after launch, so a crash during the file operation had
   no stack trace. The script now captures the crash buffer into `walk/fileops-crash.txt` and appends it
-  to `walk/crashes.txt` before it records the row. Rename, copy and move come after that crash is fixed.
+  to `walk/crashes.txt` before it records the row. That crash is fixed (run `52924686821`: `select ok`,
+  `delete ok`, `walk-probe.txt` gone from the list, 0 crashes), so the script now renames the row before
+  it deletes it: Rename, clear the field with a run of DELs, type `walk-probe-renamed.txt`, confirm, check
+  the list carries the new name, then long-press that row and delete it. Copy and move come after rename
+  has a run behind it.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher
