@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Refuse to let AGENTS.md describe a tree it is no longer about.
+
+AGENTS.md carries a state_commit marker in a comment near the top. This checks that the marker names a
+real commit in this repository's history and that HEAD has not moved far past it. A file written for the
+next agent is worse than useless when it is confidently out of date, and it is the one kind of staleness
+nobody notices because it reads perfectly.
+
+  tools/check_agents.py --repo . --max-behind 5
+
+Exit 0 when current enough, 1 when stale or the marker is missing, 2 when the file is absent.
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+
+MARK = re.compile(r"<!--\s*state_commit:\s*([0-9a-f]{7,40})\s*-->")
+
+
+def git(repo, *args):
+    return subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=".")
+    ap.add_argument("--file", default="AGENTS.md")
+    ap.add_argument("--max-behind", type=int, default=int(os.environ.get("AGENTS_MAX_BEHIND", "5")))
+    args = ap.parse_args()
+
+    path = os.path.join(args.repo, args.file)
+    if not os.path.isfile(path):
+        print("AGENTS.md    absent: no %s in %s" % (args.file, args.repo), file=sys.stderr)
+        return 2
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    m = MARK.search(text)
+    if not m:
+        print("REFUSE: %s has no state_commit marker, so nothing can tell whether it is current"
+              % args.file, file=sys.stderr)
+        return 1
+    commit = m.group(1)
+
+    if git(args.repo, "cat-file", "-e", commit + "^{commit}").returncode != 0:
+        print("REFUSE: %s names state_commit %s, which is not a commit in this repository"
+              % (args.file, commit), file=sys.stderr)
+        return 1
+
+    counted = git(args.repo, "rev-list", "--count", "%s..HEAD" % commit)
+    if counted.returncode != 0:
+        print("REFUSE: cannot compare %s with HEAD (%s)" % (commit, counted.stderr.strip()),
+              file=sys.stderr)
+        return 1
+    behind = int(counted.stdout.strip())
+    head = git(args.repo, "rev-parse", "--short", "HEAD").stdout.strip()
+    if behind > args.max_behind:
+        print("REFUSE: %s describes %s and HEAD is %d commits past it (limit %d). Update the state "
+              "section and the marker in the same commit as the work it describes."
+              % (args.file, commit[:8], behind, args.max_behind), file=sys.stderr)
+        return 1
+    print("agents       %s is %d commit(s) behind HEAD (%s), limit %d"
+          % (args.file, behind, head, args.max_behind))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

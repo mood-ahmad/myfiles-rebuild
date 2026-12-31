@@ -381,6 +381,9 @@ if ! VERIFY_OUT=$("$BUILD_TOOLS/apksigner" verify --print-certs "$OUT" 2>&1); th
 fi
 printf '%s\n' "$VERIFY_OUT" | sed -n '1,3p'
 
+echo "== AGENTS.md freshness =="
+"$PYTHON" "$ROOT/tools/check_agents.py" --repo "$ROOT" || die "AGENTS.md is stale (see above)"
+
 echo "== verify the built APK =="
 # Every check below appends to one problem file and prints what it found. Nothing
 # after the gate may add a problem, so the gate is the last thing that can fail.

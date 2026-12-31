@@ -1,0 +1,152 @@
+# AGENTS.md - how to continue this work
+
+You are picking up a port of Samsung's My Files app. This file is written for you, not for the user:
+it assumes you have never seen the repository and need to be able to build, verify and extend it without
+asking anyone what happened before you arrived.
+
+<!-- state_commit: a6aea680114359aba43cd73124c1f073b297d656 -->
+<!-- state_date: 2026-12-31 -->
+
+## What this is
+
+Samsung ships My Files as part of its firmware. We took the shipped APK (`base/myfiles-15.6.03.3.apk`),
+decoded it with apktool, renamed the package to `com.moodahmad.filez.manager`, patched the smali, and
+rebuild it with a small shell build. There is no Gradle project and there never was: the source is a
+decoded tree of smali, resources and a binary manifest, and `tree/` is that decode, tracked in git.
+
+The goal changed on 2026-12-31. The Samsung-only build worked and shipped as v0.2.x; the user then asked
+for the app to run on any phone and any Android version with the same screens, same design, same
+functions - keep the whole car, change the motor. That is the port, and it happens on `port/aosp`.
+
+## Branches
+
+- `main` - the Samsung build as it shipped, plus shared tooling. Nothing port-specific lands here.
+- `port/aosp` - the port. Started identical to main; every port commit after that is the diff.
+- Merge to main only when milestone 1 passes on a device.
+
+## The build, end to end
+
+`tools/build.sh` (run from the repository root):
+
+1. decodes `base/myfiles-15.6.03.3.apk` into `build/tree` with the vendored `tools/apktool.jar`;
+2. runs `tools/patch_manifest.py` on the binary manifest: package rename, authorities, permissions,
+   versionCode, and (for the port) `--min-sdk 30`;
+3. applies `patches/*.patch` through `patches/apply.sh` - every patch must apply at zero offset and
+   with no fuzz;
+4. compiles the smali to dex with apktool, or recompiles `res/` when `RESOURCE_REBUILD=1`;
+5. repacks the original zip with the patched manifest, the patched (or rebuilt) `resources.arsc` and
+   the new dex files;
+6. `zipalign -P 16` and `apksigner` with the release keystore;
+7. verifies the artifact and refuses to finish if anything is wrong.
+
+Environment: JDK 17, build-tools 35 (the `zipalign -P 16` floor), the keystore. See
+`docs/build-environment.md`; `tools/check-env.sh` verifies all of it and says what to install.
+
+Signing: the key is **not** in the repository. It exists twice - at
+`/workspace/myfiles-keystore/filemanager-release.keystore` on the build machine with its password in a
+mode-600 file beside it, and as the four GitHub Actions secrets (`KEYSTORE_B64`,
+`KEYSTORE_STORE_PASSWORD`, `KEYSTORE_KEY_ALIAS`, `KEYSTORE_KEY_PASSWORD`). The repository carries only
+the public fingerprint, and `tools/check-release.py` refuses any APK signed by a different certificate.
+The current certificate is `ef5061bb012e96a5d24aa4b4f517f85111995ddb3ccb28774b5e0226275e9195`, alias
+`myfiles-release`; it replaced the debug key (`bb9ebb9a...11ff`) on 2026-12-31, which is why one
+uninstall is needed on any phone that has the old build.
+
+## How patches are authored and verified
+
+Patches are unified diffs against `tree/`, applied with `patch -p1 -F0`. Rules that were learned the
+hard way:
+
+- **Author them with `tools/mkpatch.sh <pristine-tree> <edited-tree> <rel-paths...>`.** It writes the
+  real filename on both the `---` and `+++` line. A bare `+++ b/` is accepted by `patch(1)` (it falls
+  back to the `---` name) but `git apply` refuses it, so the patch cannot be reviewed.
+- **One file, one patch.** `apply.sh` dry-runs every patch against the pristine tree before applying
+  any of them, so a patch that only applies *after* another patch to the same file fails its dry run.
+  Fold both changes into one patch instead.
+- **Regenerate, never hand-edit, when the tree moves.** A hunk with an offset is a failure now, not a
+  warning - that is deliberate.
+- **New classes** are created by a patch with a `--- /dev/null` section. `mkpatch.sh` cannot produce
+  that, so build the section by hand and keep the file's full content in it.
+- This smali rejects `iget-object` with a destination register above v15 whatever `.locals` says. Use
+  low registers.
+
+## What the tools guard, and why each exists
+
+| tool | guards | why it exists |
+| --- | --- | --- |
+| `patches/apply.sh` | every patch applies at zero offset, no fuzz, no bare `+++` header, no offset in the output | a patch that landed 142 lines off used to print "ok"; the build was green and wrong |
+| `tools/check-release.py` | v3 block present, signing certificate matches the project fingerprint, `build-info.json` provenance matches the commit, tree was clean at build time | an APK that is not the commit it names, or cannot install over the last one, must never ship |
+| `tools/check_resource_ids.py` | every resource id the code uses resolves in the table it ships with; no locale key without a default in `values/` | aapt2 silently drops a defaultless locale key; the ids that move on a rebuild are drawables |
+| `tools/check_api_level.py` | counts, per candidate floor, the call sites that need a newer API, with file:line | turns "which minSdk" into a number instead of an opinion |
+| `tools/check_class_refs.py` | every class a patch introduces or references exists in the tree | `tree/` is re-decoded every build, so a class a patch adds exists only in that build |
+| `tools/check-env.sh` | JDK, build-tools (with `-P`), keystore, certificate fingerprint | a missing tool used to fail mid-build with a cryptic error |
+| `tools/check_agents.py` | this file's `state_commit` is not stale | a file that describes the project must not quietly describe a past version of it |
+
+## Verification discipline
+
+This is the part that caught the real defects; keep it.
+
+1. **One change at a time.** A commit that fixes one thing, and says what it touches.
+2. **Establish the cause before writing the fix.** Read the call path. If the defect cannot be
+   reproduced from the code, say so instead of guessing at a plausible cause.
+3. **Verify the fix fires.** A guard that cannot fail on the thing it guards is worthless: prove every
+   guard by breaking the thing deliberately and watching the build stop.
+4. **Hand the diff to someone who did not write it.** Verification by a second reader found every
+   serious mistake made in this project, including three in one night.
+5. **Never claim more than was measured.** If something was not tested on a device, say "not verified on
+   a device" in the same sentence as the claim.
+6. **Measure against the thing you name.** Several conclusions were wrong because they were measured
+   against a copy that was not HEAD.
+
+## Failure patterns seen here (all real)
+
+- A guard placed after the pass/fail gate, or whose condition cannot occur, that stays silent forever.
+- A patch that only applies after another patch to the same file, and a dry run that tests against the
+  pristine tree.
+- A tool that silently did only the first of N files (`mkpatch.sh` under `pipefail`).
+- A measurement taken against a stale copy, then reported as a property of HEAD.
+- A number that was true at one commit and quoted after it stopped being true (patch counts, permission
+  counts, Samsung class counts).
+- A "fix" that made a check run earlier without changing which volume it measured.
+
+## The port
+
+Three milestones, in order.
+
+1. **Open and browse on a plain AOSP device.** Same UI. Measured cost: the browsing path needs no native
+   library; five hidden framework methods (all now behind wrappers in `HiddenApiCompat`); five Samsung
+   SDK features to gate off; a storage-volume abstraction over AOSP `StorageManager`; and a floor of 30,
+   chosen because 30 and 31 cost the same four call sites and 30 keeps one storage model
+   (`MANAGE_EXTERNAL_STORAGE` does not exist below 30).
+2. **Replace the Samsung services**: the analyzer, the SCS search provider, the blur, Knox, Bixby, the
+   S Pen viewers. 189 of the 194 non-app Samsung classes live here.
+3. **The rest**: the integrations that only make sense on a Samsung device.
+
+Measured numbers behind the plan, in `docs/port-milestone1.md`: 194 non-app Samsung classes tree-wide
+and 5 on the browsing path; 142 declared permissions of which 16 are referenced in code and none of the
+Samsung ones is on a browsing path; API call sites above a floor of 26/29/30/31/33 are
+23/18/4/4/- on the browsing path and 976/645/301/301/72 tree-wide.
+
+The judge is `.github/workflows/aosp-smoke.yml`: a plain AOSP image (`target: default`), install, launch,
+logcat, screenshot. Two modes, and the run name says which ran:
+`arch=x86_64 strip_native=true` is the fast judge (Java and smali layer only, no native libraries);
+`arch=arm64-v8a strip_native=false` is the real one and is the only one that can close milestone 1.
+
+## Current state
+
+- `main`: the Samsung build, shipped as v0.2.11, signed with the retired key.
+- `port/aosp`: minSdk 30, the hidden-method wrappers in place, the API-level checker written, the AOSP
+  judge working through its own bugs.
+- Known open: the four above-30 API call sites; the five Samsung SDK features not yet gated; no storage
+  abstraction yet; no successful install on an AOSP image yet (the last attempt failed on ABI because
+  the strip input was not mapped to 1).
+- Item parked mid-work on `main`: the delete dialog's blocking count (`ConfirmDeleteDialogFragment`) -
+  design agreed (count on a background executor, show only final numbers), not written.
+
+## The next three steps
+
+1. Get the fast judge to install and launch: confirm `SMOKE_STRIP_NATIVE=1` really strips, read the
+   first crash, fix it.
+2. Gate the five Samsung SDK features off where the SDK is absent, naming the screen each disappears
+   from.
+3. Build the storage-volume abstraction over AOSP `StorageManager` behind the interface the Samsung
+   path uses today.
