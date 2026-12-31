@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Does the SDK_INT guard around an above-floor call site actually skip the call below the floor?
+
+check_api_level.py finds the call sites that need a newer API than the declared floor; this checks the
+other half, the one that failed twice in one night. Both times the guard was written `if-lt` when it should
+have been `if-ge`, so on the floor the code jumped *into* the call it was meant to avoid. The patch applied,
+the build was green, the counter was satisfied, and the app crashed on the same line it had crashed on
+before. A green build cannot see the difference; this can.
+
+For every above-floor call site, walk back to the nearest `sget ... SDK_INT` and the conditional that
+compares it, then work out which side of the branch the call is on:
+
+    if-lt / if-le  (jump when SDK_INT < floor)   call in the jump block  -> INVERTED
+    if-ge / if-gt  (jump when SDK_INT >= floor)  call in the fall-through -> INVERTED
+
+Anything else is reported as UNGUARDED (no comparison found), UNKNOWN (the comparison is not a plain
+SDK_INT-vs-constant), or OK. Only INVERTED fails the run: an unguarded site is what the baseline already
+records, and the point here is to catch a guard that lies about itself.
+
+  tools/check_guards.py --tree build/tree --xml <sdk>/platforms/android-34/data/api-versions.xml --floor 33
+  tools/check_guards.py --tree build/tree --xml ... --floor 33 --baseline tools/api-floor-baseline.tsv
+"""
+import argparse
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_api_level as api  # the same scan, the same definition of "above the floor"
+
+COND = re.compile(r"^\s*(if-(?:lt|le|gt|ge|eq|ne|eqz|nez|ltz|lez|gtz|gez))\s+(v\d+)\s*,\s*(v\d+)\s*,\s*(:\w+)")
+CONDZ = re.compile(r"^\s*(if-(?:eqz|nez|ltz|lez|gtz|gez))\s+(v\d+)\s*,\s*(:\w+)")
+CONST = re.compile(r"^\s*const(?:/4|/16|/high16)?\s+(v\d+)\s*,\s*(0x[0-9a-fA-F]+|-?\d+)")
+SGET_SDK = re.compile(r"^\s*sget\s+(v\d+)\s*,\s*Landroid/os/Build\$VERSION;->SDK_INT:I")
+LABEL = re.compile(r"^\s*(:\w+)")
+
+
+def load_lines(path, cache):
+    if path not in cache:
+        with open(path, encoding="utf-8", errors="ignore") as fh:
+            cache[path] = fh.readlines()
+    return cache[path]
+
+
+def judge(tree, path, line, need):
+    """Return (verdict, detail) for the call at 1-based `line` in `path`.
+
+    `need` is the API level the call site requires - not the floor. A guard has to be written against the
+    level the member arrived at, so a call that needs 34 is correctly guarded by `SDK_INT >= 34` even
+    when the floor is 33. Comparing against the floor instead was this checker's first bug: it called
+    every real guard UNKNOWN.
+    """
+    cache = judge.cache
+    lines = load_lines(path, cache)
+    i = line - 1
+    if i < 0 or i >= len(lines):
+        return "UNKNOWN", "line out of range"
+    lo = max(0, i - 80)
+    # nearest SDK_INT read before the call
+    sdk_reg = None
+    sdk_at = None
+    for j in range(i - 1, lo - 1, -1):
+        m = SGET_SDK.match(lines[j])
+        if m:
+            sdk_reg, sdk_at = m.group(1), j
+            break
+    if sdk_reg is None:
+        return "UNGUARDED", "no SDK_INT read in the 80 lines before it"
+    # the constant it is compared against, and the conditional that does the comparing
+    cond = None
+    for j in range(sdk_at + 1, i + 1):
+        m = COND.match(lines[j])
+        if m and sdk_reg in (m.group(2), m.group(3)):
+            cond = (j, m.group(1), m.group(2), m.group(3), m.group(4))
+            break
+    if cond is None:
+        return "UNKNOWN", "SDK_INT read at line %d but no plain comparison against it" % (sdk_at + 1)
+    cj, kind, a, b, label = cond
+    # the floor constant has to be the other side of the comparison
+    const_at = None
+    const_val = None
+    for j in range(sdk_at, cj):
+        m = CONST.match(lines[j])
+        if m and m.group(1) in (a, b) and m.group(1) != sdk_reg:
+            const_at, const_val = j, int(m.group(2), 0)
+            break
+    if const_at is None:
+        return "UNKNOWN", "comparison at line %d is not against a constant" % (cj + 1)
+    if const_val != need:
+        return "UNKNOWN", "guarded at %d, but the call needs %d" % (const_val, need)
+    # where does the jump target start, and where does that block end?
+    start = None
+    for j, text in enumerate(lines):
+        if LABEL.match(text) and LABEL.match(text).group(1) == label:
+            if j > cj:
+                start = j
+                break
+            start = -1  # a backward jump: a loop, not a guard
+            break
+    if start is None:
+        return "UNKNOWN", "the target label %s is not in this method" % label
+    if start == -1:
+        return "UNKNOWN", "the branch at line %d jumps backwards" % (cj + 1)
+    end = len(lines)
+    for j in range(start + 1, len(lines)):
+        if LABEL.match(lines[j]) or lines[j].startswith(".end method"):
+            end = j
+            break
+    in_jump = start <= i < end
+    jumps_when_below = kind in ("if-lt", "if-le")
+    jumps_when_at_or_above = kind in ("if-ge", "if-gt")
+    if jumps_when_below and in_jump:
+        return "INVERTED", "line %d jumps to %s when SDK_INT < %d and the call is in that block" % (cj + 1, label, need)
+    if jumps_when_at_or_above and not in_jump:
+        return "INVERTED", "line %d jumps to %s when SDK_INT >= %d and the call falls through" % (cj + 1, label, need)
+    return "OK", "guarded by line %d (%s)" % (cj + 1, kind)
+
+
+judge.cache = {}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--xml", required=True)
+    ap.add_argument("--floor", type=int, default=33)
+    ap.add_argument("--baseline", default=None,
+                    help="only check the sites this baseline records (the ones that exist today)")
+    ap.add_argument("--top", type=int, default=20)
+    args = ap.parse_args()
+
+    if not os.path.isfile(args.xml):
+        print("error: no api-versions.xml at %s" % args.xml, file=sys.stderr)
+        return 2
+    classes, methods, fields = api.load_api(args.xml)
+
+    wanted = None
+    if args.baseline:
+        if not os.path.isfile(args.baseline):
+            print("error: no baseline at %s" % args.baseline, file=sys.stderr)
+            return 2
+        wanted = set()
+        for line in open(args.baseline, encoding="utf-8"):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) == 2:
+                wanted.add((parts[0], parts[1]))
+
+    counts = {"OK": 0, "INVERTED": 0, "UNGUARDED": 0, "UNKNOWN": 0}
+    bad = []
+    for cls, meth, path, line in api.scan(args.tree, None):
+        since = methods.get((cls, meth), classes.get(cls))
+        if since is None or since <= args.floor:
+            continue
+        rel = os.path.relpath(path, args.tree)
+        if wanted is not None and ("%s->%s" % (cls, meth), rel) not in wanted:
+            continue
+        verdict, detail = judge(args.tree, path, line, since)
+        counts[verdict] = counts.get(verdict, 0) + 1
+        if verdict == "INVERTED":
+            bad.append((rel, line, cls, meth, detail))
+    for cls, name, path, line in api.scan_fields(args.tree, None):
+        since = fields.get((cls, name), classes.get(cls))
+        if since is None or since <= args.floor:
+            continue
+        rel = os.path.relpath(path, args.tree)
+        if wanted is not None and ("%s->%s:" % (cls, name), rel) not in wanted:
+            continue
+        verdict, detail = judge(args.tree, path, line, since)
+        counts[verdict] = counts.get(verdict, 0) + 1
+        if verdict == "INVERTED":
+            bad.append((rel, line, cls, "%s (field)" % name, detail))
+
+    print("above floor %d, by what guards them: OK %d, UNGUARDED %d, UNKNOWN %d, INVERTED %d"
+          % (args.floor, counts["OK"], counts["UNGUARDED"], counts["UNKNOWN"], counts["INVERTED"]))
+    for rel, line, cls, meth, detail in bad[:args.top]:
+        print("  INVERTED %s:%d %s->%s  %s" % (rel, line, cls, meth, detail))
+    if counts["INVERTED"]:
+        print("FAIL: %d guard(s) send the floor into the call they were written to avoid"
+              % counts["INVERTED"])
+        return 1
+    print("OK: no above-floor call site is reached by its own guard below the floor")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -201,11 +201,13 @@ def main():
             continue
         for floor in floors:
             if since > floor:
+                # A field site is written class->FIELD: and a method site class->method(sig), so the
+                # baseline line for both is "<site>\t<file>" with no second arrow.
                 key = "%s->%s:" % (cls, name)
-                above[floor][(key, "")] += 1
+                above[floor][(cls, name + ":")] += 1
                 rel = os.path.relpath(path, args.tree)
-                sites[floor].add((key, "", rel))
-                example.setdefault((floor, key, ""), "%s:%d" % (rel, line))
+                sites[floor].add((cls, name + ":", rel))
+                example.setdefault((floor, cls, name + ":"), "%s:%d" % (rel, line))
 
     print("scanned      %d platform call sites (%d to methods or classes the API table does not know - "
           "Samsung additions live there and are counted separately below)" % (total, unknown))

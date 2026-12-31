@@ -43,7 +43,7 @@ android/view/accessibility/AccessibilityNodeInfo->getBoundsInWindow(Landroid/gra
 android/view/accessibility/AccessibilityNodeInfo->getContainerTitle()Ljava/lang/CharSequence;	smali_classes2/q1/c.smali
 android/view/accessibility/AccessibilityNodeInfo->isAccessibilityDataSensitive()Z	smali_classes2/q1/c.smali
 android/view/accessibility/AccessibilityNodeInfo->setQueryFromAppProcessEnabled(Landroid/view/View;Z)V	smali_classes3/com/samsung/android/sdk/bixby2/labs/ScreenLayoutHandler.smali
-android/view/accessibility/AccessibilityNodeInfo$AccessibilityAction->ACTION_SCROLL_IN_DIRECTION:->	smali_classes2/q1/b.smali
+android/view/accessibility/AccessibilityNodeInfo$AccessibilityAction->ACTION_SCROLL_IN_DIRECTION:	smali_classes2/q1/b.smali
 android/widget/TextView->setLineHeight(IF)V	smali/androidx/appcompat/widget/c1.smali
 android/widget/TextView->setLineHeight(IF)V	smali_classes3/ao/d.smali
 android/window/BackEvent-><init>(FFFI)V	smali_classes2/androidx/activity/a.smali

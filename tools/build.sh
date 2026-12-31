@@ -610,6 +610,15 @@ else
     echo "a call site needs an API above the declared floor 33 and is not in tools/api-floor-baseline.tsv" >> "$PROBLEMS"
   fi
   grep -E "^OK: nothing above floor" "$API_REPORT" || true
+  # And the guard around each of those sites has to be the right way round. Twice in one night a guard
+  # was written `if-lt` instead of `if-ge`, so on the floor it jumped straight into the call it was meant
+  # to avoid: the patch applied, the build was green, the counter was satisfied, and the app crashed on
+  # the same line. A build cannot see that difference. This can.
+  if ! "$PYTHON" "$ROOT/tools/check_guards.py" --tree "$TREE" --xml "$API_TABLE" --floor 33 \
+         --baseline "$ROOT/tools/api-floor-baseline.tsv" >> "$API_REPORT" 2>&1; then
+    grep -E "^  INVERTED|^FAIL" "$API_REPORT" | sed 's/^/   /' || true
+    echo "a guard around an above-floor call site sends the floor into the call it was written to avoid" >> "$PROBLEMS"
+  fi
 fi
 
 # ---------------------------------------------------------------- the one gate
