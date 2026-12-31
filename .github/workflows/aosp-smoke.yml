@@ -33,6 +33,12 @@ jobs:
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # The report branch is pushed with the job's own token. Without this the token is whatever the
+    # repository default is - read-only on a repository this new - and the push would be refused with a
+    # 403 that says nothing about the app. This grants exactly one scope, to one job, for the length of
+    # one run, and no PAT is involved anywhere.
+    permissions:
+      contents: write
     env:
       KS_B64: ${{ secrets.KEYSTORE_B64 }}
       KS_PASS: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
@@ -147,4 +153,77 @@ jobs:
             walk/shots
             walk/after-walk-*
             walk/after-ops-*
+            walk/expect-candidates.tsv
           if-no-files-found: warn
+
+      # An artifact is only readable by someone holding a token: even on a public repository the download
+      # URL answers 401 without one, which is why every red run today could only be described, never read.
+      # This step puts the same evidence on the run page (no permission needed) and on a branch anyone can
+      # read (one scope, granted above). It runs on failure, which is when it matters.
+      - name: Publish the evidence
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          # Everything the judge wrote, collected before anything touches the repository.
+          mkdir -p "$RUNNER_TEMP/reports"
+          for f in walk/report.txt walk/crashes.txt walk/fileops.txt walk/fileops-crash.txt \
+                   walk/after-walk-* walk/after-ops-* walk/expect-candidates.tsv walk/ui-ops*.xml \
+                   install.log launch.log sdk.txt apk-sha256.txt; do
+            [ -e "$f" ] && cp "$f" "$RUNNER_TEMP/reports/" 2>/dev/null
+          done
+          # The run page shows this without anyone holding a token, which is the point: a run nobody can
+          # read is a run nobody can judge.
+          {
+            echo "### aosp-smoke api${{ inputs.api_level }} ${GITHUB_SHA:0:8}"
+            echo '```'
+            cat "$RUNNER_TEMP/reports/report.txt" 2>/dev/null || echo "no walk report was written"
+            echo '```'
+            if [ -s "$RUNNER_TEMP/reports/fileops.txt" ]; then
+              echo '```'
+              cat "$RUNNER_TEMP/reports/fileops.txt"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          DIR="run-${GITHUB_RUN_ID}-api${{ inputs.api_level }}"
+          URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          W="$RUNNER_TEMP/reports-repo"
+          rm -rf "$W"
+          # A clone of the reports branch when it exists, a fresh orphan when it does not. The token is a
+          # masked secret, so it cannot leak into a log through a failed command line.
+          if ! git clone -q --depth 1 --branch ci-reports "$URL" "$W" 2>/dev/null; then
+            mkdir -p "$W"
+            git -C "$W" init -q
+            git -C "$W" checkout -q --orphan ci-reports
+            git -C "$W" remote add origin "$URL"
+          fi
+          git -C "$W" config user.name "ci-reports"
+          git -C "$W" config user.email "ci-reports@users.noreply.github.com"
+          mkdir -p "$W/$DIR"
+          cp -r "$RUNNER_TEMP/reports/." "$W/$DIR"/ 2>/dev/null || true
+          printf 'run\t%s\nsha\t%s\napi\t%s\narch\t%s\nat\t%s\n' \
+            "$GITHUB_RUN_ID" "$GITHUB_SHA" "${{ inputs.api_level }}" "${{ inputs.arch }}" \
+            "$(date -u +%FT%TZ)" > "$W/$DIR/run.txt"
+          printf '%s\t%s\t%s\t%s\n' "$GITHUB_RUN_ID" "${{ inputs.api_level }}" "${GITHUB_SHA:0:8}" \
+            "$(date -u +%FT%TZ)" >> "$W/index.tsv"
+          git -C "$W" add -A
+          if git -C "$W" diff --cached --quiet; then
+            echo "nothing to publish"
+            exit 0
+          fi
+          git -C "$W" commit -q -m "ci: evidence for run ${GITHUB_RUN_ID} (api ${{ inputs.api_level }}, ${GITHUB_SHA:0:8})"
+          # Two runs of the same head push here at the same time - 33 and 34 always do - so a rejected
+          # push is expected and answered by replaying the commit on top of the newer branch, not by
+          # failing the run.
+          for i in 1 2 3 4 5; do
+            if git -C "$W" push -q origin HEAD:ci-reports 2>/dev/null; then
+              echo "published to the ci-reports branch as $DIR"
+              exit 0
+            fi
+            sleep $((i * 3))
+            git -C "$W" fetch -q origin ci-reports 2>/dev/null || true
+            git -C "$W" rebase -q origin/ci-reports 2>/dev/null || true
+          done
+          echo "::warning::could not publish the evidence to the ci-reports branch; the run page summary above is the only copy"
+          exit 0
