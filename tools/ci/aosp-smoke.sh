@@ -8,6 +8,26 @@ APK=${APK:?APK must be set}
 PKG=com.moodahmad.filez.manager
 ACT=$PKG/com.sec.android.app.myfiles.ui.MainActivity
 
+# Record the exact bytes this run tests, before anything else touches them. An APK that is not kept
+# cannot be tied to the crash it produced: the build log prints one md5 for a file that is thrown away,
+# and every later claim about which tree a crash came from becomes unattributable. The dex hashes are
+# here because the dex is what a stack trace names, and build-info.json inside the APK names the commit
+# and whether the tree was dirty at build time.
+python3 - "$APK" > apk-sha256.txt <<'PY'
+import hashlib, sys, zipfile
+apk = sys.argv[1]
+blob = open(apk, 'rb').read()
+print(hashlib.sha256(blob).hexdigest(), 'APK', apk)
+z = zipfile.ZipFile(apk)
+for name in sorted(n for n in z.namelist() if n.startswith('classes') and n.endswith('.dex')):
+    print(hashlib.sha256(z.read(name)).hexdigest(), name)
+if 'build-info.json' in z.namelist():
+    print('build-info: ' + z.read('build-info.json').decode('utf-8', 'replace').replace('\n', ' '))
+else:
+    print('build-info: ABSENT - this APK cannot be tied to a commit')
+PY
+cat apk-sha256.txt
+
 adb logcat -c
 adb shell getprop ro.build.version.sdk > sdk.txt
 echo "device sdk: $(cat sdk.txt)"
@@ -50,12 +70,32 @@ adb shell pidof "$PKG" > pid.txt
 echo "pid: $(cat pid.txt)"
 adb exec-out screencap -p > screen.png 2>/dev/null
 adb logcat -d > logcat.txt
+# The crash buffer holds complete reports only, which is what the evidence below needs. It is read
+# separately because logcat.txt interleaves every process on the device.
+adb logcat -b crash -d > crash-buffer.txt 2>/dev/null
 
 # What counts as a crash: a FATAL EXCEPTION whose process is this package. Everything else in the log
 # belongs to someone else - a SecurityException raised by the system server is not our crash - and the
 # NoClassDefFoundError lines the wrappers log are the compat catching, which is the app working.
+#
+# This two-line grep is the detector and stays exactly as it was, so the pass/fail rule does not move.
+# It is not the evidence: one line after FATAL EXCEPTION is the process line, and the exception class,
+# its message and the stack - the only things that say why the app died - were dropped here for two
+# runs in a row, which sent every reader back to a 500 KB logcat to find them by hand.
 grep -A1 "FATAL EXCEPTION" logcat.txt | grep -B1 "Process: $PKG" > crashes.txt
 if [ -s crashes.txt ]; then
+  # Widen the same finding into the complete block for this package. The crash buffer is the source
+  # (complete reports, nothing interleaved); logcat.txt is the fallback when the buffer is empty.
+  # If the widening produces nothing, the two-line marker above is kept: evidence gets better or
+  # stays the same, never worse.
+  CRASH_SRC=crash-buffer.txt
+  [ -s "$CRASH_SRC" ] || CRASH_SRC=logcat.txt
+  awk -v pkg="$PKG" '
+    /FATAL EXCEPTION/ { if (blk ~ ("Process: " pkg)) printf "%s", blk; blk = ""; collecting = 1 }
+    collecting { blk = blk $0 "\n" }
+    END { if (blk ~ ("Process: " pkg)) printf "%s", blk }
+  ' "$CRASH_SRC" > crashes-full.txt
+  if [ -s crashes-full.txt ]; then mv crashes-full.txt crashes.txt; else rm -f crashes-full.txt; fi
   echo "== first crash =="
   cat crashes.txt
   echo "::error::$PKG crashed on launch, see crashes.txt"
