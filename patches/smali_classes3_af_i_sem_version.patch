@@ -28,3 +28,12 @@ diff --git a/smali_classes3/af/i.smali b/smali_classes3/af/i.smali
  .end method
  
  .method public final c(I)V
+@@ -196,7 +207,7 @@
+ 
+     iget-object p0, p0, Laf/i;->a:Landroid/view/View;
+ 
+-    invoke-virtual {p0, p1}, Landroid/view/View;->semSetHoverPopupType(I)V
++    invoke-static {p0, p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semSetHoverPopupType(Landroid/view/View;I)V
+ 
+     return-void
+ .end method

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: ebefbe50eb826401b834b9b7aca56cb991fd3e39 -->
+<!-- state_commit: d04f46ad7d711002ded98a9dbc5e7ee4888d0fc1 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -262,6 +262,12 @@ This is the part that caught the real defects; keep it.
   FileListAdapterItemHelper's row bind and from three air-view targets, so every row bound on AOSP threw
   NoSuchMethodError. It needed a wrapper that did not exist yet, not adoption of one that did - which is
   why the counter moved by four and the previous line moved by six.
+- A member called done at the call sites that were found, not across the tree: the same patch routed
+  `View.semSetHoverPopupType` from four sites and left two more standing - `AirViewImp`'s
+  `setAirViewPopupListener(View)` and `af/i.c(I)V` - each still throwing `NoSuchMethodError` where it
+  stood, and the counter said four because four is what was edited. A member is finished when
+  `grep` of its name over the whole patched tree returns nothing but the wrapper, the constant strings
+  and the compat; the file list that prompted the work is a lead, not the scope.
 - A wrapper that existed and five call sites that did not use it: `HiddenApiCompat.semIsPopOver` was
   written for `Configuration.semIsPopOver`, `yl/b:77` used it, and six other sites still called the
   member directly - the insets path among them. A wrapper is not adopted by existing it; every call site
@@ -440,7 +446,7 @@ drops Android 13 as well and needs the owner's decision, not ours.
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
 - Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
-  across 14 classes, and 38 references to Samsung members on AOSP types (27 members). Both measured at the commit this marker
+  across 14 classes, and 36 references to Samsung members on AOSP types (26 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.
