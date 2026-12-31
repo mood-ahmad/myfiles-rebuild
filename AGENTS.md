@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: bbaab6280cc02f4999ac46640c712f311d31ed0e -->
+<!-- state_commit: 2c52712a -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -428,6 +428,18 @@ have to open the app.
 
 ## Current state
 
+- **The floor is 34 as declared, 33 as claimed, and the gap is being closed one wall at a time.** The
+  artifact says minSdk 33 and the owner wants it: Android 13 is a large share of the devices this is for.
+  Run 52901934329 (api_level=33) showed 33 could not start the app; the walls it found, in the order the
+  runs hit them, are `TypedValue.deriveDimension` (fixed: it is `applyDimension` on every level) and
+  `WindowInsets.Type.systemOverlays` (guarded: the call happens only at 34+, and below it the flag
+  contributes 0, because the inset type does not exist there). `TextView.setLineHeight(IF)` is the next
+  above-floor call on that path and is **not** stubbed: it has no faithful pre-34 equivalent.
+- The API floor is now a gate inside `build.sh`, not a report: above-floor call sites not recorded in
+  `tools/api-floor-baseline.tsv` fail the build, the baseline may only shrink (its `# ratchet:` line is
+  checked), a missing baseline is exit 2, and a missing platform `api-versions.xml` fails the build
+  instead of skipping the check. The first attempt at the systemOverlays guard was inverted (`if-lt`) and
+  the judge caught it in one run; the guard is now `if-ge` and the run that proves it is the next one.
 - Floor 34, measured, not assumed: run 52901934329 at `api_level=33` crashed on launch in
   `AppBarLayout.<init>` on `TypedValue.deriveDimension` (API 34). The fast judge is green at 34: run
   52899575728 installed, launched, and the app stayed up with the real My Files home screen on a plain
