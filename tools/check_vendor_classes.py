@@ -62,17 +62,21 @@ def aosp_classes(xml_path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
-    ap.add_argument("--xml", required=True)
+    ap.add_argument("--xml", default=None,
+                    help="platform data/api-versions.xml; without it a class counts as vendor-only when "
+                         "the tree does not define it and it carries a Samsung prefix")
     ap.add_argument("--only", nargs="*", default=None, help="relative paths to restrict to")
     ap.add_argument("--top", type=int, default=10)
     ap.add_argument("--prefix", action="append", default=None,
                     help="only count classes under this prefix (repeatable). Default: the Samsung ones")
     ap.add_argument("--all", action="store_true", help="count every class absent from the tree")
+    ap.add_argument("--max", type=int, default=None,
+                    help="refuse (exit 1) when the site count is above this: the ratchet")
     args = ap.parse_args()
 
     prefixes = args.prefix if args.prefix is not None else ["com/samsung/", "com/sec/", "android/Sem"]
     have = defined_classes(args.tree)
-    aosp = aosp_classes(args.xml)
+    aosp = aosp_classes(args.xml) if args.xml else set()
 
     by_kind = collections.Counter()
     by_class = collections.Counter()
@@ -108,8 +112,8 @@ def main():
                             sites[cls].append("%s:%d" % (rel, lineno))
                         break
 
-    print("scanned %d smali file(s); %d class(es) defined in the tree, %d in the AOSP API table"
-          % (scanned, len(have), len(aosp)))
+    print("scanned %d smali file(s); %d class(es) defined in the tree, %d in the AOSP API table%s"
+          % (scanned, len(have), len(aosp), "" if args.xml else " (no --xml: Samsung prefixes only)"))
     total = sum(by_kind.values())
     print("instructions naming a class absent from both: %d site(s), %d class(es)"
           % (total, len(by_class)))
@@ -118,6 +122,12 @@ def main():
             print("  %-12s %d" % (kind, by_kind[kind]))
     for cls, n in by_class.most_common(args.top):
         print("  %3dx %s   e.g. %s" % (n, cls, ", ".join(sites[cls])))
+    if args.max is not None and total > args.max:
+        print("REFUSE: %d site(s) above the ratchet of %d - a patch added a Samsung class operand that "
+              "AOSP cannot resolve" % (total, args.max), file=sys.stderr)
+        return 1
+    if args.max is not None:
+        print("OK: %d site(s), ratchet %d" % (total, args.max))
     return 0
 
 

@@ -233,6 +233,15 @@ echo "== 4/7 apply the smali patches =="
 "$PYTHON" "$ROOT/tools/check_class_refs.py" --tree "$TREE" --baseline "$WORK/known-missing.txt" \
   || die "a patch references a class that is not in the tree (see above)"
 
+# A Samsung class must never be the operand of an instruction that resolves it: instance-of,
+# check-cast, const-class, new-instance, an invoke, a catch clause. On AOSP that instruction throws
+# NoClassDefFoundError before any guard written after it can run, which is what killed the first
+# launch (tl/d0's instance-of on SemPersonaManager). The count is a ratchet - it may fall as classes
+# are wrapped, never rise - so a new one fails the build instead of the phone.
+echo "   checking for Samsung class operands AOSP cannot resolve"
+"$PYTHON" "$ROOT/tools/check_vendor_classes.py" --tree "$TREE" --max "${VENDOR_MAX:-62}" --top 0 \
+  || die "a patch added a Samsung-only class operand (see above)"
+
 # The manifest renamed this app's provider authorities; any code that builds a Uri
 # from one of them, or registers a UriMatcher under one, has to move with it.
 echo "   carrying the authority renames into the code"

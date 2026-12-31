@@ -82,6 +82,7 @@ hard way:
 | `tools/check_api_level.py` | counts, per candidate floor, the call sites that need a newer API, with file:line | turns "which minSdk" into a number instead of an opinion |
 | `tools/check_class_refs.py` | every class a patch introduces or references exists in the tree | `tree/` is re-decoded every build, so a class a patch adds exists only in that build |
 | `tools/check-env.sh` | JDK, build-tools (with `-P`), keystore, certificate fingerprint | a missing tool used to fail mid-build with a cryptic error |
+| `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 62 | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
 | `tools/check_agents.py` | this file's `state_commit` is not stale | a file that describes the project must not quietly describe a past version of it |
 
 ## Verification discipline
@@ -126,8 +127,11 @@ with no try/catch at all, so it reaches the main thread. Swallowing it instead w
 again on every later call, with the object never built. The same is true of `const-class`, `new-instance`, `check-cast`, and of a `catch` clause that names
 the missing type. What works: never name the class where an instruction will resolve it. Go through
 `Class.forName` inside a try/catch and `Class#isInstance`, or a helper that does, and treat "class absent"
-as the ordinary case. `tl/x1` names `SemPersonaManager` the same way and will crash the same way once the
-first one is fixed.
+as the ordinary case. `tl/x1` named `SemPersonaManager` the same way and would have crashed next.
+`tools/check_vendor_classes.py` is the tool that counts this: at commit f52cb457 it reports 62
+instructions across 16 Samsung-only classes - 1 instance-of, 1 check-cast, 1 const-class, 1
+new-instance, 58 invokes - down from 81 across 18 before the Knox fix. The build fails if that number
+rises, and it should be lowered by hand as classes are wrapped.
 
 **Editing the wrong tree.** `build/tree` is deleted and re-decoded from the base APK on every build, so a
 fix made there disappears and the next build is green and unchanged. `tree/` is the tracked pristine
@@ -201,6 +205,10 @@ Re-measured at commit c59e4ef9 on `build/tree` with
 | 30 | 4 (4) | 1 | 432 (214) | 14 |
 | 31 | 4 (4) | 1 | 305 (108) | 11 |
 | 33 | 0 | 0 | 76 (42) | 3 |
+
+Those are *platform* API call sites. They are a different question from the Samsung class operands
+above: a platform call site needs a newer device or a fallback, while a Samsung class operand needs the
+class to exist at all, and on AOSP it never will.
 
 The browsing path is the 12 entries listed in `BROWSING_PATH` inside `tools/check_api_level.py`, written
 out there so anyone can reproduce the number instead of trusting it. A "declaration" is a class that
