@@ -146,15 +146,22 @@ else
 fi
 record "search" "crash count" "$(crash_lines)"
 
-# 5. the trash.
+# 5. the trash. The previous run reported it opened while the screen text was the search screen's, so this
+#    step proves it is on home before tapping, and records the trash screen twice - the first dump can land
+#    before the list paints, which is what made search look like the trash last time.
 start_app
-xy=$(find_text home "Trash")
-if [ -n "$xy" ]; then
-  tap $xy; sleep 4; dump "trash-open"
-  record "trash" "opened" "$(texts trash-open)"
-  exercised=$((exercised + 1))
+if [ -z "$(find_text home "Internal storage")" ]; then
+  record "trash" "not on home" "the app is not on its home screen: $(texts home)"
 else
-  record "trash" "missing" "no Trash on the home screen: $(texts home)"
+  xy=$(find_text home "Trash")
+  if [ -n "$xy" ]; then
+    tap $xy; sleep 6; dump "trash-open"; sleep 3; dump "trash-open-2"
+    record "trash" "opened" "$(texts trash-open-2)"
+    record "trash" "screen 1" "$(texts trash-open)"
+    exercised=$((exercised + 1))
+  else
+    record "trash" "missing" "no Trash on the home screen: $(texts home)"
+  fi
 fi
 record "trash" "crash count" "$(crash_lines)"
 
@@ -168,8 +175,14 @@ if goto_download "share"; then
     sleep 3; dump "share-sheet"
     xy=$(find_text "share-sheet" "Share")
     if [ -n "$xy" ]; then
+      adb logcat -c </dev/null >/dev/null 2>&1
       tap $xy; sleep 5; dump "share-open"
       record "share" "opened" "$(texts share-open)"
+      # What the app actually sent, from the system rather than from the chooser's wording: the chooser with
+      # no targets still proves the intent was built and offered.
+      adb shell dumpsys activity activities </dev/null 2>/dev/null | tr -d '\r' | grep -iE "act=android.intent.action.SEND|typ=|ChooserActivity" | head -5 > "$OUT/share-intent.txt"
+      record "share" "intent" "$(paste -sd'|' - < "$OUT/share-intent.txt" | cut -c1-200)"
+      adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "ChooserActivity|ACTION_SEND" | tail -5 > "$OUT/share-logcat.txt"
       exercised=$((exercised + 1))
     else
       record "share" "no Share" "no Share in the sheet: $(texts share-sheet)"
