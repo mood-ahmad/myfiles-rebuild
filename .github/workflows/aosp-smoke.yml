@@ -53,7 +53,7 @@ jobs:
         if: env.KS_B64 != ''
         run: |
           chmod +x tools/build.sh
-          SMOKE_STRIP_NATIVE=${{ inputs.strip_native }} ./tools/build.sh
+          SMOKE_STRIP_NATIVE=${{ inputs.strip_native == 'true' && '1' || '0' }} ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
 
       - name: No signing secrets
