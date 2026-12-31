@@ -59,7 +59,7 @@ class VendorParameterRegisterTests(unittest.TestCase):
     def test_iput_field_write_counts_as_vendor_member(self):
         result, out, err = self.run_checker(""".class public LExample;
 .super Ljava/lang/Object;
-.method public writeFlag()V
+.method public writeFlag(Ljava/lang/Object;)V
     .locals 1
     iput-boolean v0, p0, Landroid/view/View;->SEM_FLAG:Z
     return-void

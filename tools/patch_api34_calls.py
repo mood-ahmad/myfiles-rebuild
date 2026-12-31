@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+"""Guard the API-34 back-animation callback on API 33.
+
+The Stream.toList() call sites are handled by the ordered patches in
+patches/smali_stream_to_list_*. This script owns the separate back-callback
+rewrite: za/d implements OnBackAnimationCallback (API 34), so za/e must
+construct za/x on API 33 and za/d only on API 34+.
+
+The rewrite is idempotent and fails closed if za/e.a() no longer matches
+either the original or already-guarded shape.
+
+  tools/patch_api34_calls.py --tree build/tree
 """Route the API-34 calls the base APK makes unguarded through ui/compat/Api34.
 
 Ten Stream.toList() calls live in R8-obfuscated classes that this project does not have sources for:
@@ -23,25 +34,7 @@ back-callback rewrite, which no patch covers.
 """
 import argparse
 import os
-import re
 import sys
-
-REPLACEMENT = ("invoke-static {%s}, Lcom/sec/android/app/myfiles/ui/compat/Api34;->"
-               "streamToList(Ljava/util/stream/Stream;)Ljava/util/List;")
-CALL = re.compile(r"^(\s*)invoke-interface \{([vp]\d+)\}, Ljava/util/stream/Stream;->toList\(\)Ljava/util/List;$")
-
-SITES = {
-    "smali_classes3/di/d.smali": 1,
-    "smali_classes3/di/f0.smali": 1,
-    "smali_classes3/em/b.smali": 1,
-    "smali_classes3/fi/c.smali": 1,
-    "smali_classes3/ql/c.smali": 1,
-    "smali_classes3/qh/l.smali": 3,
-    "smali_classes3/tl/d0.smali": 1,
-    "smali_classes3/tl/t.smali": 1,
-    "smali_classes3/wl/g.smali": 1,
-}
-
 
 # The animation-aware back callback (za/d) implements android.window.OnBackAnimationCallback, API 34, and
 # za/c.b() only asks for an OnBackInvokedDispatcher, which exists from 33 - so on 33 the app builds a class
@@ -83,27 +76,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
     args = ap.parse_args(argv)
-    total = 0
     bad = []
-    for rel, expected in ():  # the Stream.toList sites are the patches' job; see the note above
-        path = os.path.join(args.tree, rel)
-        if not os.path.isfile(path):
-            bad.append("%s: missing" % rel)
-            continue
-        with open(path, encoding="utf-8") as fh:
-            lines = fh.read().split("\n")
-        n = 0
-        for i, line in enumerate(lines):
-            m = CALL.match(line)
-            if m:
-                lines[i] = m.group(1) + REPLACEMENT % m.group(2)
-                n += 1
-        if n != expected:
-            bad.append("%s: %d site(s), expected %d" % (rel, n, expected))
-            continue
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write("\n".join(lines))
-        total += n
     path = os.path.join(args.tree, BACK_CALLBACK)
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
@@ -122,8 +95,7 @@ def main(argv=None):
         print("error: the API-34 call sites are not where this file says they are; a tree change moved "
               "them, and guessing would be worse than stopping", file=sys.stderr)
         return 1
-    print("routed %d Stream.toList call(s) in %d file(s) through Api34.streamToList"
-          % (total, len(SITES)))
+    print("OK: back-callback guard is present; Stream.toList call sites are handled by patches/ORDER")
     return 0
 
 

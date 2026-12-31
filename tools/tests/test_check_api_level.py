@@ -15,7 +15,7 @@ class ResolvingReferenceTests(unittest.TestCase):
                 fh.write(""".class public LExample;
 .super Ljava/lang/Object;
 .implements Landroid/view/NewInterface;
-.method public run()V
+.method public run(Ljava/lang/Object;)V
     .locals 3
     sget-object v0, Landroid/view/View;->SEM_FLAG:Ljava/lang/Object;
     sput-object v0, Landroid/view/View;->SEM_FLAG:Ljava/lang/Object;
