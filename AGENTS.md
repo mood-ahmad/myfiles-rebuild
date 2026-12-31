@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: e9654b620bcacde5df9137ec1796e51bc1211150 -->
+<!-- state_commit: bedb3ab1a0095c6eeed5477f6628bd4df3ae5384 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -115,8 +115,11 @@ Proven, with the run that proves it:
   to `walk/crashes.txt` before it records the row. That crash is fixed (run `52924686821`: `select ok`,
   `delete ok`, `walk-probe.txt` gone from the list, 0 crashes), so the script now renames the row before
   it deletes it: Rename, clear the field with a run of DELs, type `walk-probe-renamed.txt`, confirm, check
-  the list carries the new name, then long-press that row and delete it. Copy and move come after rename
-  has a run behind it.
+  the list carries the new name, then long-press that row and delete it. That run, `52926119894`, came
+  back `fileops/rename missing - no Rename action after the long press`, and could not say what the
+  toolbar does offer - the one fact needed to fix it. Every `missing` row now carries the texts that
+  were on the screen, so the next run names the actions instead of leaving the label to be guessed.
+  Copy and move come after rename has a run behind it.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher
