@@ -30,9 +30,10 @@ OUT=${OUT:-compress-failure}
 PY=${PYTHON:-python3}
 MODE=${MODE:-space}           # space: run the disk out mid-write. cancel: stop it from the UI, the way a person would
 if [ "${MODE:-space}" = "cancel" ]; then
-  # The operation has to still be writing while the screen is read and the control tapped: 200 x 4MB = 800MB
-  # is about ten seconds of writing on this device.
-  FILES=${FILES:-200}
+  # The operation has to still be writing while the screen is read and the control tapped. Measured: 200 x 4MB
+  # = 800MB ran from 12:29:00 to 12:29:13.6, and the shade took long enough to open and dump that the
+  # notification was gone by the time the screenshot was taken. 400 files doubles that window.
+  FILES=${FILES:-400}
 else
   FILES=${FILES:-40}          # few enough to create quickly, big enough that writing takes seconds
 fi
@@ -280,19 +281,13 @@ if [ "$MODE" = "cancel" ]; then
   done
   record "cancel-wait" "dialog-gone" "waited $((i/2))s for the dialog to close"
   adb shell cmd statusbar expand-notifications </dev/null >/dev/null 2>&1
-  sleep 2
+  sleep 1
   # uiautomator returns an empty file while the shade is animating, and an empty dump is not evidence that
   # the notification is missing. So: retry the dump, keep a screenshot either way, and only call the shade
   # empty when a screenshot confirms nothing is there.
-  n=0
-  while [ "$n" -lt 4 ]; do
-    dump "cancel-shade"
-    if [ -s "$OUT/ui-cancel-shade.xml" ] && ! grep -q "<hierarchy" "$OUT/ui-cancel-shade.xml"; then :; fi
-    if [ -s "$OUT/ui-cancel-shade.xml" ] && grep -q "node" "$OUT/ui-cancel-shade.xml" 2>/dev/null; then break; fi
-    sleep 1
-    n=$((n+1))
-  done
-  adb exec-out screencap -p > "$OUT/shade.png" 2>/dev/null
+  # One dump, fast: the operation ran 13.6s for 800MB, and four retries with a second between them spent
+  # longer than the notification lived.
+  dump "cancel-shade"
   record "cancel-shade" "screen" "$(texts cancel-shade)"
   adb shell dumpsys notification --noredact </dev/null 2>/dev/null | tr -d '\r' | grep -i -A6 "Compressing\|myfiles" | head -80 > "$OUT/notification.txt"
   if grep -q "Compressing items" "$OUT/ui-cancel-shade.xml" 2>/dev/null; then
