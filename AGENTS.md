@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 3da395cbd8f9aa403d84fd23d6fccbde4db168d7 -->
+<!-- state_commit: f5105e26d677f66d516ce39d97ad6370892093c1 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -297,6 +297,11 @@ This is the part that caught the real defects; keep it.
   callers is not a fix; grep for the wrapper's name the same way as for the member it wraps. The wrapper
   now takes the "set the background colour" flag because one of the two branches deliberately did not set
   it, and the private method whose signature named `SemBlurInfo` is gone.
+- A catch that hides a member is not a wrapper that resolves it: `pl/k`'s three Samsung members were
+  "guarded" by `catch Throwable` handlers, which stops the crash and stops there - the member stays
+  counted, every call on AOSP still throws and fills in a stack trace, and the call is still made by a
+  resolving instruction the verifier had to look at. The three now go through `HiddenApiCompat`, with the
+  defaults the handlers were producing (`-1` for the lid state, nothing for the other two).
 - A wrapper that existed and five call sites that did not use it: `HiddenApiCompat.semIsPopOver` was
   written for `Configuration.semIsPopOver`, `yl/b:77` used it, and six other sites still called the
   member directly - the insets path among them. A wrapper is not adopted by existing it; every call site
@@ -475,7 +480,7 @@ drops Android 13 as well and needs the owner's decision, not ours.
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
 - Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
-  across 14 classes, and 27 references to Samsung members on AOSP types (22 members). Both measured at the commit this marker
+  across 14 classes, and 24 references to Samsung members on AOSP types (19 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.

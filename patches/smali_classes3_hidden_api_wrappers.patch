@@ -57,7 +57,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,1534 @@
+@@ -0,0 +1,1698 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -1585,6 +1585,170 @@ new file mode 100644
 +    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 +
 +    :done
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
++.end method
++
++.method public static semSetPendingIntentAfterUnlock(Landroid/app/KeyguardManager;Landroid/app/PendingIntent;Landroid/content/Intent;)V
++    .locals 5
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    const-string v1, "semSetPendingIntentAfterUnlock"
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Class;
++
++    const/4 v3, 0x0
++
++    const-class v4, Landroid/app/PendingIntent;
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x1
++
++    const-class v4, Landroid/content/Intent;
++
++    aput-object v4, v2, v3
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x2
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    aput-object p1, v1, v2
++
++    const/4 v2, 0x1
++
++    aput-object p2, v1, v2
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
++.end method
++
++.method public static semGetLidState(Landroid/hardware/input/InputManager;)I
++    .locals 5
++
++    const/4 v0, -0x1
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "semGetLidState"
++
++    const/4 v3, 0x0
++
++    check-cast v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v3, 0x0
++
++    check-cast v3, [Ljava/lang/Object;
++
++    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Integer;
++
++    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    const/4 v0, -0x1
++
++    return v0
++.end method
++
++.method public static semSetDefaultPointerIcon(ILandroid/view/PointerIcon;)V
++    .locals 5
++
++    :try_start_0
++    const-class v0, Landroid/view/PointerIcon;
++
++    const-string v1, "semSetDefaultPointerIcon"
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Class;
++
++    const/4 v3, 0x0
++
++    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x1
++
++    const-class v4, Landroid/view/PointerIcon;
++
++    aput-object v4, v2, v3
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x2
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v3
++
++    aput-object v3, v1, v2
++
++    const/4 v2, 0x1
++
++    aput-object p1, v1, v2
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
 +    return-void
 +
 +    :catch_0
