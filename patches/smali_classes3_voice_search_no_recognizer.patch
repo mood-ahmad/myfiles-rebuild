@@ -1,0 +1,24 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/SearchViewManager.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/SearchViewManager.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/SearchViewManager.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/SearchViewManager.smali
+@@ -738,10 +738,20 @@
+ 
+     if-eqz p0, :cond_8
+ 
++    # Voice search launches a speech intent. A plain AOSP image has no activity for
++    # android.speech.action.RECOGNIZE_SPEECH, and the launcher throws ActivityNotFoundException, which
++    # killed the process on run 52953931970. Nothing to handle the intent is not a reason to die: the
++    # microphone stays, the tap does nothing.
++    :try_start_voice
+     invoke-virtual {p0, p2}, Ld/c;->a(Ljava/lang/Object;)V
++    :try_end_voice
++    .catch Landroid/content/ActivityNotFoundException; {:try_start_voice .. :try_end_voice} :catch_voice
+ 
+     :cond_8
+     return-void
++
++    :catch_voice
++    return-void
+ .end method
+ 
+ .method private final initDelegator(Landroidx/fragment/app/q0;Ljk/a;)V

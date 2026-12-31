@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c7ddffb20ff8f3efe01ea8cff69fb66dc48a90ba -->
+<!-- state_commit: b54eb666168772ea981ac50c8eae562a16a4c0cc -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -128,6 +128,12 @@ Proven, with the run that proves it:
   which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
   put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
   stated position`. A run that shows the long press surviving is next.
+- **Voice search does not kill the app when nothing can handle it.** Run `52953931970` recorded
+  `ActivityNotFoundException: No Activity found to handle Intent { act=android.speech.action.RECOGNIZE_SPEECH
+  (has extras) }` from the voice-search path: a plain AOSP image has no speech recognizer, and the
+  launcher throws instead of returning. `SearchViewManager` now catches `ActivityNotFoundException`
+  around the launch. The microphone stays where it is and a tap on it does nothing on such a device;
+  hiding it when no recognizer resolves is a follow-up, not a crash. The tree assembles with the patch.
 - **The copy operation works now, and so does everything before it.** Run `52945221676` (api 33,
   headSha `f2e21979`): 16 routes ok, 5 missing, 0 crashes, and `download ok`, `select ok`, `rename ok`,
   `copy ok` ("walk-probe-renamed.txt is in /sdcard/Documents"), `delete ok`. The guard around
