@@ -31,6 +31,36 @@ PERMISSION_ELEMENTS = {
 }
 COMPONENT_ELEMENTS = {"activity", "service", "receiver", "provider"}
 
+TYPE_STRING = 0x03
+TYPE_INT_BOOLEAN = 0x12
+
+
+def read_boolean(data, a, strings):
+    """Read a boolean attribute at attribute offset `a`: (value, why_not).
+
+    value is True, False, or None when the attribute does not carry a boolean this file can resolve,
+    and why_not then says what it does carry. The type is the point: a compiled manifest stores
+    android:exported as a typed boolean (0 or 0xffffffff), but a manifest edited in place stores a
+    string-pool index or a resource id instead, and bool() on either of those reads "exported" for a
+    component that says false. Guessing the other way is worse, so an unreadable value is reported,
+    not assumed.
+    """
+    _ns, _nm, _raw, _vsize, _res0, dtype, dval = struct.unpack_from("<IIIHBBI", data, a)
+    if dtype == TYPE_INT_BOOLEAN:
+        return dval != 0, None
+    if dtype == TYPE_STRING:
+        if dval >= len(strings):
+            return None, "the string index %d is outside the string pool (%d strings)" \
+                         % (dval, len(strings))
+        text = strings[dval]
+        if text == "true":
+            return True, None
+        if text == "false":
+            return False, None
+        return None, "the value is the string %r, which is not a boolean" % text
+    return None, ("the value is type 0x%02x, which this check cannot resolve to a boolean without "
+                  "the resource table" % dtype)
+
 
 def read_manifest(path):
     if path.lower().endswith(".apk"):
@@ -145,17 +175,17 @@ def main(argv=None):
             _cnt = struct.unpack_from("<H", data, off + 28)[0]
             _start = struct.unpack_from("<H", data, off + 24)[0]
             _name = _exported = _perm = None
+            _unreadable = None
             for _i in range(_cnt):
                 _a = off + 16 + _start + _i * 20
                 _an = strings[struct.unpack_from("<I", data, _a + 4)[0]]
-                _dv = struct.unpack_from("<I", data, _a + 16)[0]
                 if _an == "name":
-                    _name = strings[_dv]
+                    _name = strings[struct.unpack_from("<I", data, _a + 16)[0]]
                 elif _an == "exported":
-                    _exported = bool(_dv)
+                    _exported, _unreadable = read_boolean(data, _a, strings)
                 elif _an == "permission":
-                    _perm = strings[_dv]
-            components.append([elem, _name, _exported, _perm, False])
+                    _perm = strings[struct.unpack_from("<I", data, _a + 16)[0]]
+            components.append([elem, _name, _exported, _perm, False, _unreadable])
         elif elem == "intent-filter" and components:
             components[-1][4] = True
         acount = struct.unpack_from("<H", data, off + 28)[0]
@@ -212,7 +242,13 @@ def main(argv=None):
     # the pre-Android-12 default. This manifest targets 37, where aapt2 rejects that, so
     # its presence here means the manifest came from somewhere else: treat it as exported
     # and unauthorised rather than assume.
-    for _elem, _name, _exported, _perm, _filter in components:
+    # An android:exported this file cannot read as a boolean is a separate answer, and a louder one:
+    # the check has no way to know whether the component is reachable, so it says that instead of
+    # calling the component exported.
+    for _elem, _name, _exported, _perm, _filter, _unreadable in components:
+        if _unreadable is not None:
+            bad.append("%s %s: android:exported cannot be read - %s" % (_elem, _name, _unreadable))
+            continue
         if (_exported or (_exported is None and _filter)) and not _perm \
                 and _name not in allowed_exported:
             bad.append("%s %s is exported without a permission and is not in the allowlist"
