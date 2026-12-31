@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 515c8e6b3c9599d42f3fac77514b3aebc5763b45 -->
+<!-- state_commit: ac0b3b5215915ce3f8c7f65f46b84587e0842dba -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -406,6 +406,14 @@ Each one exists because it failed first.
 4. **Re-run the fast judge at 34 after each of the above.** Bar: still green, so a 33 fix is shown not to
    have broken the level we already had.
 5. **arm64 with native libraries.** Bar: a green run with `arch=arm64-v8a strip_native=false`.
+   - **Second piece: `SemFloatingFeature` goes through a compat class.** Five call sites in
+     `smali_classes3/af/c.smali` and `smali_classes3/pl/c.smali` read Samsung's floating-feature flags
+     directly, and naming that class in an instruction throws `NoClassDefFoundError` on a plain image
+     before any guard can run. `SemFloatingFeatureCompat` reaches it through reflection instead, with
+     `getBoolean`/`getInt`/`getString` returning the default when the class is absent and calling the
+     same method on the same singleton when it is not. Measured on a patched tree before and after: the
+     class-operand count fell by exactly ten, so the ceiling goes 55 to 45 in the same commit. The tree
+     assembles (three dex, `dexdump` ok).
    - **First milestone-2 piece: `SemLog` is gone.** Five call sites across `smali_classes2/nd/a.smali` and
      `smali_classes2/zc/a.smali` logged through `com.samsung.android.util.SemLog`, which AOSP does not
      have; they now call `android.util.Log` with the same two- and three-argument shapes. Measured
