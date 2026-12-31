@@ -63,3 +63,27 @@ sender or a provider the app calls - which is what the AOSP job is for.
 this tree with the keystore secrets, installs it, launches `MainActivity`, and keeps the logcat,
 install log and a screenshot. With `minSdkVersion 36` the install is expected to fail on every AOSP
 image that exists today; that is the first fact the port has to change and the job proves it.
+
+## Which API floor, measured
+
+`tools/check_api_level.py` walks the smali and, for each candidate floor, counts the call sites whose
+platform API arrived later - using the platform's own `api-versions.xml` (from
+`$ANDROID_HOME/platforms/android-<N>/data/api-versions.xml`, not vendored: a stale copy would answer the
+question wrongly).
+
+Measured on the tree at the time of writing:
+
+| floor | browsing path | whole tree |
+| --- | --- | --- |
+| 26 | 23 call sites (20 distinct APIs) | 976 (462) |
+| 29 | 18 (17) | 645 (279) |
+| 31 | 4 (4) | 301 (107) |
+| 33 | - | 72 (41) |
+
+The browsing path's four above-31 calls, which are the whole cost of a floor of 31 there:
+`Geocoder$GeocodeListener.onError` and `Geocoder.getFromLocation(..., listener)` (`xm/s`, `xm/v`),
+`Bundle.getSerializable(String, Class)` (`xm/b`), `Intent.getParcelableExtra(String, Class)` (`xm/r`).
+
+That is the number the target should be chosen from: 31 is four changes on the browsing path, 29 is
+eighteen, 26 is twenty-three. The rest of the tree is a different order of magnitude - 301 above 31 -
+and that work belongs to the features the browsing milestone does not need.
