@@ -76,7 +76,10 @@ tap_text() {
 keep_logcat() {
   adb logcat -d -b crash </dev/null 2>/dev/null | tail -80 > "$OUT/crash-$1.txt"
   adb logcat -d -t 400 </dev/null 2>/dev/null | grep -i "FATAL\|$PKG" | tail -40 > "$OUT/logcat-$1.txt"
-  adb logcat -d -t 4000 </dev/null 2>/dev/null | grep KNOXDIAG | tail -20 > "$OUT/knox-$1.txt"
+  # The whole buffer, not a filtered slice: a grep that finds nothing has to mean "the line is not there",
+  # not "the window I looked through was too small".
+  adb logcat -d </dev/null 2>/dev/null > "$OUT/full-logcat-$1.txt"
+  grep KNOXDIAG "$OUT/full-logcat-$1.txt" | tail -20 > "$OUT/knox-$1.txt"
   diagnose "$1"
 }
 

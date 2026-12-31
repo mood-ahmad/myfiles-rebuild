@@ -107,6 +107,7 @@ jobs:
             compress-failure/diagnose-*.txt
             compress-failure/alive-*.txt
             compress-failure/knox-*.txt
+            compress-failure/full-logcat-*.txt
             compress-failure/report.txt
             compress-failure/listing-before.txt
             compress-failure/listing-after.txt
