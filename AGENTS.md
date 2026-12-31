@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5f2af86c8ecc82c526665f33f9116633033908f1 -->
+<!-- state_commit: 354f71b4ca99d362be161d8e1dec13d90f083a46 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -435,13 +435,19 @@ Each one exists because it failed first.
      same method on the same singleton when it is not. Measured on a patched tree before and after: the
      class-operand count fell by exactly ten, so the ceiling goes 55 to 45 in the same commit. The tree
      assembles (three dex, `dexdump` ok).
-   - **The floating-feature piece was reverted, and why.** Run `52953931970` (headSha `daf93834`) recorded
-     two crashes the previous run did not have, one of them `NoClassDefFoundError: pl.h` from a background
-     thread: `pl/h`'s class initialiser reads a version string through `pl/c` and parses it, and with the
-     compat class in place that string is null on AOSP, so `Integer.parseInt(null)` throws inside the
-     initialiser. The change measured ten operands and it assembled, but a change that turns a missing
-     feature into a dead class is not an improvement, so it is out until the call site tolerates a missing
-     version. `SemLog` stays: five operands, proven.
+   - **The floating-feature piece, reverted once and re-applied with the real cause fixed.** Run
+     `52953931970` (headSha `daf93834`) recorded `NoClassDefFoundError: pl.h` from a background thread. The
+     first reading of that - "`Integer.parseInt(null)` throws in the initialiser" - was wrong: `pl/h`'s
+     parse is already inside a `catch NumberFormatException`, and `parseInt(null)` throws exactly that, so
+     the parse was never the problem. The actual line is one above it in `pl/c.b`: after the compat returns
+     null, the method runs Kotlin's `Intrinsics.checkNotNullExpressionValue` (`j.d`), which throws
+     **NullPointerException** - and `pl/c.b` catches `NoClassDefFoundError` only, so the NPE escaped, the
+     initialiser of `pl/h` died, and every later use of `pl/h` threw `NoClassDefFoundError`. Samsung's own
+     `getString` never returned null, so the check was safe until a compat made null an ordinary answer.
+     The fix is in the compat's own call site: `pl/c.b` returns `""` when the compat answers null, the same
+     answer its `NoClassDefFoundError` path gives, and the Kotlin check still runs for real values. With
+     that, the piece is back in: five call sites through `SemFloatingFeatureCompat`, class operands 55 ->
+     45 across 13 classes, ceiling 55 -> 45 in the same commit. `SemLog` stays: five operands, proven.
    - **First milestone-2 piece: `SemLog` is gone.** Five call sites across `smali_classes2/nd/a.smali` and
      `smali_classes2/zc/a.smali` logged through `com.samsung.android.util.SemLog`, which AOSP does not
      have; they now call `android.util.Log` with the same two- and three-argument shapes. Measured
