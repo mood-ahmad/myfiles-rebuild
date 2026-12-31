@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali b/
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,89 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/Api34;
 +.super Ljava/lang/Object;
 +
@@ -55,5 +55,40 @@ new file mode 100644
 +    :old
 +    invoke-static {p0, p1, p2}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
 +    move-result v0
++    return v0
++.end method
++
++# WindowInsets.Type.systemOverlays() is API 34. It is the union of seven type masks that all exist from API
++# 30, so below 34 this rebuilds the same union instead of returning zero and pretending the device has no
++# system overlays - a wrong mask here changes layout, which is quieter than a crash and harder to find.
++.method public static systemOverlays()I
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-static {}, Landroid/view/WindowInsets$Type;->systemOverlays()I
++    move-result v0
++    return v0
++    :old
++    invoke-static {}, Landroid/view/WindowInsets$Type;->statusBars()I
++    move-result v0
++    invoke-static {}, Landroid/view/WindowInsets$Type;->navigationBars()I
++    move-result v1
++    or-int/2addr v0, v1
++    invoke-static {}, Landroid/view/WindowInsets$Type;->captionBar()I
++    move-result v1
++    or-int/2addr v0, v1
++    invoke-static {}, Landroid/view/WindowInsets$Type;->systemGestures()I
++    move-result v1
++    or-int/2addr v0, v1
++    invoke-static {}, Landroid/view/WindowInsets$Type;->mandatorySystemGestures()I
++    move-result v1
++    or-int/2addr v0, v1
++    invoke-static {}, Landroid/view/WindowInsets$Type;->displayCutout()I
++    move-result v1
++    or-int/2addr v0, v1
++    invoke-static {}, Landroid/view/WindowInsets$Type;->tappableElement()I
++    move-result v1
++    or-int/2addr v0, v1
 +    return v0
 +.end method

@@ -72,6 +72,13 @@ BACK_CALLBACK_AFTER = """    .locals 2
     return-object v0"""
 
 
+# WindowInsets.Type.systemOverlays() is API 34 and sits on the launch path of the inset handling.
+OVERLAYS_CALL = "smali_classes2/p1/i1.smali"
+OVERLAYS_BEFORE = "invoke-static {}, Landroid/view/WindowInsets$Type;->systemOverlays()I"
+OVERLAYS_AFTER = ("invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/Api34;->"
+                  "systemOverlays()I")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
@@ -108,6 +115,19 @@ def main(argv=None):
         print("za/e.a(): OnBackAnimationCallback guarded, falls back to za/x below 34")
     else:
         bad.append("%s: the back-callback method is not in the shape this file expects" % BACK_CALLBACK)
+
+    path = os.path.join(args.tree, OVERLAYS_CALL)
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    if OVERLAYS_AFTER in text:
+        pass
+    elif text.count(OVERLAYS_BEFORE) == 1:
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text.replace(OVERLAYS_BEFORE, OVERLAYS_AFTER, 1))
+        print("WindowInsets.Type.systemOverlays(): routed through Api34")
+    else:
+        bad.append("%s: expected one systemOverlays() call, found %d"
+                   % (OVERLAYS_CALL, text.count(OVERLAYS_BEFORE)))
 
     if bad:
         for b in bad:
