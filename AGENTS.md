@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 9e3c8a36f840647d92aa06bbc5ba009fd367aac4 -->
+<!-- state_commit: 1c8618e59709cabcbf277a335d590b669c289c62 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -402,6 +402,15 @@ This is the part that caught the real defects; keep it.
   destination path and, on IOException, on a source that vanished, or on cancel, threw or returned with
   the truncated zip still on disk under the user's chosen name - a file that looks real and opens with an
   error. The cleanup belongs in the failure path itself, not in a caller that may never see it.
+
+- The forced-failure scenario for the compress path (`tools/ci/compress-failure.sh`,
+  `.github/workflows/compress-failure.yml`) runs on a **push** to the branch that carries it, not on
+  `workflow_dispatch`: dispatch resolves a workflow that exists on the default branch, and the default
+  branch here is `main`, which this work does not touch. A push event runs a workflow defined on the
+  pushed branch, so the scenario runs on `port/aosp` with nothing landing on `main`. Both triggers are
+  in the file, so if it ever reaches `main` the dispatch path starts working by itself. The job answers
+  one question - after a compress fails mid-write, is the archive it was writing still on disk - and it
+  refuses to be green when the archive was never seen, because then the run proves nothing.
 
 ## Two traps that cost the most time here
 
