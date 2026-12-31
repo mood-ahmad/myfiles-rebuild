@@ -97,7 +97,168 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/MenuAppUpdateChe
  
      return-void
  .end method
-@@ -666,91 +579,7 @@
+@@ -291,9 +204,7 @@
+     invoke-direct {p1, p0}, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->setBadgeText(Landroid/view/MenuItem;)V
+ 
+     :cond_1
+-    invoke-direct {p1}, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->showCriticalUpdateDialog()Z
+-
+-    move-result p0
++    const/4 p0, 0x0
+ 
+     iget-object v0, p1, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->logTag:Ljava/lang/String;
+ 
+@@ -516,241 +427,10 @@
+     return-void
+ .end method
+ 
+-.method private final showCriticalUpdateDialog()Z
+-    .locals 9
+-
+-    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->context:Landroid/content/Context;
+-
+-    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    const-string v2, "getPackageName(...)"
+-
+-    invoke-static {v1, v2}, Lkotlin/jvm/internal/j;->d(Ljava/lang/Object;Ljava/lang/String;)V
+-
+-    invoke-static {v0, v1}, Lxm/l;->w(Landroid/content/Context;Ljava/lang/String;)J
+-
+-    move-result-wide v0
+-
+-    iget-object v2, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->context:Landroid/content/Context;
+-
+-    const-string v3, "context"
+-
+-    const/4 v4, 0x0
+-
+-    invoke-static {v2, v3, v2, v4}, Li3/q;->d(Landroid/content/Context;Ljava/lang/String;Landroid/content/Context;I)Landroid/content/SharedPreferences;
+-
+-    move-result-object v2
+-
+-    const-string v3, "critical_app_update_version"
+-
+-    const-wide/16 v5, 0x0
+-
+-    invoke-interface {v2, v3, v5, v6}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+-
+-    move-result-wide v2
+-
+-    const-string v7, "PreferenceUtils"
+-
+-    const-string v8, "get - critical_app_update_version "
+-
+-    invoke-static {v2, v3, v8, v7}, Li3/q;->l(JLjava/lang/String;Ljava/lang/String;)V
+-
+-    cmp-long v0, v2, v0
+-
+-    if-gez v0, :cond_0
+-
+-    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->logTag:Ljava/lang/String;
+-
+-    const-string v1, "showCriticalUpdateDialog() ] already updated"
+-
+-    invoke-static {v0, v1}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->context:Landroid/content/Context;
+-
+-    invoke-static {v0, v5, v6}, Lbn/a;->w(Landroid/content/Context;J)V
+-
+-    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->context:Landroid/content/Context;
+-
+-    invoke-static {v0}, Lqn/b;->q(Landroid/content/Context;)Ltl/v1;
+-
+-    move-result-object v0
+-
+-    iget p0, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->instanceId:I
+-
+-    iget-object v0, v0, Ltl/v1;->n:Ljava/lang/Object;
+-
+-    check-cast v0, Ljava/util/ArrayList;
+-
+-    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {v0, p0}, Ljava/util/ArrayList;->remove(Ljava/lang/Object;)Z
+-
+-    return v4
+-
+-    :cond_0
+-    cmp-long v0, v2, v5
+-
+-    if-lez v0, :cond_1
+-
+-    const/4 v4, 0x1
+-
+-    :cond_1
+-    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->context:Landroid/content/Context;
+-
+-    invoke-static {v0}, Lqn/b;->q(Landroid/content/Context;)Ltl/v1;
+-
+-    move-result-object v0
+-
+-    iget v1, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->instanceId:I
+-
+-    iget-object v0, v0, Ltl/v1;->n:Ljava/lang/Object;
+-
+-    check-cast v0, Ljava/util/ArrayList;
+-
+-    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v0, v1}, Ljava/util/ArrayList;->contains(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->logTag:Ljava/lang/String;
+-
+-    const-string v2, "showCriticalUpdateDialog() ] "
+-
+-    invoke-static {v2, v1, v4}, Li3/q;->r(Ljava/lang/String;Ljava/lang/String;Z)V
+-
+-    if-eqz v4, :cond_3
+-
+-    if-nez v0, :cond_3
+-
+-    sget-object v0, Lal/b;->b:Landroid/util/SparseArray;
+-
+-    iget p0, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->instanceId:I
+-
+-    invoke-static {p0}, Leg/b;->u(I)Lal/b;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0}, Lal/b;->c()Lal/a;
+-
+-    move-result-object p0
+-
+-    const/4 v0, 0x0
+-
+-    if-eqz p0, :cond_2
+-
+-    invoke-interface {p0}, Lal/a;->getCriticalAppUpdateDialog()Ljh/i;
+-
+-    move-result-object p0
+-
+-    goto :goto_0
+-
+-    :cond_2
+-    move-object p0, v0
+-
+-    :goto_0
+-    if-eqz p0, :cond_3
+-
+-    invoke-interface {p0, v0}, Ljh/i;->showDialog(Ljh/f;)V
+-
+-    :cond_3
+-    return v4
+-.end method
+-
  
  # virtual methods
  .method public final checkAppUpdate(Landroid/view/Menu;)V
