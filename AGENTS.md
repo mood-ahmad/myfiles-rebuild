@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: f5954d6cf724ff34617f1ce1caa601a95efdd929 -->
+<!-- state_commit: be3a09f97ce48a4062c6b2647843753001b83770 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -58,14 +58,22 @@ verdict yet, and one is unsettled.
 ### The last two runs, in full
 
 - 33: run **`52960832111`**, 34: run **`52960845802`**, both at `8cb88ad9`, both conclusion **failure**.
-- Walk in both: **16 ok, 1 missing, 4 unreachable-parent, 0 crash**. The missing one is
-  `settings/notifications` ("no node matching 'Notifications' after 3 swipe(s) up"). The four
-  unreachable-parent are `settings/general`, `settings/help`, `settings/about` and `settings/bottom`, all
-  "could not return to settings" - a `restore()` defect, not an app defect: once the settings list is
-  scrolled, the restore path cannot find its way back. Fix that before reading anything into those four.
-- File operations: `file operations exit: 2` four seconds after `== file operations ==`, with "the app was
-  not in front". `launch_home` gave the app one fixed 3-second sleep after a force-stop; it now polls for
-  the window up to 16 seconds. This is why no `walk/fileops.txt` was produced.
+- Walk at `f5954d6c`: **16 ok, 4 missing, 1 unreachable-parent, 0 crash.** The four missing are the four
+  settings entries (`settings/storage`, `notifications`, `general`, `help`), each "no node matching ... after
+  3 swipe(s) up" - a measured absence now that the swipes move, and the settings screenshot agrees: the
+  screen is Cloud accounts, File management, Advanced and nothing else. The one unreachable-parent is
+  `settings` itself: `restore()` demands a "Navigate up" from its parent `home/overflow`, and a popup on the
+  home screen has none. That check now exempts a popup parent and asks for the popup's own "Settings" item
+  instead.
+- File operations: **the harness now drives all seven and six are proven on the device.** Runs
+  `52971380792` (33) and `52971384015` (34) at `f5954d6c`, the commit that removed the scroll-feedback
+  crash: `create-folder worked`, `rename worked`, `copy worked`, `open-text worked` (the viewer shows the
+  file's own text), `open-image worked`, `delete worked` (`/sdcard/ops-renamed is gone`, free blocks
+  moved), and **`move failed` on a question, not a defect**: the copy step had already put a file of the
+  same name in the destination, so the app asked "Skip | Replace | Rename" and the harness recorded the
+  dialog as a failure. It answers Replace now.
+- The crash that had been invisible since the beginning: `android/view/ScrollFeedbackProvider`, see the
+  section below. Both runs above are crash-free, which is the first time a scrolling walk has been.
 - The last fully green pair predates the gate: run **`52936379059`** (33) and **`52934931418`** (34) at
   `3487ce22`. Green there means the walk only.
 

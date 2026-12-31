@@ -302,6 +302,13 @@ op_move() {
   tap_confirm "Move here" "Move" "Paste here" "Done" "OK" \
     || { fail move "no move-here/confirm action in the destination: $(seen)" ""; return; }
   sleep 3; dump || true
+  # The copy step already put a file of this name in the destination, so the app asks what to do about it:
+  # "You already have a file named walk-probe.txt in the destination folder. Skip | Replace | Rename".
+  # Runs 52971380792 and 52971384015 recorded that dialog as a failed move - the move had not happened and
+  # the screen was asking a question. Answer it, then judge the device.
+  if c=$(find_text "Replace"); then
+    tap_node "$c"; sleep 3; dump || true
+  fi
   screen=$(seen)
   if exists "$ROOT/$RENAMED/$NAME" && ! exists "$ROOT/$NAME"; then
     record move "worked" "$screen" "$NAME is in $ROOT/$RENAMED and gone from $ROOT"

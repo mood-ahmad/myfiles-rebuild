@@ -217,6 +217,15 @@ restore() {  # restore <parent route>
     tap_selector "$step" noswipe || return 1
   done
   dump || return 1
+  # home/overflow is a popup on the home screen, not a screen of its own: it has no "Navigate up" and never
+  # will, so the check below must not ask it for one. Its own first item is the evidence that it opened.
+  if [ "$parent" = "home/overflow" ]; then
+    if [ -z "$(find_plain "Settings")" ]; then
+      echo "restore could not open the home overflow menu, so $parent was never reached" >&2
+      return 1
+    fi
+    return 0
+  fi
   # A chain that never left home is not a restore, and it used to pass as one: runs 52959271982 and
   # 52964348422 recorded settings/storage as `ok` while the screenshot is the home screen
   # (walk/shots/settings_storage.png), because the taps never opened Settings and the route's own selector
