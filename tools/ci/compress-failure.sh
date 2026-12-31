@@ -145,6 +145,18 @@ zip_state() {  # zip_state -> "<name> <size>" or empty
     | awk 'NF>=5 {print $NF, $5}' | head -1
 }
 
+# ---------------------------------------------------------------- 0. a clean device and a running app
+# Both modes run in one emulator session, so this has to undo what the previous one left: the space filler
+# and eater hold hundreds of megabytes, and after a run the app is wherever the last step left it. The first
+# cancel attempt found the launcher on screen and created 40 of its 200 files for exactly these two reasons.
+echo "== 0/6 clean up after the previous mode and bring the app forward =="
+adb shell "rm -f $PARENT/filler $PARENT/eater $PARENT/cfail.zip" </dev/null >/dev/null 2>&1
+free_kb=$(adb shell "df /sdcard | tail -1 | awk '{print \$4}'" </dev/null 2>/dev/null | tr -d '\r ')
+record "clean" "free" "${free_kb:-?} KB free at the start"
+adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+adb shell am start -W -n "$ACT" </dev/null >/dev/null 2>&1
+sleep 5
+
 # ---------------------------------------------------------------- 1. sources
 echo "== 1/6 build the source folder =="
 adb shell "rm -rf $DIR; mkdir -p $DIR" </dev/null >/dev/null 2>&1

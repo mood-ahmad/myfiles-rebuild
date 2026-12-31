@@ -91,6 +91,51 @@ def parse_class(data):
     return methods
 
 
+def load_dex(jar_path, dexdump):
+    """The same table, from a jar that carries classes*.dex instead of class files.
+
+    The device's framework.jar has no .class entries at all: it is a zip of classes.dex, classes2.dex and a
+    pile of compat XML. The first version of this check read it with the class-file path, found nothing,
+    loaded zero classes, and reported "0 methods missing" - a clean bill of health from a check that had not
+    looked at anything. So this loader is used when the jar carries dex, and main() refuses to answer when
+    no class was loaded at all.
+    """
+    import subprocess
+    import tempfile
+    table = {}
+    with zipfile.ZipFile(jar_path) as z:
+        dexes = [n for n in z.namelist() if n.startswith("classes") and n.endswith(".dex")]
+        for name in dexes:
+            with tempfile.NamedTemporaryFile(suffix=".dex") as tmp:
+                tmp.write(z.read(name))
+                tmp.flush()
+                out = subprocess.run([dexdump, tmp.name], capture_output=True).stdout.decode("utf-8", "replace")
+            cls = None
+            sup = ""
+            methods = set()
+            last_name = None
+            for line in out.split("\n"):
+                if "Class descriptor" in line:
+                    if cls:
+                        table[cls] = (sup, methods)
+                    cls = line.split("'")[1][1:-1] if "'" in line else None
+                    sup = ""
+                    methods = set()
+                    last_name = None
+                elif cls is None:
+                    continue
+                elif "Superclass" in line:
+                    sup = line.split("'")[1][1:-1] if "'" in line else ""
+                elif line.strip().startswith("name"):
+                    last_name = line.split("'")[1] if "'" in line else None
+                elif line.strip().startswith("type") and last_name:
+                    methods.add(last_name + (line.split("'")[1] if "'" in line else ""))
+                    last_name = None
+            if cls:
+                table[cls] = (sup, methods)
+    return table
+
+
 def load_jar(jar_path):
     """class name -> (super name, set of method name+descriptor)."""
     table = {}
@@ -180,13 +225,20 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
     ap.add_argument("--jar", required=True)
+    ap.add_argument("--dexdump", default="dexdump", help="dexdump binary, for a jar that carries dex")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv[1:])
 
     if not os.path.exists(args.jar):
         print("error: no android.jar at %s (it ships with each SDK platform)" % args.jar, file=sys.stderr)
         return 2
-    table = load_jar(args.jar)
+    with zipfile.ZipFile(args.jar) as z:
+        has_dex = any(n.startswith("classes") and n.endswith(".dex") for n in z.namelist())
+    table = load_dex(args.jar, args.dexdump) if has_dex else load_jar(args.jar)
+    if len(table) < 100:
+        print("error: only %d classes loaded from %s - the jar is not a platform, so this check did not run"
+              % (len(table), args.jar), file=sys.stderr)
+        return 2
 
     unknown_class = collections.Counter()
     missing_method = collections.Counter()

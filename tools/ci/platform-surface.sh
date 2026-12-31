@@ -32,7 +32,24 @@ if [ "${size:-0}" -lt 1000000 ]; then
   exit 2
 fi
 
-$PY tools/check_platform_surface.py --tree "$TREE" --jar "$OUT/framework.jar" | tee "$OUT/report.txt"
+# The device jar carries dex, not class files, so the checker needs dexdump.
+DEXDUMP=${DEXDUMP:-}
+if [ -z "$DEXDUMP" ]; then
+  for candidate in "$ANDROID_HOME"/build-tools/*/dexdump "$ANDROID_SDK_ROOT"/build-tools/*/dexdump; do
+    [ -x "$candidate" ] && DEXDUMP=$candidate && break
+  done
+fi
+if [ -z "$DEXDUMP" ]; then
+  echo "::error::no dexdump found, so the device jar cannot be read" >&2
+  exit 2
+fi
+$PY tools/check_platform_surface.py --tree "$TREE" --jar "$OUT/framework.jar" --dexdump "$DEXDUMP" > "$OUT/report.txt" 2>&1
+status=$?
+cat "$OUT/report.txt"
+if [ "$status" = 2 ]; then
+  echo "::error::the platform-surface check did not run: $(tail -1 "$OUT/report.txt")" >&2
+  exit 2
+fi
 # The tool exits 0 even with findings; the count is what decides.
 if grep -q "^0 distinct methods missing" "$OUT/report.txt"; then
   exit 0
