@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b39887a0f8053fcb2c503d5e79a63daa548912fc -->
+<!-- state_commit: 670263e70c6fc201e9b5c3d170a36af3e5c083e8 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -127,7 +127,10 @@ Proven, with the run that proves it:
   still not arriving, with the original then deleted correctly. The step now waits eight seconds after
   the confirm instead of three, navigates back up instead of force-stopping the process that may still
   be writing, and records the screen the confirm left behind, so the next run says whether the copy was
-  refused, slow, or never submitted.
+  refused, slow, or never submitted. Run `52940033897` shows that screen was the launcher, with the app
+  still alive, so the question is now whether the file exists at all rather than what the app draws: the
+  step reads `/sdcard/Documents` with `ls` and judges the copy on that, and a row says both what the
+  filesystem holds and what the app showed.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads

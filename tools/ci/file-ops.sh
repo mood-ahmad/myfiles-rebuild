@@ -234,10 +234,16 @@ tap ${centre% *} ${centre#* }
 sleep 2
 dump || { record "fileops/copy" "dump-failed" "could not read Documents after copying"; exit 0; }
 after=$(rows_of "$NAME")
-if [ "$after" -ge 1 ]; then
+# The device's own answer, independent of the app's screens: after run 52940033897 the confirm left the
+# launcher and the app's Documents view showed nothing, which cannot tell "the copy did not happen" from
+# "the app did not show it". ls can.
+fs=$(adb shell ls -1 /sdcard/Documents 2>/dev/null | tr -d '\r' | paste -sd'|' -)
+if printf '%s' "$fs" | grep -qF "$NAME"; then
+  record "fileops/copy" "ok" "$NAME is in /sdcard/Documents; app view showed $after row(s), screen after the confirm: $after_confirm"
+elif [ "$after" -ge 1 ]; then
   record "fileops/copy" "ok" "$NAME is in Documents ($after row(s)); picker: $picker"
 else
-  record "fileops/copy" "failed" "$NAME is not in Documents after Copy; after the confirm: $after_confirm"
+  record "fileops/copy" "failed" "$NAME is not in /sdcard/Documents ($fs); screen after the confirm: $after_confirm"
 fi
 
 # Back to Download for the delete, from a cold start so no dialog is in the way.
