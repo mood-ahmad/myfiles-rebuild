@@ -803,21 +803,23 @@ probably that it is small: three notify sites, each with its channel next to it.
 (relative 479 in the method, absolute `:3943`), and the progress callback is invoked through `Lih/l;->d`
 (`:3746`). The same caveat as F-043 applies: if that delete fails, it is only logged. Nothing new to file.
 
-**The settings intents are a lead, and a loud one.** `tl/i1.c()` registers ten actions of the app's own
-namespace - `com.sec.android.app.myfiles.action.{ONE_DRIVE, GOOGLE_DRIVE, SHOW_CLOUD_IN_CATEGORIES,
-ALLOW_MOBILE_DATA_USAGE, SHOW_HIDDEN_SYSTEM_FILES, CUSTOMIZATION_SERVICE, PERMISSIONS, ABOUT_MYFILES,
-EDIT_HOME_LAYOUT, SELECT_TEXT}` - and `SettingHome` calls `startActivity` at `:1375`, `:2238`, `:2359` and
-`:3702` with **no** `ActivityNotFoundException` catch anywhere near them (0 occurrences within 60 lines
-either side). And the manifest declares none of those actions: the decoded `AndroidManifest.xml` has 0
-matches for `myfiles.action`, while `android.intent.action.MAIN` is present, so the extraction is sound.
+**The settings intents: false alarm, and the reason is worth keeping.** The ten actions
+`tl/i1.c()` registers are not how the rows reach their screens. `SettingsUtils.makeIntent`
+(`ui/utils/SettingsUtils.smali:190`) builds the `Intent` with `setComponent(new ComponentName(package,
+intentInfo.getClassName()))` - **explicit**, so no `<action>` declaration is needed and the manifest's
+silence about `myfiles.action.*` means nothing. The alarm was worth raising anyway, because of what the
+component's package literal is: `const-string v1, "com.sec.android.app.myfiles"` (`:207`) - the old package
+- and there are 35 files in the patched tree that still carry that literal.
 
-If those intents are implicit, every one of those rows throws `ActivityNotFoundException` when tapped and
-the app dies - which would be the largest defect found in this whole audit. I have **not** filed it as a
-row, because one read decides it and I ran out of room to make it: the `Intent` that reaches `startActivity`
-at `:1375` may set an explicit component or class, in which case no `<action>` declaration is needed and the
-missing actions mean nothing. The next read is exactly that - trace the `Intent` built for a settings row
-back to where its component or action is set - and then either file it with the four line numbers above or
-write the line that says the intents are explicit and this is a false alarm.
+That is not a defect either, and the measurement is what says so: `tools/patch_package_refs.py --rewrite`
+runs during the build (`tools/pipeline/build.sh:354`), moves 40 sites, and rewrites this one to
+`com.mhmdahmd.myfiles` - checked by running it on the patched tree and reading the line afterwards. And
+`build.sh:697` runs the same tool in `--check` mode, so a missed reference fails the build rather than the
+screen.
 
-That is the one thing in the register tonight that could change what he does next, so it goes first in the
+So a settings row is explicit, correctly packaged, and resolves. Fourth suspicion killed by reading, and the
+one where being wrong would have cost the most: I was one command away from telling him every settings row
+crashes on tap.
+
+
 morning, ahead of F-044.
