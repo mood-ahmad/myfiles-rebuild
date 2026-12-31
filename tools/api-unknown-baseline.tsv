@@ -1,4 +1,4 @@
-# ratchet: 88
+# ratchet: 84
 # Classes named in an instruction that resolves them, which neither this tree
 # defines nor the API table knows. They are absent on AOSP, not merely newer, so
 # the floor gate cannot see them. A new one fails the build; this list only
@@ -9,20 +9,15 @@ android/graphics/pdf/content/PdfPageTextContent	smali_classes3/xi/w.smali
 android/media/LoudnessCodecController	smali_classes2/o3/j0.smali
 android/media/LoudnessCodecController	smali_classes3/di/s0.smali
 android/media/LoudnessCodecController	smali_classes3/lj/f.smali
-android/os/SemSystemProperties	smali_classes2/com/samsung/android/lib/episode/EpisodeUtils.smali
-android/os/SemSystemProperties	smali_classes2/com/samsung/android/rubin/sdk/common/condition/CscChinaRepository.smali
-android/os/SemSystemProperties	smali_classes3/com/samsung/android/sdk/ocr/SOCRecognizerBase.smali
-android/os/SemSystemProperties	smali_classes3/pl/d.smali
-android/os/SemSystemProperties	smali_classes3/pl/j.smali
-android/os/SemSystemProperties	smali_classes3/tl/v.smali
-android/os/SemSystemProperties	smali_classes3/tl/z.smali
-android/os/SemSystemProperties	smali_classes3/zi/e.smali
+android/media/LoudnessCodecController$OnLoudnessCodecUpdateListener	smali_classes2/r3/g.smali
+android/os/VibrationEffect$SemMagnitudeType	smali_classes3/af/i.smali
 android/view/ScrollFeedbackProvider	smali_classes2/i9/i.smali
 android/view/ScrollFeedbackProvider	smali_classes2/p1/t.smali
-android/view/SemBlurInfo$Builder	smali_classes3/com/sec/android/app/myfiles/ui/AbsDialogStyleActivity.smali
+android/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener	smali_classes3/ge/a.smali
 android/widget/HoverPopupWindow	smali_classes3/ze/b.smali
 androidx/graphics/lowlatency/BufferInfo	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL$mFrontBufferRendererCallbacks$1.smali
 androidx/graphics/lowlatency/GLFrontBufferedRenderer	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL.smali
+androidx/graphics/lowlatency/GLFrontBufferedRenderer$Callback	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL$mFrontBufferRendererCallbacks$1.smali
 androidx/graphics/lowlatency/GLFrontBufferedRenderer$Callback	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL.smali
 com/android/extensions/appfunctions/AppFunctionException	smali_classes2/z8/c.smali
 com/android/extensions/appfunctions/AppFunctionService	smali_classes2/com/google/android/appfunctions/service/MainAppFunctionService.smali
@@ -77,6 +72,7 @@ org/conscrypt/Conscrypt	smali_classes3/hv/g.smali
 org/conscrypt/Conscrypt	smali_classes3/iv/i.smali
 org/conscrypt/Conscrypt	smali_classes3/iv/j.smali
 org/conscrypt/Conscrypt$Version	smali_classes3/hv/e.smali
+org/conscrypt/ConscryptHostnameVerifier	smali_classes3/hv/f.smali
 org/conscrypt/ConscryptHostnameVerifier	smali_classes3/hv/g.smali
 org/openjsse/net/ssl/OpenJSSE	smali_classes3/hv/l.smali
 sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/k1.smali

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5ac2ce4e805dbd071491732b2f04ea03f97279a0 -->
+<!-- state_commit: ed22f53bed3385a3b51c21284dd9a24306f6c169 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -282,8 +282,18 @@ resolves it, no opinion is the same as unguarded.
 
 So `check_api_level.py` now has a second baseline, `tools/api-unknown-baseline.tsv`: every class named in
 an instruction that resolves it (invoke, `new-instance`, `check-cast`, `const-class`, `instance-of`, a
-catch clause) which neither the tree defines nor the API table knows. Today that is 54 classes over 88
-sites, `ScrollFeedbackProvider` among them, and it only shrinks. The gate is proved to fail: delete its
+catch clause, a field read or write, an array creation, or a `.super`/`.implements` declaration) which
+neither the tree defines nor the API table knows. Today that is 55 classes over 84 sites,
+`ScrollFeedbackProvider` among them, and it only shrinks.
+
+The wider operand set made five sites visible that the first scan could not see, all of them in the base
+APK rather than in a patch: `LoudnessCodecController$OnLoudnessCodecUpdateListener` in `r3/g`,
+`VibrationEffect$SemMagnitudeType` in `af/i`, `ConscryptHostnameVerifier` in `hv/f`,
+`GLFrontBufferedRenderer$Callback` in the S Pen low-latency renderer, and
+`AccessibilityManager$HighContrastTextStateChangeListener` in `ge/a`. Four are class-level `.implements`
+of a type the API table omits because it is nested or Samsung's; the fifth, `ge/a`, is now unreachable
+below 34. Eight `SemSystemProperties` sites left the list at the same time, when those reads moved behind
+reflection. The gate is proved to fail: delete its
 line and the tool names `android/view/ScrollFeedbackProvider in smali_classes2/p1/t.smali` and exits 1.
 
 ### Two crashes fixed today, and what re-applying needs
