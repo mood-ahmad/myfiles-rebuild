@@ -12,6 +12,7 @@ name: aosp-smoke
 run-name: >-
   aosp-smoke ${{ inputs.arch || 'x86_64' }} api${{ inputs.api_level || '34' }}
   ${{ (inputs.strip_native == 'false' && 'real (native libs present)') || 'fast (java layer only)' }}
+  ${{ inputs.resource_rebuild == '1' && 'resource-rebuild' || '' }}
 
 on:
   workflow_dispatch:
@@ -28,6 +29,10 @@ on:
         description: "AOSP API level to boot (33, 34, 35 - below 33 the APK cannot install)"
         required: false
         default: "34"
+      resource_rebuild:
+        description: "Rebuild resources.arsc from the tree (1) instead of the patched original table (0)"
+        required: false
+        default: "0"
 
 jobs:
   smoke:
@@ -96,7 +101,8 @@ jobs:
         if: env.KS_B64 != ''
         run: |
           chmod +x tools/build.sh
-          SMOKE_STRIP_NATIVE=${{ inputs.strip_native == 'true' && '1' || '0' }} ./tools/build.sh
+          SMOKE_STRIP_NATIVE=${{ inputs.strip_native == 'true' && '1' || '0' }} \
+            RESOURCE_REBUILD=${{ inputs.resource_rebuild || '0' }} ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
 
       # A judge that can be green without having tested anything is worse than no judge, because we
