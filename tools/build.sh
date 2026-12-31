@@ -582,6 +582,19 @@ if ! "$PYTHON" "$ROOT/tools/check_resource_ids.py" --apk "$OUT" --tree "$TREE" \
 fi
 grep -E "^OK:" "$IDS_REPORT" || true
 
+# 6. every content:// literal in the tree must name an authority the built manifest
+#    declares, or another app's. A near miss - the wrong case, an old name a patch put
+#    back by hand - does not throw: query() falls through to NO_MATCH and the feature is
+#    silently dead. The authorities are read from the built APK, because that manifest is
+#    what the system registers; the literals are read from the tree the dex came from.
+URI_REPORT=$WORK/verify-content-uris.txt
+if ! "$PYTHON" "$ROOT/tools/check_content_authorities.py" --apk "$OUT" --tree "$TREE" \
+       --map "$WORK/authority-map.json" > "$URI_REPORT" 2>&1; then
+  grep -vE "^OK:" "$URI_REPORT" | sed 's/^/   /' || true
+  echo "a content:// literal names an authority the built manifest does not declare" >> "$PROBLEMS"
+fi
+grep -E "^OK:" "$URI_REPORT" || true
+
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.
 if [ -s "$PROBLEMS" ]; then

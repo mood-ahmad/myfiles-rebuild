@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: eee956e99c55ba24e97b82b09698b785eb9a75fc -->
+<!-- state_commit: b654ef36d16c042dd5a6835fee20fdc7a3c03b94 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -215,6 +215,7 @@ hard way:
 | `tools/check-env.sh` | JDK, build-tools (with `-P`), keystore, certificate fingerprint | a missing tool used to fail mid-build with a cryptic error |
 | `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 60 (`tools/ratchets.env`) | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
 | `tools/check_agents.py` | this file's `state_commit` is not stale | a file that describes the project must not quietly describe a past version of it |
+| `tools/check_content_authorities.py` | every `content://` literal in the tree names an authority the **built** manifest declares, or another app's; fails on a case-only near miss and on an authority the rename map names but the manifest does not declare | a content Uri with the wrong case does not throw - `query()` falls through to `NO_MATCH` and the feature is silently dead. The authorities are read from the APK because that is what the system registers, and one patch had already baked the renamed literal in by hand, so nothing was left for the pipeline to rewrite and nothing objected |
 | `tools/verify.sh` | the same tree guards as the build (class references, the vendor ratchets, this file's marker, and the API-level and resource-id reports when their inputs are given), against a tree that is already decoded | every guard lived inside `build.sh`, so answering "is this tree clean" cost a full decode and repack, and a guard could not be shown to fire without one |
 | `tools/ratchets.env` | the two numbers `check_vendor_classes.py` is held to, in one place | `build.sh` and `tools/verify.sh` hold a tree to the same ratchets, and a second copy of a number is how a number stops being true |
 
@@ -309,6 +310,13 @@ This is the part that caught the real defects; keep it.
   false would have told a TalkBack user their screen reader was off and skipped the handling written for
   them, which is a silent wrong answer rather than a crash. When a member has an AOSP twin, the wrapper
   calls the twin.
+- Two rewrites of the same name, and no check that they agree: the manifest's provider authorities and the
+  code's `content://` literals both move, one through `patch_manifest.py`'s map and one through
+  `patch_authorities.py`, and nothing compared the result against the authorities the built APK
+  actually declares. A near miss does not throw - `query()` returns `NO_MATCH` and the screen is
+  quietly empty - so the defect is invisible in a log and in a UI walk. `check_content_authorities.py`
+  now reads the authorities out of the built APK and fails the build on a literal that names
+  anything else this app should have declared.
 - A wrapper that existed and five call sites that did not use it: `HiddenApiCompat.semIsPopOver` was
   written for `Configuration.semIsPopOver`, `yl/b:77` used it, and six other sites still called the
   member directly - the insets path among them. A wrapper is not adopted by existing it; every call site
