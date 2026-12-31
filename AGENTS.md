@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c420833276e7c77d7a38e694ba3a01366c731f9b -->
+<!-- state_commit: efbf9932090172793e67957448de47eb1a593d4b -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -31,41 +31,35 @@ trunk.
 
 ## Where the work stands (2026-12-31)
 
-**Merged head: `7db23d02`** - `port/aosp` merged into `main`. Every commit on both branches is an
-ancestor of it: `git merge-base --is-ancestor origin/port/aosp HEAD` and the same for `origin/main` both
-return true. Nothing was dropped, and `patches/apply.sh` applies all 49 patches to a fresh copy of the
-pristine tree at that commit.
-
 Proven, with the run that proves it:
 
 - **The app launches on Android 13 (API 33) and shows the real home screen.** Run `52903529626`
   (`api_level=33`, headSha `3f450c8f`): six tiles, Recent files, Internal storage 2.1 GB / 8.0 GB (26%
-  used), Utilities > Manage storage, search bar with mic. That is the screen the 34 judge showed, at the
-  level the artifact claims.
-- **The fast judge at 34 is green at the merged head.** Run `52905494421` (`api_level=34`, headSha
-  `7db23d02`): install, launch, walk.
-- **The API floor gate runs inside the CI build** and passes at the merged head (the `Platform table for
-  the API floor gate` step succeeded; `build.sh` then held the tree to the baseline).
+  used), Utilities > Manage storage, search bar with mic - the same screen the 34 judge showed, at the
+  level the artifact claims. `minSdk` is 33 and the owner chose it: Android 13 stays supported.
+- **The fast judge at 34 is green** on the merged head `7db23d02` (run `52905494421`).
+- **`port/aosp` is merged into `main`** and every commit on both branches is an ancestor of the merge
+  (`git merge-base --is-ancestor origin/port/aosp HEAD`), with all patches applying cleanly to a fresh
+  copy of the pristine tree.
+- **The API floor gate runs inside the CI build** and passes, and it now counts field reads as well as
+  invoke instructions - it could not see `AccessibilityAction.ACTION_SCROLL_IN_DIRECTION` (API 34) until
+  that crash proved the blind spot.
+- **The walk harness now refuses to walk another app's screen**: it checks the focused window before it
+  reads or taps, records `wrong-app` when the app is not in front, verifies every `uiautomator dump`
+  (`dump-failed`), and exits 2 for either, which the smoke script reports as a harness failure. Proven
+  against a fake adb in three cases: app focused (walk runs), launcher focused (`wrong-app`, exit 2),
+  dump failing with the app in front (`dump-failed`, exit 2).
 
 Not proven, and not to be described as proven:
 
-- **The walk at 33** has not been re-run since the harness learned to check which window has focus, so
-  its old verdict (thirteen routes "missing" behind the launcher) is void rather than explained. The
-  harness now stops with `::error::the walk cannot start` when `$PKG` is not the focused window, so a
-  rerun is either a real verdict or a loud stop - never a quiet walk of the launcher.
-- **The floor ratchet.** The baseline holds 54 above-floor call sites; it has never been shown to shrink
-  by one through a real fix. The gate is proven to fail; the ratchet is proven to refuse growth; the
-  shrinking is the work still owed.
-- **Two crashes the judge found are fixed, one of them confirmed by the next run.** Run `52903083041`
-  (headSha `2e611590`) crashed on eight of twenty-one routes at
-  `AccessibilityManager.semIsScreenReaderEnabled`, a Samsung member on an AOSP type; guarded in
-  `2636863f`. The next run (`52905517039`, headSha `3acc087f`) walked the same table and got 12 ok, 1
-  crash: every file-list screen opened. That one remaining crash was `SortedSet.getFirst()` (Java 21,
-  API 35) in `SectionIndexerHandler`, fixed in `c159a31c` - not yet confirmed by a run.
-- **The arm64 judge with native libraries** has never passed. The one attempt (`52899925352`) timed out
-  booting the emulator, which says nothing about the app.
-- **The local judge route** (your own emulator, `tools/ci/aosp-smoke.sh` directly) is documented below
-  but has never been run on this machine - there is no Android SDK or KVM here.
+- **A clean walk at 33.** The harness is fixed; the walk that proves it has not finished a run yet. This
+  is the next verdict owed.
+- **The floor ratchet has never shrunk.** The baseline holds 55 above-floor sites, the gate is proven to
+  fail and the ratchet to refuse growth, but no line has yet been removed by a real fix.
+- **arm64 with native libraries** has never passed. The one attempt (`52899925352`) timed out booting the
+  emulator, which says nothing about the app.
+- **The local judge route** (your own emulator) is documented below but has never been run on this
+  machine - there is no Android SDK or KVM here.
 
 ## The route: build, judge, walk
 
