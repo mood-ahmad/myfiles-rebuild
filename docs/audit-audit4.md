@@ -532,8 +532,29 @@ Ported and re-proved on this base, with the tree the repo actually builds at `54
 - **F-040**, commit `e8f0a52f`, unchanged in substance: the sender check applies at zero offset on this base, the smali
   assembles (58,935,154 bytes), and the unknown-class gate is unchanged by it (79 pairs, 449 instructions).
 
-Still to port, in this order, none of them done here: the member rule (`tools/guards/check_vendor_classes.py:53` is still
-`SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")`, name-dependent, so a non-`sem` member on an AOSP type is invisible),
-`--add-permission` in `tools/identity/patch_manifest.py` (0 occurrences), `judge_expect`'s third outcome in
-`tools/ci/ui-walk.sh` (`judge_expect` present, `unchecked` absent), the walk dumps in `aosp-smoke.yml` (absent), and every
-number in the earlier sections of this file, which were measured on `d78e7a88` and are not this base's numbers.
+Re-measured on `54a7a3bd` after the four ported commits, on the tree described above:
+
+| number | this base | how |
+| --- | --- | --- |
+| patches applied | 85 in `ORDER`, 85 on disk | `patches/apply.sh`, every one at zero offset |
+| unknown-class gate | 52 class(es), 79 pair(s), 449 instruction(s) | `tools/check_api_level.py` with android-34's `api-versions.xml` |
+| vendor class operands | 47 site(s), 13 class(es) | `tools/guards/check_vendor_classes.py`; `VENDOR_MAX` moved 45 -> 47 |
+| Samsung members on AOSP types | 13 site(s), 12 member(s) | same tool, `VENDOR_MEMBER_MAX` 13 |
+| manifest | 142 uses-permission in the base, 143 with `--add-permission android.permission.PACKAGE_USAGE_STATS`; size field 109,772 = the file length | the build's own `patch_manifest.py` invocation on `base/myfiles-15.6.03.3.apk` |
+| manifest verification | 189 permission/provider attributes checked, green | `tools/verify_manifest.py --exported-allowlist tools/exported-allowlist.txt` |
+| assembler | 58,935,154 bytes | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` on the tree with all 85 patches |
+| tests | 16 python tests and 1 shell test, all green | `python -m unittest discover -s tools/tests -p "test_*.py"`, then `bash tools/tests/test_*.sh` |
+
+Still not re-measured on this base, and therefore still quoting `d78e7a88` numbers above: the resource-file
+count (2,042), the 52/52 compat lookups, the manifest fixtures (11/11), and every walk status in the harness
+sections - those last ones need a device, not a base.
+
+Dropped, with the reason, rather than ported: the name-agnostic member rule. `tools/guards/check_platform_surface.py`
+already answers that question better - it reads android.jar's class files and walks supers, and its docstring records why
+`api-versions.xml` is the wrong source for it. Against this table the rule reported 40 members, among them
+`java/lang/StringBuilder->setCharAt(IC)V` and `android/view/View->setFrameContentVelocity(F)V`, which AOSP has: the table
+lists only members introduced after a class's base level. Shipping it would have been a second, worse version of a check
+the repo already has. What did port from that area is the `android/Sem` class rule, because the prefix list cannot see a
+Sem class in an `android/` subpackage (`android/content/pm/SemUserInfo`, two operands in `smali_classes3/tl/x1.smali`).
+
+Ported since: `--add-permission` (`d7c4a11b`), `judge_expect`'s third outcome and the walk dumps (`f0ef282b`).
