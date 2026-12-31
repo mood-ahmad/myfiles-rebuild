@@ -86,6 +86,81 @@ class VendorParameterRegisterTests(unittest.TestCase):
         self.assertIn("catch", out)
         self.assertIn("REFUSE:", err)
 
+    def run_checker_files(self, files):
+        with tempfile.TemporaryDirectory() as root:
+            for rel, content in files.items():
+                path = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(content)
+            old_argv = sys.argv
+            sys.argv = ["check_vendor_classes.py", "--tree", root, "--max", "0", "--max-members", "0"]
+            out = io.StringIO()
+            err = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    result = check_vendor_classes.main()
+            finally:
+                sys.argv = old_argv
+            return result, out.getvalue(), err.getvalue()
+
+    def airview_guard_files(self, branch="if-nez"):
+        return {
+            "smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewImp.smali": """.class public final Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
+.super Ljava/lang/Object;
+.implements Lcom/samsung/android/widget/SemHoverPopupWindow$OnSetContentViewListener;
+""",
+            "smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewListenerHelper.smali": """invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->hasSemHoverPopupListener()Z
+move-result v5
+%s v5, :cond_airview
+goto :cond_8
+:cond_airview
+new-instance p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
+""" % branch,
+            "smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali": """.method public static hasSemHoverPopupListener()Z
+    const/4 v0, 0x0
+    :try_start_0
+    const-string v1, "com.samsung.android.widget.SemHoverPopupWindow$OnSetContentViewListener"
+    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
+    move-result-object v1
+    if-eqz v1, :done
+    const/4 v0, 0x1
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+    :done
+    return v0
+    :catch_0
+    const/4 v0, 0x0
+    return v0
+.end method
+"""
+        }
+
+    def test_airview_vendor_interface_is_allowed_only_behind_exact_runtime_probe(self):
+        result, out, err = self.run_checker_files(self.airview_guard_files())
+        self.assertEqual(result, 0)
+        self.assertIn("guarded type-declaration 1", out)
+        self.assertIn("OK: 0 site(s), ratchet 0", out)
+        self.assertNotIn("REFUSE:", err)
+
+    def test_airview_interface_guard_with_inverted_branch_is_not_allowed(self):
+        result, out, err = self.run_checker_files(self.airview_guard_files("if-eqz"))
+        self.assertEqual(result, 1)
+        self.assertIn("type-declaration", out)
+        self.assertIn("REFUSE:", err)
+
+    def test_airview_interface_guard_must_probe_nested_interface_not_outer_class(self):
+        files = self.airview_guard_files()
+        key = "smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali"
+        files[key] = files[key].replace(
+            "SemHoverPopupWindow$OnSetContentViewListener",
+            "SemHoverPopupWindow"
+        )
+        result, out, err = self.run_checker_files(files)
+        self.assertEqual(result, 1)
+        self.assertIn("type-declaration", out)
+        self.assertIn("REFUSE:", err)
+
     def test_interface_declaration_vendor_type_counts_as_class_operand(self):
         result, out, err = self.run_checker(""".class public LExample;
 .super Ljava/lang/Object;

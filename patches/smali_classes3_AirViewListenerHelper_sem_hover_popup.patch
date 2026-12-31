@@ -39,11 +39,11 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewL
      if-eqz v2, :cond_8
  
      :cond_7
-+    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->hasSemHoverPopupWindow()Z
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->hasSemHoverPopupListener()Z
 +
 +    move-result v5
 +
-+    if-eqz v5, :cond_airview
++    if-nez v5, :cond_airview
 +
 +    goto :cond_8
 +

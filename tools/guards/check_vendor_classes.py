@@ -56,6 +56,71 @@ SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")
 # the shipped APK - and a reference to one is a build defect that tools/check_class_refs.py reports.
 APP_NAMESPACES = ("com/sec/android/app/myfiles/", "com/moodahmad/")
 
+# One Samsung interface type is deliberately retained behind a runtime class-presence guard.
+# AirViewImp cannot be loaded where this nested interface is absent; AirViewListenerHelper must
+# prove the exact interface exists before the sole new-instance site is reachable. This is not a
+# generic exemption: the structural proof below is checked on every build and in regression tests.
+AIRVIEW_LISTENER = "com/samsung/android/widget/SemHoverPopupWindow$OnSetContentViewListener"
+AIRVIEW_CLASS = "com/sec/android/app/myfiles/ui/view/airview/AirViewImp"
+AIRVIEW_FILE = "smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewImp.smali"
+AIRVIEW_HELPER_FILE = "smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewListenerHelper.smali"
+HIDDEN_API_FILE = "smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali"
+
+
+def airview_type_guard_is_safe(tree):
+    """Prove the sole AirViewImp construction is gated by Class.forName of its exact interface."""
+    def read(rel):
+        path = os.path.join(tree, rel)
+        if not os.path.isfile(path):
+            return None
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            return fh.read()
+
+    hidden = read(HIDDEN_API_FILE)
+    helper = read(AIRVIEW_HELPER_FILE)
+    if hidden is None or helper is None:
+        return False
+
+    method = ".method public static hasSemHoverPopupListener()Z"
+    start = hidden.find(method)
+    if start < 0:
+        return False
+    end = hidden.find(".end method", start)
+    if end < 0:
+        return False
+    body = hidden[start:end]
+    if ('const-string v1, "' + AIRVIEW_LISTENER + '"' not in body
+            or "Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;" not in body
+            or ".catch Ljava/lang/Throwable;" not in body
+            or ":catch_0" not in body
+            or "const/4 v0, 0x0" not in body):
+        return False
+
+    probe = "invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->hasSemHoverPopupListener()Z"
+    result = helper.find("move-result v5")
+    call = helper.find(probe)
+    branch = helper.find("if-nez v5, :cond_airview")
+    skip = helper.find("goto :cond_8", branch)
+    label = helper.find(":cond_airview", skip)
+    create = helper.find("new-instance p0, L" + AIRVIEW_CLASS + ";", label)
+    if min(call, result, branch, skip, label, create) < 0:
+        return False
+    if not (call < result < branch < skip < label < create):
+        return False
+
+    # There must be exactly one construction site, and it must be the guarded one above.
+    constructions = []
+    for root, _dirs, files in os.walk(tree):
+        for name in files:
+            if not name.endswith(".smali"):
+                continue
+            path = os.path.join(root, name)
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                for lineno, line in enumerate(fh, 1):
+                    if "new-instance" in line and "L" + AIRVIEW_CLASS + ";" in line:
+                        constructions.append((os.path.relpath(path, tree), lineno))
+    return len(constructions) == 1 and constructions[0][0] == AIRVIEW_HELPER_FILE
+
 
 def defined_classes(tree):
     out = set()
@@ -109,6 +174,8 @@ def main():
     member_sites = collections.defaultdict(list)
     by_class = collections.Counter()
     sites = collections.defaultdict(list)
+    guarded_type_sites = []
+    airview_guard_safe = airview_type_guard_is_safe(args.tree)
     scanned = 0
     for root, _dirs, files in os.walk(args.tree):
         for name in sorted(files):
@@ -151,6 +218,10 @@ def main():
                         if not m:
                             continue
                         cls = m.group(1)
+                        if (kind == "type-declaration" and cls == AIRVIEW_LISTENER
+                                and rel == AIRVIEW_FILE and airview_guard_safe):
+                            guarded_type_sites.append("%s:%d" % (rel, lineno))
+                            break
                         if cls in have or cls in aosp:
                             break
                         if cls.startswith(("java/", "javax/", "kotlin/")):
@@ -180,6 +251,9 @@ def main():
     for kind, _rx in KINDS:
         if by_kind[kind]:
             print("  %-12s %d" % (kind, by_kind[kind]))
+    if guarded_type_sites:
+        print("guarded type-declaration 1: %s (exact interface probe before the only construction)"
+              % ", ".join(guarded_type_sites))
     mtotal = sum(member_kind.values())
     print("Samsung members on types AOSP has: %d site(s), %d member(s)"
           % (mtotal, len(member_sites)))

@@ -2173,13 +2173,13 @@ new file mode 100644
 +# a device without that interface - the failure is at class resolution, not at a call inside it. The answer is
 +# to ask whether the interface exists before constructing it, which is what this does: a string Class.forName,
 +# no Samsung operand anywhere in the test.
-+.method public static hasSemHoverPopupWindow()Z
++.method public static hasSemHoverPopupListener()Z
 +    .locals 2
 +
 +    const/4 v0, 0x0
 +
 +    :try_start_0
-+    const-string v1, "com.samsung.android.widget.SemHoverPopupWindow"
++    const-string v1, "com.samsung.android.widget.SemHoverPopupWindow$OnSetContentViewListener"
 +
 +    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 +
