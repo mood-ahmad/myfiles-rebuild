@@ -271,7 +271,7 @@ echo "   checking for Samsung class operands AOSP cannot resolve"
 : "${VENDOR_MAX:?tools/ratchets.env did not set VENDOR_MAX}"
 : "${VENDOR_MEMBER_MAX:?tools/ratchets.env did not set VENDOR_MEMBER_MAX}"
 "$PYTHON" "$ROOT/tools/check_vendor_classes.py" --tree "$TREE" --max "$VENDOR_MAX" \
-  --max-members "$VENDOR_MEMBER_MAX" --top 0 \
+  --max-members "$VENDOR_MEMBER_MAX" --top 50 \
   || die "a patch added a Samsung-only class operand (see above)"
 
 # The manifest renamed this app's provider authorities; any code that builds a Uri

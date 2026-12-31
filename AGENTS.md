@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 92250b9874b94dc852f0111b36b2ca9b610d988e -->
+<!-- state_commit: 485140cd6133d5f909e8a8eafc339e8e5d74b0fb -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -52,6 +52,8 @@ answer with a command, never by trusting this paragraph:
 **Guard checker scope corrected:** `tools/check_guards.py` now scopes SDK reads and branch labels to the method containing the call, normalizes reversed comparison operands, and reports equality comparisons as UNKNOWN instead of treating them as valid lower-bound guards. Regression coverage lives in `tools/tests/test_check_guards.py` and runs with `python3 -m unittest discover -s tools/tests -p 'test_*.py'`; a push/PR workflow now runs that suite automatically.
 
 **Reference scanners closed over write and declaration operands:** `check_vendor_classes.py` now recognizes `sput`/`iput`, actual Smali `.catch` directives, and `.super`/`.implements` type declarations. `check_api_level.scan_resolving()` now includes field reads/writes, object-array creation, catch clauses, and superclass/interface declarations in the unknown-class baseline. Regression tests cover each form; ratchets are not raised to hide newly visible sites.
+
+**Vendor gate diagnostics:** the build now prints the offending Samsung class operands when a ratchet fails (`--top 50`), rather than suppressing every class name with `--top 0`. A failure must identify the class and source site before it can be fixed; the ratchet itself is unchanged.
 
 **Vendor checker regression test repaired:** the implementation lives in `tools/guards/check_vendor_classes.py`; the old `tools/check_vendor_classes.py` path is a CLI shim and must not be imported as a module. The test imports the implementation directly and uses valid parameter-register fixtures.
 
