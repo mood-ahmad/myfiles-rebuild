@@ -1,9 +1,9 @@
 # DIAGNOSTIC ONLY - never part of the patch set, never in ORDER, never shipped.
 #
-# The device reports a null Bundle out of a method whose every path returns one, on an APK whose hash,
-# process and pid all check out. Before blaming the reading any further, this asks the device which
-# branch of getKnoxInfoForApp it actually takes: one line on entry, one on each of the two returns, all
-# tagged KNOXDIAG. Applied by tools/build.sh only when EXTRA_PATCHES names it.
+# The device reports a null Bundle at tl/d0.c pc 0x09 while KnoxCompat.getKnoxInfoForApp logs that it
+# returned a reflected bundle five milliseconds earlier in the same pid. These lines separate the two
+# questions: does the callee run, and does the caller see null. Tagged KNOXDIAG. Applied by
+# tools/build.sh only when EXTRA_PATCHES names it.
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali b/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali
@@ -46,3 +46,36 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.sma
      new-instance v0, Landroid/os/Bundle;
  
      invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
+diff --git a/smali_classes3/tl/d0.smali b/smali_classes3/tl/d0.smali
+--- a/smali_classes3/tl/d0.smali
++++ b/smali_classes3/tl/d0.smali
+@@ -516,7 +516,7 @@
+ .end method
+ 
+ .method public final c()Z
+-    .locals 1
++    .locals 3
+ 
+     const-string v0, "version"
+ 
+@@ -527,6 +527,20 @@
+ 
+     move-result-object p0
+ 
++    const-string v1, "KNOXDIAG"
++
++    if-eqz p0, :diag_bundle_ok
++
++    const-string v2, "tl/d0.c: the bundle it will dereference is NULL"
++
++    goto :diag_bundle_log
++
++    :diag_bundle_ok
++    const-string v2, "tl/d0.c: the bundle it will dereference is present"
++
++    :diag_bundle_log
++    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
+     invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
+ 
+     move-result-object p0

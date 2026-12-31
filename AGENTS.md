@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: fc428967b833a0e34076ead73d68a6d2c809ec80 -->
+<!-- state_commit: 1c1c9232ae64a5dba2b2f0f51cbbf250f86eea12 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -403,6 +403,12 @@ This is the part that caught the real defects; keep it.
   the truncated zip still on disk under the user's chosen name - a file that looks real and opens with an
   error. The cleanup belongs in the failure path itself, not in a caller that may never see it.
 
+- A probe that logs nothing may be a probe in the wrong window: the first KNOXDIAG run reported an empty
+  file because the grep looked at `logcat -d -t 4000` while the app had written 20,916 lines. The scenario
+  keeps the whole buffer now and greps that. Measured on 52930326670, the probe does fire:
+  `getKnoxInfoForApp entered` and `getKnoxInfoForApp returns the reflected bundle` at 08:23:27.514, and
+  the crash at 08:23:27.519 in the same pid - so the callee returns a bundle and the caller still
+  dereferences null, which is the contradiction the next probe is aimed at.
 - `tools/build.sh` takes `EXTRA_PATCHES`: diagnostic patches applied after the set, never part of it and
   never in `patches/ORDER`. Empty by default, so a normal build is unchanged. It exists because a run
   sometimes has to see inside a method it cannot explain, and the alternative - adding the probe to the
