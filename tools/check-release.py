@@ -71,10 +71,21 @@ def cert_sha256(apk, apksigner):
                          capture_output=True, text=True)
     if out.returncode != 0:
         return None, (out.stdout + out.stderr).strip()
+    # Two output shapes are in use for the same value, and the difference is not cosmetic:
+    #   build-tools 35.0.0 on this machine:  Signer #1 certificate SHA-256 digest: ef50:61:...
+    #   build-tools 35.0.0 on the CI runner: V3.0 Signer: certificate SHA-256 digest: ef5061...
+    # Splitting on the first colon, which is what this did, returns "certificate SHA-256 digest:
+    # ef50..." for the second shape - so the comparison failed against an APK that was signed with
+    # the right key, and the message printed the same digest twice with a label in front of one of
+    # them. Take the digest itself: the 32 colon-separated bytes or 64 plain hex characters that
+    # follow the word "digest" on the line that carries it.
     for line in out.stdout.splitlines():
-        if "certificate SHA-256 digest" in line:
-            return line.split(":", 1)[1].strip().replace(":", "").lower(), None
-    return None, "no certificate digest in apksigner output"
+        if "SHA-256 digest" not in line:
+            continue
+        m = re.search(r"([0-9a-fA-F]{2}(?::[0-9a-fA-F]{2}){31}|[0-9a-fA-F]{64})", line)
+        if m:
+            return m.group(1).replace(":", "").lower(), None
+    return None, "no certificate SHA-256 digest in apksigner output"
 
 
 def version_code(apk):
