@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3c722bec -->
+<!-- state_commit: 45578b64 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -18,7 +18,7 @@ is listed under "First ten minutes" below.
 ## What this is, and what it is for
 
 Samsung ships My Files inside its firmware. We took the shipped APK (`base/myfiles-15.6.03.3.apk`),
-decoded it with apktool, renamed the package to `com.moodahmad.myfiles`, patched the smali, and
+decoded it with apktool, renamed the package to `com.mhmdahmd.myfiles`, patched the smali, and
 rebuild it with a small shell build. There is no Gradle project and never was: the source is a decoded
 tree of smali, resources and a binary manifest, and `tree/` is that decode, tracked in git.
 
@@ -47,7 +47,7 @@ answer with a command, never by trusting this paragraph:
 
 Both are fixed as of 2026-12-31 and neither changes again for a test build or a release:
 
-- **Package id: `com.moodahmad.myfiles`.** Defined once, in `tools/pipeline/build.sh` (`NEW_PKG`), and
+- **Package id: `com.mhmdahmd.myfiles`.** Defined once, in `tools/pipeline/build.sh` (`NEW_PKG`), and
   written to `build/package-id.txt`, which is what the device steps read - no workflow keeps its own copy
   to drift from it. `PACKAGE_SUFFIX` still exists for a throwaway test id, but nothing handed to the
   owner uses it.

@@ -3,7 +3,7 @@
 # server up and the unreachable pass with it down.
 set -uo pipefail
 
-PKG=${PKG:-com.moodahmad.myfiles}
+PKG=${PKG:-com.mhmdahmd.myfiles}
 APK=${APK:-build/filemanager.apk}
 ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 
