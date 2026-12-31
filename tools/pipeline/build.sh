@@ -234,6 +234,12 @@ echo "   apktool.yml minSdkVersion set to $DEX_API (dex header only)"
 echo "== 4/7 apply the smali patches =="
 "$ROOT/patches/apply.sh" "$TREE" "$PATCHES"
 
+# Ten Stream.toList() calls sit in R8-obfuscated classes with no sources. patch(1) with -F0 is positional,
+# and two of those files are already patched elsewhere, so the same edit would have to be stated at two
+# different line numbers for the dry run and the apply run. This rewrites by content and states its expected
+# count per file, so a tree change stops the build instead of silently dropping a guard.
+"$PYTHON" "$ROOT/tools/patch_api34_calls.py" --tree "$TREE"
+
 # Diagnostic patches, applied after the set and never part of it: a CI run that needs to see inside a
 # method it cannot explain passes a patch here. Empty by default, so a normal build is byte-for-byte what
 # it was; a run that uses it says so in its own log, and the patch it points at is never in ORDER.
