@@ -49,6 +49,7 @@ smali_classes3_storage_size_unknown.patch
 smali_classes3_storage_space_destination.patch
 smali_classes3_tl_a_sem_owner.patch
 smali_classes3_tl_t_haptics.patch
+smali_classes3_tl_w_manage_external_storage.patch
 smali_classes3_tl_x1.patch
 smali_classes3_user_id_compat.patch
 smali_classes3_wm_a_sem_app_icon_tray.patch
