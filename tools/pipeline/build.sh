@@ -718,6 +718,20 @@ if ! "$PYTHON" "$ROOT/tools/check_manifest_refs.py" --apk "$OUT" \
 fi
 grep -E "^OK:" "$MANIFEST_REFS_REPORT" || true
 
+# 7b. every string the tree declares must be in the shipped table. A string added under
+#     res/values/ reaches the APK only when the table was rebuilt from the tree: with the
+#     patched copy of the original table the new entry is not there at all, so the row that
+#     uses it is simply absent and every other guard still passes. That is how the Notifications
+#     row disappeared from a build that was otherwise green, and it is why this check reads the
+#     table's own entries instead of trusting the build flags.
+STRINGS_REPORT=$WORK/verify-string-entries.txt
+if ! "$PYTHON" "$ROOT/tools/guards/check_string_entries.py" --tree "$TREE" --apk "$OUT" \
+       > "$STRINGS_REPORT" 2>&1; then
+  grep -vE "^OK:" "$STRINGS_REPORT" | sed 's/^/   /' || true
+  echo "a string the tree declares is not in the shipped table" >> "$PROBLEMS"
+fi
+grep -E "^OK:" "$STRINGS_REPORT" || true
+
 # 8. no Java 21 SequencedCollection method may be called: getFirst/getLast/addFirst/addLast/
 #    removeFirst/removeLast/reversed on List, Set, SortedSet and Collection do not exist in
 #    Android's libcore and throw NoSuchMethodError at run time. This killed the search
