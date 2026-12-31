@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 6861128cc9e8e1cb4597d4b83edef9e2ab90f126 -->
+<!-- state_commit: e972a543f86fa763c71ef6089c09ec103a07e17b -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -108,7 +108,10 @@ Proven, with the run that proves it:
   dialog-style activity. Both sites are guarded now (`SDK_INT >= 34`), the patch is regenerated from
   pristine for both files and applies at zero offset, and the two call sites stay in
   `tools/api-floor-baseline.tsv` because the gate counts call sites. The Copy and Move pickers are that
-  class, so this is the wall in front of both operations.
+  class, so this is the wall in front of both operations. The first version of that guard had the branch
+  the wrong way round - `if-lt` sent SDK_INT 33 into the call - and run `52933176122` refused it with
+  "4 guard(s) send the floor into the call they were written to avoid", the same mistake the fling guard
+  made earlier today. It is `if-ge` now: 34 and up runs the call, the floor jumps past it.
 - **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
   operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads

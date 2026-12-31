@@ -20,7 +20,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
 +
 +    const/16 v12, 0x22
 +
-+    if-lt v10, v12, :trans_34
++    if-ge v10, v12, :trans_34
 +
 +    goto :trans_done
 +
@@ -165,7 +165,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/AbsDialogStyleActivit
 +
 +    const/16 v5, 0x22
 +
-+    if-lt v3, v5, :trans_34
++    if-ge v3, v5, :trans_34
 +
 +    goto :trans_done
 +
