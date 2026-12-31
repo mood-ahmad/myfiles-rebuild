@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/af/e.smali b/smali_classes3/af/e.smali
+--- a/smali_classes3/af/e.smali
++++ b/smali_classes3/af/e.smali
+@@ -18,7 +18,7 @@
+ 
+     iget-object p0, p0, Laf/e;->a:Landroid/content/pm/PackageManager;
+ 
+-    invoke-virtual {p0, v0}, Landroid/content/pm/PackageManager;->semGetSystemFeatureLevel(Ljava/lang/String;)I
++    invoke-static {p0, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetSystemFeatureLevel(Landroid/content/pm/PackageManager;Ljava/lang/String;)I
+ 
+     move-result p0
+ 

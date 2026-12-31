@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: a072edec2ce106725e4d63f967610fac6b5eb33a -->
+<!-- state_commit: 2315f94a10132cb6c7175ff8013c16ad15014797 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -225,6 +225,13 @@ hard way:
   `NoSuchMethodError` and the handler never runs; `AskInputDialog` called the same member with no try at all. The
   walk's search route passed because the walk taps and never types, so nothing hides the keyboard - a crash the
   judge cannot see. Both sites go through `HiddenApiCompat.semForceHideSoftInput` now.
+
+- Two Samsung questions the S Pen SDK asks while it configures itself, both unguarded: `af/e` read
+  `PackageManager.semGetSystemFeatureLevel("com.sec.feature.spen_usp")` and `af/f` read one of Samsung's
+  System settings with `Settings$System.semGetIntForUser`. Either one throws NoSuchMethodError where it
+  stands the first time the SDK initialises on a device without the member. They are wrapped now: feature
+  level 0 is the honest AOSP answer to "does this device have the feature", and the setting falls back to
+  the public AOSP `Settings$System.getIntForUser` with the same arguments and the same default.
 
 ## Verification discipline
 
@@ -541,7 +548,7 @@ drops Android 13 as well and needs the owner's decision, not ours.
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
 - Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
-  across 14 classes, and 14 references to Samsung members on AOSP types (13 members). Both measured at the commit this marker
+  across 14 classes, and 12 references to Samsung members on AOSP types (11 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.
