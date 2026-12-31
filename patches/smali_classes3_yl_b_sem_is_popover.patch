@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/yl/b.smali b/smali_classes3/yl/b.smali
+--- a/smali_classes3/yl/b.smali
++++ b/smali_classes3/yl/b.smali
+@@ -74,7 +74,7 @@
+ 
+     move-result-object v5
+ 
+-    invoke-virtual {v5}, Landroid/content/res/Configuration;->semIsPopOver()Z
++    invoke-static {v5}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semIsPopOver(Landroid/content/res/Configuration;)Z
+ 
+     move-result v5
+ 
