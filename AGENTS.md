@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 2315f94a10132cb6c7175ff8013c16ad15014797 -->
+<!-- state_commit: f5901d86ba0699c57e8a2146550f5b7931150467 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -232,6 +232,16 @@ hard way:
   stands the first time the SDK initialises on a device without the member. They are wrapped now: feature
   level 0 is the honest AOSP answer to "does this device have the feature", and the setting falls back to
   the public AOSP `Settings$System.getIntForUser` with the same arguments and the same default.
+
+- A file that disagreed with itself about how to call `Class.getMethod`: 18 wrappers in `HiddenApiCompat`
+  build a real empty `Class[]` with `new-array`, and 6 built a null one with
+  `const/4 v, 0x0` + `check-cast v, [Ljava/lang/Class;`. Whether `getMethod(name, (Class[]) null)` throws on
+  ART is unsettled, and it does not matter: if it throws, those six take their catch and return the default on
+  every device, Samsung ones included, so the feature is silently lost and no judge can see it - the default is
+  what AOSP shows anyway. All six now build the array, proved by reading the dex: `new-array v, v,
+  [Ljava/lang/Class;` immediately before each `Class.getMethod` in `semSetBlurInfo`, `semGetLidState`,
+  `semRequestAccessibilityFocus`, `semClearAccessibilityFocus`, `semIsScreenReaderEnabled` and
+  `semForceHideSoftInput`.
 
 ## Verification discipline
 

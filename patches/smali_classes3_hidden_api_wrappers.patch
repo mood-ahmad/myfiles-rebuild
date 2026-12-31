@@ -57,7 +57,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,2054 @@
+@@ -0,0 +1,2048 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -542,8 +542,7 @@ new file mode 100644
 +    const-string v1, "build"
 +
 +    const/4 v3, 0x0
-+
-+    check-cast v3, [Ljava/lang/Class;
++    new-array v3, v3, [Ljava/lang/Class;
 +
 +    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
@@ -1665,8 +1664,7 @@ new file mode 100644
 +    const-string v2, "semGetLidState"
 +
 +    const/4 v3, 0x0
-+
-+    check-cast v3, [Ljava/lang/Class;
++    new-array v3, v3, [Ljava/lang/Class;
 +
 +    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
@@ -1776,8 +1774,7 @@ new file mode 100644
 +    const-string v2, "semRequestAccessibilityFocus"
 +
 +    const/4 v3, 0x0
-+
-+    check-cast v3, [Ljava/lang/Class;
++    new-array v3, v3, [Ljava/lang/Class;
 +
 +    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
@@ -1825,8 +1822,7 @@ new file mode 100644
 +    const-string v1, "semClearAccessibilityFocus"
 +
 +    const/4 v2, 0x0
-+
-+    check-cast v2, [Ljava/lang/Class;
++    new-array v2, v2, [Ljava/lang/Class;
 +
 +    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
@@ -1864,8 +1860,7 @@ new file mode 100644
 +    const-string v2, "semIsScreenReaderEnabled"
 +
 +    const/4 v3, 0x0
-+
-+    check-cast v3, [Ljava/lang/Class;
++    new-array v3, v3, [Ljava/lang/Class;
 +
 +    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
@@ -1919,8 +1914,7 @@ new file mode 100644
 +    const-string v2, "semForceHideSoftInput"
 +
 +    const/4 v3, 0x0
-+
-+    check-cast v3, [Ljava/lang/Class;
++    new-array v3, v3, [Ljava/lang/Class;
 +
 +    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
