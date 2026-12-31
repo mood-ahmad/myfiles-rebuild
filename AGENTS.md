@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: cd1fbafc9a38496b6793723fa3ca0982686e38e5 -->
+<!-- state_commit: bc7aa47e34fbb55e5d6cb824380d102625cfa410 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -495,11 +495,14 @@ drops Android 13 as well and needs the owner's decision, not ours.
   data-extraction rules - resolve to the same names in both tables, so the manifest is not mispointed.
   But ids do move: 119 of 1,093 drawable ids name a different drawable in the rebuilt table (all of them
   apktool's generated `$name__N` variants), while string, layout, xml, raw and id ids are identical
-  entry for entry. None of the 3,337 ids the code references is one of those 119, which is the only
-  reason the rebuilt APK is safe today - it is a fact about this tree, not a property of rebuilding.
-  `check_resource_ids.py`'s docstring says exactly this ("the drawable ids shift on every rebuild") and
-  it is right; the check it runs proves every code id still resolves, and `check_manifest_refs.py`
-  proves the manifest's do. Not verified on a device.
+  entry for entry. The drawable range 0x7f080000-0x7f0805f0 is 1,521 ids wide and the code names 290 of
+  them with a `const` into a v register (377 if consts into p registers are counted too); none of those
+  is one of the 119 that moved, which is the only reason the rebuilt APK is safe today - a fact about
+  this tree, not a property of rebuilding. `check_resource_ids.py`'s docstring says exactly this ("the
+  drawable ids shift on every rebuild") and it is right; the check it runs proves every code id still
+  resolves, and `check_manifest_refs.py` proves the manifest's do. Both are re-run only against a
+  rebuilt table, so whoever next touches RESOURCE_REBUILD=1 has to build with it and re-read those two
+  checks before believing anything about a rebuilt arsc. Not verified on a device.
 - The two `res/raw/msal_config_*_binary.json` files are live, and their `redirect_uri` still names
   `com.sec.android.app.myfiles`. They are loaded by numeric id, which is why a search for their names
   finds nothing: `ij/c.b(Context)` picks `0x7f120006` (`msal_config_eng_binary`) or `0x7f120007`
