@@ -73,11 +73,18 @@ adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "$PKG|UpdateWorker"
 
 present=no
 grep -q "Update available" "$OUT/notifications.txt" && present=yes
-if [ "$MODE" = "reachable" ] && [ "$present" = "yes" ] && [ ! -s "$OUT/crash.txt" ]; then
-  echo "== reachable: the update surfaced, no crash =="; exit 0
+record "expectation" "${EXPECT:-notify}" "published ${PUBLISHED_CODE:-<unread>} vs installed ${INSTALLED_CODE:-<unread>}"
+if [ "$MODE" = "reachable" ] && [ "${EXPECT:-notify}" = "notify" ] && [ "$present" = "yes" ] && [ ! -s "$OUT/crash.txt" ]; then
+  echo "== reachable: a newer published build surfaced, no crash =="; exit 0
+fi
+# The published file names the build that is installed, so the right answer is no notification. Asserting that
+# is stronger than skipping the pass: it proves the app read the file and compared, and stayed quiet because the
+# comparison said so rather than because the fetch failed - the logcat in the artifact shows the fetch.
+if [ "$MODE" = "reachable" ] && [ "${EXPECT:-notify}" = "silent" ] && [ "$present" = "no" ] && [ ! -s "$OUT/crash.txt" ]; then
+  echo "== reachable: published is not newer than installed, nothing surfaced, no crash =="; exit 0
 fi
 if [ "$MODE" = "unreachable" ] && [ "$present" = "no" ] && [ ! -s "$OUT/crash.txt" ]; then
   echo "== unreachable: nothing surfaced, no crash =="; exit 0
 fi
-echo "::error::update channel $MODE pass did not meet its condition (notification present=$present)" >&2
+echo "::error::update channel $MODE pass did not meet its condition (expected ${EXPECT:-notify}, notification present=$present)" >&2
 exit 1

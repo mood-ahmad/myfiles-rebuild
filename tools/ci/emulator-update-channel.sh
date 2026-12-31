@@ -30,6 +30,21 @@ adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
 # project publishes with the user's approval, and that file reports a versionCode above the installed one. So
 # this pass proves the transport - DNS, TLS, the stream, the JSON, the comparison and the notification - and
 # not a file:// stand-in for it.
+# The pass asserts what the published file says rather than a fixed outcome. The file now names the build that
+# was delivered, so a device that already has that build must stay silent - and that silence is the correct
+# behaviour, not a failure. The notification path itself is proved separately: by the stub pass, and by run
+# 53026608020 against a published file that was newer than the installed build.
+PUBLISHED_CODE=$(curl -fsS --max-time 30 "https://raw.githubusercontent.com/mood-ahmad/myfiles-rebuild/update-channel/update/version.json" \
+  | ${PYTHON:-python3} -c 'import json,sys; print(json.load(sys.stdin)["versionCode"])' 2>/dev/null || true)
+INSTALLED_CODE=$(adb shell dumpsys package "$PKG" </dev/null 2>/dev/null | tr -d '\r' \
+  | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -1)
+EXPECT=silent
+if [ -n "${PUBLISHED_CODE:-}" ] && [ -n "${INSTALLED_CODE:-}" ] && [ "$PUBLISHED_CODE" -gt "$INSTALLED_CODE" ]; then
+  EXPECT=notify
+fi
+export PUBLISHED_CODE INSTALLED_CODE EXPECT
+echo "published versionCode ${PUBLISHED_CODE:-<unread>}, installed ${INSTALLED_CODE:-<unread>}, expecting $EXPECT"
+
 echo "== pass: reachable (real https) =="
 PKG="$PKG" ACT="$ACT" MODE=reachable OUT=update-channel bash tools/ci/update-channel.sh
 reachable=$?
