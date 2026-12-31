@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: cd67e0915295f74914ebbb37633f905e784895cd -->
+<!-- state_commit: 3bb76934d501a77799927db668b4427dfdd1a637 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -49,6 +49,35 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 Head of `main`: **`c1c1da71`**.
 
 Proven, with the run that proves it:
+
+- **The judge files, not just walks - and it says so when the app cannot.** `tools/ci/file-ops.sh` drives
+  seven operations through the app's own menus and judges each by the device (`adb shell ls`), not by the
+  rows on screen: create-folder, rename, copy, move, open-text, open-image, delete. It writes
+  `walk/fileops.txt`, one line per operation with the screen text and the device answer, keeps each
+  operation's dump plus a screenshot of both viewer steps, and exits 1 when an operation failed, 2 when
+  the harness could not read the screen. `tools/ci/aosp-smoke.sh` turns either into a red run: the
+  `|| true` that swallowed the result is gone. At this head the gate is red because the operations are
+  not all working, which is the gate doing its job.
+- **Create folder works, and the earlier wall was a category page.** Runs `52951587217` (33) and
+  `52951598953` (34), head `bb9b7097`, both created it through the app's menu and both proved it on the
+  device (`ls -d /sdcard/ops-folder` found it; screen `ops-folder | New item added`). The run before
+  (`52949237609`, 33, head `68809717`) recorded it as a wall and its dump says why: the Downloads screen
+  is a category page, its overflow is `Select | View | Trash | Settings`, and
+  `res/menu/local_file_list_page_menu.xml` ships `menu_create_folder` with `visible="false"` because a
+  category is a saved query, not a directory. The operations run in Internal storage, the real folder
+  browser (`home/storage` in the walk), where the menu carries the entry.
+- **Two harness defects that read as app failures.** A row below the fold is not a missing row: Internal
+  storage lists a dozen system folders before the probe files, so the harness reported "no row to select"
+  one step after its own device check proved the folder existed. It scrolls up to six times, dumping
+  after each swipe, before calling a row missing - the same correction the walk needed for Settings and
+  the picker needed for its destination. And a dialog's title and its confirm button share a word, so
+  confirming on the first match taps the title and leaves the dialog open; confirmations take the lowest
+  match.
+- **open-image works; open-text is not settled.** The png opens, the process stays up, the screen is
+  image-only and the screenshot is the evidence. The text file opens into the viewer, but the dump showed
+  the title and no text from the file, so the verdict comes from `walk/ops-open-text.png` once a run gets
+  that far. Rename, copy, move and delete have never reached their own action yet: first the category page
+  hid the menu, then the list hid the row. They are neither proven nor walls.
 
 - **The 33 walk is green with every gap named.** Run `52918906542` (`api_level=33`, headSha `582489a8`,
   `sdk.txt` reading `33`): 16 routes `ok`, 5 `missing`, 0 crashes, conclusion `success`. The five are
