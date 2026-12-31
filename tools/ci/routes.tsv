@@ -17,7 +17,11 @@ home/images	home	Images
 home/images/first	home/images	@first
 home/audio	home	Audio
 home/videos	home	Videos
-home/apk	home	APK
+# No `home/apk` route. The home screen has no APK tile in this build: run 52917983181's twenty-text
+# report lists Downloads, Docs, Images, Audio, Videos, Install files, Recent files, Storage, Internal
+# storage, Utilities, Manage storage, Trash and Search, and nothing else. "Install files" is the APK
+# entry and `home/install` already walks it, so a route for a tile that does not exist only ever
+# reported "no node matching".
 home/install	home	Install files
 home/recent	home	Recent files
 home/storage	home	Internal storage

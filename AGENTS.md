@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 1e86087cf8fae778de9d894d0701120b9f3c99df -->
+<!-- state_commit: d2a6889081dee79cc6d88647d289bbf2785a78f4 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -106,8 +106,13 @@ Proven, with the run that proves it:
 
 Not proven, and not to be described as proven:
 
-- **A 33 walk with no named gaps.** Green is not clean: 7 routes are still `missing`, and each needs
-  either the entry to exist or a line in this file saying why it cannot.
+- **A 33 walk with no named gaps.** Green is not clean yet. Five of the seven `missing` routes are the
+  settings entries the scroll proved absent, and that is now a recorded finding rather than a gap. The
+  other two were the walk's own doing: `home/images/first` had no row because the device carried no
+  picture, so the walk now seeds a real 1x1 PNG into `Pictures` beside the probe file, and `home/apk`
+  named a home tile this build does not have (run `52917983181`'s twenty-text home report lists no APK
+  entry), so that route is gone and `home/install` walks the APK screen. The next run's report is what
+  settles whether the count falls.
 - **arm64 with native libraries** has never passed. The one attempt (`52899925352`) timed out booting the
   emulator, which says nothing about the app.
 - **There is no verified local judge route.** No emulator has ever been booted on this machine (no Android

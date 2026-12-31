@@ -125,6 +125,15 @@ if [ "${WALK:-1}" = "1" ]; then
   adb push /tmp/walk-probe.txt /sdcard/Download/walk-probe.txt </dev/null >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
     -d file:///sdcard/Download/walk-probe.txt </dev/null >/dev/null 2>&1
+  # And a picture, because the Images category has no row without one: home/images/first reported
+  # "no node matching" on every run for that reason alone. It is a real 1x1 PNG rather than a renamed
+  # text file, so the image loader has something it can actually decode and the route tests the row.
+  printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==' \
+    | base64 -d > /tmp/walk-probe.png
+  adb shell mkdir -p /sdcard/Pictures </dev/null >/dev/null 2>&1
+  adb push /tmp/walk-probe.png /sdcard/Pictures/walk-probe.png </dev/null >/dev/null 2>&1
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
+    -d file:///sdcard/Pictures/walk-probe.png </dev/null >/dev/null 2>&1
   PKG="$PKG" ACT="$ACT" bash tools/ci/ui-walk.sh
   WALK_STATUS=$?
   echo "walk exit: $WALK_STATUS"
