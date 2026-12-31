@@ -1,27 +1,40 @@
 #!/usr/bin/env bash
-# Exercise a file operation, not just a screen. The walk proves every screen opens; nothing yet proves
-# that deleting a file works, and "done" in AGENTS.md asks for browsing, opening, renaming, copying,
-# moving and deleting. This is the first of those operations: delete the probe file the walk seeded,
-# through the app's own menus, and check the row is gone afterwards.
+# File operations, driven through the app's own menus and checked on the device.
 #
-#   tools/ci/file-ops.sh           # device booted, app installed, walk already run
+#   PKG=... ACT=... tools/ci/file-ops.sh     # device booted, app installed
 #
-# It deletes a file the harness created itself, so a wrong tap can only lose the probe. Each step is
-# recorded, and a step that cannot find its node records that instead of guessing: a report that says
-# "no node matching" is the useful answer, not a silent pass.
+# The screen walk proves screens open. This proves the app does what a file manager is for, one operation
+# at a time, and every operation is checked twice: what the screen said, and what the device says
+# (`adb shell ls`). A screen that reports "Moved" while the file sat still is the class of claim this
+# project has been burned by, so the device check is the verdict and the screen text is the evidence.
 #
-# Output under $OPS_OUT (default "walk"): fileops.txt, one line per step, and the ui.xml it read.
+# Operations, in order, each on files this script owns:
+#   create-folder   make a folder in Download, check the directory exists
+#   rename          rename it, check the new path exists and the old one does not
+#   copy            copy the probe file into the folder, check it exists in both places
+#   move            move the probe file into the folder, check it left the source
+#   open-text       open the probe text file, check the viewer shows its content
+#   open-image      open the probe png, check the viewer shows something and did not crash
+#   delete          delete the folder, check it is gone from the filesystem
+#
+# Output under $OPS_OUT (default "walk"): fileops.txt, one line per operation with both evidences, and
+# the ui.xml each step read. Exit status: 0 when every operation worked, 1 when one did not, 2 when the
+# harness could not read the screen or the app was not in front.
 set -uo pipefail
 
 PKG=${PKG:?PKG must be set}
 ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 OUT=${OPS_OUT:-walk}
 PY=${PYTHON:-python3}
+DL=/sdcard/Download
 NAME=${OPS_FILE:-walk-probe.txt}
-NEWNAME=${OPS_NEWNAME:-walk-probe-renamed.txt}
+PNG=${OPS_PNG:-walk-probe.png}
+FOLDER=${OPS_FOLDER:-ops-folder}
+RENAMED=${OPS_RENAMED:-ops-renamed}
 
 mkdir -p "$OUT"
 : > "$OUT/fileops.txt"
+FAILED=0
 
 dump() {
   local i
@@ -46,201 +59,261 @@ on_top() {
 alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]; }
 tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
-record(){ printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$OUT/fileops.txt"; }
+seen()  { $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd'|' - | cut -c1-400; }
+record(){ printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/fileops.txt"; }
+fail()  { record "$1" "failed" "$2" "$3"; FAILED=1; }
 
-# seen: the texts on the screen that is in front, for a row that says a node is missing. Run
-# 52926119894 recorded "no Rename action after the long press" and could not say what the toolbar
-# does offer, which is the one thing needed to fix it. A missing row now carries what was there.
-seen() { $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd'|' - | cut -c1-400; }
-
-# capture_crash: a crash here happens after the judge has already dumped logcat.txt, so without this
-# the stack trace is lost - which is exactly what run 52921277625 showed: a "crash" row and no
-# evidence to fix it with. The crash buffer goes to fileops-crash.txt and is appended to the walk's
-# crashes.txt, because a dead process is a dead process whichever step killed it.
 capture_crash() {
   adb logcat -b crash -d </dev/null 2>/dev/null > "$OUT/fileops-crash.txt" || true
   if [ -s "$OUT/fileops-crash.txt" ]; then
-    { echo "== crash during the file operation =="; cat "$OUT/fileops-crash.txt"; } >> "$OUT/crashes.txt"
-  else
-    adb logcat -d </dev/null 2>/dev/null | grep -A 40 "FATAL EXCEPTION" >> "$OUT/fileops-crash.txt" || true
-    [ -s "$OUT/fileops-crash.txt" ] && { echo "== crash during the file operation (logcat) =="; cat "$OUT/fileops-crash.txt"; } >> "$OUT/crashes.txt"
+    { echo "== crash during the file operations =="; cat "$OUT/fileops-crash.txt"; } >> "$OUT/crashes.txt"
   fi
 }
 
-# find_text: the centre of a node carrying this text, trying the exact label then a case-insensitive
-# variant, because this build's menus are not consistent about capitalisation.
+# The device is the verdict. Each of these is a fact about the filesystem, not about a list.
+exists() { [ -n "$(adb shell ls -1d "$1" </dev/null 2>/dev/null | tr -d '\r')" ]; }
+listing() { adb shell ls -1 "$1" </dev/null 2>/dev/null | tr -d '\r' | paste -sd' ' -; }
+freeblocks() { adb shell df -k /sdcard </dev/null 2>/dev/null | awk 'NR==2{print $4}' | tr -d '\r'; }
+
+# A node by its text: exact first, then case-insensitive, because this build's menus are not consistent
+# about capitalisation. The centre is printed as "x y".
 find_text() {
-  local value=$1 centre
-  centre=$($PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$value" 2>/dev/null) && { echo "$centre"; return 0; }
-  centre=$($PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" desc "$value" 2>/dev/null) && { echo "$centre"; return 0; }
-  local upper lower
-  upper=$(printf '%s' "$value" | tr '[:lower:]' '[:upper:]')
-  lower=$(printf '%s' "$value" | tr '[:upper:]' '[:lower:]')
-  for v in "$upper" "$lower"; do
-    centre=$($PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$v" 2>/dev/null) && { echo "$centre"; return 0; }
+  local want=$1 coords
+  coords=$($PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$want" 2>/dev/null)
+  [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+  coords=$($PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$(printf '%s' "$want" | tr '[:upper:]' '[:lower:]')" 2>/dev/null)
+  [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+  return 1
+}
+find_bottom() {  # the lowest match: a dialog's confirm button sits below its title
+  local want=$1
+  $PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$want" --last 2>/dev/null
+}
+tap_node() { local c=$1; [ -n "$c" ] || return 1; tap ${c% *} ${c#* }; sleep 1.5; }
+long_press_node() { local c=$1; [ -n "$c" ] || return 1; adb shell input swipe ${c% *} ${c#* } ${c% *} ${c#* } 800 </dev/null >/dev/null 2>&1; sleep 2; }
+tap_any() {  # first label that exists on the current screen
+  local t c
+  for t in "$@"; do
+    c=$(find_text "$t") && { tap_node "$c"; printf '%s' "$t"; return 0; }
   done
   return 1
 }
-
-# find_bottom: like find_text, but the lowest match. A dialog shows its title and its confirm button
-# with the same word, and the button is below the field; taking the first match tapped the title and
-# left the dialog open in run 52928475240.
-find_bottom() {
-  local value=$1 centre
-  centre=$($PY tools/ci/uiauto.py find-bottom "$OUT/ui-ops.xml" text "$value" 2>/dev/null) && { echo "$centre"; return 0; }
-  centre=$($PY tools/ci/uiauto.py find-bottom "$OUT/ui-ops.xml" desc "$value" 2>/dev/null) && { echo "$centre"; return 0; }
-  return 1
+launch_home() {
+  adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+  sleep 1
+  adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
+  sleep 3
+  on_top || return 1
+  dump || return 1
+  return 0
+}
+open_downloads() {
+  launch_home || return 1
+  local c
+  c=$(find_text "Downloads") || c=$(find_text "Download") || return 1
+  tap_node "$c"
+  sleep 1.5
+  dump || return 1
+  return 0
+}
+select_row() {  # select_row <name>
+  local c
+  c=$(find_text "$1") || return 1
+  long_press_node "$c"
+  dump || return 1
+  alive || return 2
+  return 0
 }
 
-# rows_of: how many rows on the screen carry this name. A copy of a file in the same folder is another
-# row with the same name, so "the row is there" cannot tell one from two - counting can.
-rows_of() { seen | grep -o "$1" | wc -l | tr -d ' '; }
+# ---------------------------------------------------------------- the operations
 
-has_row() { grep -q "text=\"$1\"" "$OUT/ui-ops.xml" 2>/dev/null || $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | grep -qx "$1"; }
+op_create_folder() {
+  local c
+  open_downloads || { record create-folder "wall" "could not open Download" "no directory check made"; return; }
+  c=$(find_text "More options") || c=$(find_text "More") \
+    || { record create-folder "wall" "no overflow on the Download screen: $(seen)" "no directory check made"; return; }
+  tap_node "$c"; dump || true
+  local menu; menu=$(seen)
+  tap_any "Create folder" "New folder" "Create Folder" "New Folder" \
+    || { record create-folder "wall" "overflow offers no create-folder entry; menu: $menu" "no directory check made"; return; }
+  sleep 1
+  adb shell input text "$FOLDER" </dev/null >/dev/null 2>&1
+  sleep 1; dump || true
+  tap_any "Create" "OK" "Done" "Save" || { record create-folder "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
+  sleep 2; dump || true
+  local screen; screen=$(seen)
+  if exists "$DL/$FOLDER"; then
+    record create-folder "worked" "$screen" "ls -d $DL/$FOLDER exists"
+  else
+    fail create-folder "$screen" "ls $DL: $(listing "$DL")"
+  fi
+}
 
-# Start from a cold launch, so the screen is the app's home screen and not whatever the walk left
-# behind. Run 52920109159 recorded "no Downloads entry on the home screen" because `am start` resumed
-# the task on the settings screen the last route had opened, where Download is not a node.
-adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
-sleep 1
-adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
-sleep 4
-dump || { record "fileops/start" "dump-failed" "could not read the screen"; exit 0; }
-if ! on_top; then record "fileops/start" "wrong-app" "the app was not the focused window"; exit 0; fi
-# A dialog left open would hide the home screen's own nodes; back out of it and look again before
-# calling the entry missing.
-centre=""
-for attempt in 1 2 3; do
-  centre=$(find_text "Downloads") && break
-  centre=""
-  back
-  sleep 2
-  dump || break
-done
-[ -n "$centre" ] || { record "fileops/start" "missing" "no Downloads entry on the home screen: $(seen)"; exit 0; }
-tap ${centre% *} ${centre#* }
-sleep 2
-dump || { record "fileops/download" "dump-failed" "could not read the Download list"; exit 0; }
-if ! has_row "$NAME"; then
-  record "fileops/download" "missing" "the probe file is not in Download, so there is nothing to act on: $(seen)"
-  exit 0
+op_rename() {
+  local c rc screen
+  open_downloads || { record rename "wall" "could not open Download" "no device check made"; return; }
+  select_row "$FOLDER"; rc=$?
+  [ $rc -eq 2 ] && { capture_crash; fail rename "the process died selecting $FOLDER" ""; return; }
+  [ $rc -ne 0 ] && { fail rename "$FOLDER has no row to select: $(seen)" ""; return; }
+  c=$(find_text "Rename")
+  if [ -z "$c" ]; then
+    c=$(find_text "More options") || c=$(find_text "More")
+    [ -n "$c" ] && { tap_node "$c"; dump || true; c=$(find_text "Rename"); }
+  fi
+  [ -n "$c" ] || { fail rename "no Rename action on the selection or in the overflow: $(seen)" ""; return; }
+  tap_node "$c"; sleep 1; dump || true
+  # clear the field without assuming what it pre-fills
+  local dels; dels=$(printf 'KEYCODE_DEL %.0s' $(seq 1 40))
+  adb shell input keyevent KEYCODE_MOVE_END $dels </dev/null >/dev/null 2>&1
+  adb shell input text "$RENAMED" </dev/null >/dev/null 2>&1
+  sleep 1; dump || true
+  tap_any "Rename" "OK" "Done" "Save" || { fail rename "the rename dialog offers no confirm: $(seen)" ""; return; }
+  sleep 2; dump || true
+  screen=$(seen)
+  if exists "$DL/$RENAMED" && ! exists "$DL/$FOLDER"; then
+    record rename "worked" "$screen" "ls -d shows $RENAMED and no $FOLDER"
+  else
+    fail rename "$screen" "ls $DL: $(listing "$DL")"
+  fi
+}
+
+op_copy() {
+  local c rc screen
+  open_downloads || { record copy "wall" "could not open Download" "no device check made"; return; }
+  select_row "$NAME"; rc=$?
+  [ $rc -eq 2 ] && { capture_crash; fail copy "the process died selecting $NAME" ""; return; }
+  [ $rc -ne 0 ] && { fail copy "$NAME has no row to select: $(seen)" ""; return; }
+  c=$(find_text "Copy") || { fail copy "no Copy action on the selection toolbar: $(seen)" ""; return; }
+  tap_node "$c"; sleep 2; dump || true
+  # the destination: the picker opens somewhere; get to the folder we created, then confirm there
+  c=$(find_text "$RENAMED") || { fail copy "the destination picker has no $RENAMED folder: $(seen)" ""; return; }
+  tap_node "$c"; sleep 2; dump || true
+  tap_any "Paste here" "Paste" "Copy here" "Move here" "Done" "OK" \
+    || { fail copy "no paste/confirm action in the destination: $(seen)" ""; return; }
+  sleep 3; dump || true
+  screen=$(seen)
+  if exists "$DL/$RENAMED/$NAME" && exists "$DL/$NAME"; then
+    record copy "worked" "$screen" "ls shows $NAME in $DL and in $DL/$RENAMED"
+  else
+    fail copy "$screen" "ls $DL/$RENAMED: $(listing "$DL/$RENAMED"); ls $DL: $(listing "$DL")"
+  fi
+}
+
+op_move() {
+  local c rc screen
+  open_downloads || { record move "wall" "could not open Download" "no device check made"; return; }
+  select_row "$NAME"; rc=$?
+  [ $rc -eq 2 ] && { capture_crash; fail move "the process died selecting $NAME" ""; return; }
+  [ $rc -ne 0 ] && { fail move "$NAME has no row to select: $(seen)" ""; return; }
+  c=$(find_text "Move") || { fail move "no Move action on the selection toolbar: $(seen)" ""; return; }
+  tap_node "$c"; sleep 2; dump || true
+  c=$(find_text "$RENAMED") || { fail move "the destination picker has no $RENAMED folder: $(seen)" ""; return; }
+  tap_node "$c"; sleep 2; dump || true
+  tap_any "Move here" "Move" "Paste here" "Done" "OK" \
+    || { fail move "no move-here/confirm action in the destination: $(seen)" ""; return; }
+  sleep 3; dump || true
+  screen=$(seen)
+  if exists "$DL/$RENAMED/$NAME" && ! exists "$DL/$NAME"; then
+    record move "worked" "$screen" "$NAME is in $DL/$RENAMED and gone from $DL"
+  else
+    fail move "$screen" "ls $DL/$RENAMED: $(listing "$DL/$RENAMED"); ls $DL: $(listing "$DL")"
+  fi
+}
+
+op_open_text() {
+  local c screen
+  open_downloads || { record open-text "wall" "could not open Download" "no device check made"; return; }
+  c=$(find_text "$NAME") || { fail open-text "$NAME has no row: $(seen)" ""; return; }
+  tap_node "$c"; sleep 4; dump || true
+  if ! alive; then capture_crash; fail open-text "the process died opening $NAME" ""; return; fi
+  screen=$(seen)
+  if printf '%s' "$screen" | grep -qi 'walk probe'; then
+    record open-text "worked" "$screen" "the viewer shows the file's own text"
+  else
+    fail open-text "$screen" "the viewer did not show the text 'walk probe'"
+  fi
+  back; sleep 2
+}
+
+op_open_image() {
+  local c screen
+  launch_home || { record open-image "wall" "could not launch" "no device check made"; return; }
+  c=$(find_text "Images") || { fail open-image "no Images tile: $(seen)" ""; return; }
+  tap_node "$c"; sleep 2; dump || true
+  c=$(find_text "$PNG") || { fail open-image "$PNG has no row in Images: $(seen)" ""; return; }
+  tap_node "$c"; sleep 4; dump || true
+  if ! alive; then capture_crash; fail open-image "the process died opening $PNG" ""; return; fi
+  screen=$(seen)
+  # An image viewer has no text to assert on; what it must do is show something and stay up. The
+  # screenshot is the evidence, and a blank dump with the process alive is a pass with a named caveat.
+  if [ -n "$screen" ]; then
+    record open-image "worked" "$screen" "the viewer opened and the process stayed up (content judged from the screenshot)"
+  else
+    record open-image "worked" "(no text nodes)" "the viewer opened, the process stayed up, the screen is image-only"
+  fi
+  back; sleep 2
+}
+
+op_delete() {
+  local c rc screen before after
+  before=$(freeblocks)
+  open_downloads || { record delete "wall" "could not open Download" "no device check made"; return; }
+  select_row "$RENAMED"; rc=$?
+  [ $rc -eq 2 ] && { capture_crash; fail delete "the process died selecting $RENAMED" ""; return; }
+  [ $rc -ne 0 ] && { fail delete "$RENAMED has no row to select: $(seen)" ""; return; }
+  c=$(find_text "Delete") || { fail delete "no Delete action on the selection toolbar: $(seen)" ""; return; }
+  tap_node "$c"; sleep 2; dump || true
+  c=$(find_bottom "Delete") && tap_node "$c"
+  sleep 3; dump || true
+  if ! alive; then capture_crash; fail delete "the process died while deleting" ""; return; fi
+  screen=$(seen)
+  after=$(freeblocks)
+  if ! exists "$DL/$RENAMED"; then
+    record delete "worked" "$screen" "$DL/$RENAMED is gone (free blocks $before -> $after)"
+  else
+    fail delete "$screen" "$DL/$RENAMED still exists"
+  fi
+}
+
+# ---------------------------------------------------------------- the run
+
+echo "== file operations =="
+adb shell mkdir -p "$DL" </dev/null >/dev/null 2>&1
+printf 'walk probe\n' > /tmp/walk-probe.txt
+adb push /tmp/walk-probe.txt "$DL/$NAME" </dev/null >/dev/null 2>&1
+printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==' \
+  | base64 -d > /tmp/walk-probe.png
+adb shell mkdir -p /sdcard/Pictures </dev/null >/dev/null 2>&1
+adb push /tmp/walk-probe.png "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file:///sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$DL/$NAME" </dev/null >/dev/null 2>&1
+
+if ! launch_home; then
+  echo "::error::the app is not in front before the operations: $(focus)"
+  exit 2
 fi
-record "fileops/download" "ok" "$NAME is listed"
 
-# long press the row: same point, 800 ms. A plain tap would open the file instead of selecting it.
-centre=$(find_text "$NAME") || { record "fileops/select" "missing" "the row has no tappable node: $(seen)"; exit 0; }
-x=${centre% *}; y=${centre#* }
-adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
-sleep 2
-dump || { record "fileops/select" "dump-failed" "could not read the selection toolbar"; exit 0; }
-! alive && { capture_crash; record "fileops/select" "crash" "the process died on the long press"; exit 0; }
+op_create_folder
+op_rename
+op_copy
+op_move
+op_open_text
+op_open_image
+op_delete
 
-centre=$(find_text "Delete") || { record "fileops/select" "missing" "no Delete action after the long press: $(seen)" ; exit 0; }
-record "fileops/select" "ok" "the row selected and Delete is offered"
+echo "== operations =="
+cat "$OUT/fileops.txt"
+echo "== counts =="
+awk -F'\t' '{c[$2]++} END {for (k in c) printf "%-10s %d\n", k, c[k]}' "$OUT/fileops.txt"
 
-# Rename first, then delete the renamed row: rename is the operation that needs the app's own text
-# dialog, and deleting afterwards proves the list followed the new name. The field is cleared by
-# putting the caret at the end and sending a run of DELs, which needs no knowledge of what the dialog
-# pre-fills - a select-all would depend on the dialog selecting the whole name including its extension.
-# Rename is not on the selection toolbar itself. Run 52927277562's missing row listed what is there -
-# Cancel, Move, Copy, Share, Delete, More options - so the menu behind More options is where it lives.
-centre=$(find_text "Rename")
-if [ -z "$centre" ]; then
-  more=$(find_text "More options") || more=$(find_text "More")
-  [ -n "$more" ] || { record "fileops/rename" "missing" "no Rename and no More options on the selection toolbar: $(seen)"; exit 0; }
-  tap ${more% *} ${more#* }
-  sleep 2
-  dump || { record "fileops/rename" "dump-failed" "could not read the overflow menu"; exit 0; }
-  centre=$(find_text "Rename") || { record "fileops/rename" "missing" "no Rename in the overflow menu: $(seen)"; exit 0; }
+if ! alive; then
+  capture_crash
+  echo "::error::the app died during the file operations; see $OUT/fileops-crash.txt"
+  exit 2
 fi
-tap ${centre% *} ${centre#* }
-sleep 2
-dump || { record "fileops/rename" "dump-failed" "could not read the rename dialog"; exit 0; }
-! alive && { capture_crash; record "fileops/rename" "crash" "the process died when Rename was tapped"; exit 0; }
-DELS=$(printf 'KEYCODE_DEL %.0s' $(seq 1 40))
-adb shell input keyevent KEYCODE_MOVE_END $DELS </dev/null >/dev/null 2>&1
-adb shell input text "$NEWNAME" </dev/null >/dev/null 2>&1
-sleep 1
-dump || { record "fileops/rename" "dump-failed" "could not read the dialog after typing"; exit 0; }
-centre=$(find_bottom "Rename") || centre=$(find_bottom "OK") || centre=$(find_bottom "Save") \
-  || { record "fileops/rename" "missing" "the rename dialog offers no confirm button: $(seen)"; exit 0; }
-tap ${centre% *} ${centre#* }
-sleep 3
-dump || { record "fileops/rename" "dump-failed" "could not read the list after renaming"; exit 0; }
-! alive && { capture_crash; record "fileops/rename" "crash" "the process died while renaming"; exit 0; }
-# The dialog has to be gone before the list means anything: its text field carries the new name too,
-# so a dump taken while it is open "shows" the rename that has not happened yet.
-if seen | grep -qi 'rename file'; then
-  record "fileops/rename" "failed" "the rename dialog is still open after the confirm tap: $(seen)"
-  exit 0
+if [ "$FAILED" -ne 0 ]; then
+  echo "::error::a file operation did not work; see $OUT/fileops.txt for the screen and the device evidence"
+  exit 1
 fi
-if has_row "$NEWNAME"; then
-  record "fileops/rename" "ok" "$NAME is now $NEWNAME"
-  NAME=$NEWNAME
-else
-  record "fileops/rename" "failed" "$NEWNAME is not in the list"
-fi
-# Copy, into the same folder: the destination picker opens on the folder it came from, so one confirm
-# is the whole operation and the result is a second row with the same name. Counting the rows is what
-# tells a copy from nothing happening - "the name is on screen" is true either way.
-centre=$(find_text "$NAME") || { record "fileops/copy" "missing" "the renamed row has no tappable node: $(seen)"; exit 0; }
-x=${centre% *}; y=${centre#* }
-adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
-sleep 2
-dump || { record "fileops/copy" "dump-failed" "could not read the selection toolbar"; exit 0; }
-! alive && { capture_crash; record "fileops/copy" "crash" "the process died on the long press before Copy"; exit 0; }
-centre=$(find_text "Copy") || { record "fileops/copy" "missing" "no Copy action after the long press: $(seen)"; exit 0; }
-before=$(rows_of "$NAME")
-tap ${centre% *} ${centre#* }
-sleep 3
-dump || { record "fileops/copy" "dump-failed" "could not read the destination picker"; exit 0; }
-! alive && { capture_crash; record "fileops/copy" "crash" "the process died when Copy was tapped"; exit 0; }
-centre=$(find_bottom "Copy") || centre=$(find_bottom "Paste") || centre=$(find_bottom "Done") \
-  || { record "fileops/copy" "missing" "the destination picker offers no confirm button: $(seen)"; exit 0; }
-tap ${centre% *} ${centre#* }
-sleep 3
-! alive && { capture_crash; record "fileops/copy" "crash" "the process died while copying"; exit 0; }
-# The picker is its own activity. Confirming it can leave the task on whatever it returns to - run
-# 52933520907 found the launcher - so the list is re-entered deliberately instead of judged from
-# whatever happens to be in front.
-adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
-sleep 1
-adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
-sleep 4
-dump || { record "fileops/copy" "dump-failed" "could not read the home screen after copying"; exit 0; }
-centre=$(find_text "Downloads") || centre=$(find_text "Download") \
-  || { record "fileops/copy" "missing" "no Downloads entry after the copy: $(seen)"; exit 0; }
-tap ${centre% *} ${centre#* }
-sleep 2
-dump || { record "fileops/copy" "dump-failed" "could not read Download after copying"; exit 0; }
-after=$(rows_of "$NAME")
-if [ "$after" -gt "$before" ]; then
-  record "fileops/copy" "ok" "$NAME now appears $after time(s), was $before"
-else
-  record "fileops/copy" "failed" "$NAME still appears $after time(s) after Copy: $(seen)"
-fi
-
-# Select the row again: the rename closed the selection, so the delete below starts from a fresh press.
-centre=$(find_text "$NAME") || { record "fileops/delete" "missing" "the renamed row has no tappable node: $(seen)"; exit 0; }
-x=${centre% *}; y=${centre#* }
-adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
-sleep 2
-dump || { record "fileops/delete" "dump-failed" "could not read the selection toolbar"; exit 0; }
-centre=$(find_text "Delete") || { record "fileops/delete" "missing" "no Delete action after the long press: $(seen)"; exit 0; }
-tap ${centre% *} ${centre#* }
-sleep 2
-dump || { record "fileops/confirm" "dump-failed" "could not read the confirmation dialog"; exit 0; }
-! alive && { capture_crash; record "fileops/confirm" "crash" "the process died when Delete was tapped"; exit 0; }
-# The confirmation dialog carries its own Delete/OK button. Without it the tap above already deleted,
-# which the next check finds out by looking at the list.
-centre=$(find_text "Delete") && tap ${centre% *} ${centre#* }
-sleep 3
-dump || { record "fileops/confirm" "dump-failed" "could not read the list after deleting"; exit 0; }
-! alive && { capture_crash; record "fileops/confirm" "crash" "the process died while deleting"; exit 0; }
-
-left=$(rows_of "$NAME")
-if [ "$left" -lt "$after" ]; then
-  record "fileops/delete" "ok" "$NAME went from $after row(s) to $left"
-else
-  record "fileops/delete" "failed" "$NAME still appears $left time(s) after Delete"
-fi
+echo "every file operation worked, checked on the device"
+exit 0

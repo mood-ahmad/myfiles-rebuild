@@ -161,7 +161,19 @@ if [ "${WALK:-1}" = "1" ]; then
   # row is gone; its rows are a report until a run shows they can be trusted, but a crash in it fails the
   # run the same way a walk crash does, because a dead process is a dead process.
   echo "== deleting the probe file through the app =="
-  PKG="$PKG" ACT="$ACT" OPS_OUT="${WALK_OUT:-walk}" bash tools/ci/file-ops.sh || true
+  # File operations are part of the gate now, not a note. A run where renaming or deleting does not work
+  # is not a green run: the whole point of the walk was to stop shipping a file manager that cannot file.
+  PKG="$PKG" ACT="$ACT" OPS_OUT="${WALK_OUT:-walk}" bash tools/ci/file-ops.sh
+  OPS_STATUS=$?
+  echo "file operations exit: $OPS_STATUS"
+  if [ "$OPS_STATUS" -eq 2 ]; then
+    echo "::error::the file-operations harness could not run: the app was not in front or the screen could not be read; see walk/fileops.txt"
+    exit 1
+  fi
+  if [ "$OPS_STATUS" -ne 0 ]; then
+    echo "::error::a file operation failed; walk/fileops.txt carries the screen text and the adb shell ls evidence for each one"
+    exit 1
+  fi
   if [ -s "${WALK_OUT:-walk}/fileops.txt" ]; then
     cat "${WALK_OUT:-walk}/fileops.txt"
     if awk -F'\t' '$2=="crash"{found=1} END{exit !found}' "${WALK_OUT:-walk}/fileops.txt"; then

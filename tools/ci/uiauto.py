@@ -148,8 +148,19 @@ def main(argv):
         if len(argv) < 4:
             print("find needs a value", file=sys.stderr)
             return 2
-        # find <dump> [text|desc] <value>: the kind is documentation, the match is text then desc
-        centre = find(root, argv[-1])
+        # find <dump> [text|desc] <value> [--last]: the kind is documentation, the match is text then
+        # desc. --last takes the lowest match, because a dialog shows its title and its confirm button
+        # with the same word and the button is below the field: taking the first match tapped the title
+        # and left the dialog open in run 52928475240.
+        value = argv[-2] if argv[-1] == "--last" else argv[-1]
+        if argv[-1] == "--last":
+            matches = find_all(root, value)
+            if not matches:
+                return 1
+            centre = max(matches, key=lambda c: c[1])
+            print("%d %d" % centre)
+            return 0
+        centre = find(root, value)
         if not centre:
             return 1
         print("%d %d" % centre)
