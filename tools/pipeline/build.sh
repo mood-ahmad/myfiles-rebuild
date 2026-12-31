@@ -676,6 +676,18 @@ else
   echo "   SKIPPED: no api-versions.xml (set API_XML); the API-floor split did not run"
 fi
 
+# 10. the ClassValue cache: vu/p extends java.lang.ClassValue, which is API 34, and a class whose
+#     superclass is missing cannot load at all - no call-site guard can help. The port is safe because
+#     vu/l probes Class.forName("java.lang.ClassValue") in a catchall and ru/j is the only code that builds
+#     the cache behind that flag. This fails if a new caller appears anywhere else, or if the probe or its
+#     fallbacks disappear.
+CV_REPORT=$WORK/verify-classvalue.txt
+if ! "$PYTHON" "$ROOT/tools/check_classvalue_probe.py" --tree "$TREE" > "$CV_REPORT" 2>&1; then
+  grep -vE "^OK:" "$CV_REPORT" | sed 's/^/   /' || true
+  echo "the ClassValue cache is no longer behind its runtime probe" >> "$PROBLEMS"
+fi
+grep -E "^OK:" "$CV_REPORT" || true
+
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.
 if [ -s "$PROBLEMS" ]; then
