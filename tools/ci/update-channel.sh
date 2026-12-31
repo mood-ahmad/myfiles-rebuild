@@ -19,6 +19,17 @@ mkdir -p "$OUT"
 : > "$OUT/report.txt"
 
 record() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$OUT/report.txt"; echo "   $1: $2 - $3"; }
+
+# Every exit keeps the evidence, including the early one where the menu is not on screen: that exit is the
+# one that matters when the app crashed at launch, and the run that first failed on api 33 left nothing
+# behind but the word "missing" because the crash was captured nowhere.
+capture() {
+  adb logcat -d -v threadtime > "$OUT/logcat.txt" 2>/dev/null || true
+  adb logcat -d -b crash -v threadtime > "$OUT/crash.txt" 2>/dev/null || true
+  adb exec-out screencap -p > "$OUT/screen.png" 2>/dev/null || true
+  adb shell dumpsys activity processes 2>/dev/null | grep -A3 "$PKG" | head -40 > "$OUT/process.txt" 2>/dev/null || true
+}
+trap capture EXIT
 dump() { adb shell uiautomator dump "/sdcard/ui-$1.xml" </dev/null >/dev/null 2>&1; adb pull "/sdcard/ui-$1.xml" "$OUT/ui-$1.xml" </dev/null >/dev/null 2>&1; }
 texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'|' -; }
 tap_text() {
