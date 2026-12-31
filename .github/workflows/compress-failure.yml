@@ -29,6 +29,7 @@ on:
     branches: [port/aosp]
     paths:
       - tools/ci/compress-failure.sh
+      - tools/ci/emulator-compress-failure.sh
       - .github/workflows/compress-failure.yml
 
 jobs:
@@ -84,24 +85,10 @@ jobs:
           target: default
           arch: x86_64
           disable-animations: true
-          script: |
-            set -uo pipefail
-            PKG=com.moodahmad.filez.manager
-            adb install -r build/filemanager.apk > install.log 2>&1 || { tail -5 install.log; exit 1; }
-            # Same grants the smoke run makes, and for the same reason: this run measures the compress
-            # path, not the permission wizard.
-            for perm in $(adb shell dumpsys package "$PKG" | sed -n 's/^ *\(android\.permission\.[A-Z_]*\).*/\1/p' | sort -u); do
-              adb shell pm grant "$PKG" "$perm" 2>/dev/null
-            done
-            adb shell appops set "$PKG" MANAGE_EXTERNAL_STORAGE allow 2>/dev/null
-            adb shell am start -W -n "$PKG/com.sec.android.app.myfiles.ui.MainActivity" >/dev/null 2>&1
-            sleep 10
-            adb shell am force-stop "$PKG"
-            adb logcat -c
-            if ! PKG="$PKG" bash tools/ci/compress-failure.sh; then
-              echo "::error::the forced-failure run did not end with the archive gone; see compress-failure/report.txt"
-              exit 1
-            fi
+          # One line on purpose: android-emulator-runner runs each line of this input as its own
+          # `/usr/bin/sh -c`, so a multi-line loop is a syntax error and a variable does not survive
+          # from one line to the next. The steps live in the script, where they can be read.
+          script: bash tools/ci/emulator-compress-failure.sh
 
       - name: Keep the evidence
         if: always()
