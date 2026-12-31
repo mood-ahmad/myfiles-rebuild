@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/utils/SearchUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/utils/SearchUtils.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/utils/SearchUtils.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/utils/SearchUtils.smali
+@@ -293,7 +293,7 @@
+     :goto_0
+     if-eqz p1, :cond_1
+ 
+-    invoke-virtual {p1}, Landroid/view/inputmethod/InputMethodManager;->semForceHideSoftInput()Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semForceHideSoftInput(Landroid/view/inputmethod/InputMethodManager;)Z
+ 
+     move-result p0
+     :try_end_0

@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/AskInputDialog.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/AskInputDialog.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/AskInputDialog.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/AskInputDialog.smali
+@@ -315,7 +315,7 @@
+     :cond_2
+     if-eqz p1, :cond_3
+ 
+-    invoke-virtual {p1}, Landroid/view/inputmethod/InputMethodManager;->semForceHideSoftInput()Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semForceHideSoftInput(Landroid/view/inputmethod/InputMethodManager;)Z
+ 
+     :cond_3
+     return-void
