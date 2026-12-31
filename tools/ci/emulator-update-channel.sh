@@ -32,7 +32,7 @@ adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
 # through the same URL/stream/JSON path with no transport policy in the way. What this pass therefore proves
 # is everything except TLS; what it does not prove is the transport, and that is said in the report.
 cat > /tmp/stub-version.json <<'JSON'
-{ "versionCode": 999999999, "versionName": "stub-newer", "apk": "https://example.invalid/stub.apk", "sha256": "00" }
+{ "versionCode": 2000000000, "versionName": "stub-newer", "apk": "https://example.invalid/stub.apk", "sha256": "00" }
 JSON
 adb push /tmp/stub-version.json /sdcard/version.json </dev/null >/dev/null 2>&1
 echo "== pass: reachable =="
