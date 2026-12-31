@@ -30,7 +30,7 @@ class ManageStorageNavigationTests(unittest.TestCase):
             lines = fh.read().splitlines()
         starts = [i for i, line in enumerate(lines) if line.startswith("@@ ")]
         for index, start in enumerate(starts):
-            match = re.match(r"^@@ -(\\d+),(\\d+) \\+(\\d+),(\\d+) @@", lines[start])
+            match = re.match(r"^@@ -(\d+),(\d+) \+(\d+),(\d+) @@", lines[start])
             self.assertIsNotNone(match)
             segment = lines[start + 1 : starts[index + 1] if index + 1 < len(starts) else len(lines)]
             old_count = sum(line.startswith((" ", "-")) for line in segment)
