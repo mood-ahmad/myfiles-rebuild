@@ -57,10 +57,17 @@ jobs:
       # rather than skipping itself, so this step is what keeps the gate a gate.
       - name: Platform table for the API floor gate
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" > /dev/null
-          echo "API_XML=$ANDROID_HOME/platforms/android-34/data/api-versions.xml" >> "$GITHUB_ENV"
-          test -f "$ANDROID_HOME/platforms/android-34/data/api-versions.xml"
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SM" ] || SM=$(command -v sdkmanager || true)
+          if [ -z "$SM" ] || [ ! -x "$SM" ]; then
+            echo "::error::no sdkmanager on this runner, so the API floor table cannot be installed and the gate cannot run. PATH=$PATH ANDROID_HOME=${ANDROID_HOME:-unset}"
+            exit 1
+          fi
+          yes | "$SM" --licenses > /dev/null 2>&1 || true
+          "$SM" "platforms;android-34" > /dev/null
+          test -f "$SDK/platforms/android-34/data/api-versions.xml"
+          echo "API_XML=$SDK/platforms/android-34/data/api-versions.xml" >> "$GITHUB_ENV"
 
       - name: Build the APK
         if: env.KS_B64 != ''

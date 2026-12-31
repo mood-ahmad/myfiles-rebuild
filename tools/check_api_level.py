@@ -200,6 +200,7 @@ def main():
         here = sorted(sites[f])
         if args.emit_baseline:
             with open(args.emit_baseline, "w", encoding="utf-8") as fh:
+                fh.write("# ratchet: %d\n" % len(here))
                 fh.write("# Call sites above floor %d that exist today. Each line is the site and the file "
                          "it is in.\n# This file is the gate's memory, not its excuse: a new above-floor "
                          "site anywhere fails the build,\n# and deleting a line here does not remove the "
@@ -208,6 +209,7 @@ def main():
                     fh.write("%s->%s\t%s\n" % (cls, meth, rel))
             print("wrote        %d above-floor site(s) to %s" % (len(here), args.emit_baseline))
         allowed = set()
+        ratchet = None
         if args.baseline:
             if not os.path.isfile(args.baseline):
                 print("FAIL: no baseline at %s - a missing baseline would allow everything" % args.baseline,
@@ -215,11 +217,32 @@ def main():
                 return 2
             for line in open(args.baseline, encoding="utf-8"):
                 line = line.strip()
+                if line.startswith("# ratchet:"):
+                    try:
+                        ratchet = int(line.split(":", 1)[1].strip())
+                    except ValueError:
+                        print("FAIL: %s has a ratchet line that is not a number" % args.baseline,
+                              file=sys.stderr)
+                        return 2
+                    continue
                 if not line or line.startswith("#"):
                     continue
                 parts = line.split("\t")
                 if len(parts) == 2:
                     allowed.add((parts[0], parts[1]))
+        # The baseline is a ratchet: it may only shrink. Growing it is how a gate becomes a formality,
+        # so a baseline with more entries than its own recorded ceiling fails before anything else, and
+        # --emit-baseline refuses to write a larger set than the file it would replace.
+        if ratchet is not None and len(allowed) > ratchet:
+            print("FAIL: %s records %d site(s) but its ratchet line says %d - the baseline only shrinks"
+                  % (args.baseline, len(allowed), ratchet))
+            return 1
+        if args.emit_baseline and os.path.isfile(args.emit_baseline) and ratchet is not None \
+                and len(here) > ratchet:
+            print("FAIL: refusing to write %d site(s) into %s, whose ratchet says %d - the baseline only "
+                  "shrinks. A new above-floor call site is a defect to fix, not an entry to record."
+                  % (len(here), args.emit_baseline, ratchet))
+            return 1
         new = [x for x in here if ("%s->%s" % (x[0], x[1]), x[2]) not in allowed]
         if new:
             print("FAIL: %d call site(s) above floor %d that %s" %

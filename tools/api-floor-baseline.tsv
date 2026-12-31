@@ -1,6 +1,7 @@
-# Call sites above floor 33 that exist today. Each line is the site and the file it is in.
-# This file is the gate's memory, not its excuse: a new above-floor site anywhere fails the build,
-# and deleting a line here does not remove the call site.
+# ratchet: 54
+# The baseline may only shrink. It is the inventory of above-floor call sites that exist today, not
+# permission for new ones: build.sh fails on any site that is not listed, and this number may not grow.
+# Shrinking it is the work: every line removed is a call site that was fixed or proved unreachable.
 android/app/Activity->overrideActivityTransition(III)V	smali_classes3/com/sec/android/app/myfiles/ui/AbsDialogStyleActivity.smali
 android/app/Activity->overrideActivityTransition(III)V	smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali
 android/app/ActivityOptions->setPendingIntentBackgroundActivityStartMode(I)Landroid/app/ActivityOptions;	smali_classes2/androidx/test/core/app/InstrumentationActivityInvoker$BootstrapActivity.smali
