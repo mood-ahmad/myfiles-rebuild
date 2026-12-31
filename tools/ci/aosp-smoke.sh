@@ -150,7 +150,23 @@ if [ "${WALK:-1}" = "1" ]; then
     exit 1
   fi
   if [ "$WALK_STATUS" -ne 0 ]; then
-    echo "::error::the walk recorded a crash in our process (walk exit $WALK_STATUS); see walk/crashes.txt"
+    # Say what the walk actually saw, and keep the evidence that says it. Run 53053239856 exited 1 with
+    # an empty crashes.txt and an empty crash-buffer.txt, and this line called it "a crash in our
+    # process": the walk had failed on a route, the app was fine, and the artifact left nobody able to
+    # tell the two apart. The routes that are not ok, whether the process is still up, and the logcat
+    # tail at that moment go into the evidence directory, so the next red run names its own cause.
+    echo "== walk failed: exit $WALK_STATUS =="
+    awk -F'\t' '$2!="ok" && $2!="unverified" && $2!="missing" {printf "  %-24s %-14s %s\n", $1, $2, $4}' \
+      "${WALK_OUT:-walk}/report.txt" | tee "${WALK_OUT:-walk}/failed-routes.txt"
+    WALK_PID=$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')
+    echo "process after the walk: ${WALK_PID:-gone}" | tee -a "${WALK_OUT:-walk}/failed-routes.txt"
+    adb logcat -d -t 300 </dev/null > "${WALK_OUT:-walk}/logcat-at-failure.txt" 2>/dev/null || true
+    echo "logcat tail: ${WALK_OUT:-walk}/logcat-at-failure.txt ($(wc -l < "${WALK_OUT:-walk}/logcat-at-failure.txt" 2>/dev/null || echo 0) lines)"
+    if grep -q 'FATAL EXCEPTION' "${WALK_OUT:-walk}/crashes.txt" 2>/dev/null; then
+      echo "::error::the app crashed (walk exit $WALK_STATUS); see walk/crashes.txt"
+    else
+      echo "::error::the walk failed without a crash (walk exit $WALK_STATUS): $(head -3 "${WALK_OUT:-walk}/failed-routes.txt" | tr '\n' ' ')"
+    fi
     exit 1
   fi
   # And a walk that reached nothing tested nothing. A run that cannot find a single route is not a
