@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: ae5f1d9528376fe2ccc789697e978b4c640dca8a -->
+<!-- state_commit: f54fb29c15f4aede4c7509646e8f91636b44a9da -->
 <!-- state_date: 2026-12-31 -->
 
 ## What this is
@@ -268,7 +268,7 @@ refuses when HEAD has moved more than a few commits past that commit.
   full launch: each judge run ends at the next Samsung member the code touches, and each one is fixed
   and re-measured.
 - Counters, both ratcheted in `build.sh`: 62 class operands naming a Samsung class AOSP never has
-  (16 classes), and 63 references to Samsung members on AOSP types (34 members). A guard around a call
+  (16 classes), and 49 references to Samsung members on AOSP types (29 members). A guard around a call
   is not a wrapper: the site stays counted until it goes through a compat.
 - The judge's harness now grants permissions up front, treats only a FATAL EXCEPTION in our own process
   as a crash, and takes the screenshot it always promised.

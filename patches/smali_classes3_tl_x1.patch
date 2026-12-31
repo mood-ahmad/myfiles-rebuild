@@ -10,6 +10,20 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
  
      move-result p0
  
+@@ -35,11 +35,11 @@
+ 
+     const/4 v0, 0x0
+ 
+-    invoke-static {p1}, Landroid/os/UserHandle;->semOf(I)Landroid/os/UserHandle;
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semOf(I)Landroid/os/UserHandle;
+ 
+     move-result-object p1
+ 
+-    invoke-virtual {p2, p0, v0, p1}, Landroid/content/Context;->semCreatePackageContextAsUser(Ljava/lang/String;ILandroid/os/UserHandle;)Landroid/content/Context;
++    invoke-static {p2, p0, v0, p1}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semCreatePackageContextAsUser(Landroid/content/Context;Ljava/lang/String;ILandroid/os/UserHandle;)Landroid/content/Context;
+ 
+     move-result-object p0
+ 
 @@ -54,7 +54,7 @@
      .locals 2
  
@@ -19,7 +33,12 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
  
      move-result p0
      :try_end_0
-@@ -118,7 +118,7 @@
+@@ -114,11 +114,11 @@
+ 
+     check-cast p1, Landroid/os/UserHandle;
+ 
+-    invoke-virtual {p1}, Landroid/os/UserHandle;->semGetIdentifier()I
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetIdentifier(Landroid/os/UserHandle;)I
  
      move-result p1
  
@@ -28,7 +47,30 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
  
      move-result v1
  
-@@ -303,7 +303,7 @@
+@@ -164,7 +164,7 @@
+ 
+     check-cast p1, Landroid/os/UserManager;
+ 
+-    invoke-virtual {p1}, Landroid/os/UserManager;->semGetUsers()Ljava/util/List;
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetUsers(Landroid/os/UserManager;)Ljava/util/List;
+ 
+     move-result-object p1
+ 
+@@ -286,7 +286,7 @@
+ 
+     check-cast v2, Landroid/os/UserHandle;
+ 
+-    invoke-virtual {v2}, Landroid/os/UserHandle;->semGetIdentifier()I
++    invoke-static {v2}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetIdentifier(Landroid/os/UserHandle;)I
+ 
+     move-result v3
+ 
+@@ -299,21 +299,21 @@
+     goto :goto_0
+ 
+     :cond_1
+-    invoke-virtual {v2}, Landroid/os/UserHandle;->semGetIdentifier()I
++    invoke-static {v2}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetIdentifier(Landroid/os/UserHandle;)I
  
      move-result v3
  
@@ -37,7 +79,10 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
  
      move-result v3
  
-@@ -313,7 +313,7 @@
+     if-nez v3, :cond_0
+ 
+-    invoke-virtual {v2}, Landroid/os/UserHandle;->semGetIdentifier()I
++    invoke-static {v2}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetIdentifier(Landroid/os/UserHandle;)I
  
      move-result v2
  
@@ -45,6 +90,24 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
 +    invoke-static {v2}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isDualAppId(I)Z
  
      move-result v2
+ 
+@@ -361,7 +361,7 @@
+ 
+     check-cast p0, Landroid/os/UserHandle;
+ 
+-    invoke-virtual {p0}, Landroid/os/UserHandle;->semGetIdentifier()I
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetIdentifier(Landroid/os/UserHandle;)I
+ 
+     move-result p0
+ 
+@@ -385,7 +385,7 @@
+ 
+     check-cast v1, Landroid/os/UserHandle;
+ 
+-    invoke-virtual {v1}, Landroid/os/UserHandle;->semGetIdentifier()I
++    invoke-static {v1}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetIdentifier(Landroid/os/UserHandle;)I
+ 
+     move-result v1
  
 @@ -416,7 +416,7 @@
  .method public final f(I)Z
@@ -69,6 +132,15 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
  
      move-result p0
  
+@@ -471,7 +471,7 @@
+ 
+     check-cast v1, Landroid/os/UserHandle;
+ 
+-    invoke-virtual {v1}, Landroid/os/UserHandle;->semGetIdentifier()I
++    invoke-static {v1}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetIdentifier(Landroid/os/UserHandle;)I
+ 
+     move-result v1
+ 
 @@ -544,13 +544,13 @@
      :goto_2
      if-nez v2, :cond_2
@@ -85,6 +157,15 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
  
      move-result v0
  
+@@ -593,7 +593,7 @@
+ 
+     check-cast v0, Landroid/os/UserHandle;
+ 
+-    invoke-virtual {v0}, Landroid/os/UserHandle;->semGetIdentifier()I
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetIdentifier(Landroid/os/UserHandle;)I
+ 
+     move-result v0
+ 
 @@ -636,7 +636,7 @@
  
      move-result p1
@@ -93,6 +174,24 @@ diff --git a/smali_classes3/tl/x1.smali b/smali_classes3/tl/x1.smali
 +    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->isSecureFolderId(I)Z
  
      move-result p1
+ 
+@@ -686,7 +686,7 @@
+ 
+     check-cast v0, Landroid/os/UserHandle;
+ 
+-    invoke-virtual {v0}, Landroid/os/UserHandle;->semGetIdentifier()I
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semGetIdentifier(Landroid/os/UserHandle;)I
+ 
+     move-result v0
+ 
+@@ -726,7 +726,7 @@
+ 
+     check-cast p0, Landroid/os/UserManager;
+ 
+-    invoke-virtual {p0}, Landroid/os/UserManager;->semIsGuestUser()Z
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/UserIdCompat;->semIsGuestUser(Landroid/os/UserManager;)Z
+ 
+     move-result p0
  
 @@ -734,159 +734,17 @@
  .end method

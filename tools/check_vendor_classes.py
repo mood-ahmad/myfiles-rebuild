@@ -106,13 +106,23 @@ def main():
                 for lineno, line in enumerate(fh, 1):
                     if "L" not in line:
                         continue
-                    for kind, rx in ((("field-member", MEMBER), ("method-member", INVOKE_M))
-                                     if aosp else ()):
+                    for kind, rx in (("field-member", MEMBER), ("method-member", INVOKE_M)):
                         m = rx.match(line)
                         if not m:
                             continue
                         owner, name = m.group(1), m.group(2)
-                        if owner not in aosp or not SAMSUNG_MEMBER.match(name):
+                        if not SAMSUNG_MEMBER.match(name):
+                            break
+                        # The owner has to be a type this APK does not carry: a platform class. With the
+                        # API table we can also require it to be an AOSP class; without it, "not in the
+                        # tree and not a Samsung class" is the same set for this purpose, which is what
+                        # keeps the check meaningful in build.sh, where there is no platform table.
+                        if owner in have:
+                            break
+                        if aosp:
+                            if owner not in aosp:
+                                break
+                        elif owner.startswith(("com/samsung/", "com/sec/")):
                             break
                         member_kind[kind] += 1
                         key = owner + "." + name
