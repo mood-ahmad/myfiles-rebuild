@@ -39,6 +39,10 @@ MEMBER = re.compile(r"^\s*[sif]?[gs]et-\w+\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->(
 INVOKE_M = re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->([\w$<>]+)\(")
 SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")
 
+# This app's own classes. They are absent from the tree for a different reason - R8 removed them from
+# the shipped APK - and a reference to one is a build defect that tools/check_class_refs.py reports.
+APP_NAMESPACES = ("com/sec/android/app/myfiles/", "com/moodahmad/")
+
 
 def defined_classes(tree):
     out = set()
@@ -138,8 +142,17 @@ def main():
                             break
                         if cls.startswith(("java/", "javax/", "kotlin/")):
                             break
-                        if not args.all and not any(cls.startswith(pre) for pre in prefixes):
-                            break
+                        if not args.all:
+                            # The app's own package starts with com/sec/, so a class the tree lacks in
+                            # its own namespace used to land here and be counted as a Samsung class
+                            # operand: a reference to com/sec/android/app/myfiles/nonexistent/Ghost moved
+                            # the count from 60 to 61 and was reported as a Samsung class. That defect is
+                            # check_class_refs.py's to report, and this ratchet must not be spent on it -
+                            # a count that mixes two defects stops being a count of either.
+                            if cls.startswith(APP_NAMESPACES):
+                                break
+                            if not any(cls.startswith(pre) for pre in prefixes):
+                                break
                         by_kind[kind] += 1
                         by_class[cls] += 1
                         if len(sites[cls]) < 3:

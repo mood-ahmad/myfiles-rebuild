@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 535723e29e1c1b2a709e0fd89fe1e90854b4d381 -->
+<!-- state_commit: 378f6038ff2152ed8a02d423a8d7a0ffac71203a -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -320,8 +320,10 @@ refuses when HEAD has moved more than a few commits past that commit.
 - `tools/ci/ui-walk.sh` walks the app by a route table (`tools/ci/routes.tsv`): a screenshot per route,
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
-- Counters, ratcheted in `build.sh`: 62 class operands naming a Samsung class AOSP never has, and 49
-  references to Samsung members on AOSP types. A guard around a call is not a wrapper; the site stays
+- Counters, ratcheted in `build.sh`: 60 class operands naming a Samsung class AOSP never has, across 14
+  classes, and 49 references to Samsung members on AOSP types. Both measured at the commit this marker
+  names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
+  history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.
 - The compat classes are `HiddenApiCompat`, `KnoxCompat` and `UserIdCompat`. Every method in them follows
   one rule, learned by breaking it four times in one night: default in a register from the first
