@@ -20,9 +20,13 @@ functions - keep the whole car, change the motor. That is the port, and it happe
 
 ## Branches
 
-- `main` - the Samsung build as it shipped, plus shared tooling. Nothing port-specific lands here.
-- `port/aosp` - the port. Started identical to main; every port commit after that is the diff.
-- Merge to main only when milestone 1 passes on a device.
+- `main` is the trunk, and it is the port now. The Samsung-only build is parked: still buildable from
+  the commits that produced it, still signed with the retired debug key, and no longer the thing anyone
+  is working on. Port commits on `main` are the arrangement, not an accident.
+- `port/aosp` is where a risky step goes first, and it lands on `main` once it holds. It is a staging
+  branch, not the project.
+- Release discipline does not depend on the branch: anything the user is handed is cut from a clean tree
+  at a named commit, and `tools/check-release.py` refuses a build that is not.
 
 ## The build, end to end
 
