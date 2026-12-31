@@ -106,6 +106,8 @@ jobs:
           name: compress-failure-api${{ inputs.api_level }}
           path: |
             install.log
+            platform-surface/**
+            compress-cancel/**
             compress-failure/installed.txt
             compress-failure/installed-base.apk
             compress-failure/diagnose-*.txt

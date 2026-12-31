@@ -28,8 +28,15 @@ PKG=${PKG:?PKG must be set}
 ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 OUT=${OUT:-compress-failure}
 PY=${PYTHON:-python3}
-FILES=${FILES:-40}            # few enough to create quickly, big enough that writing takes seconds
-SIZE_KB=${SIZE_KB:-4096}      # per file, from /dev/urandom so the data does not compress away; 40 x 4MB = 160MB
+MODE=${MODE:-space}           # space: run the disk out mid-write. cancel: stop it from the UI, the way a person would
+if [ "${MODE:-space}" = "cancel" ]; then
+  # The operation has to still be writing while the screen is read and the control tapped: 200 x 4MB = 800MB
+  # is about ten seconds of writing on this device.
+  FILES=${FILES:-200}
+else
+  FILES=${FILES:-40}          # few enough to create quickly, big enough that writing takes seconds
+fi
+SIZE_KB=${SIZE_KB:-4096}      # per file, from /dev/urandom so the data does not compress away
 DIR=${DIR:-/sdcard/Download/cfail}
 PARENT=${PARENT:-/sdcard/Download}
 POLL_GROW=${POLL_GROW:-360}   # half-second polls waiting for the archive to appear and grow (3 min: 3000 files on an emulator are slow)
@@ -199,6 +206,7 @@ record "selected" "screen" "$(texts selected)"
 # what it opened, and unlink does not take that away. The failure that is deterministic is running out of
 # space: the archive is written to its destination path as it goes, so filling the sdcard to a few tens of
 # megabytes leaves the write to fail part way through with ENOSPC.
+if [ "$MODE" = "space" ]; then
 echo "== 4/6 leave the operation just enough space to start =="
 # The app checks free space before it starts and refuses politely: "Not enough space - Free up at least
 # 168MB of storage space to compress this folder." So a disk that is obviously full proves nothing. What is
@@ -213,6 +221,9 @@ if [ -n "${free_kb:-}" ] && [ "$free_kb" -gt 260000 ]; then
 fi
 free_kb=$(adb shell "df /sdcard | tail -1 | awk '{print \$4}'" </dev/null 2>/dev/null | tr -d '\r ')
 record "space" "after" "${free_kb:-?} KB free with the filler in place"
+else
+  echo "== 4/6 cancel mode: the disk is left alone =="
+fi
 
 echo "== 5/6 start the compress =="
 # A long press puts the file into selection mode; the selection bar carries Move, Copy, Delete all and More
@@ -239,6 +250,42 @@ if [ -z "$ok_xy" ]; then
 fi
 tap_xy $ok_xy
 record "compress-ok" "tapped" "confirm button at $ok_xy"
+if [ "$MODE" = "cancel" ]; then
+  # Cancelling is the exit a person actually uses, and it needs the operation to still be running: the
+  # first two runs of this scenario watched a 168MB archive finish inside two seconds, so the source has to
+  # be big enough to still be writing while the screen is read.
+  echo "== cancel: find the control while the operation is still running =="
+  for t in 1 2 3; do
+    sleep 1
+    dump "cancel-$t"
+    record "cancel-$t" "screen" "$(texts "cancel-$t")"
+  done
+  xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-1.xml" text "Cancel" 2>/dev/null)
+  if [ -z "$xy" ]; then xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-2.xml" text "Cancel" 2>/dev/null); fi
+  if [ -z "$xy" ]; then xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-3.xml" text "Cancel" 2>/dev/null); fi
+  if [ -n "$xy" ]; then
+    tap_xy $xy
+    record "cancel" "tapped" "Cancel at $xy"
+  else
+    adb shell input keyevent 4 </dev/null >/dev/null 2>&1
+    record "cancel" "back" "no Cancel on screen, pressed BACK instead"
+  fi
+  sleep 3
+  dump "cancel-after"
+  record "cancel-after" "screen" "$(texts cancel-after)"
+  adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' > "$OUT/crash-cancel.txt"
+  adb logcat -d </dev/null 2>/dev/null | tr -d '\r' > "$OUT/full-logcat-cancel.txt"
+  listing > "$OUT/listing-after.txt"
+  if [ -z "$(zip_state)" ]; then
+    record "result" "gone" "no archive on disk after the cancel"
+    echo "== cancelled and no archive left behind =="
+    exit 0
+  fi
+  record "result" "still-there" "$(zip_state)"
+  echo "::error::the archive survived the cancel: $(zip_state)" >&2
+  exit 1
+fi
+
 # The write starts the moment this tap lands, so the space eater starts here too - not after the dump.
 adb shell "dd if=/dev/zero of=$PARENT/eater bs=1M count=400 2>/dev/null" </dev/null >/dev/null 2>&1 &
 record "eater" "started" "consuming the remaining space during the write"

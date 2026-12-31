@@ -93,5 +93,15 @@ sleep 10
 adb shell am force-stop "$PKG"
 adb logcat -c
 
-echo "== scenario =="
-PKG="$PKG" bash tools/ci/compress-failure.sh
+# Both mechanisms run, each into its own output folder, so one run answers both questions and neither can
+# quietly stand in for the other: the disk running out mid-write, and the user cancelling the operation.
+echo "== scenario: space =="
+PKG="$PKG" MODE=space OUT=compress-failure PKG="$PKG" bash tools/ci/compress-failure.sh
+space_status=$?
+
+echo "== scenario: cancel =="
+PKG="$PKG" MODE=cancel OUT=compress-cancel bash tools/ci/compress-failure.sh
+cancel_status=$?
+
+echo "space mode exit: $space_status"
+echo "cancel mode exit: $cancel_status"
