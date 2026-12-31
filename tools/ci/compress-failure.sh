@@ -224,6 +224,20 @@ if $PY tools/ci/uiauto.py find "$OUT/ui-compress-after-ok.xml" text "Compress fo
 fi
 record "compress-after-ok" "closed" "dialog gone: $(texts compress-after-ok)"
 
+# The compress starts an OperationService and then does the work off the main thread. A process that dies
+# here leaves the launcher on screen and nothing else behind, so the crash buffer is captured the moment it
+# happens instead of being reconstructed from a filtered log later.
+sleep 2
+alive_pid=$(adb shell pidof $PKG </dev/null 2>/dev/null | tr -d '\r')
+if [ -z "$alive_pid" ]; then
+  record "compress-alive" "died" "the process was gone two seconds after the confirm tap"
+  adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' > "$OUT/crash-compress-run.txt"
+  adb logcat -d </dev/null 2>/dev/null | tr -d '\r' > "$OUT/full-logcat-compress-run.txt"
+  echo "::error::the app died when the compress started (see crash-compress-run.txt)" >&2
+  exit 1
+fi
+record "compress-alive" "alive" "pid $alive_pid"
+
 # ---------------------------------------------------------------- 5. watch the archive
 echo "== 5/6 wait for the archive to be written =="
 seen=""
