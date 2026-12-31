@@ -30,6 +30,8 @@ on:
     paths:
       - tools/ci/compress-failure.sh
       - tools/ci/emulator-compress-failure.sh
+      - tools/ci/diag/**
+      - tools/build.sh
       - .github/workflows/compress-failure.yml
 
 jobs:
