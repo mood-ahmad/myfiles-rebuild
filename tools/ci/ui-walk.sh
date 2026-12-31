@@ -96,6 +96,27 @@ texts() { $PY tools/ci/uiauto.py texts "$OUT/ui.xml" 2>/dev/null | head -20 | pa
 
 is_blank() { $PY tools/ci/uiauto.py blank "$OUT/ui.xml" 2>/dev/null; }
 
+SCROLLS=${WALK_SCROLLS:-3}      # swipes to try before calling a node absent
+
+swipe_up() { adb shell input swipe 540 1500 540 500 300 </dev/null >/dev/null 2>&1; sleep 0.8; }
+
+# find_scrolled <text>: the coordinates of a node, scrolling up to $SCROLLS times to find it.
+# Sets SCROLLED to the number of swipes it took, so a `missing` line can say how hard it looked.
+find_scrolled() {
+  local text=$1 coords i
+  SCROLLED=0
+  coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
+  [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+  for i in $(seq 1 "$SCROLLS"); do
+    swipe_up
+    dump || return 1
+    SCROLLED=$i
+    coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
+    [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+  done
+  return 1
+}
+
 crash_block() {
   adb logcat -d -t 400 </dev/null 2>/dev/null | grep -A6 "FATAL EXCEPTION" | grep -B1 -A5 "Process: $PKG" >> "$OUT/crashes.txt"
 }
@@ -129,7 +150,7 @@ tap_selector() {  # tap_selector <route>; 0 when a node was found and tapped
   if [ "$sel" = "@first" ]; then
     coords=$($PY tools/ci/uiauto.py first "$OUT/ui.xml" 2>/dev/null)
   else
-    coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$sel" 2>/dev/null)
+    coords=$(find_scrolled "$sel")
   fi
   [ -n "$coords" ] || return 1
   # shellcheck disable=SC2086
@@ -231,7 +252,7 @@ while IFS=$'\t' read -r route parent selector <&3; do
   if [ "$selector" = "@first" ]; then
     coords=$($PY tools/ci/uiauto.py first "$OUT/ui.xml" 2>/dev/null)
   else
-    coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$selector" 2>/dev/null)
+    coords=$(find_scrolled "$selector")
   fi
 
   if [ -z "$coords" ]; then
@@ -241,7 +262,7 @@ while IFS=$'\t' read -r route parent selector <&3; do
       record "$route" "empty" "$(is_blank && echo blank || echo content)" "no list row to open: $(texts)"
       continue
     fi
-    record "$route" "missing" "-" "no node matching '$selector'"
+    record "$route" "missing" "-" "no node matching '$selector' after ${SCROLLED:-0} swipe(s) up"
     continue
   fi
 
