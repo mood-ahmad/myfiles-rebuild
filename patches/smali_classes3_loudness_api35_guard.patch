@@ -1,0 +1,39 @@
+diff --git a/smali_classes3/di/s0.smali b/smali_classes3/di/s0.smali
+--- a/smali_classes3/di/s0.smali
++++ b/smali_classes3/di/s0.smali
+@@ -3033,6 +3033,11 @@
+ .method public p(I)V
+     .locals 2
+ 
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x23
++
++    if-lt v0, v1, :cond_api35_unsupported
++
+     iget-object v0, p0, Ldi/s0;->k:Ljava/lang/Object;
+ 
+     check-cast v0, Landroid/media/LoudnessCodecController;
+@@ -3090,5 +3090,8 @@
+ :cond_2
+     return-void
++
++    :cond_api35_unsupported
++    return-void
+ .end method
+diff --git a/smali_classes3/lj/f.smali b/smali_classes3/lj/f.smali
+--- a/smali_classes3/lj/f.smali
++++ b/smali_classes3/lj/f.smali
+@@ -148,6 +148,12 @@
+     iget-object p1, p0, Llj/f;->f:Ljava/lang/Object;
+     check-cast p1, Ldi/s0;
+ 
+     if-eqz p1, :cond_2
++
++    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 p3, 0x23
++
++    if-lt p2, p3, :cond_2
++
+     iget-object p2, p1, Ldi/s0;->k:Ljava/lang/Object;

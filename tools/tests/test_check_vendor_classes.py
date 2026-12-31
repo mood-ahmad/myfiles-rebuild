@@ -161,6 +161,66 @@ new-instance p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
         self.assertIn("type-declaration", out)
         self.assertIn("REFUSE:", err)
 
+
+    def loudness_guard_files(self, owner_branch="if-lt", codec_branch="if-lt", api_level="0x23"):
+        return {
+            "smali_classes3/di/s0.smali": """.class public Ldi/s0;
+.method public p(I)V
+    .locals 2
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v1, %s
+    %s v0, v1, :cond_api35_unsupported
+    new-instance v0, Lr3/g;
+    invoke-static {p1, v1, v0}, Landroid/media/LoudnessCodecController;->create(ILjava/util/concurrent/Executor;Landroid/media/LoudnessCodecController$OnLoudnessCodecUpdateListener;)Landroid/media/LoudnessCodecController;
+    :cond_api35_unsupported
+    return-void
+.end method
+""" % (api_level, owner_branch),
+            "smali_classes3/lj/f.smali": """.class public Llj/f;
+.method public static a(Llj/f;Landroid/media/MediaFormat;Landroid/view/Surface;Landroid/media/MediaCrypto;I)V
+    .locals 5
+    if-eqz p1, :cond_2
+    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 p3, 0x23
+    %s p2, p3, :cond_2
+    check-cast p2, Landroid/media/LoudnessCodecController;
+    invoke-virtual {p2}, Landroid/media/LoudnessCodecController;->addMediaCodec(Landroid/media/MediaCodec;)Z
+    :cond_2
+    return-void
+.end method
+""" % codec_branch,
+        }
+
+    def test_loudness_api35_references_are_guarded_in_both_paths(self):
+        files = self.loudness_guard_files()
+        with tempfile.TemporaryDirectory() as root:
+            for rel, content in files.items():
+                path = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(content)
+            self.assertTrue(check_vendor_classes.loudness_api35_guard_is_safe(root))
+
+    def test_loudness_api35_guard_rejects_inverted_lifecycle_branch(self):
+        files = self.loudness_guard_files(owner_branch="if-ge")
+        with tempfile.TemporaryDirectory() as root:
+            for rel, content in files.items():
+                path = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(content)
+            self.assertFalse(check_vendor_classes.loudness_api35_guard_is_safe(root))
+
+    def test_loudness_api35_guard_rejects_api34_threshold(self):
+        files = self.loudness_guard_files(api_level="0x22")
+        with tempfile.TemporaryDirectory() as root:
+            for rel, content in files.items():
+                path = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(content)
+            self.assertFalse(check_vendor_classes.loudness_api35_guard_is_safe(root))
+
     def test_interface_declaration_vendor_type_counts_as_class_operand(self):
         result, out, err = self.run_checker(""".class public LExample;
 .super Ljava/lang/Object;

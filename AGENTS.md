@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: ed22f53bed3385a3b51c21284dd9a24306f6c169 -->
+<!-- state_commit: d2fd8315871a41ca86216fad4ddc25ec96b8e738 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -78,6 +78,8 @@ commit `8cdc1cf1`, followed by a merge-back commit `b1a935bb` that carried the v
 the branch before the final merge commit `16cc305e`. GitHub PR #2 itself remains open and unmerged; do not
 treat its UI state as the source of truth for what is already in `main`. The current tree and commit graph
 are authoritative.
+
+**API-35 Loudness references guarded:** Android adds `LoudnessCodecController` in API 35. The port's audio controller lifecycle (`di/s0.p(I)`) and codec-configuration callback (`lj/f.a(...)`) both named that class directly without a floor guard. The ordered patch now branches around those references below API 35, and `check_vendor_classes.py` structurally requires the correct `SDK_INT >= 35` branch in both methods; regression tests reject an inverted branch and an API-34 threshold. This protects the optional loudness feature without raising the app floor or hiding the reference in the unknown-class baseline.
 
 **Update-channel status remains unverified:** the earlier audit found a missing branch URL, no latest release,
 and a local `file://` emulator fixture rather than a production HTTPS test. Recheck the actual endpoint,

@@ -123,6 +123,78 @@ def airview_type_guard_is_safe(tree):
     return len(constructions) == 1 and constructions[0][0] == AIRVIEW_HELPER_FILE
 
 
+
+# LoudnessCodecController and its listener arrived in Android API 35. The platform type is absent
+# below that floor, so both the controller lifecycle method and the MediaCodec callback path must
+# branch around every resolving instruction before the first class reference.
+LOUDNESS_CONTROLLER = "android/media/LoudnessCodecController"
+LOUDNESS_OWNER_FILE = "smali_classes3/di/s0.smali"
+LOUDNESS_CODEC_FILE = "smali_classes3/lj/f.smali"
+
+
+def _method_body(source, signature):
+    start = source.find(signature)
+    if start < 0:
+        return None
+    end = source.find(".end method", start)
+    if end < 0:
+        return None
+    return source[start:end]
+
+
+def _api35_guard_precedes_refs(body, sdk_register, api_register, target, refs):
+    sdk = "sget %s, Landroid/os/Build$VERSION;->SDK_INT:I" % sdk_register
+    level = "const/16 %s, 0x23" % api_register
+    branch = "if-lt %s, %s, :%s" % (sdk_register, api_register, target)
+    sdk_pos = body.find(sdk)
+    level_pos = body.find(level, sdk_pos + len(sdk)) if sdk_pos >= 0 else -1
+    branch_pos = body.find(branch, level_pos + len(level)) if level_pos >= 0 else -1
+    target_pos = body.find("\\n:" + target, branch_pos + len(branch)) if branch_pos >= 0 else -1
+    if min(sdk_pos, level_pos, branch_pos, target_pos) < 0:
+        return False
+    ref_positions = [body.find(ref) for ref in refs]
+    if any(pos < 0 or pos <= branch_pos or pos >= target_pos for pos in ref_positions):
+        return False
+    return True
+
+
+def loudness_api35_guard_is_safe(tree):
+    """Require API-35 guards before all platform LoudnessCodecController references."""
+    owner_path = os.path.join(tree, LOUDNESS_OWNER_FILE)
+    codec_path = os.path.join(tree, LOUDNESS_CODEC_FILE)
+    if not os.path.exists(owner_path) and not os.path.exists(codec_path):
+        return None
+    if not os.path.isfile(owner_path) or not os.path.isfile(codec_path):
+        return False
+
+    with open(owner_path, encoding="utf-8", errors="replace") as fh:
+        owner = fh.read()
+    with open(codec_path, encoding="utf-8", errors="replace") as fh:
+        codec = fh.read()
+
+    owner_method = _method_body(owner, ".method public p(I)V")
+    codec_method = _method_body(
+        codec,
+        ".method public static a(Llj/f;Landroid/media/MediaFormat;Landroid/view/Surface;Landroid/media/MediaCrypto;I)V",
+    )
+    if owner_method is None or codec_method is None:
+        return False
+
+    owner_refs = (
+        "L" + LOUDNESS_CONTROLLER + ";",
+        "L" + LOUDNESS_CONTROLLER + "$OnLoudnessCodecUpdateListener;",
+        "Lr3/g;",
+    )
+    codec_refs = ("L" + LOUDNESS_CONTROLLER + ";",)
+    owner_safe = _api35_guard_precedes_refs(
+        owner_method, "v0", "v1", "cond_api35_unsupported", owner_refs
+    ) and "return-void" in owner_method[owner_method.rfind("\\n:cond_api35_unsupported"):]
+    codec_safe = _api35_guard_precedes_refs(
+        codec_method, "p2", "p3", "cond_2", codec_refs
+    )
+    return owner_safe and codec_safe
+
+
 def defined_classes(tree):
     out = set()
     for root, _dirs, files in os.walk(tree):
@@ -177,6 +249,7 @@ def main():
     sites = collections.defaultdict(list)
     guarded_type_sites = []
     airview_guard_safe = airview_type_guard_is_safe(args.tree)
+    loudness_guard_safe = loudness_api35_guard_is_safe(args.tree)
     scanned = 0
     for root, _dirs, files in os.walk(args.tree):
         for name in sorted(files):
@@ -265,6 +338,13 @@ def main():
         print("    %s   e.g. %s" % (key, ", ".join(where)))
     for cls, n in by_class.most_common(args.top):
         print("  %3dx %s   e.g. %s" % (n, cls, ", ".join(sites[cls])))
+    if loudness_guard_safe is False:
+        print("REFUSE: LoudnessCodecController API-35 references are not isolated behind SDK_INT >= 35 "
+              "in both controller lifecycle and codec configuration", file=sys.stderr)
+        return 1
+    if loudness_guard_safe is True:
+        print("guarded API-35 LoudnessCodecController: lifecycle and codec configuration")
+
     if args.max_members is not None and mtotal > args.max_members:
         print("REFUSE: %d Samsung member(s) above the ratchet of %d - a patch added a member AOSP does "
               "not have" % (mtotal, args.max_members), file=sys.stderr)
