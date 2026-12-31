@@ -95,7 +95,7 @@ def launcher_filters(data, pool):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--src", required=True, help="patched binary manifest (or an APK)")
-    p.add_argument("--new", default="com.moodahmad.filez.manager",
+    p.add_argument("--new", default="com.moodahmad.myfiles",
                    help="the package name the manifest must carry")
     p.add_argument("--old", default="com.sec.android.app.myfiles")
     p.add_argument("--exported-allowlist", default=None,

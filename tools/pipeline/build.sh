@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end build of com.moodahmad.filez.manager from the original Samsung APK.
+# End-to-end build of com.moodahmad.myfiles from the original Samsung APK.
 #
 #   original APK
 #     -> patch_manifest.py      (package/authorities/permissions, typed + raw)
@@ -40,7 +40,14 @@ BASE=${BASE:-$ROOT/base/myfiles-15.6.03.3.apk}
 BASE_MD5=${BASE_MD5-e57e65050d91daa89f08887cfff8eed8}
 APKTOOL=${APKTOOL:-$ROOT/tools/apktool.jar}
 OLD_PKG=${OLD_PKG:-com.sec.android.app.myfiles}
-NEW_PKG=${NEW_PKG:-com.moodahmad.filez.manager}
+# THE PACKAGE ID. One place, final, and it does not change again for a test build or a release: an
+# installed app is recognised by this id, so changing it means the phone holds two apps and the owner
+# has to uninstall one. com.moodahmad.myfiles replaced com.moodahmad.myfiles on 2026-12-31 after a
+# build under the old id could not be installed over an older one on the owner's phone; from here the id
+# and the signing certificate (pinned in tools/guards/check-release.py) are both fixed, so any build
+# installs over any later build with no uninstall. PACKAGE_SUFFIX still exists for a throwaway test id,
+# but nothing that is handed to the owner uses it.
+NEW_PKG=${NEW_PKG:-com.moodahmad.myfiles}
 # PACKAGE_SUFFIX appends to the package id, and nothing else. Empty by default, so the release build is
 # byte-identical to what it was; a test build passes e.g. PACKAGE_SUFFIX=.port and installs beside every
 # earlier build instead of colliding with one. The reason it exists: the signing key was rotated, so a
@@ -70,6 +77,9 @@ KEY_PASS=${KEY_PASS:-}
 WORK=${WORK:-$ROOT/build}
 TREE=${TREE:-$WORK/tree}
 OUT=${OUT:-$WORK/filemanager.apk}
+# The one copy of the id that the device steps read: a workflow that hardcodes it can drift from the
+# build, and then the APK installs under a name every later step looks for and does not find.
+printf '%s\n' "$NEW_PKG" > "$WORK/package-id.txt"
 # build-tools: prefer BUILD_TOOLS, otherwise the newest installed set whose zipalign can
 # align to 16 KiB. Pinning a version here is what rots; the requirement is the capability.
 BUILD_TOOLS=${BUILD_TOOLS:-}

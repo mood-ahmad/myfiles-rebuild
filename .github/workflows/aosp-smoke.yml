@@ -127,7 +127,7 @@ jobs:
           # The device steps look the app up by package id, so a suffixed build has to tell them the id
           # it actually has - otherwise the install succeeds and every later step looks for a package
           # that is not there.
-          echo "PKG=com.moodahmad.filez.manager${{ inputs.package_suffix }}" >> "$GITHUB_ENV"
+          echo "PKG=$(cat build/package-id.txt)" >> "$GITHUB_ENV"
 
       # A judge that can be green without having tested anything is worse than no judge, because we
       # would trust it. Without the secrets no APK is built, the emulator steps are skipped, and the

@@ -5,7 +5,7 @@
 # result could be printed. Everything here is inside this file, where set +e means what it says.
 set +e
 APK=${APK:?APK must be set}
-PKG=${PKG:-com.moodahmad.filez.manager}
+PKG=${PKG:-com.moodahmad.myfiles}
 ACT=$PKG/com.sec.android.app.myfiles.ui.MainActivity
 
 # Record the exact bytes this run tests, before anything else touches them. An APK that is not kept
@@ -168,7 +168,7 @@ if [ "${WALK:-1}" = "1" ]; then
   fi
 
   # The walk can leave the app dead behind it: run 52959271982 reached sixteen routes, reported no crash,
-  # and then file-ops found an "Application Error: com.moodahmad.filez.manager" window in front. The stack
+  # and then file-ops found an "Application Error: com.moodahmad.myfiles" window in front. The stack
   # was nowhere in the artifact, because crash-buffer.txt and logcat.txt are captured at launch and the
   # walk's own crash scan reads only those. Read the buffers again here and again after the operations, so
   # a crash that happens during the walk or the file operations is attributable instead of anonymous.

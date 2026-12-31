@@ -40,7 +40,7 @@ def main(argv=None):
     p.add_argument("--src", required=True, help="original APK, or a raw resources.arsc")
     p.add_argument("--out", required=True, help="where to write the patched table")
     p.add_argument("--old", default="com.sec.android.app.myfiles")
-    p.add_argument("--new", default="com.moodahmad.filez.manager")
+    p.add_argument("--new", default="com.moodahmad.myfiles")
     args = p.parse_args(argv)
 
     data = read_table(args.src)

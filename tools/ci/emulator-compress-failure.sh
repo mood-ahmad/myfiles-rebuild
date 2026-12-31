@@ -7,7 +7,7 @@
 # shape that works, and the steps are long enough to want to read.
 set -uo pipefail
 
-PKG=${PKG:-com.moodahmad.filez.manager}
+PKG=${PKG:-com.moodahmad.myfiles}
 APK=${APK:-build/filemanager.apk}
 ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 

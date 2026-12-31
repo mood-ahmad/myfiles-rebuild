@@ -23,7 +23,7 @@ import re
 import sys
 
 OLD = "com.sec.android.app.myfiles"
-NEW = "com.moodahmad.filez.manager"
+NEW = "com.moodahmad.myfiles"
 _DEFAULT_OLD = OLD
 
 COMPONENT = "Landroid/content/ComponentName;-><init>"

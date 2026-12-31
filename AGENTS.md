@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 15f08125 -->
+<!-- state_commit: 3c722bec -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -18,7 +18,7 @@ is listed under "First ten minutes" below.
 ## What this is, and what it is for
 
 Samsung ships My Files inside its firmware. We took the shipped APK (`base/myfiles-15.6.03.3.apk`),
-decoded it with apktool, renamed the package to `com.moodahmad.filez.manager`, patched the smali, and
+decoded it with apktool, renamed the package to `com.moodahmad.myfiles`, patched the smali, and
 rebuild it with a small shell build. There is no Gradle project and never was: the source is a decoded
 tree of smali, resources and a binary manifest, and `tree/` is that decode, tracked in git.
 
@@ -42,6 +42,22 @@ answer with a command, never by trusting this paragraph:
 
     git fetch origin && git merge-base --is-ancestor origin/port/aosp origin/main && echo merged || echo NOT MERGED
     git log --oneline origin/main..origin/port/aosp | wc -l     # commits on port/aosp that main does not have
+
+## The package id and the signing key are final
+
+Both are fixed as of 2026-12-31 and neither changes again for a test build or a release:
+
+- **Package id: `com.moodahmad.myfiles`.** Defined once, in `tools/pipeline/build.sh` (`NEW_PKG`), and
+  written to `build/package-id.txt`, which is what the device steps read - no workflow keeps its own copy
+  to drift from it. `PACKAGE_SUFFIX` still exists for a throwaway test id, but nothing handed to the
+  owner uses it.
+- **Signing key: the certificate generated on 2026-12-31**, `CN=MyFiles Rebuild, O=mood-ahmad, C=EG`,
+  certificate SHA-256 `ef5061bb012e96a5d24aa4b4f517f85111995ddb3ccb28774b5e0226275e9195`.
+  `tools/guards/check-release.py` pins that digest and refuses any other signer.
+- **The consequence, and the reason both are frozen:** any build installs over any later build of ours
+  with no uninstall, forever. A device still holding an older build under a different package or key
+  needs exactly one uninstall, once, and never again. Today's install failure was a rotation, not a
+  build defect: the id and the key had both moved, and the phone refused the result.
 
 ## Where the work stands (2026-12-31)
 
