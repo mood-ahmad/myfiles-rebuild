@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0087e2d7c54e1468d1d4a7b991734e61289f2602 -->
+<!-- state_commit: 515c8e6b3c9599d42f3fac77514b3aebc5763b45 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -406,6 +406,11 @@ Each one exists because it failed first.
 4. **Re-run the fast judge at 34 after each of the above.** Bar: still green, so a 33 fix is shown not to
    have broken the level we already had.
 5. **arm64 with native libraries.** Bar: a green run with `arch=arm64-v8a strip_native=false`.
+   - **First milestone-2 piece: `SemLog` is gone.** Five call sites across `smali_classes2/nd/a.smali` and
+     `smali_classes2/zc/a.smali` logged through `com.samsung.android.util.SemLog`, which AOSP does not
+     have; they now call `android.util.Log` with the same two- and three-argument shapes. Measured
+     locally on a patched tree before and after: the class-operand count fell by exactly five, so the
+     ceiling comes down 60 to 55 in the same commit. The tree assembles (three dex, `dexdump` ok).
 6. **Then milestone 2**: replace the Samsung services (analyzer, SCS search provider, blur, Knox, Bixby,
    S Pen viewers), each naming the screen it affects.
 7. **Then milestone 3**: the integrations that only make sense on a Samsung device.
