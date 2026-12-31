@@ -1,0 +1,31 @@
+diff --git a/smali_classes3/di/d.smali b/smali_classes3/di/d.smali
+--- a/smali_classes3/di/d.smali
++++ b/smali_classes3/di/d.smali
+@@ -559,7 +559,7 @@
+ .end method
+ 
+ .method public final m(Lug/i;Lug/g;)Ljava/util/List;
+-    .locals 9
++    .locals 10
+ 
+     iget-object v0, p1, Lug/i;->a:Landroid/os/Bundle;
+ 
+@@ -735,7 +735,17 @@
+ 
+     move-result-object p0
+ 
+-    invoke-interface {p0}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v9
++
++    invoke-interface {p0}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ljava/util/List;
++
++    invoke-static {p0}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object p0
+ 

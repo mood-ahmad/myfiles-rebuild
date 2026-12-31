@@ -1,0 +1,31 @@
+diff --git a/smali_classes3/ql/c.smali b/smali_classes3/ql/c.smali
+--- a/smali_classes3/ql/c.smali
++++ b/smali_classes3/ql/c.smali
+@@ -8,7 +8,7 @@
+ .end method
+ 
+ .method public d(Ljava/util/ArrayList;)Ljava/util/ArrayList;
+-    .locals 2
++    .locals 3
+ 
+     invoke-interface {p1}, Ljava/util/Collection;->parallelStream()Ljava/util/stream/Stream;
+ 
+@@ -30,7 +30,17 @@
+ 
+     move-result-object p0
+ 
+-    invoke-interface {p0}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v2
++
++    invoke-interface {p0}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ljava/util/List;
++
++    invoke-static {p0}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object p0
+ 

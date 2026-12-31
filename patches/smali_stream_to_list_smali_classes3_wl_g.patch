@@ -1,0 +1,31 @@
+diff --git a/smali_classes3/wl/g.smali b/smali_classes3/wl/g.smali
+--- a/smali_classes3/wl/g.smali
++++ b/smali_classes3/wl/g.smali
+@@ -269,7 +269,7 @@
+ 
+ # virtual methods
+ .method public final a(Landroid/os/Message;)V
+-    .locals 26
++    .locals 27
+ 
+     move-object/from16 v0, p0
+ 
+@@ -943,7 +943,17 @@
+ 
+     move-result-object v2
+ 
+-    invoke-interface {v2}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v26
++
++    invoke-interface {v2}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Ljava/util/List;
++
++    invoke-static {v2}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object v2
+ 

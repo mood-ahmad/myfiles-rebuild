@@ -1,4 +1,4 @@
-# ratchet: 55
+# ratchet: 45
 # The baseline may only shrink. It is the inventory of above-floor call sites that exist today, not
 # permission for new ones: build.sh fails on any site that is not listed, and this number may not grow.
 # Shrinking it is the work: every line removed is a call site that was fixed or proved unreachable.
@@ -9,6 +9,10 @@
 # app at api_level=33 on the search route while the gate reported a clean floor. The tool now scans
 # sget/sput/iget/iput too, the count went up by what it had been blind to, and the ratchet restarts
 # here. From this commit it only shrinks.
+#
+# The first shrink: 13 call sites of Stream.toList() (API 34) became collect(Collectors.toList())
+# wrapped in Collections.unmodifiableList() - unmodifiable and null-tolerant, like the original.
+# That is 9 lines gone from this file, which is what the ratchet is for.
 android/app/Activity->overrideActivityTransition(III)V	smali_classes3/com/sec/android/app/myfiles/ui/AbsDialogStyleActivity.smali
 android/app/Activity->overrideActivityTransition(III)V	smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali
 android/app/ActivityOptions->setPendingIntentBackgroundActivityStartMode(I)Landroid/app/ActivityOptions;	smali_classes2/androidx/test/core/app/InstrumentationActivityInvoker$BootstrapActivity.smali
@@ -54,13 +58,3 @@ android/window/BackEvent->getTouchY()F	smali_classes2/androidx/activity/a.smali
 java/lang/ClassValue-><init>()V	smali_classes3/vu/p.smali
 java/lang/ClassValue->get(Ljava/lang/Class;)Ljava/lang/Object;	smali_classes3/sg/r0.smali
 java/lang/ClassValue->get(Ljava/lang/Class;)Ljava/lang/Object;	smali_classes3/sg/z.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/text/web/d.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/di/d.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/di/f0.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/em/b.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/fi/c.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/qh/l.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/ql/c.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/tl/d0.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/tl/t.smali
-java/util/stream/Stream->toList()Ljava/util/List;	smali_classes3/wl/g.smali

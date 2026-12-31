@@ -602,3 +602,31 @@ diff --git a/smali_classes3/tl/d0.smali b/smali_classes3/tl/d0.smali
  
      move-result-object p0
  
+@@ -619,7 +605,7 @@
+ .end method
+ 
+ .method public final e(ILjava/util/ArrayList;Ljava/lang/String;)Lnl/p0;
+-    .locals 10
++    .locals 11
+ 
+     const/16 v0, 0x1fe
+ 
+@@ -750,7 +736,17 @@
+ 
+     move-result-object v4
+ 
+-    invoke-interface {v4}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v10
++
++    invoke-interface {v4}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object v4
++
++    check-cast v4, Ljava/util/List;
++
++    invoke-static {v4}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object v6
+     :try_end_0

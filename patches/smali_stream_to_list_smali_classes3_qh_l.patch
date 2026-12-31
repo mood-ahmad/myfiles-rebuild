@@ -1,0 +1,69 @@
+diff --git a/smali_classes3/qh/l.smali b/smali_classes3/qh/l.smali
+--- a/smali_classes3/qh/l.smali
++++ b/smali_classes3/qh/l.smali
+@@ -157,7 +157,7 @@
+ .end method
+ 
+ .method public static b(Landroid/content/Context;ILandroid/os/Bundle;Z)Ljava/util/List;
+-    .locals 25
++    .locals 26
+ 
+     move-object/from16 v0, p0
+ 
+@@ -460,7 +460,17 @@
+ 
+     move-result-object v1
+ 
+-    invoke-interface {v1}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v25
++
++    invoke-interface {v1}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ljava/util/List;
++
++    invoke-static {v1}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object v1
+ 
+@@ -640,7 +650,17 @@
+ 
+     move-result-object v1
+ 
+-    invoke-interface {v1}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v25
++
++    invoke-interface {v1}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ljava/util/List;
++
++    invoke-static {v1}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object v1
+ 
+@@ -827,7 +847,17 @@
+ 
+     move-result-object v2
+ 
+-    invoke-interface {v2}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v25
++
++    invoke-interface {v2}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object v2
++
++    check-cast v2, Ljava/util/List;
++
++    invoke-static {v2}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object v2
+ 

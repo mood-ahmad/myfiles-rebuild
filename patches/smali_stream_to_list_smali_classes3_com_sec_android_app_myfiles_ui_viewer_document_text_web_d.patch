@@ -1,0 +1,50 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/text/web/d.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/text/web/d.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/text/web/d.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/text/web/d.smali
+@@ -32,7 +32,7 @@
+ 
+ # virtual methods
+ .method public final invoke()Ljava/lang/Object;
+-    .locals 8
++    .locals 9
+ 
+     iget v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/text/web/d;->d:I
+ 
+@@ -155,7 +155,17 @@
+ 
+     move-result-object p0
+ 
+-    invoke-interface {p0}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v8
++
++    invoke-interface {p0}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ljava/util/List;
++
++    invoke-static {p0}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object p0
+ 
+@@ -202,7 +212,17 @@
+ 
+     move-result-object p0
+ 
+-    invoke-interface {p0}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v8
++
++    invoke-interface {p0}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object p0
++
++    check-cast p0, Ljava/util/List;
++
++    invoke-static {p0}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
+ 
+     move-result-object p0
+ 
