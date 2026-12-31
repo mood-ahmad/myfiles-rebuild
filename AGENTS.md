@@ -40,9 +40,10 @@ answer with a command, never by trusting this paragraph:
     git fetch origin && git merge-base --is-ancestor origin/port/aosp origin/main && echo merged || echo NOT MERGED
     git log --oneline origin/main..origin/port/aosp | wc -l     # commits on port/aosp that main does not have
 
-At `3149d3b6` that command prints `merged` and `0`. If it ever prints otherwise, `port/aosp` has had work
-since and the answer is to merge it into `main` - not to leave it live as a second trunk and not to delete
-it. `port/aosp` is kept as a marker and is never force-pushed.
+At `b1ac8477`, the comparison reports `diverged`: 73 commits exist only on `port/aosp` and 147 only on
+`main`; PR #2 is open and GitHub reports it as not mergeable. Do not push to `port/aosp`. Do not merge PR #2
+or copy its commits until the full diff is audited and conflicts are reconciled on `main`. The branch is a
+read-only source of work, not a second trunk.
 
 ## Where the work stands (2026-12-31)
 
@@ -52,8 +53,20 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 
 **TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
+**PR #2 is not safe to merge yet (measured at `b1ac847`):** the port branch is 73 commits ahead and 147 behind
+`main`, and the PR is not mergeable. Its `Api34.deriveDimension` fallback calls `applyDimension`, the inverse
+conversion; its `check_api_ownership.py` accepts a constant plus a branch target after the call without proving
+that the comparison is against `SDK_INT` or has the correct polarity, and it scans method calls only (not
+fields or type declarations). Its `tools/pipeline/verify.sh` also drops the API-floor fail/baseline gate and
+the manifest-reference/content-authority checks. Do not import these pieces as-is.
+
+**The update-channel feature in PR #2 is unverified and currently unreachable:** its URL names the
+`update-channel` branch, which does not exist, and the `releases/latest/download/myfiles.apk` endpoint has
+no latest release. The emulator scenario substitutes a local `file://` fixture, so it does not test the
+production HTTPS path. Its workflow also has no failing step when signing secrets are absent, so it can
+finish without building or testing an APK.
 Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
-it is **`ca9262a`**.
+it is **`b1ac847`**.
 
 **Green at both levels, with every operation proven on the device.** Runs `52988736373` (33) and
 `52988739462` (34) at `b2db70b4` both conclude **success**: 17 routes `ok`, 4 `missing`, 0 crash, and all
