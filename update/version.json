@@ -1,7 +1,8 @@
 {
-  "versionCode": 1560303252,
-  "versionName": "15.6.03.3-port.1",
-  "apk": "https://github.com/mood-ahmad/myfiles-rebuild/releases/latest/download/filemanager.apk",
-  "sha256": "1c888511f233e3d48d5ef43613afb24c108b71f2ddbf3ef8e9b2b2e8c6350432",
+  "versionCode": 0,
+  "versionName": "Updates paused: no stable release",
+  "releaseTag": "v0.2.11",
+  "apk": "https://github.com/mood-ahmad/myfiles-rebuild/releases/download/v0.2.11/filemanager.apk",
+  "sha256": "ab0b3f1af39c41e9d45d62447222f34db123b7e813df3faef8a5980ea2784a4b",
   "published": "2026-12-31"
 }

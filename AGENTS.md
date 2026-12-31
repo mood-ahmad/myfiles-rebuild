@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 63aa4771d94de65c942d0b0ce80b286bb81e05dc -->
+<!-- state_commit: 8e9ff4a0a0f22d5ab941d6049b4599ff5787152c -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -81,9 +81,14 @@ are authoritative.
 
 **API-35 Loudness references guarded:** Android adds `LoudnessCodecController` in API 35. The port's audio controller lifecycle (`di/s0.p(I)`) and codec-configuration callback (`lj/f.a(...)`) both named that class directly without a floor guard. The ordered patch now branches around those references below API 35, and `check_vendor_classes.py` structurally requires the correct `SDK_INT >= 35` branch in both methods; regression tests reject an inverted branch and an API-34 threshold. This protects the optional loudness feature without raising the app floor or hiding the reference in the unknown-class baseline.
 
-**Update-channel status remains unverified:** the earlier audit found a missing branch URL, no latest release,
-and a local `file://` emulator fixture rather than a production HTTPS test. Recheck the actual endpoint,
-release and workflow before calling this feature operational.
+**Update-channel correction (2026-12-31):** the app's manifest URL now targets the writable `main`
+branch, and the device workflow triggers on `main` rather than the owner's scratch branch `port/aosp`.
+The current Releases API shows only prereleases; therefore `update/version.json` is deliberately disabled
+with `versionCode: 0` until a stable release exists. Its archive URL is pinned to the existing
+`v0.2.11/filemanager.apk` asset, and the recorded SHA-256 matches the Releases API digest. The guard rejects
+moving `/latest/` URLs, mismatched tags/assets, invalid digests and enabled prereleases. CI checks the live
+HTTPS manifest and verifies its pinned tag, asset and digest. The emulator's `file://` fixture tests the
+worker's notification behavior only; it is not claimed as an Android TLS test.
 Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
 it is **`25d7ccb`**.
 
