@@ -136,9 +136,23 @@ open_storage() {  # the real folder browser: home -> Internal storage
   # a real folder browser has a breadcrumb/up control and lists folders; a category page does not
   return 0
 }
+find_scroll() {  # find_scroll <label> [max swipes]: look, then scroll until the row is on screen
+  # Internal storage lists a dozen system folders before our probe files, so a row that exists is
+  # routinely below the fold. Run 52951587217 read the first screen, did not find ops-folder, and called
+  # it missing - the folder was there and the device check in the step before had just proved it.
+  local want=$1 max=${2:-6} i=0 c
+  while :; do
+    c=$(find_text "$want") && { printf '%s\n' "$c"; return 0; }
+    [ "$i" -ge "$max" ] && return 1
+    adb shell input swipe 540 1600 540 800 300 </dev/null >/dev/null 2>&1
+    sleep 1
+    dump || return 1
+    i=$((i + 1))
+  done
+}
 select_row() {  # select_row <name>
   local c
-  c=$(find_text "$1") || return 1
+  c=$(find_scroll "$1") || return 1
   long_press_node "$c"
   dump || return 1
   alive || return 2
@@ -271,9 +285,9 @@ op_open_text() {
   open_storage || { record open-text "wall" "could not open Internal storage" "no device check made"; return; }
   # the move already took the file out of the root, so it lives inside the folder now; opening it means
   # walking in, which is also the folder-opens check
-  c=$(find_text "$RENAMED") || { fail open-text "no $RENAMED folder to walk into: $(seen)" ""; return; }
+  c=$(find_scroll "$RENAMED") || { fail open-text "no $RENAMED folder to walk into after scrolling: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  c=$(find_text "$NAME") || { fail open-text "$NAME has no row inside $RENAMED: $(seen)" ""; return; }
+  c=$(find_scroll "$NAME") || { fail open-text "$NAME has no row inside $RENAMED after scrolling: $(seen)" ""; return; }
   tap_node "$c"; sleep 4; dump || true
   if ! alive; then capture_crash; fail open-text "the process died opening $NAME" ""; return; fi
   shot open-text
@@ -293,9 +307,9 @@ op_open_text() {
 op_open_image() {
   local c screen
   launch_home || { record open-image "wall" "could not launch" "no device check made"; return; }
-  c=$(find_text "Images") || { fail open-image "no Images tile: $(seen)" ""; return; }
+  c=$(find_scroll "Images") || { fail open-image "no Images tile: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  c=$(find_text "$PNG") || { fail open-image "$PNG has no row in Images: $(seen)" ""; return; }
+  c=$(find_scroll "$PNG") || { fail open-image "$PNG has no row in Images after scrolling: $(seen)" ""; return; }
   tap_node "$c"; sleep 4; dump || true
   if ! alive; then capture_crash; fail open-image "the process died opening $PNG" ""; return; fi
   shot open-image
