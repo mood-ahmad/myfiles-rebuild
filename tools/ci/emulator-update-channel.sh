@@ -72,7 +72,15 @@ echo "== pass: viewer, sheet, drag =="
 PKG="$PKG" ACT="$ACT" OUT=app-paths bash tools/ci/emulator-app-paths.sh
 paths=$?
 
+# The operations nobody has driven: a file manager that renames the wrong entry, copies nothing, or deletes one
+# of two selected files passes every screen-level check above. Run after the paths pass for the same reason - the
+# update evidence is collected first, and a crash here cannot hide it.
+echo "== pass: rename, copy, move, delete two, sort, deep folder =="
+PKG="$PKG" ACT="$ACT" OUT=app-ops bash tools/ci/emulator-app-ops.sh
+ops=$?
+
 echo "reachable pass: $reachable"
 echo "unreachable pass: $unreachable"
 echo "paths pass: $paths"
-[ "$reachable" = 0 ] && [ "$unreachable" = 0 ] && [ "$paths" = 0 ]
+echo "operations pass: $ops"
+[ "$reachable" = 0 ] && [ "$unreachable" = 0 ] && [ "$paths" = 0 ] && [ "$ops" = 0 ]

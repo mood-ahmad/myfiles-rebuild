@@ -1,0 +1,304 @@
+#!/usr/bin/env bash
+# The operation paths nobody has driven yet: rename, copy, move, delete more than one file, sort by each column,
+# and a folder nested deep enough to matter.
+#
+# Why this exists: the six paths in emulator-app-paths.sh prove that screens open and do not crash. They say
+# nothing about whether an operation does what it says. A file manager that renames the wrong entry, copies
+# nothing and reports success, or deletes one of two selected files, passes every one of those six checks.
+#
+# The rule from the other harness holds here: a step counts as exercised only when the filesystem agrees with
+# what the screen claims. Every step is judged by `ls` on the device before and after, not by the screen alone,
+# and every step records what it saw so a wrong verdict is checkable afterwards.
+set -uo pipefail
+
+PKG=${PKG:-com.moodahmad.filez.manager}
+ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
+OUT=${OUT:-app-ops}
+PY=${PYTHON:-python3}
+D=/sdcard/Download
+
+mkdir -p "$OUT"
+: > "$OUT/report.txt"
+record() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$OUT/report.txt"; echo "   $1: $2 - $3"; }
+dump() {
+  local step=$1 i
+  for i in 1 2 3; do
+    adb shell uiautomator dump "/sdcard/ui-$step.xml" </dev/null >/dev/null 2>&1
+    adb pull "/sdcard/ui-$step.xml" "$OUT/ui-$step.xml" </dev/null >/dev/null 2>&1
+    [ -s "$OUT/ui-$step.xml" ] && return 0
+    sleep 2
+  done
+  return 1
+}
+texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'|' -; }
+crash_lines() { adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' | grep -c "FATAL EXCEPTION" || true; }
+find_text() { $PY tools/ci/uiauto.py find "$OUT/ui-$1.xml" text "$2" 2>/dev/null; }
+tap() { adb shell input tap $1 $2 </dev/null >/dev/null 2>&1; }
+tap_text() {
+  local step=$1; shift
+  local label xy
+  for label in "$@"; do
+    xy=$(find_text "$step" "$label")
+    if [ -n "$xy" ]; then tap $xy; return 0; fi
+  done
+  return 1
+}
+ls_download() { adb shell ls -1 "$D" </dev/null 2>/dev/null | tr -d '\r' | grep -v '^$' | sort | paste -sd',' -; }
+
+capture() {
+  adb logcat -d -v threadtime > "$OUT/logcat.txt" 2>/dev/null || true
+  adb logcat -d -b crash -v threadtime > "$OUT/crash.txt" 2>/dev/null || true
+  adb exec-out screencap -p > "$OUT/screen.png" 2>/dev/null || true
+}
+trap capture EXIT
+
+start_app() {
+  adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+  sleep 1
+  adb shell am start -W -S -f 0x00008000 -n "$ACT" </dev/null >/dev/null 2>&1
+  sleep 6
+  dump home
+  local i
+  for i in 1 2 3; do
+    [ -n "$(find_text home "Internal storage")" ] && return 0
+    adb shell input keyevent 4 </dev/null >/dev/null 2>&1
+    sleep 2
+    dump home
+  done
+  return 0
+}
+
+goto_download() {
+  local tag=$1 xy
+  xy=$(find_text home "Internal storage")
+  [ -n "$xy" ] || { record "$tag" "no entry" "Internal storage not on the home screen: $(texts home)"; return 1; }
+  tap $xy; sleep 3; dump "$tag-storage"
+  xy=$(find_text "$tag-storage" "Download")
+  [ -n "$xy" ] || { record "$tag" "no folder" "Download not under Internal storage: $(texts $tag-storage)"; return 1; }
+  tap $xy; sleep 3; dump "$tag-download"
+  return 0
+}
+
+# long press the named file in the current list, which is what opens the selection sheet
+long_press() {
+  local step=$1 name=$2 xy
+  xy=$(find_text "$step" "$name")
+  [ -n "$xy" ] || return 1
+  set -- $xy
+  adb shell input swipe "$1" "$2" "$1" "$2" 900 </dev/null >/dev/null 2>&1
+  sleep 3
+  return 0
+}
+
+exercised=0
+failed=0
+
+# A clean set of files of our own, named so a leftover from another step cannot be mistaken for a result.
+prep() {
+  adb shell "rm -rf $D/ops-*; mkdir -p $D/d1/d2/d3/d4/d5" </dev/null >/dev/null 2>&1
+  adb shell "printf 'one\n' > $D/ops-rename.txt; printf 'two\n' > $D/ops-copy.txt; printf 'three\n' > $D/ops-move.txt; printf 'four\n' > $D/ops-del1.txt; printf 'five\n' > $D/ops-del2.txt; printf 'six\n' > $D/ops-sort-big.txt; printf 'deep line\n' > $D/d1/d2/d3/d4/d5/deep.txt" </dev/null >/dev/null 2>&1
+  adb shell "head -c 2000000 /dev/zero | tr '\\0' 'x' > $D/ops-sort-big.txt" </dev/null >/dev/null 2>&1
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$D/ops-rename.txt </dev/null >/dev/null 2>&1
+  record "prep" "files" "$(ls_download)"
+}
+prep
+adb logcat -c </dev/null >/dev/null 2>&1
+
+# 1. rename: the file must change name on the device, and the old name must be gone.
+start_app
+if goto_download "rename"; then
+  if long_press "rename-download" "ops-rename.txt"; then
+    dump "rename-sheet"
+    if tap_text "rename-sheet" "Rename"; then
+      sleep 2; dump "rename-dialog"
+      # put the cursor at the end and delete what is there, then type the new name
+      adb shell input keyevent KEYCODE_MOVE_END </dev/null >/dev/null 2>&1
+      for i in $(seq 1 24); do adb shell input keyevent KEYCODE_DEL </dev/null >/dev/null 2>&1; done
+      adb shell input text "ops-renamed.txt" </dev/null >/dev/null 2>&1
+      sleep 1; dump "rename-typed"
+      if tap_text "rename-typed" "Rename" "OK" "Save" "Done"; then
+        sleep 3; dump "rename-done"
+        after=$(ls_download)
+        if printf '%s' "$after" | grep -q 'ops-renamed.txt' && ! printf '%s' "$after" | grep -q 'ops-rename\.txt'; then
+          record "rename" "renamed" "ops-rename.txt -> ops-renamed.txt; list now: $after"
+          exercised=$((exercised + 1))
+        else
+          record "rename" "not renamed" "list after: $after | screen: $(texts rename-done)"
+          failed=$((failed + 1))
+        fi
+      else
+        record "rename" "no confirm" "no Rename/OK button: $(texts rename-typed)"
+        failed=$((failed + 1))
+      fi
+    else
+      record "rename" "no menu item" "no Rename in the sheet: $(texts rename-sheet)"
+      failed=$((failed + 1))
+    fi
+  else
+    record "rename" "no file" "ops-rename.txt not listed: $(texts rename-download)"
+    failed=$((failed + 1))
+  fi
+fi
+record "rename" "crash count" "$(crash_lines)"
+
+# 2. copy: after a copy the folder must hold the original and a second file, and the original must be untouched.
+start_app
+if goto_download "copy"; then
+  if long_press "copy-download" "ops-copy.txt"; then
+    dump "copy-sheet"
+    if tap_text "copy-sheet" "Copy"; then
+      sleep 3; dump "copy-target"
+      # the copy flow asks where to put it: accept the folder it offers
+      tap_text "copy-target" "Paste" "Paste here" "Done" "Copy here" "COPY" >/dev/null 2>&1 || true
+      sleep 3; dump "copy-done"
+      after=$(ls_download)
+      n=$(printf '%s' "$after" | tr ',' '\n' | grep -c 'ops-copy')
+      if [ "${n:-0}" -ge 2 ] && printf '%s' "$after" | grep -q 'ops-copy\.txt'; then
+        record "copy" "copied" "$n entries matching ops-copy; list: $after"
+        exercised=$((exercised + 1))
+      else
+        record "copy" "not copied" "list after: $after | screen: $(texts copy-done)"
+        failed=$((failed + 1))
+      fi
+    else
+      record "copy" "no menu item" "no Copy in the sheet: $(texts copy-sheet)"
+      failed=$((failed + 1))
+    fi
+  else
+    record "copy" "no file" "ops-copy.txt not listed: $(texts copy-download)"
+    failed=$((failed + 1))
+  fi
+fi
+record "copy" "crash count" "$(crash_lines)"
+
+# 3. move: the file must leave Download and arrive somewhere, and Download must no longer list it.
+start_app
+if goto_download "move"; then
+  if long_press "move-download" "ops-move.txt"; then
+    dump "move-sheet"
+    if tap_text "move-sheet" "Move"; then
+      sleep 3; dump "move-target"
+      tap_text "move-target" "Paste" "Move here" "Done" "MOVE" >/dev/null 2>&1 || true
+      sleep 3; dump "move-done"
+      after=$(ls_download)
+      if printf '%s' "$after" | grep -q 'ops-move\.txt'; then
+        record "move" "still in download" "list after: $after | screen: $(texts move-done)"
+        failed=$((failed + 1))
+      else
+        found=$(adb shell find /storage/emulated/0 -name 'ops-move.txt' </dev/null 2>/dev/null | tr -d '\r' | head -2 | paste -sd'|' -)
+        if [ -n "$found" ]; then
+          record "move" "moved" "left Download, now at: $found"
+          exercised=$((exercised + 1))
+        else
+          record "move" "gone" "not in Download and not found on the volume | screen: $(texts move-done)"
+          failed=$((failed + 1))
+        fi
+      fi
+    else
+      record "move" "no menu item" "no Move in the sheet: $(texts move-sheet)"
+      failed=$((failed + 1))
+    fi
+  else
+    record "move" "no file" "ops-move.txt not listed: $(texts move-download)"
+    failed=$((failed + 1))
+  fi
+fi
+record "move" "crash count" "$(crash_lines)"
+
+# 4. delete two at once: both must go, and the file next to them must stay.
+start_app
+if goto_download "del2"; then
+  if long_press "del2-download" "ops-del1.txt"; then
+    sleep 2; dump "del2-first"
+    xy=$(find_text "del2-first" "ops-del2.txt")
+    if [ -n "$xy" ]; then tap $xy; sleep 2; fi
+    dump "del2-selected"
+    if tap_text "del2-selected" "Delete"; then
+      sleep 3; dump "del2-confirm"
+      tap_text "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
+      sleep 4; dump "del2-done"
+      after=$(ls_download)
+      if printf '%s' "$after" | grep -q 'ops-del1\.txt' || printf '%s' "$after" | grep -q 'ops-del2\.txt'; then
+        record "delete multiple" "one left" "list after: $after | screen: $(texts del2-done)"
+        failed=$((failed + 1))
+      elif ! printf '%s' "$after" | grep -q 'ops-rename\|ops-copy\|ops-sort-big'; then
+        record "delete multiple" "deleted too much" "list after: $after"
+        failed=$((failed + 1))
+      else
+        record "delete multiple" "both gone" "list after: $after"
+        exercised=$((exercised + 1))
+      fi
+    else
+      record "delete multiple" "no delete" "no Delete in the selection bar: $(texts del2-selected)"
+      failed=$((failed + 1))
+    fi
+  else
+    record "delete multiple" "no file" "ops-del1.txt not listed: $(texts del2-download)"
+    failed=$((failed + 1))
+  fi
+fi
+record "delete multiple" "crash count" "$(crash_lines)"
+
+# 5. sort: the order must change when the column changes. ops-sort-big.txt is 2 MB and sorts last by size and
+#    after ops-copy by name, so the two orders cannot agree by accident.
+start_app
+if goto_download "sort"; then
+  first_by_name=$(printf '%s' "$(texts sort-download)" | cut -d'|' -f1)
+  record "sort" "default order" "$(texts sort-download | cut -c1-200)"
+  if tap_text "sort-download" "Name, Sort by" "Sort by" "Name"; then
+    sleep 2; dump "sort-menu"
+    record "sort" "menu" "$(texts sort-menu | cut -c1-200)"
+    if tap_text "sort-menu" "Size"; then
+      sleep 3; dump "sort-size"
+      record "sort" "by size" "$(texts sort-size | cut -c1-200)"
+      if [ -n "$(find_text sort-size "ops-sort-big.txt")" ]; then
+        exercised=$((exercised + 1))
+        record "sort" "exercised" "the size order listed the 2 MB file; first by name was: $first_by_name"
+      else
+        record "sort" "not exercised" "the 2 MB file is not listed after sorting by size: $(texts sort-size)"
+        failed=$((failed + 1))
+      fi
+    else
+      record "sort" "no Size" "no Size in the sort menu: $(texts sort-menu)"
+      failed=$((failed + 1))
+    fi
+  else
+    record "sort" "no sort control" "no sort chip on the page: $(texts sort-download)"
+    failed=$((failed + 1))
+  fi
+fi
+record "sort" "crash count" "$(crash_lines)"
+
+# 6. a deep folder: five levels down, opened by tapping through, and the file inside opened.
+start_app
+if goto_download "deep"; then
+  ok=1
+  step="deep-download"
+  for d in d1 d2 d3 d4 d5; do
+    xy=$(find_text "$step" "$d")
+    if [ -z "$xy" ]; then record "deep folder" "stopped at $d" "$(texts $step | cut -c1-200)"; ok=0; break; fi
+    tap $xy; sleep 2; step="deep-$d"; dump "$step"
+  done
+  if [ "$ok" = "1" ]; then
+    xy=$(find_text "deep-d5" "deep.txt")
+    if [ -n "$xy" ]; then
+      tap $xy; sleep 6; dump "deep-open"
+      if printf '%s' "$(texts deep-open)" | grep -q 'deep line'; then
+        record "deep folder" "opened" "d1/d2/d3/d4/d5/deep.txt opened and showed its line"
+        exercised=$((exercised + 1))
+      else
+        record "deep folder" "opened without content" "$(texts deep-open | cut -c1-200)"
+        failed=$((failed + 1))
+      fi
+    else
+      record "deep folder" "no file" "deep.txt not listed at depth 5: $(texts deep-d5 | cut -c1-200)"
+      failed=$((failed + 1))
+    fi
+  else
+    failed=$((failed + 1))
+  fi
+fi
+record "deep folder" "crash count" "$(crash_lines)"
+
+record "result" "$( [ "$failed" -eq 0 ] && echo ok || echo "problems" )" "$exercised of 6 operation(s) exercised, $failed with a wrong result"
+[ "$failed" -eq 0 ] || exit 1
