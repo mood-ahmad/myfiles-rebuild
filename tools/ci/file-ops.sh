@@ -177,6 +177,24 @@ op_rename() {
   fi
 }
 
+pick_destination() {  # pick_destination <folder>: get the copy/move picker onto the folder we made
+  # The picker opens wherever the app decides, which may be the storage root rather than Download. Look,
+  # then walk in, then scroll: concluding "no such folder" from one screen is the mistake the walk made
+  # with its Settings children, and it would read here as the app failing to copy.
+  local c swipes=0
+  c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
+  if c=$(find_text "Download") || c=$(find_text "Downloads"); then
+    tap_node "$c"; sleep 2; dump || true
+    c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
+  fi
+  while [ "$swipes" -lt 3 ]; do
+    adb shell input swipe 540 1600 540 700 300 </dev/null >/dev/null 2>&1
+    sleep 1; dump || true
+    swipes=$((swipes + 1))
+    c=$(find_text "$1") && { printf '%s\n' "$c"; return 0; }
+  done
+  return 1
+}
 op_copy() {
   local c rc screen
   open_downloads || { record copy "wall" "could not open Download" "no device check made"; return; }
@@ -186,7 +204,7 @@ op_copy() {
   c=$(find_text "Copy") || { fail copy "no Copy action on the selection toolbar: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
   # the destination: the picker opens somewhere; get to the folder we created, then confirm there
-  c=$(find_text "$RENAMED") || { fail copy "the destination picker has no $RENAMED folder: $(seen)" ""; return; }
+  c=$(pick_destination "$RENAMED") || { fail copy "the destination picker has no $RENAMED folder after entering Download and 3 swipes: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
   tap_any "Paste here" "Paste" "Copy here" "Move here" "Done" "OK" \
     || { fail copy "no paste/confirm action in the destination: $(seen)" ""; return; }
@@ -207,7 +225,7 @@ op_move() {
   [ $rc -ne 0 ] && { fail move "$NAME has no row to select: $(seen)" ""; return; }
   c=$(find_text "Move") || { fail move "no Move action on the selection toolbar: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  c=$(find_text "$RENAMED") || { fail move "the destination picker has no $RENAMED folder: $(seen)" ""; return; }
+  c=$(pick_destination "$RENAMED") || { fail move "the destination picker has no $RENAMED folder after entering Download and 3 swipes: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
   tap_any "Move here" "Move" "Paste here" "Done" "OK" \
     || { fail move "no move-here/confirm action in the destination: $(seen)" ""; return; }
@@ -223,7 +241,11 @@ op_move() {
 op_open_text() {
   local c screen
   open_downloads || { record open-text "wall" "could not open Download" "no device check made"; return; }
-  c=$(find_text "$NAME") || { fail open-text "$NAME has no row: $(seen)" ""; return; }
+  # the move already took the file out of Download, so the text file lives inside the folder now; opening
+  # it means walking in, which is also the folder-opens check
+  c=$(find_text "$RENAMED") || { fail open-text "no $RENAMED folder to walk into: $(seen)" ""; return; }
+  tap_node "$c"; sleep 2; dump || true
+  c=$(find_text "$NAME") || { fail open-text "$NAME has no row inside $RENAMED: $(seen)" ""; return; }
   tap_node "$c"; sleep 4; dump || true
   if ! alive; then capture_crash; fail open-text "the process died opening $NAME" ""; return; fi
   screen=$(seen)
@@ -232,7 +254,7 @@ op_open_text() {
   else
     fail open-text "$screen" "the viewer did not show the text 'walk probe'"
   fi
-  back; sleep 2
+  back; sleep 2; back; sleep 2
 }
 
 op_open_image() {
