@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: e9b516aacf34d06eff14a212c384cb64780000c7 -->
+<!-- state_commit: 9653afe4afb5fb325d77b4e45398fecf8c46c0d2 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -92,7 +92,10 @@ Proven, with the run that proves it:
   taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads
   `walk/fileops.txt`. A crash in it fails the run, the same as a walk crash. Its rows are a report until
   a run shows they can be trusted, and a step that cannot find its node says so ("no node matching")
-  instead of passing silently. Rename, copy and move are the next operations to add here.
+  instead of passing silently. Run `52920109159` came back "no Downloads entry on the home screen"
+  because `am start` resumed the task on the settings screen the walk's last route had opened, so the
+  script now force-stops the app and launches it cold, and backs out of a dialog before calling an
+  entry missing. Rename, copy and move are the next operations to add here.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher

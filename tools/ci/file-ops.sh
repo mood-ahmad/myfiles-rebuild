@@ -65,12 +65,26 @@ find_text() {
 
 has_row() { grep -q "text=\"$1\"" "$OUT/ui-ops.xml" 2>/dev/null || $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | grep -qx "$1"; }
 
-# start at home, then open Download, which is where the walk put its probe file
+# Start from a cold launch, so the screen is the app's home screen and not whatever the walk left
+# behind. Run 52920109159 recorded "no Downloads entry on the home screen" because `am start` resumed
+# the task on the settings screen the last route had opened, where Download is not a node.
+adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+sleep 1
 adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
-sleep 3
+sleep 4
 dump || { record "fileops/start" "dump-failed" "could not read the screen"; exit 0; }
 if ! on_top; then record "fileops/start" "wrong-app" "the app was not the focused window"; exit 0; fi
-centre=$(find_text "Downloads") || { record "fileops/start" "missing" "no Downloads entry on the home screen"; exit 0; }
+# A dialog left open would hide the home screen's own nodes; back out of it and look again before
+# calling the entry missing.
+centre=""
+for attempt in 1 2 3; do
+  centre=$(find_text "Downloads") && break
+  centre=""
+  back
+  sleep 2
+  dump || break
+done
+[ -n "$centre" ] || { record "fileops/start" "missing" "no Downloads entry on the home screen"; exit 0; }
 tap ${centre% *} ${centre#* }
 sleep 2
 dump || { record "fileops/download" "dump-failed" "could not read the Download list"; exit 0; }
