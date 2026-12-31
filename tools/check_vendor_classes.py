@@ -26,6 +26,13 @@ KINDS = [
     ("const-class", re.compile(r"^\s*const-class\s+v\d+,\s*L([\w/$]+);")),
     ("new-instance", re.compile(r"^\s*new-instance\s+v\d+,\s*L([\w/$]+);")),
     ("new-array", re.compile(r"^\s*new-array\s+v\d+,\s*v\d+,\s*\[+L([\w/$]+);")),
+    # filled-new-array names its component type too, and it resolves it the same way: on AOSP the
+    # instruction throws NoClassDefFoundError before any guard after it runs. It was missing from this
+    # table, so a patch that introduced one would have raised the real count without raising the one the
+    # ratchet checks. There is no such site in the tree today (the 44 classes filled-new-array names and
+    # the tree does not define are all platform types), so this changes no number - it closes the hole
+    # before a patch finds it.
+    ("filled-new-array", re.compile(r"^\s*filled-new-array(?:/range)?\s+\{[^}]*\},\s*\[+L([\w/$]+);")),
     ("catch", re.compile(r"^\s*catch\s+L([\w/$]+);")),
     ("invoke", re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->")),
     ("field", re.compile(r"^\s*[sif]?(?:get|put)-\w+\s+v\d+(?:,\s*v\d+)?,\s*L([\w/$]+);->")),
