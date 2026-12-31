@@ -163,6 +163,24 @@ def scan_fields(tree, floor):
                         yield m.group(1), m.group(2), path, n
 
 
+
+def enclosing_method(tree, rel, lineno):
+    """The method a line sits in, so a site can be asked about by the method that makes the call."""
+    try:
+        lines = open(os.path.join(tree, rel), encoding="utf-8", errors="ignore").read().split("\n")
+    except OSError:
+        return None
+    name = None
+    for i in range(min(lineno - 1, len(lines) - 1), -1, -1):
+        if lines[i].startswith(".end method"):
+            return None
+        if lines[i].startswith(".method"):
+            import re as _re
+            m = _re.match(r"^\.method\s+(?:[a-z\-]+\s+)*([A-Za-z0-9_$<>]+)\(", lines[i])
+            return m.group(1) if m else None
+    return None
+
+
 def classify(rel_path):
     """(bucket, owner) for a file path inside the tree."""
     if APP_PACKAGE in rel_path:
@@ -281,8 +299,45 @@ def main(argv=None):
     for r in frows[:args.top]:
         print("              %-58s %s->%s  (since %d)" % ("%s:%d" % (r[2], r[3]), r[4], r[5], r[6]))
 
+    # "Unattributed" says we cannot name the author. It does not say the code runs, and a site nothing
+    # reaches is a different fact from one on the launch path. Ask the call graph rather than assert it.
+    accounted, unaccounted = [], []
+    if un:
+        spec = importlib.util.spec_from_file_location(
+            "check_api_reachability", os.path.join(HERE, "check_api_reachability.py"))
+        reach_mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reach_mod)
+        reached, _reached_cls, _roots = reach_mod.reach(args.tree)
+        # The ClassValue cache is guarded by a runtime probe, not by reachability: vu/p only exists when
+        # vu/l.a is true, and gate 10 proves that only ru/j constructs the caches behind that flag. So a
+        # ClassValue site in those three classes is accounted for by that invariant, and if the invariant
+        # does not hold the sites fall through to unaccounted.
+        classvalue_ok = False
+        probe = os.path.join(HERE, "check_classvalue_probe.py")
+        if os.path.isfile(probe):
+            spec2 = importlib.util.spec_from_file_location("check_classvalue_probe", probe)
+            probe_mod = importlib.util.module_from_spec(spec2)
+            spec2.loader.exec_module(probe_mod)
+            classvalue_ok = probe_mod.main(["--tree", args.tree]) == 0
+        for r in un:
+            meth = enclosing_method(args.tree, r[2], r[3])
+            cls = r[2].split("/", 1)[1][:-len(".smali")] if "/" in r[2] else ""
+            if classvalue_ok and cls in ("vu/p", "sg/z", "sg/r0"):
+                accounted.append((r, cls, meth))
+                continue
+            if meth is None or (cls, meth) in reached:
+                unaccounted.append((r, cls, meth))
+            else:
+                accounted.append((r, cls, meth))
+
     print("UNATTRIBUTED  %d site(s)   R8 repackaged the class and the base ships no mapping.txt, so the "
-          "owner cannot be read from the tree" % len(un))
+          "owner cannot be read from the tree; %d accounted for by reachability, %d not"
+          % (len(un), len(accounted), len(unaccounted)))
+    for (cls, meth), count in collections.Counter((c, m) for _r, c, m in accounted).items():
+        print("              %-58s %d site(s) accounted for (no component reaches the method, or the "
+              "ClassValue probe guards the class)" % ("%s.%s" % (cls, meth), count))
+    for r, cls, meth in unaccounted[:args.top]:
+        print("              REACHABLE  %-52s %s:%d" % ("%s.%s" % (cls, meth), r[2], r[3]))
     for owner, count in collections.Counter(r[2].split("/")[1] for r in un).most_common(args.top):
         print("              %-46s %4d" % ("package %s/" % owner, count))
 
@@ -293,6 +348,10 @@ def main(argv=None):
     if len(new_app) > args.fail_above_app:
         print("FAIL: %d app-code site(s) above floor %d, allowed %d"
               % (len(new_app), args.floor, args.fail_above_app))
+        failed = True
+    if unaccounted:
+        print("FAIL: %d unattributed site(s) sit in code an app component reaches and nothing accounts for "
+              "them" % len(unaccounted))
         failed = True
     if args.fail_unattributed and un:
         print("FAIL: %d unattributed site(s) above floor %d" % (len(un), args.floor))

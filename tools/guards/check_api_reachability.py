@@ -31,6 +31,68 @@ METHOD = re.compile(r"^\.method\s+(?:[a-z\-]+\s+)*([A-Za-z0-9_$<>]+)\(")
 COMPONENT_TAGS = ("application", "activity", "service", "receiver", "provider")
 
 
+def reach(tree):
+    """(reached methods, reached classes) from every component the manifest declares.
+
+    Public so the ownership check can say not just "unattributed" but "unattributed and no component reaches
+    it", which is the difference between MSAL's credential callbacks and the Material call that killed the
+    launch on 33.
+    """
+    edges = collections.defaultdict(set)
+    supers = collections.defaultdict(set)
+    methods_of = collections.defaultdict(set)
+    for dirpath, _dirs, files in os.walk(tree):
+        for f in files:
+            if not f.endswith(".smali"):
+                continue
+            cls = None
+            meth = None
+            with open(os.path.join(dirpath, f), encoding="utf-8", errors="ignore") as fh:
+                for line in fh:
+                    if line.startswith(".class"):
+                        cls = line.rsplit("L", 1)[-1].rstrip(";\n") if "L" in line else None
+                        continue
+                    m = TYPE.match(line)
+                    if m and cls:
+                        supers[cls].add(m.group(1))
+                        continue
+                    m = METHOD.match(line)
+                    if m and cls:
+                        meth = m.group(1)
+                        methods_of[cls].add(meth)
+                        continue
+                    if line.startswith(".end method"):
+                        meth = None
+                        continue
+                    m = INVOKE.search(line)
+                    if m and cls and meth:
+                        edges[(cls, meth)].add((m.group(1), m.group(2)))
+    manifest = ET.parse(os.path.join(tree, "AndroidManifest.xml")).getroot()
+    roots = set()
+    for el in manifest.iter():
+        name = el.get(AND + "name")
+        if name and el.tag in COMPONENT_TAGS and "." in name:
+            roots.add(name.replace(".", "/"))
+    seen = set()
+    queue = collections.deque()
+    for r in roots:
+        for m in methods_of.get(r, ()):
+            queue.append((r, m))
+            seen.add((r, m))
+    while queue:
+        cls, meth = queue.popleft()
+        for tgt in edges.get((cls, meth), ()):
+            if tgt not in seen:
+                seen.add(tgt)
+                queue.append(tgt)
+        for s in supers.get(cls, ()):
+            for m in methods_of.get(s, ()):
+                if (s, m) not in seen:
+                    seen.add((s, m))
+                    queue.append((s, m))
+    return seen, {c for c, _ in seen}, len(roots)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
