@@ -1,17 +1,23 @@
 diff --git a/smali_classes3/com/samsung/android/sdk/pen/view/SpenConfiguration.smali b/smali_classes3/com/samsung/android/sdk/pen/view/SpenConfiguration.smali
 --- a/smali_classes3/com/samsung/android/sdk/pen/view/SpenConfiguration.smali
 +++ b/smali_classes3/com/samsung/android/sdk/pen/view/SpenConfiguration.smali
+@@ -122,7 +122,7 @@
+ 
+ .field private mContext:Landroid/content/Context;
+ 
++.field private mHCTChangeListener:Ljava/lang/Object;
+-.field private mHCTChangeListener:Landroid/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener;
+ 
+ .field private mIsHCTEnabled:Z
+ 
 @@ -443,11 +443,22 @@
  .end method
  
  .method private final isHCTChangeListenerSupported()Z
--    .locals 0
-+    .locals 3
- 
--    const/4 p0, 0x1
++    .locals 2
++
 +    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
- 
--    return p0
++
 +    const/16 v1, 0x22
 +
 +    if-ge v0, v1, :cond_0
@@ -19,11 +25,273 @@ diff --git a/smali_classes3/com/samsung/android/sdk/pen/view/SpenConfiguration.s
 +    const/4 v0, 0x0
 +
 +    return v0
-+
+-    .locals 0
+ 
 +    :cond_0
 +    const/4 v0, 0x1
-+
+-    const/4 p0, 0x1
+ 
 +    return v0
+-    return p0
  .end method
  
  .method public static final isLandscapeQuirk()Z
+@@ -559,46 +570,21 @@
+ .end method
+ 
+ .method private final registerHCTChangeListener(Landroid/content/Context;)V
++    .locals 1
+-    .locals 2
+ 
+-    if-eqz p1, :cond_2
+-
+     invoke-direct {p0}, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;->isHCTChangeListenerSupported()Z
+ 
+     move-result v0
+ 
++    if-eqz v0, :cond_0
+-    if-nez v0, :cond_0
+ 
++    invoke-static {p1, p0}, Lge/b;->register(Landroid/content/Context;Lcom/samsung/android/sdk/pen/view/SpenConfiguration;)Ljava/lang/Object;
+-    goto :goto_0
+ 
+-    :cond_0
+-    const-class v0, Landroid/view/accessibility/AccessibilityManager;
+-
+-    invoke-virtual {p1, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+-
+     move-result-object v0
+ 
++    iput-object v0, p0, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;->mHCTChangeListener:Ljava/lang/Object;
+-    check-cast v0, Landroid/view/accessibility/AccessibilityManager;
+ 
++    :cond_0
+-    if-nez v0, :cond_1
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    new-instance v1, Lge/a;
+-
+-    invoke-direct {v1, p0}, Lge/a;-><init>(Lcom/samsung/android/sdk/pen/view/SpenConfiguration;)V
+-
+-    iput-object v1, p0, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;->mHCTChangeListener:Landroid/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener;
+-
+-    invoke-virtual {p1}, Landroid/content/Context;->getMainExecutor()Ljava/util/concurrent/Executor;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {v0, p0, v1}, Landroid/view/accessibility/AccessibilityManager;->addHighContrastTextStateChangeListener(Ljava/util/concurrent/Executor;Landroid/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener;)V
+-
+-    :cond_2
+-    :goto_0
+     return-void
+ .end method
+ 
+@@ -611,44 +597,27 @@
+ .end method
+ 
+ .method private final unregisterHCTChangeListener()V
++    .locals 2
+-    .locals 3
+ 
+     invoke-direct {p0}, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;->isHCTChangeListenerSupported()Z
+ 
+     move-result v0
+ 
++    if-eqz v0, :cond_0
+-    if-nez v0, :cond_0
+ 
++    iget-object v0, p0, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;->mHCTChangeListener:Ljava/lang/Object;
+-    goto :goto_0
+ 
++    if-eqz v0, :cond_0
+-    :cond_0
+-    iget-object v0, p0, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;->mHCTChangeListener:Landroid/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener;
+ 
+-    if-eqz v0, :cond_2
+-
+     iget-object v1, p0, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;->mContext:Landroid/content/Context;
+ 
++    invoke-static {v1, v0}, Lge/b;->unregister(Landroid/content/Context;Ljava/lang/Object;)V
+-    if-eqz v1, :cond_1
+ 
+-    const-class v2, Landroid/view/accessibility/AccessibilityManager;
+-
+-    invoke-virtual {v1, v2}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
+-
+-    move-result-object v1
+-
+-    check-cast v1, Landroid/view/accessibility/AccessibilityManager;
+-
+-    if-eqz v1, :cond_1
+-
+-    invoke-virtual {v1, v0}, Landroid/view/accessibility/AccessibilityManager;->removeHighContrastTextStateChangeListener(Landroid/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener;)V
+-
+-    :cond_1
+     const/4 v0, 0x0
+ 
++    iput-object v0, p0, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;->mHCTChangeListener:Ljava/lang/Object;
+-    iput-object v0, p0, Lcom/samsung/android/sdk/pen/view/SpenConfiguration;->mHCTChangeListener:Landroid/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener;
+ 
++    :cond_0
+-    :cond_2
+-    :goto_0
+     return-void
+ .end method
+ 
+diff --git a/smali_classes3/ge/b.smali b/smali_classes3/ge/b.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes3/ge/b.smali
+@@ -0,0 +1,150 @@
++.class public final Lge/b;
++.super Ljava/lang/Object;
++.source "SourceFile"
++
++# direct methods
++.method public static register(Landroid/content/Context;Lcom/samsung/android/sdk/pen/view/SpenConfiguration;)Ljava/lang/Object;
++    .locals 7
++
++    :try_start_0
++    if-eqz p0, :cond_0
++
++    const-class v0, Landroid/view/accessibility/AccessibilityManager;
++
++    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_0
++
++    const-string v1, "android.view.accessibility.AccessibilityManager$HighContrastTextStateChangeListener"
++
++    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Class;
++
++    const-class v3, Ljava/util/concurrent/Executor;
++
++    const/4 v4, 0x0
++
++    aput-object v3, v2, v4
++
++    const/4 v3, 0x1
++
++    aput-object v1, v2, v3
++
++    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v3
++
++    const-string v4, "addHighContrastTextStateChangeListener"
++
++    invoke-virtual {v3, v4, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v3
++
++    new-instance v4, Lge/a;
++
++    invoke-direct {v4, p1}, Lge/a;-><init>(Lcom/samsung/android/sdk/pen/view/SpenConfiguration;)V
++
++    invoke-virtual {p0}, Landroid/content/Context;->getMainExecutor()Ljava/util/concurrent/Executor;
++
++    move-result-object v5
++
++    const/4 v6, 0x2
++
++    new-array v6, v6, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    aput-object v5, v6, v2
++
++    const/4 v2, 0x1
++
++    aput-object v4, v6, v2
++
++    invoke-virtual {v3, v0, v6}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    return-object v4
++
++    :cond_0
++    const/4 v0, 0x0
++
++    return-object v0
++
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :catch_0
++    move-exception v0
++
++    const/4 v0, 0x0
++
++    return-object v0
++.end method
++
++.method public static unregister(Landroid/content/Context;Ljava/lang/Object;)V
++    .locals 5
++
++    :try_start_0
++    if-eqz p0, :cond_0
++
++    if-eqz p1, :cond_0
++
++    const-class v0, Landroid/view/accessibility/AccessibilityManager;
++
++    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/Class;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_0
++
++    const-string v1, "android.view.accessibility.AccessibilityManager$HighContrastTextStateChangeListener"
++
++    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const/4 v2, 0x1
++
++    new-array v2, v2, [Ljava/lang/Class;
++
++    const/4 v3, 0x0
++
++    aput-object v1, v2, v3
++
++    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v3
++
++    const-string v4, "removeHighContrastTextStateChangeListener"
++
++    invoke-virtual {v3, v4, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v3
++
++    const/4 v4, 0x1
++
++    new-array v4, v4, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    aput-object p1, v4, v2
++
++    invoke-virtual {v3, v0, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    :cond_0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
++.end method
