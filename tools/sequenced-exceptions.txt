@@ -1,0 +1,7 @@
+# Sites allowed to call a Java 21 SequencedCollection method, one per line:
+#
+#   rel/path.smali:line   reason
+#
+# This list is a ratchet: it may only shrink. check_sequenced_collections.py fails when an
+# entry names a line that no longer exists, so a fix has to delete its entry in the same
+# commit. Nothing is on the list today - the four sites found on 2026-12-31 are all fixed.

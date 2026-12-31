@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 73c384f7aedb8276147f4819e3f8a728e46558fc -->
+<!-- state_commit: 0b3054e3a707be0f2e747a1bf0e89851b818a4e4 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -215,6 +215,7 @@ hard way:
 | `tools/check-env.sh` | JDK, build-tools (with `-P`), keystore, certificate fingerprint | a missing tool used to fail mid-build with a cryptic error |
 | `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 60 (`tools/ratchets.env`) | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
 | `tools/check_agents.py` | this file's `state_commit` is not stale | a file that describes the project must not quietly describe a past version of it |
+| `tools/check_sequenced_collections.py` | no call to a Java 21 SequencedCollection method (`getFirst`, `getLast`, `addFirst`, `addLast`, `removeFirst`, `removeLast`, `reversed`) on `List`, `Set`, `SortedSet`, `Collection`; `Deque` is exempt because those names are Java 6 there; exceptions are named in `tools/sequenced-exceptions.txt` and that list may only shrink | Android's libcore has no SequencedCollection, so the call throws `NoSuchMethodError` at run time. It killed the search screen on the first scroll while the judge job was green |
 | `tools/check_manifest_refs.py` | every resource the manifest references exists in the table the APK ships, resolved from the built APK | the manifest is patched from the base APK and the table can be a patched copy or a rebuild; a reference the shipped table does not define is dropped at install time and says nothing. This is the RESOURCE_REBUILD=1 measurement (68 references, all resolving) run on every build instead of once |
 | `tools/check_content_authorities.py` | every `content://` literal in the tree names an authority the **built** manifest declares, or another app's; fails on a case-only near miss and on an authority the rename map names but the manifest does not declare | a content Uri with the wrong case does not throw - `query()` falls through to `NO_MATCH` and the feature is silently dead. The authorities are read from the APK because that is what the system registers, and one patch had already baked the renamed literal in by hand, so nothing was left for the pipeline to rewrite and nothing objected |
 | `tools/verify.sh` | the same tree guards as the build (class references, the vendor ratchets, this file's marker, and the API-level and resource-id reports when their inputs are given), against a tree that is already decoded | every guard lived inside `build.sh`, so answering "is this tree clean" cost a full decode and repack, and a guard could not be shown to fire without one |
@@ -268,7 +269,8 @@ hard way:
   the same answer and has existed since Java 1.2. The same class of call is still in three other places
   (`ArrayList.removeLast` twice, `ArrayList.addFirst` once) and needs the same treatment; a grep for
   `(getFirst|getLast|addFirst|addLast|removeFirst|removeLast|reversed)` on `List`/`ArrayList`/`SortedSet`
-  operands finds them, and it belongs in a build check the way the Samsung counters do.
+  operands finds them. All four are fixed now and `check_sequenced_collections.py` is build check 8, with an
+  exception list that may only shrink and is empty.
 
 - A green job whose own walk report says "process gone": run 52910810894... no - run 52910810883 finished
   success with "launched with no crash" while `walk/report.txt` recorded `home/search  crash  process gone

@@ -609,6 +609,18 @@ if ! "$PYTHON" "$ROOT/tools/check_manifest_refs.py" --apk "$OUT" \
 fi
 grep -E "^OK:" "$MANIFEST_REFS_REPORT" || true
 
+# 8. no Java 21 SequencedCollection method may be called: getFirst/getLast/addFirst/addLast/
+#    removeFirst/removeLast/reversed on List, Set, SortedSet and Collection do not exist in
+#    Android's libcore and throw NoSuchMethodError at run time. This killed the search
+#    screen in judge run 52910810883 while the job itself was green.
+SEQ_REPORT=$WORK/verify-sequenced.txt
+if ! "$PYTHON" "$ROOT/tools/check_sequenced_collections.py" --tree "$TREE" \
+       --exceptions "$ROOT/tools/sequenced-exceptions.txt" > "$SEQ_REPORT" 2>&1; then
+  grep -vE "^OK:" "$SEQ_REPORT" | sed 's/^/   /' || true
+  echo "a Java 21 SequencedCollection method is called" >> "$PROBLEMS"
+fi
+grep -E "^OK:" "$SEQ_REPORT" || true
+
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.
 if [ -s "$PROBLEMS" ]; then
