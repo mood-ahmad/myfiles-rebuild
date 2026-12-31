@@ -21,6 +21,14 @@ if [ "$INSTALL" -ne 0 ]; then
   exit 1
 fi
 
+# A smoke run measures the app, not the permission wizard. Grant what the app asks for up front, in the
+# two ways Android needs it: runtime permissions by name, and "all files access" through appops. Without
+# this the first screen is the system's permission UI, and every later screen is untested.
+for perm in $(adb shell dumpsys package "$PKG" | sed -n 's/^ *\(android\.permission\.[A-Z_]*\).*/\1/p' | sort -u); do
+  adb shell pm grant "$PKG" "$perm" 2>/dev/null
+done
+adb shell appops set "$PKG" MANAGE_EXTERNAL_STORAGE allow 2>/dev/null
+
 adb shell am start -W -n "$ACT" > launch.log 2>&1
 cat launch.log
 sleep 15
