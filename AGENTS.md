@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 2c52712a -->
+<!-- state_commit: 3f450c8f94658ea1133d48b8edf7e63219f62773 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -470,6 +470,9 @@ have to open the app.
 - The judge's verdict is the walk's verdict: a walk that records a crash in our process, or reaches no
   route at all, now fails the run instead of printing a warning. Before this, a walk exiting non-zero
   left the judge green.
+- `AccessibilityManager.semIsScreenReaderEnabled` is guarded: the call stays and the catch answers the
+  AOSP case with `isEnabled() && isTouchExplorationEnabled()`. Judge run 52903083041 recorded it as the
+  crash on eight of the twenty-one routes - every file-list screen - before this.
 - The arm64 run with native libraries present has not passed yet. That is the one that closes milestone 1.
 - `tools/verify.sh` answers "is this tree still clean" without a build, and `tools/ratchets.env` holds
 
