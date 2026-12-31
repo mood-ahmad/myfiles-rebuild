@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7e7e3f100be0b170355ff682bcb60d5b917caa9e -->
+<!-- state_commit: dd2dfcc3faca53b67786bfc96be4f665db3bf1a2 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -284,6 +284,21 @@ the one the owner used for `SectionIndexerHandler`: **the earlier entry in ORDER
 The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decode before believing the
 tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
 without anyone editing ORDER.
+
+### An ok line has to assert something
+
+The owner's rule, after that run: freeze an expect text for every `@first` route, and where a screen carries
+no text to assert, report the route `unverified` rather than `ok`. Never let a route go green on nothing.
+
+- `home/downloads/first` now promises `walk probe`, the text viewer's own content - not the file's name,
+  which the list also carries.
+- `home/images/first` promises `@blank-screen`: the image viewer's dump has no nodes at all (screenshot
+  `ops-open-image.png` is a fullscreen image on black, no chrome). The walk judges that promise by the screen
+  going blank while the process stays up and then records **`unverified`**, with a note saying the screen
+  carried no text to assert. `routes.expected.tsv` expects `unverified`, so the run is honest rather than
+  green-on-nothing.
+- `tools/tests/test_walk_routes.py` holds the rule: every `@first` route must carry an expect text, and no
+  route promising `@blank-screen` may be expected `ok`.
 
 ### `@first` was tapping chrome, and one route said ok on the home screen
 

@@ -1,0 +1,49 @@
+"""The route table's own promises, checked without an emulator.
+
+An `ok` line is only worth something when the route asserts a screen. Run 53028950813 reported
+home/images/first `ok` while standing on the home screen, because the route had no expect text: the tap
+changed the screen, the process lived, and nothing checked WHICH screen it was.
+"""
+import os
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROUTES = os.path.join(ROOT, "tools", "ci", "routes.tsv")
+EXPECTED = os.path.join(ROOT, "tools", "ci", "routes.expected.tsv")
+WALK = os.path.join(ROOT, "tools", "ci", "ui-walk.sh")
+
+
+def rows(path):
+    out = {}
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            parts = line.rstrip("\n").split("\t")
+            out[parts[0]] = parts
+    return out
+
+
+class WalkRouteTests(unittest.TestCase):
+    def test_every_first_route_asserts_something(self):
+        for route, parts in rows(ROUTES).items():
+            if len(parts) > 2 and parts[2] == "@first":
+                self.assertTrue(len(parts) > 3 and parts[3].strip(),
+                                "%s taps the first row and asserts nothing" % route)
+
+    def test_no_route_reports_ok_on_a_blank_screen_promise(self):
+        expected = rows(EXPECTED)
+        for route, parts in rows(ROUTES).items():
+            if len(parts) > 3 and parts[3] == "@blank-screen":
+                self.assertEqual(expected.get(route, [None, None])[1], "unverified",
+                                 "%s promises a blank screen and must not claim ok" % route)
+
+    def test_the_walk_reports_unverified_for_a_blank_screen(self):
+        with open(WALK, encoding="utf-8") as fh:
+            walk = fh.read()
+        self.assertIn('record "$route" "unverified"', walk)
+        self.assertIn("@blank-screen)", walk)
+
+
+if __name__ == "__main__":
+    unittest.main()

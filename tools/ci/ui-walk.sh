@@ -119,6 +119,11 @@ judge_expect() {
     empty:*)
       find_plain "${want#empty:}" >/dev/null && return 0
       return 1 ;;
+    @blank-screen)
+      # A screen that carries no text at all. Nothing can be asserted positively on it, so the route
+      # reports `unverified` below - never `ok`.
+      is_blank && return 0
+      return 1 ;;
   esac
   find_plain "$want" >/dev/null
 }
@@ -428,6 +433,13 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
   fi
   SIG[$route]=$(sig)
   shot "$route"
+  if [ "$(expect_of "$route")" = "@blank-screen" ]; then
+    # The tap is proved by the screen going blank while the process stays up, which is not the same as
+    # the right screen opening. A green line has to assert something, so this one does not claim ok.
+    record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+      "the screen carries no text to assert: $(texts)"
+    continue
+  fi
   record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
 done 3< "$ROUTES"
 

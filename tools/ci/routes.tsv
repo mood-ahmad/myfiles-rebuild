@@ -23,6 +23,13 @@
 #   - `@scroll` promises movement instead of a new screen: its row is `stuck` when two swipes leave the
 #     screen identical, because that is the state in which a list's contents were once called absent.
 #   - `@first` promises the section's empty-state text when it finds nothing to open.
+#   - `@blank-screen` is the promise for a screen that carries no text at all. The image viewer is one:
+#     the dump has no nodes, so nothing can be asserted positively. The route reports `unverified`, never
+#     `ok` - run 53028950813 reported home/images/first ok while standing on the home screen, which is
+#     exactly what an unasserted green line buys.
+#   - every `@first` route carries an expect text. `@first` taps "the first row", and the first row of the
+#     wrong screen is still a row: home/downloads/first opens the text viewer, whose own content
+#     ("walk probe") is the promise. tools/tests/test_walk_routes.py holds the rule.
 # home/apk was removed: it asked for a tile reading "APK" and the tile says "Install files", which
 # home/install already covers. One route, one screen, and a selector that matches the shipped text.
 
@@ -31,7 +38,7 @@ home/downloads	home	Downloads	File view
 home/downloads/first	home/downloads	@first	walk probe
 home/docs	home	Docs	TXT
 home/images	home	Images	File view
-home/images/first	home/images	@first	walk-probe.png
+home/images/first	home/images	@first	@blank-screen
 home/audio	home	Audio	Audio files
 home/videos	home	Videos	
 # home/videos has no expect text: the only unique text on that screen is its empty state ("No videos"),
