@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 656197516e6968beee306025eb1da4d03862d8b7 -->
+<!-- state_commit: 9037454110680c06266785b96b4534033c5f9132 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -128,6 +128,14 @@ Proven, with the run that proves it:
   which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
   put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
   stated position`. A run that shows the long press surviving is next.
+- **A folder the app creates disappears from its own listing after a restart.** Run `52956104450`: the
+  create-folder step made `ops-folder`, the dump it saved shows the row (`ops-folder | Dec 31 11:35 AM |
+  0 items`), and `ls -d /sdcard/ops-folder` agreed. Every later step restarts the app and re-enters
+  Internal storage, and from then on the listing has no `ops-folder` row although the directory is on
+  disk. Five operation rows fail on that one symptom. It is the app, not the harness: the listing after a
+  restart does not reflect the filesystem, which points at an index only Samsung's framework maintains
+  (the SCS search provider is on the milestone-2 list). Until that is replaced, a file operation that
+  depends on a restart between steps cannot be proven end to end.
 - **Voice search does not kill the app when nothing can handle it.** Run `52953931970` recorded
   `ActivityNotFoundException: No Activity found to handle Intent { act=android.speech.action.RECOGNIZE_SPEECH
   (has extras) }` from the voice-search path: a plain AOSP image has no speech recognizer, and the
