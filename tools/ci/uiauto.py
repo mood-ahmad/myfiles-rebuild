@@ -39,6 +39,24 @@ def short_class(name):
     return name.rsplit(".", 1)[-1]
 
 
+NAV_DESCS = {"navigate up", "back", "close", "more options", "menu", "search"}
+
+
+def is_navigation(node):
+    """True for the app bar's own controls, which sit inside the list's scroll container.
+
+    On this app's file list the whole screen is one ScrollView that starts at y=24, so the up-arrow at
+    [0,28][60,88] is "inside the list" by containment and is the topmost clickable labelled node in it.
+    `first` tapped it, pressed Back, and both @first routes reported ok while standing on the home
+    screen - run 53025913838's walk/first-*.txt names it: class=ImageButton desc='Navigate up'
+    bounds=[0,28][60,88]. A control in the app bar is not a row, whatever contains it.
+    """
+    if (node.get("content-desc") or "").strip().lower() in NAV_DESCS:
+        return True
+    centre = bounds_centre(node)
+    return bool(centre) and centre[1] < 100
+
+
 def label(node):
     return (node.get("text") or "").strip() or (node.get("content-desc") or "").strip()
 
@@ -158,7 +176,8 @@ def main(argv):
             inside = [n for n in nodes(root)
                       if n.get("clickable") == "true" and label(n)
                       and n.get("package") not in IGNORE_PACKAGES
-                      and contains(container, n)]
+                      and contains(container, n)
+                      and not is_navigation(n)]
             if not inside:
                 continue
             # The row nearest the top of the list, which is the first one a person would tap.
