@@ -41,6 +41,24 @@ BASE_MD5=${BASE_MD5-e57e65050d91daa89f08887cfff8eed8}
 APKTOOL=${APKTOOL:-$ROOT/tools/apktool.jar}
 OLD_PKG=${OLD_PKG:-com.sec.android.app.myfiles}
 NEW_PKG=${NEW_PKG:-com.moodahmad.filez.manager}
+# PACKAGE_SUFFIX appends to the package id, and nothing else. Empty by default, so the release build is
+# byte-identical to what it was; a test build passes e.g. PACKAGE_SUFFIX=.port and installs beside every
+# earlier build instead of colliding with one. The reason it exists: the signing key was rotated, so a
+# build from before the rotation and a build after it share a package id and cannot both be installed -
+# Android refuses with "package conflicts with an existing package", and the phone that has the old one
+# cannot be talked out of it by anything except an uninstall we cannot ask the owner to hunt for.
+PACKAGE_SUFFIX=${PACKAGE_SUFFIX:-}
+if [ -n "$PACKAGE_SUFFIX" ]; then
+  case "$PACKAGE_SUFFIX" in
+    .*) ;;
+    *) die "PACKAGE_SUFFIX must start with a dot, e.g. .port (got '$PACKAGE_SUFFIX')" ;;
+  esac
+  case "$PACKAGE_SUFFIX" in
+    *[!a-z0-9.]*) die "PACKAGE_SUFFIX may only contain lowercase letters, digits and dots (got '$PACKAGE_SUFFIX')" ;;
+  esac
+  NEW_PKG="$NEW_PKG$PACKAGE_SUFFIX"
+  echo "   package id: $NEW_PKG (test build, PACKAGE_SUFFIX=$PACKAGE_SUFFIX)"
+fi
 PATCHES=${PATCHES:-$ROOT/patches}
 # The signing keystore is deliberately NOT in this repository: it holds the key the
 # installed package is signed with, and publishing it would let anyone sign updates.

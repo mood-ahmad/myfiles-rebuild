@@ -44,6 +44,10 @@ on:
         description: "Rebuild resources.arsc from the tree (1) instead of the patched original table (0)"
         required: false
         default: "0"
+      package_suffix:
+        description: "Append this to the package id, e.g. .port, so a test build installs beside an earlier one"
+        required: false
+        default: ""
 
 jobs:
   smoke:
@@ -117,8 +121,13 @@ jobs:
         run: |
           chmod +x tools/build.sh
           SMOKE_STRIP_NATIVE=${{ (inputs.strip_native || 'true') == 'true' && '1' || '0' }} \
-            RESOURCE_REBUILD=${{ inputs.resource_rebuild || '0' }} ./tools/build.sh
+            RESOURCE_REBUILD=${{ inputs.resource_rebuild || '0' }} \
+            PACKAGE_SUFFIX='${{ inputs.package_suffix }}' ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
+          # The device steps look the app up by package id, so a suffixed build has to tell them the id
+          # it actually has - otherwise the install succeeds and every later step looks for a package
+          # that is not there.
+          echo "PKG=com.moodahmad.filez.manager${{ inputs.package_suffix }}" >> "$GITHUB_ENV"
 
       # A judge that can be green without having tested anything is worse than no judge, because we
       # would trust it. Without the secrets no APK is built, the emulator steps are skipped, and the

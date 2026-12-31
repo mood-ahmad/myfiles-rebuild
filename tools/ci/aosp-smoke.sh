@@ -5,7 +5,7 @@
 # result could be printed. Everything here is inside this file, where set +e means what it says.
 set +e
 APK=${APK:?APK must be set}
-PKG=com.moodahmad.filez.manager
+PKG=${PKG:-com.moodahmad.filez.manager}
 ACT=$PKG/com.sec.android.app.myfiles.ui.MainActivity
 
 # Record the exact bytes this run tests, before anything else touches them. An APK that is not kept
