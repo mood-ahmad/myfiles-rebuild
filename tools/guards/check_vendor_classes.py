@@ -61,6 +61,7 @@ APP_NAMESPACES = ("com/sec/android/app/myfiles/", "com/moodahmad/")
 # prove the exact interface exists before the sole new-instance site is reachable. This is not a
 # generic exemption: the structural proof below is checked on every build and in regression tests.
 AIRVIEW_LISTENER = "com/samsung/android/widget/SemHoverPopupWindow$OnSetContentViewListener"
+AIRVIEW_LISTENER_BINARY_NAME = AIRVIEW_LISTENER.replace("/", ".")
 AIRVIEW_CLASS = "com/sec/android/app/myfiles/ui/view/airview/AirViewImp"
 AIRVIEW_FILE = "smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewImp.smali"
 AIRVIEW_HELPER_FILE = "smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewListenerHelper.smali"
@@ -89,7 +90,7 @@ def airview_type_guard_is_safe(tree):
     if end < 0:
         return False
     body = hidden[start:end]
-    if ('const-string v1, "' + AIRVIEW_LISTENER + '"' not in body
+    if ('const-string v1, "' + AIRVIEW_LISTENER_BINARY_NAME + '"' not in body
             or "Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;" not in body
             or ".catch Ljava/lang/Throwable;" not in body
             or ":catch_0" not in body
