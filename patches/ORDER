@@ -12,6 +12,7 @@
 # Adding a patch: add the file, add its name here where it belongs in the sequence.
 
 smali_classes2_c5_q4_apps_cursor.patch
+smali_classes2_material_typed_value.patch
 smali_classes3_activity_transitions.patch
 smali_classes3_c5_i0_cursor.patch
 smali_classes3_c5_storage_size_query.patch
