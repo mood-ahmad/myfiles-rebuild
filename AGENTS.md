@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 81054a775735c7218c3b3e5caeec4f87cc6c8b08 -->
+<!-- state_commit: ebd33151 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -42,6 +42,8 @@ answer with a command, never by trusting this paragraph:
 
     git fetch origin && git merge-base --is-ancestor origin/port/aosp origin/main && echo merged || echo NOT MERGED
     git log --oneline origin/main..origin/port/aosp | wc -l     # commits on port/aosp that main does not have
+
+- **A copy killed mid-write can leave a truncated file under the destination name.** A process kill runs no cleanup handler, so the partial file stays; the same-storage move path is atomic (a rename) and is not affected. The fix would be temp-file-then-rename in every writer, and extract runs through zip4j's own task classes, so it is at least two changes and one of them is inside a library that is re-patched on upgrade. Deliberately not taken: this is a known limitation, not a bug waiting to be found.
 
 ## The package id and the signing key are final
 
