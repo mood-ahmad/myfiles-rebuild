@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: f1da5787d8ea753f73af63e339500fd2fdf5ef25 -->
+<!-- state_commit: 65518c7e8b79695446643b81350a819720137b67 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -347,6 +347,19 @@ so nothing in the tree moved:
 
 The five that read a built APK - `check_resource_ids`, `check_content_authorities`, `check_manifest_refs`,
 `check_update_asset`, `check-release` - need a build with the fault planted, which is the next pass.
+
+### Four more gates proved to fail
+
+Plant the fault, watch the gate refuse, revert - in copies of a fresh decode, so the tree did not move:
+
+- `check_sequenced_collections.py`: a planted `List.getFirst()` - names the site and the Android-era equivalent.
+- `check_classvalue_probe.py`: the `vu/l;->a:Z` probe renamed - "constructs a cache with no branch on the vu/l probe flag", three sites.
+- `check_class_refs.py`: `EventCallback.smali` deleted - names the class and the five sites that still point at it.
+- `check_walk.py`: a route removed from the table - "expected X, the walk never reported it".
+
+The five that read a built APK - `check_resource_ids`, `check_content_authorities`, `check_manifest_refs`,
+`check_update_asset`, `check-release` - need a build with the fault planted, which is the next pass.
+`docs/audit-programme.md` carries the table with the exact fault and the exact message for each.
 
 ### The audit programme, and the first route it caught
 
