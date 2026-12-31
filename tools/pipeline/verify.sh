@@ -60,6 +60,23 @@ fi
 out=$("$PYTHON" "$ROOT/tools/check_agents.py" --repo "$ROOT" 2>&1)
 if [ $? -eq 0 ]; then say "agents" "OK"; else say "agents" "STALE"; printf '%s\n' "$out"; fail=1; fi
 
+# 3a. The three tree-only gates build.sh runs and this script did not. A verify that runs fewer guards
+#     than the build is worse than no verify: it is trusted, and it passes what CI will fail. Each is
+#     the same call build.sh makes, with the same baseline, so the two cannot disagree about a tree.
+if [ -n "$XML" ] && [ -f "$XML" ]; then
+  out=$("$PYTHON" "$ROOT/tools/check_api_ownership.py" --tree "$TREE" --xml "$XML" \
+        --floor "${API_FLOOR:-33}" --baseline "$ROOT/tools/api-app-baseline.txt" 2>&1)
+  if [ $? -eq 0 ]; then say "api ownership" "OK"; else say "api ownership" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+else
+  say "api ownership" "skipped (set API_XML)"
+fi
+
+out=$("$PYTHON" "$ROOT/tools/check_sequenced_collections.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "java 21 methods" "OK"; else say "java 21 methods" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
+out=$("$PYTHON" "$ROOT/tools/check_classvalue_probe.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "classvalue probe" "OK"; else say "classvalue probe" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 3b. The name in update/version.json must be the name the pipeline builds. The app reads that file to
 #     decide whether to offer an update and where to fetch it; a name that is never produced is a link to
 #     nothing, and nothing else in the repo compares the two.
