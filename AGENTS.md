@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 6c691061952a32782eb3db16036799debe4c82e2 -->
+<!-- state_commit: db345cfaee248f1f634f7e886275f7ad15199b3b -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -124,7 +124,11 @@ Proven, with the run that proves it:
   rename dialog still open, with `Cancel | Rename` under the new name, because the confirm tap had hit
   the dialog's title and the field itself carries the new name - so the rename "succeeded" while the
   dialog was still up. The confirm tap now takes the lowest match on the screen (`uiauto.py find-bottom`)
-  and the row is only judged once the dialog is gone.
+  and the row is only judged once the dialog is gone. Run `52930004135` then read clean end to end:
+  `download ok`, `select ok`, `rename ok` ("walk-probe.txt is now walk-probe-renamed.txt"), `delete ok`
+  ("walk-probe-renamed.txt is gone from the list"), 16 routes ok, 0 crashes. Copy is the next operation,
+  into the same folder, and the row is judged by counting the rows that carry the name before and after -
+  a copy is a second row with the same name, so "the name is on screen" cannot tell one from two.
   Copy and move come after rename has a run behind it.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
