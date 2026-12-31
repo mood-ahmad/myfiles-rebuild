@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3a11fd99bba5e1216fe22800267cd32fb58722d7 -->
+<!-- state_commit: 19b654a08ffc63810cbc79f88b623bbcb20d4a29 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -46,7 +46,7 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 
 ## Where the work stands (2026-12-31)
 
-Head of `main`: **`3a11fd99`**.
+Head of `main`: **`19b654a0`**.
 
 Proven, with the run that proves it:
 
@@ -69,6 +69,11 @@ Proven, with the run that proves it:
   "Advanced" is the entry that opens a sub-screen. The four settings routes hang off `settings/advanced`
   from this commit; whether Storage, Notifications, General and Help are there is the next run's
   question, and the table says so rather than pretending.
+- **The settings screen has no Storage, Notifications, General, Help or About entry in this build.**
+  Run `52913301735` tapped "Advanced" too and got the same `slow` row as "File management": both are
+  section headers over switches. The four routes are parented to `settings` so the report says "no node
+  matching" - the entry is not there - rather than a chain of unreachable-parent rows that reads as a
+  harness problem. That is an app finding, not a table problem, and it is the honest current state.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher
