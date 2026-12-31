@@ -14,7 +14,6 @@ smali_classes2_c5_q4_apps_cursor.patch
 smali_classes2_material_typed_value.patch
 smali_classes2_window_insets_overlays.patch
 smali_classes2_p1_fling_velocity.patch
-smali_classes2_b1_short_critical_text.patch
 smali_classes2_semlog_to_log.patch
 smali_classes3_voice_search_no_recognizer.patch
 smali_classes2_accessibility_scroll_in_direction.patch
@@ -78,6 +77,7 @@ smali_classes3_wm_a_sem_app_icon_tray.patch
 smali_classes3_xm_n_sem_temperature.patch
 smali_classes3_xm_q.patch
 smali_classes3_yl_b_sem_is_popover.patch
+# The wrapper catches absence of Samsung's API; do not also wrap the direct call with try/catch.
 smali_classes2_b1_g_sem_short_critical.patch
 smali_fileprovider_authority.patch
 smali_stream_to_list_smali_classes3_com_sec_android_app_myfiles_ui_viewer_document_text_web_d.patch

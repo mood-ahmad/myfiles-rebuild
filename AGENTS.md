@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 25d7ccba000684163cb92149bb17f31c79337336 -->
+<!-- state_commit: 18032de71238ccf45c0cdd14f197dda302ec8424 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -58,6 +58,8 @@ answer with a command, never by trusting this paragraph:
 **Patch queue deduplicated:** `patches/ORDER` now applies the `SectionIndexerHandler` `SortedSet.first()` replacement once. Two differently named patch files carried the identical hunk; the second application was rejected as already applied and prevented both API-33 and API-34 smoke builds from reaching compilation.
 
 **AOSP smoke now runs on critical pushes:** changes to the build, patches, decoded tree, base APK, or this workflow trigger the Java-layer emulator judge on API 33 and 34. Push runs default to x86_64 with native libraries stripped; manual dispatch still supports arm64 with native libraries for the full milestone-1 check.
+
+**Second patch conflict corrected:** the old `smali_classes2_b1_short_critical_text.patch` added a `NoSuchMethodError` catch around the Samsung notification call, while the later `smali_classes2_b1_g_sem_short_critical.patch` replaced that same call with `HiddenApiCompat.semSetShortCriticalText`. The wrapper already catches the missing Samsung method, so the older patch was redundant and incompatible; it has been removed, retaining the wrapper-based compatibility path.
 
 **TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
@@ -607,6 +609,7 @@ diffs against it.
 - A regression test imported a legacy command-line shim as a Python module, causing argparse to exit during test discovery. Import the implementation module under `tools/guards/` instead.
 - An API-ownership heuristic treated any branch using a constant and a label after a call as a valid guard. It did not prove the other operand was `SDK_INT`, did not check branch direction, used the app floor instead of the member's introduction API, and ignored fields and type declarations. The ownership gate now delegates member proofs to `check_guards.py` and includes field/type references.
 - Two differently named patch files contained the identical `SectionIndexerHandler.smali` hunk. The patch list checked for missing/repeated filenames but not duplicate hunks across files, so the second application failed only during the real build. The duplicate file and ORDER entry have been removed.
+- `b1/g.smali` had two incompatible patches for the same call: one inserted a local catch around the direct Samsung invoke, the other replaced it with the existing reflection wrapper. The wrapper already catches the missing API, so only the wrapper call-site patch remains.
 - A guard whose pattern could not read the line it was guarding: the field regex required a hyphenated
   opcode, so plain `sget`/`sput`/`iget`/`iput` never matched, and three bare `Build.VERSION.SEM_*` reads
   sat in the tree while the counter said clean. Proved by deleting one and watching the count stay put.
