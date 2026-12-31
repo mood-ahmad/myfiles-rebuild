@@ -775,3 +775,23 @@ defect: a preference in `settings_home_page.xml` with a key and a title string; 
 `SettingHome.smali` comparing the key's resource id if it opens something in-process; and a route in
 `tools/ci/routes.tsv` with the `expect` text that proves the right screen opened. Storage and Notifications
 took the same two paths, which is why they read `ok`.
+
+### The notification service: read, and nothing to file
+
+Measured on the 88-patch tree:
+
+- `android.permission.POST_NOTIFICATIONS` **is** declared in the built manifest (128 uses-permission after
+  the 15-permission drop), and the app also asks for it at run time - `MainActivity.smali:2661`,
+  `PermissionActivity.smali:183`. The Android 13 requirement is met at both ends.
+- Every `NotificationManager.notify` in the app has its channel created in the same class before the notify:
+  `ui/pages/n.smali` creates it at `:186` and notifies at `:285`; `ui/menu/UpdateWorker.smali` creates at
+  `:187` and notifies at `:300`; `presenter/receiver/CustomizationServiceReceiver.smali` creates four and
+  notifies with the tagged form at `:431`. So there is no "No Channel found for pkg" path here, which is the
+  usual way a ported app's notifications vanish silently on Android 8+.
+- The three foreground-service permissions the services need are declared
+  (`FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_DATA_SYNC`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`), and the two
+  typed ones were already recorded as "cannot tell" in the permission pass because the type arrives as a
+  computed value.
+
+Nothing to file. The notification surface is in better shape than the operation surface, and the reason is
+probably that it is small: three notify sites, each with its channel next to it.
