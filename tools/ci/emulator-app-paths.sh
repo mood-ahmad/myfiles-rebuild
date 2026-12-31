@@ -227,6 +227,19 @@ start_app
 if tap_clear home "Trash"; then
   sleep 6; dump "trash-open"; sleep 3; dump "trash-open-2"
   record "trash" "opened" "$(texts trash-open-2)"
+  # Run 53032860905 finally reached the trash - "Trash | No files or folders | Any files or folders you delete
+  # will stay in the Trash for 30 days" - and the file that was "moved to the Trash" was not in it. A file has
+  # to be somewhere, so record where it actually went: gone from Download or still there, a trashed row in
+  # MediaStore or none, and what the app logged. Those three facts separate "the trash screen does not list it"
+  # (an app defect) from "the delete was a hard delete" (the trash step never trashed anything).
+  adb shell ls -l /sdcard/Download/probe.txt </dev/null 2>&1 | tr -d '\r' > "$OUT/trash-download-after.txt"
+  record "trash" "in download after delete" "$(head -1 "$OUT/trash-download-after.txt" | cut -c1-120)"
+  adb shell content query --uri content://media/external/file --projection _display_name,is_trashed --where "_display_name LIKE 'probe%'" </dev/null 2>&1 | tr -d '\r' | head -5 > "$OUT/trash-mediastore.txt"
+  record "trash" "mediastore" "$(paste -sd'|' - < "$OUT/trash-mediastore.txt" | cut -c1-220)"
+  adb shell content query --uri content://media/external/file --projection _display_name,is_trashed --where "is_trashed=1" </dev/null 2>&1 | tr -d '\r' | head -5 > "$OUT/trash-mediastore-trashed.txt"
+  record "trash" "mediastore trashed rows" "$(paste -sd'|' - < "$OUT/trash-mediastore-trashed.txt" | cut -c1-220)"
+  adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "trash" | tail -12 > "$OUT/trash-logcat.txt"
+  record "trash" "logcat" "$(paste -sd'|' - < "$OUT/trash-logcat.txt" | cut -c1-220)"
   if [ -n "$(find_text trash-open-2 "probe.txt")" ]; then
     record "trash" "identified" "the deleted probe.txt is listed inside it"
     exercised=$((exercised + 1))
