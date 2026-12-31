@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7bac96575d9c2258bf2a26401f46e330f022b24d -->
+<!-- state_commit: 308d7fb0776b88ad1b1470e13bbba4624f82ae8c -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -45,6 +45,8 @@ since and the answer is to merge it into `main` - not to leave it live as a seco
 it. `port/aosp` is kept as a marker and is never force-pushed.
 
 ## Where the work stands (2026-12-31, 18:05 EET)
+
+**TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
 Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
 it is **`ca9262a`**.
