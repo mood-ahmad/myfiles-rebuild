@@ -31,6 +31,13 @@ BROWSING_PATH = [
     "smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali",
     "smali_classes3/com/sec/android/app/myfiles/ui/BaseActivity.smali",
     "smali_classes3/com/sec/android/app/myfiles/ui/pages/PageFragment.smali",
+    # Added 2026-12-31 after run 52901934329: the app crashed on launch at api_level=33 inside
+    # AppBarLayout.<init> on TypedValue.deriveDimension (API 34). Inflation runs before any of our own
+    # screens, so a path list without it can report 0 above-floor call sites while the app cannot start.
+    "smali_classes2/com/google/android/material/appbar",
+    "smali_classes2/com/google/android/material/internal",
+    "smali/androidx/appcompat/widget",
+    "smali/androidx/appcompat/app",
 ]
 
 INVOKE = re.compile(

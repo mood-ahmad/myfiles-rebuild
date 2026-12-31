@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 1aaf8e2c1d58febe2910670b451fc69116efe8ce -->
+<!-- state_commit: a942bb3c -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -246,6 +246,12 @@ This is the part that caught the real defects; keep it.
 - A "fix" that made a check run earlier without changing which volume it measured.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
 
+- **A check that reports a clean path while the app cannot start.** The floor of 33 came from
+  `check_api_level.py --browsing-path`, which reported 0 call sites above 33 - because the recorded path
+  listed our own screens and left out view inflation. The first thing that runs on a real device was
+  outside the scope, and it called an API-34 method. Without the unrestricted run and the `api_level=33`
+  judge, this file would still say the app runs on Android 13.
+
 ## Two traps that cost the most time here
 
 **A Samsung class named in any instruction that resolves it.** Run 52888895484 installed the APK and
@@ -381,30 +387,52 @@ The marker above names the commit whose tree this file describes - the commit be
 it. tools/check_agents.py requires it to equal the parent of the commit that last changed this file, and
 refuses when HEAD has moved more than a few commits past that commit.
 
-## The floor: 33, and what would move it
+## The floor: 34, and the run that moved it from 33
 
-The floor is 33 because 30 died at class load on androidx's back-callback lambda and because the app calls
-API-33 back APIs twelve times with no SDK check. At 33 the browsing path has no call site and no
-declaration above it.
+**The floor is 34.** Run 52901934329 (`api_level=33`, headSha `a942bb3c`) is the proof: the app installs
+and then dies on launch with
 
-What is left above 33 in the whole tree is small and known: 3 class declarations (`java/lang/ClassValue`,
-`android/window/OnBackAnimationCallback`, and one more the checker names) and 76 call sites, none of them
-on the browsing path. That is the evidence for staying at 33.
+    NoSuchMethodError: No static method deriveDimension(IFLandroid/util/DisplayMetrics;)F
+      in class Landroid/util/TypedValue;
+      at com.google.android.material.appbar.AppBarLayout.<init>
 
-**34 is not the answer to that evidence.** A green run at `api_level=34` says the app works on 34; it says
-nothing about 33, because the emulator never ran 33. The question "does 33 work" is answered by one run:
+`TypedValue.deriveDimension` is API 34, `AppBarLayout` is inflated by `activity_main` before the home
+screen exists, so on Android 13 the app cannot start at all. There is exactly one call site in the tree:
 
-    gh workflow run aosp-smoke -f arch=x86_64 -f strip_native=true -f api_level=33
+    build/tree/smali_classes2/com/google/android/material/appbar/a0.smali:80
 
-Until that run is green, this file should say the floor is 33 **and that it is unproven on a device**, and
-the next person should treat a failure there as the answer rather than a surprise. Moving the floor to 34
-drops Android 13 as well and needs the owner's decision, not ours.
+and one more above-33 call on the same path, `android/widget/TextView->setLineHeight(IF)V` in
+`smali/androidx/appcompat/widget/c1.smali`.
+
+**How 33 was claimed, and why that claim was wrong.** The floor rested on this check:
+
+    tools/check_api_level.py --tree build/tree --xml <sdk>/platforms/android-34/data/api-versions.xml \
+      --floors 33 --browsing-path
+
+which reports **0 call sites above 33**. It is a true number about the wrong scope: `BROWSING_PATH` lists
+our own activity, page and file-list classes, and the code that actually runs first - view inflation,
+Material, appcompat - was never in it. Without `--browsing-path` the same tool says **76 call sites above
+33**, and `deriveDimension` is one of them. A restricted scope cannot tell you whether the app starts.
+
+What the same tool says about the whole tree at 33, so the number is not a surprise next time: 3 class
+declarations and 76 call sites above it. Most are behind guards or unreachable without user action. The
+two on the launch path are not.
+
+**What would put 33 back**, if the owner wants Android 13: rewrite the two launch-path call sites into a
+compat - `deriveDimension` is a thin wrapper over `TypedValue.complexToDimension`, and `setLineHeight`
+becomes `setLineSpacing` with the same line height below 34 - then run the same `api_level=33` command and
+require it green. That is a behaviour change inside third-party smali, so it is the owner's decision, not
+a cleanup. Moving to 34 drops Android 13 and needs the same decision. Until one of those happens, the
+artifact's `minSdk` and the claim in this file must both say 34, because that is the level a device has to
+have to open the app.
 
 ## Current state
 
-- Floor 33 in the artifact. The fast judge is green: run 52899575728 installed, launched, and the app
-  stayed up with the real My Files home screen on a plain AOSP API 34 image - tiles, Recent files,
-  storage, the search bar.
+- Floor 34, measured, not assumed: run 52901934329 at `api_level=33` crashed on launch in
+  `AppBarLayout.<init>` on `TypedValue.deriveDimension` (API 34). The fast judge is green at 34: run
+  52899575728 installed, launched, and the app stayed up with the real My Files home screen on a plain
+  AOSP API 34 image - tiles, Recent files, storage, the search bar. The artifact still declares 33; that
+  is a defect this run found, and closing it is the owner's call (see the floor section).
 - `tools/ci/ui-walk.sh` walks the app by a route table (`tools/ci/routes.tsv`): a screenshot per route,
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
