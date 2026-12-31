@@ -351,3 +351,17 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/MenuAppUpdateChe
  
      return-void
  .end method
+
+@@ -519,5 +519,11 @@
+ .method public final checkAppUpdate(Landroid/view/Menu;)V
+-    .locals 0
++    .locals 1
+ 
++    # Was an empty body: the badge and the critical-update dialog could never fire because nothing ever
++    # looked for a newer build. The check runs off this thread - UpdateChannel.check starts a Thread and
++    # returns - and every failure inside it is silent by construction.
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/menu/MenuAppUpdateChecker;->context:Landroid/content/Context;
++
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/menu/UpdateChannel;->check(Landroid/content/Context;)V
+     return-void
+ .end method

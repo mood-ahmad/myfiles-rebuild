@@ -72,3 +72,5 @@ smali_classes3_yl_b_sem_is_popover.patch
 smali_classes2_b1_g_sem_short_critical.patch
 smali_fileprovider_authority.patch
 smali_classes3_name_check_unknown_is_collision.patch
+smali_classes3_update_channel.patch
+smali_classes3_update_worker.patch
