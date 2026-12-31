@@ -1,0 +1,27 @@
+diff --git a/smali_classes3/im/e.smali b/smali_classes3/im/e.smali
+--- a/smali_classes3/im/e.smali
++++ b/smali_classes3/im/e.smali
+@@ -1014,7 +1014,7 @@
+ .end method
+ 
+ .method public final e(Ljava/lang/StringBuilder;)Ljava/util/ArrayList;
+-    .locals 10
++    .locals 11
+ 
+     const-string v0, "GalaxyAppsVersionCheck"
+ 
+@@ -1168,7 +1168,13 @@
+ 
+     iput-object p1, v3, Lim/d;->i:Ljava/lang/String;
+ 
+-    invoke-virtual {v1}, Ljava/util/ArrayList;->removeLast()Ljava/lang/Object;
++    invoke-virtual {v1}, Ljava/util/ArrayList;->size()I
++
++    move-result v10
++
++    add-int/lit8 v10, v10, -0x1
++
++    invoke-virtual {v1, v10}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+ 
+     invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+ 

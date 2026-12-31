@@ -1,0 +1,27 @@
+diff --git a/smali_classes3/com/samsung/android/sdk/scs/ai/text/category/b.smali b/smali_classes3/com/samsung/android/sdk/scs/ai/text/category/b.smali
+--- a/smali_classes3/com/samsung/android/sdk/scs/ai/text/category/b.smali
++++ b/smali_classes3/com/samsung/android/sdk/scs/ai/text/category/b.smali
+@@ -54,7 +54,7 @@
+ 
+ # virtual methods
+ .method public final call()Ljava/lang/Object;
+-    .locals 14
++    .locals 15
+ 
+     iget v0, p0, Lcom/samsung/android/sdk/scs/ai/text/category/b;->d:I
+ 
+@@ -250,7 +250,13 @@
+ 
+     if-ne v6, v7, :cond_5
+ 
+-    invoke-virtual {v2}, Ljava/util/ArrayList;->removeLast()Ljava/lang/Object;
++    invoke-virtual {v2}, Ljava/util/ArrayList;->size()I
++
++    move-result v14
++
++    add-int/lit8 v14, v14, -0x1
++
++    invoke-virtual {v2, v14}, Ljava/util/ArrayList;->remove(I)Ljava/lang/Object;
+ 
+     :cond_5
+     invoke-virtual {v2, v13}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z

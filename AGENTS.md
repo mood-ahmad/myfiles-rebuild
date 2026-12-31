@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: d6d1b4e2a1e8fa6749be1a7d414e5b221b08730c -->
+<!-- state_commit: 73c384f7aedb8276147f4819e3f8a728e46558fc -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -269,6 +269,13 @@ hard way:
   (`ArrayList.removeLast` twice, `ArrayList.addFirst` once) and needs the same treatment; a grep for
   `(getFirst|getLast|addFirst|addLast|removeFirst|removeLast|reversed)` on `List`/`ArrayList`/`SortedSet`
   operands finds them, and it belongs in a build check the way the Samsung counters do.
+
+- A green job whose own walk report says "process gone": run 52910810894... no - run 52910810883 finished
+  success with "launched with no crash" while `walk/report.txt` recorded `home/search  crash  process gone
+  after tapping Search`. The verdict is a status word; the artifact is the evidence. Read `walk/report.txt`
+  and `walk/crashes.txt` on every run, green or not, and treat a crash there as a failing run. It happened
+  because the earlier search route only opened the screen without scrolling a result list, so the crash -
+  which needs a scroll - never fired.
 
 ## Verification discipline
 
