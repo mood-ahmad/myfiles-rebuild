@@ -28,7 +28,7 @@ class VendorParameterRegisterTests(unittest.TestCase):
                 sys.argv = old_argv
             return result, out.getvalue(), err.getvalue()
 
-    def test_parameter_register_field_access_counts_as_vendor_class_and_member(self):
+    def test_parameter_register_field_access_counts_as_vendor_member(self):
         result, out, err = self.run_checker(""".class public LExample;
 .super Ljava/lang/Object;
 
@@ -39,7 +39,6 @@ class VendorParameterRegisterTests(unittest.TestCase):
 .end method
 """)
         self.assertEqual(result, 1)
-        self.assertIn("field-member", out)
         self.assertIn("field-member", out)
         self.assertIn("REFUSE:", err)
 

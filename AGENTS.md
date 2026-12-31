@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 4cc2635209d856f7c12c829b070b9cd8f88a5e69 -->
+<!-- state_commit: 25d7ccba000684163cb92149bb17f31c79337336 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -57,6 +57,8 @@ answer with a command, never by trusting this paragraph:
 
 **Patch queue deduplicated:** `patches/ORDER` now applies the `SectionIndexerHandler` `SortedSet.first()` replacement once. Two differently named patch files carried the identical hunk; the second application was rejected as already applied and prevented both API-33 and API-34 smoke builds from reaching compilation.
 
+**AOSP smoke now runs on critical pushes:** changes to the build, patches, decoded tree, base APK, or this workflow trigger the Java-layer emulator judge on API 33 and 34. Push runs default to x86_64 with native libraries stripped; manual dispatch still supports arm64 with native libraries for the full milestone-1 check.
+
 **TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
 
 **Port branch integration status:** the 73-commit `port/aosp` work was integrated into `main` by merge
@@ -69,7 +71,7 @@ are authoritative.
 and a local `file://` emulator fixture rather than a production HTTPS test. Recheck the actual endpoint,
 release and workflow before calling this feature operational.
 Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
-it is **`16cc305e`**.
+it is **`25d7ccb`**.
 
 **Green at both levels, with every operation proven on the device.** Runs `52988736373` (33) and
 `52988739462` (34) at `b2db70b4` both conclude **success**: 17 routes `ok`, 4 `missing`, 0 crash, and all

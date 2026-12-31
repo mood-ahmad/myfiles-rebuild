@@ -10,11 +10,22 @@ name: aosp-smoke
 # one, the only one that can close milestone 1.
 
 run-name: >-
-  aosp-smoke ${{ inputs.arch || 'x86_64' }} api${{ inputs.api_level || '34' }}
+  aosp-smoke ${{ inputs.arch || 'x86_64' }} api${{ inputs.api_level || '33+34' }}
   ${{ (inputs.strip_native == 'false' && 'real (native libs present)') || 'fast (java layer only)' }}
   ${{ inputs.resource_rebuild == '1' && 'resource-rebuild' || '' }}
 
 on:
+  # Run the build and Java-layer emulator judge on critical paths. Manual dispatch
+  # still supports a chosen API/architecture and the full native-library run.
+  push:
+    branches: [main]
+    paths:
+      - "AGENTS.md"
+      - "base/**"
+      - "patches/**"
+      - "tools/**"
+      - "tree/**"
+      - ".github/workflows/aosp-smoke.yml"
   workflow_dispatch:
     inputs:
       arch:
@@ -36,6 +47,10 @@ on:
 
 jobs:
   smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        api_level: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.api_level || '34')) || fromJSON('["33","34"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # The report branch is pushed with the job's own token. Without this the token is whatever the
@@ -101,7 +116,7 @@ jobs:
         if: env.KS_B64 != ''
         run: |
           chmod +x tools/build.sh
-          SMOKE_STRIP_NATIVE=${{ inputs.strip_native == 'true' && '1' || '0' }} \
+          SMOKE_STRIP_NATIVE=${{ (inputs.strip_native || 'true') == 'true' && '1' || '0' }} \
             RESOURCE_REBUILD=${{ inputs.resource_rebuild || '0' }} ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
 
@@ -127,9 +142,9 @@ jobs:
         if: env.APK != ''
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: ${{ inputs.api_level }}
+          api-level: ${{ matrix.api_level }}
           target: default          # plain AOSP: no Google APIs, no Samsung
-          arch: ${{ inputs.arch }}
+          arch: ${{ inputs.arch || 'x86_64' }}
           disable-animations: true
           script: bash tools/ci/aosp-smoke.sh
 
@@ -137,7 +152,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: aosp-smoke-api${{ inputs.api_level }}
+          name: aosp-smoke-api${{ matrix.api_level }}
           path: |
             install.log
             launch.log
@@ -182,7 +197,7 @@ jobs:
           # The run page shows this without anyone holding a token, which is the point: a run nobody can
           # read is a run nobody can judge.
           {
-            echo "### aosp-smoke api${{ inputs.api_level }} ${GITHUB_SHA:0:8}"
+            echo "### aosp-smoke api${{ matrix.api_level }} ${GITHUB_SHA:0:8}"
             echo '```'
             cat "$RUNNER_TEMP/reports/report.txt" 2>/dev/null || echo "no walk report was written"
             echo '```'
@@ -192,7 +207,7 @@ jobs:
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
-          DIR="run-${GITHUB_RUN_ID}-api${{ inputs.api_level }}"
+          DIR="run-${GITHUB_RUN_ID}-api${{ matrix.api_level }}"
           URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           W="$RUNNER_TEMP/reports-repo"
           rm -rf "$W"
@@ -209,16 +224,16 @@ jobs:
           mkdir -p "$W/$DIR"
           cp -r "$RUNNER_TEMP/reports/." "$W/$DIR"/ 2>/dev/null || true
           printf 'run\t%s\nsha\t%s\napi\t%s\narch\t%s\nat\t%s\n' \
-            "$GITHUB_RUN_ID" "$GITHUB_SHA" "${{ inputs.api_level }}" "${{ inputs.arch }}" \
+            "$GITHUB_RUN_ID" "$GITHUB_SHA" "${{ matrix.api_level }}" "${{ inputs.arch || 'x86_64' }}" \
             "$(date -u +%FT%TZ)" > "$W/$DIR/run.txt"
-          printf '%s\t%s\t%s\t%s\n' "$GITHUB_RUN_ID" "${{ inputs.api_level }}" "${GITHUB_SHA:0:8}" \
+          printf '%s\t%s\t%s\t%s\n' "$GITHUB_RUN_ID" "${{ matrix.api_level }}" "${GITHUB_SHA:0:8}" \
             "$(date -u +%FT%TZ)" >> "$W/index.tsv"
           git -C "$W" add -A
           if git -C "$W" diff --cached --quiet; then
             echo "nothing to publish"
             exit 0
           fi
-          git -C "$W" commit -q -m "ci: evidence for run ${GITHUB_RUN_ID} (api ${{ inputs.api_level }}, ${GITHUB_SHA:0:8})"
+          git -C "$W" commit -q -m "ci: evidence for run ${GITHUB_RUN_ID} (api ${{ matrix.api_level }}, ${GITHUB_SHA:0:8})"
           # Two runs of the same head push here at the same time - 33 and 34 always do - so a rejected
           # push is expected and answered by replaying the commit on top of the newer branch, not by
           # failing the run.
