@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d2a6889081dee79cc6d88647d289bbf2785a78f4 -->
+<!-- state_commit: 582489a88b0b2418e0a1d61fc40b6daae3b552e1 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -50,6 +50,11 @@ Head of `main`: **`c1c1da71`**.
 
 Proven, with the run that proves it:
 
+- **The 33 walk is green with every gap named.** Run `52918906542` (`api_level=33`, headSha `582489a8`,
+  `sdk.txt` reading `33`): 16 routes `ok`, 5 `missing`, 0 crashes, conclusion `success`. The five are
+  the settings entries the scroll route proved absent, and nothing else is unnamed. `home/images/first`
+  is `ok` in that run because the walk seeds a real 1x1 PNG into `Pictures` and the Images list shows it
+  (`walk-probe.png`, 70 B) before the route taps the first row.
 - **The walk at API 33 is green.** Run `52915065609` (`api_level=33`, headSha `c893d048`, artifact
   `sdk.txt` reading `33`): 14 routes `ok`, 0 crashes, run conclusion `success`. Its first line is
   `home  ok  content  My Files|More options|Downloads|Docs|Images|Audio|Videos|Install files|Recent
@@ -106,13 +111,6 @@ Proven, with the run that proves it:
 
 Not proven, and not to be described as proven:
 
-- **A 33 walk with no named gaps.** Green is not clean yet. Five of the seven `missing` routes are the
-  settings entries the scroll proved absent, and that is now a recorded finding rather than a gap. The
-  other two were the walk's own doing: `home/images/first` had no row because the device carried no
-  picture, so the walk now seeds a real 1x1 PNG into `Pictures` beside the probe file, and `home/apk`
-  named a home tile this build does not have (run `52917983181`'s twenty-text home report lists no APK
-  entry), so that route is gone and `home/install` walks the APK screen. The next run's report is what
-  settles whether the count falls.
 - **arm64 with native libraries** has never passed. The one attempt (`52899925352`) timed out booting the
   emulator, which says nothing about the app.
 - **There is no verified local judge route.** No emulator has ever been booted on this machine (no Android
