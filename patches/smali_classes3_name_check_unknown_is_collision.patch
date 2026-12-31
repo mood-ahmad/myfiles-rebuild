@@ -1,0 +1,173 @@
+# o0 is the name gate for the compress and extract dialogs. Its two existence probes are bounded
+# (ug/f.l waits 5 s, the direct query 1 s) and both reported a timeout the same way they reported
+# "no such file": as null. A provider that stalled longer than the bound therefore made an existing
+# file look absent, and the compress that followed truncates the destination. p1 and q1 keep the same
+# two queries but pass a sentinel as the timeout value, so the timeout is a third answer: unknown is
+# treated as a collision, the dialog stays open and shows the existing-name message.
+diff --git a/smali_classes3/xm/f.smali b/smali_classes3/xm/f.smali
+--- a/smali_classes3/xm/f.smali
++++ b/smali_classes3/xm/f.smali
+@@ -5725,6 +5725,102 @@
+     return-object p3
+ .end method
+ 
++.method public static final p1(Lug/f;Ljava/lang/String;)Z
++    .locals 6
++
++    const/4 v0, 0x0
++
++    if-eqz p0, :cond_3
++
++    iget-object v1, p0, Lug/f;->a:Lbw/h;
++
++    if-eqz v1, :cond_3
++
++    new-instance v2, Lug/b;
++
++    const/4 v3, 0x2
++
++    invoke-direct {v2, v1, p1, v3}, Lug/b;-><init>(Lbw/h;Ljava/lang/String;I)V
++
++    new-instance v5, Ljava/lang/Object;
++
++    invoke-direct {v5}, Ljava/lang/Object;-><init>()V
++
++    sget-object v1, Lgh/c;->a:Landroid/os/Handler;
++
++    invoke-static {}, Lgh/a;->g()Lgh/a;
++
++    move-result-object v1
++
++    const-wide/16 v3, 0x1388
++
++    invoke-virtual {v1, v2, v3, v4, v5}, Lgh/a;->o(Ljava/util/concurrent/Callable;JLjava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-ne v1, v5, :cond_0
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_0
++    if-eqz v1, :cond_3
++
++    const/4 v0, 0x1
++
++    :cond_3
++    return v0
++.end method
++
++.method public static final q1(Lug/f;Ljava/lang/String;)Z
++    .locals 6
++
++    const/4 v0, 0x0
++
++    if-eqz p0, :cond_3
++
++    iget-object v1, p0, Lug/f;->a:Lbw/h;
++
++    if-eqz v1, :cond_3
++
++    new-instance v2, Lug/b;
++
++    const/4 v3, 0x3
++
++    invoke-direct {v2, v1, p1, v3}, Lug/b;-><init>(Lbw/h;Ljava/lang/String;I)V
++
++    new-instance v5, Ljava/lang/Object;
++
++    invoke-direct {v5}, Ljava/lang/Object;-><init>()V
++
++    sget-object v1, Lgh/c;->a:Landroid/os/Handler;
++
++    invoke-static {}, Lgh/a;->g()Lgh/a;
++
++    move-result-object v1
++
++    const-wide/16 v3, 0x3e8
++
++    invoke-virtual {v1, v2, v3, v4, v5}, Lgh/a;->o(Ljava/util/concurrent/Callable;JLjava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-ne v1, v5, :cond_0
++
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_0
++    if-eqz v1, :cond_3
++
++    const/4 v0, 0x1
++
++    :cond_3
++    return v0
++.end method
++
+ .method public static o0(ILjh/i;Ljk/a;Lbh/h;Ljava/lang/String;)Z
+     .locals 7
+ 
+@@ -5853,54 +5949,19 @@
+ 
+     if-eqz p3, :cond_7
+ 
+-    if-eqz p0, :cond_6
++    invoke-static {p0, p2}, Lxm/f;->p1(Lug/f;Ljava/lang/String;)Z
+ 
+-    invoke-virtual {p0, p2}, Lug/f;->l(Ljava/lang/String;)Lbh/h;
+-
+-    move-result-object p3
+-
+-    goto :goto_3
++    move-result p3
+ 
+-    :cond_6
+-    move-object p3, p4
++    if-eqz p3, :cond_7
+ 
+-    :goto_3
+-    if-nez p3, :cond_9
++    goto :cond_9
+ 
+     :cond_7
+-    if-eqz p0, :cond_8
++    invoke-static {p0, p2}, Lxm/f;->q1(Lug/f;Ljava/lang/String;)Z
+ 
+-    const-string p3, "path"
+-
+-    invoke-static {p2, p3}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
+-
+-    iget-object p0, p0, Lug/f;->a:Lbw/h;
+-
+-    if-eqz p0, :cond_8
+-
+-    new-instance p3, Lug/b;
+-
+-    const/4 v1, 0x3
+-
+-    invoke-direct {p3, p0, p2, v1}, Lug/b;-><init>(Lbw/h;Ljava/lang/String;I)V
+-
+-    sget-object p0, Lgh/c;->a:Landroid/os/Handler;
+-
+-    const-wide/16 v3, 0x3e8
+-
+-    invoke-static {}, Lgh/a;->g()Lgh/a;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0, p3, v3, v4, p4}, Lgh/a;->o(Ljava/util/concurrent/Callable;JLjava/lang/Object;)Ljava/lang/Object;
+-
+-    move-result-object p0
+-
+-    move-object p4, p0
+-
+-    check-cast p4, Lbh/h;
++    move-result p4
+ 
+-    :cond_8
+     if-eqz p4, :cond_b
+ 
+     :cond_9

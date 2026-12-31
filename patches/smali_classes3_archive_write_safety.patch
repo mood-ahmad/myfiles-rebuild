@@ -1,0 +1,138 @@
+# Extraction never goes through si/b.f: sk/i builds its workers directly and each one opens its own
+# FileOutputStream - vj/d (RAR), vj/f (commons-compress) and vj/g (zip4j, which is also the split and
+# encrypted path). Each asks for the space check immediately before opening its stream, outside the
+# try block that catches FileNotFoundException, so the check cannot be swallowed by the handler that
+# reports a missing file.
+#
+# The same file is also where a failed or cancelled compress used to leave its half-written archive:
+# vj/g.a writes straight to the destination path with Files.newOutputStream and a fresh ZipModel, so
+# there is no append and no merge, but when the write stops early the truncated zip stayed on disk
+# under the name the user chose - a file that looks real and opens with an error. The three exits that
+# do not end in a finished archive now delete the output through G(dstFile), which never throws, so the
+# cleanup cannot replace the failure the user needs to see. Split archives are not covered: their .z0x
+# parts are only known after a successful close, so a failed split leaves those behind.
+diff --git a/smali_classes3/vj/d.smali b/smali_classes3/vj/d.smali
+--- a/smali_classes3/vj/d.smali
++++ b/smali_classes3/vj/d.smali
+@@ -395,6 +395,8 @@
+ 
+     invoke-interface {v5, v7, v14}, Lih/i;->d(Lbh/h;Ljava/lang/String;)Lbh/h;
+ 
++    invoke-static {v0}, Lsn/a;->f(Ljava/io/File;)V
++
+     :try_start_0
+     sget-object v7, Lzm/b;->a:Landroid/net/Uri;
+ 
+diff --git a/smali_classes3/vj/f.smali b/smali_classes3/vj/f.smali
+--- a/smali_classes3/vj/f.smali
++++ b/smali_classes3/vj/f.smali
+@@ -258,6 +258,8 @@
+ 
+     const/4 v14, 0x0
+ 
++    invoke-static {v2}, Lsn/a;->f(Ljava/io/File;)V
++
+     :try_start_0
+     sget-object v3, Lzm/b;->a:Landroid/net/Uri;
+ 
+diff --git a/smali_classes3/vj/g.smali b/smali_classes3/vj/g.smali
+--- a/smali_classes3/vj/g.smali
++++ b/smali_classes3/vj/g.smali
+@@ -388,6 +388,8 @@
+     :goto_1
+     if-eqz v6, :cond_9
+ 
++    invoke-static {v3}, Lsn/a;->f(Ljava/io/File;)V
++
+     :try_start_1
+     sget-object v7, Lzm/b;->a:Landroid/net/Uri;
+ 
+@@ -661,6 +663,57 @@
+     return-void
+ .end method
+ 
++.method public final G(Lbh/h;)V
++    .locals 3
++
++    if-nez p1, :cond_0
++
++    return-void
++
++    :cond_0
++    :try_start_0
++    invoke-interface {p1}, Lbh/h;->r()Ljava/lang/String;
++
++    move-result-object v0
++
++    if-nez v0, :cond_1
++
++    return-void
++
++    :cond_1
++    new-instance v1, Ljava/io/File;
++
++    invoke-direct {v1, v0}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v1}, Ljava/io/File;->exists()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_2
++
++    invoke-virtual {v1}, Ljava/io/File;->delete()Z
++
++    move-result v2
++
++    if-nez v2, :cond_2
++
++    iget-object v0, p0, Lvj/b;->b:Ljava/lang/String;
++
++    const-string v1, "compress() ] the archive we were writing is still there after the failure"
++
++    invoke-static {v0, v1}, Leh/a;->d(Ljava/lang/String;Ljava/lang/String;)V
++    :try_end_0
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
++
++    :cond_2
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
++.end method
++
+ .method public final a(Lhh/a0;Lbh/h;)Z
+     .locals 19
+ 
+@@ -918,6 +971,8 @@
+     :try_start_2
+     invoke-interface {v13}, Ljava/io/Closeable;->close()V
+ 
++    invoke-virtual {v1, v10}, Lvj/g;->G(Lbh/h;)V
++
+     return v17
+ 
+     :catch_0
+@@ -973,6 +1028,8 @@
+     .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_0
+ 
+     :goto_3
++    invoke-virtual {v1, v10}, Lvj/g;->G(Lbh/h;)V
++
+     invoke-virtual {v1, v0, v10}, Lvj/b;->m(Ljava/io/IOException;Lbh/h;)V
+ 
+     const/4 v0, 0x0
+@@ -980,6 +1037,12 @@
+     throw v0
+ 
+     :catch_1
++    move-object/from16 v1, p0
++
++    move-object/from16 v10, p2
++
++    invoke-virtual {v1, v10}, Lvj/g;->G(Lbh/h;)V
++
+     sget-object v0, Lch/a;->t0:Lch/a;
+ 
+     new-instance v1, Lch/f;

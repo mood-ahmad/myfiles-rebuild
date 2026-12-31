@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 0b3054e3a707be0f2e747a1bf0e89851b818a4e4 -->
+<!-- state_commit: 9e3c8a36f840647d92aa06bbc5ba009fd367aac4 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -392,6 +392,17 @@ This is the part that caught the real defects; keep it.
   `NoClassDefFoundError`. A class the tree does not contain cannot be constructed at all; the only
   honest fix is to treat its absence as the ordinary case.
 
+- A bounded query whose timeout reads as an answer: `xm/f.o0` asked "does this name exist" through
+  `ug/f.l` (5 s bound) and a direct provider call (1 s bound), and both returned null on timeout exactly
+  as they returned null for "not found" - so a stalled provider turned a real collision into a free
+  name, and the compress that follows truncates the destination. When the next step destroys something,
+  a timeout is "unknown" and never "absent": the probes now pass a sentinel as their own default and
+  read the sentinel as a collision.
+- A failure path that leaves the artifact it was writing: `vj/g.a` wrote the archive straight to the
+  destination path and, on IOException, on a source that vanished, or on cancel, threw or returned with
+  the truncated zip still on disk under the user's chosen name - a file that looks real and opens with an
+  error. The cleanup belongs in the failure path itself, not in a caller that may never see it.
+
 ## Two traps that cost the most time here
 
 **A Samsung class named in any instruction that resolves it.** Run 52888895484 installed the APK and
@@ -548,6 +559,17 @@ drops Android 13 as well and needs the owner's decision, not ours.
 
 ## Current state
 
+- The archive write path is the last destructive flow traced to evidence (2026-12-31). Compress
+  validates the name three times: while typing (bytes, dots, special characters), by uniquifying the
+  default name in `xm/f.E` -> `e` before the dialog opens, and at OK through `xm/f.o0` - empty, invalid
+  characters, dots-only, reserved, then existence in the destination folder. A taken name keeps the
+  dialog open with `file_name_exist` and dispatches nothing. Compress never appends: `vj/g.a` opens the
+  output with `Files.newOutputStream` and a fresh `ZipModel`, so no merge exists and the only loss mode
+  is whole-file replacement. Two gaps in that path were closed here: `o0`'s existence probes reported a
+  timeout the same way they reported "no such file", and `vj/g.a` left its half-written archive behind
+  when the write stopped early or was cancelled. Extract keeps its own conflict path (`hh/p.i` ->
+  `DUPLICATE_FILE` -> `NameInUseDialogFragment`, SKIP/REPLACE/RENAME), and REPLACE stays the user's
+  explicit choice, so a mid-write failure there is not silent.
 - `RESOURCE_REBUILD=1` is settled by measurement, not by argument, and the answer has two halves. A real
   rebuild (commit 62b01002) produced a table with the same 10,647 entries as the original, and all 68
   app-resource references in the shipped manifest - themes, labels, the network-security config, the
