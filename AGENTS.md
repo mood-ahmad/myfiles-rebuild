@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 9d1386cff9e2d959ec2662f8a7db140cf4a2d3c6 -->
+<!-- state_commit: 6c691061952a32782eb3db16036799debe4c82e2 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -120,6 +120,11 @@ Proven, with the run that proves it:
   toolbar does offer - the one fact needed to fix it. Every `missing` row now carries the texts that
   were on the screen, and the next run, `52927277562`, answered: the toolbar is `Cancel | Move | Copy |
   Share | Delete | More options`, so Rename lives behind More options and the step taps through it.
+  Run `52928475240` then renamed the file and got the delete row wrong: the dump it judged showed the
+  rename dialog still open, with `Cancel | Rename` under the new name, because the confirm tap had hit
+  the dialog's title and the field itself carries the new name - so the rename "succeeded" while the
+  dialog was still up. The confirm tap now takes the lowest match on the screen (`uiauto.py find-bottom`)
+  and the row is only judged once the dialog is gone.
   Copy and move come after rename has a run behind it.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the

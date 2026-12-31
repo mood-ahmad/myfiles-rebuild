@@ -82,6 +82,16 @@ find_text() {
   return 1
 }
 
+# find_bottom: like find_text, but the lowest match. A dialog shows its title and its confirm button
+# with the same word, and the button is below the field; taking the first match tapped the title and
+# left the dialog open in run 52928475240.
+find_bottom() {
+  local value=$1 centre
+  centre=$($PY tools/ci/uiauto.py find-bottom "$OUT/ui-ops.xml" text "$value" 2>/dev/null) && { echo "$centre"; return 0; }
+  centre=$($PY tools/ci/uiauto.py find-bottom "$OUT/ui-ops.xml" desc "$value" 2>/dev/null) && { echo "$centre"; return 0; }
+  return 1
+}
+
 has_row() { grep -q "text=\"$1\"" "$OUT/ui-ops.xml" 2>/dev/null || $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | grep -qx "$1"; }
 
 # Start from a cold launch, so the screen is the app's home screen and not whatever the walk left
@@ -148,12 +158,18 @@ adb shell input keyevent KEYCODE_MOVE_END $DELS </dev/null >/dev/null 2>&1
 adb shell input text "$NEWNAME" </dev/null >/dev/null 2>&1
 sleep 1
 dump || { record "fileops/rename" "dump-failed" "could not read the dialog after typing"; exit 0; }
-centre=$(find_text "Rename") || centre=$(find_text "OK") || centre=$(find_text "Save") \
+centre=$(find_bottom "Rename") || centre=$(find_bottom "OK") || centre=$(find_bottom "Save") \
   || { record "fileops/rename" "missing" "the rename dialog offers no confirm button: $(seen)"; exit 0; }
 tap ${centre% *} ${centre#* }
 sleep 3
 dump || { record "fileops/rename" "dump-failed" "could not read the list after renaming"; exit 0; }
 ! alive && { capture_crash; record "fileops/rename" "crash" "the process died while renaming"; exit 0; }
+# The dialog has to be gone before the list means anything: its text field carries the new name too,
+# so a dump taken while it is open "shows" the rename that has not happened yet.
+if seen | grep -qi 'rename file'; then
+  record "fileops/rename" "failed" "the rename dialog is still open after the confirm tap: $(seen)"
+  exit 0
+fi
 if has_row "$NEWNAME"; then
   record "fileops/rename" "ok" "$NAME is now $NEWNAME"
   NAME=$NEWNAME
