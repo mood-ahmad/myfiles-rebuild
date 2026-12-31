@@ -267,7 +267,17 @@ if tap_clear home "Trash"; then
     record "trash" "identified" "the deleted probe.txt is listed inside it"
     exercised=$((exercised + 1))
   else
-    record "trash" "not identified" "no probe.txt in the trash page, so this is not proven to be the trash"
+    # The page cannot list it here - it reads the sectrash provider, which this image does not have - but the
+    # file is not lost: it sits in the app's own trash directory, under a path the app chose. That is the proof
+    # the trash write happened, and it is a different claim from "the trash page lists it", so it gets its own
+    # line instead of being folded into "not identified".
+    if grep -q "/Android/.Trash/" "$OUT/trash-find.txt" 2>/dev/null; then
+      record "trash" "moved to trash folder" "$(head -1 "$OUT/trash-find.txt" | cut -c1-200)"
+      record "trash" "page lists it" "no - the page reads the sectrash provider, which this image does not have"
+      exercised=$((exercised + 1))
+    else
+      record "trash" "not identified" "no probe.txt in the trash page and none in a trash folder, so neither the page nor the move is proved"
+    fi
   fi
 else
   record "trash" "missing" "no Trash on the home screen: $(texts home)"
