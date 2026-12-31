@@ -125,8 +125,8 @@ jobs:
         run: |
           chmod +x tools/build.sh
           SMOKE_STRIP_NATIVE=${{ (inputs.strip_native || 'true') == 'true' && '1' || '0' }} \
-            RESOURCE_REBUILD=${{ inputs.resource_rebuild || '0' }} \
-            RES_FROM_TREE=${{ inputs.res_from_tree || '0' }} \
+            RESOURCE_REBUILD=${{ inputs.resource_rebuild || '1' }} \
+            RES_FROM_TREE=${{ inputs.res_from_tree || '1' }} \
             PACKAGE_SUFFIX='${{ inputs.package_suffix }}' ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
           # The device steps look the app up by package id, so a suffixed build has to tell them the id
