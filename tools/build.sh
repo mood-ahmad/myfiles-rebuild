@@ -508,6 +508,19 @@ if ! "$PYTHON" "$ROOT/tools/patch_package_refs.py" --tree "$TREE" \
 fi
 grep -E "^OK:" "$REFS_REPORT" || true
 
+# 5. every resource id the code uses must exist in the resource table this APK ships.
+#    The table is only replaced when RESOURCE_REBUILD=1, but a patch can introduce a wrong
+#    literal in any build, and getString on a missing id throws on the screen that reaches it
+#    and nowhere earlier. check_resource_ids.py is listed as a guard and was called by nothing,
+#    so the one check that can see a wrong id never ran in a build.
+IDS_REPORT=$WORK/verify-resource-ids.txt
+if ! "$PYTHON" "$ROOT/tools/check_resource_ids.py" --apk "$OUT" --tree "$TREE" \
+       --aapt2 "$BUILD_TOOLS/aapt2" > "$IDS_REPORT" 2>&1; then
+  grep -vE "^code |^table " "$IDS_REPORT" | sed 's/^/   /' || true
+  echo "a resource id the code uses is not in the shipped table" >> "$PROBLEMS"
+fi
+grep -E "^OK:" "$IDS_REPORT" || true
+
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.
 if [ -s "$PROBLEMS" ]; then
