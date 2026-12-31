@@ -716,9 +716,15 @@ grep -E "^OK:" "$CV_REPORT" || true
 
 # 11. the name in update/version.json is the name this script writes. The app fetches the update from
 #     that URL, so a name nothing produces is an update that can never arrive.
-if ! "$PYTHON" "$ROOT/tools/guards/check_update_asset.py" >> "$PROBLEMS" 2>&1; then
+UPDATE_ASSET_REPORT=$WORK/verify-update-asset.txt
+if ! "$PYTHON" "$ROOT/tools/guards/check_update_asset.py" > "$UPDATE_ASSET_REPORT" 2>&1; then
+  grep -v "^OK:" "$UPDATE_ASSET_REPORT" | sed 's/^/   /' || true
   echo "update/version.json names an APK the pipeline does not build" >> "$PROBLEMS"
 fi
+# Its own report file, not $PROBLEMS: the guard prints an OK line on success, and appending that to the
+# problem list made the gate fail with "FAIL: OK: update/version.json names filemanager.apk" - the gate
+# read the pass as a problem because everything in that file is one.
+grep -E "^OK:" "$UPDATE_ASSET_REPORT" || true
 
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.
