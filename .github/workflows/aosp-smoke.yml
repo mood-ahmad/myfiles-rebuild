@@ -67,26 +67,7 @@ jobs:
           target: default          # plain AOSP: no Google APIs, no Samsung
           arch: x86_64
           disable-animations: true
-          script: |
-            set +e
-            adb logcat -c
-            adb install -r "$APK" > install.log 2>&1
-            INSTALL=$?
-            cat install.log
-            adb shell getprop ro.build.version.sdk > sdk.txt
-            echo "install exit: $INSTALL, device sdk: $(cat sdk.txt)"
-            if [ "$INSTALL" -ne 0 ]; then echo "::error::install failed (exit $INSTALL): $(tail -2 install.log)"; exit 1; fi
-            adb shell am start -W -n com.moodahmad.filez.manager/com.sec.android.app.myfiles.ui.MainActivity > launch.log 2>&1
-            cat launch.log
-            sleep 15
-            adb shell pidof com.moodahmad.filez.manager > pid.txt
-            cat pid.txt
-            adb logcat -d > logcat.txt
-            grep -E "FATAL EXCEPTION|AndroidRuntime|NoClassDefFoundError|ClassNotFoundException" logcat.txt | head -40 > crashes.txt
-            cat crashes.txt
-            adb exec-out screencap -p > screen.png
-            if [ -s crashes.txt ]; then echo "::error::crash on launch, see crashes.txt"; exit 1; fi
-            echo "launched with no crash"
+          script: bash tools/ci/aosp-smoke.sh
 
       - name: Keep the evidence
         if: always()
@@ -98,6 +79,7 @@ jobs:
             launch.log
             sdk.txt
             pid.txt
+            crashes.txt
             logcat.txt
             crashes.txt
             screen.png
