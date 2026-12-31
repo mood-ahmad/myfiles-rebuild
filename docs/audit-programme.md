@@ -32,8 +32,21 @@ branch has never executed is unverified, however good it reads.
 `tools/tests/test_check_api_level.py` holds the floor gate's. The smali guards are proved by the judge run at
 the level where the guarded API is absent (33 for API-34 calls), which is what the two-level matrix is for.
 
+**Proved by a run, not by reading.** The AOSP emulator is the forced failure for every Samsung guard, and
+`logcat.txt` of run `53051303169` (33) names the fallbacks that actually ran:
+
+- `MyFilesCompat: semSetMarginsRelative unavailable; margins set with setMarginStart/setMarginEnd` (six times)
+  - the guard's absence branch, taken on the device.
+- `SemMultiWindowModeWrapper: Class not supported. java.lang.NoClassDefFoundError: ... SemMultiWindowManager`
+  and `SemCscFeatureWrapper: ... SemCscFeature` - both catches fired, so both fallbacks are live.
+
 **Done when.** Each guard has either a device run at the level that exercises its fallback, or a test that
 does, and the ledger names it.
+
+**Open leads from that logcat**, to chase rather than assume:
+`HomePageController: Invalid DomainType : 103 does not exist in homeItemsMap` and
+`StoragePathUtils: getPageId() domainType is unknown, path :` (an empty path). Neither is fatal, both are the
+app saying a type it expected is not in its own table.
 
 ## 3. Every claim in AGENTS.md and docs/ is checked against the tree
 
