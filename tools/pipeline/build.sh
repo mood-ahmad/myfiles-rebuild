@@ -182,8 +182,16 @@ LOG=$WORK/apktool-build.log
 
 # ------------------------------------------------------------- 1. manifest
 echo "== 1/7 patch AndroidManifest.xml =="
+# The base APK has no android:icon on <application>: the yellow My Files icon is applied at runtime by
+# Samsung's manifest overlay (res/-1.xml), which only One UI reads. Declaring the same resource the overlay
+# names - mipmap/ic_launcher_my_files, 0x7f100000 in the base's resource table, which is the table this build
+# ships - makes the icon part of the package, so the launcher and the notification have it on any device.
+# APP_ICON_ID=0 turns it off.
+APP_ICON_ID=${APP_ICON_ID-0x7f100000}
+APP_ICON_ARG=""
+[ "$APP_ICON_ID" = "0" ] || APP_ICON_ARG="--app-icon-id $APP_ICON_ID"
 "$PYTHON" "$ROOT/tools/patch_manifest.py" --min-sdk "${MIN_SDK:-33}" --src "$BASE" \
-  --out "$WORK/AndroidManifest.xml" --old "$OLD_PKG" --new "$NEW_PKG" \
+  --out "$WORK/AndroidManifest.xml" --old "$OLD_PKG" --new "$NEW_PKG" $APP_ICON_ARG \
   --version-code "$VERSION_CODE" --authority-map "$WORK/authority-map.json" \
   --unexport com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeReceiver \
   --unexport com.sec.android.app.myfiles.presenter.receiver.CustomizationServiceReceiver \

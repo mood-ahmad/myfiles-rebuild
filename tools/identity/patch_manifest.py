@@ -237,6 +237,53 @@ def remove_elements(data, names, element="activity"):
     return bytes(out), removed
 
 
+def insert_reference_attribute(data, pool, element, attr_name, res_id, ns_index=None):
+    """Add android:<attr_name>=<res_id> to the first <element>, as a typed resource reference.
+
+    The manifest the base APK ships carries no android:icon at all: the yellow My Files icon comes from
+    Samsung's runtime manifest overlay (res/-1.xml, named by the runtime.manifest.overlay meta-data), which
+    the One UI framework applies when it parses the package. A device that does not run One UI never sees
+    that overlay, so the app has no icon there - which is what a notification posting an icon of 0 and a
+    launcher showing a blank square both come from. Declaring the same resource the overlay points at
+    (mipmap/ic_launcher_my_files) makes the icon part of the package instead of a Samsung runtime gift.
+
+    The attribute array of a START_ELEMENT is a run of 20-byte records right after the element header, so
+    adding one means: append the record, bump attributeCount, and grow the chunk and the file. Offsets are
+    not cached by any reader (XML chunks address strings by index), so nothing else has to move.
+    """
+    strings = pool["strings"]
+    if attr_name not in strings:
+        raise SystemExit("error: %r is not in the manifest string pool" % attr_name)
+    name_idx = strings.index(attr_name)
+    pos = pool["end"]
+    total = struct.unpack_from("<I", data, 4)[0]
+    while pos < total:
+        typ, hsz, size = struct.unpack_from("<HHI", data, pos)
+        if typ == RES_XML_START_ELEMENT:
+            elem_idx = struct.unpack_from("<I", data, pos + 20)[0]
+            if elem_idx < len(strings) and strings[elem_idx] == element:
+                astart = struct.unpack_from("<H", data, pos + 24)[0]
+                asize = struct.unpack_from("<H", data, pos + 26)[0]
+                acount = struct.unpack_from("<H", data, pos + 28)[0]
+                if asize != 20:
+                    raise SystemExit("error: attribute size is %d, expected 20" % asize)
+                ns = ns_index
+                if ns is None and acount:
+                    ns = struct.unpack_from("<I", data, pos + 16 + astart)[0]
+                if ns is None:
+                    raise SystemExit("error: no namespace to give %r" % attr_name)
+                at = pos + 16 + astart + acount * asize
+                record = struct.pack("<IIIHBBI", ns, name_idx, 0xFFFFFFFF, 8, 0, 0x01, res_id)
+                out = bytearray(data)
+                out[at:at] = record
+                struct.pack_into("<H", out, pos + 28, acount + 1)
+                struct.pack_into("<I", out, pos + 4, size + len(record))
+                struct.pack_into("<I", out, 4, total + len(record))
+                return bytes(out)
+        pos += size
+    raise SystemExit("error: no <%s> element to carry %r" % (element, attr_name))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--src", required=True,
@@ -247,6 +294,10 @@ def main(argv=None):
                    help="package name to replace (default: %(default)s)")
     p.add_argument("--new", default="com.moodahmad.filez.manager",
                    help="replacement package name (default: %(default)s)")
+    p.add_argument("--app-icon-id", default=None,
+                   help="declare android:icon on <application> as this resource id (hex or decimal). The "
+                        "base APK has no icon attribute: One UI supplies one from its runtime manifest "
+                        "overlay, which no other device applies")
     p.add_argument("--version-code", type=int, default=None,
                    help="write this versionCode into the manifest")
     p.add_argument("--min-sdk", type=int, default=None,
@@ -398,6 +449,8 @@ def main(argv=None):
                     int_patches.append((exported_at + ATTR_DATA, 0))
                     print("unexported %s" % comp_name)
 
+    icon_idx = add("icon") if args.app_icon_id else None
+
     new_pool = axml.build_pool(pool, strings + new_strings)
     delta = len(new_pool) - pool["size"]
 
@@ -429,6 +482,12 @@ def main(argv=None):
     out, stripped = strip_launcher(bytes(out), args.keep_launcher)
     for start, end in stripped:
         print("removed launcher entry at %d (%d bytes)" % (start, end - start))
+
+    if args.app_icon_id:
+        icon_id = int(str(args.app_icon_id), 0)
+        pool_out = axml.parse_pool(bytes(out), 8)
+        out = bytearray(insert_reference_attribute(bytes(out), pool_out, "application", "icon", icon_id))
+        print("application icon: android:icon=0x%08x (string index %d)" % (icon_id, icon_idx))
 
     with open(args.out, "wb") as f:
         f.write(out)

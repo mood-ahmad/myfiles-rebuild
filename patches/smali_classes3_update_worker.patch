@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.smali
-@@ -0,0 +1,304 @@
+@@ -0,0 +1,307 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/menu/UpdateWorker;
 +.super Ljava/lang/Object;
 +.source "UpdateWorker.java"
@@ -225,10 +225,13 @@ new file mode 100644
 +
 +    iget v3, v3, Landroid/content/pm/ApplicationInfo;->icon:I
 +
-+    # This APK carries no application icon at all (aapt2 badging shows icon=''), so the app's own icon id is
-+    # zero and setSmallIcon(0) makes notify() reject the whole notification. Ask the framework for one of its
-+    # own by name rather than hardcoding a resource id: a wrong literal would be a silent no-notification too.
-+    if-eqz v3, :have_icon
++    # setSmallIcon(0) makes notify() reject the whole notification, and the icon id is zero on any device
++    # that does not apply Samsung's runtime manifest overlay - the manifest now declares the icon, but the
++    # fallback stays so a build without it still posts. if-nez: non-zero keeps the app's icon, zero falls
++    # into the framework lookup. (This branch was written if-eqz, which jumped *past* the fallback and then
++    # past setSmallIcon, so post() returned silently with nothing posted and no exception: run 52994100571
++    # logged "post: enter" and never "post: about to notify".)
++    if-nez v3, :have_icon
 +
 +    invoke-virtual {p1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 +
