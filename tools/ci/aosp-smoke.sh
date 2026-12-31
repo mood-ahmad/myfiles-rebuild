@@ -157,6 +157,16 @@ if [ "${WALK:-1}" = "1" ]; then
   fi
   echo "walk reached $WALK_OK route(s) with no crash"
 
+  # A green walk is only as good as what it expects. `missing` is a legitimate row - a screen this build
+  # does not have is a finding - but it is also what a screen that has stopped opening looks like, and the
+  # walk exits 0 either way. routes.expected.tsv records the status every route is expected to report, so a
+  # regression is a red run instead of a shorter report. The check is proved to fail: mark a route `ok`
+  # that reports `missing` and it names the route and exits 1.
+  if ! python3 tools/ci/check_walk.py "${WALK_OUT:-walk}/report.txt" tools/ci/routes.expected.tsv; then
+    echo "::error::the walk did not report the status every route is expected to have; see walk/report.txt and tools/ci/routes.expected.tsv"
+    exit 1
+  fi
+
   # The walk can leave the app dead behind it: run 52959271982 reached sixteen routes, reported no crash,
   # and then file-ops found an "Application Error: com.moodahmad.filez.manager" window in front. The stack
   # was nowhere in the artifact, because crash-buffer.txt and logcat.txt are captured at launch and the

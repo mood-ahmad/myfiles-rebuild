@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: cae4f703e858f2b070f6d1cb20f59459685444c5 -->
+<!-- state_commit: d0fd6190b2fb3197ada4d04eaafab7fff19e2214 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -48,6 +48,11 @@ it. `port/aosp` is kept as a marker and is never force-pushed.
 
 Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
 it is **`8cb88ad9`**.
+
+**Green at both levels.** Runs `52984828219` (33) and `52984830926` (34) at `d0fd6190` both conclude
+**success**: 17 ok, 4 missing, 0 crash, all seven file operations `worked` with device evidence, and both
+crash buffers empty. The walk's report is now checked against `tools/ci/routes.expected.tsv`, so a route
+that stops opening fails the run instead of shortening the report.
 
 **In one paragraph.** The app builds, installs and runs on plain AOSP at API 33 and 34. The screen walk is
 green: 16 routes `ok`, 0 crashes. The run is still **red**, and the reason is the gate below it: the file
