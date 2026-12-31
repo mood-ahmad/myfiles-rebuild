@@ -1,0 +1,48 @@
+# DIAGNOSTIC ONLY - never part of the patch set, never in ORDER, never shipped.
+#
+# The device reports a null Bundle out of a method whose every path returns one, on an APK whose hash,
+# process and pid all check out. Before blaming the reading any further, this asks the device which
+# branch of getKnoxInfoForApp it actually takes: one line on entry, one on each of the two returns, all
+# tagged KNOXDIAG. Applied by tools/build.sh only when EXTRA_PATCHES names it.
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali b/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/KnoxCompat.smali
+@@ -393,6 +393,12 @@
+ .method public static getKnoxInfoForApp(Landroid/content/Context;Ljava/lang/String;)Landroid/os/Bundle;
+     .locals 5
+ 
++    const-string v0, "KNOXDIAG"
++
++    const-string v1, "getKnoxInfoForApp entered"
++
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
+     const/4 v0, 0x0
+ 
+     if-nez p0, :done
+@@ -441,6 +447,12 @@
+     :done
+     if-nez v0, :empty
+ 
++    const-string v2, "KNOXDIAG"
++
++    const-string v3, "getKnoxInfoForApp returns the reflected bundle"
++
++    invoke-static {v2, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
+     return-object v0
+ 
+     # Absent Knox is not a missing answer, it is an empty one. Returning null here put a null Bundle in
+@@ -448,6 +460,12 @@
+     # straight away - which is how selecting a file in the list killed the app on AOSP. A Bundle-returning
+     # compat wrapper must not answer null.
+     :empty
++    const-string v1, "KNOXDIAG"
++
++    const-string v2, "getKnoxInfoForApp returns an empty bundle"
++
++    invoke-static {v1, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++
+     new-instance v0, Landroid/os/Bundle;
+ 
+     invoke-direct {v0}, Landroid/os/Bundle;-><init>()V

@@ -76,6 +76,7 @@ tap_text() {
 keep_logcat() {
   adb logcat -d -b crash </dev/null 2>/dev/null | tail -80 > "$OUT/crash-$1.txt"
   adb logcat -d -t 400 </dev/null 2>/dev/null | grep -i "FATAL\|$PKG" | tail -40 > "$OUT/logcat-$1.txt"
+  adb logcat -d -t 4000 </dev/null 2>/dev/null | grep KNOXDIAG | tail -20 > "$OUT/knox-$1.txt"
   diagnose "$1"
 }
 

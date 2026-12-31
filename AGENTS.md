@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: fc84648c7e9fe75bba5464fc0e8d8995d0dcbf3b -->
+<!-- state_commit: 26ab1b6634ab1d3da75c7b0c269c9dd13b38da5a -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -403,6 +403,11 @@ This is the part that caught the real defects; keep it.
   the truncated zip still on disk under the user's chosen name - a file that looks real and opens with an
   error. The cleanup belongs in the failure path itself, not in a caller that may never see it.
 
+- `tools/build.sh` takes `EXTRA_PATCHES`: diagnostic patches applied after the set, never part of it and
+  never in `patches/ORDER`. Empty by default, so a normal build is unchanged. It exists because a run
+  sometimes has to see inside a method it cannot explain, and the alternative - adding the probe to the
+  patch set - is how a logging build ends up shipped. The first user is `tools/ci/diag/knox-probe.patch`,
+  which logs which branch of KnoxCompat.getKnoxInfoForApp runs.
 - The scenario resets ART before it launches anything: `cmd package compile --reset`, then `pm clear`,
   then a verify-mode compile. An oat/vdex compiled from an earlier install of the same package name runs
   that earlier code while every hash on disk matches, which is exactly the shape of "the code says this

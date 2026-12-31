@@ -226,6 +226,16 @@ echo "   apktool.yml minSdkVersion set to $DEX_API (dex header only)"
 echo "== 4/7 apply the smali patches =="
 "$ROOT/patches/apply.sh" "$TREE" "$PATCHES"
 
+# Diagnostic patches, applied after the set and never part of it: a CI run that needs to see inside a
+# method it cannot explain passes a patch here. Empty by default, so a normal build is byte-for-byte what
+# it was; a run that uses it says so in its own log, and the patch it points at is never in ORDER.
+if [ -n "${EXTRA_PATCHES:-}" ]; then
+  for extra in $EXTRA_PATCHES; do
+    echo "   diagnostic patch: $extra"
+    patch -p1 -F0 -d "$TREE" -i "$extra" >/dev/null || die "diagnostic patch $extra did not apply"
+  done
+fi
+
 # A patch can add a call site for a class another patch was supposed to add. The tree is decoded
 # fresh every build, so the two drift apart silently: dex assembly does not resolve cross
 # references, the build stays green, and the APK dies with NoClassDefFoundError on the first screen
