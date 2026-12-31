@@ -32,7 +32,7 @@ FILES=${FILES:-3000}          # enough that writing the archive takes seconds, n
 SIZE_KB=${SIZE_KB:-16}        # per file, from /dev/urandom so the data does not compress away
 DIR=${DIR:-/sdcard/Download/cfail}
 PARENT=${PARENT:-/sdcard/Download}
-POLL_GROW=${POLL_GROW:-120}   # half-second polls waiting for the archive to appear and grow
+POLL_GROW=${POLL_GROW:-360}   # half-second polls waiting for the archive to appear and grow (3 min: 3000 files on an emulator are slow)
 POLL_GONE=${POLL_GONE:-60}    # half-second polls waiting for it to disappear afterwards
 
 mkdir -p "$OUT"
@@ -130,7 +130,11 @@ long_press_first() {  # long_press_first <step>
 listing() { adb shell "ls -l $PARENT; echo ---; ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r'; }
 
 zip_state() {  # zip_state -> "<name> <size>" or empty
-  adb shell "ls -l $PARENT/*.zip 2>/dev/null" </dev/null 2>/dev/null | tr -d '\r' \
+  # Look wider than the destination folder: the writer may stage the archive under a temporary name
+  # somewhere else on the sdcard before moving it into place, and a narrow look would call that "never
+  # created" when it was created and then renamed.
+  adb shell "ls -l $PARENT/*.zip 2>/dev/null; find /sdcard -name '*.zip' -mmin -15 2>/dev/null | head -5" \
+    </dev/null 2>/dev/null | tr -d '\r' \
     | awk 'NF>=5 {print $NF, $5}' | head -1
 }
 
