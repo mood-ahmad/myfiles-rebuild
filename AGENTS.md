@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 23a70bc75b31e6ceb8fe2b6c89dcebead670dfc4 -->
+<!-- state_commit: bc070e53594d057e7d78675cfe3b9701db0b38e4 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -258,6 +258,11 @@ This is the part that caught the real defects; keep it.
 - A Samsung member on an AOSP type reached from the first gesture: `tl/t.c` read
   `HapticFeedbackConstants.semGetVibrationIndex` directly, so the first long-press drag in the file
   list threw `NoSuchMethodError` on every non-Samsung device.
+- A Samsung decoder picked by a format code: `hm/a` chooses
+  `SemBitmapFactory.decodeFileDescriptor` for two image format constants and
+  `BitmapFactory.decodeFileDescriptor` for everything else, so the thumbnail path for those formats threw
+  `NoClassDefFoundError` on AOSP - the most-used code path in the file list. Guarded with a fallback to
+  the AOSP call, which is what the other branch already did.
 - A Samsung class constructed where nothing catches: `BubbleTipHelper.setQuickShareBubbleTip` did
   `new-instance Lcom/samsung/android/widget/SemTipPopup;` with no try in the file, reached from
   `LocalFileListPage.prepareMenu`, so the first file-list menu of a fresh install threw

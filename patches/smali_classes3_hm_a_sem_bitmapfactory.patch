@@ -1,0 +1,22 @@
+diff --git a/smali_classes3/hm/a.smali b/smali_classes3/hm/a.smali
+--- a/smali_classes3/hm/a.smali
++++ b/smali_classes3/hm/a.smali
+@@ -105,7 +105,18 @@
+ 
+     :cond_1
+     :goto_0
++    :try_start_sem
+     invoke-static {p0, v0}, Lcom/samsung/android/media/SemBitmapFactory;->decodeFileDescriptor(Ljava/io/FileDescriptor;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
++    :try_end_sem
++    .catch Ljava/lang/NoClassDefFoundError; {:try_start_sem .. :try_end_sem} :catch_sem
++    .catch Ljava/lang/NoSuchMethodError; {:try_start_sem .. :try_end_sem} :catch_sem
++
++    goto :goto_1
++
++    :catch_sem
++    const/4 v2, 0x0
++
++    invoke-static {p0, v2, v0}, Landroid/graphics/BitmapFactory;->decodeFileDescriptor(Ljava/io/FileDescriptor;Landroid/graphics/Rect;Landroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
+ 
+     :goto_1
+     iget p0, v0, Landroid/graphics/BitmapFactory$Options;->outWidth:I
