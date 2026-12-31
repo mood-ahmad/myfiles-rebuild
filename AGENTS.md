@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 26188e32e3f9e35a5a66fdb15e5a84ef70c31314 -->
+<!-- state_commit: 49a02dd2d282f097a2f37c650c57f876b7a2f83b -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -108,7 +108,7 @@ are authoritative.
 **State marker repaired after CI caught it:** the Settings patch was committed after the update-channel edits, and the previous marker still pointed to the older tree. This commit resets it to the immediate parent so the build's freshness gate can validate the current documented state.
 
 
-**Storage route correction after the first Settings smoke:** run `53024892622` confirmed the Settings crash was gone, but `settings/storage` was a false positive: its screenshot was the home screen, not Manage Storage. The row did exist; the explicit `ManageStorageActivity` was entering its base activity before `activityId=5` was assigned, so the base start path selected HomePage. The row patch now sets the activity id before `MainActivity.onCreate`. The route expectation now requires the unique `Large files` text, so a return to home cannot count as success.
+**Storage route correction after the first Settings smoke:** run `53024892622` confirmed the Settings crash was gone, but `settings/storage` was a false positive: its screenshot was the home screen, not Manage Storage. The first row intent launched a fresh `ManageStorageActivity`, while the app's launch manager routes `MYFILES_MANAGE_STORAGE` through `MainActivity.onNewIntent`. The row now targets the existing MainActivity with that exact action and `FLAG_ACTIVITY_SINGLE_TOP`, so the internal action handler routes to the storage page. The route expectation requires the unique `Large files` text, so a fallback to home cannot count as success.
 
 **Settings crash found and fixed in source patch:** the API-34 device walk (run `53023539252`, artifact `aosp-smoke-api34`) opened the app but crashed when Settings was tapped. The crash was `NoSuchMethodError` for `PreferenceGroup.addPreference(Preference): boolean`. The shipped AndroidX class in `tree/smali_classes2/androidx/preference/PreferenceGroup.smali` exposes the obfuscated method `f(Preference): void`, and the added Storage-row patch called the nonexistent source-level name. The patch now calls the actual method and a regression test checks both the target declaration and call. Re-run the API-33/34 device walk before treating Settings as fixed.
 
