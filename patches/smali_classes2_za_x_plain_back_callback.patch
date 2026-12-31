@@ -1,0 +1,40 @@
+diff --git a/smali_classes2/za/x.smali b/smali_classes2/za/x.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes2/za/x.smali
+@@ -0,0 +1,35 @@
++.class public final Lza/x;
++.super Ljava/lang/Object;
++.source "SourceFile"
++
++# implements OnBackInvokedCallback only
++
++# The animation-aware back callback (za/d) implements android.window.OnBackAnimationCallback, which is API
++# 34. za/c.b() decides whether to register anything by asking the view for an OnBackInvokedDispatcher, and
++# that dispatcher exists from API 33, so on 33 the check passes and the app would construct a class whose
++# interface does not exist: NoClassDefFoundError the first time a bottom sheet opens. This is the plain
++# callback the same path falls back to below 34 - onBackInvoked() reaches the same za/b.c() the animated one
++# calls, and no animation events are delivered, which is what the platform does below 34 anyway.
++.implements Landroid/window/OnBackInvokedCallback;
++
++.field private final a:Lza/b;
++
++.method public constructor <init>(Lza/b;)V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    iput-object p1, p0, Lza/x;->a:Lza/b;
++
++    return-void
++.end method
++
++.method public final onBackInvoked()V
++    .locals 1
++
++    iget-object v0, p0, Lza/x;->a:Lza/b;
++
++    invoke-interface {v0}, Lza/b;->c()V
++
++    return-void
++.end method
