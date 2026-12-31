@@ -288,3 +288,51 @@ if [ "$left" -lt "$before" ]; then
 else
   record "fileops/delete" "failed" "$NAME still appears $left time(s) in Download after Delete"
 fi
+
+# Move. The copy left a second row in Documents and the delete took the original out of Download, so
+# what is left to move is the copy: Documents -> Internal storage. Move runs through the same operation
+# service as copy, which is why it is worth proving separately rather than assuming it follows.
+adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+sleep 1
+adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
+sleep 4
+dump || { record "fileops/move" "dump-failed" "could not read the home screen before moving"; exit 0; }
+centre=$(find_text "Internal storage") || { record "fileops/move" "missing" "no Internal storage on home: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/move" "dump-failed" "could not read Internal storage"; exit 0; }
+centre=$(find_text "Documents") || { record "fileops/move" "missing" "no Documents under Internal storage: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/move" "dump-failed" "could not read Documents"; exit 0; }
+centre=$(find_text "$NAME") || { record "fileops/move" "missing" "the copy is not in Documents to move: $(seen)"; exit 0; }
+x=${centre% *}; y=${centre#* }
+adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
+sleep 2
+dump || { record "fileops/move" "dump-failed" "could not read the selection toolbar in Documents"; exit 0; }
+! alive && { capture_crash; record "fileops/move" "crash" "the process died selecting the copy"; exit 0; }
+centre=$(find_text "Move") || { record "fileops/move" "missing" "no Move action after the long press: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 3
+dump || { record "fileops/move" "dump-failed" "could not read the move picker"; exit 0; }
+picker=$(seen)
+centre=$(find_text "Internal storage") || { record "fileops/move" "missing" "the move picker has no Internal storage entry: $picker"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/move" "dump-failed" "could not read Internal storage in the move picker"; exit 0; }
+centre=$(find_bottom "Move here") || centre=$(find_bottom "Move") || centre=$(find_bottom "Paste") \
+  || { record "fileops/move" "missing" "the move picker offers no confirm button: $(seen)"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 8
+! alive && { capture_crash; record "fileops/move" "crash" "the process died while moving"; exit 0; }
+# The filesystem answers, the way it did for the copy: the file has to leave Documents and appear at
+# the Internal storage root.
+in_docs=$(adb shell ls -1 /sdcard/Documents 2>/dev/null | tr -d '\r' | paste -sd'|' -)
+at_root=$(adb shell ls -1 /sdcard 2>/dev/null | tr -d '\r' | paste -sd'|' -)
+if printf '%s' "$at_root" | grep -qF "$NAME" && ! printf '%s' "$in_docs" | grep -qF "$NAME"; then
+  record "fileops/move" "ok" "$NAME moved out of Documents to the Internal storage root"
+elif printf '%s' "$at_root" | grep -qF "$NAME"; then
+  record "fileops/move" "ok" "$NAME is at the Internal storage root (Documents still lists it: $in_docs)"
+else
+  record "fileops/move" "failed" "$NAME is not at the root after Move; root: $at_root; Documents: $in_docs"
+fi

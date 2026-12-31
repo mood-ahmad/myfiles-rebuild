@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5d86a902a02df6e26bb5ac12c57a2713ff421290 -->
+<!-- state_commit: f2e219795513dc062345ac7247c9b7d979a4b305 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -99,6 +99,11 @@ Proven, with the run that proves it:
   which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
   put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
   stated position`. A run that shows the long press surviving is next.
+- **The copy operation works now, and so does everything before it.** Run `52945221676` (api 33,
+  headSha `f2e21979`): 16 routes ok, 5 missing, 0 crashes, and `download ok`, `select ok`, `rename ok`,
+  `copy ok` ("walk-probe-renamed.txt is in /sdcard/Documents"), `delete ok`. The guard around
+  `Notification.Builder.setShortCriticalText` is what unlocked it: the operation service had been dying
+  before any file was written. Rename, copy and delete are proven operations now, not assumptions.
 - **The copy operation never ran, and the reason was in logcat.** Run `52943276512` captured it:
   `NoSuchMethodError: No virtual method setShortCriticalText(String)` at
   `OperationService.onStartCommand`, then `Force finishing activity ... MainActivity`, then the service
