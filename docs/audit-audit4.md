@@ -1,0 +1,539 @@
+# The audit series off `6f4d02cf`
+
+One row per finding, and one row per area that was swept. The register is the coverage claim: what was
+read, what was found, and what state each finding is in. "Every problem is solved" is only measurable
+against a register like this one.
+
+**Which tree this describes.** `32d6b8a8`, main's tip when the series was rebased onto it the fourth time. The rebases were onto `6f4d02cf`, `6861128c`, `a598b4e8`, then here; the numbers in this file are the ones from `32d6b8a8`, and the SHAs are the commits on this branch. Every number
+below names the commit it was measured at, and the tool that measured it. A number without one is a
+number to re-measure before quoting.
+
+**What the states mean.**
+
+- **FIXED `<commit>`** - the change is on this branch, and the commit says what moved and how it was
+  proved. FIXED means the patch applies at zero offset, `patches/apply.sh` still applies the whole set,
+  and the guard around it was broken deliberately and watched to stop. It does **not** mean the change
+  ran: nothing in this series was built with the real build or installed on a device.
+- **COVERED `<commit>`** - the owner's own commit on main fixed the same defect. Ours was dropped
+  rather than merged: two wrappers for one member is a defect of its own.
+- **NEEDS-DECISION** / **NEEDS-DEVICE** - cannot be settled by reading code here.
+
+## Findings
+
+| id | What was wrong | Evidence | State | Area |
+| --- | --- | --- | --- | --- |
+| F-001 | `tl/d0.e()` resolved `SemRemoteContentManager` in an `instance-of` outside any try, so on AOSP the instruction threw before the null check below it ran - the instruction form that killed the first launch on `SemPersonaManager` | `tl/d0.smali:674`; reachable from `nl/c0.smali:154` | FIXED `1d2a061e` (class operands 60 -> 59; the tree's last `instance-of` on a Samsung-only class, 1 -> 0; `VENDOR_MAX` 60 -> 59). Re-authored on `6861128c` after he rebuilt `tl/d0` twice: the regenerated section reproduces his tree with only that one line changed, and his null-Knox-bundle guard (added for run 52922321769) survives | smali tl/ |
+| F-014 | `tl/x1` named `SemUserInfo` in a `check-cast` and called `getUserHandle` on it, so both instructions threw where they stood on a device without the class | `tl/x1.smali:200,202` | FIXED `e1bb74fe` (both instructions gone; the count stays 59 because the rule could not see that class - F-004 is why) | smali tl/ |
+| F-004 | The vendor rule could not see a Samsung-private class in a subpackage of `android/`: `"android/Sem"` matches `android/os/SemSystemProperties` and not `android/content/pm/SemUserInfo` | `check_vendor_classes.py`'s prefix list | FIXED `68adeb2e` (on the tree before the `tl/x1` fix the widened rule reports 61 sites / 15 classes and names `tl/x1:200,202`; on this tree 59. The ceiling does not move, and the guard was watched to exit 1 on the intermediate tree) | tools |
+| F-032 | Nothing compared the resource table with the decoded tree in the file direction, and the first pass reported 400 entries with no file and 27 files with no entry that it could not interpret, because values were never parsed: a `TYPE_STRING` entry is a file path *or* a string value, and a `TYPE_REFERENCE` is an alias | `arsc.read()` returned `{id: "type/key"}` and nothing else | FIXED `4634ee64` (2,042 file-backed entries = 2,042 decoded files = 2,042 `res/` entries in the base APK, one-to-one; the same 217 configuration directories on both sides; 0 gaps each way. The 400 were string values read as paths) | resources, tools |
+| F-023 | `res/xml/searchable.xml` declares `android:searchSuggestAuthority="myfiles"` while the manifest ships `mYfiles`, so the seven components that point at that file query an authority nothing answers: the suggestion provider matches nothing, and nothing reports an error | `tree/res/xml/searchable.xml:2`; the authority map; 7 `android.app.searchable` meta-data entries | FIXED `d82fb769` (the compiled resource `res/qG.xml` rewritten in place, 1 of 1,804; check 9 reads the built APK and fails without it) | resources |
+| F-019 | `verify_manifest.py` read `android:exported` with `bool(data_value)` and ignored the attribute's type, so a string-typed value - a string-pool index - read as exported, and a component saying `exported="false"` was reported as exported | the check's condition, and the fixture that reproduces it | FIXED `d92ce2f9` (3 of 11 fixture cases wrong before, 0 after; reverting `read_boolean` fails exactly 3 of 11) | manifest, tools |
+| F-007 | `check_resource_ids.py` died with an unhandled `PermissionError`/`FileNotFoundError` out of `subprocess.run` when `aapt2` was missing, and could not read the table itself | the tool's own source | FIXED `6fdb69f0` (`--arsc` reads the table through `tools/arsc.py`, the same 10,647 ids and 3,326 resolving ids; a missing `aapt2` is a REFUSE with the path and exit 1) | tools |
+| F-008 | `docs/hidden-api-inventory.md` named `tools/check-hidden-api.py` as the check for wrapper names; no such file existed, so every reflective name in the compat classes was verified by hand once and never again | `ls tools/`; the inventory's own sentence | FIXED `0c154e5c` (48 lookups in 4 compat classes: 20 documented before, 48 after, 0 not; deleting a row makes it exit 1 naming the lookup) | docs, tools |
+| F-033 | `tools/ci/file-ops.sh` judged the copy and the delete by counting `grep -o` matches of the name in the screen's joined texts, cut at 400 characters - not nodes, so a full list could make a working copy read as "still appears 0 time(s)", and the name was a pattern | `rows_of()` in `tools/ci/file-ops.sh` at `6861128c`; on a 20-row dump carrying the probe the old pipeline returned 0 and the dump held 1 node | COVERED-UPSTREAM: his file-ops rewrite stopped judging by rows at all. Every operation is now checked twice, on the screen and with `adb shell ls`, and `rows_of` no longer exists. Ours was dropped rather than merged - two row counters for one harness is the defect this register exists to prevent | CI harness |
+| F-034 | A walk route is recorded `ok` when the tap changed the screen and the process lived; nothing checks that the screen that opened is the one the route names. `routes.tsv` has three columns (route, parent, selector) and no expectation, so a selector that matches the wrong node - two nodes carrying the same label, a tile and a menu entry - records a visited screen that was never opened. `restore()` stopped verifying arrival in `c9c68c7d`, which removes the one place a wrong screen could have been noticed | FIXED, in his shape and then ours. `21e56b0d` gave `routes.tsv` the fourth column and judged a route by it - `ok` only when the text is on the screen, `wrong-screen` when it is not, `stuck` when an @scroll route's swipes moved nothing, `empty:<text>` for a section that exists to be empty. What it left open is the empty cell: a route nobody wrote a promise for still recorded `ok`, with the screen's texts collected for a later review pass. `73676bef` closes that: `judge_expect` has three outcomes (kept, broken, no promise) and no promise records `unchecked`. Three routes are filled with a source named in the table's header (`home`, `home/overflow`, `settings`), the other eighteen are `unchecked`, and `routes.expected.tsv` moved with them. Proved by `tools/tests/test_walk_verdict.sh` (7 checks); putting `return 0` back where `return 2` is makes it fail. Not run on a device. History: `32d6b8a8` caught "standing on home", `d0fd6190` replaced the signature comparison with a demand for `Navigate up` - a stronger "not home", still not an expectation, and its failure text says "home screen" for any screen without an up affordance || CI harness |
+| F-035 | `tools/ci/file-ops.sh` kept the uiautomator dump it judged and said so in its header, but the smoke workflow's artifact list did not upload it, so a `missing`/`failed` step arrived with a 400-character `seen` line and nothing behind it | `file-ops.sh`'s `dump()` and header; `.github/workflows/aosp-smoke.yml` at `6861128c` | COVERED-UPSTREAM: his rewrite writes `ui-ops-<op>.xml` and `ops-<op>.png` per operation and the artifact list carries `walk/ui-ops.xml`, `walk/ui-ops-*.xml` and `walk/ops-*.png`. The one thing still not uploaded is the walk's own `walk/ui.xml`, named below | CI harness |
+| F-036 | The vendor ratchet's member rule is a name prefix (`sem`, `SEM_`, `mSem`), and Samsung does not always use one: `Notification.Builder.setShortCriticalText` is Samsung's and reads like AOSP's, so it is invisible to `check_vendor_classes.py` in both modes - the API table narrows the owner, never the name. That call, unguarded, threw `NoSuchMethodError` inside `OperationService.onStartCommand` and killed the copy in run 52943276512 | | FIXED, with one step left that this box cannot take. `599691df` added the rule and its proof; the wiring now lives in `tools/build.sh`: with the platform table in reach the build always passes `--xml`, prints the name-agnostic count, and gates on `tools/api-member-baseline.tsv` the moment that file exists (`MEMBER_BASELINE=1` writes it instead, to `$WORK`). So the ceiling appears in the first CI build that has `api-versions.xml`, and no later build can rise above it. What is left: run `MEMBER_BASELINE=1` once in CI, review the file, commit it as `tools/api-member-baseline.tsv`. Until then a new ordinary-named member is counted and printed, not gated - which the build log says on every run | tools, CI |
+| F-037 | An `@scroll` route recorded `ok` whether or not the screen moved. Two swipes, a dump, `ok` - so a swipe that never left the display looked exactly like a list that ends where the screen ends, and that is how "the settings list ends where the screen ends" stood in the artifact for hours until `8cb88ad9` found the coordinates were outside a 320x640 screen | COVERED-UPSTREAM, by `21e56b0d`: his @scroll branch takes the signature before the swipes and records `stuck` when they leave the screen identical, which is the same check ours made (it recorded `slow`). Ours was dropped in the sixth rebase rather than merged, along with the `local` fix it carried - his branch never declared one. The status name is his: `stuck` says what happened, `slow` only says what did not || CI harness |
+| F-038 | `check_api_level.py`'s new unknown-class gate records `class<TAB>file`, not the instruction: `scan_resolving` yields every resolving instruction and then the site is put in a `set` of pairs, so a second `invoke`, `new-instance` or `check-cast` naming a class the baseline already records in that file is invisible - and the gate prints its count as "site(s)", which is not what it counts. The family it exists to catch (an instruction that resolves a class absent on AOSP) is exactly the family a file that already names the class keeps producing | | FIXED `4070d165` - the unit is the instruction, counted per (class, file) pair, and the third column of `tools/api-unknown-baseline.tsv` carries that count. A pair the baseline does not record still fails, and now a second instruction added to a pair it does record fails too. A baseline line without the count is refused with exit 2 rather than read as one. The baseline was re-emitted from the tree alone (no table needed for counts of pairs already recorded) and shrank 88 pairs -> 78, because ten pairs were removed by this series' own `tl/x1` and `SemSystemProperties` work. Proved on the real tree: a third `new-instance` of `android/graphics/RuntimeXfermode` in `o1/l.smali` fails with "3 instruction(s) now, 2 recorded"; a two-column baseline exits 2 | tools |
+| F-039 | `smali_classes2_p1_scroll_feedback_floor.patch` joined `patches/ORDER` without a row in `docs/patch-ownership.md`, and `tools/patch_ownership.py --check` runs in `checks.yml`, so the gate refuses on the tip itself - the map that says which patch owns which file said nothing about the newest one | `patches/ORDER` at `d0fd6190`; `docs/patch-ownership.md`; `checks.yml:88` | FIXED `31bd7f93` (before: `REFUSE: docs/patch-ownership.md is out of date with the patches`; after: `OK: docs/patch-ownership.md matches 73 patches in ORDER, 6 file(s) touched by more than one`). One row, produced by `--write`, and `smali_classes2/p1/t.smali` is the sixth file with two owners | docs, tools |
+| F-040 | `AccountRemovedReceiver` is exported with no permission and listens for `android.accounts.action.ACCOUNT_REMOVED`, which is not a protected broadcast (not in the platform's 393 `protected-broadcast` entries, main or android-13.0.0_r1). Its `onReceive` reads `accountType` and `authAccount` from the extras and posts a background task with both, so any app can drive it with values it chose | | FIXED `ba61662a` - `patches/smali_classes3_account_removed_system_uid.patch` returns from `onReceive` unless `getSendingUid()` is `Process.SYSTEM_UID`, before the Kotlin null checks reuse `p0`. Additive and reversible: the real event comes from `AccountManagerService` as the system uid, and everything below still runs for it. **Verification-pending**: only a device can show that the real `ACCOUNT_REMOVED` still arrives - the check that settles it is a smoke run that removes an account and reads the log line `onReceive() : name = ...`, or an instrumentation test that sends the broadcast from a second uid and asserts the handler did nothing. Proved here: 75 patches apply at zero offset, the vendor counts are unchanged (44/13), and the assembler gate builds the tree (58,934,126 bytes) | app code |
+| F-041 | The repo carries two different `check_api_level.py`. `tools/check_api_level.py` is 429 lines and holds the unknown-class gate; `tools/guards/check_api_level.py` is 199 lines, a different tool that reports API floors and has no unknown-class gate at all. `tools/pipeline/build.sh:697` calls the top-level file, so the gate does run - but every other tool the reorg moved is reached through a shim that points into `guards/`, so the next move that follows that convention takes the gate away and nothing goes red | | **OPEN, owner's call.** Not a defect in what runs today; a trap in the layout. Two honest resolutions: delete the 199-line duplicate, or make `tools/guards/check_api_level.py` the only file and point build.sh at it. Recorded here rather than fixed because choosing between them is his structure, not a bug in it | tools |
+| F-024 | The only workflow was manual and needed a keystore, so a push ran nothing | `.github/workflows/` | FIXED `143d53dd` (`checks.yml`, toolchain-free, on push and PR) | CI |
+| F-025 | Which patch owns a file, and in what order the patches apply, was discoverable only by reading `apply.sh` and `ORDER` | `patches/` | FIXED `143d53dd` (`tools/patch_ownership.py` reading `ORDER`, `docs/patch-ownership.md`, 212 files mapped) | docs, tools |
+
+## Closed by the owner's own commits, and dropped rather than merged
+
+Each was checked by reading his patch, not his commit message. Ours was dropped: two fixes for one
+defect is a defect of its own.
+
+| id | What it was | Covered by |
+| --- | --- | --- |
+| F-002 | `AbsDialogStyleActivity` built `SemBlurInfo$Builder` by hand while a wrapper existed | his `activity_transitions`/`hidden_api_wrappers` patches: no `SemBlurInfo` is built in the patched tree any more |
+| F-005 | `check_resource_ids.py` was called by no build | `715a92db` (runs it in `build.sh`) |
+| F-006 | Its `missing` set was empty, so the missing-id branch could not fire | `6a578e79` (asks about the literal's type byte, with his own break-proof) |
+| F-011 | `crashes.txt` listed twice in the smoke artifact path | `98661a71` |
+| F-013 | `tl/w` called `semManageExternalStorage` directly inside a try that cannot catch `NoSuchMethodError` | his `smali_classes3_tl_w_manage_external_storage.patch` |
+| F-015, F-021, F-026..F-030 | Samsung user/member call sites, `SemSystemProperties` operands | `73aa9ee0`, `13dd11c3`, `9274ebcf`, `b5193507` |
+| F-031 | Four hunk-less `diff --git` headers in `hidden_api_wrappers.patch` broke `git apply` | his regenerated patch: the scan finds none, and `git apply --check` accepts it |
+
+## Open
+
+Everything still open, and what closing each one needs. Nothing here is a defect this series found and
+left alone; each is either waiting on a device, on the platform table, or on his product call.
+
+- **F-040's verification.** The sender check is in (`ba61662a`) and correct by inspection; only a device can
+  show the real `ACCOUNT_REMOVED` still arrives. A smoke run that removes an account and reads
+  `onReceive() : name = ...` settles it, or an instrumentation test that sends the broadcast from a second
+  uid and asserts the handler did nothing.
+- **The name-agnostic member baseline.** The rule, the proof and the build wiring are in; the file has to be
+  emitted where `api-versions.xml` lives (`MEMBER_BASELINE=1`, one build), reviewed and committed. Until
+  then the count is printed on every build and gates nothing.
+- **`tl/d0`'s `check-cast` and its two `moveFiles` invokes** - 3 of the 44. They sit behind
+  `if-eqz v0, :cond_b`, so they only execute when the class resolved; wrapping them through `KnoxCompat`
+  is the follow-up that removes the last three sites in that method, and the proof needs a device without
+  the class.
+- **F-022, the copy-write window.** His product call, then a device: it changes how every copy, move and
+  extract writes.
+- **F-012's Samsung path.** A device; the code is correct by inspection until then.
+- **The 94 cannot-tell permissions.** A device run that queries each component; the list and the rule that
+  built it are in the permission section above.
+- **Five routes with no promise, and thirteen texts no device has confirmed.** One walk run: the candidates
+  file is uploaded with the artifact, so freezing them is a review pass on that output.
+- **The 15 dead permissions.** Whether to drop them from the manifest is his: dropping changes what the app
+  asks for on every device.
+
+**`RESOURCE_REBUILD=1` is not on this list any more.** His `ca9262aa` made it a workflow input and the
+smoke job passes it to `build.sh`, so the switch the judge could not test is now a switch the judge runs.
+
+## What F-019 does not mean
+
+The real manifest's verdict is byte-identical before and after `d92ce2f9`: the same exit code, the same
+two findings. The defect is **latent here, not absent** - a manifest that carries a string-typed
+`android:exported` would have been read as exported. Anyone quoting this row later should read it as "the
+check now reads the type", not as "an outcome changed".
+
+## What F-023 depends on, and why the fixture is not the proof
+
+Two details that would be lost if this were summarised as "the authority was fixed":
+
+- The APK's resource paths are shortened. The compiled `res/xml/searchable.xml` is `res/qG.xml` inside
+  the APK, so a check that matched the decoded name would have looked at a file that does not exist and
+  reported clean. The rewrite finds the entry by scanning the compiled XML for the authority string.
+- `--check` fails on the **base APK** and passes on a repack that substitutes the entry. That is a check
+  proved against the real input, not only against a hand-built fixture: exit 1 naming `res/qG.xml`
+  `'myfiles' (should be 'mYfiles')`, and exit 0 with 1,804 resources read after the rewrite.
+
+## A number that is not comparable, and why it stays here
+
+The vendor ratchet counts Samsung **member** sites on types AOSP does have. This series carried
+"47 sites / 27 members" from the `audit3` line. On `6f4d02cf` the same tool reports **13 sites / 12
+members**, and both numbers are correct for their own rule:
+
+| | audit3 line | main at `6f4d02cf` |
+| --- | --- | --- |
+| member sites | 47 | 13 |
+| distinct members | 27 | 12 |
+| `MEMBER` regex | `[sif]?[gs]et(?:-\w+)?` - a plain `sget`/`iget` with no hyphen matches | `[sif]?[gs]et-\w+` - the hyphen is required, so a plain field read is invisible |
+| `SAMSUNG_MEMBER` | `^(?:sem\|SEM_\|mSem)` | the same, applied to a narrower owner set |
+
+So the two numbers count different things, and the audit3 figure must not be quoted against main. The
+ceiling on this branch is main's: 13 sites, `VENDOR_MEMBER_MAX` in `tools/ratchets.env`.
+
+## What main has that this series had no equivalent of
+
+| Tool | What it does | Does it duplicate anything of ours? |
+| --- | --- | --- |
+| `tools/verify.sh` | runs every guard against an already-decoded tree, with no build | No. It is the local runner; `checks.yml` is the CI side of the same set, and this series wires its new checks into both |
+| `tools/ratchets.env` | the one file holding the vendor ceilings, read by `build.sh` and `verify.sh` | It replaced the two constants this series had in `build.sh`. Adopted, not duplicated: the series reads it |
+| `tools/check_guards.py` | asks whether the `SDK_INT` guard around an above-floor call site actually skips the call below the floor | New ground. This series has nothing for it, and it catches a class of defect - a guard with its branch inverted - that a green build cannot see |
+| `tools/check_manifest_refs.py` | every resource the manifest references exists in the table the APK ships | Overlaps F-019's area and asks the **opposite** direction: manifest -> table, where F-019 is attribute type -> verdict. Both stand |
+| `tools/check_content_authorities.py` | every `content://` literal in the tree names an authority the built manifest declares | Complementary to F-023, not a duplicate: F-023 checks the authority inside a **compiled XML resource**, this checks the literals in **code**. Both are needed, and both now run |
+
+## Numbers this series moved
+
+Measured with `tools/check_vendor_classes.py` over the patched tree, no `--xml`:
+
+| Commit | class operands | classes | member sites | members |
+| --- | --- | --- | --- | --- |
+| base `6861128c` | 60 | 14 | 13 | 12 |
+| `1d2a061e` F-001 | 59 | 14 | 13 | 12 |
+| `e1bb74fe` F-014 | 59 | 14 | 13 | 12 |
+| `68adeb2e` F-004 (widened rule) | 59 | 14 | 13 | 12 |
+
+`VENDOR_MAX` follows that column down, 60 -> 59, in `tools/ratchets.env`. The rule widening raised the
+count to 61 on the tree as it stood before `0595bef1`, which is why that measurement is recorded in
+`f233793e`'s message rather than as a row here.
+
+## The second rebase, and what it changed
+
+main moved 28 commits during this session, from `6f4d02cf` to `6861128c`, and two of them touched
+`tl/d0`: `d93ae74f` rebuilt the patch from the version that launched and `f7bd6f39` restored the Knox
+conversions and put the class ceiling back to 60. So the F-001 commit was re-authored rather than
+replayed, and the question worth recording is whether it was still right.
+
+Measured at `6861128c`, over the patched tree: 60 class operands across 14 classes, and
+`tl/d0.smali:680` still carries `instance-of v5, v0,
+Lcom/samsung/android/knox/SemRemoteContentManager;`. The instruction form that throws before any branch
+is taken was still there, so the finding was still open and the fix was still the right one. What was
+stale was the patch text - his `tl/d0` had gained six lines above the hunk - so the section was
+regenerated from his current tree. The regenerated patch reproduces his tree with only that one line
+changed, his new null-bundle guard included, and the tree measures 59 with the ceiling at 59.
+
+Everything else in the series re-applied unchanged on the new base, and the whole toolchain-free set was
+run again there: 69 patches at zero offset, 59/13 at the ratchets, 48/48 lookups documented, the
+ownership map current at 69 patches, 2,042 = 2,042 resource files, 11/11 manifest fixtures,
+`AGENTS.md` current, and the assembler gate building a 58,933,673-byte APK from the final tree.
+
+## Two decisions for the owner
+
+**F-034, the shape of the expectation.** A fourth column on `routes.tsv`:
+
+    route            parent          selector      expect
+    home/downloads   home            Downloads     Download
+
+`ok` would require `expect`'s text to be on the screen after the tap; `@first` cannot carry a fixed
+string (the screen is a file or a folder the table cannot name), and `@scroll` is not opening a screen
+at all, so both need a rule of their own - his to choose.
+
+The example's string is evidence from the harness, not from a device: `file-ops.sh` calls that screen
+"the Download list" and says the probe file is "in Download". If the title is "Downloads", the row is
+one word away from right - which is the point of the column, because today nothing would notice either
+way.
+
+**Whether the file-ops rows should fail the run.** Today only a `crash` row fails it; every `missing`,
+`failed` and `dump-failed` row is printed and ignored, and the comment in `aosp-smoke.sh` says the rows
+are "a report until a run shows they can be trusted". With F-033 fixed the count is right, so that
+condition is met as far as the counting goes. One caveat worth stating in the same breath: `missing`
+and `dump-failed` mean the harness could not run the operation - the probe file is seeded by the walk,
+so a change to the walk's seeding turns them into a red judge with no app defect behind it. Enforcing
+`failed` and leaving `missing`/`dump-failed` as named reasons would fail the run when the operation ran
+and did not work, which is what the rows are for.
+
+## The third rebase, and what it cost
+
+main moved 17 commits (`6861128c` -> `a598b4e8`), most of them in the file-ops harness this series had
+just audited, so the rebase was also a re-check of whether our rows still stood.
+
+- **F-033 was narrowed, not dropped.** His `0adadc47` added `adb shell ls -1 /sdcard/Documents` as the
+  copy's verdict, which is the right idea - the device's answer instead of the app's screen - and
+  `28604a3a`/`dd69509b` re-enter the list before counting, which supersedes the baseline move this
+  series had made. What is still his and still broken is `rows_of` itself: `seen | grep -o | cut`, which
+  now decides the delete outright and the copy's `elif` fallback. So the commit keeps the
+  `rows_of` -> `uiauto.py count` half and drops the baseline move.
+- **F-035 merged into his artifact list**: his version had gained `walk/fileops-copy-log.txt`; the two
+  dump paths were added to his list rather than replacing it.
+- Everything else applied unchanged and was re-measured here: 70 patches at zero offset in ORDER
+  (his `smali_classes2_b1_short_critical_text.patch` is the new one), 59 class operands / 13 member
+  sites at the ratchets, `tl/d0` still carries no `instance-of` on `SemRemoteContentManager`, 48 of 48
+  compat lookups documented, the ownership map regenerated at 214 files, 2,042 = 2,042 resource files,
+  11 of 11 manifest fixtures, and both harness tests passing.
+
+## The fourth rebase: two of our rows were his
+
+main moved 24 commits, and two of them closed rows this series had filed, by different routes:
+
+- **F-033, covered.** The file-ops harness was rewritten: every operation is now checked twice, on the
+  screen and with `adb shell ls`, and `rows_of` - the truncated `grep -o` count - no longer exists. The
+  count fix and its test were dropped rather than merged.
+- **F-035, covered.** The same rewrite writes `ui-ops-<op>.xml` and `ops-<op>.png` per operation and the
+  artifact list carries them. The one path still missing is the walk's own `walk/ui.xml`: the walk
+  records its texts per route, so a `missing` row can be read without it, but the dump behind a route
+  is not in the artifact.
+
+**F-034 survived his `32d6b8a8`**, which is worth stating precisely because its subject is the same. He
+made `restore()` fail when the chain never left home - which catches the exact run that produced the
+finding (`settings/storage` recorded `ok` carrying home's twelve texts). It does not give a route an
+expectation: the table is still three columns and `ok` still means "the screen changed". A chain that
+lands on a different wrong screen is still `ok`.
+
+**F-037 is new**, and it is the same family: an `@scroll` route recorded `ok` without checking that the
+swipes moved anything, which is how a swipe that never happened supported a conclusion about the app.
+
+## The fifth rebase: main moved to `d0fd6190`, and his new gate is one row short
+
+Nine commits, `32d6b8a8`..`d0fd6190`. Nothing in them gives a route an expectation, so **F-034 is still
+open**; two things in them are new and filed above.
+
+**What moved.** `routes.tsv` is untouched. `ui-walk.sh` changed twice: `relaunch_home` now waits for the
+home screen's own `Downloads` tile before calling the screen ready, and `restore()` replaced the
+signature comparison with a demand for `Navigate up`. `file-ops.sh` gained three fixes to the same
+symptom - the copy clears the destination once its verdict is recorded, the move answers the Replace
+dialog, and `open_storage` backs out and relaunches once before calling a wall - so one failed step costs
+one row instead of the four after it. The smoke workflow uploads `walk/after-walk-*` and
+`walk/after-ops-*`, which `tools/ci/aosp-smoke.sh` writes through `dump_crash after-walk` and
+`dump_crash after-ops`.
+
+**The new gate, and the row it needs.** `be3a09f9` gave `check_api_level.py` a second baseline for
+classes named in a resolving instruction that neither the tree defines nor the API table knows, after
+run 52966949642 died on `android/view/ScrollFeedbackProvider` with every other gate green. The gate is
+built the way this project's gates should be: a missing baseline is exit 2, not a pass; a baseline whose
+rows exceed its own `# ratchet:` line fails; a class in a new file fails. The unit it counts is the one
+thing wrong with it (F-038): `class` and `file`, so the second unguarded instruction in a file that
+already names the class passes. `p1/t.smali` and `i9/i.smali` are precisely those files.
+
+**The scroll patch holds on the reachable path.** Traced on the patched tree: `i9/i`'s
+`(Landroid/view/ViewGroup;)` constructor is invoked from one place, `p1/t.<init>`, and that call now sits
+behind a `Class.forName` probe inside `catch (Throwable)`; `p1/t.<init>` is itself built only by
+`NestedScrollView.getScrollFeedbackProvider`, and the two callbacks that still name the class
+(`check-cast` then `invoke-interface`) both return early when the provider is null. So the four
+instructions the baseline records in `p1/t.smali` are reachable only when the class resolved. The
+baseline entries stay - a probe in a caller is not something the gate can read.
+
+**Re-measured at `d0fd6190`, over a tree built by `patches/apply.sh` from `tree/`:**
+
+- 73 patches apply at zero offset in ORDER; `p1/t.smali` is the sixth file with two owners.
+- 54 class operands and 13 member sites, at ceilings 54 and 13 - unchanged by the new patch, which
+  reaches `ScrollFeedbackProvider` through `Class.forName` and a string.
+- 48 of 48 compat lookups documented; 2,042 = 2,042 resource files in 28 directories; 11 of 11 manifest
+  fixtures; both harness tests pass; `compileall` and `bash -n` clean.
+- `check_agents.py`: 0 commits behind.
+- `patch_ownership.py --check` failed on the tip until `31bd7f93` (F-039).
+- The assembler gate: `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` builds the patched
+  tree into a 58,933,801-byte APK in 22.4s. That is smali to dex; resources, signing, dex verification
+  and runtime are not verified.
+- `check_resource_ids.py` could not run here: it needs `aapt2`, and the one on this box refuses with
+  permission denied. It exits 1 with the path rather than a traceback, which is the behaviour F-007 was
+  about, but the id count was not re-measured at this tip.
+
+## The area that was not swept, and now is
+
+The permission surface was the one area this series had not touched: the only manifest work here was the
+eleven fixtures and F-019, which is one attribute's type. The audit in `docs/port-milestone1.md` was
+measured at `8bfd9bdd`, hundreds of commits before this tip. It has since been swept in three passes - the
+first at `d0fd6190` (below), the exported surface, and the 126 permissions the code never spells - and
+`PACKAGE_USAGE_STATS` came out of it as a defect that is now fixed.
+
+## The permission surface, first pass at `d0fd6190`
+
+Measured on `tree/AndroidManifest.xml` and on the manifest `tools/patch_manifest.py` produces from the
+base APK with the build's own flags. This is a first pass: it answers the four questions the earlier
+audit asked at `8bfd9bdd`, and it says where it stops.
+
+**The surface.** 142 `uses-permission` entries, no `uses-permission-sdk-23`, 6 declared `<permission>`
+elements, and 102 components - 49 activities, 27 receivers, 12 services, 14 providers.
+
+**The rename does not leave a permission behind.** The manifest the build writes contains zero
+occurrences of `com.sec.android.app.myfiles`, and `verify_manifest.py` on it says `OK: no permission or
+provider attribute references the old package`. In code, exactly two permission strings name the old
+package - `MOVE_TO_KNOX_BY_DND` in `ui/draganddrop/FileListDragAndDrop.smali` and in `ll/h.smali` - and
+both are in `patch_package_refs.py`'s MUST list and rewritten at the call that consumes them.
+`--check` also sweeps every `const-string` for an authority-shaped old-package literal, permission names
+included, outside the files KEEP excuses. So the FileProvider-authority pattern F-023 proved is live is
+covered here, by measurement rather than by assumption. The androidx-generated
+`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` is declared, renamed with everything else, and named nowhere
+in code, which is consistent: androidx builds it from `getPackageName()` at runtime.
+
+**Requested at runtime.** One call site in the whole tree: `b1/b.smali:463` calls
+`Activity.requestPermissions`. It is fed `POST_NOTIFICATIONS` (`ui/MainActivity.smali:2675`,
+`ui/PermissionActivity.smali:183`) and `READ_CONTACTS` (`ui/MainActivity.smali:2711`), both declared. The
+MSAL web-view fragment also asks for `CAMERA`, which the manifest does not declare, so the system denies
+that request before any dialog appears: dead code in a library, not a hole.
+
+**Checked in code.** `WAKE_LOCK` (`sg/r0.smali:139`, `checkSelfPermission`), and `INTERNET`,
+`ACCESS_NETWORK_STATE`, `REORDER_TASKS` in MSAL - all declared. `PACKAGE_USAGE_STATS`
+(`ui/pages/labs/DeveloperOptions.smali:297`, `checkCallingOrSelfPermission`) is **not declared**, and the
+branch it guards opens `android.settings.USAGE_ACCESS_SETTINGS` for it: with no declaration the app does
+not appear in that screen, so the toggle cannot be granted and the granted path is unreachable.
+FIXED `8ce1f3a9`: the build now declares it. 142 -> 143 `uses-permission` entries, declared exactly
+once, size field matching the file (109,736 bytes), and apktool decoding a copy of the base APK with that
+manifest writes the element at line 745.
+
+**Declared and never named in code.** 133 of the 142. That is not 133 dead permissions: one enforced by
+the framework from the manifest - a provider's `readPermission`, a service's `BIND_*`,
+`MANAGE_EXTERNAL_STORAGE` through `Environment.isExternalStorageManager()` - is used without being named.
+The per-permission dead verdict is the next pass, not this one.
+
+**Exported with no `android:permission`, on the built manifest.** The build unexports
+`MaintenanceModeReceiver` and `CustomizationServiceReceiver`, so neither is on this list. What remains:
+seven activities that are the app's entry points (`MainActivity`, `MultiInstanceLaunchActivity`,
+`SettingsActivity`, `PermissionNoticeActivity`, `PickerActivity`, `ManageStorageActivity`,
+`DetailsActivity`), `AccountRemovedReceiver` on `android.accounts.action.ACCOUNT_REMOVED`, the three
+`androidx.test.core.app.InstrumentationActivityInvoker` activities, MSAL's `BrowserTabActivity` and
+`CurrentTaskBrowserActivity`, and `com.samsung.android.sdk.bixby2.provider.CapsuleProvider`. Whether any of
+these is reachable-and-harmful is not settled here: the next step is to read what each does with the
+intent it is handed, and whether the broadcast actions it listens for are protected.
+
+## The three decisions, implemented
+
+**F-034, the `expect` column** (`21e56b0d`, then `73676bef`). He shipped the column while this was being
+built, in the same shape and with the same status names, so our version was dropped rather than merged -
+two fixes for one defect is the defect this register exists to prevent. One thing in his version did not
+match the decision: an empty cell recorded `ok` and collected the screen's texts for a later review pass.
+The decision is that an empty cell is `unchecked`, because a route nobody wrote a promise for reading as
+`ok` is the defect from the other end. `73676bef` adds the third outcome to `judge_expect` and moves the
+three places that can record `ok` onto it, plus `@scroll` and `@first`, which judged nothing before. Three
+routes are filled, each with its source in the table's header; the other eighteen are `unchecked`, and
+`routes.expected.tsv` - which `check_walk.py` compares against after every run - now says so. The cost is
+visible and honest: the report goes from 21 `ok`-ish rows to 3 `ok`, 5 `missing`, 13 `unchecked`.
+
+**F-036, the name-agnostic member count** (`599691df`). Behind `--xml`, a member called on a table class
+that the table does not define for it, and does not declare anywhere, is counted. The unit is the member,
+not the file: one wrapper fixes every call site of it. `semSomething`-style members are counted by both
+rules, which is correct - this rule asks the table, and the table is the only witness that matters here.
+What ships is the rule and a proof on a fixture table; the ceiling is not set, because a baseline written
+here would be a guess. Generate it where the table lives:
+
+    tools/check_vendor_classes.py --tree build/tree \
+      --xml <sdk>/platforms/android-34/data/api-versions.xml \
+      --emit-member-agnostic-baseline tools/api-member-baseline.tsv
+
+and add `--member-agnostic-baseline "$ROOT/tools/api-member-baseline.tsv"` to the call in `tools/build.sh`
+in the commit that has the number.
+
+**PACKAGE_USAGE_STATS** (`8ce1f3a9`). Declared rather than deleted: additive, reversible, and the code
+already intends it. `tools/patch_manifest.py --add-permission` copies an existing `<uses-permission>` chunk
+and points its attribute at a new pool string, so the binary XML stays what the platform's packer wrote.
+Proved by `tools/tests/test_patch_manifest_permission.py` on the real base APK: declared once, 142 -> 143
+entries, size field matches the length, and running the function again on its own output changes nothing.
+
+## The sixth rebase: he shipped F-034 while it was being built
+
+main moved to `354f71b4` with eleven commits, and `21e56b0d` is the F-034 fix - the same fourth column,
+the same `wrong-screen`, written independently while this series was implementing the decision. Two fixes
+for one defect is the defect this register exists to prevent, so ours was dropped in the rebase, not
+merged. What survived from it is the one thing his version did not do (an empty cell recording `ok`) and
+the table's three sourced texts, both re-applied on his code in `73676bef`.
+
+Also in that delta, and worth knowing before reading the rest of this file:
+
+- `8f7b3da6` and `ea287b26` rewrite `file-ops.sh` again: every operation now judges the screen it is on,
+  and the image verdict can fail. F-033 and F-035 stay covered.
+- `b2db70b4` adds `tools/ci/check_walk.py` and `tools/ci/routes.expected.tsv`, and `aosp-smoke.sh` runs
+  them after the walk: a route whose status changes in either direction fails the run. That is the second
+  half of F-034 and it is why `routes.expected.tsv` had to move with `73676bef`.
+- `5f2af86c` takes two sites out of the floor baseline; `354f71b4` says the baseline has no app code left
+  in it.
+- `8560b11c` makes the voice button say it cannot work instead of opening the search page; `ca9262aa`
+  turns the resource-table rebuild into a switch; `c9c2c485` publishes the run's evidence; `e69a315f`
+  writes milestone 2 down.
+
+**Re-measured at `354f71b4`, over a tree built by `patches/apply.sh` from `tree/`:** the numbers in the
+section above still hold - 73 patches at zero offset, 54 class operands and 13 Samsung member sites at
+their ceilings, 48 of 48 compat lookups, 2,042 = 2,042 resource files, 11 of 11 manifest fixtures, the
+marker 0 commits behind, and the assembler gate. The permission surface numbers are the ones measured
+above, and `PACKAGE_USAGE_STATS` is now declared by the build.
+
+## The exported surface, judged at `354f71b4`
+
+Eleven components are exported with no `android:permission`, no `readPermission` and no
+`writePermission` on the manifest the build produces. (The tree manifest has sixteen; the build unexports
+two receivers and removes the three `androidx.test` invoker activities.) Each is judged below on what it
+does with the intent it is handed, and each verdict is a yes or a no.
+
+The broadcast question first, because two of these hang on it: `android.accounts.action.ACCOUNT_REMOVED`
+and `android.intent.action.PROVIDER_CHANGED` are **not** protected broadcasts. The platform's
+`core/res/AndroidManifest.xml` carries 393 `protected-broadcast` entries and neither action is among them,
+at `refs/heads/main` and at `refs/tags/android-13.0.0_r1`
+(`https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/res/AndroidManifest.xml?format=TEXT`).
+So any app may send both.
+
+| component | what it does with the intent | verdict |
+| --- | --- | --- |
+| `ui.MainActivity` | reads `getData()`, logs it, finishes when the URI is not one it handles; reads `samsung.myfiles.intent.extra.START_PATH` to pick the starting folder; the actions it advertises are MAIN/VIEW/SEARCH/VIEW_DOWNLOADS and six of its own navigation actions | NOT A FINDING. It is the browser: opening a URI or a folder is its advertised job, the path is read with this app's own permissions, and no operation (copy, move, delete) is reachable from an intent action |
+| `ui.MultiInstanceLaunchActivity` | copies `START_PATH` and `SELECTOR_CATEGORY_TYPE` into a new intent and starts the browser at that path | NOT A FINDING. Same navigation, no operation, no file written |
+| `ui.SettingsActivity` | `BaseSettingActivity` calls `isIntentValid()`, which accepts only `SEC_APPLICATION_SETTINGS`, `SIGN_OUT_ONEDRIVE` or an intent with no action, and finishes the activity otherwise; `SIGN_OUT_ONEDRIVE` opens the settings page, it does not sign anything out by itself | NOT A FINDING. The worst an outside app gets is the settings screen it is already invited to open |
+| `ui.settings.PermissionNoticeActivity` | reads nothing from the intent | NOT A FINDING. It shows the notice and finishes; no state, no extras |
+| `ui.PickerActivity` | reads nothing from the caller's intent; the only extra it reads comes back from an activity result (`query`) | NOT A FINDING. It is the document picker, exported by contract (GET_CONTENT, OPENABLE, CREATE_DOCUMENT) |
+| `ui.ManageStorageActivity` | reads nothing from the intent; it opens the storage screen and starts the analysis | NOT A FINDING. No intent data is used, and the screen it opens is the one `rl/d` already routes to the app's own unsupported path |
+| `ui.DetailsActivity` | reads `START_PATH`, `focus_fileName` and `shortcut_fileId` and shows the details of that path | NOT A FINDING. Display only, and the path is resolved with this app's permissions |
+| `presenter.receiver.AccountRemovedReceiver` | on `ACCOUNT_REMOVED` (not protected), reads `accountType` and `authAccount` from the extras, logs them and posts a background task with both values | **FINDING.** Any app can hand it an account type and name, and the handler acts on them without checking who sent the broadcast. What the task does with the pair is not resolvable from the tree in a bounded read (the lambda is in an R8-merged class), which is itself the reason to stop it at the door: the defence is in the handler - ignore a sender that is not the system - not an attribute, because the real event comes from `AccountManagerService` and unexporting risks losing it |
+| `microsoft.identity.client.BrowserTabActivity` | takes `getDataString()`, builds the custom-tab response intent and hands it to the authorization in progress; with none in progress it logs "Unable to complete authorization as there is no interactive call in progress" and finishes | NOT A FINDING at this surface. The URI only reaches an authorization this app started; whether MSAL validates the signature hash inside the redirect is a library question and is not something this port changed |
+| `microsoft.identity.client.CurrentTaskBrowserTabActivity` | the same path, the same "no interactive call in progress" guard | NOT A FINDING, same reason |
+| `samsung.android.sdk.bixby2.provider.CapsuleProvider` | `query`, `insert`, `update`, `delete` return null or 0; `call()` computes `isCallerAllowed()` first and then dispatches to a handler registry that is empty unless the app registers one | NOT A FINDING. Nothing is served, and the SDK's own caller check sits in front of the only method that could do anything |
+
+So: one finding, ten reasoned noes. The finding is a handler that trusts a broadcast any app can send; it
+is filed as F-040 and it is the owner's to fix, because the fix changes what the app does when an account
+is really removed.
+
+## The 126 permissions the code never spells, decided from the tree
+
+Of the 142 `uses-permission` entries, 16 are named in code (already covered above) and 126 are not. Each
+of the 126 is decided below from what the tree does with it, and the three lists are exclusive. The rule
+that decides the last one is the one that matters: a permission whose consumer the tree names but whose
+behaviour depends on a component this APK does not carry is **cannot tell**, not dead - a dead verdict
+that is really a cannot-tell deletes something that works.
+
+**Consumed (17).** Something in this tree uses the declaration: the framework through a manifest
+component, the app through an API call, or a library that builds the name at runtime.
+
+| permission | what consumes it |
+| --- | --- |
+| `android.permission.INTERACT_ACROSS_USERS` | `readPermission` on `MaintenanceModeMediaUsageProvider` |
+| `android.permission.MANAGE_EXTERNAL_STORAGE` | `Environment.isExternalStorageManager()` - `MainActivity:2670`, `:3459`, `PermissionActivity:210` |
+| `android.permission.QUERY_ALL_PACKAGES` | `PackageManager.getInstalledPackages` / `getPackageInfo` in the SCS feature check - `Feature:1487`, `FeatureHelper:187` |
+| `android.permission.VIBRATE` | `Vibrator` - `af/i:65`, `:67`, `:108` |
+| `android.permission.NFC` | `NfcAdapter` - `YubiKeyPromptActivity:366`, `xn/b:6` |
+| `android.permission.SYSTEM_ALERT_WINDOW` | `Settings.canDrawOverlays` - `mm/a:468` |
+| `android.permission.CONTROL_KEYGUARD` | `KeyguardManager` - `HiddenApiCompat:1535` |
+| `android.permission.RECEIVE_BOOT_COMPLETED` | a `BOOT_COMPLETED` receiver - `MyFilesReceiver:310`, `StorageMonitorReceiver:131` |
+| `android.permission.FOREGROUND_SERVICE` | `Service.startForeground` - `OperationService:1149`, `HttpServerService:379` |
+| `android.permission.REQUEST_INSTALL_PACKAGES` | `PackageInstaller` - `i3/o:571`, `j9/i:99` |
+| `android.permission.WRITE_MEDIA_STORAGE` | `MediaStore` writes - `di/w0:81`, `qh/b:61` |
+| `android.permission.GET_ACCOUNTS_PRIVILEGED` | `AccountManager` - `ak/l:682` |
+| `android.permission.MANAGE_USERS` | `UserManager` - `ak/j:3301` |
+| `com.android.launcher.permission.INSTALL_SHORTCUT` | the `INSTALL_SHORTCUT` broadcast - `ui/settings/fragment/k:1400` |
+| `com.wssnps.permission.COM_WSSNPS` | `android:permission` on `SmartSwitchReceiver` and `SmartSwitchBnrReceiver` |
+| `com.sec.android.app.myfiles.permission.READ` | `readPermission` on four of this app's providers |
+| `com.sec.android.app.myfiles.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | androidx builds the name from `getPackageName()`; the string appears zero times in the smali, which is consistent rather than dead |
+
+**Dead (15).** Nothing in this tree performs the operation the permission gates, so the declaration buys
+nothing: `INTERACT_ACROSS_USERS_FULL`, `DELETE_PACKAGES`, `DELETE_CACHE_FILES`,
+`INTERNAL_DELETE_CACHE_FILES`, `UPDATE_DEVICE_STATS`, `MOUNT_UNMOUNT_FILESYSTEMS`,
+`MOUNT_FORMAT_FILESYSTEMS`, `ACCESS_ALL_DOWNLOADS`, `ACCESS_WIFI_STATE`,
+`com.android.launcher.permission.UNINSTALL_SHORTCUT`, this app's own `MANAGE_TRASH` and `MANAGE_APP_DATA`
+(declared, held by this app, and checked by nothing - the providers that would enforce them use READ and
+WRITE), and the three Samsung permissions nothing in the tree references at all.
+
+The last group is the honest part of this list: `com.samsung.contacts.permission.TRASH_BIN`,
+`com.samsung.knox.securefolder.REMOTE_CONTENT_PROVIDER` and
+`com.samsung.android.spay.permission.READ_SPAY_SHARE` are declared and appear nowhere in 17,239 smali
+files. The other ten Samsung permissions my first pass put here - the TTS, translation and interpreter
+ones - do appear, so they belong in the next list, not this one.
+
+**Cannot tell (94).** The tree names the component the permission protects, and whether that component
+exists and what it checks is a device fact this box cannot settle. That is 83 Samsung and partner
+permissions - the SCS, intellivoiceservice, aicore, visual.cloudcore, rubin, sharelive, analyzestorage
+families, and the `content://` providers whose URIs the code builds (`com.samsung.android.scs.ai.search`,
+`com.samsung.android.ssco.models`, `com.sec.android.gallery3d.provider2`, and others) - plus the ten
+TTS/translation/interpreter ones, plus `FOREGROUND_SERVICE_DATA_SYNC` and
+`FOREGROUND_SERVICE_MEDIA_PLAYBACK`: the two services do call `startForeground(id, notification, type)`,
+but the type arrives as a computed value rather than a named constant, so which of the two typed
+permissions each call consumes cannot be read off the tree.
+
+What that means in practice: on a plain AOSP install the cannot-tell block is inert - the components it
+names are not installed, so the permission is never checked - and on a Samsung device it is the app's
+original contract, which this port does not change. Nothing here is a finding; the value of the pass is
+that the block is now measured rather than assumed.
+
+## The seventh rebase: `d78e7a88`, and the work that came after it
+
+His `a078ac7f` filled thirteen route promises from the candidates file and made `@first` tap a row inside
+the list; `7bac9657` re-applied the floating-feature compat through reflection, which took `VENDOR_MAX`
+from 55 to 45, and `d78e7a88` moved the marker. Three things this series then had to do or undo:
+
+- **The ratchet is 44, not 45.** Our `tl/d0` is one of his 45 operands. Taking his number would leave a
+  ceiling above the count; taking ours from before would have raised his ceiling by nine.
+- **His floating-feature compat broke two gates that run on every push**, and both are fixed here: two
+  reflective lookups it added were not in the inventory (52/52 documented now), and the new patch was a
+  74th in `ORDER` with no row in the map.
+- **The walk's promise rule was re-applied on his code** (`132e8fe2`): a route with no promise records
+  `unchecked`, and `home` got a promise from `relaunch_home`'s own wait.
+
+At `d78e7a88` plus this series: 75 patches at zero offset, 44 class operands / 13 classes, 13 member sites,
+52/52 lookups, 2,042 = 2,042 resource files, 11/11 fixtures, the four tests this series added, and the
+assembler gate at 58,934,126 bytes.
+
+## The port to `54a7a3bd`, and what the new layout does to this series
+
+`main` restructured the tools into `tools/guards/`, `tools/identity/` and `tools/pipeline/`, with shims at the old paths,
+and renumbered the patches (`ORDER` is 84 entries here, not 75). This series is therefore ported, not rebased: a rebase
+applies to the shims, reads green, and proves nothing. Measured on `54a7a3bd`:
+
+- Real files at the old paths, edited there: `tools/check_api_level.py` (429 lines, and it is the one `build.sh` runs),
+  `tools/ci/ui-walk.sh`, `tools/ci/routes.tsv`, `tools/ci/routes.expected.tsv`, `tools/ratchets.env`, `patches/ORDER`,
+  `.github/workflows/aosp-smoke.yml`, `AGENTS.md`.
+- Shims, so the change goes to the target: `tools/build.sh` -> `tools/pipeline/build.sh`, `tools/verify.sh` -> `pipeline/`,
+  `tools/check_vendor_classes.py` and `tools/check_resource_ids.py` -> `guards/`, `tools/patch_manifest.py` and
+  `tools/verify_manifest.py` -> `identity/`.
+- Gone, replaced by his own equivalents: `docs/patch-ownership.md`, `tools/patch_ownership.py`, `tools/check_hidden_api.py`,
+  `tools/check_resource_files.py`, `tools/patch_xml_authorities.py`, `tools/arsc.py`, `.github/workflows/checks.yml`
+  (now `python-tests.yml`, `compress-failure.yml`, `update-channel.yml`).
+
+Ported and re-proved on this base, with the tree the repo actually builds at `54a7a3bd` (apktool 2.11.1 decode of
+`myfiles-15.6.03.3.apk`, the 84 patches in `ORDER`, then `patch_api34_calls.py`):
+
+- **F-038**, commit `686c417f`. The unknown-class gate counted `(class, file)` pairs, so a second unguarded resolution in a
+  file the baseline already recorded passed. It now counts instructions per pair and the baseline carries the count in a
+  third column. Measured: 52 unknown classes, 88 pairs recorded before, 79 pairs / 449 instructions after (the 9 dropped
+  pairs are ones the tree no longer produces). Break-proof: a second `const-class` of `android/content/pm/SemUserInfo` in
+  `smali_classes3/tl/x1.smali` - old gate `EXIT 0`, "OK: no unknown class outside the recorded baseline (88 site(s))";
+  this gate `EXIT 1`, "3 instruction(s) now, 2 recorded"; tree restored `EXIT 0`.
+- **F-040**, commit `e8f0a52f`, unchanged in substance: the sender check applies at zero offset on this base, the smali
+  assembles (58,935,154 bytes), and the unknown-class gate is unchanged by it (79 pairs, 449 instructions).
+
+Still to port, in this order, none of them done here: the member rule (`tools/guards/check_vendor_classes.py:53` is still
+`SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")`, name-dependent, so a non-`sem` member on an AOSP type is invisible),
+`--add-permission` in `tools/identity/patch_manifest.py` (0 occurrences), `judge_expect`'s third outcome in
+`tools/ci/ui-walk.sh` (`judge_expect` present, `unchecked` absent), the walk dumps in `aosp-smoke.yml` (absent), and every
+number in the earlier sections of this file, which were measured on `d78e7a88` and are not this base's numbers.
