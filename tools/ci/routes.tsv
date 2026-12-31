@@ -75,7 +75,7 @@ settings	home/overflow	Settings	My Files settings
 # on AOSP is two headers over switches, and those five screens do not exist to walk. When they are built,
 # they become routes.
 settings/storage	settings	Storage	Large files
-settings/notifications	settings	Notifications
+settings/notifications	settings	Notifications	All My Files notifications
 settings/general	settings	General
 settings/help	settings	Help
 settings/about	settings	About My Files	App info
