@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3b21ce17b9bcabd07b7235aca776fa6a059fa00f -->
+<!-- state_commit: abeb50b17f3e771a197234395a02d5b5e3743622 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -284,6 +284,15 @@ the one the owner used for `SectionIndexerHandler`: **the earlier entry in ORDER
 The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decode before believing the
 tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
 without anyone editing ORDER.
+
+### A hunk count that says 60 for a 61-line hunk
+
+`smali_classes3_SettingHome_storage_row.patch` carried `@@ -4490,6 +4490,60 @@` over a body of 61 new lines, so
+`patch -p1 -F0` stopped at line 73 with `**** malformed patch` and the build died at step 4 - the same
+failure shape as the loudness patch an hour earlier, a different cause. `test_manage_storage_navigation`
+caught it on the tip (`61 != 60`), which is the test doing its job; nothing had regenerated the patch after
+the edit that added a line to that hunk. Regenerated with `tools/mkpatch.sh` from a clean decode in
+`abeb50b1`; 88 patches apply at zero offset again.
 
 ### A patch that `git apply` takes and `patch` does not
 
