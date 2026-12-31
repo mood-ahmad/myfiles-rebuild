@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 8e9ff4a0a0f22d5ab941d6049b4599ff5787152c -->
+<!-- state_commit: a372654e7a3419e467236be001e02100e797662a -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -84,6 +84,9 @@ are authoritative.
 
 **Update-channel CI follow-up:** the first run of the new production check exposed two harness defects, not an app defect: the Releases API check hit GitHub's unauthenticated rate limit, and the CI-only stub patch still expected the retired `update-channel` URL after the production URL moved to `main`. The workflow now authenticates its read-only API request with `github.token`, and the fixture patch targets the current main URL. The rerun is required before marking the workflow green.
 
+
+
+**State marker repaired after CI caught it:** the Settings patch was committed after the update-channel edits, and the previous marker still pointed to the older tree. This commit resets it to the immediate parent so the build's freshness gate can validate the current documented state.
 
 **Settings crash found and fixed in source patch:** the API-34 device walk (run `53023539252`, artifact `aosp-smoke-api34`) opened the app but crashed when Settings was tapped. The crash was `NoSuchMethodError` for `PreferenceGroup.addPreference(Preference): boolean`. The shipped AndroidX class in `tree/smali_classes2/androidx/preference/PreferenceGroup.smali` exposes the obfuscated method `f(Preference): void`, and the added Storage-row patch called the nonexistent source-level name. The patch now calls the actual method and a regression test checks both the target declaration and call. Re-run the API-33/34 device walk before treating Settings as fixed.
 
