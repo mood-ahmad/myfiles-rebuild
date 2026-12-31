@@ -150,7 +150,7 @@ def _api35_guard_precedes_refs(body, sdk_register, api_register, target, refs):
     level_pos = body.find(level, sdk_pos + len(sdk)) if sdk_pos >= 0 else -1
     branch_pos = body.find(branch, level_pos + len(level)) if level_pos >= 0 else -1
     target_match = re.search(
-        r"(?m)^\\s*:" + re.escape(target) + r"\\s*$",
+        r"(?m)^\s*:" + re.escape(target) + r"\s*$",
         body[branch_pos + len(branch):],
     ) if branch_pos >= 0 else None
     if min(sdk_pos, level_pos, branch_pos) < 0 or target_match is None:
@@ -192,7 +192,7 @@ def loudness_api35_guard_is_safe(tree):
     owner_safe = _api35_guard_precedes_refs(
         owner_method, "v0", "v1", "cond_api35_unsupported", owner_refs
     ) and bool(re.search(
-        r"(?m)^\\s*:cond_api35_unsupported\\s*\\n\\s*return-void",
+        r"(?m)^\s*:cond_api35_unsupported\s*\n\s*return-void",
         owner_method,
     ))
     codec_safe = _api35_guard_precedes_refs(
