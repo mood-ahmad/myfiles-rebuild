@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5a107b83e7caaeaeabecfe1603d7a7cab1824afb -->
+<!-- state_commit: b849b5709892ab25d974f05467aa4836a53f4206 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -329,6 +329,21 @@ by'` on Images. Two holes, both now closed:
 - the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
   ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
   fallback now asks `is_navigation` too.
+
+### Both flags are the default now (`b849b570`)
+
+The owner decided, and the flip is one commit: `RESOURCE_REBUILD` and `RES_FROM_TREE` default to **1** in
+`build.sh` and in the workflow inputs. The evidence is the flagged head at both levels - runs `53043938258`
+(33) and `53043940871` (34): 17 ok, 1 unverified, 3 missing, all seven file operations worked - and the pair
+at `178b2669` (53045186031 / 53045188361) is green on the default-off path, so the only thing that changed
+since is which path the build takes.
+
+They are one decision, not two: the rebuilt table names decoded `res/` paths, so the archive has to carry the
+compiled `res/` built from the same tree, and either one alone is the mismatch that killed the app at launch.
+Reverting is one commit and the flag work stays either way.
+
+This is the only change in the build that can make the app unusable in a way no code fix can rescue, so a
+green pair at the new default is the proof that matters - not a green pair at the old one.
 
 ### The resource half of the next settings page, behind a flag that defaults off
 
