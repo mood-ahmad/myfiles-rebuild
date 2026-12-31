@@ -4,7 +4,11 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7d670a95d302e5d0f3e9196f0a93bcd271eb51cf -->
+<<<<<<< HEAD
+<!-- state_commit: cceaf1061a44bed6372967588fe8d3ce840a29ee -->
+=======
+<!-- state_commit: cceaf1061a44bed6372967588fe8d3ce840a29ee -->
+>>>>>>> origin/port/aosp
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -262,6 +266,12 @@ has the old build. The keystore lives twice: on the build machine at
 `/workspace/myfiles-keystore/filemanager-release.keystore` with its password in a mode-600 file beside
 it, and as the four Actions secrets (`KEYSTORE_B64`, `KEYSTORE_STORE_PASSWORD`, `KEYSTORE_KEY_ALIAS`,
 `KEYSTORE_KEY_PASSWORD`).
+- **The order is `patches/ORDER`, not the file names.** `apply.sh` reads that file and refuses in both
+  directions: a name in ORDER with no file behind it (a rename), and a `.patch` in the directory that
+  ORDER does not name (a new patch that would never be applied). Adding a patch means adding its name
+  to ORDER where it belongs in the sequence.
+- **New classes** are created by a patch with a `--- /dev/null` section. `mkpatch.sh` cannot produce
+  that, so build the section by hand and keep the file's full content in it.
 
 ## The commit routine (this file is alive)
 
@@ -300,6 +310,7 @@ Patches are unified diffs against `tree/`, applied with `patch -p1 -F0`.
 
 ## Two traps that cost the most time here
 
+<<<<<<< HEAD
 **A Samsung class named in any instruction that resolves it.** `instance-of`, `check-cast`,
 `const-class`, `new-instance` and a `catch` clause all resolve their class operand, so on AOSP the
 instruction throws before any branch is taken and any defensive code below it is dead. What works: never
@@ -312,6 +323,64 @@ this API level: androidx's back-callback lambda implements `android/window/OnBac
 and loading it on 30 killed the launch. The vendor counter cannot see it. `tools/check_api_level.py`'s
 declaration count is where these show up, and the fix is never a guard - a declaration above the floor
 fails at class load. Either the class stops naming the type or the floor moves above it.
+=======
+| tool | guards | why it exists |
+| --- | --- | --- |
+| `patches/apply.sh` | every patch applies at zero offset, no fuzz, no bare `+++` header, no offset in the output; the patch list and its order come from `patches/ORDER`, checked in both directions | a patch that landed 142 lines off used to print "ok"; the build was green and wrong. The order used to be name order, so renaming a patch moved it in the sequence silently |
+| `tools/check-release.py` | v3 block present, signing certificate matches the project fingerprint, `build-info.json` provenance matches the commit, tree was clean at build time; **run by `build.sh` itself** | an APK that is not the commit it names, or cannot install over the last one, must never ship. It existed for releases and nothing called it, so a wrong keystore secret could sign an APK the judge would install on a fresh emulator and call healthy |
+| `tools/check_resource_ids.py` | every resource id the code uses resolves in the table it ships with; no locale key without a default in `values/` | aapt2 silently drops a defaultless locale key; the ids that move on a rebuild are drawables |
+| `tools/check_api_level.py` | counts, per candidate floor, the call sites that need a newer API, with file:line | turns "which minSdk" into a number instead of an opinion |
+| `tools/check_class_refs.py` | every class a patch introduces or references exists in the tree | `tree/` is re-decoded every build, so a class a patch adds exists only in that build |
+| `tools/check-env.sh` | JDK, build-tools (with `-P`), keystore, certificate fingerprint | a missing tool used to fail mid-build with a cryptic error |
+| `tools/check_vendor_classes.py` | every instruction that resolves a Samsung class the tree does not contain, counted by kind and ratcheted at 60 (`tools/ratchets.env`) | a missing class throws at the instruction that names it, so a guard written after it never runs - that is what killed the first launch, and the count is the size of the defect |
+| `tools/check_agents.py` | this file's `state_commit` is not stale | a file that describes the project must not quietly describe a past version of it |
+| `tools/check_manifest_refs.py` | every resource the manifest references exists in the table the APK ships, resolved from the built APK | the manifest is patched from the base APK and the table can be a patched copy or a rebuild; a reference the shipped table does not define is dropped at install time and says nothing. This is the RESOURCE_REBUILD=1 measurement (68 references, all resolving) run on every build instead of once |
+| `tools/check_content_authorities.py` | every `content://` literal in the tree names an authority the **built** manifest declares, or another app's; fails on a case-only near miss and on an authority the rename map names but the manifest does not declare | a content Uri with the wrong case does not throw - `query()` falls through to `NO_MATCH` and the feature is silently dead. The authorities are read from the APK because that is what the system registers, and one patch had already baked the renamed literal in by hand, so nothing was left for the pipeline to rewrite and nothing objected |
+| `tools/verify.sh` | the same tree guards as the build (class references, the vendor ratchets, this file's marker, and the API-level and resource-id reports when their inputs are given), against a tree that is already decoded | every guard lived inside `build.sh`, so answering "is this tree clean" cost a full decode and repack, and a guard could not be shown to fire without one |
+| `tools/ratchets.env` | the two numbers `check_vendor_classes.py` is held to, in one place | `build.sh` and `tools/verify.sh` hold a tree to the same ratchets, and a second copy of a number is how a number stops being true |
+
+- A catch that names the wrong Error: `SearchUtils` wraps `InputMethodManager.semForceHideSoftInput` in a try
+  whose handler is `catch Ljava/lang/NoClassDefFoundError;`. The member is missing, not the class, so the throw is
+  `NoSuchMethodError` and the handler never runs; `AskInputDialog` called the same member with no try at all. The
+  walk's search route passed because the walk taps and never types, so nothing hides the keyboard - a crash the
+  judge cannot see. Both sites go through `HiddenApiCompat.semForceHideSoftInput` now.
+
+- Two Samsung questions the S Pen SDK asks while it configures itself, both unguarded: `af/e` read
+  `PackageManager.semGetSystemFeatureLevel("com.sec.feature.spen_usp")` and `af/f` read one of Samsung's
+  System settings with `Settings$System.semGetIntForUser`. Either one throws NoSuchMethodError where it
+  stands the first time the SDK initialises on a device without the member. They are wrapped now: feature
+  level 0 is the honest AOSP answer to "does this device have the feature", and the setting falls back to
+  the public AOSP `Settings$System.getIntForUser` with the same arguments and the same default.
+
+- A file that disagreed with itself about how to call `Class.getMethod`: 18 wrappers in `HiddenApiCompat`
+  build a real empty `Class[]` with `new-array`, and 6 built a null one with
+  `const/4 v, 0x0` + `check-cast v, [Ljava/lang/Class;`. Whether `getMethod(name, (Class[]) null)` throws on
+  ART is unsettled, and it does not matter: if it throws, those six take their catch and return the default on
+  every device, Samsung ones included, so the feature is silently lost and no judge can see it - the default is
+  what AOSP shows anyway. All six now build the array, proved by reading the dex: `new-array v, v,
+  [Ljava/lang/Class;` immediately before each `Class.getMethod` in `semSetBlurInfo`, `semGetLidState`,
+  `semRequestAccessibilityFocus`, `semClearAccessibilityFocus`, `semIsScreenReaderEnabled` and
+  `semForceHideSoftInput`.
+
+- The drag path updated its ClipData through a member AOSP does not have: `DragHelper.updateDragAndDrop`
+  called `View.semUpdateClipData` with no try, so dragging a file on a plain AOSP device threw where it
+  stood. It goes through `HiddenApiCompat.semUpdateClipData` now, default false - the caller discards the
+  result, and on a device without the member the drag keeps the ClipData it started with, which is what
+  the AOSP drag path does anyway.
+
+- A class that cannot be loaded is not a call that throws: `AirViewImp` declares
+  `implements Lcom/samsung/android/widget/SemHoverPopupWindow$OnSetContentViewListener;`, so on AOSP the
+  class fails at resolution, before any method body - no guard inside it can run, and wrapping
+  `View.semGetHoverPopup` would not have helped either. The fix is at the one place that constructs it:
+  `AirViewListenerHelper.notifySetThumbnail` now asks `HiddenApiCompat.hasSemHoverPopupWindow()` (a string
+  `Class.forName`, no Samsung operand) and returns without an air view when the interface is absent. Proved
+  in the dex: at 00c0 the call, 00c4 `if-eqz` past it, 00c6 `goto` to the return, and only then 00c7
+  `new-instance AirViewImp`. The 8 `SemHoverPopupWindow` class operands stay counted - the counter counts
+  instructions, not reachability - so this buys crash-safety, not a counter win, and must not be reported
+  as one.
+
+## Verification discipline
+>>>>>>> origin/port/aosp
 
 **Editing the wrong tree.** `build/tree` is deleted and re-decoded on every build, so a fix made there
 disappears and the next build is green and unchanged. `tree/` is the tracked pristine decode; patches are
@@ -327,6 +396,7 @@ else.
 - A measurement taken against a stale copy, then reported as a property of HEAD.
 - A number that was true at one commit and quoted after it stopped being true.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
+<<<<<<< HEAD
 - A guard whose pattern could not read the line it was guarding: the field regex required a hyphenated
   opcode (`sget-object`), so plain `sget`/`sput`/`iget`/`iput` never matched, and three bare
   `Build.VERSION.SEM_*` reads sat in the tree while the counter said clean. Proved by deleting one and
@@ -352,3 +422,323 @@ else.
 - **A guard with its branch inverted.** The `systemOverlays` guard was written `if-lt` instead of
   `if-ge`, so on 33 it jumped straight to the method it was written to avoid. The patch applied, the build
   was green, and the app crashed on exactly the same line. The judge caught it in one run.
+=======
+- A guard whose pattern could not read the line it was guarding: `check_vendor_classes.py`'s field
+  regex required a hyphenated opcode (`sget-object`), so plain `sget`/`sput`/`iget`/`iput` never
+  matched. Three bare reads of `Build.VERSION.SEM_INT`, `SEM_PLATFORM_INT` and `SEM_FIRST_SDK_INT` sat
+  in the tree and the counter called it clean. Proved by deleting one and watching the count stay put,
+  then by making the suffix optional and watching it rise by exactly three.
+- A compat method that never reached the real method and looked fine: `semGetMyUserId` and
+  `semGetCallingUserId` asked for theirs with a null `Class[]`, `Class.getDeclaredMethod` threw
+  `NullPointerException` by contract, the surrounding catch swallowed it, and the fallback answered
+  correctly on every device - including the Samsung ones where the method exists. Nothing failed, so
+  nothing noticed. A wrapper has to be shown calling through, not shown not crashing.
+- A Samsung member on an AOSP type reached from the first gesture: `tl/t.c` read
+  `HapticFeedbackConstants.semGetVibrationIndex` directly, so the first long-press drag in the file
+  list threw `NoSuchMethodError` on every non-Samsung device.
+- A hover member on the row-bind path: `View.semSetHoverPopupType` was called directly from
+  FileListAdapterItemHelper's row bind and from three air-view targets, so every row bound on AOSP threw
+  NoSuchMethodError. It needed a wrapper that did not exist yet, not adoption of one that did - which is
+  why the counter moved by four and the previous line moved by six.
+- A member called done at the call sites that were found, not across the tree: the same patch routed
+  `View.semSetHoverPopupType` from four sites and left two more standing - `AirViewImp`'s
+  `setAirViewPopupListener(View)` and `af/i.c(I)V` - each still throwing `NoSuchMethodError` where it
+  stood, and the counter said four because four is what was edited. A member is finished when
+  `grep` of its name over the whole patched tree returns nothing but the wrapper, the constant strings
+  and the compat; the file list that prompted the work is a lead, not the scope.
+- A Samsung field read on the Knox drag branch: `ll/h`'s drop handler read
+  `UserHandle.SEM_ALL` to address the "move to Knox" broadcast. The branch is entered when the
+  dragged path's user segment differs from the current user, so a ClipData from another app naming
+  `/storage/emulated/<other>/...` reaches it on a plain AOSP device, and the field read throws
+  `NoSuchFieldError` where it stands. Now read through `KnoxCompat.semAllUser()`; when it is null the
+  broadcast is skipped and the drop falls through to the ordinary move, which is what the branch
+  meant on a device with no Knox. No UI-walk route drags a file, so only the code showed this one.
+- A patch regenerated from one of its files: `smali_classes3_knox_compat.patch` holds two files
+  (`KnoxCompat.smali`, created by the patch, and `tl/d0.smali`, which it rewrites). Regenerating it
+  from the compat alone silently dropped the `tl/d0` hunk and the class counter went 60 -> 68 with
+  `SemPersonaManager` back at eight sites. Before regenerating a patch, list its files
+  (`grep '^diff --git'`) and account for every one.
+- Six call sites, one member, and the fallback was the whole answer: `PackageManager.semGetApplicationIconForIconTray`
+  was called directly from the per-app storage rows (Manage storage, Free up space, the app-icon cache).
+  A wrapper that returns null would have been wrong twice over - two of the six hand the result straight to
+  `Intrinsics.checkNotNullExpressionValue`, so a null is an NPE one frame later. `HiddenApiCompat` now
+  falls back to the AOSP `getApplicationIcon(ApplicationInfo)`: same icon, no tray treatment, which is what
+  the row shows on a device that has no tray icon at all.
+- A `catch` that names exception types cannot see an Error: `tl/w.a(Context,int,int)` wraps
+  `StorageManager.semManageExternalStorage` in a try whose handlers are `IllegalArgumentException` and
+  `SecurityException`. `NoSuchMethodError` is an Error, so it passed both and killed the runnable that
+  called it. The member now goes through `HiddenApiCompat.semManageExternalStorage`, whose default is to
+  do nothing - which is what those handlers were already trying to say.
+- A wrapper that existed and was never called, while the class it wraps was still built by hand: the
+  dialog blur had `HiddenApiCompat.semSetBlurInfo` written for it and `AbsDialogStyleActivity` still did
+  `new-instance Landroid/view/SemBlurInfo$Builder` and its own `View.semSetBlurInfo`. A wrapper with no
+  callers is not a fix; grep for the wrapper's name the same way as for the member it wraps. The wrapper
+  now takes the "set the background colour" flag because one of the two branches deliberately did not set
+  it, and the private method whose signature named `SemBlurInfo` is gone.
+- A catch that hides a member is not a wrapper that resolves it: `pl/k`'s three Samsung members were
+  "guarded" by `catch Throwable` handlers, which stops the crash and stops there - the member stays
+  counted, every call on AOSP still throws and fills in a stack trace, and the call is still made by a
+  resolving instruction the verifier had to look at. The three now go through `HiddenApiCompat`, with the
+  defaults the handlers were producing (`-1` for the lid state, nothing for the other two).
+- A fallback that is worse than the crash it replaces: the accessibility members
+  (`semRequestAccessibilityFocus`, `semClearAccessibilityFocus`, `semIsScreenReaderEnabled`) all have a
+  real AOSP counterpart, so their wrappers call it - `requestAccessibilityFocus`,
+  `clearAccessibilityFocus`, `isTouchExplorationEnabled` - rather than returning false. A default of
+  false would have told a TalkBack user their screen reader was off and skipped the handling written for
+  them, which is a silent wrong answer rather than a crash. When a member has an AOSP twin, the wrapper
+  calls the twin.
+- Two rewrites of the same name, and no check that they agree: the manifest's provider authorities and the
+  code's `content://` literals both move, one through `patch_manifest.py`'s map and one through
+  `patch_authorities.py`, and nothing compared the result against the authorities the built APK
+  actually declares. A near miss does not throw - `query()` returns `NO_MATCH` and the screen is
+  quietly empty - so the defect is invisible in a log and in a UI walk. `check_content_authorities.py`
+  now reads the authorities out of the built APK and fails the build on a literal that names
+  anything else this app should have declared.
+- A wrapper that existed and five call sites that did not use it: `HiddenApiCompat.semIsPopOver` was
+  written for `Configuration.semIsPopOver`, `yl/b:77` used it, and six other sites still called the
+  member directly - the insets path among them. A wrapper is not adopted by existing it; every call site
+  has to be pointed at it, and the counter is what shows which ones were not.
+- A Samsung decoder picked by a format code: `hm/a` chooses
+  `SemBitmapFactory.decodeFileDescriptor` for two image format constants and
+  `BitmapFactory.decodeFileDescriptor` for everything else, so the thumbnail path for those formats threw
+  `NoClassDefFoundError` on AOSP - the most-used code path in the file list. Guarded with a fallback to
+  the AOSP call, which is what the other branch already did.
+- A Samsung class constructed where nothing catches: `BubbleTipHelper.setQuickShareBubbleTip` did
+  `new-instance Lcom/samsung/android/widget/SemTipPopup;` with no try in the file, reached from
+  `LocalFileListPage.prepareMenu`, so the first file-list menu of a fresh install threw
+  `NoClassDefFoundError`. A class the tree does not contain cannot be constructed at all; the only
+  honest fix is to treat its absence as the ordinary case.
+
+## Two traps that cost the most time here
+
+**A Samsung class named in any instruction that resolves it.** Run 52888895484 installed the APK and
+launched `MainActivity`; the process then died in `MyFilesApplication.onCreate` with
+`java.lang.NoClassDefFoundError: Failed resolution of: Lcom/samsung/android/knox/SemPersonaManager;`,
+thrown from the `instance-of` in `tl/d0.<init>`. That code is already defensive: it asks for the
+`"persona"` system service, checks `instance-of`, and falls back to null when the check fails. None of
+that helps. `instance-of` resolves its class operand, so on AOSP the instruction throws before any branch
+is taken, and the `check-cast` below it is dead code. The one catch in the path (`tl/i1.e`) is Kotlin's
+synchronized `catchall`: it catches the error and rethrows it, and `MyFilesApplication.onCreate` calls it
+with no try/catch at all, so it reaches the main thread. Swallowing it instead would only mean throwing
+again on every later call, with the object never built. The same is true of `const-class`, `new-instance`, `check-cast`, and of a `catch` clause that names
+the missing type. What works: never name the class where an instruction will resolve it. Go through
+`Class.forName` inside a try/catch and `Class#isInstance`, or a helper that does, and treat "class absent"
+as the ordinary case. `tl/x1` named `SemPersonaManager` the same way and would have crashed next.
+`tools/check_vendor_classes.py` is the tool that counts this: at commit f52cb457 it reports 62
+instructions across 16 Samsung-only classes - 1 instance-of, 1 check-cast, 1 const-class, 1
+new-instance, 58 invokes - down from 81 across 18 before the Knox fix. The build fails if that number
+rises, and it should be lowered by hand as classes are wrapped.
+
+**A platform class above the floor.** The same throw comes from a class that exists on AOSP but not at
+this API level - `android/window/OnBackInvokedCallback` is API 33, and androidx's back-callback lambda
+implements it, so on API 30 loading the lambda threw and killed the launch inside the activity
+constructor. Nothing Samsung was involved and the vendor counter above cannot see it, because the class
+is not Samsung's. `tools/check_api_level.py`'s declaration count is where these show up, and the fix is
+never a guard: a declaration above the floor fails at class load, before any guard runs. Either the class
+stops naming the type or the floor moves above it. That is why the floor is 33 today.
+
+**Editing the wrong tree.** `build/tree` is deleted and re-decoded from the base APK on every build, so a
+fix made there disappears and the next build is green and unchanged. `tree/` is the tracked pristine
+decode: the README's audit expects it to stay identical to a fresh decode, and patches are diffs against
+it. A change belongs in `patches/`, authored with `tools/mkpatch.sh` from a scratch copy of the tree, and
+nowhere else.
+
+## Doing one of the four floor-30 fixes (worked recipe)
+
+The four browsing-path call sites a floor of 30 would have had to remove, measured at commit c59e4ef9.
+The floor is 33 now, so these are no longer blockers; they are still the worked example, and they come
+back if anyone lowers the floor:
+
+| call | where | note |
+| --- | --- | --- |
+| `Geocoder$GeocodeListener.onError` | `smali_classes3/xm/s.smali:49` | `xm/s` also implements the listener, which is the one class declaration above 30 |
+| `Geocoder.getFromLocation(DDILGeocodeListener;)` | `smali_classes3/xm/v.smali:540` | the listener overload; the older overload without a listener still exists |
+| `Bundle.getSerializable(String, Class)` | `smali_classes3/xm/b.smali:608` | API 33; `getSerializable(String)` is the older form |
+| `Intent.getParcelableExtra(String, Class)` | `smali_classes3/xm/r.smali:190` | API 33; `getParcelableExtra(String)` is the older form |
+
+The steps, with the trap at each one:
+
+1. **Read the call site and everything sharing its state.** A fix that changes a type moves the caller's
+   cast and the callee's return type together.
+2. **Copy the tree to a scratch directory** (`cp -a build/tree /tmp/w`) and edit there. Never in `tree/`,
+   never in `build/tree`.
+3. **Check who already owns the file**: `grep -l '^+++ b/smali_classes3/xm/b.smali' patches/*.patch`.
+   `xm/b.smali` is already owned by `smali_classes3_hidden_api_wrappers.patch`. If a patch owns the file,
+   fold your change into that patch: a second patch touching the same file fails its dry run, because
+   `apply.sh` tests every patch against the pristine tree before applying any.
+4. **Author the patch** with `tools/mkpatch.sh tree /tmp/w <file>`, keeping the patch's header comment.
+5. **Keep registers low** (v0-v15) when the change adds an `iget-object`; this smali rejects a destination
+   above v15 whatever `.locals` says.
+6. **Rebuild** (`./tools/build.sh`, environment in `docs/build-environment.md`) and **re-measure**:
+   `tools/check_api_level.py --tree build/tree --xml ... --browsing-path --floors 30` must lose exactly
+   that one call site and nothing else. Deleting the call is not a fix; the count is a floor, not a score.
+7. **Prove it can fail**: revert the patch line, watch the check or the build report it, then restore.
+8. **Commit one fix at a time**, with the before and after numbers in the message, and update the
+   `state_commit` marker above if you changed this file.
+
+The Geocoder listener is also a *declaration* above the floor, so removing both call sites still leaves a
+class implementing an interface newer than 30. The checker reports declarations separately for that
+reason; a fix that only chases the call-site count will miss it.
+
+## The port
+
+Three milestones, in order.
+
+1. **Open and browse on a plain AOSP device.** Same UI. Measured cost: the browsing path needs no native
+   library; five hidden framework methods, all behind wrappers in `HiddenApiCompat` - three added by this
+   port (semGetAllowStorageCard, semSetChooserPopOverPosition, semSetPopOverOptions), two wrapped earlier
+   (semGetMyUserId, semSetButtonShapeEnabled); no direct `semGetMyUserId` call site anywhere now, in the
+   browsing path or tree-wide; five Samsung SDK features to gate off; a storage-volume abstraction over
+   AOSP `StorageManager`; and a floor of 33. It was 30, chosen on call-site cost; it moved because a class
+   declaration above the floor fails at class load and cannot be guarded, which is how the first launch
+   died on androidx's OnBackInvokedCallback lambda. 33 costs Android 11 and 12: a phone on either refuses
+   to install.
+2. **Replace the Samsung services**: the analyzer, the SCS search provider, the blur, Knox, Bixby, the
+   S Pen viewers. The Samsung class count that used to be quoted here has no command behind it; count
+   it with `grep -rl 'Lcom/samsung/' build/tree --include=*.smali | wc -l` and write the number with that
+   command beside it.
+3. **The rest**: the integrations that only make sense on a Samsung device.
+
+To measure anything here you need `tools/check_api_level.py` and the platform's own
+`api-versions.xml`, which is not vendored (5 MB of SDK data that belongs to the SDK, and a stale copy
+would answer the question wrongly). It ships with every SDK platform at
+`$ANDROID_HOME/platforms/android-<N>/data/api-versions.xml`; without an installed platform, download
+`https://dl.google.com/android/repository/platform-34-ext7_r03.zip` and take `android-34/data/api-versions.xml`
+from it. The tool is not wired into `build.sh` because it needs that file; run it by hand.
+
+Every number below is produced by a command in this section. If a number here has no command, delete it
+rather than quote it - a figure nobody can re-derive teaches the next person to trust instead of check.
+
+    # the counters (no platform table needed)
+    tools/verify.sh                       # every guard, including both ratchets
+    tools/check_vendor_classes.py --tree build/tree --top 20
+
+    # the API floor, which needs the platform's own table
+    #   $ANDROID_HOME/platforms/android-34/data/api-versions.xml
+    tools/check_api_level.py --tree build/tree --xml <xml> --browsing-path --floors 30,33,34 --fail-above 34
+    tools/check_api_level.py --tree build/tree --xml <xml> --floors 33
+
+Measured at the merge commit (1aaf8e2c) on `build/tree`:
+
+- **62** class operands naming a Samsung class AOSP never has (16 classes), and **49** references to
+  Samsung members on AOSP types (29 members). Both are ratcheted in `tools/ratchets.env` and both are
+  proved able to fail by lowering them one.
+- **3** class declarations and **76** call sites above floor 33 in the whole tree; **0** and **0** on the
+  browsing path, whose 12 entries are listed in `BROWSING_PATH` inside `tools/check_api_level.py`.
+- The judge: the last green fast run was 52899575728 on commit c0c18b9f, which is not HEAD. Quote a run
+  only with the commit it ran on.
+
+The 194 non-app Samsung classes figure that used to be here has no command behind it and does not
+reproduce; it is gone rather than re-quoted.
+
+The judge is `.github/workflows/aosp-smoke.yml`: a plain AOSP image (`target: default`), install, launch,
+logcat, screenshot. Two modes, and the run name says which ran:
+`arch=x86_64 strip_native=true` is the fast judge (Java and smali layer only, no native libraries);
+`arch=arm64-v8a strip_native=false` is the real one and is the only one that can close milestone 1.
+
+If you change this file, set the marker in the same commit, to the commit you are building on - the one
+that is HEAD before your commit. Forgetting it does not fail anything locally; it fails the next CI build,
+which is the worst place to find out.
+
+The marker above names the commit whose tree this file describes - the commit before the one that writes
+it. tools/check_agents.py requires it to equal the parent of the commit that last changed this file, and
+refuses when HEAD has moved more than a few commits past that commit.
+
+## The floor: 33, and what would move it
+
+The floor is 33 because 30 died at class load on androidx's back-callback lambda and because the app calls
+API-33 back APIs twelve times with no SDK check. At 33 the browsing path has no call site and no
+declaration above it.
+
+What is left above 33 in the whole tree is small and known: 3 class declarations (`java/lang/ClassValue`,
+`android/window/OnBackAnimationCallback`, and one more the checker names) and 76 call sites, none of them
+on the browsing path. That is the evidence for staying at 33.
+
+**34 is not the answer to that evidence.** A green run at `api_level=34` says the app works on 34; it says
+nothing about 33, because the emulator never ran 33. The question "does 33 work" is answered by one run:
+
+    gh workflow run aosp-smoke -f arch=x86_64 -f strip_native=true -f api_level=33
+
+Until that run is green, this file should say the floor is 33 **and that it is unproven on a device**, and
+the next person should treat a failure there as the answer rather than a surprise. Moving the floor to 34
+drops Android 13 as well and needs the owner's decision, not ours.
+
+## Current state
+
+- `RESOURCE_REBUILD=1` is settled by measurement, not by argument, and the answer has two halves. A real
+  rebuild (commit 62b01002) produced a table with the same 10,647 entries as the original, and all 68
+  app-resource references in the shipped manifest - themes, labels, the network-security config, the
+  data-extraction rules - resolve to the same names in both tables, so the manifest is not mispointed.
+  But ids do move: 119 of 1,093 drawable ids name a different drawable in the rebuilt table (all of them
+  apktool's generated `$name__N` variants), while string, layout, xml, raw and id ids are identical
+  entry for entry. The count of code references, by a definition both readers can derive: distinct ids
+  named by a `const*` instruction into a v **or** p register, excluding literals in the 0x7f range whose
+  type id is not one the table defines (0x7fffffff, 0x7f800000, 0x7fc00000, 0x7fa30c04, 0x7ffe8001,
+  0x7fff0000, 0x7ffffff0/7/d/e, 0x7f7fffff - 11 of them here, all float and sentinel constants that only
+  look like ids). Under that definition this tree names 4,127 ids, 377 of them in the drawable range
+  0x7f080000-0x7f0805f0, and none of those 377 is one of the 119 that moved - which is the only reason
+  the rebuilt APK is safe today, a fact about this tree and not a property of rebuilding.
+  `check_manifest_refs.py --tree` now enforces the code half of this on every build, including the
+  p-register consts `check_resource_ids.py` cannot see (its scan is `v\d+` only; 801 distinct ids in this
+  tree appear only in p registers, 87 of them drawable-range). `check_resource_ids.py`'s docstring says exactly this ("the
+  drawable ids shift on every rebuild") and it is right; the check it runs proves every code id still
+  resolves, and `check_manifest_refs.py` proves the manifest's do. Both are re-run only against a
+  rebuilt table, so whoever next touches RESOURCE_REBUILD=1 has to build with it and re-read those two
+  checks before believing anything about a rebuilt arsc. Not verified on a device.
+- The two `res/raw/msal_config_*_binary.json` files are live, and their `redirect_uri` still names
+  `com.sec.android.app.myfiles`. They are loaded by numeric id, which is why a search for their names
+  finds nothing: `ij/c.b(Context)` picks `0x7f120006` (`msal_config_eng_binary`) or `0x7f120007`
+  (`msal_config_user_binary`) depending on two flags, and hands it to
+  `PublicClientApplication.createMultipleAccountPublicClientApplication(Context,int)`. They have no
+  field in the MSAL `R$raw` class only because that class carries the three SDK defaults; the ids come
+  from `res/values/public.xml`. This is the Samsung Cloud / OneDrive sign-in path, and it is broken by
+  the port: MSAL validates the redirect URI against the package and signing certificate it is running
+  under, and neither is Samsung's any more. Fixing the sign-in itself needs an Azure app registration
+  for this package and certificate, which is the owner's decision; what this tree can do is fail with a
+  message instead of a crash.
+  The tree half is already closed, checked rather than assumed: `ij/c.b` is called from exactly two
+  places and both catch what MSAL throws - `ij/d.a(Context)` inside a try whose handler is
+  `catch Lcom/microsoft/identity/client/exception/MsalException;` (it logs the class, errorCode and
+  errorMsg as "refreshToken()] ... during refresh"), and `i3/o` (phaseMSALClientSignIn) inside
+  `catch Ljava/lang/Exception;` (it logs "phaseMSALClientSignIn()] exception occur : ..."). No third
+  caller exists, and no other class calls createMultipleAccountPublicClientApplication. So a failed
+  sign-in is a logged error and an empty account list, not a crash - which is what the port can do
+  without an app registration.
+- Floor 33 in the artifact. The fast judge is green: run 52899575728 installed, launched, and the app
+  stayed up with the real My Files home screen on a plain AOSP API 34 image - tiles, Recent files,
+  storage, the search bar.
+- `tools/ci/ui-walk.sh` walks the app by a route table (`tools/ci/routes.tsv`): a screenshot per route,
+  crashes recorded against the screen they happened on, the walk continuing past them, one report. The
+  smoke script runs it after a clean launch and the artifact carries it.
+- Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
+  across 14 classes, and 11 references to Samsung members on AOSP types (10 members). Both measured at the commit this marker
+  names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
+  history it is. A guard around a call is not a wrapper; the site stays
+  counted until it goes through a compat.
+- The resource-id guard runs inside the build now, before the single gate, and its missing-id branch
+  can fail: `check_resource_ids.py` was listed in the tool table and called by nothing, and its
+  "MISSING: n id(s)" branch was unreachable because `missing` was a literal empty dict. Both fixed at
+  this commit; a wrong `0x7f......` literal introduced by a patch now stops the build instead of
+  throwing on the screen that reaches it.
+- The compat classes are `HiddenApiCompat`, `KnoxCompat` and `UserIdCompat`. Every method in them follows
+  one rule, learned by breaking it four times in one night: default in a register from the first
+  instruction, reflective call inside a catch for Throwable, every path returns, nothing from reflection
+  is unboxed without a null check. A VerifyError or an NPE inside a compat is invisible to a green build;
+  only the judge finds it.
+- The harness also keeps the bytes it tested: the APK and `apk-sha256.txt` (APK hash, sha256 of every
+  `classes*.dex`, and the embedded `build-info.json`) are uploaded, so a crash can be tied to the exact
+  artifact that produced it. `crashes.txt` holds the complete exception block from `adb logcat -b crash`,
+  not the two-line marker that used to be the only thing kept.
+- The arm64 run with native libraries present has not passed yet. That is the one that closes milestone 1.
+- `tools/verify.sh` answers "is this tree still clean" without a build, and `tools/ratchets.env` holds
+
+## The next three steps
+
+1. Keep walking the launch path: each judge run names the next Samsung member, and each one gets the
+   same treatment - a reflective wrapper with a stated default, or a guard whose fallback already
+   existed. `tools/check_vendor_classes.py --top 40` is the queue, ordered by how often each member
+   appears.
+2. When the fast judge is green end to end, run the real judge: arm64 with native libraries present,
+   same commit. That is the only run that can close milestone 1.
+3. Then the voice-search replacement, the four gates, and the storage-volume abstraction.
+>>>>>>> origin/port/aosp

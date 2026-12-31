@@ -57,7 +57,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,1534 @@
+@@ -0,0 +1,2141 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -542,8 +542,7 @@ new file mode 100644
 +    const-string v1, "build"
 +
 +    const/4 v3, 0x0
-+
-+    check-cast v3, [Ljava/lang/Class;
++    new-array v3, v3, [Ljava/lang/Class;
 +
 +    invoke-virtual {v0, v1, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
@@ -1591,6 +1590,614 @@ new file mode 100644
 +    move-exception v0
 +
 +    return-void
++.end method
++
++.method public static semSetPendingIntentAfterUnlock(Landroid/app/KeyguardManager;Landroid/app/PendingIntent;Landroid/content/Intent;)V
++    .locals 5
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    const-string v1, "semSetPendingIntentAfterUnlock"
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Class;
++
++    const/4 v3, 0x0
++
++    const-class v4, Landroid/app/PendingIntent;
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x1
++
++    const-class v4, Landroid/content/Intent;
++
++    aput-object v4, v2, v3
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x2
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    aput-object p1, v1, v2
++
++    const/4 v2, 0x1
++
++    aput-object p2, v1, v2
++
++    invoke-virtual {v0, p0, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
++.end method
++
++.method public static semGetLidState(Landroid/hardware/input/InputManager;)I
++    .locals 5
++
++    const/4 v0, -0x1
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "semGetLidState"
++
++    const/4 v3, 0x0
++    new-array v3, v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v3, 0x0
++
++    check-cast v3, [Ljava/lang/Object;
++
++    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Integer;
++
++    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    const/4 v0, -0x1
++
++    return v0
++.end method
++
++.method public static semSetDefaultPointerIcon(ILandroid/view/PointerIcon;)V
++    .locals 5
++
++    :try_start_0
++    const-class v0, Landroid/view/PointerIcon;
++
++    const-string v1, "semSetDefaultPointerIcon"
++
++    const/4 v2, 0x2
++
++    new-array v2, v2, [Ljava/lang/Class;
++
++    const/4 v3, 0x0
++
++    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x1
++
++    const-class v4, Landroid/view/PointerIcon;
++
++    aput-object v4, v2, v3
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x2
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v3
++
++    aput-object v3, v1, v2
++
++    const/4 v2, 0x1
++
++    aput-object p1, v1, v2
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return-void
++
++    :catch_0
++    move-exception v0
++
++    return-void
++.end method
++
++# The accessibility members. Each has a real AOSP counterpart that does the same job, so the fallback
++# is a call rather than a default: semRequestAccessibilityFocus -> requestAccessibilityFocus,
++# semClearAccessibilityFocus -> clearAccessibilityFocus, and semIsScreenReaderEnabled -> the touch
++# exploration state, which is what a screen reader turns on.
++.method public static semRequestAccessibilityFocus(Landroid/view/View;)Z
++    .locals 4
++
++    const/4 v0, 0x0
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "semRequestAccessibilityFocus"
++
++    const/4 v3, 0x0
++    new-array v3, v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v3, 0x0
++
++    check-cast v3, [Ljava/lang/Object;
++
++    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Boolean;
++
++    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    invoke-virtual {p0}, Landroid/view/View;->requestAccessibilityFocus()Z
++
++    move-result v0
++
++    return v0
++.end method
++
++.method public static semClearAccessibilityFocus(Landroid/view/View;)V
++    .locals 4
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v0
++
++    const-string v1, "semClearAccessibilityFocus"
++
++    const/4 v2, 0x0
++    new-array v2, v2, [Ljava/lang/Class;
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v2, 0x0
++
++    check-cast v2, [Ljava/lang/Object;
++
++    invoke-virtual {v0, p0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-void
++
++    :catch_0
++    invoke-virtual {p0}, Landroid/view/View;->clearAccessibilityFocus()V
++
++    return-void
++.end method
++
++.method public static semIsScreenReaderEnabled(Landroid/view/accessibility/AccessibilityManager;)Z
++    .locals 4
++
++    const/4 v0, 0x0
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "semIsScreenReaderEnabled"
++
++    const/4 v3, 0x0
++    new-array v3, v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v3, 0x0
++
++    check-cast v3, [Ljava/lang/Object;
++
++    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Boolean;
++
++    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityManager;->isTouchExplorationEnabled()Z
++
++    move-result v0
++
++    return v0
++.end method
++
++# InputMethodManager.semForceHideSoftInput() hides the keyboard without a window token. AOSP has no
++# equivalent that takes no argument, and both callers treat "the keyboard is gone" as the goal rather
++# than as a value they branch on, so the default is false: nothing was hidden by us, and the platform's
++# own focus handling still applies.
++.method public static semForceHideSoftInput(Landroid/view/inputmethod/InputMethodManager;)Z
++    .locals 4
++
++    const/4 v0, 0x0
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "semForceHideSoftInput"
++
++    const/4 v3, 0x0
++    new-array v3, v3, [Ljava/lang/Class;
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v3, 0x0
++
++    check-cast v3, [Ljava/lang/Object;
++
++    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Boolean;
++
++    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++# The S Pen SDK asks the platform two Samsung questions while it configures itself: the feature level of
++# a Samsung feature string, and one of Samsung's System settings. Both have a defensible AOSP answer -
++# feature level 0 means "this device does not have the feature", and Settings.System.getIntForUser is a
++# public AOSP call with the same signature and the same default, so the fallback there is the call itself.
++.method public static semGetSystemFeatureLevel(Landroid/content/pm/PackageManager;Ljava/lang/String;)I
++    .locals 5
++
++    const/4 v0, 0x0
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "semGetSystemFeatureLevel"
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    const-class p1, Ljava/lang/String;
++
++    aput-object p1, v3, v4
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Object;
++
++    const/4 v4, 0x0
++
++    aput-object p1, v3, v4
++
++    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Integer;
++
++    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++.method public static semGetIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
++    .locals 5
++
++    :try_start_0
++    const-class v0, Landroid/provider/Settings$System;
++
++    const-string v1, "semGetIntForUser"
++
++    const/4 v2, 0x4
++
++    new-array v2, v2, [Ljava/lang/Class;
++
++    const/4 v3, 0x0
++
++    const-class v4, Landroid/content/ContentResolver;
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x1
++
++    const-class v4, Ljava/lang/String;
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x2
++
++    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x3
++
++    sget-object v4, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v4, v2, v3
++
++    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v0
++
++    const/4 v1, 0x4
++
++    new-array v1, v1, [Ljava/lang/Object;
++
++    const/4 v2, 0x0
++
++    aput-object p0, v1, v2
++
++    const/4 v2, 0x1
++
++    aput-object p1, v1, v2
++
++    const/4 v2, 0x2
++
++    invoke-static {p2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v3
++
++    aput-object v3, v1, v2
++
++    const/4 v2, 0x3
++
++    invoke-static {p3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v3
++
++    aput-object v3, v1, v2
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v0, v2, v1}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v0
++
++    if-nez v0, :fallback
++
++    check-cast v0, Ljava/lang/Integer;
++
++    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return v0
++
++    :catch_0
++    nop
++
++    :fallback
++    invoke-static {p0, p1, p2, p3}, Landroid/provider/Settings$System;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
++
++    move-result v0
++
++    return v0
++.end method
++
++# View.semUpdateClipData hands the platform a new ClipData mid-drag. AOSP has no equivalent, and the one
++# caller discards the result: on a device without the member the drag simply keeps the ClipData it
++# started with, which is what the AOSP drag path does anyway.
++.method public static semUpdateClipData(Landroid/view/View;Landroid/content/ClipData;)Z
++    .locals 5
++
++    const/4 v0, 0x0
++
++    if-nez p0, :done
++
++    :try_start_0
++    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "semUpdateClipData"
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    const-class p1, Landroid/content/ClipData;
++
++    aput-object p1, v3, v4
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Object;
++
++    const/4 v4, 0x0
++
++    aput-object p1, v3, v4
++
++    invoke-virtual {v1, p0, v3}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Boolean;
++
++    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++# AirViewImp implements SemHoverPopupWindow$OnSetContentViewListener, so the class itself cannot be loaded on
++# a device without that interface - the failure is at class resolution, not at a call inside it. The answer is
++# to ask whether the interface exists before constructing it, which is what this does: a string Class.forName,
++# no Samsung operand anywhere in the test.
++.method public static hasSemHoverPopupWindow()Z
++    .locals 2
++
++    const/4 v0, 0x0
++
++    :try_start_0
++    const-string v1, "com.samsung.android.widget.SemHoverPopupWindow"
++
++    invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
++
++    move-result-object v1
++
++    if-eqz v1, :done
++
++    const/4 v0, 0x1
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return v0
++
++    :catch_0
++    const/4 v0, 0x0
++
++    return v0
 +.end method
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils$setDialogAnchorView$1.smali

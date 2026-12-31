@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/column/page/SourceFilterLayout.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/column/page/SourceFilterLayout.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/column/page/SourceFilterLayout.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/adapter/column/page/SourceFilterLayout.smali
+@@ -407,7 +407,7 @@
+ 
+     if-eqz p0, :cond_0
+ 
+-    invoke-virtual {p0}, Landroid/view/View;->semRequestAccessibilityFocus()Z
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semRequestAccessibilityFocus(Landroid/view/View;)Z
+ 
+     :cond_0
+     return-void

@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/af/f.smali b/smali_classes3/af/f.smali
+--- a/smali_classes3/af/f.smali
++++ b/smali_classes3/af/f.smali
+@@ -14,7 +14,7 @@
+ 
+     const/4 v0, 0x0
+ 
+-    invoke-static {p1, p0, v0, v0}, Landroid/provider/Settings$System;->semGetIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
++    invoke-static {p1, p0, v0, v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semGetIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;II)I
+ 
+     move-result p0
+ 

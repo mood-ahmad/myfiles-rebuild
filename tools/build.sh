@@ -620,6 +620,32 @@ else
     echo "a guard around an above-floor call site sends the floor into the call it was written to avoid" >> "$PROBLEMS"
   fi
 fi
+# 7. every content:// literal in the tree must name an authority the built manifest
+#    declares, or another app's. A near miss - the wrong case, an old name a patch put
+#    back by hand - does not throw: query() falls through to NO_MATCH and the feature is
+#    silently dead. The authorities are read from the built APK, because that manifest is
+#    what the system registers; the literals are read from the tree the dex came from.
+URI_REPORT=$WORK/verify-content-uris.txt
+if ! "$PYTHON" "$ROOT/tools/check_content_authorities.py" --apk "$OUT" --tree "$TREE" \
+       --map "$WORK/authority-map.json" > "$URI_REPORT" 2>&1; then
+  grep -vE "^OK:" "$URI_REPORT" | sed 's/^/   /' || true
+  echo "a content:// literal names an authority the built manifest does not declare" >> "$PROBLEMS"
+fi
+grep -E "^OK:" "$URI_REPORT" || true
+
+# 8. every resource the manifest references must exist in the table this APK ships, and so
+#    must every id the code loads with a const into a v or p register. The manifest is
+#    patched from the base APK and the table can come from elsewhere (a patched copy, or a
+#    rebuild when RESOURCE_REBUILD=1); a reference the shipped table does not define is
+#    dropped at install time with nothing said. The p-register half is here because
+#    check_resource_ids.py's own scan is v-only and cannot see it.
+MANIFEST_REFS_REPORT=$WORK/verify-manifest-refs.txt
+if ! "$PYTHON" "$ROOT/tools/check_manifest_refs.py" --apk "$OUT" \
+       --aapt2 "$BUILD_TOOLS/aapt2" --tree "$TREE" > "$MANIFEST_REFS_REPORT" 2>&1; then
+  grep -vE "^OK:" "$MANIFEST_REFS_REPORT" | sed 's/^/   /' || true
+  echo "a resource the manifest references is not in the shipped table" >> "$PROBLEMS"
+fi
+grep -E "^OK:" "$MANIFEST_REFS_REPORT" || true
 
 # ---------------------------------------------------------------- the one gate
 # Nothing that can add a problem may run below this line.

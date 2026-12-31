@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/widget/delegator/SearchCurrentFolderChipDelegator.smali b/smali_classes3/com/sec/android/app/myfiles/ui/widget/delegator/SearchCurrentFolderChipDelegator.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/widget/delegator/SearchCurrentFolderChipDelegator.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/widget/delegator/SearchCurrentFolderChipDelegator.smali
+@@ -292,7 +292,7 @@
+ 
+     if-eqz p0, :cond_2
+ 
+-    invoke-virtual {p0}, Landroid/widget/EditText;->semRequestAccessibilityFocus()Z
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semRequestAccessibilityFocus(Landroid/view/View;)Z
+ 
+     :cond_2
+     return-void
