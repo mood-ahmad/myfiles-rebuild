@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 904e2e13993d2eac83520de9c7b0ba658d485003 -->
+<!-- state_commit: cae4f703e858f2b070f6d1cb20f59459685444c5 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -68,7 +68,8 @@ verdict yet, and one is unsettled.
   a file of that name in the destination, so the app asked "Skip | Replace | Rename" and the harness
   recorded the question as a failure. A fourth (`52977529097`, moving a file of its own) never reached the
   picker at all and left the app in the viewer, so the three steps after it reported "could not open
-  Internal storage" - one bad step poisoning the rest is a harness weakness of its own. The copy is now
+  Internal storage" - one bad step poisoning the rest is a harness weakness of its own, so `open_storage`
+now backs out and relaunches once before it reports a wall. The copy is now
   removed from the destination once its verdict is recorded, so the move starts from an empty folder and
   is judged by where the file ends up.
 - File operations: **the harness now drives all seven and six are proven on the device.** Runs

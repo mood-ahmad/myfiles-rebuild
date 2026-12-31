@@ -159,6 +159,15 @@ open_storage() {  # the real folder browser: home -> Internal storage
   launch_home || return 1
   local c
   c=$(find_text "Internal storage") || { c=$(find_text "More options") && { tap_node "$c"; sleep 1; dump || true; c=$(find_text "Internal storage"); }; }
+  if [ -z "${c:-}" ]; then
+    # One failed step can leave the app in a destination picker or a viewer, and then every later step
+    # reports "could not open Internal storage" - one bad row poisoning the rest, which run 52977529097
+    # showed when a stuck move turned the three steps after it into walls. Back out and relaunch once
+    # before calling this a wall, so a single failure stays a single row.
+    back; sleep 1; back; sleep 1
+    launch_home || return 1
+    c=$(find_text "Internal storage") || { c=$(find_text "More options") && { tap_node "$c"; sleep 1; dump || true; c=$(find_text "Internal storage"); }; }
+  fi
   [ -n "${c:-}" ] || return 1
   tap_node "$c"
   sleep 2
