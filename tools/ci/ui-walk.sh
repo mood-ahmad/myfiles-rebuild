@@ -214,12 +214,20 @@ wait_for_change() {  # wait_for_change <previous sig>; 0 when the screen changed
 relaunch_home() {
   # A fixed two-second wait is not enough on this image, and when it is not enough the restore reports
   # "could not return to <parent>" - which reads as an app finding and is not one. Poll instead.
+  # Leave whatever viewer the previous route opened before killing the app. Run 53035792336 opened the
+  # text viewer on home/downloads/first (ok, "walk probe" on screen), and the next two routes then read
+  # "could not return to home/images" and "could not return to settings": the relaunch came up on the
+  # viewer's task, not on home. Two Back presses cost nothing when there is nothing to leave.
+  back
+  back
   adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
   sleep 0.5
   adb shell am start -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1
   local i
-  for i in 1 2 3 4 5; do
-    sleep 2
+  # Ten seconds was not enough on this image once a viewer had been open; poll longer rather than
+  # reporting an app finding that is really the harness's impatience.
+  for i in 1 2 3 4 5 6 7 8; do
+    sleep 3
     # In front is not the same as drawn. Run 52964348422 restored for settings/storage against a home
     # screen that was still rendering, the "More options" tap missed the bar it was not there yet, and the
     # chain ended where it started. Wait for the home screen's own tiles before calling it ready.

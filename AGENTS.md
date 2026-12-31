@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: ebd33151 -->
+<!-- state_commit: c548fb29434f1f90063acab9c2005fb69b0af12d -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -286,6 +286,18 @@ the one the owner used for `SectionIndexerHandler`: **the earlier entry in ORDER
 The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decode before believing the
 tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
 without anyone editing ORDER.
+
+### The viewer the walk opened stayed in front of the relaunch
+
+Run `53035792336` (33) at `ebd33151` is the first where `@first` worked: `home/downloads/first` **ok** with
+`Navigate up|walk-probe.txt|walk probe` - the text viewer, showing the file's own content - and the first-log
+names the row it tapped, `class=TextView text='walk-probe.txt' desc='Document, walk-probe.txt'`. The two
+routes after it then read `unreachable-parent`: "could not return to home/images", "could not return to
+settings". The relaunch came up on the viewer's task rather than on home, and ten seconds of polling was not
+enough once a viewer had been open.
+
+`relaunch_home` presses Back twice before the force-stop and polls eight times at three seconds instead of
+five at two. A restore that fails reads as an app finding, which is why it is worth the extra seconds.
 
 ### `@first`, fourth pass: a row's label is not a clickable node
 
