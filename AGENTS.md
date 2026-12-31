@@ -81,6 +81,16 @@ Proven, with the run that proves it:
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher
   focused, dump failing, process dead).
+- **The fling helper no longer calls API-34 methods at the floor.** `smali_classes2/p1/c.smali` asked
+  `ViewConfiguration` for its per-device minimum and maximum fling velocity with the three-argument
+  overloads and `VelocityTracker.getAxisVelocity(axis)`, all added in 34. A fling at API 33 would have
+  thrown `NoSuchMethodError` there. Each call now sits behind an SDK_INT check and falls back to the
+  API-1 overloads: `getScaledMinimumFlingVelocity()` and `getScaledMaximumFlingVelocity()` on the same
+  `ViewConfiguration`, and `getXVelocity()`/`getYVelocity()` for axis 0 and axis 1, with any other axis
+  returning 0. The three call sites stay in `tools/api-floor-baseline.tsv`: the gate counts call sites,
+  not branches, and shrinking those lines means deleting the 34 path, which would drop the per-device
+  values on 34 and up. `tools/check_guards.py` reports the guarded site as OK, so the floor no longer
+  reaches the call it was written to avoid. The patched tree assembles: three dex files, `dexdump` ok.
 - **The API floor is a gate, not a report**: above-floor call sites not in `tools/api-floor-baseline.tsv`
   fail the build; a missing baseline or a missing platform table fails it too; and `tools/check_guards.py`
   fails it when a guard sends the floor *into* the call it was written to avoid (that mistake was made
