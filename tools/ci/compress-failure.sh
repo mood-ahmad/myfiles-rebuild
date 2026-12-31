@@ -28,8 +28,8 @@ PKG=${PKG:?PKG must be set}
 ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 OUT=${OUT:-compress-failure}
 PY=${PYTHON:-python3}
-FILES=${FILES:-3000}          # enough that writing the archive takes seconds, not milliseconds
-SIZE_KB=${SIZE_KB:-16}        # per file, from /dev/urandom so the data does not compress away
+FILES=${FILES:-40}            # few enough to create quickly, big enough that writing takes seconds
+SIZE_KB=${SIZE_KB:-4096}      # per file, from /dev/urandom so the data does not compress away; 40 x 4MB = 160MB
 DIR=${DIR:-/sdcard/Download/cfail}
 PARENT=${PARENT:-/sdcard/Download}
 POLL_GROW=${POLL_GROW:-360}   # half-second polls waiting for the archive to appear and grow (3 min: 3000 files on an emulator are slow)
@@ -141,11 +141,15 @@ zip_state() {  # zip_state -> "<name> <size>" or empty
 # ---------------------------------------------------------------- 1. sources
 echo "== 1/6 build the source folder =="
 adb shell "rm -rf $DIR; mkdir -p $DIR" </dev/null >/dev/null 2>&1
-adb shell "i=0; while [ \$i -lt $FILES ]; do dd if=/dev/urandom of=$DIR/f\$i bs=1024 count=$SIZE_KB 2>/dev/null; i=\$((i+1)); done; echo done" \
+# One random file, then copies of it: 40 files of 4MB take a few seconds to create this way and still
+# write a 160MB archive, which is what makes the delete below land in the middle of the write. The first
+# version of this used 3000 small files, the archive was finished before the poll saw it, and the run then
+# "proved" that a completed archive is not deleted - true, and not the question.
+adb shell "dd if=/dev/urandom of=$DIR/f0 bs=1024 count=$SIZE_KB 2>/dev/null; i=1; while [ \$i -lt $FILES ]; do cp $DIR/f0 $DIR/f\$i; i=\$((i+1)); done; echo done" \
   </dev/null 2>/dev/null | tr -d '\r' | tail -1
 made=$(adb shell "ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r ')
 record "sources" "made" "$made files of ${SIZE_KB}KB"
-if [ "${made:-0}" -lt 100 ]; then
+if [ "${made:-0}" -lt 20 ]; then
   echo "::error::only ${made:-0} source files were created; the run cannot force a failure" >&2
   exit 1
 fi
@@ -268,7 +272,7 @@ for _ in 1 2 3 4 5 6; do
   adb shell "rm -rf $DIR/f*" </dev/null >/dev/null 2>&1
   sleep 0.5
 done
-record "delete" "done" "$(adb shell "ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r ') files left"
+record "delete" "done" "$(adb shell "ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r ') files left; archive was $seen when the delete started"
 
 gone=""
 i=0
