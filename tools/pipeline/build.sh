@@ -380,9 +380,9 @@ fi
 # ------------------------------------------------------------- 6. repack
 echo "== 6/7 repack from the original APK =="
 "$PYTHON" - "$BASE" "$WORK/AndroidManifest.xml" "$ARSC" \
-  "$TREE/build/apk" "$WORK/unsigned.apk" "$TREE" <<'PY'
+  "$TREE/build/apk" "$WORK/unsigned.apk" "$TREE" "$WORK/rebuild.apk" <<'PY'
 import sys, zipfile, os
-orig, man, arsc, dexdir, out, tree = sys.argv[1:7]
+orig, man, arsc, dexdir, out, tree, rebuild = sys.argv[1:8]
 # Nothing but Samsung's own metadata and signatures is dropped. libSPenONNXRuntime.so
 # stays: a native library can be dlopen'd by another .so (libSPenPDFDocumentAnalyzer.so
 # ships next to it), which a smali grep cannot see, so removing it was a
@@ -398,10 +398,19 @@ arsc = open(arsc, 'rb').read()
 res_from_tree = _os.environ.get("RES_FROM_TREE") == "1"
 tree_res = {}
 if res_from_tree:
-    for root, _dirs, files in _os.walk(_os.path.join(tree, "res")):
-        for f in files:
-            full = _os.path.join(root, f)
-            tree_res[_os.path.relpath(full, tree)] = open(full, "rb").read()
+    # The res/ that goes in is the one apktool COMPILED, not the tree's decoded text. The tree holds
+    # res/xml/network_security_config.xml as plain XML, which is what the first attempt shipped - the app
+    # then died at launch with "Failed to parse XML configuration from network_security_config", because
+    # the platform reads binary AXML and got text. rebuild.apk carries the compiled res/ built from the
+    # same tree as the rebuilt table, so the names and the format both agree with it.
+    if _os.path.exists(rebuild):
+        with zipfile.ZipFile(rebuild) as zr:
+            for n in zr.namelist():
+                if n.startswith("res/") and not n.endswith("/"):
+                    tree_res[n] = zr.read(n)
+    if not tree_res:
+        raise SystemExit("error: RES_FROM_TREE=1 but %s carries no res/ entries; it is produced by "
+                         "the apktool build, which only runs with RESOURCE_REBUILD=1" % rebuild)
 zin = zipfile.ZipFile(orig)
 # ABI directories. The base APK ships 26 libraries for arm64-v8a and exactly one for armeabi-v7a
 # (libDiagMonKey.so). An APK that declares a 32-bit ABI installs on a 32-bit device and then dies with
