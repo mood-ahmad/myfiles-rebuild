@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b3bffae71170879d7fcffa9a2066fb3f1d62871b -->
+<!-- state_commit: bb56c3c1f18314e0149ca560404dd03a940cc5d3 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -176,6 +176,15 @@ Consequences, and they matter:
 - `settings/notifications` is still `missing` after three real swipes, so that one is a measured absence
   now rather than an untested guess.
 - The four `unreachable-parent` rows above are new and are the restore path's problem, not the app's.
+
+### Two mechanisms for one edit
+
+`tools/patch_api34_calls.py` rewrote ten `Stream.toList` call sites through `Api34.streamToList`, and
+`patches/smali_stream_to_list_*` rewrite the same ten through `StreamCompat.toList`. `build.sh` applies the
+patches first, so the script found zero sites in every file and failed the build with nine "0 site(s),
+expected 1" errors. This is the same failure as two patches for one file: whichever mechanism runs second
+always finds nothing. The patches are the one that runs; the script keeps only the back-callback rewrite,
+which no patch covers.
 
 ### Duplicate patches the merge left behind
 

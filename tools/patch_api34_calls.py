@@ -12,6 +12,13 @@ with -F0 is positional, so the same edit had to be stated at two different line 
 the apply run. This rewrites by content instead, and refuses to be quiet about it: every file states how
 many sites it expects, and a file with a different number is an error rather than a silent no-op.
 
+**The Stream.toList half of this is gone, and why.** `patches/smali_stream_to_list_*` already convert all
+ten of those call sites to `StreamCompat.toList`, and `build.sh` applies the patches before this script
+runs - so the rewrite below found zero sites in every file and failed the build with nine "0 site(s),
+expected 1" errors. Two mechanisms for one edit is the same failure as two patches for one file: whichever
+runs second always finds nothing. The patches are the mechanism that runs; this script keeps only the
+back-callback rewrite, which no patch covers.
+
   tools/patch_api34_calls.py --tree build/tree
 """
 import argparse
@@ -78,7 +85,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     total = 0
     bad = []
-    for rel, expected in sorted(SITES.items()):
+    for rel, expected in ():  # the Stream.toList sites are the patches' job; see the note above
         path = os.path.join(args.tree, rel)
         if not os.path.isfile(path):
             bad.append("%s: missing" % rel)
