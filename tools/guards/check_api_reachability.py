@@ -9,10 +9,13 @@ reporting both as "library" would be worse.
 This walks the smali tree from every component the manifest declares, follows invokes and supertypes, and
 prints, for each class that carries an above-floor site, whether any of its methods is reachable.
 
-Two limits, stated because they matter: a static graph cannot see reflection, and it cannot see a method the
-framework calls (an OutcomeReceiver's onResult, a BroadcastReceiver's onReceive). So "not reached" means no
-app component calls into it, not "cannot run"; the verdict is strongest when the class that REGISTERS the
-callback is itself unreachable, which is the MSAL case.
+Three limits, stated because they matter. A static graph cannot see reflection; it cannot see a method the
+framework calls (an OutcomeReceiver's onResult, a BroadcastReceiver's onReceive); and it does not follow an
+interface call to its implementations, so a class that is only reached through an interface can look
+unreachable. So "not reached" means no app component calls into it by a path this graph can see, not "cannot
+run". The verdict is strongest when the class that REGISTERS a callback is itself unreachable, which is the
+MSAL case - and weakest for a method reached only by dispatch, which is how p1/t.b's ScrollFeedbackProvider
+call stayed out of the reachable count while a drag reached it on a device.
 
   tools/check_api_reachability.py --tree build/tree --xml .../api-versions.xml --floor 33
 """

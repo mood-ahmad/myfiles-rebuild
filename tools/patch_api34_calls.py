@@ -133,6 +133,104 @@ FIELD_AFTER = ("    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/Api
                "scrollInDirection()Landroid/view/accessibility/AccessibilityNodeInfo$AccessibilityAction;\n\n"
                "    move-result-object v1")
 
+# androidx RecyclerView's scroll-feedback path: p1/t's constructor builds i9/i, and i9/i's constructor calls
+# android.view.ScrollFeedbackProvider.createProvider - a class that exists from API 35. A scroll or a drag
+# therefore kills the app on 34 as well as 33 (device run 53013585906: NoClassDefFoundError, both legs). The
+# factory p1/t.a() has no SDK check at all, so the guard goes where the class would be loaded and where it
+# would be used: below 35 the field stays null and both methods return before touching it.
+FEEDBACK_FILE = "smali_classes2/p1/t.smali"
+FEEDBACK = [
+    ("""    .locals 1
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    new-instance v0, Li9/i;
+
+    invoke-direct {v0, p1}, Li9/i;-><init>(Landroid/view/ViewGroup;)V
+
+    iput-object v0, p0, Lp1/t;->a:Li9/i;
+
+    return-void""",
+     """    .locals 2
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    # ScrollFeedbackProvider is API 35 and i9/i's constructor calls createProvider on it; below 35 the field
+    # stays null and b()/c() return before touching it.
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x23
+
+    if-lt v0, v1, :old
+
+    new-instance v0, Li9/i;
+
+    invoke-direct {v0, p1}, Li9/i;-><init>(Landroid/view/ViewGroup;)V
+
+    iput-object v0, p0, Lp1/t;->a:Li9/i;
+
+    :old
+    return-void"""),
+    ("""    .locals 0
+
+    iget-object p0, p0, Lp1/t;->a:Li9/i;
+
+    iget-object p0, p0, Li9/i;->e:Ljava/lang/Object;
+
+    check-cast p0, Landroid/view/ScrollFeedbackProvider;
+
+    invoke-interface {p0, p1, p2, p3, p4}, Landroid/view/ScrollFeedbackProvider;->onScrollLimit(IIIZ)V
+
+    return-void""",
+     """    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x23
+
+    if-lt v0, v1, :old
+
+    iget-object p0, p0, Lp1/t;->a:Li9/i;
+
+    iget-object p0, p0, Li9/i;->e:Ljava/lang/Object;
+
+    check-cast p0, Landroid/view/ScrollFeedbackProvider;
+
+    invoke-interface {p0, p1, p2, p3, p4}, Landroid/view/ScrollFeedbackProvider;->onScrollLimit(IIIZ)V
+
+    :old
+    return-void"""),
+    ("""    .locals 0
+
+    iget-object p0, p0, Lp1/t;->a:Li9/i;
+
+    iget-object p0, p0, Li9/i;->e:Ljava/lang/Object;
+
+    check-cast p0, Landroid/view/ScrollFeedbackProvider;
+
+    invoke-interface {p0, p1, p2, p3, p4}, Landroid/view/ScrollFeedbackProvider;->onScrollProgress(IIII)V
+
+    return-void""",
+     """    .locals 2
+
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v1, 0x23
+
+    if-lt v0, v1, :old
+
+    iget-object p0, p0, Lp1/t;->a:Li9/i;
+
+    iget-object p0, p0, Li9/i;->e:Ljava/lang/Object;
+
+    check-cast p0, Landroid/view/ScrollFeedbackProvider;
+
+    invoke-interface {p0, p1, p2, p3, p4}, Landroid/view/ScrollFeedbackProvider;->onScrollProgress(IIII)V
+
+    :old
+    return-void"""),
+]
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -214,6 +312,23 @@ def main(argv=None):
     else:
         bad.append("%s: expected one ACTION_SCROLL_IN_DIRECTION read, found %d"
                    % (FIELD_CALL, text.count(FIELD_BEFORE)))
+
+    path = os.path.join(args.tree, FEEDBACK_FILE)
+    with open(path, encoding="utf-8") as fh:
+        text = fh.read()
+    done = 0
+    for before, after in FEEDBACK:
+        if after in text:
+            done += 1
+        elif before in text:
+            text = text.replace(before, after, 1)
+            done += 1
+        else:
+            bad.append("%s: the scroll-feedback shape this file expects is not there" % FEEDBACK_FILE)
+    if done == len(FEEDBACK):
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        print("ScrollFeedbackProvider (API 35): p1/t guarded at the constructor and both call paths")
 
     if bad:
         for b in bad:
