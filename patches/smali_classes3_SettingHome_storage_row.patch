@@ -1,3 +1,4 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingHome.smali b/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingHome.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingHome.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingHome.smali
 @@ -4482,7 +4482,7 @@
@@ -9,7 +10,7 @@
  
      invoke-super {p0, p1, p2}, Lcom/sec/android/app/myfiles/ui/settings/fragment/SettingPreferenceFragment;->onCreatePreferences(Landroid/os/Bundle;Ljava/lang/String;)V
  
-@@ -4490,6 +4490,60 @@
+@@ -4490,6 +4490,61 @@
  
      invoke-virtual {p0, p1}, Landroidx/preference/c0;->addPreferencesFromResource(I)V
  
