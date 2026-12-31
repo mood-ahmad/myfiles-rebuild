@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3149d3b612f879ac5e301c2303ee527e68477acc -->
+<!-- state_commit: 2be1e58c4c0685afad4c795bec7d6ba1436ce7ff -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -229,6 +229,13 @@ Each one exists because it failed first.
   be turned into a fresh baseline is not a ratchet.
 - **The repo identity is re-checked after every rebase.** *Failure:* two commits landed authored "Instinct
   Agent" because a rebase dropped the repo-level identity and the machine-wide fallback took over.
+- **Every branch has exactly one owner, and it is written down here.** `main` is owned by the port work;
+  `port/aosp` is **closed** - read-only, and pushing to it is a failure however good the commits are. An
+  agent commits only to a branch it owns, and when it runs out of its own work it reports that and stops
+  touching the repository rather than moving into another lane. *Incident:* two overlapping runs of the
+  same agent each had a checkout, both pushed, and `main` and `port/aosp` diverged 19 commits apart within
+  one hour - the merge that fixed it had to reconcile two gates that had both been numbered 6 and two
+  patches that had both edited `AccessibilityUtils.smali`.
 - **Push often.** *Failure:* work sat uncommitted through a run that hit its duration limit, and the next
   run had to rediscover it from a diff.
 - **The keystore never enters the repository, and no personal data about the owner ever does.** *Failure:*

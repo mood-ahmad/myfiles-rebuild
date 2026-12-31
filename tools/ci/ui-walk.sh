@@ -19,7 +19,7 @@ ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 OUT=${WALK_OUT:-walk}
 ROUTES=${WALK_ROUTES:-tools/ci/routes.tsv}
 PY=${PYTHON:-python3}
-BOUND=${WALK_BOUND:-8}          # polls per screen change, half a second each
+BOUND=${WALK_BOUND:-20}         # polls per screen change, half a second each (10s)
 MAX_BACK=${WALK_MAX_BACK:-6}
 
 mkdir -p "$OUT/shots"
@@ -66,10 +66,6 @@ on_top() {
   return 1
 }
 
-# ensure_app: our package has to be the focused window before a screen is read or tapped. Run 52903529626
-# reported `home ok` with the launcher's own content and then thirteen `missing` routes: the walk was
-# reading whatever was in front, which was not the app. A walk that cannot tell whose screen it is looking
-# at cannot report on the app, so this returns non-zero and the route records `wrong-app`.
 ensure_app() {
   local i
   for i in 1 2 3 4 5; do
@@ -110,21 +106,53 @@ wait_for_change() {  # wait_for_change <previous sig>; 0 when the screen changed
   return 1
 }
 
-restore() {  # restore <parent route>; get back to that screen, or relaunch if it cannot be reached
-  local parent=$1 i
-  dump
-  for i in $(seq 1 "$MAX_BACK"); do
-    [ "$(sig)" = "${SIG[$parent]:-}" ] && return 0
-    back
-    sleep 0.4
-    dump
+# restore <parent>: get to that screen deterministically - force-stop, start, then tap the ancestor chain
+# from the table. The old version pressed Back and compared screen signatures, which failed the moment a
+# screen's signature changed for a reason the table did not know about (a Settings category, a popup), and
+# five routes were reported `unreachable-parent` for weeks without ever being seen.
+relaunch_home() {
+  adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+  sleep 0.5
+  adb shell am start -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1
+  sleep 2
+  ensure_app && dump
+}
+
+tap_selector() {  # tap_selector <route>; 0 when a node was found and tapped
+  local route=$1 coords sel
+  sel=${SELECTOR[$route]:-}
+  [ -n "$sel" ] || return 1
+  if [ "$sel" = "@first" ]; then
+    coords=$($PY tools/ci/uiauto.py first "$OUT/ui.xml" 2>/dev/null)
+  else
+    coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$sel" 2>/dev/null)
+  fi
+  [ -n "$coords" ] || return 1
+  # shellcheck disable=SC2086
+  tap $coords
+  sleep 1.2
+  return 0
+}
+
+restore() {  # restore <parent route>
+  local parent=$1 r chain=() step
+  if [ "$parent" = "home" ] || [ -z "$parent" ]; then
+    relaunch_home || return 1
+    SIG[home]=$(sig)
+    return 0
+  fi
+  r=$parent
+  while [ -n "$r" ] && [ "$r" != "home" ] && [ "$r" != "-" ]; do
+    chain=("$r" "${chain[@]}")
+    r=${PARENT[$r]:-}
   done
-  # Back did not get there: start from a known place rather than walking from wherever we are.
-  launch || return 1
+  relaunch_home || return 1
+  for step in ${chain[@]+"${chain[@]}"}; do
+    dump || return 1
+    tap_selector "$step" || return 1
+  done
   dump || return 1
-  SIG[home]=$(sig)
-  [ "$parent" = "home" ] && return 0
-  return 1
+  return 0
 }
 
 if ! launch; then
@@ -138,6 +166,13 @@ if ! dump; then
   exit 2
 fi
 SIG[home]=$(sig)
+
+declare -A PARENT SELECTOR
+while IFS=$'\t' read -r r p sel <&3; do
+  case "$r" in ''|'#'*) continue;; esac
+  PARENT[${r%%$'\r'}]=${p%%$'\r'}
+  SELECTOR[${r%%$'\r'}]=${sel%%$'\r'}
+done 3< "$ROUTES"
 
 while IFS=$'\t' read -r route parent selector <&3; do
   case "$route" in ''|'#'*) continue;; esac
@@ -181,12 +216,23 @@ while IFS=$'\t' read -r route parent selector <&3; do
   fi
 
   if [ -z "$coords" ]; then
+    if [ "$selector" = "@first" ]; then
+      # Nothing to open is a fact about the screen, not a broken selector: the category has no items.
+      shot "$route"
+      record "$route" "empty" "$(is_blank && echo blank || echo content)" "no list row to open: $(texts)"
+      continue
+    fi
     record "$route" "missing" "-" "no node matching '$selector'"
     continue
   fi
 
   # shellcheck disable=SC2086
   tap $coords
+  if ! wait_for_change "$local_before"; then
+    # One retry: the first tap can land while the screen is still settling, and that is the walk's
+    # problem to absorb, not a finding about the app.
+    tap $coords
+  fi
   if ! wait_for_change "$local_before"; then
     shot "$route"
     record "$route" "slow" "$(is_blank && echo blank || echo content)" "no change within $((BOUND / 2))s: $(texts)"

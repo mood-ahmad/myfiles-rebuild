@@ -8,6 +8,9 @@
 # screenshot name and the name a defect is reported under, which is why it reads like a path.
 #
 # @first means "the first real list row on this screen" - a folder in a category, a file in a folder.
+# A screen with no rows reports `empty`, not `missing`: the category is empty, the selector is fine.
+# home/apk was removed: it asked for a tile reading "APK" and the tile says "Install files", which
+# home/install already covers. One route, one screen, and a selector that matches the shipped text.
 
 home	-	-
 home/downloads	home	Downloads
@@ -17,7 +20,6 @@ home/images	home	Images
 home/images/first	home/images	@first
 home/audio	home	Audio
 home/videos	home	Videos
-home/apk	home	APK
 home/install	home	Install files
 home/recent	home	Recent files
 home/storage	home	Internal storage
