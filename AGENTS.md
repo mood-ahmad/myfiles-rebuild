@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 888b5f6e58b86034403b57eabf489254451e1c72 -->
+<!-- state_commit: bebda291b5b94d66b78f1460a92c6d7037f105a1 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -112,6 +112,27 @@ Consequences, and they matter:
 - `settings/notifications` is still `missing` after three real swipes, so that one is a measured absence
   now rather than an untested guess.
 - The four `unreachable-parent` rows above are new and are the restore path's problem, not the app's.
+
+### The wall the working swipe found: `ScrollFeedbackProvider`
+
+Run `52966949642` (33, `bebda291`): **16 ok, 1 missing, 5 unreachable-parent, and a FATAL EXCEPTION the
+walk never saw**. The crash buffers read after the walk (this run is why they exist) name it:
+
+    java.lang.NoClassDefFoundError: Failed resolution of: Landroid/view/ScrollFeedbackProvider;
+      at i9.i.<init>(SourceFile:39)  <- p1.t.<init>  <- p1.t.a
+      <- RecyclerView.getScrollFeedbackProvider  <- scrollByInternal  <- onTouchEvent
+
+`android.view.ScrollFeedbackProvider` is **API 34**. `p1/t` is the app's wrapper and `i9/i`'s ViewGroup
+constructor calls `ScrollFeedbackProvider.createProvider` - a static call that resolves the class, so on
+33 it throws before any branch is taken, and `RecyclerView.getScrollFeedbackProvider` is what a list runs
+on its first scroll. The walk could not have seen this before `8cb88ad9`: no swipe ever moved, so no list
+ever scrolled. **The crash was there the whole time the walk was green.**
+
+The fix keeps the feature where it exists and removes it below the floor: `p1/t`'s constructor builds the
+provider only when `SDK_INT >= 34`, and `b`/`c` return early when the wrapper is null instead of calling
+`iget-object` on it. `RecyclerView`'s six call sites are untouched - they do not null-check the provider,
+which is why returning null from `getScrollFeedbackProvider` is not an option. One patch,
+`patches/smali_classes2_p1_scroll_feedback_floor.patch`, dry-run at zero offset against `tree/`.
 
 ### Two crashes fixed today, and what re-applying needs
 

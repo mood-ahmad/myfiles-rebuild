@@ -83,3 +83,4 @@ smali_stream_to_list_smali_classes3_qh_l.patch
 smali_stream_to_list_smali_classes3_ql_c.patch
 smali_stream_to_list_smali_classes3_wl_g.patch
 smali_classes3_stream_compat.patch
+smali_classes2_p1_scroll_feedback_floor.patch
