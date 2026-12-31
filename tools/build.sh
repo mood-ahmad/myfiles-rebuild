@@ -595,13 +595,15 @@ if ! "$PYTHON" "$ROOT/tools/check_content_authorities.py" --apk "$OUT" --tree "$
 fi
 grep -E "^OK:" "$URI_REPORT" || true
 
-# 7. every resource the manifest references must exist in the table this APK ships. The
-#    manifest is patched from the base APK and the table can come from elsewhere (a
-#    patched copy, or a rebuild when RESOURCE_REBUILD=1); a reference the shipped table
-#    does not define is dropped at install time with nothing said.
+# 7. every resource the manifest references must exist in the table this APK ships, and so
+#    must every id the code loads with a const into a v or p register. The manifest is
+#    patched from the base APK and the table can come from elsewhere (a patched copy, or a
+#    rebuild when RESOURCE_REBUILD=1); a reference the shipped table does not define is
+#    dropped at install time with nothing said. The p-register half is here because
+#    check_resource_ids.py's own scan is v-only and cannot see it.
 MANIFEST_REFS_REPORT=$WORK/verify-manifest-refs.txt
 if ! "$PYTHON" "$ROOT/tools/check_manifest_refs.py" --apk "$OUT" \
-       --aapt2 "$BUILD_TOOLS/aapt2" > "$MANIFEST_REFS_REPORT" 2>&1; then
+       --aapt2 "$BUILD_TOOLS/aapt2" --tree "$TREE" > "$MANIFEST_REFS_REPORT" 2>&1; then
   grep -vE "^OK:" "$MANIFEST_REFS_REPORT" | sed 's/^/   /' || true
   echo "a resource the manifest references is not in the shipped table" >> "$PROBLEMS"
 fi

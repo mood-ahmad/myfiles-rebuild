@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: bc7aa47e34fbb55e5d6cb824380d102625cfa410 -->
+<!-- state_commit: 703827ba0c25571b19d0087041c2f84f25037da2 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -495,10 +495,16 @@ drops Android 13 as well and needs the owner's decision, not ours.
   data-extraction rules - resolve to the same names in both tables, so the manifest is not mispointed.
   But ids do move: 119 of 1,093 drawable ids name a different drawable in the rebuilt table (all of them
   apktool's generated `$name__N` variants), while string, layout, xml, raw and id ids are identical
-  entry for entry. The drawable range 0x7f080000-0x7f0805f0 is 1,521 ids wide and the code names 290 of
-  them with a `const` into a v register (377 if consts into p registers are counted too); none of those
-  is one of the 119 that moved, which is the only reason the rebuilt APK is safe today - a fact about
-  this tree, not a property of rebuilding. `check_resource_ids.py`'s docstring says exactly this ("the
+  entry for entry. The count of code references, by a definition both readers can derive: distinct ids
+  named by a `const*` instruction into a v **or** p register, excluding literals in the 0x7f range whose
+  type id is not one the table defines (0x7fffffff, 0x7f800000, 0x7fc00000, 0x7fa30c04, 0x7ffe8001,
+  0x7fff0000, 0x7ffffff0/7/d/e, 0x7f7fffff - 11 of them here, all float and sentinel constants that only
+  look like ids). Under that definition this tree names 4,127 ids, 377 of them in the drawable range
+  0x7f080000-0x7f0805f0, and none of those 377 is one of the 119 that moved - which is the only reason
+  the rebuilt APK is safe today, a fact about this tree and not a property of rebuilding.
+  `check_manifest_refs.py --tree` now enforces the code half of this on every build, including the
+  p-register consts `check_resource_ids.py` cannot see (its scan is `v\d+` only; 801 distinct ids in this
+  tree appear only in p registers, 87 of them drawable-range). `check_resource_ids.py`'s docstring says exactly this ("the
   drawable ids shift on every rebuild") and it is right; the check it runs proves every code id still
   resolves, and `check_manifest_refs.py` proves the manifest's do. Both are re-run only against a
   rebuilt table, so whoever next touches RESOURCE_REBUILD=1 has to build with it and re-read those two
