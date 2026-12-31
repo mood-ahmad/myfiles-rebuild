@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: ba3fc0c9b745c07749805360a9ccf91d780f655c -->
+<!-- state_commit: ca0d8037c925b24b237080040c139235e65f3eff -->
 <!-- state_date: 2026-12-31 -->
 
 ## What this is
@@ -250,6 +250,10 @@ The judge is `.github/workflows/aosp-smoke.yml`: a plain AOSP image (`target: de
 logcat, screenshot. Two modes, and the run name says which ran:
 `arch=x86_64 strip_native=true` is the fast judge (Java and smali layer only, no native libraries);
 `arch=arm64-v8a strip_native=false` is the real one and is the only one that can close milestone 1.
+
+If you change this file, set the marker in the same commit, to the commit you are building on - the one
+that is HEAD before your commit. Forgetting it does not fail anything locally; it fails the next CI build,
+which is the worst place to find out.
 
 The marker above names the commit whose tree this file describes - the commit before the one that writes
 it. tools/check_agents.py requires it to equal the parent of the commit that last changed this file, and
