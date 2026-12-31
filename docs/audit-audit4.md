@@ -745,3 +745,23 @@ order:
 
 If something in 1 turns out to be a device question, it becomes a row with the device check named, not a
 guess - the same rule as everywhere else in this file.
+
+### Why `settings/general` and `settings/help` are missing: they do not exist in the shipped app
+
+Answered from the tree, no device needed. `res/xml/settings_home_page.xml` in the decoded tree declares
+every row the settings screen has, and the full list of titles is: About, Allow mobile data usage, Cloud
+accounts, Edit home, File management, Advanced, Privacy, Contact us, Customization service, Permissions,
+Labs, Select text in images, Show cloud files in categories, Show hidden files, Use in-app viewer, Show
+file summaries, Show on apps screen. **There is no General row and no Help row** - not hidden, not
+`isPreferenceVisible="false"`, absent from the file. And there is no `general` or `help` title string in
+`res/values/strings.xml` either, only unrelated `smartcard_general_*` and `broker_helper_*` keys.
+
+So the two remaining screens are not a defect and not a regression: they are rows the shipped app never
+had, exactly like Storage and Notifications before his patches added them. What the milestone needs for
+each is therefore additive and small - a preference in `settings_home_page.xml`, a key and a title string,
+a route in `tools/ci/routes.tsv`, and whatever page the row opens. That is the same shape as
+`smali_classes3_SettingHome_settings_rows.patch`, which is the patch to extend, and it is the answer to
+"why is this missing" that a reader would otherwise spend an hour on.
+
+`settings/storage` and `settings/notifications` reached `ok` the same way, which is the evidence that the
+shape works.
