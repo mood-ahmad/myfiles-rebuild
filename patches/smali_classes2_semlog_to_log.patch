@@ -1,0 +1,51 @@
+diff --git a/smali_classes2/nd/a.smali b/smali_classes2/nd/a.smali
+--- a/smali_classes2/nd/a.smali
++++ b/smali_classes2/nd/a.smali
+@@ -18,7 +18,7 @@
+ 
+     move-result-object p0
+ 
+-    invoke-static {p0, p1}, Lcom/samsung/android/util/SemLog;->d(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {p0, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+@@ -38,7 +38,7 @@
+ 
+     move-result-object v0
+ 
+-    invoke-static {v0, p0, p1}, Lcom/samsung/android/util/SemLog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++    invoke-static {v0, p0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+diff --git a/smali_classes2/zc/a.smali b/smali_classes2/zc/a.smali
+--- a/smali_classes2/zc/a.smali
++++ b/smali_classes2/zc/a.smali
+@@ -10,7 +10,7 @@
+     :try_start_0
+     const-string v0, "DeviceSearch_IndexModule"
+ 
+-    invoke-static {v0, p0}, Lcom/samsung/android/util/SemLog;->d(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {v0, p0}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+@@ -24,7 +24,7 @@
+     :try_start_0
+     const-string v0, "DeviceSearch_IndexModule"
+ 
+-    invoke-static {v0, p0, p1}, Lcom/samsung/android/util/SemLog;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++    invoke-static {v0, p0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
+@@ -42,7 +42,7 @@
+ 
+     move-result-object p0
+ 
+-    invoke-static {p0, p1}, Lcom/samsung/android/util/SemLog;->e(Ljava/lang/String;Ljava/lang/String;)I
++    invoke-static {p0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 
