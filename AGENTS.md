@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 77029e214dcdcb951aa965c8fd2355587352b3ae -->
+<!-- state_commit: 7759400cfe4df7067593bbf5b2ebcbd40d8d96e0 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -403,6 +403,11 @@ This is the part that caught the real defects; keep it.
   the truncated zip still on disk under the user's chosen name - a file that looks real and opens with an
   error. The cleanup belongs in the failure path itself, not in a caller that may never see it.
 
+- The compress scenario now proves which bytes the device ran before it believes any result: it records
+  the sha256 of the APK it built and of the APK it pulls back off the device, plus `pm path` and the
+  versionCode, and fails when the two differ. Measured on 29b42054: built and installed were both
+  `a6b62ab9...`, versionCode 1560303209, so that run's evidence is about the built APK. Keep the check:
+  a run that cannot answer it proves nothing, and the answer is cheap.
 - The forced-failure scenario for the compress path (`tools/ci/compress-failure.sh`,
   `.github/workflows/compress-failure.yml`) runs on a **push** to the branch that carries it, not on
   `workflow_dispatch`: dispatch resolves a workflow that exists on the default branch, and the default
