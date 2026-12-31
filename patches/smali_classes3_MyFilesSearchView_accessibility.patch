@@ -1,0 +1,12 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/widget/MyFilesSearchView.smali b/smali_classes3/com/sec/android/app/myfiles/ui/widget/MyFilesSearchView.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/widget/MyFilesSearchView.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/widget/MyFilesSearchView.smali
+@@ -1562,7 +1562,7 @@
+ 
+     if-eqz p1, :cond_3
+ 
+-    invoke-virtual {p1}, Landroid/widget/EditText;->semRequestAccessibilityFocus()Z
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semRequestAccessibilityFocus(Landroid/view/View;)Z
+ 
+     :cond_3
+     iget-object p1, p0, Lcom/sec/android/app/myfiles/ui/widget/MyFilesSearchView;->activity:Landroidx/fragment/app/q0;

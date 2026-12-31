@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: f5105e26d677f66d516ce39d97ad6370892093c1 -->
+<!-- state_commit: 86b511b62a87ec520f5cfa888bad075c103ffa90 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -302,6 +302,13 @@ This is the part that caught the real defects; keep it.
   counted, every call on AOSP still throws and fills in a stack trace, and the call is still made by a
   resolving instruction the verifier had to look at. The three now go through `HiddenApiCompat`, with the
   defaults the handlers were producing (`-1` for the lid state, nothing for the other two).
+- A fallback that is worse than the crash it replaces: the accessibility members
+  (`semRequestAccessibilityFocus`, `semClearAccessibilityFocus`, `semIsScreenReaderEnabled`) all have a
+  real AOSP counterpart, so their wrappers call it - `requestAccessibilityFocus`,
+  `clearAccessibilityFocus`, `isTouchExplorationEnabled` - rather than returning false. A default of
+  false would have told a TalkBack user their screen reader was off and skipped the handling written for
+  them, which is a silent wrong answer rather than a crash. When a member has an AOSP twin, the wrapper
+  calls the twin.
 - A wrapper that existed and five call sites that did not use it: `HiddenApiCompat.semIsPopOver` was
   written for `Configuration.semIsPopOver`, `yl/b:77` used it, and six other sites still called the
   member directly - the insets path among them. A wrapper is not adopted by existing it; every call site
@@ -480,7 +487,7 @@ drops Android 13 as well and needs the owner's decision, not ours.
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
 - Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
-  across 14 classes, and 24 references to Samsung members on AOSP types (19 members). Both measured at the commit this marker
+  across 14 classes, and 18 references to Samsung members on AOSP types (15 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.
