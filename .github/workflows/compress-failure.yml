@@ -61,10 +61,10 @@ jobs:
         if: env.KS_B64 != ''
         run: |
           chmod +x tools/build.sh
-          # The probe is diagnostic only: it logs which branch of KnoxCompat.getKnoxInfoForApp runs,
-          # because the device reports a null Bundle out of a method whose every path returns one.
-          # EXTRA_PATCHES is empty in every other build, and tools/ci/diag/ is never in patches/ORDER.
-          EXTRA_PATCHES=tools/ci/diag/knox-probe.patch SMOKE_STRIP_NATIVE=1 ./tools/build.sh
+          # The KNOXDIAG probe that answered the tl/d0 question has been removed, as agreed: a logging
+          # build that quietly survives becomes the thing someone ships. The EXTRA_PATCHES hook stays,
+          # empty here, for the next question that needs one.
+          SMOKE_STRIP_NATIVE=1 ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
 
       - name: No signing secrets
