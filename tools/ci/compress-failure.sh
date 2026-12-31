@@ -193,7 +193,25 @@ dump "selected"
 record "selected" "screen" "$(texts selected)"
 
 # ---------------------------------------------------------------- 4. compress
-echo "== 4/6 start the compress =="
+# ---------------------------------------------------------------- 4. take the space away
+# Deleting the sources does not force this failure: two runs did it, one of them within 300ms of the confirm
+# tap with every source file already unlinked, and the compressor still finished a 168MB archive - it holds
+# what it opened, and unlink does not take that away. The failure that is deterministic is running out of
+# space: the archive is written to its destination path as it goes, so filling the sdcard to a few tens of
+# megabytes leaves the write to fail part way through with ENOSPC.
+echo "== 4/6 leave the operation almost no space =="
+free_kb=$(adb shell "df /sdcard | tail -1 | awk '{print \$4}'" </dev/null 2>/dev/null | tr -d '\r ')
+record "space" "before" "${free_kb:-?} KB free before the filler"
+if [ -n "${free_kb:-}" ] && [ "$free_kb" -gt 120000 ]; then
+  fill_mb=$(( (free_kb - 40000) / 1024 ))
+  echo "   filling ${fill_mb}MB, leaving about 40MB free"
+  adb shell "dd if=/dev/zero of=$PARENT/filler bs=1M count=$fill_mb 2>/dev/null; sync" </dev/null >/dev/null 2>&1
+fi
+free_kb=$(adb shell "df /sdcard | tail -1 | awk '{print \$4}'" </dev/null 2>/dev/null | tr -d '\r ')
+record "space" "after" "${free_kb:-?} KB free with the filler in place"
+
+
+echo "== 5/6 start the compress =="
 # A long press puts the file into selection mode; the selection bar carries Move, Copy, Delete all and More
 # options, and Compress lives behind that overflow. (No Select all item exists in this bar.)
 tap_text "overflow" "More options" "More" || exit 1
@@ -242,17 +260,7 @@ if grep -q "FATAL EXCEPTION\|AndroidRuntime" "$OUT/crash-compress-run.txt" 2>/de
 fi
 record "compress-alive" "alive" "no crash block after the confirm tap"
 
-# ---------------------------------------------------------------- 5. pull the rug at once
-# Two runs in a row the archive was finished before the first poll saw it (49.51MB from 3000 small files,
-# then 167MB from 40 x 4MB), because this device zips random data at roughly 80MB/s and a half-second poll
-# is far too slow to catch it mid-write. So the sources go the instant the operation starts, before anything
-# is polled: the compressor enumerates a folder that is emptying under it, which is the failure this
-# scenario exists to produce.
-echo "== 5/6 delete the sources the moment the operation starts =="
-adb shell "rm -rf $DIR/f*" </dev/null >/dev/null 2>&1
-record "delete" "done" "$(adb shell "ls $DIR | wc -l" </dev/null 2>/dev/null | tr -d '\r ') files left immediately after the confirm tap"
-
-# ---------------------------------------------------------------- 6. did the archive appear, and is it gone
+# ---------------------------------------------------------------- 5. did the archive appear, and is it gone
 echo "== 6/6 watch the archive from the moment the operation started =="
 seen=""
 last=""
