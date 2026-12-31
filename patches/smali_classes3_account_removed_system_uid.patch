@@ -1,0 +1,25 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/AccountRemovedReceiver.smali b/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/AccountRemovedReceiver.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/AccountRemovedReceiver.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/AccountRemovedReceiver.smali
+@@ -43,6 +43,21 @@
+ .method public final onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+     .locals 3
+ 
++    # android.accounts.action.ACCOUNT_REMOVED is not a protected broadcast: any app can send it, with an
++    # accountType and authAccount of its choosing, and everything below acts on those two values. The real
++    # event comes from AccountManagerService as the system uid, so anything else is not this app's account
++    # being removed. The check is first because the Kotlin null checks below reuse p0.
++    invoke-virtual {p0}, Landroid/content/BroadcastReceiver;->getSendingUid()I
++
++    move-result v0
++
++    const/16 v1, 0x3e8
++
++    if-eq v0, v1, :sending_uid_ok
++
++    return-void
++
++    :sending_uid_ok
+     const-string p0, "context"
+ 
+     invoke-static {p1, p0}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
