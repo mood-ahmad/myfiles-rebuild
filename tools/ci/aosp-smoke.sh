@@ -8,6 +8,11 @@ APK=${APK:?APK must be set}
 PKG=${PKG:-com.mhmdahmd.myfiles}
 ACT=$PKG/com.sec.android.app.myfiles.ui.MainActivity
 
+ADB_BIN="$(command -v adb)"
+ADB_TIMEOUT="${ADB_TIMEOUT:-30s}"
+adb() { timeout "$ADB_TIMEOUT" "$ADB_BIN" "$@"; }
+
+
 # Record the exact bytes this run tests, before anything else touches them. An APK that is not kept
 # cannot be tied to the crash it produced: the build log prints one md5 for a file that is thrown away,
 # and every later claim about which tree a crash came from becomes unattributable. The dex hashes are

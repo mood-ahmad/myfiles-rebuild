@@ -11,6 +11,10 @@
 set -uo pipefail
 
 PKG=${PKG:?PKG must be set}
+ADB_BIN="$(command -v adb)"
+ADB_TIMEOUT="${ADB_TIMEOUT:-30s}"
+adb() { timeout "$ADB_TIMEOUT" "$ADB_BIN" "$@"; }
+
 ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
 MODE=${MODE:-reachable}
 OUT=${OUT:-update-channel}
