@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: f54fb29c15f4aede4c7509646e8f91636b44a9da -->
+<!-- state_commit: 98661a71fe7d76ef4f80152155e3ff7ca6dd1978 -->
 <!-- state_date: 2026-12-31 -->
 
 ## What this is
@@ -261,17 +261,21 @@ refuses when HEAD has moved more than a few commits past that commit.
 
 ## Current state
 
-- Floor 33. The artifact reports it: `aapt2 dump badging` says `minSdkVersion:'33'`. Android 11 and 12
-  cannot install it, which was a deliberate trade for dropping a whole class of structural wall.
-- The app now gets through `Application.onCreate`, through `MainActivity.onCreate`'s permission and
-  manager setup, and into the activity itself on a plain AOSP API 34 image. It does not yet survive a
-  full launch: each judge run ends at the next Samsung member the code touches, and each one is fixed
-  and re-measured.
-- Counters, both ratcheted in `build.sh`: 62 class operands naming a Samsung class AOSP never has
-  (16 classes), and 49 references to Samsung members on AOSP types (29 members). A guard around a call
-  is not a wrapper: the site stays counted until it goes through a compat.
-- The judge's harness now grants permissions up front, treats only a FATAL EXCEPTION in our own process
-  as a crash, and takes the screenshot it always promised.
+- Floor 33 in the artifact. The fast judge is green: run 52899575728 installed, launched, and the app
+  stayed up with the real My Files home screen on a plain AOSP API 34 image - tiles, Recent files,
+  storage, the search bar.
+- `tools/ci/ui-walk.sh` walks the app by a route table (`tools/ci/routes.tsv`): a screenshot per route,
+  crashes recorded against the screen they happened on, the walk continuing past them, one report. The
+  smoke script runs it after a clean launch and the artifact carries it.
+- Counters, ratcheted in `build.sh`: 62 class operands naming a Samsung class AOSP never has, and 49
+  references to Samsung members on AOSP types. A guard around a call is not a wrapper; the site stays
+  counted until it goes through a compat.
+- The compat classes are `HiddenApiCompat`, `KnoxCompat` and `UserIdCompat`. Every method in them follows
+  one rule, learned by breaking it four times in one night: default in a register from the first
+  instruction, reflective call inside a catch for Throwable, every path returns, nothing from reflection
+  is unboxed without a null check. A VerifyError or an NPE inside a compat is invisible to a green build;
+  only the judge finds it.
+- The arm64 run with native libraries present has not passed yet. That is the one that closes milestone 1.
 
 ## The next three steps
 
