@@ -55,9 +55,11 @@ def main():
     if not last:
         print("REFUSE: %s has no commit history in this repository" % args.file, file=sys.stderr)
         return 1
-    if not (last.startswith(commit) or commit.startswith(last)):
-        print("REFUSE: %s names state_commit %s but the file was last changed at %s; the marker and the "
-              "commit must agree" % (args.file, commit[:8], last[:8]), file=sys.stderr)
+    parent = git(args.repo, "rev-parse", last + "^").stdout.strip()
+    if not (parent.startswith(commit) or commit.startswith(parent)):
+        print("REFUSE: %s names state_commit %s but the commit before it was last changed is %s; the "
+              "marker must name the tree the file describes, which is the commit before the one that "
+              "writes it" % (args.file, commit[:8], parent[:8]), file=sys.stderr)
         return 1
 
     counted = git(args.repo, "rev-list", "--count", "%s..HEAD" % last)

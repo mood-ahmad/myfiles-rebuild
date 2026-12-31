@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 202ca7a951f57b11ebe41c3fc03fc6bda20bb18e -->
+<!-- state_commit: 3994997141de80d1eb97a04d88b27b23cb9a4ca5 -->
 <!-- state_date: 2026-12-31 -->
 
 ## What this is
@@ -130,6 +130,10 @@ The judge is `.github/workflows/aosp-smoke.yml`: a plain AOSP image (`target: de
 logcat, screenshot. Two modes, and the run name says which ran:
 `arch=x86_64 strip_native=true` is the fast judge (Java and smali layer only, no native libraries);
 `arch=arm64-v8a strip_native=false` is the real one and is the only one that can close milestone 1.
+
+The marker above names the commit whose tree this file describes - the commit before the one that writes
+it. tools/check_agents.py requires it to equal the parent of the commit that last changed this file, and
+refuses when HEAD has moved more than a few commits past that commit.
 
 ## Current state
 
