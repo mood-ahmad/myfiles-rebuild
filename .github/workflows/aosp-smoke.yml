@@ -70,21 +70,20 @@ jobs:
           script: |
             set +e
             adb logcat -c
-            echo "== install ==" | tee install.log
-            adb install -r "$APK" 2>&1 | tee -a install.log
+            adb install -r "$APK" > install.log 2>&1
             INSTALL=$?
-            if [ $INSTALL -ne 0 ]; then
-              echo "::error::install failed (exit $INSTALL) - see install.log"
-              adb shell getprop ro.build.version.sdk | tee -a install.log
-              exit 1
-            fi
-            echo "== launch ==" | tee launch.log
-            adb shell am start -W -n com.moodahmad.filez.manager/com.sec.android.app.myfiles.ui.MainActivity 2>&1 | tee -a launch.log
+            cat install.log
+            adb shell getprop ro.build.version.sdk > sdk.txt
+            echo "install exit: $INSTALL, device sdk: $(cat sdk.txt)"
+            if [ "$INSTALL" -ne 0 ]; then echo "::error::install failed (exit $INSTALL): $(tail -2 install.log)"; exit 1; fi
+            adb shell am start -W -n com.moodahmad.filez.manager/com.sec.android.app.myfiles.ui.MainActivity > launch.log 2>&1
+            cat launch.log
             sleep 15
-            adb shell pidof com.moodahmad.filez.manager | tee -a launch.log
+            adb shell pidof com.moodahmad.filez.manager > pid.txt
+            cat pid.txt
             adb logcat -d > logcat.txt
-            echo "== crashes =="
-            grep -E "FATAL EXCEPTION|AndroidRuntime|NoClassDefFoundError|ClassNotFoundException" logcat.txt | head -40 | tee crashes.txt
+            grep -E "FATAL EXCEPTION|AndroidRuntime|NoClassDefFoundError|ClassNotFoundException" logcat.txt | head -40 > crashes.txt
+            cat crashes.txt
             adb exec-out screencap -p > screen.png
             if [ -s crashes.txt ]; then echo "::error::crash on launch, see crashes.txt"; exit 1; fi
             echo "launched with no crash"
@@ -97,6 +96,8 @@ jobs:
           path: |
             install.log
             launch.log
+            sdk.txt
+            pid.txt
             logcat.txt
             crashes.txt
             screen.png

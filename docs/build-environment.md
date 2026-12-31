@@ -9,7 +9,7 @@ is missing, so run that first; this page says why each one is required and where
 | JDK | Temurin/OpenJDK **17.0.21.1+2** | Adoptium: <https://adoptium.net/temurin/releases/?version=17>. Any 17.x JDK works; apktool and apksigner both need 11 or newer, and 17 is what has been tested |
 | Android build-tools | **35.0.0** | `sdkmanager "build-tools;35.0.0"` from the Android command-line tools. 35 is the minimum, not a preference: `zipalign -P 16` (16 KiB page alignment for native libraries) first appears there, and the build refuses a set whose zipalign cannot do it |
 | apktool | **2.9.3**, vendored | `tools/apktool.jar`, committed. Nothing to install |
-| signing keystore | debug key, alias `dbg`, certificate SHA-256 `bb9ebb9aca85f2edfd98f70dd5242b0eccf7439df0e6ffd6c4c9113c82da11ff`, valid to 2054-05-17 | **not in this repository, and must not be.** See below |
+| signing keystore | release key generated 2026-12-31, alias `myfiles-release`, certificate SHA-256 `7abf95a8dd2855f5693f94b494a8c35601abbc2b9e5d06b075e5e8f5ef84c4ad`, valid to 2056-12-19 | **not in this repository, and must not be.** See below |
 
 ## Environment variables the build reads
 
@@ -31,7 +31,16 @@ Every APK this project publishes is signed with one certificate, and that is wha
 install over the last build on the same phone: Android refuses an APK signed by a different key with
 the same package name. Losing the key means every user has to uninstall and lose their app data.
 
-So the file is kept out of the repository, and only its public fingerprint is recorded here. It is the
+The previous key (certificate `bb9ebb9a...11ff`, alias `dbg`) signed every build up to and including
+v0.2.11 and was retired on 2026-12-31 at the user's decision. An APK signed with it cannot be updated
+in place by an APK signed with the new key, so one uninstall is required on each device - see the note
+at the end of this page.
+
+So the file is kept out of the repository, and only its public fingerprint is recorded here. The key
+itself lives only as the four GitHub Actions secrets on this repository (KEYSTORE_B64,
+KEYSTORE_STORE_PASSWORD, KEYSTORE_KEY_ALIAS, KEYSTORE_KEY_PASSWORD), which means the workflow is the
+only place a signed APK can be produced: a local build has no copy of the key, and a local build signed
+with a different key is refused by check-release, by design. It is the
 line above, and `tools/check-release.py` refuses any APK whose signing certificate does not match it,
 so a build with the wrong key fails instead of shipping something nobody can install over.
 
@@ -39,3 +48,15 @@ To rebuild on a new machine, restore the keystore file from wherever the user ke
 manager or an encrypted backup, not a git remote), set `KEYSTORE` to its path, and run
 `tools/check-env.sh`. The check prints the certificate fingerprint of the keystore it finds, which is
 the quickest way to confirm the restored file is the right one before a build.
+
+## The one-time uninstall
+
+Android will not install an APK signed by a different key over one signed by another, so the first build
+signed with the new key needs the old app removed first:
+
+1. Uninstall com.moodahmad.filez.manager from the phone.
+2. Install the new APK.
+
+What that costs: the app's own data - its settings, search history and cached thumbnails - because
+uninstalling removes the app's private storage. Files on the device are untouched: they are not in the
+app's private storage, and this app does not move them there. Nothing else is affected.

@@ -57,11 +57,13 @@ def signing_blocks(apk):
     return found
 
 
-# The certificate every build must be signed with. It is the debug key this project has used for
-# every release, and it is what lets a new APK install over the previous one on the same phone.
+# The certificate every build must be signed with. It is what lets a new APK install over the previous
+# one on the same phone. Rotated on 2026-12-31: the old debug certificate
+# bb9ebb9aca85f2edfd98f70dd5242b0eccf7439df0e6ffd6c4c9113c82da11ff signed every build up to and
+# including v0.2.11 and is retired; builds signed with it will be refused from now on.
 # The keystore itself is not in the repo (see docs/build-environment.md); this is its public
 # fingerprint, which is safe to record and is what the check below compares against.
-EXPECTED_CERT_SHA256 = "bb9ebb9aca85f2edfd98f70dd5242b0eccf7439df0e6ffd6c4c9113c82da11ff"
+EXPECTED_CERT_SHA256 = "7abf95a8dd2855f5693f94b494a8c35601abbc2b9e5d06b075e5e8f5ef84c4ad"
 
 
 def cert_sha256(apk, apksigner):
