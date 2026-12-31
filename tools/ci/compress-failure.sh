@@ -268,20 +268,32 @@ if [ "$MODE" = "cancel" ]; then
   # its final size almost at once and offers no control. The app runs the work in OperationService and posts
   # a notification for it, which is where a person would cancel from.
   echo "== cancel: pull the shade and look for the operation's cancel =="
-  sleep 2
+  # Wait for the dialog to go first. Run 52959556863 opened the shade while the dialog still had focus, so
+  # the shade never came down, the dump still showed the dialog, and "Cancel at 90 313" was the dialog's
+  # Cancel button - the operation was never cancelled and the run said "still-there" about a finished archive.
+  i=0
+  while [ "$i" -lt 24 ]; do
+    sleep 0.5
+    dump "cancel-wait"
+    if ! grep -q "Compress folder" "$OUT/ui-cancel-wait.xml" 2>/dev/null; then break; fi
+    i=$((i+1))
+  done
+  record "cancel-wait" "dialog-gone" "waited $((i/2))s for the dialog to close"
   adb shell cmd statusbar expand-notifications </dev/null >/dev/null 2>&1
   sleep 2
   dump "cancel-shade"
   record "cancel-shade" "screen" "$(texts cancel-shade)"
-  adb shell dumpsys notification --noredact </dev/null 2>/dev/null | tr -d '\r' | grep -i -A3 -B3 "myfiles\|compress" | head -60 > "$OUT/notification.txt"
-  xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-shade.xml" text "Cancel" 2>/dev/null)
-  if [ -z "$xy" ]; then xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-shade.xml" text "CANCEL" 2>/dev/null); fi
-  if [ -n "$xy" ]; then
-    tap_xy $xy
-    record "cancel" "tapped" "Cancel at $xy in the shade"
+  adb shell dumpsys notification --noredact </dev/null 2>/dev/null | tr -d '\r' | grep -i -A6 "Compressing\|myfiles" | head -80 > "$OUT/notification.txt"
+  if grep -q "Compressing items" "$OUT/ui-cancel-shade.xml" 2>/dev/null; then
+    xy=$($PY tools/ci/uiauto.py find "$OUT/ui-cancel-shade.xml" text "Cancel" 2>/dev/null)
+    if [ -n "$xy" ]; then
+      tap_xy $xy
+      record "cancel" "tapped" "the notification's Cancel at $xy"
+    else
+      record "cancel" "no-control" "the operation notification is there but carries no Cancel button"
+    fi
   else
-    adb shell cmd statusbar collapse </dev/null >/dev/null 2>&1
-    record "cancel" "no-control" "no Cancel in the shade either; the operation was left to finish"
+    record "cancel" "shade-empty" "the shade did not show the operation notification"
   fi
   sleep 2
   adb shell cmd statusbar collapse </dev/null >/dev/null 2>&1
