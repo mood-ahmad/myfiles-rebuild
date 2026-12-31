@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Run every guard against a tree that is already decoded, without rebuilding it.
+#
+#   tools/verify.sh                       # checks build/tree, the tree the last build patched
+#   tools/verify.sh path/to/tree          # any decoded tree
+#   API_XML=... tools/verify.sh           # adds the API-level report, which needs the platform's xml
+#
+# Why this exists: every guard in this project runs inside tools/build.sh, which decodes the base APK
+# first. That is right for a build and wrong for a question - "is this tree still clean", "did that edit
+# add a Samsung operand", "is AGENTS.md stale" - because answering one costs a full decode and repack,
+# and because a guard can only be shown to fire by running it against the thing it guards.
+#
+# What it does NOT do: check the environment (that is tools/check-env.sh, and it needs the keystore) or
+# build an APK. It reads a tree and reports. Exit 0 only when every check that ran passed.
+set -uo pipefail
+
+ROOT=$(cd "$(dirname "$0")/../.." && pwd)
+PYTHON=${PYTHON:-python3}
+TREE=${1:-$ROOT/build/tree}
+XML=${API_XML:-}
+
+say()  { printf '%-22s %s\n' "$1" "$2"; }
+fail=0
+bad()  { printf '%-22s %s\n' "$1" "$2" >&2; fail=1; }
+
+[ -d "$TREE" ] || {
+  echo "error: no tree at $TREE - run a build first, or pass one: tools/verify.sh <tree>" >&2
+  exit 1
+}
+
+# shellcheck disable=SC1091
+. "$ROOT/tools/ratchets.env"
+: "${VENDOR_MAX:?ratchets.env did not set VENDOR_MAX}"
+: "${VENDOR_MEMBER_MAX:?ratchets.env did not set VENDOR_MEMBER_MAX}"
+
+echo "tree: $TREE"
+echo
+
+# 1. Classes the tree references and does not contain. A baseline recorded by a build is used when it
+#    is there: without one, the five classes R8 removed from the shipped APK look like defects, and the
+#    point of the check is only what a patch introduced.
+BASELINE=$ROOT/build/known-missing.txt
+if [ -f "$BASELINE" ]; then
+  out=$("$PYTHON" "$ROOT/tools/check_class_refs.py" --tree "$TREE" --baseline "$BASELINE" 2>&1)
+else
+  out=$("$PYTHON" "$ROOT/tools/check_class_refs.py" --tree "$TREE" 2>&1)
+fi
+if [ $? -eq 0 ]; then say "class refs" "OK"; else say "class refs" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
+# 2. Instructions that resolve a Samsung class AOSP never has, held to the ratchets.
+out=$("$PYTHON" "$ROOT/tools/check_vendor_classes.py" --tree "$TREE" --max "$VENDOR_MAX" \
+        --max-members "$VENDOR_MEMBER_MAX" --top 0 2>&1)
+if [ $? -eq 0 ]; then
+  say "vendor operands" "OK ($(printf '%s\n' "$out" | sed -n 's/^OK: \([0-9]*\) site(s).*/\1/p' | head -1) sites, ratchet $VENDOR_MAX)"
+else
+  say "vendor operands" "FAILED (ratchet $VENDOR_MAX / $VENDOR_MEMBER_MAX)"; printf '%s\n' "$out"; fail=1
+fi
+
+# 3. AGENTS.md has to describe this tree, not a past one.
+out=$("$PYTHON" "$ROOT/tools/check_agents.py" --repo "$ROOT" 2>&1)
+if [ $? -eq 0 ]; then say "agents" "OK"; else say "agents" "STALE"; printf '%s\n' "$out"; fail=1; fi
+
+# 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
+#    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
+if [ -n "$XML" ]; then
+  [ -f "$XML" ] || bad "api level" "API_XML points at $XML, which does not exist"
+  if [ -f "$XML" ]; then
+    # Enforce the same floor and baselines build.sh enforces, not a report-only scan: a verify that
+    # passes what the build would fail is worse than no verify, because it is trusted.
+    out=$("$PYTHON" "$ROOT/tools/check_api_level.py" --tree "$TREE" --xml "$XML" \
+          --floors "${API_FLOOR:-33}" --fail-above "${API_FLOOR:-33}" \
+          --baseline "$ROOT/tools/api-floor-baseline.tsv" \
+          --unknown-baseline "$ROOT/tools/api-unknown-baseline.tsv" 2>&1)
+    if [ $? -eq 0 ]; then
+      say "api level" "OK ($(printf '%s\n' "$out" | tail -1))"
+    else
+      say "api level" "FAILED"; printf '%s\n' "$out"; fail=1
+    fi
+    out=$("$PYTHON" "$ROOT/tools/check_guards.py" --tree "$TREE" --xml "$XML" \
+          --floor "${API_FLOOR:-33}" --baseline "$ROOT/tools/api-floor-baseline.tsv" 2>&1)
+    if [ $? -eq 0 ]; then
+      say "api guards" "OK"
+    else
+      say "api guards" "FAILED"; printf '%s\n' "$out"; fail=1
+    fi
+  fi
+else
+  say "api level" "skipped (set API_XML to \$ANDROID_HOME/platforms/android-34/data/api-versions.xml)"
+fi
+
+# 5. Resource ids, which needs the APK they ship in as well as the tree.
+if [ -n "${APK:-}" ]; then
+  [ -f "$APK" ] || bad "resource ids" "APK points at $APK, which does not exist"
+  if [ -f "$APK" ]; then
+    out=$("$PYTHON" "$ROOT/tools/check_resource_ids.py" --apk "$APK" --tree "$TREE" \
+            --aapt2 "${AAPT2:-aapt2}" 2>&1)
+    if [ $? -eq 0 ]; then say "resource ids" "OK"; else say "resource ids" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+  fi
+else
+  say "resource ids" "skipped (set APK=build/filemanager.apk AAPT2=... to run it)"
+fi
+
+echo
+if [ $fail -ne 0 ]; then echo "verify: FAILED" >&2; exit 1; fi
+echo "verify: OK"

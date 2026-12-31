@@ -1,0 +1,14 @@
+diff --git a/smali_classes3/dl/j.smali b/smali_classes3/dl/j.smali
+--- a/smali_classes3/dl/j.smali
++++ b/smali_classes3/dl/j.smali
+@@ -1908,7 +1908,9 @@
+ 
+     invoke-direct {v2, v1}, Ldl/c;-><init>(Ldl/d;)V
+ 
+-    invoke-virtual {v12, v2}, Ljava/util/ArrayList;->addFirst(Ljava/lang/Object;)V
++    const/4 v3, 0x0
++
++    invoke-virtual {v12, v3, v2}, Ljava/util/ArrayList;->add(ILjava/lang/Object;)V
+ 
+     :cond_4
+     invoke-virtual {v12}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;

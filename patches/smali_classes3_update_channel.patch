@@ -1,0 +1,98 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateChannel.smali b/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateChannel.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateChannel.smali
+@@ -0,0 +1,93 @@
++.class public final Lcom/sec/android/app/myfiles/ui/menu/UpdateChannel;
++.super Ljava/lang/Object;
++.source "UpdateChannel.java"
++
++
++# The update channel: one small JSON published by this project, read in the background, compared with the
++# installed version code, and shown as a notification when a newer build exists.
++#
++# The rules this file is written to, and where each one lives in the code:
++#   - never auto-download, never auto-install: the notification opens the download URL in a browser. There is
++#     no install path anywhere in this file.
++#   - no network on the main thread: check() starts a Thread and returns.
++#   - a failed fetch, a malformed body, no connectivity or no notification permission is silent: the worker is
++#     inside one catch for Throwable that returns without a word. No dialog, no retry, no toast.
++#   - no Samsung API: everything here is android.* and java.*.
++#
++# The URL is the project's own raw file, not a Samsung endpoint and not a store listing: it is the one place
++# this port controls, and changing what it serves is a commit rather than a release.
++.field public static final URL:Ljava/lang/String; = "https://raw.githubusercontent.com/mood-ahmad/myfiles-rebuild/update-channel/update/version.json"
++
++.field public static final CHANNEL_ID:Ljava/lang/String; = "my_files_channel_update"
++
++.field public static final NOTIFICATION_ID:I = 0x3e9
++
++
++.method public static check(Landroid/content/Context;)V
++    .locals 3
++
++    if-eqz p0, :done
++
++    :try_start_0
++    new-instance v0, Lcom/sec/android/app/myfiles/ui/menu/UpdateWorker;
++
++    invoke-direct {v0, p0}, Lcom/sec/android/app/myfiles/ui/menu/UpdateWorker;-><init>(Landroid/content/Context;)V
++
++    new-instance v1, Ljava/lang/Thread;
++
++    const-string v2, "myfiles-update-check"
++
++    invoke-direct {v1, v0, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
++
++    invoke-virtual {v1}, Ljava/lang/Thread;->start()V
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :catch_0
++    :done
++    return-void
++.end method
++
++
++# The integer field from the JSON body, or the fallback when the body is not JSON or the field is absent.
++# Separate from the worker so the worker reads as a sequence instead of a nest of try blocks.
++.method public static intField(Ljava/lang/String;Ljava/lang/String;I)I
++    .locals 3
++
++    move v0, p2
++
++    :try_start_0
++    new-instance v1, Lorg/json/JSONObject;
++
++    invoke-direct {v1, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v1, p1, p2}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;I)I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :catch_0
++    return v0
++.end method
++
++
++.method public static stringField(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++    .locals 3
++
++    const/4 v0, 0x0
++
++    :try_start_0
++    new-instance v1, Lorg/json/JSONObject;
++
++    invoke-direct {v1, p0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v1, p1}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :catch_0
++    return-object v0
++.end method

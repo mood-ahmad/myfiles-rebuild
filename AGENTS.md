@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 71b2b4c9bc50e2e9b46e8f283e73379ff230ae60 -->
+<!-- state_commit: 5767c486 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -33,19 +33,19 @@ Two things are being built from that one base:
 
 Repository: `https://github.com/mood-ahmad/myfiles-rebuild` (public).
 
-`main` is the only trunk and the port happens on it. `port/aosp` was the staging branch for the floor-33
-work. It has been merged into `main` more than once; whether it is merged *right now* is a question you
+`main` is the only trunk and the port happens on it. `port/aosp` is the owner's own scratch branch: he
+commits to it himself, and it is neither closed nor authoritative. Agents never commit to it, never
+force-push it and never delete it, and it is not stale just because `main` has moved. When it carries work
+worth keeping, that work is reviewed commit by commit and merged into `main`, keeping both sides and the
+real fix rather than taking either side wholesale. Whether it is merged *right now* is a question you
 answer with a command, never by trusting this paragraph:
 
     git fetch origin && git merge-base --is-ancestor origin/port/aosp origin/main && echo merged || echo NOT MERGED
     git log --oneline origin/main..origin/port/aosp | wc -l     # commits on port/aosp that main does not have
 
-At `b1ac8477`, the comparison reports `diverged`: 73 commits exist only on `port/aosp` and 147 only on
-`main`; PR #2 is open and GitHub reports it as not mergeable. Do not push to `port/aosp`. Do not merge PR #2
-or copy its commits until the full diff is audited and conflicts are reconciled on `main`. The branch is a
-read-only source of work, not a second trunk.
-
 ## Where the work stands (2026-12-31)
+
+**`port/aosp` merged into `main` (5767c486).** The owner had been committing to `port/aosp` himself, 73 commits of Java-21/API-34 compat, Knox and UserId guard repairs, the app icon, an app-side update check and a tools split into identity/guards/pipeline with a shim at every old path. Six files conflicted; every one kept both sides: the branch keeps the pipeline structure and its newer gates (ownership-split API floor, SequencedCollection, ClassValue probe), `main` keeps the guard-polarity check and the unknown-class baseline, both now called from `tools/pipeline/build.sh` step 9b. `tools/check_api_level.py` stays the importable full version because `tools/check_guards.py` imports it; the branch copy under `tools/guards/` is the pre-baseline scanner that `check_api_ownership.py` loads by path.
 
 **Offline verifier coverage corrected:** `tools/verify.sh` now enforces the API-floor baseline and guard-polarity check when `API_XML` is supplied, and the resource-id, manifest-reference and content-authority checks when a built APK and its authority map are supplied. Missing optional inputs are reported as SKIPPED; this script does not replace the full signed-artifact checks in `build.sh`.
 
@@ -425,7 +425,7 @@ Each one exists because it failed first.
 - **The repo identity is re-checked after every rebase.** *Failure:* two commits landed authored "Instinct
   Agent" because a rebase dropped the repo-level identity and the machine-wide fallback took over.
 - **Every branch has exactly one owner, and it is written down here.** `main` is owned by the port work;
-  `port/aosp` is **closed** - read-only, and pushing to it is a failure however good the commits are. An
+  `port/aosp` is the owner's scratch branch - agents never commit to it, never force-push it and never delete it; pushing there is a failure however good the commit. An
   agent commits only to a branch it owns, and when it runs out of its own work it reports that and stops
   touching the repository rather than moving into another lane. *Incident:* two overlapping runs of the
   same agent each had a checkout, both pushed, and `main` and `port/aosp` diverged 19 commits apart within
