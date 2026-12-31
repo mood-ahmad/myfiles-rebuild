@@ -7,7 +7,7 @@
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-EXPECTED_CERT=bb9ebb9aca85f2edfd98f70dd5242b0eccf7439df0e6ffd6c4c9113c82da11ff
+EXPECTED_CERT=ef5061bb012e96a5d24aa4b4f517f85111995ddb3ccb28774b5e0226275e9195
 fail=0
 
 say()  { printf '%-14s %s\n' "$1" "$2"; }
