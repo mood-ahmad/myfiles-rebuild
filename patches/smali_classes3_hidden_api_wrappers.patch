@@ -285,7 +285,7 @@ new file mode 100644
 +
 +    const/4 v2, 0x0
 +
-+    check-cast v2, [Ljava/lang/Class;
++    new-array v2, v2, [Ljava/lang/Class;
 +
 +    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
@@ -340,7 +340,7 @@ new file mode 100644
 +
 +    const/4 v2, 0x0
 +
-+    check-cast v2, [Ljava/lang/Class;
++    new-array v2, v2, [Ljava/lang/Class;
 +
 +    invoke-virtual {v0, v1, v2}, Ljava/lang/Class;->getDeclaredMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 +
