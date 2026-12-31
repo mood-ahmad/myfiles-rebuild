@@ -332,12 +332,36 @@ dex = {n: open(os.path.join(dexdir, n), 'rb').read()
 man = open(man, 'rb').read()
 arsc = open(arsc, 'rb').read()
 zin = zipfile.ZipFile(orig)
+# ABI directories. The base APK ships 26 libraries for arm64-v8a and exactly one for armeabi-v7a
+# (libDiagMonKey.so). An APK that declares a 32-bit ABI installs on a 32-bit device and then dies with
+# UnsatisfiedLinkError at the first native call - worse than refusing to install, because it looks like
+# a working app until someone opens a file. Keep only the ABI directories that carry the full library
+# set of the primary ABI; a directory with a partial set is dropped whole and named.
+import collections
+per_abi = collections.defaultdict(set)
+for n in zin.namelist():
+    parts = n.split('/')
+    if len(parts) == 3 and parts[0] == 'lib' and parts[2].endswith('.so'):
+        per_abi[parts[1]].add(parts[2])
+primary = max(per_abi, key=lambda a: len(per_abi[a])) if per_abi else None
+keep_abi = {a for a, libs in per_abi.items() if primary and libs == per_abi[primary]}
+drop_abi = sorted(a for a in per_abi if a not in keep_abi)
+if drop_abi:
+    for a in drop_abi:
+        missing = sorted(per_abi[primary] - per_abi[a])
+        print("   native ABI %s dropped: %d of %d libraries, missing %s%s"
+              % (a, len(per_abi[a]), len(per_abi[primary]),
+                 ', '.join(missing[:3]), ' ...' if len(missing) > 3 else ''))
+if per_abi:
+    print("   native ABIs kept: %s" % ', '.join(sorted(keep_abi)))
 if os.path.exists(out):
     os.remove(out)
 with zipfile.ZipFile(out, 'w') as zout:
     for it in zin.infolist():
         n = it.filename
         if n in drop or n.startswith('SEC-INF/'):
+            continue
+        if n.startswith('lib/') and n.split('/')[1] not in keep_abi:
             continue
         if strip_native and n.startswith('lib/'):
             continue
@@ -432,7 +456,20 @@ sigs = sorted(n for n in no
 if sigs:
     problems.append('signature files are present although v1 signing is off: %s' % sigs)
 strip_native = os.environ.get("SMOKE_STRIP_NATIVE") == "1"
-missing = [] if strip_native else [n for n in nb if n.startswith('lib/') and n not in no]
+# Every native library from the base APK must be present, except the ones under an ABI directory the
+# repack dropped on purpose. A directory that does not carry the primary ABI's full library set is
+# dropped whole, because a partial one installs on that ABI and then dies at the first native call - so
+# "present" is asserted for the ABIs that were kept, and the equality check below covers the rest.
+base_abi = {}
+for n in nb:
+    parts = n.split('/')
+    if len(parts) == 3 and parts[0] == 'lib' and parts[2].endswith('.so'):
+        base_abi.setdefault(parts[1], set()).add(parts[2])
+primary_abi = max(base_abi, key=lambda a: len(base_abi[a])) if base_abi else None
+kept_abi = {a for a, v in base_abi.items() if primary_abi and v == base_abi[primary_abi]}
+missing = [] if strip_native else [n for n in nb
+                                   if n.startswith('lib/') and n not in no
+                                   and n.split('/')[1] in kept_abi]
 if missing:
     problems.append('missing native libraries: %s' % missing)
 dexes = sorted(n for n in os.listdir(dexdir) if re.fullmatch(r'classes\d*\.dex', n))
@@ -445,6 +482,25 @@ extra_dex = [n for n in no if re.fullmatch(r'classes\d*\.dex', n) and n not in d
 if extra_dex:
     problems.append('unexpected dex files: %s' % extra_dex)
 libs = len([n for n in no if n.startswith('lib/')])
+# Every ABI directory that survives has to carry the same library set. A directory with one library out
+# of twenty-six installs the app on that ABI and then fails at the first native call, which is the state
+# this build was in: armeabi-v7a held libDiagMonKey.so alone while arm64-v8a held all 26.
+import collections as _collections
+abi_sets = _collections.defaultdict(set)
+for n in no:
+    parts = n.split('/')
+    if len(parts) == 3 and parts[0] == 'lib' and parts[2].endswith('.so'):
+        abi_sets[parts[1]].add(parts[2])
+if len(abi_sets) > 1:
+    distinct = {frozenset(v) for v in abi_sets.values()}
+    if len(distinct) > 1:
+        problems.append('ABI directories carry different library sets: %s'
+                        % ', '.join('%s=%d' % (a, len(v)) for a, v in sorted(abi_sets.items())))
+    else:
+        print("   native ABIs: %s, each with the same %d libraries"
+              % (', '.join(sorted(abi_sets)), len(next(iter(abi_sets.values())))))
+elif abi_sets:
+    print("   native ABIs: %s only" % next(iter(abi_sets)))
 if os.environ.get("SMOKE_STRIP_NATIVE") == "1":
     print("   native libraries: STRIPPED for a smoke build (SMOKE_STRIP_NATIVE=1) - this APK tests "
           "the Java and smali layer only, and every .so the base APK ships is absent from it")
