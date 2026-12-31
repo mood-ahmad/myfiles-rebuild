@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# Exercise a file operation, not just a screen. The walk proves every screen opens; nothing yet proves
+# that deleting a file works, and "done" in AGENTS.md asks for browsing, opening, renaming, copying,
+# moving and deleting. This is the first of those operations: delete the probe file the walk seeded,
+# through the app's own menus, and check the row is gone afterwards.
+#
+#   tools/ci/file-ops.sh           # device booted, app installed, walk already run
+#
+# It deletes a file the harness created itself, so a wrong tap can only lose the probe. Each step is
+# recorded, and a step that cannot find its node records that instead of guessing: a report that says
+# "no node matching" is the useful answer, not a silent pass.
+#
+# Output under $OPS_OUT (default "walk"): fileops.txt, one line per step, and the ui.xml it read.
+set -uo pipefail
+
+PKG=${PKG:?PKG must be set}
+ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
+OUT=${OPS_OUT:-walk}
+PY=${PYTHON:-python3}
+NAME=${OPS_FILE:-walk-probe.txt}
+NEWNAME=${OPS_NEWNAME:-walk-probe-renamed.txt}
+
+mkdir -p "$OUT"
+: > "$OUT/fileops.txt"
+
+dump() {
+  local i
+  for i in 1 2; do
+    if adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
+      adb pull /sdcard/ui.xml "$OUT/ui-ops.xml" </dev/null >/dev/null 2>&1
+      [ -s "$OUT/ui-ops.xml" ] && return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+focus() { adb shell dumpsys window </dev/null 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | tr -d '\r' | paste -sd' ' -; }
+on_top() {
+  local f cur app
+  f=$(focus); cur=${f%%mFocusedApp=*}; app=${f#*mFocusedApp=}
+  [ "$app" = "$f" ] && app=""
+  case "$cur" in *"$PKG/"*) return 0 ;; esac
+  case "$cur" in *"Window{"*"PopupWindow:"*) case "$app" in *"$PKG/"*) return 0 ;; esac ;; esac
+  return 1
+}
+alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]; }
+tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
+back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
+record(){ printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$OUT/fileops.txt"; }
+
+# find_text: the centre of a node carrying this text, trying the exact label then a case-insensitive
+# variant, because this build's menus are not consistent about capitalisation.
+find_text() {
+  local value=$1 centre
+  centre=$($PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$value" 2>/dev/null) && { echo "$centre"; return 0; }
+  centre=$($PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" desc "$value" 2>/dev/null) && { echo "$centre"; return 0; }
+  local upper lower
+  upper=$(printf '%s' "$value" | tr '[:lower:]' '[:upper:]')
+  lower=$(printf '%s' "$value" | tr '[:upper:]' '[:lower:]')
+  for v in "$upper" "$lower"; do
+    centre=$($PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$v" 2>/dev/null) && { echo "$centre"; return 0; }
+  done
+  return 1
+}
+
+has_row() { grep -q "text=\"$1\"" "$OUT/ui-ops.xml" 2>/dev/null || $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | grep -qx "$1"; }
+
+# start at home, then open Download, which is where the walk put its probe file
+adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
+sleep 3
+dump || { record "fileops/start" "dump-failed" "could not read the screen"; exit 0; }
+if ! on_top; then record "fileops/start" "wrong-app" "the app was not the focused window"; exit 0; fi
+centre=$(find_text "Downloads") || { record "fileops/start" "missing" "no Downloads entry on the home screen"; exit 0; }
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/download" "dump-failed" "could not read the Download list"; exit 0; }
+if ! has_row "$NAME"; then
+  record "fileops/download" "missing" "the probe file is not in Download, so there is nothing to act on"
+  exit 0
+fi
+record "fileops/download" "ok" "$NAME is listed"
+
+# long press the row: same point, 800 ms. A plain tap would open the file instead of selecting it.
+centre=$(find_text "$NAME") || { record "fileops/select" "missing" "the row has no tappable node"; exit 0; }
+x=${centre% *}; y=${centre#* }
+adb shell input swipe "$x" "$y" "$x" "$y" 800 </dev/null >/dev/null 2>&1
+sleep 2
+dump || { record "fileops/select" "dump-failed" "could not read the selection toolbar"; exit 0; }
+! alive && { record "fileops/select" "crash" "the process died on the long press"; exit 0; }
+
+centre=$(find_text "Delete") || { record "fileops/select" "missing" "no Delete action after the long press" ; exit 0; }
+record "fileops/select" "ok" "the row selected and Delete is offered"
+tap ${centre% *} ${centre#* }
+sleep 2
+dump || { record "fileops/confirm" "dump-failed" "could not read the confirmation dialog"; exit 0; }
+! alive && { record "fileops/confirm" "crash" "the process died when Delete was tapped"; exit 0; }
+# The confirmation dialog carries its own Delete/OK button. Without it the tap above already deleted,
+# which the next check finds out by looking at the list.
+centre=$(find_text "Delete") && tap ${centre% *} ${centre#* }
+sleep 3
+dump || { record "fileops/confirm" "dump-failed" "could not read the list after deleting"; exit 0; }
+! alive && { record "fileops/confirm" "crash" "the process died while deleting"; exit 0; }
+
+if has_row "$NAME"; then
+  record "fileops/delete" "failed" "$NAME is still listed after Delete"
+else
+  record "fileops/delete" "ok" "$NAME is gone from the list"
+fi

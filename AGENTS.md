@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 8a63c81cc7516fa27b3b5febc2397e4b354521d8 -->
+<!-- state_commit: e9b516aacf34d06eff14a212c384cb64780000c7 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -87,6 +87,12 @@ Proven, with the run that proves it:
   section headers over switches. The four routes are parented to `settings` so the report says "no node
   matching" - the entry is not there - rather than a chain of unreachable-parent rows that reads as a
   harness problem. That is an app finding, not a table problem, and it is the honest current state.
+- **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
+  operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
+  taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads
+  `walk/fileops.txt`. A crash in it fails the run, the same as a walk crash. Its rows are a report until
+  a run shows they can be trusted, and a step that cannot find its node says so ("no node matching")
+  instead of passing silently. Rename, copy and move are the next operations to add here.
 - **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
   or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
   process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher

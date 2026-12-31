@@ -156,4 +156,19 @@ if [ "${WALK:-1}" = "1" ]; then
     exit 1
   fi
   echo "walk reached $WALK_OK route(s) with no crash"
+
+  # Screens are not operations. This deletes the probe file through the app's own menus and checks the
+  # row is gone; its rows are a report until a run shows they can be trusted, but a crash in it fails the
+  # run the same way a walk crash does, because a dead process is a dead process.
+  echo "== deleting the probe file through the app =="
+  PKG="$PKG" ACT="$ACT" OPS_OUT="${WALK_OUT:-walk}" bash tools/ci/file-ops.sh || true
+  if [ -s "${WALK_OUT:-walk}/fileops.txt" ]; then
+    cat "${WALK_OUT:-walk}/fileops.txt"
+    if awk -F'\t' '$2=="crash"{found=1} END{exit !found}' "${WALK_OUT:-walk}/fileops.txt"; then
+      echo "::error::the app crashed during the delete operation; see walk/fileops.txt and walk/crashes.txt"
+      exit 1
+    fi
+  else
+    echo "::warning::the file operation produced no rows"
+  fi
 fi

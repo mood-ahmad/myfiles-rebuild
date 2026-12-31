@@ -139,5 +139,6 @@ jobs:
             build/filemanager.apk
             walk/report.txt
             walk/crashes.txt
+            walk/fileops.txt
             walk/shots
           if-no-files-found: warn
