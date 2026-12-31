@@ -155,6 +155,15 @@ Consequences, and they matter:
   now rather than an untested guess.
 - The four `unreachable-parent` rows above are new and are the restore path's problem, not the app's.
 
+### A patch that `git apply` takes and `patch` does not
+
+`smali_classes2_material_typed_value.patch` was pushed in a state where `git apply --check` passed and
+`patch -p1 -F0` failed at the hunk, so `patches/apply.sh` stopped and the build could not run at all. The
+hunk's context and counts were right; the two tools simply disagree. **The build's tool is `patch`**, and
+`tools/mkpatch.sh` is the only thing that writes a patch both of them accept - so the rule is not "the
+patch looks right", it is "`patch -p1 -F0 --dry-run` on the pristine tree says ok". Regenerated with
+`mkpatch.sh`; all 75 patches now apply at zero offset to a clean decode.
+
 ### The wall the working swipe found: `ScrollFeedbackProvider`
 
 Run `52966949642` (33, `bebda291`): **16 ok, 1 missing, 5 unreachable-parent, and a FATAL EXCEPTION the
