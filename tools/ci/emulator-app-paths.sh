@@ -37,20 +37,48 @@ texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'
 crash_lines() { adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' | grep -c "FATAL EXCEPTION" || true; }
 find_text() { $PY tools/ci/uiauto.py find "$OUT/ui-$1.xml" text "$2" 2>/dev/null; }
 tap() { adb shell input tap $1 $2 </dev/null >/dev/null 2>&1; }
-# The home screen puts Trash under the search bar: Trash is [72,576][115,627] and Search is [84,588][241,616],
-# so the centre of the Trash label lands inside the search field and the tap opens search. Tap the left edge of
-# the node instead, where nothing else is.
-tap_left() {
-  local step=$1 label=$2
-  local xy
+# Tap a label whose row is covered by something else. On the home screen the Trash row is clickable over
+# [10,574][310,630], but the search bar is a clickable node over [37,583][282,629] sitting on top of it, so the
+# centre of the Trash label - and the left edge of the label, which the previous version used - both land in the
+# search field. This walks up from the label to its nearest clickable ancestor and picks a point inside that
+# ancestor which no other clickable node covers.
+tap_clear() {
+  local step=$1 label=$2 xy
   xy=$($PY - "$OUT/ui-$step.xml" "$label" <<'PYEOF'
-import re, sys
+import sys, xml.etree.ElementTree as ET
 path, label = sys.argv[1], sys.argv[2]
-s = open(path, encoding="utf-8", errors="ignore").read()
-for m in re.finditer(r'<node[^>]*text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s):
-    if m.group(1) == label:
-        l, t, r, b = (int(m.group(i)) for i in range(2, 6))
-        print("%d %d" % (l + 8, (t + b) // 2))
+root = ET.parse(path).getroot()
+parent = {c: p for p in root.iter() for c in p}
+def box(n):
+    b = n.get("bounds") or ""
+    try:
+        l, t, r, b2 = (int(v) for v in b.replace("][", ",").strip("[]").split(","))
+    except ValueError:
+        return None
+    return (l, t, r, b2)
+target = None
+for n in root.iter():
+    if n.get("text") == label:
+        target = n
+        break
+if target is None:
+    sys.exit(1)
+cur = target
+while cur is not None and cur.get("clickable") != "true":
+    cur = parent.get(cur)
+if cur is None or box(cur) is None:
+    sys.exit(1)
+l, t, r, b = box(cur)
+others = [box(n) for n in root.iter() if n is not cur and n.get("clickable") == "true"]
+others = [o for o in others if o]
+def covered(x, y):
+    return any(o[0] <= x <= o[2] and o[1] <= y <= o[3] for o in others)
+# try the row's own edges first, then a grid; the first uncovered point wins
+cands = [(l + 3, t + 3), (r - 3, t + 3), (l + 3, b - 3), (r - 3, b - 3)]
+cands += [(x, y) for y in range(t + 3, b - 2, 7) for x in range(l + 3, r - 2, 7)]
+for x, y in cands:
+    if not covered(x, y):
+        print("%d %d" % (x, y))
         break
 PYEOF
 )
@@ -196,7 +224,7 @@ if goto_download "del"; then
   fi
 fi
 start_app
-if tap_left home "Trash"; then
+if tap_clear home "Trash"; then
   sleep 6; dump "trash-open"; sleep 3; dump "trash-open-2"
   record "trash" "opened" "$(texts trash-open-2)"
   if [ -n "$(find_text trash-open-2 "probe.txt")" ]; then
@@ -210,7 +238,11 @@ else
 fi
 record "trash" "crash count" "$(crash_lines)"
 
-# 6. share, from the selection sheet the sheet step already proves opens.
+# 6. share, from the selection sheet the sheet step already proves opens. The trash step moved probe.txt out of
+#    Download, so put it back first: without this the share step fails for a reason that has nothing to do with
+#    sharing, and did in run 53031648472 ("probe.txt not listed ... No files").
+adb shell 'printf "probe line one\nprobe line two\n" > /sdcard/Download/probe.txt' </dev/null >/dev/null 2>&1
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/probe.txt </dev/null >/dev/null 2>&1
 start_app
 if goto_download "share"; then
   xy=$(find_text "share-download" "probe.txt")
