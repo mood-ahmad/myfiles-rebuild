@@ -1,4 +1,4 @@
-# ratchet: 45
+# ratchet: 43
 # The baseline may only shrink. It is the inventory of above-floor call sites that exist today, not
 # permission for new ones: build.sh fails on any site that is not listed, and this number may not grow.
 # Shrinking it is the work: every line removed is a call site that was fixed or proved unreachable.
@@ -13,8 +13,6 @@
 # The first shrink: 13 call sites of Stream.toList() (API 34) became collect(Collectors.toList())
 # wrapped in Collections.unmodifiableList() - unmodifiable and null-tolerant, like the original.
 # That is 9 lines gone from this file, which is what the ratchet is for.
-android/app/Activity->overrideActivityTransition(III)V	smali_classes3/com/sec/android/app/myfiles/ui/AbsDialogStyleActivity.smali
-android/app/Activity->overrideActivityTransition(III)V	smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali
 android/app/ActivityOptions->setPendingIntentBackgroundActivityStartMode(I)Landroid/app/ActivityOptions;	smali_classes2/androidx/test/core/app/InstrumentationActivityInvoker$BootstrapActivity.smali
 android/content/Context->createDeviceContext(I)Landroid/content/Context;	smali_classes2/o3/z.smali
 android/content/Context->getDeviceId()I	smali_classes2/o3/h0.smali

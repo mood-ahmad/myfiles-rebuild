@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: ca9262aa162f8d52284307a9f435dc3911a00884 -->
+<!-- state_commit: fbf0b9bc9f02a22ba20a3607310838372117fb6c -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -328,9 +328,14 @@ or, with no SDK installed, from the platform zip:
 
 - a call site above the floor that the baseline does not list **fails the build**;
 - a missing baseline file is exit 2, not a pass; a missing `api-versions.xml` fails the build too;
-- the baseline opens with `# ratchet: 45` and **may only shrink**: the tool fails when the file holds more
+- the baseline opens with `# ratchet: 43` and **may only shrink**: the tool fails when the file holds more
   entries than that number, and `--emit-baseline` refuses to write a larger set than the file it replaces.
-  It has shrunk once: 55 -> 45 when the thirteen `Stream.toList()` sites became one compat call.
+  It has shrunk twice: 55 -> 45 when the thirteen `Stream.toList()` sites became one compat call, and
+  45 -> 43 when `Activity.overrideActivityTransition(III)` gave way to the API-1 `overridePendingTransition`
+  in `MainActivity` and `AbsDialogStyleActivity`. **What that cost:** on 34 and up the open and close
+  transitions can no longer carry different animations. This app set both to the same pair
+  (`0x7f010000` / `0x7f010001`), so nothing visible changed here - which is the whole reason this was the
+  cheapest site to take. A site where the two calls differ is a different tradeoff and does not qualify.
 - a site is recorded once per file, so a *second* call site of the same method in an already-listed file
   would not fail the gate. Counting per call site is a known gap, not a feature.
 
