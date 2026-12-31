@@ -26,3 +26,28 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/AirViewL
  
      :cond_0
      return-void
+@@ -142,7 +142,7 @@
+ .end method
+ 
+ .method public notifySetThumbnail(Lrm/d;Lbh/h;Landroid/view/View;)V
+-    .locals 5
++    .locals 6
+ 
+     const-string v0, "fileInfo"
+ 
+@@ -346,6 +346,15 @@
+     if-eqz v2, :cond_8
+ 
+     :cond_7
++    invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->hasSemHoverPopupWindow()Z
++
++    move-result v5
++
++    if-eqz v5, :cond_airview
++
++    goto :cond_8
++
++    :cond_airview
+     new-instance p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
+ 
+     check-cast p2, Lbh/d;

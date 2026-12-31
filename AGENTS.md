@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 18795228b3aa526423255620094a184ae691ac38 -->
+<!-- state_commit: d3f51500b574d57689bf3ba30a6a5d203af77e82 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -248,6 +248,17 @@ hard way:
   stood. It goes through `HiddenApiCompat.semUpdateClipData` now, default false - the caller discards the
   result, and on a device without the member the drag keeps the ClipData it started with, which is what
   the AOSP drag path does anyway.
+
+- A class that cannot be loaded is not a call that throws: `AirViewImp` declares
+  `implements Lcom/samsung/android/widget/SemHoverPopupWindow$OnSetContentViewListener;`, so on AOSP the
+  class fails at resolution, before any method body - no guard inside it can run, and wrapping
+  `View.semGetHoverPopup` would not have helped either. The fix is at the one place that constructs it:
+  `AirViewListenerHelper.notifySetThumbnail` now asks `HiddenApiCompat.hasSemHoverPopupWindow()` (a string
+  `Class.forName`, no Samsung operand) and returns without an air view when the interface is absent. Proved
+  in the dex: at 00c0 the call, 00c4 `if-eqz` past it, 00c6 `goto` to the return, and only then 00c7
+  `new-instance AirViewImp`. The 8 `SemHoverPopupWindow` class operands stay counted - the counter counts
+  instructions, not reachability - so this buys crash-safety, not a counter win, and must not be reported
+  as one.
 
 ## Verification discipline
 
