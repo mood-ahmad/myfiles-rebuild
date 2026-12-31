@@ -692,6 +692,22 @@ if ! "$PYTHON" "$ROOT/tools/check_resource_ids.py" --apk "$OUT" --tree "$TREE" \
 fi
 grep -E "^OK:" "$IDS_REPORT" || true
 
+# 5b. the resource table and the decoded tree must name the same files, in both directions.
+#     check_resource_ids.py asks whether every id the code uses exists in the table; this asks
+#     whether every file-backed entry has its file in tree/res/ and every file there belongs to an
+#     entry. A table and a tree that disagree mean the decoded tree is not the resource set the APK
+#     ships, and every count, patch and rebuild built on that tree is built on the wrong files.
+#     It refuses (exit 2) rather than reports when the configuration directories disagree, because
+#     then no file can be matched against anything and a gap list would be a list of the reader's
+#     own blind spots.
+FILES_REPORT=$WORK/verify-resource-files.txt
+if ! "$PYTHON" "$ROOT/tools/check_resource_files.py" --apk "$OUT" --tree "$TREE" \
+       > "$FILES_REPORT" 2>&1; then
+  grep -vE "^table |^tree " "$FILES_REPORT" | sed 's/^/   /' || true
+  echo "the resource table and the decoded tree do not name the same files" >> "$PROBLEMS"
+fi
+grep -E "^OK:" "$FILES_REPORT" || true
+
 # 6. every content:// literal in the tree must name an authority the built manifest
 #    declares, or another app's. A near miss - the wrong case, an old name a patch put
 #    back by hand - does not throw: query() falls through to NO_MATCH and the feature is
