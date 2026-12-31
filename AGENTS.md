@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 8861b40ea6ef380b47674a6b872d47d65c25b6b8 -->
+<!-- state_commit: 5ac2ce4e805dbd071491732b2f04ea03f97279a0 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -186,6 +186,19 @@ Consequences, and they matter:
 - `settings/notifications` is still `missing` after three real swipes, so that one is a measured absence
   now rather than an untested guess.
 - The four `unreachable-parent` rows above are new and are the restore path's problem, not the app's.
+
+### The S Pen SDK constructs an API-34 listener on a 33 device
+
+`SpenConfiguration.isHCTChangeListenerSupported()` returns `true` unconditionally - the decompiled stub of a
+compile-time SDK_INT check - and its constructor calls `registerHCTChangeListener`, which then builds
+`ge/a`, a class that `.implements AccessibilityManager$HighContrastTextStateChangeListener`. That interface
+arrived in API 34. On a 33 device the class fails to resolve, so constructing `SpenConfiguration` throws
+`NoClassDefFoundError` before any guard of ours could run. Nothing on the emulator's walk builds an S Pen
+configuration, which is why no run has shown it: it needs a real S Pen tablet.
+
+One patch, `patches/smali_classes3_spen_hct_guard.patch`: the method now returns `SDK_INT >= 34`, which is
+what its name always claimed. Above 34 nothing changes; at 33 the registration is skipped and
+`isHCTEnabled()` falls back to the `Settings.Secure` read it already had.
 
 ### The fix both halves of a duplicate pair removed
 

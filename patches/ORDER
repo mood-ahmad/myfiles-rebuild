@@ -97,3 +97,4 @@ smali_classes3_menu_manager_update_channel.patch
 smali_classes2_za_x_plain_back_callback.patch
 smali_classes3_version_field_reads.patch
 smali_classes2_b1_g_sem_short_critical.patch
+smali_classes3_spen_hct_guard.patch
