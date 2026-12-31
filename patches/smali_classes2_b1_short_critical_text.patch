@@ -1,0 +1,31 @@
+diff --git a/smali_classes2/b1/g.smali b/smali_classes2/b1/g.smali
+--- a/smali_classes2/b1/g.smali
++++ b/smali_classes2/b1/g.smali
+@@ -976,8 +976,17 @@
+ 
+     invoke-virtual {v3, v9}, Landroid/app/Notification$Builder;->setBubbleMetadata(Landroid/app/Notification$BubbleMetadata;)Landroid/app/Notification$Builder;
+ 
++    # setShortCriticalText is Samsung's, not AOSP's: on a plain image this invoke throws
++    # NoSuchMethodError inside OperationService.onStartCommand, the service dies, the activity is
++    # force-finished and the operation never runs - which is what run 52943276512 recorded for a copy
++    # ("initOperation fail(1)", no file written). The call stays for a Samsung device and the floor
++    # steps over it.
++    :try_start_sc
+     invoke-virtual {v3, v9}, Landroid/app/Notification$Builder;->setShortCriticalText(Ljava/lang/String;)Landroid/app/Notification$Builder;
++    :try_end_sc
++    .catch Ljava/lang/NoSuchMethodError; {:try_start_sc .. :try_end_sc} :catch_sc
+ 
++    :after_sc
+     iget-object v1, v0, Lb1/g;->j:Lsg/g1;
+ 
+     if-eqz v1, :cond_1b
+@@ -1041,6 +1050,9 @@
+         :pswitch_2
+         :pswitch_1
+     .end packed-switch
++    :catch_sc
++    goto :after_sc
++
+ .end method
+ 
+ .method public final c(IZ)V

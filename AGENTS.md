@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0adadc47aa4be916baeb212caecd23e97df532f6 -->
+<!-- state_commit: 5d86a902a02df6e26bb5ac12c57a2713ff421290 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -99,6 +99,15 @@ Proven, with the run that proves it:
   which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
   put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
   stated position`. A run that shows the long press surviving is next.
+- **The copy operation never ran, and the reason was in logcat.** Run `52943276512` captured it:
+  `NoSuchMethodError: No virtual method setShortCriticalText(String)` at
+  `OperationService.onStartCommand`, then `Force finishing activity ... MainActivity`, then the service
+  restarting with `initOperation fail(1)` and no file written. `setShortCriticalText` is Samsung's
+  extension on `Notification.Builder`, not AOSP's, and it is the foreground notification of the file
+  operation. The one call site (`smali_classes2/b1/g.smali`) is now inside a try/catch for
+  `NoSuchMethodError` that continues past it, so a Samsung device keeps the call and the floor steps
+  over it. The tree assembles with the patch (three dex, `dexdump` ok). A run that copies the file is
+  next.
 - **The Copy picker no longer dies on launch at the floor.** Run `52931528591` reached
   `fileops/copy crash - the process died when Copy was tapped`, and the stack was
   `NoSuchMethodError: No virtual method overrideActivityTransition(III)V` in
