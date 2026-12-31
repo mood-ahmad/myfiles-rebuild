@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# The device half of the update-channel scenario: install once, then run the reachable pass with a stub
+# server up and the unreachable pass with it down.
+set -uo pipefail
+
+PKG=${PKG:-com.moodahmad.filez.manager}
+APK=${APK:-build/filemanager.apk}
+ACT=${ACT:-$PKG/com.sec.android.app.myfiles.ui.MainActivity}
+
+mkdir -p update-channel update-channel-unreachable
+
+if ! adb install -r --no-incremental "$APK" > install.log 2>&1; then
+  tail -5 install.log; echo "::error::install failed"; exit 1
+fi
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS </dev/null >/dev/null 2>&1
+
+# pass 1: a stub that answers with a newer version code
+mkdir -p /tmp/stub
+cat > /tmp/stub/version.json <<'JSON'
+{ "versionCode": 999999999, "versionName": "stub-newer", "apk": "https://example.invalid/stub.apk", "sha256": "00" }
+JSON
+( cd /tmp/stub && python3 -m http.server 8099 >/dev/null 2>&1 ) &
+STUB=$!
+sleep 2
+echo "== pass: reachable =="
+PKG="$PKG" ACT="$ACT" MODE=reachable OUT=update-channel bash tools/ci/update-channel.sh
+reachable=$?
+kill $STUB 2>/dev/null
+wait $STUB 2>/dev/null
+
+# pass 2: nothing listening on that port
+echo "== pass: unreachable =="
+PKG="$PKG" ACT="$ACT" MODE=unreachable OUT=update-channel-unreachable bash tools/ci/update-channel.sh
+unreachable=$?
+
+echo "reachable pass: $reachable"
+echo "unreachable pass: $unreachable"
+[ "$reachable" = 0 ] && [ "$unreachable" = 0 ]
