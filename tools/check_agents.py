@@ -48,7 +48,19 @@ def main():
               % (args.file, commit), file=sys.stderr)
         return 1
 
-    counted = git(args.repo, "rev-list", "--count", "%s..HEAD" % commit)
+    # The reference is the commit that last changed this file, not the marker alone: a file is current
+    # exactly when it was committed with the work it describes, and comparing against that commit makes
+    # "behind" count real commits after it instead of tolerating a lag.
+    last = git(args.repo, "log", "-1", "--format=%H", "--", args.file).stdout.strip()
+    if not last:
+        print("REFUSE: %s has no commit history in this repository" % args.file, file=sys.stderr)
+        return 1
+    if not (last.startswith(commit) or commit.startswith(last)):
+        print("REFUSE: %s names state_commit %s but the file was last changed at %s; the marker and the "
+              "commit must agree" % (args.file, commit[:8], last[:8]), file=sys.stderr)
+        return 1
+
+    counted = git(args.repo, "rev-list", "--count", "%s..HEAD" % last)
     if counted.returncode != 0:
         print("REFUSE: cannot compare %s with HEAD (%s)" % (commit, counted.stderr.strip()),
               file=sys.stderr)
@@ -56,12 +68,12 @@ def main():
     behind = int(counted.stdout.strip())
     head = git(args.repo, "rev-parse", "--short", "HEAD").stdout.strip()
     if behind > args.max_behind:
-        print("REFUSE: %s describes %s and HEAD is %d commits past it (limit %d). Update the state "
-              "section and the marker in the same commit as the work it describes."
-              % (args.file, commit[:8], behind, args.max_behind), file=sys.stderr)
+        print("REFUSE: %s was last changed at %s and HEAD is %d commits past it (limit %d). Update the "
+              "state section in the same commit as the work it describes."
+              % (args.file, last[:8], behind, args.max_behind), file=sys.stderr)
         return 1
-    print("agents       %s is %d commit(s) behind HEAD (%s), limit %d"
-          % (args.file, behind, head, args.max_behind))
+    print("agents       %s last changed at %s, %d commit(s) behind HEAD (%s), limit %d"
+          % (args.file, last[:8], behind, head, args.max_behind))
     return 0
 
 
