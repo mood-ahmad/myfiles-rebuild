@@ -33,6 +33,10 @@ on:
       - tools/ci/diag/**
       - tools/build.sh
       - .github/workflows/compress-failure.yml
+      # The app itself: a patch that changes a compat wrapper or the archive writer must exercise the
+      # scenario, or the only device test in this repo can pass while the APK it tests has moved on.
+      - patches/**
+      - AGENTS.md
 
 jobs:
   compress-failure:
