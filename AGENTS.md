@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c159a31c5217b07776c8b8c9d266a3d6f950d9e4 -->
+<!-- state_commit: c420833276e7c77d7a38e694ba3a01366c731f9b -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -49,8 +49,10 @@ Proven, with the run that proves it:
 
 Not proven, and not to be described as proven:
 
-- **The walk at 33.** It runs, but it is currently walking the launcher instead of the app (see "Known
-  defects in the harness" below), so its verdict means nothing yet. This is the next thing to fix.
+- **The walk at 33** has not been re-run since the harness learned to check which window has focus, so
+  its old verdict (thirteen routes "missing" behind the launcher) is void rather than explained. The
+  harness now stops with `::error::the walk cannot start` when `$PKG` is not the focused window, so a
+  rerun is either a real verdict or a loud stop - never a quiet walk of the launcher.
 - **The floor ratchet.** The baseline holds 54 above-floor call sites; it has never been shown to shrink
   by one through a real fix. The gate is proven to fail; the ratchet is proven to refuse growth; the
   shrinking is the work still owed.
@@ -235,9 +237,6 @@ at zero. "It launches" is not done. "The walk is clean and the numbers are at ze
 
 ## Known defects in the harness (fix these before trusting a walk verdict)
 
-- **The walk does not assert which app is in front.** Run `52903529626` reported `home ok` with the
-  content `Search|Gallery|Home|Phone|Messaging|WebView Browser Tester` - the AOSP launcher - and then
-  thirteen routes came back `no node matching`. The app was fine; the harness read the wrong screen.
 - **A route's parent is returned to by comparing screens, not by a navigation intent.** When that fails
   the route reports `unreachable-parent`, which is a harness result and not an app defect.
 

@@ -32,7 +32,21 @@ sig()   { $PY tools/ci/uiauto.py sig "$OUT/ui.xml" 2>/dev/null; }
 tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
 alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]; }
-launch(){ adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1; sleep 3; }
+# Which window has focus, and is it ours? A walk that does not ask this walks whatever is in front:
+# run 52903529626 reported "home ok" with the AOSP launcher's tiles as the home screen and thirteen
+# routes "missing" behind it. The app was fine; the harness was reading the launcher.
+foreground() { adb shell dumpsys window 2>/dev/null | grep -m1 'mCurrentFocus' | tr -d '\r'; }
+on_top() { case "$(foreground)" in *"$PKG/"*) return 0 ;; esac; return 1; }
+
+launch(){
+  local i
+  adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
+  for i in 1 2 3 4 5 6 7 8; do
+    sleep 1
+    on_top && return 0
+  done
+  return 1
+}
 
 record() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/report.txt"; }
 
@@ -75,7 +89,11 @@ restore() {  # restore <parent route>; get back to that screen, or relaunch if i
   return 1
 }
 
-launch
+if ! launch; then
+  echo "::error::the walk cannot start: $PKG is not the focused window after launch. focus=$(foreground)"
+  echo "A walk that reads another app's screen reports the app as broken. Stopping instead."
+  exit 1
+fi
 dump
 SIG[home]=$(sig)
 
