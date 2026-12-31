@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3bb76934d501a77799927db668b4427dfdd1a637 -->
+<!-- state_commit: c7ddffb20ff8f3efe01ea8cff69fb66dc48a90ba -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -443,6 +443,13 @@ Each one exists because it failed first.
      same method on the same singleton when it is not. Measured on a patched tree before and after: the
      class-operand count fell by exactly ten, so the ceiling goes 55 to 45 in the same commit. The tree
      assembles (three dex, `dexdump` ok).
+   - **The floating-feature piece was reverted, and why.** Run `52953931970` (headSha `daf93834`) recorded
+     two crashes the previous run did not have, one of them `NoClassDefFoundError: pl.h` from a background
+     thread: `pl/h`'s class initialiser reads a version string through `pl/c` and parses it, and with the
+     compat class in place that string is null on AOSP, so `Integer.parseInt(null)` throws inside the
+     initialiser. The change measured ten operands and it assembled, but a change that turns a missing
+     feature into a dead class is not an improvement, so it is out until the call site tolerates a missing
+     version. `SemLog` stays: five operands, proven.
    - **First milestone-2 piece: `SemLog` is gone.** Five call sites across `smali_classes2/nd/a.smali` and
      `smali_classes2/zc/a.smali` logged through `com.samsung.android.util.SemLog`, which AOSP does not
      have; they now call `android.util.Log` with the same two- and three-argument shapes. Measured
