@@ -56,7 +56,9 @@ if [ -s "$OUT/crash.txt" ]; then
 else
   record "crash" "no" "crash buffer empty"
 fi
-adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -i "$PKG" | tail -40 > "$OUT/logcat.txt"
+adb shell dumpsys package "$PKG" </dev/null 2>/dev/null | tr -d '\r' | grep -i "POST_NOTIFICATIONS" | head -3 > "$OUT/permission.txt"
+record "permission" "POST_NOTIFICATIONS" "$(head -1 "$OUT/permission.txt" | sed 's/^ *//')"
+adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "$PKG|UpdateWorker" | tail -60 > "$OUT/logcat.txt"
 
 present=no
 grep -q "Update available" "$OUT/notifications.txt" && present=yes

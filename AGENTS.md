@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 5e49cae6a19b6ca94334e8fc81e2683d51e5acf9 -->
+<!-- state_commit: 58c60c5366b29d83456d9b1ba91dd2fb86028273 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls

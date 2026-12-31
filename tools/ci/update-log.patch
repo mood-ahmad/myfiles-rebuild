@@ -1,0 +1,29 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.smali b/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.smali
+@@ -157,3 +157,9 @@
+-    :catch_0
+-    :done
+-    return-void
++    :catch_0
++    move-exception v13
++
++    const-string v12, "UpdateWorker"
++
++    invoke-static {v12, v13}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    :done
++    return-void
+@@ -307,3 +307,9 @@
+-    :catch_0
+-    :done
+-    return-void
++    :catch_0
++    move-exception v7
++
++    const-string v6, "UpdateWorker"
++
++    invoke-static {v6, v7}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    :done
++    return-void
