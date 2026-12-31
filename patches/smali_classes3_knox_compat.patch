@@ -486,21 +486,141 @@ new file mode 100644
 diff --git a/smali_classes3/tl/d0.smali b/smali_classes3/tl/d0.smali
 --- a/smali_classes3/tl/d0.smali
 +++ b/smali_classes3/tl/d0.smali
-@@ -541,6 +541,13 @@
+@@ -20,7 +20,7 @@
+ 
+ .field public final b:Z
+ 
+-.field public final c:Lcom/samsung/android/knox/SemPersonaManager;
++.field public final c:Ljava/lang/Object;
+ 
+ .field public final d:[I
+ 
+@@ -39,7 +39,7 @@
+ 
+     sput-object v0, Ltl/d0;->g:Ltl/i1;
+ 
+-    const-string v0, "content://myfiles/unlimited_move_list"
++    const-string v0, "content://mYfiles/unlimited_move_list"
+ 
+     invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+ 
+@@ -77,31 +77,17 @@
+ 
+     iput-object v0, p0, Ltl/d0;->d:[I
+ 
+-    const-string v1, "persona"
+-
+-    invoke-virtual {p1, v1}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
++    invoke-static {p1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->getPersonaService(Landroid/content/Context;)Ljava/lang/Object;
+ 
+     move-result-object v1
+ 
+-    instance-of v2, v1, Lcom/samsung/android/knox/SemPersonaManager;
+-
+     const/4 v3, 0x0
+ 
+-    if-eqz v2, :cond_0
+-
+-    check-cast v1, Lcom/samsung/android/knox/SemPersonaManager;
+-
+-    goto :goto_0
+-
+-    :cond_0
+-    move-object v1, v3
+-
+-    :goto_0
+-    iput-object v1, p0, Ltl/d0;->c:Lcom/samsung/android/knox/SemPersonaManager;
++    iput-object v1, p0, Ltl/d0;->c:Ljava/lang/Object;
+ 
+     if-eqz v1, :cond_1
+ 
+-    invoke-virtual {v1, p1}, Lcom/samsung/android/knox/SemPersonaManager;->getMoveToKnoxMenuList(Landroid/content/Context;)Ljava/util/ArrayList;
++    invoke-static {v1, p1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->getMoveToKnoxMenuList(Ljava/lang/Object;Landroid/content/Context;)Ljava/util/ArrayList;
+ 
+     move-result-object v2
+ 
+@@ -182,7 +168,7 @@
+ 
+     if-eqz v1, :cond_5
+ 
+-    invoke-virtual {v1, p1}, Lcom/samsung/android/knox/SemPersonaManager;->getMoveToKnoxMenuList(Landroid/content/Context;)Ljava/util/ArrayList;
++    invoke-static {v1, p1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->getMoveToKnoxMenuList(Ljava/lang/Object;Landroid/content/Context;)Ljava/util/ArrayList;
+ 
+     move-result-object p1
+ 
+@@ -247,7 +233,7 @@
+ .method public final a(I)Ljava/lang/String;
+     .locals 6
+ 
+-    iget-object v0, p0, Ltl/d0;->c:Lcom/samsung/android/knox/SemPersonaManager;
++    iget-object v0, p0, Ltl/d0;->c:Ljava/lang/Object;
+ 
+     const/4 v1, 0x0
+ 
+@@ -255,7 +241,7 @@
+ 
+     iget-object v2, p0, Ltl/d0;->a:Landroid/content/Context;
+ 
+-    invoke-virtual {v0, v2}, Lcom/samsung/android/knox/SemPersonaManager;->getMoveToKnoxMenuList(Landroid/content/Context;)Ljava/util/ArrayList;
++    invoke-static {v0, v2}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->getMoveToKnoxMenuList(Ljava/lang/Object;Landroid/content/Context;)Ljava/util/ArrayList;
+ 
+     move-result-object v0
+ 
+@@ -412,7 +398,7 @@
+ 
+     if-eqz v0, :cond_9
+ 
+-    iget-object p0, p0, Ltl/d0;->c:Lcom/samsung/android/knox/SemPersonaManager;
++    iget-object p0, p0, Ltl/d0;->c:Ljava/lang/Object;
+ 
+     const/4 v0, -0x1
+ 
+@@ -420,7 +406,7 @@
+ 
+     const/4 v1, 0x1
+ 
+-    invoke-virtual {p0, v1}, Lcom/samsung/android/knox/SemPersonaManager;->getKnoxIds(Z)Ljava/util/List;
++    invoke-static {p0, v1}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->getKnoxIds(Ljava/lang/Object;Z)Ljava/util/List;
+ 
+     move-result-object p0
+ 
+@@ -537,10 +523,16 @@
+     :try_start_0
+     iget-object p0, p0, Ltl/d0;->a:Landroid/content/Context;
+ 
+-    invoke-static {p0, v0}, Lcom/samsung/android/knox/SemPersonaManager;->getKnoxInfoForApp(Landroid/content/Context;Ljava/lang/String;)Landroid/os/Bundle;
++    invoke-static {p0, v0}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->getKnoxInfoForApp(Landroid/content/Context;Ljava/lang/String;)Landroid/os/Bundle;
  
      move-result-object p0
  
 +    # KnoxCompat returns null on AOSP - there is no Knox to ask - and the getString below then threw
-+    # NullPointerException inside the selection menu: that is the crash a long press on a file
-+    # recorded in run 52922321769. The catch at the end of this method covers NoClassDefFoundError,
-+    # which is the other way this fails; a null bundle means the same thing, so it goes there too
-+    # and the method answers false: not a Knox 2.0 device.
++    # NullPointerException inside the selection menu: the crash a long press on a file recorded in run
++    # 52922321769. The catch at the end of this method covers NoClassDefFoundError, which is the other way
++    # this fails; a null bundle means the same thing, so it goes there too and the method answers false.
 +    if-eqz p0, :catch_0
 +
      invoke-virtual {p0, v0}, Landroid/os/BaseBundle;->getString(Ljava/lang/String;)Ljava/lang/String;
  
      move-result-object p0
-@@ -750,7 +757,7 @@
+@@ -582,7 +574,7 @@
+ 
+     iget-object p0, p0, Ltl/d0;->a:Landroid/content/Context;
+ 
+-    invoke-static {p0, v3}, Lcom/samsung/android/knox/SemPersonaManager;->getKnoxInfoForApp(Landroid/content/Context;Ljava/lang/String;)Landroid/os/Bundle;
++    invoke-static {p0, v3}, Lcom/sec/android/app/myfiles/ui/compat/KnoxCompat;->getKnoxInfoForApp(Landroid/content/Context;Ljava/lang/String;)Landroid/os/Bundle;
+ 
+     move-result-object p0
+ 
+@@ -619,7 +611,7 @@
+ .end method
+ 
+ .method public final e(ILjava/util/ArrayList;Ljava/lang/String;)Lnl/p0;
+-    .locals 10
++    .locals 11
+ 
+     const/16 v0, 0x1fe
+ 
+@@ -750,7 +742,7 @@
  
      move-result-object v4
  
