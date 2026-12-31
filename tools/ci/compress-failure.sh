@@ -202,7 +202,8 @@ dump "compress-dialog"
 record "compress-dialog" "screen" "$(texts compress-dialog)"
 # Tap the dialog's confirm button by its resource id, not by text: "Compress" also matches the title
 # "Compress folder" at the top of the dialog, and a tap on the title does nothing while looking like it worked.
-adb shell input keyevent 111 </dev/null >/dev/null 2>&1   # ESC: put the soft keyboard away first
+# No ESC here: on this dialog ESC cancels it outright (run 52937999714 came back to selection mode with
+# the dialog gone). The confirm button sits above the keyboard, so tap it where the dump says it is.
 sleep 1
 dump "compress-ok"
 ok_xy=$($PY tools/ci/uiauto.py find-id "$OUT/ui-compress-ok.xml" button1 2>/dev/null)
@@ -213,6 +214,15 @@ if [ -z "$ok_xy" ]; then
 fi
 tap_xy $ok_xy
 record "compress-ok" "tapped" "confirm button at $ok_xy"
+sleep 2
+dump "compress-after-ok"
+if $PY tools/ci/uiauto.py find "$OUT/ui-compress-after-ok.xml" text "Compress folder" >/dev/null 2>&1; then
+  record "compress-after-ok" "still-open" "the dialog is still on screen after the tap"
+  echo "::error::the dialog did not close, so the tap did not take" >&2
+  keep_logcat "compress-after-ok"
+  exit 1
+fi
+record "compress-after-ok" "closed" "dialog gone: $(texts compress-after-ok)"
 
 # ---------------------------------------------------------------- 5. watch the archive
 echo "== 5/6 wait for the archive to be written =="
