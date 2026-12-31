@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 89cb413cbfaba8b7a186df4e8f0b09cdf236d20f -->
+<!-- state_commit: 1aaf8e2c1d58febe2910670b451fc69116efe8ce -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -55,13 +55,17 @@ functions - keep the whole car, change the motor. That is the port, and it happe
 
 ## Branches
 
-- `main` is the trunk, and it is the port now. The Samsung-only build is parked: still buildable from
-  the commits that produced it, still signed with the retired debug key, and no longer the thing anyone
-  is working on. Port commits on `main` are the arrangement, not an accident.
-- `port/aosp` is where a risky step goes first, and it lands on `main` once it holds. It is a staging
-  branch, not the project.
-- Release discipline does not depend on the branch: anything the user is handed is cut from a clean tree
-  at a named commit, and `tools/check-release.py` refuses a build that is not.
+`main` is the only trunk. The Samsung-only build is parked: still buildable from the commits that
+produced it, still signed with the retired debug key, no longer the thing anyone works on. Port commits on
+`main` are the arrangement, not an accident.
+
+`port/aosp` was the staging branch for the floor-33 work. It is merged and frozen: do not commit to it, and
+do not treat it as a second trunk - everything it carried is on `main`, including the guard entry point
+(`tools/verify.sh`), the ratchets in one file (`tools/ratchets.env`), the patch order (`patches/ORDER`) and
+the certificate-digest fix in `check-release`.
+
+Release discipline does not depend on the branch: anything the owner is handed is cut from a clean tree at
+a named commit, and `tools/check-release.py` refuses a build that is not.
 
 ## The commit routine
 
@@ -80,6 +84,59 @@ This file is a living document, not a report written once. Four rules, and the f
 
 The staleness guard (`tools/check_agents.py`, wired into the build) allows two commits past this file,
 not five: a limit that a normal working session never reaches is a limit that never fires.
+
+## From an edit to a verified fix
+
+A fix is not fixed until a run proves it. There are two routes; both end with an artifact that names the
+commit it came from.
+
+### The CI route (the one used every time so far)
+
+1. Commit on `main` and push. The run builds the commit it checks out, so an uncommitted change is not
+   tested by anything.
+2. Dispatch the judge:
+
+       export GH_TOKEN=<a token with the workflow scope for this repository>
+       gh workflow run aosp-smoke -f arch=x86_64 -f strip_native=true -f api_level=34
+
+   Inputs: `arch` (`x86_64` fast / `arm64-v8a` real), `strip_native` (`true` strips the native libraries
+   for the fast judge), `api_level` (34 unless the floor question is what you are testing).
+3. Find the run and wait:
+
+       gh run list --workflow=aosp-smoke --limit 1 --json databaseId,headSha,status
+       gh run watch <databaseId>
+
+4. Read the evidence, do not infer it:
+
+       gh run view <databaseId> --json conclusion,headSha
+       gh run download <databaseId> -n aosp-smoke-api34 -D /tmp/art
+       cat /tmp/art/walk/report.txt        # routes reached, blank, slow, missing
+       cat /tmp/art/walk/crashes.txt       # FATAL EXCEPTION blocks in our package
+       ls  /tmp/art/walk/shots             # one screenshot per route
+
+**A run counts only when its `headSha` is the commit being claimed.** A green run from an earlier commit
+proves nothing about this one, and the judge's own output names the commit it built
+(`build-info: <sha>`), which is the check.
+
+### The local route (same script, your own emulator)
+
+Needs an AOSP system image and hardware acceleration. On a Linux host with the Android command-line tools:
+
+    sdkmanager "platform-tools" "emulator" "platforms;android-34" "system-images;android-34;default;x86_64"
+    avdmanager create avd -n aosp34 -k "system-images;android-34;default;x86_64" --device pixel
+    ls -l /dev/kvm                       # without KVM the arm64 image will not boot in reasonable time
+    emulator -avd aosp34 -no-window -no-audio -no-boot-anim -no-snapshot &
+    adb wait-for-device
+    adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
+    APK=build/filemanager.apk PKG=com.moodahmad.filez.manager bash tools/ci/aosp-smoke.sh
+
+The last line is the same script the workflow runs: install, launch, grant permissions, then the walk. It
+writes `install.log`, `launch.log`, `logcat.txt`, `crashes.txt`, `screen.png` and `walk/` in the current
+directory.
+
+**Not verified here.** The CI route above has produced every result in this file. The local route has not
+been run on this machine - there is no Android SDK or KVM on it - so treat its exact package names as
+documented intent until someone runs it once and corrects this paragraph.
 
 ## The build, end to end
 
@@ -274,7 +331,9 @@ Three milestones, in order.
    died on androidx's OnBackInvokedCallback lambda. 33 costs Android 11 and 12: a phone on either refuses
    to install.
 2. **Replace the Samsung services**: the analyzer, the SCS search provider, the blur, Knox, Bixby, the
-   S Pen viewers. 189 of the 194 non-app Samsung classes live here.
+   S Pen viewers. The Samsung class count that used to be quoted here has no command behind it; count
+   it with `grep -rl 'Lcom/samsung/' build/tree --include=*.smali | wc -l` and write the number with that
+   command beside it.
 3. **The rest**: the integrations that only make sense on a Samsung device.
 
 To measure anything here you need `tools/check_api_level.py` and the platform's own
@@ -284,32 +343,30 @@ would answer the question wrongly). It ships with every SDK platform at
 `https://dl.google.com/android/repository/platform-34-ext7_r03.zip` and take `android-34/data/api-versions.xml`
 from it. The tool is not wired into `build.sh` because it needs that file; run it by hand.
 
-Measured numbers behind the plan, in `docs/port-milestone1.md`. Measure against `build/tree` (the patched
-tree), not `tree/` (the pristine decode) - an earlier set of numbers was taken against the pristine copy
-and undercounted what the wrappers had already fixed: 194 non-app Samsung classes tree-wide and 5 on the
-browsing path; 142 declared permissions of which 16 are referenced in code and none of the Samsung ones is
-on a browsing path.
+Every number below is produced by a command in this section. If a number here has no command, delete it
+rather than quote it - a figure nobody can re-derive teaches the next person to trust instead of check.
 
-Re-measured at commit c59e4ef9 on `build/tree` with
-`tools/check_api_level.py --tree build/tree --xml <platform>/data/api-versions.xml`:
+    # the counters (no platform table needed)
+    tools/verify.sh                       # every guard, including both ratchets
+    tools/check_vendor_classes.py --tree build/tree --top 20
 
-| floor | browsing path calls | browsing path declarations | tree calls | tree declarations |
-| --- | --- | --- | --- | --- |
-| 26 | 23 (20 APIs) | 2 | 980 (463) | 20 |
-| 29 | 18 (17) | 2 | 649 (280) | 18 |
-| 30 | 4 (4) | 1 | 432 (214) | 14 |
-| 31 | 4 (4) | 1 | 305 (108) | 11 |
-| 33 | 0 | 0 | 76 (42) | 3 |
+    # the API floor, which needs the platform's own table
+    #   $ANDROID_HOME/platforms/android-34/data/api-versions.xml
+    tools/check_api_level.py --tree build/tree --xml <xml> --browsing-path --floors 30,33,34 --fail-above 34
+    tools/check_api_level.py --tree build/tree --xml <xml> --floors 33
 
-Those are *platform* API call sites. They are a different question from the Samsung class operands
-above: a platform call site needs a newer device or a fallback, while a Samsung class operand needs the
-class to exist at all, and on AOSP it never will.
+Measured at the merge commit (1aaf8e2c) on `build/tree`:
 
-The browsing path is the 12 entries listed in `BROWSING_PATH` inside `tools/check_api_level.py`, written
-out there so anyone can reproduce the number instead of trusting it. A "declaration" is a class that
-extends or implements a type newer than the floor; it fails at class load the same way a call site fails,
-so the call-site count alone undercounts the work. 62 Samsung `sem*` call sites (33 distinct methods) no
-API level can satisfy, because those methods do not exist on AOSP at any level.
+- **62** class operands naming a Samsung class AOSP never has (16 classes), and **49** references to
+  Samsung members on AOSP types (29 members). Both are ratcheted in `tools/ratchets.env` and both are
+  proved able to fail by lowering them one.
+- **3** class declarations and **76** call sites above floor 33 in the whole tree; **0** and **0** on the
+  browsing path, whose 12 entries are listed in `BROWSING_PATH` inside `tools/check_api_level.py`.
+- The judge: the last green fast run was 52899575728 on commit c0c18b9f, which is not HEAD. Quote a run
+  only with the commit it ran on.
+
+The 194 non-app Samsung classes figure that used to be here has no command behind it and does not
+reproduce; it is gone rather than re-quoted.
 
 The judge is `.github/workflows/aosp-smoke.yml`: a plain AOSP image (`target: default`), install, launch,
 logcat, screenshot. Two modes, and the run name says which ran:
@@ -323,6 +380,25 @@ which is the worst place to find out.
 The marker above names the commit whose tree this file describes - the commit before the one that writes
 it. tools/check_agents.py requires it to equal the parent of the commit that last changed this file, and
 refuses when HEAD has moved more than a few commits past that commit.
+
+## The floor: 33, and what would move it
+
+The floor is 33 because 30 died at class load on androidx's back-callback lambda and because the app calls
+API-33 back APIs twelve times with no SDK check. At 33 the browsing path has no call site and no
+declaration above it.
+
+What is left above 33 in the whole tree is small and known: 3 class declarations (`java/lang/ClassValue`,
+`android/window/OnBackAnimationCallback`, and one more the checker names) and 76 call sites, none of them
+on the browsing path. That is the evidence for staying at 33.
+
+**34 is not the answer to that evidence.** A green run at `api_level=34` says the app works on 34; it says
+nothing about 33, because the emulator never ran 33. The question "does 33 work" is answered by one run:
+
+    gh workflow run aosp-smoke -f arch=x86_64 -f strip_native=true -f api_level=33
+
+Until that run is green, this file should say the floor is 33 **and that it is unproven on a device**, and
+the next person should treat a failure there as the answer rather than a surprise. Moving the floor to 34
+drops Android 13 as well and needs the owner's decision, not ours.
 
 ## Current state
 
