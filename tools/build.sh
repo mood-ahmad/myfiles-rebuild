@@ -182,7 +182,7 @@ LOG=$WORK/apktool-build.log
 
 # ------------------------------------------------------------- 1. manifest
 echo "== 1/7 patch AndroidManifest.xml =="
-"$PYTHON" "$ROOT/tools/patch_manifest.py" --src "$BASE" \
+"$PYTHON" "$ROOT/tools/patch_manifest.py" --min-sdk "${MIN_SDK:-30}" --src "$BASE" \
   --out "$WORK/AndroidManifest.xml" --old "$OLD_PKG" --new "$NEW_PKG" \
   --version-code "$VERSION_CODE" --authority-map "$WORK/authority-map.json" \
   --unexport com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeReceiver \
@@ -209,7 +209,7 @@ echo "   decoded $(find "$TREE" -type f | wc -l) files"
 # with "dexVersion must be within [0, 999]" when it is 36 (the APK's real value).
 # The APK's real minSdk/targetSdk come from the patched AndroidManifest.xml, so this
 # only steers the dex header.
-DEX_API=${DEX_API:-33}
+DEX_API=${DEX_API:-30}
 if grep -qE '^  minSdkVersion: ' "$TREE/apktool.yml"; then
   sed -i -E "s/^  minSdkVersion: .*/  minSdkVersion: $DEX_API/" "$TREE/apktool.yml"
 else

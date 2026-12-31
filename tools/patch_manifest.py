@@ -235,6 +235,9 @@ def main(argv=None):
                    help="replacement package name (default: %(default)s)")
     p.add_argument("--version-code", type=int, default=None,
                    help="write this versionCode into the manifest")
+    p.add_argument("--min-sdk", type=int, default=None,
+                   help="write this minSdkVersion into the manifest's uses-sdk element; the base APK "
+                        "declares 36, which no non-Samsung device in the field runs")
     p.add_argument("--remove-activity", action="append", default=None,
                    metavar="CLASS",
                    help="remove this activity element entirely (repeatable)")
@@ -301,6 +304,13 @@ def main(argv=None):
             if (args.unexport and elem in ("receiver", "service", "activity", "provider")
                     and attr == "exported"):
                 continue  # handled below, once the component's name is known
+            if elem == "uses-sdk" and attr == "minSdkVersion" and args.min_sdk is not None:
+                if dtype != 0x10:
+                    print("error: minSdkVersion is not a decimal int (dtype 0x%02x)" % dtype,
+                          file=sys.stderr)
+                    return 2
+                int_patches.append((a + ATTR_DATA, args.min_sdk))
+                continue
             if elem == "manifest" and attr == "versionCode" and args.version_code:
                 if dtype != 0x10:
                     print("error: versionCode is not a decimal int (dtype 0x%02x)" % dtype,
@@ -413,6 +423,8 @@ def main(argv=None):
             print("  %s@%s = %s" % (elem, attr, value))
     if args.version_code:
         print("versionCode set to %d" % args.version_code)
+    if args.min_sdk is not None:
+        print("minSdkVersion set to %d" % args.min_sdk)
     print("wrote %s (%d bytes)" % (args.out, len(out)))
     return 0
 
