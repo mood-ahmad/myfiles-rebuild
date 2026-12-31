@@ -234,6 +234,15 @@ echo "== 2/7 patch resources.arsc =="
 "$PYTHON" "$ROOT/tools/patch_arsc.py" --src "$BASE" \
   --out "$WORK/resources.arsc" --old "$OLD_PKG" --new "$NEW_PKG"
 
+# ------------------------------------------------------------- 2b. the patch set's own invariants
+# Before anything is decoded: one file, one patch (two patches on the same lines is how tonight stopped the
+# build three times), every hunk header matching its own body, and ORDER naming every patch exactly once.
+# Cheap, decidable from the files, and it fails with the file and both patches named.
+echo "== 2b/7 check the patch set =="
+"$PYTHON" -m unittest discover -s "$ROOT/tools/tests" -p "test_patch_set.py" >"$WORK/patch-set.log" 2>&1 \
+  || { cat "$WORK/patch-set.log"; die "the patch set breaks one of its own invariants (see above)"; }
+grep -E "^(OK|Ran )" "$WORK/patch-set.log" | head -2
+
 # ------------------------------------------------------------- 3. decode
 echo "== 3/7 decode the base APK =="
 rm -rf "$TREE"

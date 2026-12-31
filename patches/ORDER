@@ -33,7 +33,6 @@ smali_classes3_SearchUtils_sem_hide_soft_input.patch
 # Single application only: the lowercase duplicate carried the exact same hunk.
 smali_classes3_SectionIndexerHandler_sortedset_first.patch
 smali_classes3_SettingAboutMyFiles_sem_is_popover.patch
-smali_classes3_SettingHome_sem_is_popover.patch
 smali_classes3_SourceFilterLayout_accessibility.patch
 smali_classes3_activity_transitions.patch
 smali_classes3_af_e_system_feature_level.patch

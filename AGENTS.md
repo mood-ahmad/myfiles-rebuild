@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: f7fe1c4e0aca6d0174acbd2e5465cd05fd026808 -->
+<!-- state_commit: 5fd0f87dd1a64e4a8f8aac901666c7b9555b551b -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -285,6 +285,29 @@ The rule this leaves: **after any merge, run `patches/apply.sh` on a clean decod
 tree**. Two patches for one file is the failure ORDER exists to prevent, and a merge is how it gets in
 without anyone editing ORDER.
 
+### The invariant is a test now, not a habit
+
+Three build stoppages in one night, all of them the patch set rather than a program: a hunk header that no
+longer matched its body, and two collisions where a second patch found its context already rewritten. Fixing
+each by hand is not fixing the class.
+
+`tools/tests/test_patch_set.py` decides all three from the files alone:
+
+- **no two patches touch the same file** - it fails naming the file and both patches;
+- **every hunk header matches its own body** - over every patch in `patches/`, not only the ones a named test
+  knows about, which is what the earlier count check did;
+- **ORDER names every patch exactly once**, with nothing on disk left unapplied.
+
+`build.sh` runs it as step 2b, before anything is decoded, so a collision or a malformed hunk stops the build
+with the file and both patches named rather than at step 4 with `Hunk #1 FAILED`. The suite runs in the same
+Python-regression workflow as everything else. Each of the three was proved to fail by planting the fault in a
+copy of the patch set - the collision message names `SpenConfiguration.smali` and both patches, the count
+message names the patch and the header, and the ORDER message names the patch that is missing.
+
+`smali_classes3_SettingHome_sem_is_popover.patch` is gone: its edit lives in
+`smali_classes3_SettingHome_storage_row.patch` with the row's, because SettingHome.smali is one file and gets
+one patch. The set is 87 patches now.
+
 ### Two patches on the same lines, again
 
 `c87fe8e0` added an `rl/d.smali` hunk to `smali_classes3_SettingHome_storage_row.patch`, and
@@ -347,7 +370,7 @@ the edit that added a line to that hunk. Regenerated with `tools/mkpatch.sh` fro
 hunk's context and counts were right; the two tools simply disagree. **The build's tool is `patch`**, and
 `tools/mkpatch.sh` is the only thing that writes a patch both of them accept - so the rule is not "the
 patch looks right", it is "`patch -p1 -F0 --dry-run` on the pristine tree says ok". Regenerated with
-`mkpatch.sh`; all 88 patches now apply at zero offset to a clean decode.
+`mkpatch.sh`; all 87 patches now apply at zero offset to a clean decode.
 
 ### The wall the working swipe found: `ScrollFeedbackProvider`
 
@@ -458,7 +481,7 @@ for `build/tree` and exits 1 telling you to build first or pass a tree.
 
 The order inside `build.sh` matters and is not the order you would guess: the binary manifest and
 `resources.arsc` are patched in place on the base APK's own files before anything is decoded, then the APK
-is decoded to `build/tree`, then `patches/apply.sh` applies all 88 patches (each dry-run first, at zero
+is decoded to `build/tree`, then `patches/apply.sh` applies all 87 patches (each dry-run first, at zero
 offset, no fuzz), then the smali is compiled to dex, the zip is repacked, aligned and signed, and finally
 `tools/check-release.py` compares the artifact with the commit it names, the certificate with the project
 fingerprint and the tree's cleanliness.

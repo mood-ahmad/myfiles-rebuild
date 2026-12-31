@@ -22,7 +22,7 @@ only applies after another patch to the same file is rejected: fold the hunks in
 | 14 | `smali_classes3_SearchUtils_sem_hide_soft_input.patch` | SearchUtils.smali | Keyboard: semForceHideSoftInput caught the wrong Error, and one site caught nothing |
 | 15 | `smali_classes3_SectionIndexerHandler_sortedset_first.patch` | SectionIndexerHandler.smali | Search screen: SortedSet.getFirst is a Java 21 method Android does not have |
 | 16 | `smali_classes3_SettingAboutMyFiles_sem_is_popover.patch` | SettingAboutMyFiles.smali | insets: six sites read Configuration.semIsPopOver directly, the wrapper sat unused |
-| 17 | `smali_classes3_SettingHome_sem_is_popover.patch` | SettingHome.smali | insets: six sites read Configuration.semIsPopOver directly, the wrapper sat unused |
+| 17 | `smali_classes3_SettingHome_storage_row.patch` | SettingHome.smali | the port's Storage row, plus insets: six sites read Configuration.semIsPopOver directly (the two edits are one patch: one file, one patch) |
 | 18 | `smali_classes3_SourceFilterLayout_accessibility.patch` | SourceFilterLayout.smali | Accessibility: six direct Samsung calls on the TalkBack paths |
 | 19 | `smali_classes3_activity_transitions.patch` | AbsDialogStyleActivity.smali, MainActivity.smali | apply the activity transitions through the method that actually exists |
 | 20 | `smali_classes3_af_e_system_feature_level.patch` | e.smali | S Pen SDK: two Samsung questions asked with no guard |
