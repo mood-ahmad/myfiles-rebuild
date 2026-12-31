@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: a226e80a0f85be7833df0101a0bbfdd88442ad8e -->
+<!-- state_commit: 63aa4771d94de65c942d0b0ce80b286bb81e05dc -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -250,7 +250,7 @@ without anyone editing ORDER.
 hunk's context and counts were right; the two tools simply disagree. **The build's tool is `patch`**, and
 `tools/mkpatch.sh` is the only thing that writes a patch both of them accept - so the rule is not "the
 patch looks right", it is "`patch -p1 -F0 --dry-run` on the pristine tree says ok". Regenerated with
-`mkpatch.sh`; all 75 patches now apply at zero offset to a clean decode.
+`mkpatch.sh`; all 87 patches now apply at zero offset to a clean decode.
 
 ### The wall the working swipe found: `ScrollFeedbackProvider`
 
@@ -361,7 +361,7 @@ for `build/tree` and exits 1 telling you to build first or pass a tree.
 
 The order inside `build.sh` matters and is not the order you would guess: the binary manifest and
 `resources.arsc` are patched in place on the base APK's own files before anything is decoded, then the APK
-is decoded to `build/tree`, then `patches/apply.sh` applies all 69 patches (each dry-run first, at zero
+is decoded to `build/tree`, then `patches/apply.sh` applies all 87 patches (each dry-run first, at zero
 offset, no fuzz), then the smali is compiled to dex, the zip is repacked, aligned and signed, and finally
 `tools/check-release.py` compares the artifact with the commit it names, the certificate with the project
 fingerprint and the tree's cleanliness.
