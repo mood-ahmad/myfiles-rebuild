@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: afad09dd89ab324c9fcb6ad4de1cf8773f9f9b4a -->
+<!-- state_commit: c159a31c5217b07776c8b8c9d266a3d6f950d9e4 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -54,6 +54,12 @@ Not proven, and not to be described as proven:
 - **The floor ratchet.** The baseline holds 54 above-floor call sites; it has never been shown to shrink
   by one through a real fix. The gate is proven to fail; the ratchet is proven to refuse growth; the
   shrinking is the work still owed.
+- **Two crashes the judge found are fixed, one of them confirmed by the next run.** Run `52903083041`
+  (headSha `2e611590`) crashed on eight of twenty-one routes at
+  `AccessibilityManager.semIsScreenReaderEnabled`, a Samsung member on an AOSP type; guarded in
+  `2636863f`. The next run (`52905517039`, headSha `3acc087f`) walked the same table and got 12 ok, 1
+  crash: every file-list screen opened. That one remaining crash was `SortedSet.getFirst()` (Java 21,
+  API 35) in `SectionIndexerHandler`, fixed in `c159a31c` - not yet confirmed by a run.
 - **The arm64 judge with native libraries** has never passed. The one attempt (`52899925352`) timed out
   booting the emulator, which says nothing about the app.
 - **The local judge route** (your own emulator, `tools/ci/aosp-smoke.sh` directly) is documented below
