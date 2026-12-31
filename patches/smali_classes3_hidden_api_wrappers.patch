@@ -9,7 +9,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,1133 @@
+@@ -0,0 +1,1226 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -1143,6 +1143,99 @@ new file mode 100644
 +
 +    return-object v0
 +.end method
++
++# com.samsung.android.os.SemTemperatureManager reads the device's thermistors. AOSP has no such class,
++# and there is no AOSP equivalent, so the answer is "no reading": null, which is what the caller already
++# handles when the thermistor is missing.
++.method public static semTemperature(I)Ljava/lang/Integer;
++    .locals 6
++
++    const/4 v0, 0x0
++
++    :try_start_0
++    const-string v1, "com.samsung.android.os.SemTemperatureManager"
++
++    const/4 v2, 0x0
++
++    invoke-static {v1, v2}, Ljava/lang/Class;->forName(Ljava/lang/String;Z)Ljava/lang/Class;
++
++    move-result-object v1
++
++    const-string v2, "getThermistor"
++
++    const/4 v3, 0x1
++
++    new-array v3, v3, [Ljava/lang/Class;
++
++    const/4 v4, 0x0
++
++    sget-object v5, Ljava/lang/Integer;->TYPE:Ljava/lang/Class;
++
++    aput-object v5, v3, v4
++
++    invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v1
++
++    const/4 v2, 0x1
++
++    new-array v2, v2, [Ljava/lang/Object;
++
++    const/4 v3, 0x0
++
++    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
++
++    move-result-object v4
++
++    aput-object v4, v2, v3
++
++    const/4 v3, 0x0
++
++    invoke-virtual {v1, v3, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
++
++    move-result-object v2
++
++    const-string v3, "getTemperature"
++
++    const/4 v4, 0x0
++
++    new-array v4, v4, [Ljava/lang/Class;
++
++    invoke-virtual {v2, v3, v4}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
++
++    move-result-object v2
++
++    const/4 v3, 0x0
++
++    new-array v4, v3, [Ljava/lang/Object;
++
++    invoke-virtual {v2, v1, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    if-nez v1, :done
++
++    check-cast v1, Ljava/lang/Integer;
++
++    move-object v0, v1
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    :done
++    return-object v0
++
++    :catch_0
++    const/4 v0, 0x0
++
++    return-object v0
++.end method
++
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/dialog/DialogUtils.smali
