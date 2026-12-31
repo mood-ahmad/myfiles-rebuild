@@ -79,15 +79,30 @@ goto_download() {
   return 0
 }
 
-# long press the named file in the current list, which is what opens the selection sheet
+# Long press the named file, and do not assume it opened a selection sheet. In run 53057262222 the same
+# `input swipe x y x y 900` that opens the sheet in emulator-app-paths.sh opened the file instead - the dump
+# after the press was the text viewer, so every operation step then ran against a viewer and reported a wrong
+# result that was the harness's, not the app's. So: press, look at what actually came up, and if it was the file
+# rather than a selection, back out and press longer. Only a screen carrying selection actions counts.
 long_press() {
-  local step=$1 name=$2 xy
-  xy=$(find_text "$step" "$name")
-  [ -n "$xy" ] || return 1
-  set -- $xy
-  adb shell input swipe "$1" "$2" "$1" "$2" 900 </dev/null >/dev/null 2>&1
-  sleep 3
-  return 0
+  local step=$1 name=$2 xy dur
+  for dur in 900 1800 2600; do
+    dump "$step-download"
+    xy=$(find_text "$step-download" "$name")
+    [ -n "$xy" ] || return 1
+    set -- $xy
+    adb shell input swipe "$1" "$2" "$1" "$2" "$dur" </dev/null >/dev/null 2>&1
+    sleep 3
+    dump "$step-sheet"
+    if grep -qE 'selected|Share|Delete|Rename|Copy|Move' "$OUT/ui-$step-sheet.xml" 2>/dev/null; then
+      record "$step" "long press" "${dur} ms opened a selection: $(texts "$step-sheet" | cut -c1-140)"
+      return 0
+    fi
+    record "$step" "long press missed" "${dur} ms opened: $(texts "$step-sheet" | cut -c1-140)"
+    adb shell input keyevent 4 </dev/null >/dev/null 2>&1
+    sleep 2
+  done
+  return 1
 }
 
 exercised=0
@@ -107,8 +122,7 @@ adb logcat -c </dev/null >/dev/null 2>&1
 # 1. rename: the file must change name on the device, and the old name must be gone.
 start_app
 if goto_download "rename"; then
-  if long_press "rename-download" "ops-rename.txt"; then
-    dump "rename-sheet"
+  if long_press "rename" "ops-rename.txt"; then
     if tap_text "rename-sheet" "Rename"; then
       sleep 2; dump "rename-dialog"
       # put the cursor at the end and delete what is there, then type the new name
@@ -144,8 +158,7 @@ record "rename" "crash count" "$(crash_lines)"
 # 2. copy: after a copy the folder must hold the original and a second file, and the original must be untouched.
 start_app
 if goto_download "copy"; then
-  if long_press "copy-download" "ops-copy.txt"; then
-    dump "copy-sheet"
+  if long_press "copy" "ops-copy.txt"; then
     if tap_text "copy-sheet" "Copy"; then
       sleep 3; dump "copy-target"
       # the copy flow asks where to put it: accept the folder it offers
@@ -174,8 +187,7 @@ record "copy" "crash count" "$(crash_lines)"
 # 3. move: the file must leave Download and arrive somewhere, and Download must no longer list it.
 start_app
 if goto_download "move"; then
-  if long_press "move-download" "ops-move.txt"; then
-    dump "move-sheet"
+  if long_press "move" "ops-move.txt"; then
     if tap_text "move-sheet" "Move"; then
       sleep 3; dump "move-target"
       tap_text "move-target" "Paste" "Move here" "Done" "MOVE" >/dev/null 2>&1 || true
@@ -208,7 +220,7 @@ record "move" "crash count" "$(crash_lines)"
 # 4. delete two at once: both must go, and the file next to them must stay.
 start_app
 if goto_download "del2"; then
-  if long_press "del2-download" "ops-del1.txt"; then
+  if long_press "del2" "ops-del1.txt"; then
     sleep 2; dump "del2-first"
     xy=$(find_text "del2-first" "ops-del2.txt")
     if [ -n "$xy" ]; then tap $xy; sleep 2; fi
@@ -251,11 +263,18 @@ if goto_download "sort"; then
     if tap_text "sort-menu" "Size"; then
       sleep 3; dump "sort-size"
       record "sort" "by size" "$(texts sort-size | cut -c1-200)"
-      if [ -n "$(find_text sort-size "ops-sort-big.txt")" ]; then
+      # Ascending size puts the 2 MB file last, below the fold, so its absence from the dump proves nothing.
+      # Flip to descending: then the largest file must be the first row, which is on screen.
+      tap_text "sort-size" "Size, Sort by" "Size" >/dev/null 2>&1 || true
+      sleep 2; dump "sort-size-menu"
+      tap_text "sort-size-menu" "Descending" >/dev/null 2>&1 || true
+      sleep 3; dump "sort-size-desc"
+      head_row=$(printf '%s' "$(texts sort-size-desc)" | cut -d'|' -f1-12)
+      if printf '%s' "$head_row" | grep -q 'ops-sort-big.txt'; then
         exercised=$((exercised + 1))
-        record "sort" "exercised" "the size order listed the 2 MB file; first by name was: $first_by_name"
+        record "sort" "exercised" "sorted by size descending, the 2 MB file is the first row: $head_row"
       else
-        record "sort" "not exercised" "the 2 MB file is not listed after sorting by size: $(texts sort-size)"
+        record "sort" "not exercised" "after size descending the 2 MB file is not the first row: $head_row"
         failed=$((failed + 1))
       fi
     else
