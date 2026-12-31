@@ -1,4 +1,4 @@
-# ratchet: 79
+# ratchet: 84
 # Classes named in an instruction that resolves them, which neither this tree
 # defines nor the API table knows. They are absent on AOSP, not merely newer, so
 # the floor gate cannot see them. A new pair fails the build, and so does a
@@ -11,14 +11,18 @@ android/graphics/pdf/content/PdfPageTextContent	smali_classes3/xi/w.smali	5
 android/media/LoudnessCodecController	smali_classes2/o3/j0.smali	2
 android/media/LoudnessCodecController	smali_classes3/di/s0.smali	4
 android/media/LoudnessCodecController	smali_classes3/lj/f.smali	6
+android/media/LoudnessCodecController$OnLoudnessCodecUpdateListener	smali_classes2/r3/g.smali	1
+android/os/VibrationEffect$SemMagnitudeType	smali_classes3/af/i.smali	1
 android/view/ScrollFeedbackProvider	smali_classes2/i9/i.smali	1
 android/view/ScrollFeedbackProvider	smali_classes2/p1/t.smali	4
+android/view/accessibility/AccessibilityManager$HighContrastTextStateChangeListener	smali_classes3/ge/a.smali	1
 android/widget/HoverPopupWindow	smali_classes3/ze/b.smali	1
 androidx/graphics/lowlatency/BufferInfo	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL$mFrontBufferRendererCallbacks$1.smali	4
 androidx/graphics/lowlatency/GLFrontBufferedRenderer	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL.smali	7
+androidx/graphics/lowlatency/GLFrontBufferedRenderer$Callback	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL$mFrontBufferRendererCallbacks$1.smali	1
 androidx/graphics/lowlatency/GLFrontBufferedRenderer$Callback	smali_classes3/com/samsung/android/sdk/pen/engine/androidgraphicslowlatency/SPenRendererAdapterAGLL.smali	1
 com/android/extensions/appfunctions/AppFunctionException	smali_classes2/z8/c.smali	2
-com/android/extensions/appfunctions/AppFunctionService	smali_classes2/com/google/android/appfunctions/service/MainAppFunctionService.smali	3
+com/android/extensions/appfunctions/AppFunctionService	smali_classes2/com/google/android/appfunctions/service/MainAppFunctionService.smali	4
 com/android/extensions/appfunctions/ExecuteAppFunctionRequest	smali_classes2/z8/d.smali	4
 com/android/extensions/appfunctions/ExecuteAppFunctionResponse	smali_classes2/z8/e.smali	2
 com/google/crypto/tink/subtle/Ed25519Sign	smali_classes2/com/nimbusds/jose/crypto/Ed25519Signer.smali	3
@@ -70,6 +74,7 @@ org/conscrypt/Conscrypt	smali_classes3/hv/g.smali	8
 org/conscrypt/Conscrypt	smali_classes3/iv/i.smali	1
 org/conscrypt/Conscrypt	smali_classes3/iv/j.smali	4
 org/conscrypt/Conscrypt$Version	smali_classes3/hv/e.smali	5
+org/conscrypt/ConscryptHostnameVerifier	smali_classes3/hv/f.smali	1
 org/conscrypt/ConscryptHostnameVerifier	smali_classes3/hv/g.smali	1
 org/openjsse/net/ssl/OpenJSSE	smali_classes3/hv/l.smali	2
 sun/misc/Unsafe	smali_classes2/androidx/datastore/preferences/protobuf/k1.smali	2

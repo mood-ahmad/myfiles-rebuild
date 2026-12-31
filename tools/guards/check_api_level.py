@@ -310,25 +310,29 @@ def main():
     # RecyclerView.getScrollFeedbackProvider on the first scroll of any list.
     if args.unknown_baseline or args.emit_unknown_baseline:
         defined = classes_defined_in(args.tree)
-        unknown_sites = set()
+        # The unit is the instruction, counted per (class, file) pair. A pair alone is not enough: a
+        # second unguarded resolution added to a file the baseline already records for that class passed
+        # the gate, which is the exact defect the gate exists to catch.
+        unknown_sites = collections.Counter()
         for cls, path, _line in scan_resolving(args.tree, only):
             if cls.startswith(("com/sec/android/app/myfiles", "com/samsung", "com/sec/")):
                 continue
             if cls in defined or cls in classes:
                 continue
-            unknown_sites.add((cls, os.path.relpath(path, args.tree)))
-        unknown_sites = sorted(unknown_sites)
-        print("unknown      %d class(es) named in a resolving instruction that the API table and this tree "
-              "do not know" % len({c for c, _f in unknown_sites}))
+            unknown_sites[(cls, os.path.relpath(path, args.tree))] += 1
+        print("unknown      %d class(es) named in %d resolving instruction(s) that the API table and this "
+              "tree do not know" % (len({c for c, _f in unknown_sites}), sum(unknown_sites.values())))
         if args.emit_unknown_baseline:
             with open(args.emit_unknown_baseline, "w", encoding="utf-8") as fh:
                 fh.write("# ratchet: %d\n" % len(unknown_sites))
                 fh.write("# Classes named in an instruction that resolves them, which neither this tree\n"
                          "# defines nor the API table knows. They are absent on AOSP, not merely newer, so\n"
-                         "# the floor gate cannot see them. A new one fails the build; this list only\n"
-                         "# shrinks as each is reached through a wrapper that tolerates its absence.\n")
-                for cls, rel in unknown_sites:
-                    fh.write("%s\t%s\n" % (cls, rel))
+                         "# the floor gate cannot see them. A new pair fails the build, and so does a\n"
+                         "# second instruction added to a pair already here - the third column is the\n"
+                         "# number of instructions in that file naming that class. This list only shrinks\n"
+                         "# as each is reached through a wrapper that tolerates its absence.\n")
+                for (cls, rel), n in sorted(unknown_sites.items()):
+                    fh.write("%s\t%s\t%d\n" % (cls, rel, n))
             print("wrote        %d unknown-class site(s) to %s" % (len(unknown_sites),
                                                                    args.emit_unknown_baseline))
         if args.unknown_baseline:
@@ -336,7 +340,7 @@ def main():
                 print("FAIL: no unknown-class baseline at %s - a missing baseline would allow everything"
                       % args.unknown_baseline, file=sys.stderr)
                 return 2
-            allowed_u = set()
+            allowed_u = {}
             ratchet_u = None
             for line in open(args.unknown_baseline, encoding="utf-8"):
                 line = line.strip()
@@ -346,8 +350,13 @@ def main():
                 if not line or line.startswith("#"):
                     continue
                 parts = line.split("\t")
-                if len(parts) == 2:
-                    allowed_u.add((parts[0], parts[1]))
+                if len(parts) != 3 or not parts[2].isdigit():
+                    print("FAIL: %s has a line without an instruction count: %r - the third column is the "
+                          "number of instructions, and a baseline that cannot say it is not a pass. "
+                          "Regenerate it with --emit-unknown-baseline."
+                          % (args.unknown_baseline, line), file=sys.stderr)
+                    return 2
+                allowed_u[(parts[0], parts[1])] = int(parts[2])
             if ratchet_u is not None and len(allowed_u) > ratchet_u:
                 print("FAIL: %s records %d site(s) but its ratchet line says %d - the baseline only shrinks"
                       % (args.unknown_baseline, len(allowed_u), ratchet_u))
@@ -356,11 +365,21 @@ def main():
             if new_u:
                 print("FAIL: %d class(es) named in a resolving instruction that neither this tree defines "
                       "nor the API table knows, and %s does not record" % (len(new_u), args.unknown_baseline))
-                for cls, rel in new_u[:args.top]:
+                for cls, rel in sorted(new_u)[:args.top]:
                     print("             %s in %s" % (cls, rel))
                 return 1
-            print("OK: no unknown class outside the recorded baseline (%d site(s) recorded)"
-                  % len(allowed_u))
+            grown = [(pair, n, allowed_u[pair]) for pair, n in sorted(unknown_sites.items())
+                     if n > allowed_u[pair]]
+            if grown:
+                print("FAIL: %d pair(s) where this tree names the class in more instructions than %s "
+                      "records - a second unguarded resolution is a new site"
+                      % (len(grown), args.unknown_baseline), file=sys.stderr)
+                for (cls, rel), n, was in grown[:args.top]:
+                    print("             %s in %s: %d instruction(s) now, %d recorded" % (cls, rel, n, was),
+                          file=sys.stderr)
+                return 1
+            print("OK: no unknown class outside the recorded baseline (%d pair(s), %d instruction(s) "
+                  "recorded)" % (len(allowed_u), sum(allowed_u.values())))
 
     if args.fail_above is not None:
         f = args.fail_above
