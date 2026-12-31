@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 9582dd845867d5233e3b048ec10490d02bbb0d1e -->
+<!-- state_commit: 71b2b4c9bc50e2e9b46e8f283e73379ff230ae60 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -66,7 +66,7 @@ no latest release. The emulator scenario substitutes a local `file://` fixture, 
 production HTTPS path. Its workflow also has no failing step when signing secrets are absent, so it can
 finish without building or testing an APK.
 Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
-it is **`b1ac847`**.
+it is **`71b2b4c`**.
 
 **Green at both levels, with every operation proven on the device.** Runs `52988736373` (33) and
 `52988739462` (34) at `b2db70b4` both conclude **success**: 17 routes `ok`, 4 `missing`, 0 crash, and all
