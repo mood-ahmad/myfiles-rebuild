@@ -704,3 +704,24 @@ is **not** to be "fixed" by narrowing a catchall to a typed catch. The catchall 
 from escaping to a `Future` nobody reads (`OperationService.smali:1195`), and a typed catch added in front of
 it would let every unlisted exception through to exactly that dead end. If the message ever needs to be
 better, that is a change to how `ch/g` is built, not to what is caught.
+
+### The error paths: results that are thrown away
+
+Method: every `invoke` in the app namespace whose return type is a boolean, an int, a long or a String,
+checked for the `move-result` that would consume it - skipping the blank lines apktool writes between
+instructions, which is the detail that turns this scan from 176 hits into 3. Measured on the 88-patch tree
+at `d64459ce`:
+
+- `PdfImageExporter.smali:264` and `:274` - two `File.mkdirs()` calls whose result is discarded, building
+  `<cacheDir>/pdf_images/<timestamp>/` before writing PNGs into it. **Not a defect**: when `mkdirs()`
+  fails, the `FileOutputStream` that follows throws and the export fails loudly. It costs the quality of
+  the error message, not the correctness of the operation.
+- `SearchCraftTestProvider.smali:742` - `File.setLastModified` discarded in a test provider. Harmless.
+
+Nothing else in the app namespace discards a result. For a tree this size that is a good floor: the
+"failure reported as success" shape the audit was asked to look for is not produced by ignored return
+values.
+
+The other half of that question - a failure reported as success - was answered above: the operation
+executor catches `Throwable` and reports it (`k.smali:660-942`), and a move whose source disappears reports
+failure although it succeeded (F-045), which is the opposite error and the one that is real.
