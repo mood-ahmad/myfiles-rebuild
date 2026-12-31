@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali b/
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,252 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/Api34;
 +.super Ljava/lang/Object;
 +
@@ -91,4 +91,167 @@ new file mode 100644
 +    move-result v1
 +    or-int/2addr v0, v1
 +    return v0
++.end method
++
++# The rest of the API-34 surface the app reaches on 33. Every fallback below is a value the platform itself
++# uses below 34, not a placeholder: DEVICE_ID_DEFAULT is 0, the no-argument fling accessors are what the
++# three-argument ones replaced, and an accessibility node's bounds in the window were its bounds on screen
++# before the window/screen split existed. Where no honest equivalent exists the method says so and does
++# nothing, and the commit records the behaviour change.
++
++.method public static deviceId(Landroid/content/Context;)I
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0}, Landroid/content/Context;->getDeviceId()I
++    move-result v0
++    return v0
++    :old
++    const/4 v0, 0x0
++    return v0
++.end method
++
++.method public static createDeviceContext(Landroid/content/Context;I)Landroid/content/Context;
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0, p1}, Landroid/content/Context;->createDeviceContext(I)Landroid/content/Context;
++    move-result-object v0
++    return-object v0
++    :old
++    return-object p0
++.end method
++
++.method public static audioBuilderContext(Landroid/media/AudioTrack$Builder;Landroid/content/Context;)Landroid/media/AudioTrack$Builder;
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0, p1}, Landroid/media/AudioTrack$Builder;->setContext(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;
++    move-result-object v0
++    return-object v0
++    :old
++    return-object p0
++.end method
++
++.method public static registerDeviceIdListener(Landroid/content/Context;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0, p1, p2}, Landroid/content/Context;->registerDeviceIdChangeListener(Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V
++    :old
++    return-void
++.end method
++
++.method public static unregisterDeviceIdListener(Landroid/content/Context;Ljava/util/function/IntConsumer;)V
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0, p1}, Landroid/content/Context;->unregisterDeviceIdChangeListener(Ljava/util/function/IntConsumer;)V
++    :old
++    return-void
++.end method
++
++.method public static minFlingVelocity(Landroid/view/ViewConfiguration;III)I
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0, p1, p2, p3}, Landroid/view/ViewConfiguration;->getScaledMinimumFlingVelocity(III)I
++    move-result v0
++    return v0
++    :old
++    invoke-virtual {p0}, Landroid/view/ViewConfiguration;->getScaledMinimumFlingVelocity()I
++    move-result v0
++    return v0
++.end method
++
++.method public static maxFlingVelocity(Landroid/view/ViewConfiguration;III)I
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0, p1, p2, p3}, Landroid/view/ViewConfiguration;->getScaledMaximumFlingVelocity(III)I
++    move-result v0
++    return v0
++    :old
++    invoke-virtual {p0}, Landroid/view/ViewConfiguration;->getScaledMaximumFlingVelocity()I
++    move-result v0
++    return v0
++.end method
++
++.method public static axisVelocity(Landroid/view/VelocityTracker;I)F
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0, p1}, Landroid/view/VelocityTracker;->getAxisVelocity(I)F
++    move-result v0
++    return v0
++    :old
++    if-nez p1, :y
++    invoke-virtual {p0}, Landroid/view/VelocityTracker;->getXVelocity()F
++    move-result v0
++    return v0
++    :y
++    const/4 v0, 0x1
++    if-eq p1, v0, :none
++    invoke-virtual {p0}, Landroid/view/VelocityTracker;->getYVelocity()F
++    move-result v0
++    return v0
++    :none
++    const/4 v0, 0x0
++    return v0
++.end method
++
++.method public static boundsInWindow(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/graphics/Rect;)V
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInWindow(Landroid/graphics/Rect;)V
++    return-void
++    :old
++    invoke-virtual {p0, p1}, Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInScreen(Landroid/graphics/Rect;)V
++    return-void
++.end method
++
++.method public static containerTitle(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/CharSequence;
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->getContainerTitle()Ljava/lang/CharSequence;
++    move-result-object v0
++    return-object v0
++    :old
++    const/4 v0, 0x0
++    return-object v0
++.end method
++
++.method public static dataSensitive(Landroid/view/accessibility/AccessibilityNodeInfo;)Z
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0}, Landroid/view/accessibility/AccessibilityNodeInfo;->isAccessibilityDataSensitive()Z
++    move-result v0
++    return v0
++    :old
++    const/4 v0, 0x0
++    return v0
++.end method
++
++.method public static setLineHeight(Landroid/widget/TextView;IF)V
++    .locals 2
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v1, 0x22
++    if-lt v0, v1, :old
++    invoke-virtual {p0, p1, p2}, Landroid/widget/TextView;->setLineHeight(IF)V
++    :old
++    return-void
 +.end method

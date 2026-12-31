@@ -78,6 +78,51 @@ OVERLAYS_BEFORE = "invoke-static {}, Landroid/view/WindowInsets$Type;->systemOve
 OVERLAYS_AFTER = ("invoke-static {}, Lcom/sec/android/app/myfiles/ui/compat/Api34;->"
                   "systemOverlays()I")
 
+# The rest of the API-34 surface the app reaches on 33, one row per call site: (file, called member,
+# replacement member, replacement descriptor, expected count). The replacements live in Api34 and each one
+# falls back to what the platform itself does below 34 - see the comment block in that class.
+API34_CALLS = [
+    ("smali_classes2/o3/z.smali", "Landroid/content/Context;->getDeviceId()I",
+     "deviceId", "(Landroid/content/Context;)I", 1),
+    ("smali_classes2/o3/z.smali",
+     "Landroid/content/Context;->createDeviceContext(I)Landroid/content/Context;",
+     "createDeviceContext", "(Landroid/content/Context;I)Landroid/content/Context;", 1),
+    ("smali_classes2/o3/z.smali",
+     "Landroid/media/AudioTrack$Builder;->setContext(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;",
+     "audioBuilderContext",
+     "(Landroid/media/AudioTrack$Builder;Landroid/content/Context;)Landroid/media/AudioTrack$Builder;", 1),
+    ("smali_classes2/o3/h0.smali", "Landroid/content/Context;->getDeviceId()I",
+     "deviceId", "(Landroid/content/Context;)I", 1),
+    ("smali_classes2/e7/t.smali",
+     "Landroid/content/Context;->registerDeviceIdChangeListener(Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V",
+     "registerDeviceIdListener",
+     "(Landroid/content/Context;Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V", 1),
+    ("smali_classes2/m3/a0.smali",
+     "Landroid/content/Context;->unregisterDeviceIdChangeListener(Ljava/util/function/IntConsumer;)V",
+     "unregisterDeviceIdListener", "(Landroid/content/Context;Ljava/util/function/IntConsumer;)V", 1),
+    ("smali_classes2/p1/c.smali",
+     "Landroid/view/ViewConfiguration;->getScaledMinimumFlingVelocity(III)I",
+     "minFlingVelocity", "(Landroid/view/ViewConfiguration;III)I", 1),
+    ("smali_classes2/p1/c.smali",
+     "Landroid/view/ViewConfiguration;->getScaledMaximumFlingVelocity(III)I",
+     "maxFlingVelocity", "(Landroid/view/ViewConfiguration;III)I", 1),
+    ("smali_classes2/p1/c.smali", "Landroid/view/VelocityTracker;->getAxisVelocity(I)F",
+     "axisVelocity", "(Landroid/view/VelocityTracker;I)F", 1),
+    ("smali_classes2/q1/c.smali",
+     "Landroid/view/accessibility/AccessibilityNodeInfo;->getBoundsInWindow(Landroid/graphics/Rect;)V",
+     "boundsInWindow", "(Landroid/view/accessibility/AccessibilityNodeInfo;Landroid/graphics/Rect;)V", 1),
+    ("smali_classes2/q1/c.smali",
+     "Landroid/view/accessibility/AccessibilityNodeInfo;->getContainerTitle()Ljava/lang/CharSequence;",
+     "containerTitle",
+     "(Landroid/view/accessibility/AccessibilityNodeInfo;)Ljava/lang/CharSequence;", 1),
+    ("smali_classes2/q1/c.smali",
+     "Landroid/view/accessibility/AccessibilityNodeInfo;->isAccessibilityDataSensitive()Z",
+     "dataSensitive", "(Landroid/view/accessibility/AccessibilityNodeInfo;)Z", 1),
+    ("smali_classes3/ao/d.smali", "Landroid/widget/TextView;->setLineHeight(IF)V",
+     "setLineHeight", "(Landroid/widget/TextView;IF)V", 1),
+]
+CALL_RE = re.compile(r"^\s*invoke-(?:virtual|static|interface)\s+\{([^}]*)\},\s*(L[^;]+;->[^\s]+)$")
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
@@ -129,6 +174,24 @@ def main(argv=None):
         bad.append("%s: expected one systemOverlays() call, found %d"
                    % (OVERLAYS_CALL, text.count(OVERLAYS_BEFORE)))
 
+    for rel, called, helper, helper_sig, expected in API34_CALLS:
+        path = os.path.join(args.tree, rel)
+        with open(path, encoding="utf-8") as fh:
+            lines = fh.read().split("\n")
+        n = 0
+        for i, line in enumerate(lines):
+            m = CALL_RE.match(line)
+            if m and m.group(2) == called:
+                indent = line[:len(line) - len(line.lstrip())]
+                lines[i] = "%sinvoke-static {%s}, Lcom/sec/android/app/myfiles/ui/compat/Api34;->%s%s" % (
+                    indent, m.group(1), helper, helper_sig)
+                n += 1
+        if n != expected:
+            bad.append("%s: %d site(s) for %s, expected %d" % (rel, n, called, expected))
+            continue
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines))
+
     if bad:
         for b in bad:
             print("error: %s" % b, file=sys.stderr)
@@ -137,6 +200,7 @@ def main(argv=None):
         return 1
     print("routed %d Stream.toList call(s) in %d file(s) through Api34.streamToList"
           % (total, len(SITES)))
+    print("routed %d further API-34 call(s) through Api34" % sum(row[4] for row in API34_CALLS))
     return 0
 
 
