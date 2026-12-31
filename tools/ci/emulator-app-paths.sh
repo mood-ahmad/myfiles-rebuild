@@ -234,12 +234,24 @@ if tap_clear home "Trash"; then
   # (an app defect) from "the delete was a hard delete" (the trash step never trashed anything).
   adb shell ls -l /sdcard/Download/probe.txt </dev/null 2>&1 | tr -d '\r' > "$OUT/trash-download-after.txt"
   record "trash" "in download after delete" "$(head -1 "$OUT/trash-download-after.txt" | cut -c1-120)"
-  adb shell content query --uri content://media/external/file --projection _display_name,is_trashed --where "_display_name LIKE 'probe%'" </dev/null 2>&1 | tr -d '\r' | head -5 > "$OUT/trash-mediastore.txt"
+  # this adb rejects --projection, so ask for whole rows instead
+  adb shell content query --uri content://media/external/file --where "_display_name LIKE 'probe%'" </dev/null 2>&1 | tr -d '\r' | head -5 > "$OUT/trash-mediastore.txt"
   record "trash" "mediastore" "$(paste -sd'|' - < "$OUT/trash-mediastore.txt" | cut -c1-220)"
-  adb shell content query --uri content://media/external/file --projection _display_name,is_trashed --where "is_trashed=1" </dev/null 2>&1 | tr -d '\r' | head -5 > "$OUT/trash-mediastore-trashed.txt"
+  adb shell content query --uri content://media/external/file --where "is_trashed=1" </dev/null 2>&1 | tr -d '\r' | head -5 > "$OUT/trash-mediastore-trashed.txt"
   record "trash" "mediastore trashed rows" "$(paste -sd'|' - < "$OUT/trash-mediastore-trashed.txt" | cut -c1-220)"
-  adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "trash" | tail -12 > "$OUT/trash-logcat.txt"
-  record "trash" "logcat" "$(paste -sd'|' - < "$OUT/trash-logcat.txt" | cut -c1-220)"
+  # A file that is in no folder and in no trash has to be somewhere, so look for it by name across the volume
+  # and list the hidden directories at the root - a Samsung trash keeps the file under a dot directory.
+  adb shell find /sdcard -iname '*probe*' </dev/null 2>/dev/null | tr -d '\r' | head -8 > "$OUT/trash-find.txt"
+  record "trash" "find on volume" "$(paste -sd'|' - < "$OUT/trash-find.txt" | cut -c1-220)"
+  adb shell ls -la /sdcard </dev/null 2>/dev/null | tr -d '\r' | head -25 > "$OUT/trash-root-ls.txt"
+  record "trash" "volume root" "$(paste -sd'|' - < "$OUT/trash-root-ls.txt" | cut -c1-300)"
+  # The trash page reads a provider called sectrash. Whether this image has it decides whether an empty trash
+  # is the app's fault or the image's.
+  adb shell dumpsys activity providers </dev/null 2>/dev/null | tr -d '\r' | grep -i "sectrash" | head -5 > "$OUT/trash-provider.txt"
+  record "trash" "sectrash provider" "$(paste -sd'|' - < "$OUT/trash-provider.txt" | cut -c1-220)"
+  adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "trash|sectrash|MOVE_TO_TRASH|Delete" | tail -40 > "$OUT/trash-logcat.txt"
+  record "trash" "logcat lines" "$(wc -l < "$OUT/trash-logcat.txt" | tr -d ' ')"
+  record "trash" "logcat sectrash" "$(grep -i "sectrash" "$OUT/trash-logcat.txt" | paste -sd'|' - | cut -c1-300)"
   if [ -n "$(find_text trash-open-2 "probe.txt")" ]; then
     record "trash" "identified" "the deleted probe.txt is listed inside it"
     exercised=$((exercised + 1))

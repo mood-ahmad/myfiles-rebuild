@@ -98,6 +98,21 @@ jobs:
           # so the two passes below prove the transport and not a file:// stand-in for it.
           # The log patch is diagnostic only - two Log.i lines from UpdateWorker.post - so the logcat in the
           # artifact says whether the worker entered posting, without changing what the app does.
+          # The reachable pass needs a published versionCode that is newer than the installed one, or the app
+          # is right to stay silent and the pass fails for the correct behaviour. That happened in run
+          # 53033972969: version.json was republished to match the delivered APK (1560303282), the build carried
+          # the same code, and "notification present=no" failed the job. So install the published code minus
+          # one: the check then has a newer build to find, and the proof does not depend on the delivered build
+          # happening to be older than the published file.
+          PUBLISHED=$(curl -fsS --max-time 30 "https://raw.githubusercontent.com/mood-ahmad/myfiles-rebuild/update-channel/update/version.json" \
+            | python3 -c 'import json,sys; print(json.load(sys.stdin)["versionCode"])' || true)
+          if [ -n "${PUBLISHED:-}" ]; then
+            export VERSION_CODE=$((PUBLISHED - 1))
+            echo "published versionCode $PUBLISHED; this build installs $VERSION_CODE so the published one is newer"
+          else
+            echo "::error::could not read the published versionCode; the reachable pass would have nothing newer to find"
+            exit 1
+          fi
           EXTRA_PATCHES="$PWD/tools/ci/update-log.patch" SMOKE_STRIP_NATIVE=1 ./tools/build.sh
           cp build/filemanager.apk "$RUNNER_TEMP/apk-reachable.apk"
           echo "APK=$RUNNER_TEMP/apk-reachable.apk" >> "$GITHUB_ENV"
