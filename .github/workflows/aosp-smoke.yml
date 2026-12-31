@@ -2,8 +2,8 @@ name: aosp-smoke
 
 # The judge for the port: a plain AOSP image, not a Samsung one and not a Google APIs image that
 # carries Samsung anything. It builds the APK from this tree, installs it, launches MainActivity and
-# keeps the logcat, install log and a screenshot. The app declares minSdk 30, so the install succeeds
-# on any API 30+ image and what the job reports from there is the port's own state: run 52888895484
+# keeps the logcat, install log and a screenshot. The app declares minSdk 33, so the install succeeds
+# on any API 33+ image and what the job reports from there is the port's own state: run 52888895484
 # installed and launched, then died in MyFilesApplication.onCreate on a missing Knox class.
 # Two modes, and the run name says which ran: x86_64 with native libraries stripped is the fast judge
 # (Java and smali layer only, nothing native is exercised) and arm64-v8a without stripping is the real
@@ -25,7 +25,7 @@ on:
         required: false
         default: "true"
       api_level:
-        description: "AOSP API level to boot (30, 31, 34, 35 - below 30 the APK cannot install)"
+        description: "AOSP API level to boot (33, 34, 35 - below 33 the APK cannot install)"
         required: false
         default: "34"
 

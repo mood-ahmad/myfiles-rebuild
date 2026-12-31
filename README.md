@@ -133,7 +133,7 @@ The APK carries both the v2 and the v3 signature blocks (1370 bytes each on v0.2
 one signer certificate), and `apksigner` reports "Verified using v2 scheme: false"
 because it verifies with the strongest scheme present, where v3 supersedes v2, not
 because the v2 block is missing. `build.sh` disables only v1, so v2 and v3 are both on
-by default, which is fine: every device that can install this APK has minSdk 30, and
+by default, which is fine: every device that can install this APK has minSdk 33, and
 both blocks present is not a weakness. `check-release.py` prints the blocks it finds and
 refuses an APK with no v3 block.
 
@@ -222,7 +222,7 @@ appends the new strings and shifts every attribute offset by the pool delta. Onl
 `patch_arsc.py` has a length limit, 127 UTF-16 units, because it overwrites the fixed
 128-unit name field in the `ResTable_package` header in place.
 
-`build.sh` overwrites `apktool.yml`'s `minSdkVersion` with `DEX_API` (30 by default), because
+`build.sh` overwrites `apktool.yml`'s `minSdkVersion` with `DEX_API` (33 by default), because
 apktool 2.11.1 derives the dex version from that field and aborts with `dexVersion must be
 within [0, 999]` when it holds the base APK's real value, 36. The field steers only the dex
 header: the shipped `minSdkVersion`/`targetSdkVersion` (30/37) come from the patched manifest
@@ -461,7 +461,7 @@ deferred until it can be verified on hardware.
 
 - The `isMainUser` / Samsung-API stubs change behaviour on Samsung-only paths and need
   per-screen testing.
-- The rebuilt dex files are dalvik 040 instead of the original 039. Harmless at `minSdk` 30,
+- The rebuilt dex files are dalvik 040 instead of the original 039. Harmless at `minSdk` 33,
   which is the level dex 040 itself comes from, but it is a difference from the original APK.
 - `verify_manifest.py`'s "still contains the old package" note lists 95 attributes:
   component class names, intent action strings and meta-data keys. Those are intentional.

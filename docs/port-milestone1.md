@@ -8,12 +8,12 @@ with a file behind it, not an estimate.
 
 ## Where the manifest's SDK levels come from
 
-The built APK declares `minSdkVersion 30`, `targetSdkVersion 37`, `compileSdkVersion 37`, read back
+The built APK declares `minSdkVersion 33`, `targetSdkVersion 37`, `compileSdkVersion 37`, read back
 from the artifact with `aapt2 dump badging build/filemanager.apk`. targetSdk and compileSdk are the base
 APK's values, which the build copies. minSdk is the one SDK field the build changes:
-`tools/patch_manifest.py --min-sdk 30`, called by `build.sh` and overridable with `MIN_SDK`, writes it
+`tools/patch_manifest.py --min-sdk 33`, called by `build.sh` and overridable with `MIN_SDK`, writes it
 into the binary manifest, so the floor is a build parameter and not a property of the base APK.
-Separately, `build.sh` sets `apktool.yml`'s `minSdkVersion` to `DEX_API` (30) so apktool emits a dex
+Separately, `build.sh` sets `apktool.yml`'s `minSdkVersion` to `DEX_API` (33) so apktool emits a dex
 version it accepts; that value never reaches the shipped manifest.
 
 ## The permission audit
@@ -95,12 +95,29 @@ A "declaration" is a class that extends or implements a type newer than the floo
 a call site does - at class load - so a call-site count on its own undercounts the work. On the browsing
 path the one above 30 is `Geocoder$GeocodeListener`, implemented in `xm/s`.
 
-The browsing path's four above-30 calls, which are the whole cost of a floor of 30 there:
+The browsing path's four above-30 calls, which were the whole cost of a floor of 30 there. The floor
+is 33, not 30 - see "Why the floor is 33" below - and at 33 the browsing path has no call site above it
+at all:
 `Geocoder$GeocodeListener.onError` and `Geocoder.getFromLocation(..., listener)` (`xm/s`, `xm/v`),
 `Bundle.getSerializable(String, Class)` (`xm/b`), `Intent.getParcelableExtra(String, Class)` (`xm/r`).
 
-That is the number the target is chosen from: 30 and 31 cost the same four call sites and one class
-declaration on the browsing path, 29 costs eighteen, 26 costs twenty-three. 30 is the floor because
-`MANAGE_EXTERNAL_STORAGE` does not exist below it, so 30 keeps one storage model instead of two. The rest
-of the tree is a different order of magnitude - 305 above 31 - and that work belongs to the features the
-browsing milestone does not need.
+### Why the floor is 33
+
+30 was chosen on call-site cost: 30 and 31 cost the same four call sites and one class declaration on the
+browsing path, and 30 keeps one storage model (`MANAGE_EXTERNAL_STORAGE` does not exist below it). That
+was the wrong measure on its own, because call sites are not the only way a floor can fail.
+
+The first AOSP launch at floor 30 died instantiating `MainActivity` with
+`NoClassDefFoundError: Landroid/window/OnBackInvokedCallback;` - an API-33 interface that androidx's
+back-callback lambda implements, created in the activity constructor. A class declaration above the floor
+fails at class load, before any guard can run, and it cannot be fixed by adding a check. The app also
+calls `Activity.getOnBackInvokedDispatcher()` twelve times with no SDK check in any of the eight files
+that contain them, so keeping 30 means adding guards that change when back callbacks register.
+
+At 33 that whole class of wall disappears with no code change: measured on the built tree, the browsing
+path has 0 call sites and 0 declarations above it, the whole tree has 76 call sites (42 distinct APIs) and
+3 declarations (`java/lang/ClassValue`, `android/window/OnBackAnimationCallback` and one more).
+
+**The cost, stated plainly: Android 11 and 12 are out.** A phone on either refuses to install the APK,
+because the manifest declares `minSdkVersion 33`. That was the user's decision, taken with these numbers
+in front of him.

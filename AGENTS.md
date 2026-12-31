@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: c59e4ef985960880226e3538221daffb45f04632 -->
+<!-- state_commit: df0f6b9c1a2c953e568ea72a667be967a90becb0 -->
 <!-- state_date: 2026-12-31 -->
 
 ## What this is
@@ -133,6 +133,14 @@ instructions across 16 Samsung-only classes - 1 instance-of, 1 check-cast, 1 con
 new-instance, 58 invokes - down from 81 across 18 before the Knox fix. The build fails if that number
 rises, and it should be lowered by hand as classes are wrapped.
 
+**A platform class above the floor.** The same throw comes from a class that exists on AOSP but not at
+this API level - `android/window/OnBackInvokedCallback` is API 33, and androidx's back-callback lambda
+implements it, so on API 30 loading the lambda threw and killed the launch inside the activity
+constructor. Nothing Samsung was involved and the vendor counter above cannot see it, because the class
+is not Samsung's. `tools/check_api_level.py`'s declaration count is where these show up, and the fix is
+never a guard: a declaration above the floor fails at class load, before any guard runs. Either the class
+stops naming the type or the floor moves above it. That is why the floor is 33 today.
+
 **Editing the wrong tree.** `build/tree` is deleted and re-decoded from the base APK on every build, so a
 fix made there disappears and the next build is green and unchanged. `tree/` is the tracked pristine
 decode: the README's audit expects it to stay identical to a fresh decode, and patches are diffs against
@@ -141,7 +149,9 @@ nowhere else.
 
 ## Doing one of the four floor-30 fixes (worked recipe)
 
-The four browsing-path call sites a floor of 30 has to remove, measured at commit c59e4ef9:
+The four browsing-path call sites a floor of 30 would have had to remove, measured at commit c59e4ef9.
+The floor is 33 now, so these are no longer blockers; they are still the worked example, and they come
+back if anyone lowers the floor:
 
 | call | where | note |
 | --- | --- | --- |
@@ -183,8 +193,10 @@ Three milestones, in order.
    port (semGetAllowStorageCard, semSetChooserPopOverPosition, semSetPopOverOptions), two wrapped earlier
    (semGetMyUserId, semSetButtonShapeEnabled); no direct `semGetMyUserId` call site anywhere now, in the
    browsing path or tree-wide; five Samsung SDK features to gate off; a storage-volume abstraction over
-   AOSP `StorageManager`; and a floor of 30, chosen because 30 and 31 cost the same four call sites and 30
-   keeps one storage model (`MANAGE_EXTERNAL_STORAGE` does not exist below 30).
+   AOSP `StorageManager`; and a floor of 33. It was 30, chosen on call-site cost; it moved because a class
+   declaration above the floor fails at class load and cannot be guarded, which is how the first launch
+   died on androidx's OnBackInvokedCallback lambda. 33 costs Android 11 and 12: a phone on either refuses
+   to install.
 2. **Replace the Samsung services**: the analyzer, the SCS search provider, the blur, Knox, Bixby, the
    S Pen viewers. 189 of the 194 non-app Samsung classes live here.
 3. **The rest**: the integrations that only make sense on a Samsung device.
@@ -229,7 +241,7 @@ refuses when HEAD has moved more than a few commits past that commit.
 
 - `main`: the Samsung build, shipped as v0.2.11, signed with the retired key. Everything built from
   2026-12-31 on is signed with the release key.
-- `port/aosp`: minSdk 30, the hidden-method wrappers in place (0 direct `semGetMyUserId` call sites), the
+- `port/aosp`: minSdk 33, the hidden-method wrappers in place (0 direct `semGetMyUserId` call sites), the
   API-level checker written, and the AOSP judge past install: run 52888895484 installed, launched, and
   died in `MyFilesApplication.onCreate` on `SemPersonaManager` - see the trap section above.
 - Known open: that Knox class reference (`tl/d0`, `tl/x1`); the four above-30 API call sites; the five
