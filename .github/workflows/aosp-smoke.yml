@@ -32,7 +32,11 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # An arm64 image on an x86_64 runner has no hardware acceleration, so the emulator boots under
+    # emulation: run 52919791758 spent its whole 600-second boot timeout and never registered with adb
+    # ("device 'emulator-5554' not found" on every poll). The job gets longer only for that case, so a
+    # slow arm64 boot can still be told apart from a broken one.
+    timeout-minutes: ${{ inputs.arch == 'arm64-v8a' && 90 || 45 }}
     env:
       KS_B64: ${{ secrets.KEYSTORE_B64 }}
       KS_PASS: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
@@ -118,6 +122,7 @@ jobs:
           api-level: ${{ inputs.api_level }}
           target: default          # plain AOSP: no Google APIs, no Samsung
           arch: ${{ inputs.arch }}
+          emulator-boot-timeout: ${{ inputs.arch == 'arm64-v8a' && 2400 || 600 }}
           disable-animations: true
           script: bash tools/ci/aosp-smoke.sh
 
