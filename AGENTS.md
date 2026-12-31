@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 703827ba0c25571b19d0087041c2f84f25037da2 -->
+<!-- state_commit: a072edec2ce106725e4d63f967610fac6b5eb33a -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -219,6 +219,12 @@ hard way:
 | `tools/check_content_authorities.py` | every `content://` literal in the tree names an authority the **built** manifest declares, or another app's; fails on a case-only near miss and on an authority the rename map names but the manifest does not declare | a content Uri with the wrong case does not throw - `query()` falls through to `NO_MATCH` and the feature is silently dead. The authorities are read from the APK because that is what the system registers, and one patch had already baked the renamed literal in by hand, so nothing was left for the pipeline to rewrite and nothing objected |
 | `tools/verify.sh` | the same tree guards as the build (class references, the vendor ratchets, this file's marker, and the API-level and resource-id reports when their inputs are given), against a tree that is already decoded | every guard lived inside `build.sh`, so answering "is this tree clean" cost a full decode and repack, and a guard could not be shown to fire without one |
 | `tools/ratchets.env` | the two numbers `check_vendor_classes.py` is held to, in one place | `build.sh` and `tools/verify.sh` hold a tree to the same ratchets, and a second copy of a number is how a number stops being true |
+
+- A catch that names the wrong Error: `SearchUtils` wraps `InputMethodManager.semForceHideSoftInput` in a try
+  whose handler is `catch Ljava/lang/NoClassDefFoundError;`. The member is missing, not the class, so the throw is
+  `NoSuchMethodError` and the handler never runs; `AskInputDialog` called the same member with no try at all. The
+  walk's search route passed because the walk taps and never types, so nothing hides the keyboard - a crash the
+  judge cannot see. Both sites go through `HiddenApiCompat.semForceHideSoftInput` now.
 
 ## Verification discipline
 
@@ -535,7 +541,7 @@ drops Android 13 as well and needs the owner's decision, not ours.
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
 - Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
-  across 14 classes, and 16 references to Samsung members on AOSP types (14 members). Both measured at the commit this marker
+  across 14 classes, and 14 references to Samsung members on AOSP types (13 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.
