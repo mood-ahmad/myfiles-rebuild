@@ -297,6 +297,24 @@ new-instance p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
         self.assertIn("new-instance", out)
         self.assertIn("REFUSE:", err)
 
+    def test_sem_class_in_an_android_subpackage_counts_as_vendor_operand(self):
+        # The prefix list is com/samsung/, com/sec/ and android/Sem, and "android/Sem" cannot see a Sem
+        # class one package down. android/content/pm/SemUserInfo was counted as neither a vendor class nor
+        # a platform class, so the tree named it and this tool reported a clean count.
+        result, out, err = self.run_checker(""".class public LExample;
+.super Ljava/lang/Object;
+
+.method public read(Ljava/lang/Object;)V
+    .locals 0
+    check-cast p0, Landroid/content/pm/SemUserInfo;
+    return-void
+.end method
+""")
+        self.assertEqual(result, 1)
+        self.assertIn("check-cast", out)
+        self.assertIn("SemUserInfo", out)
+        self.assertIn("REFUSE:", err)
+
 
 if __name__ == "__main__":
     unittest.main()

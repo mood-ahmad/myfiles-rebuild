@@ -52,6 +52,13 @@ MEMBER = re.compile(r"^\s*(?:sget|sput|iget|iput)(?:-[a-z]+)?\s+[vp]\d+(?:,\s*[v
 INVOKE_M = re.compile(r"^\s*invoke-\w+(?:/range)?\s+\{[^}]*\},\s*L([\w/$]+);->([\w$<>]+)\(")
 SAMSUNG_MEMBER = re.compile(r"^(?:sem|SEM_|mSem)")
 
+# A Samsung-private class in the platform's own namespace: android/view/SemBlurInfo,
+# android/content/pm/SemUserInfo, android/os/SemSystemProperties. The prefix list above cannot see all
+# three - "android/Sem" matches android/os/SemSystemProperties but not the two in a subpackage - so a
+# class nobody names is a class nobody guards. The rule is the simple name: Sem followed by a capital,
+# anywhere under android/.
+ANDROID_SEM = re.compile(r"^android/(?:[A-Za-z0-9_$]+/)*Sem[A-Z][A-Za-z0-9_$]*$")
+
 # This app's own classes. They are absent from the tree for a different reason - R8 removed them from
 # the shipped APK - and a reference to one is a build defect that tools/check_class_refs.py reports.
 APP_NAMESPACES = ("com/sec/android/app/myfiles/", "com/moodahmad/")
@@ -335,7 +342,8 @@ def main():
                             # a count that mixes two defects stops being a count of either.
                             if cls.startswith(APP_NAMESPACES):
                                 break
-                            if not any(cls.startswith(pre) for pre in prefixes):
+                            if not any(cls.startswith(pre) for pre in prefixes) \
+                                    and not ANDROID_SEM.match(cls):
                                 break
                         by_kind[kind] += 1
                         by_class[cls] += 1
