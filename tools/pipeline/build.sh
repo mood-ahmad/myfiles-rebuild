@@ -228,6 +228,7 @@ APP_ICON_ARG=""
 "$PYTHON" "$ROOT/tools/patch_manifest.py" --min-sdk "${MIN_SDK:-33}" --src "$BASE" \
   --out "$WORK/AndroidManifest.xml" --old "$OLD_PKG" --new "$NEW_PKG" $APP_ICON_ARG \
   --version-code "$VERSION_CODE" --authority-map "$WORK/authority-map.json" \
+  --add-permission android.permission.PACKAGE_USAGE_STATS \
   --unexport com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeReceiver \
   --unexport com.sec.android.app.myfiles.presenter.receiver.CustomizationServiceReceiver \
   | tee "$WORK/patch-manifest.log"

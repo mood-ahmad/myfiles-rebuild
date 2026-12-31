@@ -33,11 +33,18 @@ Usage:
 
 import argparse
 import json
+import os
 import struct
 import sys
 import zipfile
 
-import axml
+# axml.py stayed at tools/ when the tools were split into guards/, identity/ and pipeline/, so this file
+# could only ever run through tools/patch_manifest.py, whose shim puts the parent directory on the path:
+# calling the real file directly died with ModuleNotFoundError: No module named 'axml'. Put the parent on
+# the path here instead, so the real file runs on its own.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import axml  # noqa: E402
 
 RES_STRING_POOL = 0x0001
 RES_XML_START_ELEMENT = 0x0102
@@ -293,6 +300,88 @@ def insert_reference_attribute(data, pool, element, attr_name, res_id, ns_index=
     raise SystemExit("error: no <%s> element to carry %r" % (element, attr_name))
 
 
+def add_uses_permission(data, permissions):
+    """Declare permissions this app needs and the base APK does not declare.
+
+    The manifest is binary XML and a new element is a chunk, not a line. Every <uses-permission> in the
+    document has the same shape - one android:name attribute holding a string - so an existing element is
+    copied byte for byte and only its string index changes, which keeps the encoding exactly what the
+    platform's own packer wrote. The string goes into the pool through the same rebuild the rename uses.
+
+    Idempotent: a permission already declared is left alone, so a base APK that ships it changes nothing.
+    """
+    if not permissions:
+        return data, []
+    pool = axml.parse_pool(data, 8)
+    strings = pool["strings"]
+    total = struct.unpack_from("<I", data, 4)[0]
+    have = set()
+    template = None
+    manifest_end = None
+    pos = pool["end"]
+    while pos < total:
+        ctype, _hsz, csize = struct.unpack_from("<HHI", data, pos)
+        if csize <= 0:
+            raise SystemExit("error: bad chunk size at %d" % pos)
+        if ctype == RES_XML_START_ELEMENT:
+            name = strings[struct.unpack_from("<I", data, pos + 20)[0]]
+            if name == "uses-permission":
+                if template is None:
+                    template = data[pos:pos + csize]
+                acount = struct.unpack_from("<H", data, pos + 28)[0]
+                astart = struct.unpack_from("<H", data, pos + 24)[0]
+                for i in range(acount):
+                    a = pos + 16 + astart + i * 20
+                    _ns, aname, _raw, _vs, _r0, dtype, dval = struct.unpack_from(
+                        "<IIIHBBI", data, a)
+                    if dtype == 0x03 and strings[aname] == "name":
+                        have.add(strings[dval])
+                        break
+        elif ctype == RES_XML_END_ELEMENT:
+            name = strings[struct.unpack_from("<I", data, pos + 20)[0]]
+            if name == "manifest":
+                manifest_end = pos
+        pos += csize
+
+    missing = [p for p in permissions if p not in have]
+    if not missing:
+        return data, []
+    if template is None:
+        raise SystemExit("error: no <uses-permission> element to model a new one on")
+    if manifest_end is None:
+        raise SystemExit("error: no </manifest> end element to insert before")
+
+    new_pool = axml.build_pool(pool, strings + missing)
+    delta = len(new_pool) - pool["size"]
+    out = bytearray()
+    out += data[0:8]
+    out[4:8] = struct.pack("<I", struct.unpack_from("<I", data, 4)[0] + delta)
+    out += new_pool
+    out += data[pool["end"]:]
+    at = manifest_end + delta
+    added = 0
+    for i, perm in enumerate(missing):
+        idx = len(strings) + i
+        el = bytearray(template)
+        acount = struct.unpack_from("<H", el, 28)[0]
+        astart = struct.unpack_from("<H", el, 24)[0]
+        patched = False
+        for k in range(acount):
+            a = 16 + astart + k * 20
+            _ns, aname, _raw, _vs, _r0, dtype, _dval = struct.unpack_from("<IIIHBBI", el, a)
+            if dtype == 0x03 and strings[aname] == "name":
+                struct.pack_into("<I", el, a + 8, idx)    # raw value
+                struct.pack_into("<I", el, a + 16, idx)   # typed value
+                patched = True
+                break
+        if not patched:
+            raise SystemExit("error: the uses-permission template has no android:name attribute")
+        out[at:at] = el
+        added += len(el)
+    struct.pack_into("<I", out, 4, struct.unpack_from("<I", out, 4)[0] + added)
+    return bytes(out), missing
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--src", required=True,
@@ -317,6 +406,9 @@ def main(argv=None):
                    help="remove this activity element entirely (repeatable)")
     p.add_argument("--keep-test-activities", action="store_true",
                    help="do not remove the androidx.test invoker activities")
+    p.add_argument("--add-permission", action="append", default=None, metavar="NAME",
+                   help="declare a uses-permission the base APK does not carry (repeatable); a "
+                        "permission already declared is left alone")
     p.add_argument("--unexport", action="append", default=None, metavar="CLASS",
                    help="set android:exported=false on this component")
     p.add_argument("--authority-map", default=None,
@@ -497,6 +589,11 @@ def main(argv=None):
         pool_out = axml.parse_pool(bytes(out), 8)
         out = bytearray(insert_reference_attribute(bytes(out), pool_out, "application", "icon", icon_id))
         print("application icon: android:icon=0x%08x (string index %d)" % (icon_id, icon_idx))
+
+    out, added = add_uses_permission(bytes(out), list(args.add_permission or []))
+    out = bytearray(out)
+    for name in added:
+        print("declared uses-permission %s" % name)
 
     with open(args.out, "wb") as f:
         f.write(out)
