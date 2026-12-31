@@ -52,8 +52,8 @@ class GuardMethodScopeTests(unittest.TestCase):
 
 .method public second()V
     .locals 2
-    const/16 v0, 0x22
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v0, 0x22
     if-gt v0, v1, :cond_0
     invoke-static {}, Landroid/view/View;->newApi()V
     :cond_0
