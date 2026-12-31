@@ -6,7 +6,7 @@ real commit in this repository's history and that HEAD has not moved far past it
 next agent is worse than useless when it is confidently out of date, and it is the one kind of staleness
 nobody notices because it reads perfectly.
 
-  tools/check_agents.py --repo . --max-behind 5
+  tools/check_agents.py --repo . --max-behind 2
 
 Exit 0 when current enough, 1 when stale or the marker is missing, 2 when the file is absent.
 """
@@ -27,7 +27,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=".")
     ap.add_argument("--file", default="AGENTS.md")
-    ap.add_argument("--max-behind", type=int, default=int(os.environ.get("AGENTS_MAX_BEHIND", "5")))
+    ap.add_argument("--max-behind", type=int, default=int(os.environ.get("AGENTS_MAX_BEHIND", "2")))
     args = ap.parse_args()
 
     path = os.path.join(args.repo, args.file)

@@ -4,8 +4,43 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 98661a71fe7d76ef4f80152155e3ff7ca6dd1978 -->
+<!-- state_commit: 535723e29e1c1b2a709e0fd89fe1e90854b4d381 -->
 <!-- state_date: 2026-12-31 -->
+
+## Controls
+
+The rules that are not traded away, each with the reason it exists. If one of them looks inconvenient,
+that is the cost of it working, not a reason to drop it.
+
+- **Nothing reaches the owner unverified.** A fix is not fixed until the judge or a device proves it
+  fires; a check that cannot fail has not checked anything.
+- **No release URL, tag or version is ever quoted unless it was fetched and seen to resolve.** A link
+  that did not exist was sent to him once, described as a fact. That is the worst thing this project can
+  do, and it was done by being confident rather than by checking.
+- **The keystore never enters the repository.** Two copies: the machine path and the four Actions
+  secrets. Neither in git, neither in a message.
+- **No personal data about the owner in this repository, ever.** It is public. Rules about how to work
+  with him are fine; anything about his life, accounts, numbers or conversations is not.
+- **The counters only move down, and by hand.** A guard must be proved able to fail before it is
+  trusted; a ratchet that was never seen to refuse is decoration.
+- **The judge fails loudly when it cannot test anything.** A green run that tested nothing is worse than
+  a red one, because we would trust it.
+- **Every claim about a file names the commit it was measured at.** A measurement taken against a copy is
+  not a claim about the repository.
+
+## Commitments
+
+What has been promised and not yet finished. This section is the reason the file exists: these get
+quietly dropped when the person who wrote them leaves.
+
+- **The port.** Same screens, same design, same functions, on any device. Floor 33 by his decision, with
+  Android 11 and 12 dropped knowingly, and the cost stated to him in those words before he chose it.
+- **The walk.** Every screen opened, every defect and crash fixed, re-walked until clean - not a list of
+  problems, the state after they are closed.
+- **Voice search** gets a replacement; the other four Samsung features are gated off, each naming the
+  screen it disappears from.
+- **The storage layer** on `StorageManager`, with our own Manage storage screen.
+- **This file** stays current, and is proven sufficient by a fresh agent who cannot ask questions.
 
 ## What this is
 
@@ -27,6 +62,24 @@ functions - keep the whole car, change the motor. That is the port, and it happe
   branch, not the project.
 - Release discipline does not depend on the branch: anything the user is handed is cut from a clean tree
   at a named commit, and `tools/check-release.py` refuses a build that is not.
+
+## The commit routine
+
+This file is a living document, not a report written once. Four rules, and the first two are enforced:
+
+1. **Every commit that changes behaviour or state updates the current-state section in the same commit.**
+   Not the next one, not later.
+2. **Every lesson the project pays for adds a line to the failure patterns, written as what would have
+   gone wrong without it.** The wrapper that could throw, the guard that caught `Exception` while an
+   `Error` flew past, the sweep that silently omitted one file, the batch that hid which change broke it.
+3. **Once a day, or after any change to the build or the checks, re-read the whole file and delete what
+   is no longer true** rather than appending to it. A document that only grows stops being readable, and
+   an unreadable document is the same as a missing one.
+4. **The measure is the retest**: a fresh agent, no questions, doing one of the real fixes. If it cannot
+   pick up the work, the gap it names is the next line to write.
+
+The staleness guard (`tools/check_agents.py`, wired into the build) allows two commits past this file,
+not five: a limit that a normal working session never reaches is a limit that never fires.
 
 ## The build, end to end
 
