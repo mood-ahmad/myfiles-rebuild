@@ -40,7 +40,9 @@ RENAMED=${OPS_RENAMED:-ops-renamed}
 
 mkdir -p "$OUT"
 : > "$OUT/fileops.txt"
+: > "$OUT/.scrollblocked"
 FAILED=0
+declare -A RESULT   # op -> worked|failed|wall|blocked, so a later operation can name what it depends on
 
 dump() {
   local i
@@ -69,9 +71,15 @@ seen()  { $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd
 shot()  { adb exec-out screencap -p </dev/null > "$OUT/ops-$1.png" 2>/dev/null; }
 record(){  # record <op> <result> <screen> <device>
   printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/fileops.txt"
+  RESULT[$1]=$2
   [ -s "$OUT/ui-ops.xml" ] && cp "$OUT/ui-ops.xml" "$OUT/ui-ops-$1.xml"
 }
 fail()  { record "$1" "failed" "$2" "$3"; FAILED=1; }
+# blocked <op> <because>: an operation whose precondition belongs to an earlier operation. It is not a
+# verdict about the app - but it is not a pass either, so the run stays red. Without this, a failed move
+# reads as a failed open-text three lines later and the next agent goes looking in the wrong place.
+blocked() { record "$1" "blocked" "not run: $2" "no device check made"; FAILED=1; }
+needs() { [ "${RESULT[$1]:-}" = "worked" ]; }
 
 capture_crash() {
   adb logcat -b crash -d </dev/null 2>/dev/null > "$OUT/fileops-crash.txt" || true
@@ -82,6 +90,41 @@ capture_crash() {
 
 # The device is the verdict. Each of these is a fact about the filesystem, not about a list.
 exists() { [ -n "$(adb shell ls -1d "$1" </dev/null 2>/dev/null | tr -d '\r')" ]; }
+# The app writes through a foreground service, so a device check made at a fixed instant after a confirm
+# answers "has it happened yet", not "did it happen". These poll, and record how long the wait was so the
+# row can say it. A fixed three seconds turned a slow copy into "failed" twice today.
+WAITED=0
+wait_exists() {  # wait_exists <path> [seconds]
+  local p=$1 secs=${2:-15} i=0
+  while [ "$i" -lt "$secs" ]; do
+    exists "$p" && { WAITED=$i; return 0; }
+    sleep 1; i=$((i + 1))
+  done
+  WAITED=$secs
+  return 1
+}
+wait_gone() {  # wait_gone <path> [seconds]
+  local p=$1 secs=${2:-15} i=0
+  while [ "$i" -lt "$secs" ]; do
+    exists "$p" || { WAITED=$i; return 0; }
+    sleep 1; i=$((i + 1))
+  done
+  WAITED=$secs
+  return 1
+}
+# A screen signature: the one question a dump cannot answer on its own is whether the list moved.
+screen_sig() { $PY tools/ci/uiauto.py sig "$OUT/ui-ops.xml" 2>/dev/null; }
+# Whether the last find_scroll() gave up because the screen would not move. It is a file, not a variable:
+# find_scroll runs inside $( ), and a variable set in a subshell never comes back - the same trap that
+# made the walk report "0 swipe(s)" while swiping.
+scroll_blocked() { [ "$(cat "$OUT/.scrollblocked" 2>/dev/null || echo 0)" = "1" ]; }
+row_missing() {  # row_missing <name> <max swipes>: why a row was not reached, without calling it absent
+  if scroll_blocked; then
+    printf '%s was not reached: the list did not move, %s swipe(s) left the screen unchanged' "$1" "$2"
+  else
+    printf 'no row matching %s after %s swipe(s) up' "$1" "$2"
+  fi
+}
 listing() { adb shell ls -1 "$1" </dev/null 2>/dev/null | tr -d '\r' | paste -sd' ' -; }
 freeblocks() { adb shell df -k /sdcard </dev/null 2>/dev/null | awk 'NR==2{print $4}' | tr -d '\r'; }
 
@@ -172,20 +215,44 @@ open_storage() {  # the real folder browser: home -> Internal storage
   tap_node "$c"
   sleep 2
   dump || return 1
-  # a real folder browser has a breadcrumb/up control and lists folders; a category page does not
-  return 0
+  # A real folder browser has a breadcrumb/up control and lists folders; a category page does not. That
+  # was a comment and never a check, so a tap that landed on the home screen or on a category page left
+  # every operation below running on a screen nobody chose, with the screen column describing it.
+  browser_on_screen && return 0
+  return 1
+}
+# browser_on_screen: is the storage root's own folder list the screen in front? Home shows the category
+# tiles instead ("Recent files", "Install files") and a category page shows a saved query, so neither can
+# be mistaken for the folder browser. Known limit: a subfolder of Internal storage passes this too,
+# because its breadcrumb still reads "Internal storage".
+browser_on_screen() {
+  local t
+  t=$(seen)
+  case "$t" in *"Recent files"*|*"Install files"*) return 1 ;; esac
+  case "$t" in *"Internal storage"*) return 0 ;; esac
+  return 1
 }
 find_scroll() {  # find_scroll <label> [max swipes]: look, then scroll until the row is on screen
   # Internal storage lists a dozen system folders before our probe files, so a row that exists is
   # routinely below the fold. Run 52951587217 read the first screen, did not find ops-folder, and called
   # it missing - the folder was there and the device check in the step before had just proved it.
-  local want=$1 max=${2:-6} i=0 c
+  local want=$1 max=${2:-6} i=0 c before
+  printf '0' > "$OUT/.scrollblocked"
   while :; do
     c=$(find_text "$want") && { printf '%s\n' "$c"; return 0; }
     [ "$i" -ge "$max" ] && return 1
+    before=$(screen_sig)
     swipe_up
     sleep 1
     dump || return 1
+    if [ "$(screen_sig)" = "$before" ]; then
+      # The screen did not move, so nothing was tried. A row that is not on a screen that never moved is
+      # not absent - it is unreached. This is the off-screen swipe in its second costume: the first one
+      # swiped outside the display, this one swipes inside it and still does nothing when the list is
+      # already at its end, and the report said "missing" both times.
+      printf '1' > "$OUT/.scrollblocked"
+      return 1
+    fi
     i=$((i + 1))
   done
 }
@@ -220,7 +287,7 @@ pick_destination() {  # pick_destination <folder>: get the copy/move picker onto
 
 op_create_folder() {
   local c screen
-  open_storage || { record create-folder "wall" "could not open Internal storage" "no directory check made"; return; }
+  open_storage || { record create-folder "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
   c=$(find_text "More options") || c=$(find_text "More")
   if [ -n "$c" ]; then
     tap_node "$c"; sleep 1; dump || true
@@ -240,21 +307,23 @@ op_create_folder() {
   adb shell input text "$FOLDER" </dev/null >/dev/null 2>&1
   sleep 1; dump || true
   tap_confirm "Create" "OK" "Done" "Save" || { record create-folder "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
-  sleep 2; dump || true
+  wait_exists "$ROOT/$FOLDER" 10 || true
+  dump || true
   screen=$(seen)
   if exists "$ROOT/$FOLDER"; then
-    record create-folder "worked" "$screen" "ls -d $ROOT/$FOLDER exists"
+    record create-folder "worked" "$screen" "ls -d $ROOT/$FOLDER exists after ${WAITED}s"
   else
-    fail create-folder "$screen" "ls $ROOT: $(listing "$ROOT")"
+    fail create-folder "$screen" "no $ROOT/$FOLDER after ${WAITED}s; ls $ROOT: $(listing "$ROOT")"
   fi
 }
 
 op_rename() {
   local c rc screen
-  open_storage || { record rename "wall" "could not open Internal storage" "no device check made"; return; }
+  needs create-folder || { blocked rename "create-folder did not work, so there is no $FOLDER to rename"; return; }
+  open_storage || { record rename "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
   select_row "$FOLDER"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail rename "the process died selecting $FOLDER" ""; return; }
-  [ $rc -ne 0 ] && { fail rename "$FOLDER has no row to select: $(seen)" ""; return; }
+  [ $rc -ne 0 ] && { fail rename "$(row_missing "$FOLDER" 6); screen: $(seen)" ""; return; }
   c=$(find_text "Rename")
   if [ -z "$c" ]; then
     c=$(find_text "More options") || c=$(find_text "More")
@@ -268,31 +337,37 @@ op_rename() {
   adb shell input text "$RENAMED" </dev/null >/dev/null 2>&1
   sleep 1; dump || true
   tap_confirm "Rename" "OK" "Done" "Save" || { fail rename "the rename dialog offers no confirm: $(seen)" ""; return; }
-  sleep 2; dump || true
+  wait_exists "$ROOT/$RENAMED" 10 || true
+  dump || true
   screen=$(seen)
   if exists "$ROOT/$RENAMED" && ! exists "$ROOT/$FOLDER"; then
-    record rename "worked" "$screen" "ls -d shows $RENAMED and no $FOLDER"
+    record rename "worked" "$screen" "ls -d shows $RENAMED and no $FOLDER after ${WAITED}s"
   else
-    fail rename "$screen" "ls $ROOT: $(listing "$ROOT")"
+    fail rename "$screen" "after ${WAITED}s: ls $ROOT: $(listing "$ROOT")"
   fi
 }
 
 op_copy() {
   local c rc screen
-  open_storage || { record copy "wall" "could not open Internal storage" "no device check made"; return; }
+  needs rename || { blocked copy "rename did not work, so there is no $RENAMED folder to copy into"; return; }
+  open_storage || { record copy "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
   select_row "$NAME"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail copy "the process died selecting $NAME" ""; return; }
-  [ $rc -ne 0 ] && { fail copy "$NAME has no row to select: $(seen)" ""; return; }
+  [ $rc -ne 0 ] && { fail copy "$(row_missing "$NAME" 6); screen: $(seen)" ""; return; }
   c=$(find_text "Copy") || { fail copy "no Copy action on the selection toolbar: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
   c=$(pick_destination "$RENAMED") || { fail copy "the destination picker has no $RENAMED folder after entering Internal storage and 3 swipes: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
   tap_confirm "Copy here" "Paste here" "Paste" "Copy" "Done" "OK" \
     || { fail copy "no paste/confirm action in the destination: $(seen)" ""; return; }
-  sleep 3; dump || true
+  wait_exists "$ROOT/$RENAMED/$NAME" 15 || true
+  dump || true
   screen=$(seen)
-  if exists "$ROOT/$RENAMED/$NAME" && exists "$ROOT/$NAME"; then
-    record copy "worked" "$screen" "ls shows $NAME in $ROOT and in $ROOT/$RENAMED"
+  if exists "$ROOT/$RENAMED/$NAME"; then
+    # The other half of a copy check is not evidence: the harness pushed $ROOT/$NAME itself before any
+    # operation ran, so "the original is still there" is true whether the app copied anything or not.
+    # The only fact about the app in this row is the file in the destination.
+    record copy "worked" "$screen" "$NAME appeared in $ROOT/$RENAMED after ${WAITED}s (the $ROOT copy is the file the harness pushed; it is not evidence)"
     # The copy's verdict is recorded from the device above, so the copy has served its purpose. Leaving it
     # there turns the next step into a question instead of a move: three runs recorded "You already have a
     # file named walk-probe.txt in the destination folder. Skip | Replace | Rename" as a failed move, and a
@@ -306,10 +381,11 @@ op_copy() {
 
 op_move() {
   local c rc screen
-  open_storage || { record move "wall" "could not open Internal storage" "no device check made"; return; }
+  needs rename || { blocked move "rename did not work, so there is no $RENAMED folder to move into"; return; }
+  open_storage || { record move "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
   select_row "$NAME"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail move "the process died selecting $NAME" ""; return; }
-  [ $rc -ne 0 ] && { fail move "$NAME has no row to select: $(seen)" ""; return; }
+  [ $rc -ne 0 ] && { fail move "$(row_missing "$NAME" 6); screen: $(seen)" ""; return; }
   c=$(find_text "Move") || { fail move "no Move action on the selection toolbar: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
   c=$(pick_destination "$RENAMED") || { fail move "the destination picker has no $RENAMED folder after entering Internal storage and 3 swipes: $(seen)" ""; return; }
@@ -324,22 +400,26 @@ op_move() {
   if c=$(find_text "Replace"); then
     tap_node "$c"; sleep 3; dump || true
   fi
+  wait_exists "$ROOT/$RENAMED/$NAME" 15 || true
+  wait_gone "$ROOT/$NAME" 15 || true
+  dump || true
   screen=$(seen)
   if exists "$ROOT/$RENAMED/$NAME" && ! exists "$ROOT/$NAME"; then
-    record move "worked" "$screen" "$NAME is in $ROOT/$RENAMED and gone from $ROOT"
+    record move "worked" "$screen" "$NAME is in $ROOT/$RENAMED and gone from $ROOT after ${WAITED}s"
   else
-    fail move "$screen" "ls $ROOT/$RENAMED: $(listing "$ROOT/$RENAMED"); ls $ROOT: $(listing "$ROOT")"
+    fail move "$screen" "after ${WAITED}s: ls $ROOT/$RENAMED: $(listing "$ROOT/$RENAMED"); ls $ROOT: $(listing "$ROOT")"
   fi
 }
 
 op_open_text() {
   local c screen i
-  open_storage || { record open-text "wall" "could not open Internal storage" "no device check made"; return; }
+  needs move || { blocked open-text "move did not work, so $NAME is not inside $RENAMED to open"; return; }
+  open_storage || { record open-text "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
   # the move already took the file out of the root, so it lives inside the folder now; opening it means
   # walking in, which is also the folder-opens check
-  c=$(find_scroll "$RENAMED") || { fail open-text "no $RENAMED folder to walk into after scrolling: $(seen)" ""; return; }
+  c=$(find_scroll "$RENAMED") || { fail open-text "$(row_missing "$RENAMED" 6): $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  c=$(find_scroll "$NAME") || { fail open-text "$NAME has no row inside $RENAMED after scrolling: $(seen)" ""; return; }
+  c=$(find_scroll "$NAME") || { fail open-text "$(row_missing "$NAME" 6) inside $RENAMED: $(seen)" ""; return; }
   tap_node "$c"; sleep 4; dump || true
   if ! alive; then capture_crash; fail open-text "the process died opening $NAME" ""; return; fi
   shot open-text
@@ -361,7 +441,7 @@ op_open_image() {
   launch_home || { record open-image "wall" "could not launch" "no device check made"; return; }
   c=$(find_scroll "Images") || { fail open-image "no Images tile: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
-  c=$(find_scroll "$PNG") || { fail open-image "$PNG has no row in Images after scrolling: $(seen)" ""; return; }
+  c=$(find_scroll "$PNG") || { fail open-image "$(row_missing "$PNG" 6) in Images: $(seen)" ""; return; }
   tap_node "$c"; sleep 4; dump || true
   if ! alive; then capture_crash; fail open-image "the process died opening $PNG" ""; return; fi
   shot open-image
@@ -378,29 +458,36 @@ op_open_image() {
 
 op_delete() {
   local c rc screen before after
+  needs rename || { blocked delete "rename did not work, so there is no $RENAMED folder to delete"; return; }
   before=$(freeblocks)
-  open_storage || { record delete "wall" "could not open Internal storage" "no device check made"; return; }
+  open_storage || { record delete "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
   select_row "$RENAMED"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail delete "the process died selecting $RENAMED" ""; return; }
-  [ $rc -ne 0 ] && { fail delete "$RENAMED has no row to select: $(seen)" ""; return; }
+  [ $rc -ne 0 ] && { fail delete "$(row_missing "$RENAMED" 6); screen: $(seen)" ""; return; }
   c=$(find_text "Delete") || c=$(find_text "Trash")
   [ -n "$c" ] || { fail delete "no Delete action on the selection toolbar: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
   tap_confirm "Delete" "Trash" "OK" "Remove" || true
-  sleep 3; dump || true
+  wait_gone "$ROOT/$RENAMED" 15 || true
+  dump || true
   if ! alive; then capture_crash; fail delete "the process died while deleting" ""; return; fi
   screen=$(seen)
   after=$(freeblocks)
   if ! exists "$ROOT/$RENAMED"; then
-    record delete "worked" "$screen" "$ROOT/$RENAMED is gone (free blocks $before -> $after)"
+    record delete "worked" "$screen" "$ROOT/$RENAMED is gone after ${WAITED}s (free blocks $before -> $after)"
   else
-    fail delete "$screen" "$ROOT/$RENAMED still exists"
+    fail delete "$screen" "$ROOT/$RENAMED still exists after ${WAITED}s"
   fi
 }
 
 # ---------------------------------------------------------------- the run
 
 echo "== file operations =="
+# Nothing left by an earlier run may stand in for this run's evidence: a leftover ops-folder makes
+# create-folder pass while the app does nothing, and a leftover copy inside ops-renamed does the same for
+# copy. The CI emulator is fresh every run, which is exactly why this would never have shown up there.
+adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" </dev/null >/dev/null 2>&1
+adb shell rm -f "$ROOT/$NAME" "$ROOT/$PNG" "$ROOT/Download/$NAME" "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
 adb shell mkdir -p "$ROOT/Download" </dev/null >/dev/null 2>&1
 printf 'walk probe\n' > /tmp/walk-probe.txt
 adb push /tmp/walk-probe.txt "$ROOT/$NAME" </dev/null >/dev/null 2>&1
