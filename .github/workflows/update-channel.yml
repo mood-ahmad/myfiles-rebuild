@@ -92,4 +92,5 @@ jobs:
             update-channel/**
             update-channel-unreachable/**
             app-paths/**
+            build/filemanager.apk
           if-no-files-found: warn

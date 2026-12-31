@@ -131,6 +131,59 @@ if goto_download "drag"; then
 fi
 record "drag" "crash count" "$(crash_lines)"
 
+# 4. the search screen.
+start_app
+xy=$(find_text home "Search")
+if [ -n "$xy" ]; then
+  tap $xy; sleep 3; dump "search-open"
+  record "search" "opened" "$(texts search-open)"
+  adb shell input text "probe" </dev/null >/dev/null 2>&1
+  sleep 4; dump "search-typed"
+  record "search" "after typing" "$(texts search-typed)"
+  exercised=$((exercised + 1))
+else
+  record "search" "missing" "no Search on the home screen: $(texts home)"
+fi
+record "search" "crash count" "$(crash_lines)"
+
+# 5. the trash.
+start_app
+xy=$(find_text home "Trash")
+if [ -n "$xy" ]; then
+  tap $xy; sleep 4; dump "trash-open"
+  record "trash" "opened" "$(texts trash-open)"
+  exercised=$((exercised + 1))
+else
+  record "trash" "missing" "no Trash on the home screen: $(texts home)"
+fi
+record "trash" "crash count" "$(crash_lines)"
+
+# 6. share, from the selection sheet the sheet step already proves opens.
+start_app
+if goto_download "share"; then
+  xy=$(find_text "share-download" "probe.txt")
+  if [ -n "$xy" ]; then
+    set -- $xy
+    adb shell input swipe "$1" "$2" "$1" "$2" 900 </dev/null >/dev/null 2>&1
+    sleep 3; dump "share-sheet"
+    xy=$(find_text "share-sheet" "Share")
+    if [ -n "$xy" ]; then
+      tap $xy; sleep 5; dump "share-open"
+      record "share" "opened" "$(texts share-open)"
+      exercised=$((exercised + 1))
+    else
+      record "share" "no Share" "no Share in the sheet: $(texts share-sheet)"
+    fi
+  else
+    record "share" "no file" "probe.txt not listed: $(texts share-download)"
+  fi
+fi
+record "share" "crash count" "$(crash_lines)"
+
+# Cloud sources: there is no account on a fresh emulator, so this records the state rather than claiming a
+# path. A cloud path needs an account, and a test that needs one is a test the user has to run.
+record "cloud" "not exercised" "no cloud account is configured on a fresh emulator; this path needs a real account"
+
 adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
 adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' > "$OUT/crash.txt"
 crashes=$(crash_lines)
@@ -142,5 +195,5 @@ if [ "$exercised" = "0" ]; then
   record "result" "FAIL" "no path was exercised - this is not a pass, it is a script that never reached a screen"
   exit 1
 fi
-record "result" "ok" "$exercised of 3 path(s) exercised, no fatal exception"
+record "result" "ok" "$exercised of 6 path(s) exercised, no fatal exception"
 exit 0
