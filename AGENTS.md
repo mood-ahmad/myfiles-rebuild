@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 62b010025d67599c69a4e61da0aa9b924f5147ff -->
+<!-- state_commit: 9cd2f30a335c56cfa8e0a2dec14e8f41cd14dcdf -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -493,12 +493,17 @@ drops Android 13 as well and needs the owner's decision, not ours.
   in the shipped manifest - themes, labels, the network-security config, the data-extraction rules -
   resolve to the same names in both tables. The base manifest is therefore not mispointed by the
   rebuilt arsc. Not verified on a device: nothing here has installed the rebuilt-resource APK.
-- The two `res/raw/msal_config_*_binary.json` files are dead, and the old package in their
-  `redirect_uri` is not a live defect: neither is named by any smali literal, neither has a field in
-  the MSAL `R$raw` class (only the three SDK defaults do), no XML refers to them, and the app performs
-  no MSAL sign-in of its own - every `msauth://` string in the tree belongs to the SDK. Wiring MSAL up
-  later would need a new app registration for this package and certificate; the files as they stand
-  cannot do it.
+- The two `res/raw/msal_config_*_binary.json` files are live, and their `redirect_uri` still names
+  `com.sec.android.app.myfiles`. They are loaded by numeric id, which is why a search for their names
+  finds nothing: `ij/c.b(Context)` picks `0x7f120006` (`msal_config_eng_binary`) or `0x7f120007`
+  (`msal_config_user_binary`) depending on two flags, and hands it to
+  `PublicClientApplication.createMultipleAccountPublicClientApplication(Context,int)`. They have no
+  field in the MSAL `R$raw` class only because that class carries the three SDK defaults; the ids come
+  from `res/values/public.xml`. This is the Samsung Cloud / OneDrive sign-in path, and it is broken by
+  the port: MSAL validates the redirect URI against the package and signing certificate it is running
+  under, and neither is Samsung's any more. Fixing the sign-in itself needs an Azure app registration
+  for this package and certificate, which is the owner's decision; what this tree can do is fail with a
+  message instead of a crash.
 - Floor 33 in the artifact. The fast judge is green: run 52899575728 installed, launched, and the app
   stayed up with the real My Files home screen on a plain AOSP API 34 image - tiles, Recent files,
   storage, the search bar.
