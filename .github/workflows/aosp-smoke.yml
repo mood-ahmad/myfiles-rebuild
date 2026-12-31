@@ -286,6 +286,7 @@ jobs:
             walk/ui-ops-*.xml
             walk/ops-*.png
             walk/shots
+            walk/dumps
             walk/after-walk-*
             walk/after-ops-*
             walk/expect-candidates.tsv

@@ -19,3 +19,7 @@ jobs:
           python-version: "3.12"
       - name: Run tool regression tests
         run: python -m unittest discover -s tools/tests -p "test_*.py"
+      # The shell tests are not collected by unittest discovery: a test_*.sh sitting in tools/tests was
+      # never run by anything, which reads as coverage without being any.
+      - name: Run shell regression tests
+        run: for f in tools/tests/test_*.sh; do echo "== $f"; bash "$f" || exit 1; done
