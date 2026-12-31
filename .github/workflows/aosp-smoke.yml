@@ -145,4 +145,6 @@ jobs:
             walk/ui-ops-*.xml
             walk/ops-*.png
             walk/shots
+            walk/after-walk-*
+            walk/after-ops-*
           if-no-files-found: warn
