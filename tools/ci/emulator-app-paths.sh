@@ -146,22 +146,44 @@ else
 fi
 record "search" "crash count" "$(crash_lines)"
 
-# 5. the trash. The previous run reported it opened while the screen text was the search screen's, so this
-#    step proves it is on home before tapping, and records the trash screen twice - the first dump can land
-#    before the list paints, which is what made search look like the trash last time.
+# 5. the trash, identified by its contents rather than by its title. The dump for the Trash page and the dump
+#    for the search page carry the same resource ids and the same visible text when the trash is empty, so
+#    "it opened" was a claim the evidence did not support. This deletes a file through the app first, then
+#    looks for that file inside the trash: a name only the trash can show.
 start_app
-if [ -z "$(find_text home "Internal storage")" ]; then
-  record "trash" "not on home" "the app is not on its home screen: $(texts home)"
-else
-  xy=$(find_text home "Trash")
+if goto_download "del"; then
+  xy=$(find_text "del-download" "probe.txt")
   if [ -n "$xy" ]; then
-    tap $xy; sleep 6; dump "trash-open"; sleep 3; dump "trash-open-2"
-    record "trash" "opened" "$(texts trash-open-2)"
-    record "trash" "screen 1" "$(texts trash-open)"
+    set -- $xy
+    adb shell input swipe "$1" "$2" "$1" "$2" 900 </dev/null >/dev/null 2>&1
+    sleep 3; dump "del-sheet"
+    xy=$(find_text "del-sheet" "Delete")
+    if [ -n "$xy" ]; then
+      tap $xy; sleep 3; dump "del-confirm"
+      # a confirmation dialog may stand between the menu and the deletion
+      xy=$(find_text "del-confirm" "Delete")
+      [ -n "$xy" ] && { tap $xy; sleep 3; }
+      record "trash" "deleted" "probe.txt sent to the trash through the app"
+    else
+      record "trash" "no delete" "no Delete in the selection sheet: $(texts del-sheet)"
+    fi
+  else
+    record "trash" "no file" "probe.txt not listed: $(texts del-download)"
+  fi
+fi
+start_app
+xy=$(find_text home "Trash")
+if [ -n "$xy" ]; then
+  tap $xy; sleep 6; dump "trash-open"; sleep 3; dump "trash-open-2"
+  record "trash" "opened" "$(texts trash-open-2)"
+  if [ -n "$(find_text trash-open-2 "probe.txt")" ]; then
+    record "trash" "identified" "the deleted probe.txt is listed inside it"
     exercised=$((exercised + 1))
   else
-    record "trash" "missing" "no Trash on the home screen: $(texts home)"
+    record "trash" "not identified" "no probe.txt in the trash page, so this is not proven to be the trash"
   fi
+else
+  record "trash" "missing" "no Trash on the home screen: $(texts home)"
 fi
 record "trash" "crash count" "$(crash_lines)"
 
