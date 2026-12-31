@@ -9,7 +9,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompa
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali
-@@ -0,0 +1,1295 @@
+@@ -0,0 +1,1333 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;
 +.super Ljava/lang/Object;
 +.source "HiddenApiCompat.java"
@@ -1301,6 +1301,44 @@ new file mode 100644
 +    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->fail(Ljava/lang/String;)V
 +
 +    :absent
++    const/4 v0, 0x0
++
++    return v0
++.end method
++
++# Build.VERSION.SEM_INT, SEM_PLATFORM_INT and SEM_FIRST_SDK_INT are Samsung's own version fields and do
++# not exist on AOSP, so a bare `sget` of one throws NoSuchFieldError where it stands. Three call sites
++# read them directly (af/i, ImageUpscaler, RunestoneLiteConditionKt) and one of them dies before it
++# reaches anything else. Reading by name and treating absence as 0 - the oldest version - keeps every
++# comparison on its "this device is too old" side, which is the true answer for a device without the
++# field.
++.method public static semBuildVersionInt(Ljava/lang/String;)I
++    .locals 4
++
++    :try_start_0
++    const-class v0, Landroid/os/Build$VERSION;
++
++    invoke-virtual {v0, p0}, Ljava/lang/Class;->getField(Ljava/lang/String;)Ljava/lang/reflect/Field;
++
++    move-result-object v0
++
++    const/4 v1, 0x0
++
++    invoke-virtual {v0, v1}, Ljava/lang/reflect/Field;->getInt(Ljava/lang/Object;)I
++
++    move-result v0
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    return v0
++
++    :catch_0
++    move-exception v0
++
++    const-string v0, "a Samsung Build.VERSION field is absent; treating the device as the oldest version"
++
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->fail(Ljava/lang/String;)V
++
 +    const/4 v0, 0x0
 +
 +    return v0

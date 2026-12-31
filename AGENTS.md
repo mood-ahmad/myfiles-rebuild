@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 1a770fbdf3bf99a7562ee3bba5fb97f00a4bb906 -->
+<!-- state_commit: 23a70bc75b31e6ceb8fe2b6c89dcebead670dfc4 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -427,7 +427,7 @@ drops Android 13 as well and needs the owner's decision, not ours.
   crashes recorded against the screen they happened on, the walk continuing past them, one report. The
   smoke script runs it after a clean launch and the artifact carries it.
 - Counters, ratcheted in `tools/ratchets.env`: 60 class operands naming a Samsung class AOSP never has,
-  across 14 classes, and 51 references to Samsung members on AOSP types (32 members). Both measured at the commit this marker
+  across 14 classes, and 48 references to Samsung members on AOSP types (29 members). Both measured at the commit this marker
   names; the 62/16 in the Knox section above is what the same tool reported at f52cb457 and stays as the
   history it is. A guard around a call is not a wrapper; the site stays
   counted until it goes through a compat.

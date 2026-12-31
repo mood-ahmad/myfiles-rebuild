@@ -1,0 +1,16 @@
+diff --git a/smali_classes3/com/samsung/android/sdk/scs/ai/image/ImageUpscaler.smali b/smali_classes3/com/samsung/android/sdk/scs/ai/image/ImageUpscaler.smali
+--- a/smali_classes3/com/samsung/android/sdk/scs/ai/image/ImageUpscaler.smali
++++ b/smali_classes3/com/samsung/android/sdk/scs/ai/image/ImageUpscaler.smali
+@@ -844,7 +844,11 @@
+ 
+     invoke-virtual {v5, v0}, Landroid/graphics/Bitmap;->copyPixelsFromBuffer(Ljava/nio/Buffer;)V
+ 
+-    sget v0, Landroid/os/Build$VERSION;->SEM_PLATFORM_INT:I
++    const-string v0, "SEM_PLATFORM_INT"
++
++    invoke-static {v0}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semBuildVersionInt(Ljava/lang/String;)I
++
++    move-result v0
+     :try_end_0
+     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+ 

@@ -1,0 +1,30 @@
+diff --git a/smali_classes3/af/i.smali b/smali_classes3/af/i.smali
+--- a/smali_classes3/af/i.smali
++++ b/smali_classes3/af/i.smali
+@@ -38,7 +38,13 @@
+ 
+     iget-object v0, p0, Laf/i;->a:Landroid/view/View;
+ 
+-    sget v1, Landroid/os/Build$VERSION;->SEM_INT:I
++    :try_start_sem
++
++    const-string v1, "SEM_INT"
++
++    invoke-static {v1}, Lcom/sec/android/app/myfiles/ui/compat/HiddenApiCompat;->semBuildVersionInt(Ljava/lang/String;)I
++
++    move-result v1
+ 
+     const/16 v2, 0xaf3
+ 
+@@ -189,6 +195,11 @@
+     invoke-virtual {v0, v3}, Landroid/view/View;->performHapticFeedback(I)Z
+ 
+     return-void
++    :try_end_sem
++    .catch Ljava/lang/Throwable; {:try_start_sem .. :try_end_sem} :catch_sem
++
++    :catch_sem
++    return-void
+ .end method
+ 
+ .method public final c(I)V

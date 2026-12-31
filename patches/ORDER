@@ -12,7 +12,9 @@
 # Adding a patch: add the file, add its name here where it belongs in the sequence.
 
 smali_classes2_c5_q4_apps_cursor.patch
+smali_classes2_runestone_sem_first_sdk.patch
 smali_classes3_activity_transitions.patch
+smali_classes3_af_i_sem_version.patch
 smali_classes3_bubbletip_semtippopup.patch
 smali_classes3_c5_i0_cursor.patch
 smali_classes3_c5_storage_size_query.patch
@@ -22,6 +24,7 @@ smali_classes3_counters_refresh.patch
 smali_classes3_delete_dialog_interrupt.patch
 smali_classes3_extract_space_check.patch
 smali_classes3_hidden_api_wrappers.patch
+smali_classes3_imageupscaler_sem_platform.patch
 smali_classes3_knox_compat.patch
 smali_classes3_permission_activity_launcher.patch
 smali_classes3_pl_k_vendor_members.patch
