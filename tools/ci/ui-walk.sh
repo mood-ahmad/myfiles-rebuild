@@ -105,12 +105,16 @@ swipe_up() { adb shell input swipe 540 1500 540 500 300 </dev/null >/dev/null 2>
 find_scrolled() {
   local text=$1 coords i
   SCROLLED=0
+  # The count is kept in a file as well: the caller reads this function through $( ), and a variable set
+  # in a subshell never comes back, which is why the first version reported "0 swipe(s)" after swiping.
+  printf '0' > "$OUT/.scrolled"
   coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
   [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
   for i in $(seq 1 "$SCROLLS"); do
     swipe_up
     dump || return 1
     SCROLLED=$i
+    printf '%s' "$i" > "$OUT/.scrolled"
     coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
     [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
   done
@@ -262,7 +266,7 @@ while IFS=$'\t' read -r route parent selector <&3; do
       record "$route" "empty" "$(is_blank && echo blank || echo content)" "no list row to open: $(texts)"
       continue
     fi
-    record "$route" "missing" "-" "no node matching '$selector' after ${SCROLLED:-0} swipe(s) up"
+    record "$route" "missing" "-" "no node matching '$selector' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up"
     continue
   fi
 

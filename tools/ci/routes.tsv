@@ -41,6 +41,12 @@ settings	home/overflow	Settings
 # So Storage, Notifications, General, Help and About My Files are not on this screen in this build. They
 # are parented to `settings` rather than to a header, so the report says "no node matching" - the entry
 # is not there - instead of a chain of unreachable-parent rows that hides the finding.
+#
+# Confirmed again in run 52934920001 with scrolling in place: the walk now swipes up to three times and
+# re-dumps before it concludes, and the settings screen's full text (all twelve rows, before and after the
+# swipe) contains none of the five. This is a fact about the build, not a harness gap: the settings screen
+# on AOSP is two headers over switches, and those five screens do not exist to walk. When they are built,
+# they become routes.
 settings/storage	settings	Storage
 settings/notifications	settings	Notifications
 settings/general	settings	General
