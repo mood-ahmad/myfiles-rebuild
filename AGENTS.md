@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d3783920b966887af95d589f85b6e7d5fc42d616 -->
+<!-- state_commit: d3783920 -->
 <!-- state_date: 2026-12-31 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -44,233 +44,111 @@ At `3149d3b6` that command prints `merged` and `0`. If it ever prints otherwise,
 since and the answer is to merge it into `main` - not to leave it live as a second trunk and not to delete
 it. `port/aosp` is kept as a marker and is never force-pushed.
 
-## Where the work stands (2026-12-31)
+## Where the work stands (2026-12-31, 14:15 EET)
 
-Head of `main`: **`c1c1da71`**.
+Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
+it is **`8cb88ad9`**.
 
-Proven, with the run that proves it:
+**In one paragraph.** The app builds, installs and runs on plain AOSP at API 33 and 34. The screen walk is
+green: 16 routes `ok`, 0 crashes. The run is still **red**, and the reason is the gate below it: the file
+operations run as part of the same job now, and that step exits before it drives anything, for a harness
+reason fixed in this commit. Two of the seven file operations are proven on the device, four have no
+verdict yet, and one is unsettled.
 
-- **The judge files, not just walks - and it says so when the app cannot.** `tools/ci/file-ops.sh` drives
-  seven operations through the app's own menus and judges each by the device (`adb shell ls`), not by the
-  rows on screen: create-folder, rename, copy, move, open-text, open-image, delete. It writes
-  `walk/fileops.txt`, one line per operation with the screen text and the device answer, keeps each
-  operation's dump plus a screenshot of both viewer steps, and exits 1 when an operation failed, 2 when
-  the harness could not read the screen. `tools/ci/aosp-smoke.sh` turns either into a red run: the
-  `|| true` that swallowed the result is gone. At this head the gate is red because the operations are
-  not all working, which is the gate doing its job.
-- **Create folder works, and the earlier wall was a category page.** Runs `52951587217` (33) and
-  `52951598953` (34), head `bb9b7097`, both created it through the app's menu and both proved it on the
-  device (`ls -d /sdcard/ops-folder` found it; screen `ops-folder | New item added`). The run before
-  (`52949237609`, 33, head `68809717`) recorded it as a wall and its dump says why: the Downloads screen
-  is a category page, its overflow is `Select | View | Trash | Settings`, and
-  `res/menu/local_file_list_page_menu.xml` ships `menu_create_folder` with `visible="false"` because a
-  category is a saved query, not a directory. The operations run in Internal storage, the real folder
-  browser (`home/storage` in the walk), where the menu carries the entry.
-- **Two harness defects that read as app failures.** A row below the fold is not a missing row: Internal
-  storage lists a dozen system folders before the probe files, so the harness reported "no row to select"
-  one step after its own device check proved the folder existed. It scrolls up to six times, dumping
-  after each swipe, before calling a row missing - the same correction the walk needed for Settings and
-  the picker needed for its destination. And a dialog's title and its confirm button share a word, so
-  confirming on the first match taps the title and leaves the dialog open; confirmations take the lowest
-  match.
-- **open-image works; open-text is not settled.** The png opens, the process stays up, the screen is
-  image-only and the screenshot is the evidence. The text file opens into the viewer, but the dump showed
-  the title and no text from the file, so the verdict comes from `walk/ops-open-text.png` once a run gets
-  that far. Rename, copy, move and delete have never reached their own action yet: first the category page
-  hid the menu, then the list hid the row. They are neither proven nor walls.
+### The last two runs, in full
 
-- **The 33 walk is green with every gap named.** Run `52918906542` (`api_level=33`, headSha `582489a8`,
-  `sdk.txt` reading `33`): 16 routes `ok`, 5 `missing`, 0 crashes, conclusion `success`. The five are
-  the settings entries the scroll route proved absent, and nothing else is unnamed. `home/images/first`
-  is `ok` in that run because the walk seeds a real 1x1 PNG into `Pictures` and the Images list shows it
-  (`walk-probe.png`, 70 B) before the route taps the first row.
-- **The walk at API 33 is green.** Run `52915065609` (`api_level=33`, headSha `c893d048`, artifact
-  `sdk.txt` reading `33`): 14 routes `ok`, 0 crashes, run conclusion `success`. Its first line is
-  `home  ok  content  My Files|More options|Downloads|Docs|Images|Audio|Videos|Install files|Recent
-  files|Storage|Internal storage|26% used`, and `home/downloads/first` opened the file view off the
-  probe file. The 7 `missing` routes are named gaps, not failures: no images and no APKs on the image,
-  and the five settings entries that are not on this build's settings screen. Before this run the best
-  33 result was 8 ok / 5 crash, so the floor claim now rests on a green walk rather than on a
-  screenshot inside a red one.
-- **The fast judge at 34 is green** on earlier heads (`52905494421` at `7db23d02`). The 34 run on the
-  current head is `52911296563`.
-- **A popup this app opened is not another app.** Run `52909540985` recorded
-  `settings  wrong-app` because the overflow menu's focus line carries no package
-  (`mCurrentFocus=Window{... PopupWindow:ed92112}`). `on_top` now reads `mCurrentFocus` and
-  `mFocusedApp` apart and counts a popup as ours only when the second names us, so a system dialog is
-  still refused. Run `52910964466` on `cceaf106` is the proof: 14 ok, 0 crashes, `settings` reading
-  `ok`, and `home/downloads/first` opening the file view off the seeded probe file.
-- **The settings table is set from the screen, not from a guess.** The walk reports up to twenty
-  texts per screen now - twelve was exactly the number of items the settings screen has, so a report
-  of twelve could not say whether the list ended there. Run `52912254875` reported twelve, and they show "File management" is a section header over switches, while
-  "Advanced" is the entry that opens a sub-screen. The four settings routes hang off `settings/advanced`
-  from this commit; whether Storage, Notifications, General and Help are there is the next run's
-  question, and the table says so rather than pretending.
-- **The settings screen has nothing below the fold.** Run `52916973889` added a scroll route
-  (`settings/bottom`): two swipes up the content column, then the dump, placed after the settings taps.
-  It reports the same twelve items the unscrolled dump shows, ending at "Use in-app viewer for supported
-  files". So the five `missing` settings routes are not below the fold: the entries are not in this
-  build's settings screen, and the `missing` rows are the report saying so.
-- **The settings screen has no Storage, Notifications, General, Help or About entry in this build.**
-  Run `52913301735` tapped "Advanced" too and got the same `slow` row as "File management": both are
-  section headers over switches. The four routes are parented to `settings` so the report says "no node
-  matching" - the entry is not there - rather than a chain of unreachable-parent rows that reads as a
-  harness problem. That is an app finding, not a table problem, and it is the honest current state.
-- **A long press on a file no longer has to crash.** The delete step found the defect (run `52921277625`)
-  and the next run captured the stack (`52922321769`, `walk/fileops-crash.txt`): `tl/d0.c()` calls
-  `SemPersonaManager.getKnoxInfoForApp`, which returns null on AOSP, and then reads a key off that null
-  bundle. Its only catch is `NoClassDefFoundError`, which covers the class being absent, not the call
-  returning nothing - so the selection menu died with `NullPointerException` on the long press. `c()` now
-  branches to its own catch when the bundle is null, which returns false, and `updateKnoxMenu` already
-  treats false as "no Knox menu" and returns. `d()` in the same class already had that null check, so
-  this makes the two agree. The patch is `patches/smali_classes3_tl_d0_knox_info.patch`, and the tree
-  assembles with it (three dex, `dexdump` ok). It is applied after `smali_classes3_knox_compat.patch`,
-  which is what routes that call through `KnoxCompat` reflection in the first place - the first attempt
-  put it before and run `52923387742` refused: `smali_classes3_knox_compat.patch did not apply at its
-  stated position`. A run that shows the long press surviving is next.
-- **Every swipe in the harness was off the screen, and that invalidates two earlier findings.** The
-  emulator reports `320x640` - the dump's own bounds end at `[320,640]` - and both scripts scrolled with
-  hard-coded coordinates like `540 1600 to 540 800`, which start and end outside that display. Nothing
-  scrolled, ever. So (1) the five file-operation failures on `ops-folder` are rows below the first
-  screenful that no scroll could reach, and (2) the earlier conclusion that the settings screen "has
-  nothing below the fold" rested on two swipes that never happened - that finding is withdrawn, not
-  corrected. Both scripts now compute the swipe from `adb shell wm size`, with the dump's bounds as the
-  fallback, and a long press on empty space uses the same computed centre.
-- **The listing was not missing the folder; the dump was cut off above it.** Run `52956104450` made
-  `ops-folder`, and its create dump carries the row (`ops-folder | Dec 31 11:35 AM | 0 items`, 27 texts).
-  Every later step's dump is 22 texts and ends at `Movies ... Internal storage` - the folder list
-  continues below that and the dumps stop there, so `find_text` cannot see `ops-folder` and five rows
-  report it missing. This is the same trap the settings screen set earlier: a dump is not a screen, and
-  "not in the dump" is not "not there". A step that concludes a row is absent has to scroll first, the
-  way the destination picker already does.
-- **Voice search does not kill the app when nothing can handle it.** Run `52953931970` recorded
-  `ActivityNotFoundException: No Activity found to handle Intent { act=android.speech.action.RECOGNIZE_SPEECH
-  (has extras) }` from the voice-search path: a plain AOSP image has no speech recognizer, and the
-  launcher throws instead of returning. `SearchViewManager` now catches `ActivityNotFoundException`
-  around the launch. The microphone stays where it is and a tap on it does nothing on such a device;
-  hiding it when no recognizer resolves is a follow-up, not a crash. The tree assembles with the patch.
-- **The copy operation works now, and so does everything before it.** Run `52945221676` (api 33,
-  headSha `f2e21979`): 16 routes ok, 5 missing, 0 crashes, and `download ok`, `select ok`, `rename ok`,
-  `copy ok` ("walk-probe-renamed.txt is in /sdcard/Documents"), `delete ok`. The guard around
-  `Notification.Builder.setShortCriticalText` is what unlocked it: the operation service had been dying
-  before any file was written. Rename, copy and delete are proven operations now, not assumptions.
-- **The copy operation never ran, and the reason was in logcat.** Run `52943276512` captured it:
-  `NoSuchMethodError: No virtual method setShortCriticalText(String)` at
-  `OperationService.onStartCommand`, then `Force finishing activity ... MainActivity`, then the service
-  restarting with `initOperation fail(1)` and no file written. `setShortCriticalText` is Samsung's
-  extension on `Notification.Builder`, not AOSP's, and it is the foreground notification of the file
-  operation. The one call site (`smali_classes2/b1/g.smali`) is now inside a try/catch for
-  `NoSuchMethodError` that continues past it, so a Samsung device keeps the call and the floor steps
-  over it. The tree assembles with the patch (three dex, `dexdump` ok). A run that copies the file is
-  next.
-- **The Copy picker no longer dies on launch at the floor.** Run `52931528591` reached
-  `fileops/copy crash - the process died when Copy was tapped`, and the stack was
-  `NoSuchMethodError: No virtual method overrideActivityTransition(III)V` in
-  `AbsDialogStyleActivity.onCreate`, reached from `CopyMovePathPickerActivity`. The call is API 34 and
-  `patches/smali_classes3_activity_transitions.patch` added it with no floor check, in both
-  `AbsDialogStyleActivity` and `MainActivity`; the walk never noticed because no route opens a
-  dialog-style activity. Both sites are guarded now (`SDK_INT >= 34`), the patch is regenerated from
-  pristine for both files and applies at zero offset, and the two call sites stay in
-  `tools/api-floor-baseline.tsv` because the gate counts call sites. The Copy and Move pickers are that
-  class, so this is the wall in front of both operations. The first version of that guard had the branch
-  the wrong way round - `if-lt` sent SDK_INT 33 into the call - and run `52933176122` refused it with
-  "4 guard(s) send the floor into the call they were written to avoid", the same mistake the fling guard
-  made earlier today. It is `if-ge` now: 34 and up runs the call, the floor jumps past it. Run
-  `52933520907` proves the guard: the Copy picker launches, nothing crashes, and the step reaches the
-  destination picker's confirm. What it then found was the launcher - the picker is its own activity and
-  confirming it left the task there - so the copy step force-stops, relaunches and re-enters Download
-  before it counts the rows, instead of judging whatever happens to be in front. Run `52935012108` shows
-  the re-entry working and the copy itself not happening: Download came back with one row, so either the
-  confirm tap was not the picker's confirm or the copy landed somewhere else. The failed row now carries
-  the picker's own texts, captured while it was open, so the next run says which of the two it is. Run
-  `52936590330` answered: the picker says `Select folder ... Internal storage ... Download ... Copy here`.
-  It opens on the folder the file is already in, and copying a file into its own folder is a no-op the
-  app refuses. The step now walks the picker to Internal storage, into Documents, and copies there, then
-  re-enters Documents to count the copy before going back to Download to delete the original. Run
-  `52938389354` shows the picker navigation working - the second dump is inside Documents - and the file
-  still not arriving, with the original then deleted correctly. The step now waits eight seconds after
-  the confirm instead of three, navigates back up instead of force-stopping the process that may still
-  be writing, and records the screen the confirm left behind, so the next run says whether the copy was
-  refused, slow, or never submitted. Run `52940033897` shows that screen was the launcher, with the app
-  still alive, so the question is now whether the file exists at all rather than what the app draws: the
-  step reads `/sdcard/Documents` with `ls` and judges the copy on that, and a row says both what the
-  filesystem holds and what the app showed. Run `52941703297` settled it: `/sdcard/Documents` came back
-  empty and the screen was the launcher, so the copy does not happen at all - the confirm closes the
-  picker, the task leaves, and no file is written. What the process said while it tried is now captured
-  from logcat into `walk/fileops-copy-log.txt` (uploaded with the artifact) and its first exception goes
-  in the row, because no screen can answer why.
-- **The judge deletes a file through the app.** Screens are not operations, and nothing proved a file
-  operation worked. `tools/ci/file-ops.sh` opens Download, long-presses the probe file the walk seeded,
-  taps Delete, confirms, and checks the row is gone; the run prints its rows and uploads
-  `walk/fileops.txt`. A crash in it fails the run, the same as a walk crash. Its rows are a report until
-  a run shows they can be trusted, and a step that cannot find its node says so ("no node matching")
-  instead of passing silently. Run `52920109159` came back "no Downloads entry on the home screen"
-  because `am start` resumed the task on the settings screen the walk's last route had opened, so the
-  script now force-stops the app and launches it cold, and backs out of a dialog before calling an
-  entry missing. That fix worked and the next run found a real defect: run `52921277625` recorded
-  `fileops/download ok` and then `fileops/select crash - the process died on the long press`. Long-
-  pressing a file in Download kills the app at API 33, and no route had ever touched it. The run could
-  not say why: the judge dumps `logcat.txt` right after launch, so a crash during the file operation had
-  no stack trace. The script now captures the crash buffer into `walk/fileops-crash.txt` and appends it
-  to `walk/crashes.txt` before it records the row. That crash is fixed (run `52924686821`: `select ok`,
-  `delete ok`, `walk-probe.txt` gone from the list, 0 crashes), so the script now renames the row before
-  it deletes it: Rename, clear the field with a run of DELs, type `walk-probe-renamed.txt`, confirm, check
-  the list carries the new name, then long-press that row and delete it. That run, `52926119894`, came
-  back `fileops/rename missing - no Rename action after the long press`, and could not say what the
-  toolbar does offer - the one fact needed to fix it. Every `missing` row now carries the texts that
-  were on the screen, and the next run, `52927277562`, answered: the toolbar is `Cancel | Move | Copy |
-  Share | Delete | More options`, so Rename lives behind More options and the step taps through it.
-  Run `52928475240` then renamed the file and got the delete row wrong: the dump it judged showed the
-  rename dialog still open, with `Cancel | Rename` under the new name, because the confirm tap had hit
-  the dialog's title and the field itself carries the new name - so the rename "succeeded" while the
-  dialog was still up. The confirm tap now takes the lowest match on the screen (`uiauto.py find-bottom`)
-  and the row is only judged once the dialog is gone. Run `52930004135` then read clean end to end:
-  `download ok`, `select ok`, `rename ok` ("walk-probe.txt is now walk-probe-renamed.txt"), `delete ok`
-  ("walk-probe-renamed.txt is gone from the list"), 16 routes ok, 0 crashes. Copy is the next operation,
-  into the same folder, and the row is judged by counting the rows that carry the name before and after -
-  a copy is a second row with the same name, so "the name is on screen" cannot tell one from two.
-  Copy and move come after rename has a run behind it.
-- **The walk harness refuses to walk another app's screen**: it checks the focused window before it reads
-  or taps (`wrong-app`), verifies every `uiautomator dump` (`dump-failed`), and records `crash` when the
-  process died before the screen was read. Proven against a fake adb in four cases (app focused, launcher
-  focused, dump failing, process dead).
-- **The fling helper no longer calls API-34 methods at the floor.** `smali_classes2/p1/c.smali` asked
-  `ViewConfiguration` for its per-device minimum and maximum fling velocity with the three-argument
-  overloads and `VelocityTracker.getAxisVelocity(axis)`, all added in 34. A fling at API 33 would have
-  thrown `NoSuchMethodError` there. Each call now sits behind an SDK_INT check and falls back to the
-  API-1 overloads: `getScaledMinimumFlingVelocity()` and `getScaledMaximumFlingVelocity()` on the same
-  `ViewConfiguration`, and `getXVelocity()`/`getYVelocity()` for axis 0 and axis 1, with any other axis
-  returning 0. The first version of this patch had the branch backwards - `if-ge` sent SDK_INT 33 into
-  the 34 call - and `check_guards.py` failed the build on it in run `52917685652` with "3 guard(s) send
-  the floor into the call they were written to avoid". It is `if-lt` now, and the local guard check
-  reads `OK 4, INVERTED 0`. The three call sites stay in `tools/api-floor-baseline.tsv`: the gate counts call sites,
-  not branches, and shrinking those lines means deleting the 34 path, which would drop the per-device
-  values on 34 and up. `tools/check_guards.py` reports the guarded site as OK, so the floor no longer
-  reaches the call it was written to avoid. The patched tree assembles: three dex files, `dexdump` ok.
-- **The API floor is a gate, not a report**: above-floor call sites not in `tools/api-floor-baseline.tsv`
-  fail the build; a missing baseline or a missing platform table fails it too; and `tools/check_guards.py`
-  fails it when a guard sends the floor *into* the call it was written to avoid (that mistake was made
-  twice in one night).
+- 33: run **`52960832111`**, 34: run **`52960845802`**, both at `8cb88ad9`, both conclusion **failure**.
+- Walk in both: **16 ok, 1 missing, 4 unreachable-parent, 0 crash**. The missing one is
+  `settings/notifications` ("no node matching 'Notifications' after 3 swipe(s) up"). The four
+  unreachable-parent are `settings/general`, `settings/help`, `settings/about` and `settings/bottom`, all
+  "could not return to settings" - a `restore()` defect, not an app defect: once the settings list is
+  scrolled, the restore path cannot find its way back. Fix that before reading anything into those four.
+- File operations: `file operations exit: 2` four seconds after `== file operations ==`, with "the app was
+  not in front". `launch_home` gave the app one fixed 3-second sleep after a force-stop; it now polls for
+  the window up to 16 seconds. This is why no `walk/fileops.txt` was produced.
+- The last fully green pair predates the gate: run **`52936379059`** (33) and **`52934931418`** (34) at
+  `3487ce22`. Green there means the walk only.
 
-Not proven, and not to be described as proven:
+### The file-operations gate
 
-- **arm64 with native libraries** has never passed. Both attempts failed before the app ran: `52899925352`
-  timed out booting the emulator, and `52919791758` (`arch=arm64-v8a`, `strip_native=false`, headSha
-  `8a63c81c`) never saw the device at all - every poll answered `adb: device 'emulator-5554' not found`
-  and the job ended `Timeout waiting for emulator to boot`. That is the runner failing to start an arm64
-  emulator, not a finding about this app, and no arm64 claim can be made from either run. The log says
-  why: the image `system-images;android-34;default;arm64-v8a` installed, the AVD was created and the
-  emulator was started, but an arm64 image on an x86_64 host has no hardware acceleration, so it boots
-  under emulation and 600 seconds is not enough. The workflow now gives an arm64 run a 2400-second boot
-  timeout and a 90-minute job, so a slow boot can be told apart from a broken one; the real fix is an
-  arm64 runner or a device, and that is a decision about where this runs, not about the app. That
-  experiment has now run: `52949031231` (headSha `a598b4e8`) was given 2400 seconds and still ended
-  `Timeout waiting for emulator to boot` after 41 minutes, with `adb: device 'emulator-5554' not found`
-  on every poll from the first to the last. The arm64 emulator does not come up on an x86_64 runner at
-  all - this is not slowness to wait out - so the arm64 bar cannot be closed on this CI and no amount of
-  timeout will change that.
-- **There is no verified local judge route.** No emulator has ever been booted on this machine (no Android
-  SDK, no KVM), so the local commands below are untested here and are marked as such.
+`tools/ci/file-ops.sh` drives seven operations through the app's own menus and judges each one **on the
+device** (`adb shell ls`, `df`), never by what the screen claims: create-folder, rename, copy, move,
+open-text, open-image, delete. It writes `walk/fileops.txt` - one line per operation, `op<TAB>result<TAB>
+screen<TAB>device` - keeps each operation's dump as `walk/ui-ops-<op>.xml`, and screenshots both viewer
+steps as `walk/ops-open-text.png` and `walk/ops-open-image.png`. Exit 0 all worked, 1 an operation failed,
+2 the harness could not run. `tools/ci/aosp-smoke.sh` turns 1 or 2 into a red run; there is no `|| true`
+in front of it any more, deliberately.
+
+Verdicts so far, each with the run that proves it:
+
+- **create-folder: works.** Runs `52951587217` (33) and `52951598953` (34) at `bb9b7097`, repeated at
+  `90374541` (`52957116901`, `52957129491`). Device: `ls -d /sdcard/ops-folder exists`. Screen:
+  `ops-folder | New item added | 0 items`. It runs in **Internal storage**, not in Downloads, and that is
+  the finding that unlocked it: the Downloads screen is a *category page*, its overflow is
+  `Select | View | Trash | Settings`, and `res/menu/local_file_list_page_menu.xml` ships
+  `menu_create_folder` with `visible="false"` because a category is a saved query, not a directory.
+- **open-image: works.** Both levels: the png opens, the process stays up, the screen is image-only. The
+  evidence is the screenshot, and an image viewer has no text to assert on.
+- **rename, copy, move, delete: no verdict.** None of them has ever reached its own action. First the
+  category page hid the menu (run `52949237609`), then the row was below the fold and the scroll did not
+  work (runs `52957116901`, `52957129491`). Do not upgrade these to "works" or to "walls" until a run
+  reaches the action and `fileops.txt` carries the device line.
+- **open-text: unsettled.** The viewer opens on the probe file and the dump shows the title and nothing
+  else. Whether the viewer refuses to render the text or uiautomator simply cannot see it is answered by
+  `walk/ops-open-text.png` - look at the pixels. No run has got that far yet.
+
+### The off-screen swipe, and what it invalidated
+
+`8cb88ad9`. The emulator is **320x640**. Every swipe in `tools/ci/ui-walk.sh` and `tools/ci/file-ops.sh`
+was written as `input swipe 540 1500 540 500` - outside the screen. `input swipe` accepts it, the list does
+not move, and the code then re-read the same screen and concluded the node was absent. Both scripts now
+read `adb shell wm size` and swipe from three quarters down to a quarter at the centre column.
+
+Consequences, and they matter:
+
+- **`settings/storage` is `ok` now** - the Storage entry does exist. The earlier claim that the settings
+  screen has none of Storage, Notifications, General, Help or About was made with a scroll that scrolled
+  nothing. Treat that claim as withdrawn.
+- `settings/notifications` is still `missing` after three real swipes, so that one is a measured absence
+  now rather than an untested guess.
+- The four `unreachable-parent` rows above are new and are the restore path's problem, not the app's.
+
+### Two crashes fixed today, and what re-applying needs
+
+- **Floating features: reverted, not fixed.** `cd67e091` replaced the direct `SemFloatingFeature` read with
+  a reflection compat class and took the browsing path down: `NoClassDefFoundError: pl.h`, caused by
+  `ExceptionInInitializerError`, from `OperationDelegate.refreshBixbyState` on `FileListPage.onResume`
+  (runs `52954232969`, `52954246185` at `c7ddffb2` - four routes ok, every file list dead). `b54eb666`
+  reverts it. **What re-applying needs:** the version parse must tolerate a missing value. `pl/h.<clinit>`
+  reads floating-feature strings and parses one into an int; when the compat returns nothing, that parse
+  is what fails, and the class dies with it. The compat patch itself is in history at `cd67e091`, not in
+  `patches/`. Do not re-apply it without a run that proves a file list opens.
+- **The voice button no longer closes the app.** `65619751`. `ActivityNotFoundException` for
+  `android.speech.action.RECOGNIZE_SPEECH` took the search screen with it, because the app launched the
+  intent without asking whether anything handles it. `SearchViewManager.handleVoiceBtn` now resolves the
+  intent first and returns if nothing does. **Still owed:** a visible "voice search is not available"
+  instead of a silent no-op, and the same resolve-check audit for every other implicit intent on a
+  browsing path.
+
+### The thing that cost the most time today
+
+Overlapping runs of this same agent each had a checkout and each pushed. Twice they fixed the same defect
+in two different ways within minutes - the off-screen swipe and the floating-feature crash - and each time
+one of them had to throw its work away. Before any push: `git fetch origin && git log --oneline -3
+origin/main`. If origin already carries the fix, reset onto it instead of merging a duplicate. One commit
+at a time.
+
+### Open items, in order
+
+1. Get one run that drives the six remaining operations to a verdict, with `fileops.txt` lines behind
+   each. `launch_home` polling is in; the next run is the test.
+2. Settle `open-text` from `walk/ops-open-text.png`.
+3. Fix `restore()` after a scrolled settings screen, so the four `unreachable-parent` rows stop masking
+   whether General, Help and About exist.
+4. Re-apply the floating-feature compat with a version parse that tolerates a missing value.
+5. A visible message for the unhandled voice intent, plus the same resolve check on the other implicit
+   intents.
+6. Everything else in "Remaining work, in order" below, which is unchanged.
 
 ## The route: build, judge, walk
 

@@ -142,13 +142,18 @@ tap_confirm() {  # the confirm button of a dialog or a menu, never its title
   return 1
 }
 launch_home() {
+  # After the walk the app may be anywhere, so it is force-stopped and started again. One fixed 3-second
+  # sleep is not enough on this image: run 52960832111 exited 2 four seconds in with "the app is not in
+  # front", before a single operation ran. Poll for the window instead of guessing how long it takes.
   adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
   sleep 1
   adb shell am start -n "$ACT" </dev/null >/dev/null 2>&1
-  sleep 3
-  on_top || return 1
-  dump || return 1
-  return 0
+  local i
+  for i in 1 2 3 4 5 6 7 8; do
+    sleep 2
+    if on_top && dump; then return 0; fi
+  done
+  return 1
 }
 open_storage() {  # the real folder browser: home -> Internal storage
   launch_home || return 1
