@@ -231,8 +231,11 @@ echo "== 4/7 apply the smali patches =="
 # it was; a run that uses it says so in its own log, and the patch it points at is never in ORDER.
 if [ -n "${EXTRA_PATCHES:-}" ]; then
   for extra in $EXTRA_PATCHES; do
+    # patch resolves -i relative to -d, so the path is made absolute first: a relative one silently means
+    # "inside the tree" and fails with a message that reads like the patch is wrong.
+    extra_abs=$(cd "$(dirname "$extra")" && pwd)/$(basename "$extra")
     echo "   diagnostic patch: $extra"
-    patch -p1 -F0 -d "$TREE" -i "$extra" >/dev/null || die "diagnostic patch $extra did not apply"
+    patch -p1 -F0 -d "$TREE" -i "$extra_abs" >/dev/null || die "diagnostic patch $extra did not apply"
   done
 fi
 
