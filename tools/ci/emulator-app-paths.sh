@@ -7,9 +7,12 @@
 # guard proved only by its shape in the dex is the same evidence that let two launch crashes survive hours
 # of green runs tonight.
 #
-# This pass creates its own file on the device, opens it, long-presses for the context sheet, drags, and
-# records what is on screen at every step. It fails on a crash and on nothing else: what the screens are
-# called is the app's business, and a missing label is recorded as missing rather than turned into a pass.
+# The first version of this script reported "ok" while doing nothing at all: it looked for a file on the home
+# screen, which shows category tiles, then pressed Back and walked the launcher for the rest of the run. A
+# pass that exercises nothing is worse than no pass, so this version navigates explicitly - home, Internal
+# storage, Download, the file - relaunches the app before each path instead of trusting Back, and FAILS when
+# a path was never reached. What it cannot know is whether the screen it reached is the right one; it records
+# the texts at every step so that stays checkable.
 set -uo pipefail
 
 PKG=${PKG:-com.moodahmad.filez.manager}
@@ -20,9 +23,20 @@ PY=${PYTHON:-python3}
 mkdir -p "$OUT"
 : > "$OUT/report.txt"
 record() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$OUT/report.txt"; echo "   $1: $2 - $3"; }
-dump() { adb shell uiautomator dump "/sdcard/ui-$1.xml" </dev/null >/dev/null 2>&1; adb pull "/sdcard/ui-$1.xml" "$OUT/ui-$1.xml" </dev/null >/dev/null 2>&1; }
+dump() {
+  local step=$1 i
+  for i in 1 2 3; do
+    adb shell uiautomator dump "/sdcard/ui-$step.xml" </dev/null >/dev/null 2>&1
+    adb pull "/sdcard/ui-$step.xml" "$OUT/ui-$step.xml" </dev/null >/dev/null 2>&1
+    [ -s "$OUT/ui-$step.xml" ] && return 0
+    sleep 2
+  done
+  return 1
+}
 texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'|' -; }
 crash_lines() { adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' | grep -c "FATAL EXCEPTION" || true; }
+find_text() { $PY tools/ci/uiauto.py find "$OUT/ui-$1.xml" text "$2" 2>/dev/null; }
+tap() { adb shell input tap $1 $2 </dev/null >/dev/null 2>&1; }
 
 capture() {
   adb logcat -d -v threadtime > "$OUT/logcat.txt" 2>/dev/null || true
@@ -31,65 +45,77 @@ capture() {
 }
 trap capture EXIT
 
-# A file of our own, not anything preloaded: the viewer has to have something to open, and a test that
-# depends on the device's contents is a test that passes on one device and not the next.
+start_app() {
+  adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
+  adb shell am start -W -n "$ACT" </dev/null >/dev/null 2>&1
+  sleep 6
+  dump home
+}
+
+# home -> Internal storage -> Download. The app's home screen is category tiles, not a file list; the first
+# version of this script never got past it.
+goto_download() {
+  local tag=$1 xy
+  xy=$(find_text home "Internal storage")
+  [ -n "$xy" ] || { record "$tag" "no entry" "Internal storage not on the home screen: $(texts home)"; return 1; }
+  tap $xy; sleep 3; dump "$tag-storage"
+  xy=$(find_text "$tag-storage" "Download")
+  [ -n "$xy" ] || { record "$tag" "no folder" "Download not under Internal storage: $(texts $tag-storage)"; return 1; }
+  tap $xy; sleep 3; dump "$tag-download"
+  return 0
+}
+
+# A file of our own, not anything preloaded.
 adb shell 'mkdir -p /sdcard/Download && printf "probe line one\nprobe line two\n" > /sdcard/Download/probe.txt' </dev/null >/dev/null 2>&1
 adb shell ls -l /sdcard/Download/probe.txt </dev/null 2>/dev/null | tr -d '\r' > "$OUT/probe-file.txt"
-
-adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
 adb logcat -c </dev/null >/dev/null 2>&1
-adb shell am start -W -n "$ACT" </dev/null >/dev/null 2>&1
-sleep 6
-dump "home"
-record "home" "on screen" "$(texts home)"
 
-# 1. the text viewer. Tap the file by name; if the list needs a folder first, open Download and try again.
-tap_file() {
-  local step=$1 xy
-  for name in "probe.txt" "Download"; do
-    xy=$($PY tools/ci/uiauto.py find "$OUT/ui-$step.xml" text "$name" 2>/dev/null)
-    if [ -n "$xy" ]; then adb shell input tap $xy </dev/null >/dev/null 2>&1; record "$step" tapped "$name at $xy"; return 0; fi
-  done
-  record "$step" missing "neither probe.txt nor Download on screen: $(texts "$step")"
-  return 1
-}
-if tap_file "open-file"; then
-  sleep 3; dump "open-file-1"; record "viewer" "on screen" "$(texts open-file-1)"
-  if [ -z "$($PY tools/ci/uiauto.py find "$OUT/ui-open-file-1.xml" text "probe line one" 2>/dev/null)" ]; then
-    # we may be inside Download rather than in the viewer; try the file once more
-    tap_file "open-file-2" >/dev/null 2>&1 || true
-    sleep 4; dump "open-file-2"; record "viewer" "after second tap" "$(texts open-file-2)"
+exercised=0
+
+# 1. the text viewer: em/b and the viewer's own toList path.
+start_app
+record "home" "on screen" "$(texts home)"
+if goto_download "viewer"; then
+  xy=$(find_text "viewer-download" "probe.txt")
+  if [ -n "$xy" ]; then
+    tap $xy; sleep 5; dump "viewer-open"
+    record "viewer" "after tap" "$(texts viewer-open)"
+    exercised=$((exercised + 1))
+  else
+    record "viewer" "no file" "probe.txt not listed: $(texts viewer-download)"
   fi
 fi
 record "viewer" "crash count" "$(crash_lines)"
-adb shell input keyevent 4 </dev/null >/dev/null 2>&1
-sleep 2
 
-# 2. the context sheet: a long press on a file is what opens a bottom sheet in this app's list.
-dump "sheet"
-xy=$($PY tools/ci/uiauto.py find "$OUT/ui-sheet.xml" text "probe.txt" 2>/dev/null)
-if [ -z "$xy" ]; then xy=$($PY tools/ci/uiauto.py find "$OUT/ui-sheet.xml" text "Download" 2>/dev/null); fi
-if [ -n "$xy" ]; then
-  set -- $xy
-  adb shell input swipe "$1" "$2" "$1" "$2" 900 </dev/null >/dev/null 2>&1
-  sleep 3; dump "sheet-open"; record "sheet" "after long press at $xy" "$(texts sheet-open)"
-else
-  record "sheet" "missing" "nothing to long-press: $(texts sheet)"
+# 2. the context sheet: a long press on the file is what opens a bottom sheet (za/d).
+start_app
+if goto_download "sheet"; then
+  xy=$(find_text "sheet-download" "probe.txt")
+  if [ -n "$xy" ]; then
+    set -- $xy
+    adb shell input swipe "$1" "$2" "$1" "$2" 900 </dev/null >/dev/null 2>&1
+    sleep 3; dump "sheet-open"
+    record "sheet" "after long press" "$(texts sheet-open)"
+    exercised=$((exercised + 1))
+  else
+    record "sheet" "no file" "probe.txt not listed: $(texts sheet-download)"
+  fi
 fi
 record "sheet" "crash count" "$(crash_lines)"
-adb shell input keyevent 4 </dev/null >/dev/null 2>&1
-sleep 2
 
-# 3. the drag path: drag one row onto another. tl/t is reached from ColumnPage and InputDelegate drag
-#    handlers, so a drag that moves a row is the only device evidence that guard has.
-dump "drag"
-xy=$($PY tools/ci/uiauto.py find "$OUT/ui-drag.xml" text "probe.txt" 2>/dev/null)
-if [ -n "$xy" ]; then
-  set -- $xy
-  adb shell input swipe "$1" "$2" "$(( $1 + 40 ))" "$(( $2 + 260 ))" 1200 </dev/null >/dev/null 2>&1
-  sleep 3; dump "drag-done"; record "drag" "after drag from $xy" "$(texts drag-done)"
-else
-  record "drag" "missing" "no row to drag: $(texts drag)"
+# 3. the drag path: tl/t is reached from ColumnPage and InputDelegate drag handlers.
+start_app
+if goto_download "drag"; then
+  xy=$(find_text "drag-download" "probe.txt")
+  if [ -n "$xy" ]; then
+    set -- $xy
+    adb shell input swipe "$1" "$2" "$(( $1 ))" "$(( $2 + 300 ))" 1200 </dev/null >/dev/null 2>&1
+    sleep 3; dump "drag-done"
+    record "drag" "after drag" "$(texts drag-done)"
+    exercised=$((exercised + 1))
+  else
+    record "drag" "no file" "probe.txt not listed: $(texts drag-download)"
+  fi
 fi
 record "drag" "crash count" "$(crash_lines)"
 
@@ -97,8 +123,12 @@ adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
 adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' > "$OUT/crash.txt"
 crashes=$(crash_lines)
 if [ "$crashes" != "0" ]; then
-  record "result" "FAIL" "$crashes fatal exception(s) across the three paths; first line: $(grep -m1 'FATAL EXCEPTION' "$OUT/crash.txt")"
+  record "result" "FAIL" "$crashes fatal exception(s); first: $(grep -m1 'FATAL EXCEPTION' "$OUT/crash.txt")"
   exit 1
 fi
-record "result" "ok" "no fatal exception across viewer, sheet and drag"
+if [ "$exercised" = "0" ]; then
+  record "result" "FAIL" "no path was exercised - this is not a pass, it is a script that never reached a screen"
+  exit 1
+fi
+record "result" "ok" "$exercised of 3 path(s) exercised, no fatal exception"
 exit 0
