@@ -10,22 +10,12 @@ diff --git a/smali_classes3/em/b.smali b/smali_classes3/em/b.smali
  
      const-string v0, "fileList"
  
-@@ -647,7 +647,17 @@
+@@ -647,7 +647,7 @@
  
      move-result-object p0
  
 -    invoke-interface {p0}, Ljava/util/stream/Stream;->toList()Ljava/util/List;
-+    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
-+
-+    move-result-object v3
-+
-+    invoke-interface {p0, v3}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
-+
-+    move-result-object p0
-+
-+    check-cast p0, Ljava/util/List;
-+
-+    invoke-static {p0}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
++    invoke-static {p0}, Lcom/sec/android/app/myfiles/ui/compat/StreamCompat;->toList(Ljava/util/stream/Stream;)Ljava/util/List;
  
      move-result-object p0
  

@@ -1,0 +1,47 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/StreamCompat.smali b/smali_classes3/com/sec/android/app/myfiles/ui/compat/StreamCompat.smali
+new file mode 100644
+--- /dev/null
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/compat/StreamCompat.smali
+@@ -0,0 +1,42 @@
++.class public final Lcom/sec/android/app/myfiles/ui/compat/StreamCompat;
++.super Ljava/lang/Object;
++.source "StreamCompat.java"
++
++
++# direct methods
++.method private constructor <init>()V
++    .locals 0
++
++    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
++
++    return-void
++.end method
++
++.method public static toList(Ljava/util/stream/Stream;)Ljava/util/List;
++    .locals 2
++    .annotation system Ldalvik/annotation/Signature;
++        value = {
++            "<T:",
++            "Ljava/lang/Object;",
++            ">(",
++            "Ljava/util/stream/Stream<+TT;>;)",
++            "Ljava/util/List<+TT;>;"
++        }
++    .end annotation
++
++    invoke-static {}, Ljava/util/stream/Collectors;->toList()Ljava/util/stream/Collector;
++
++    move-result-object v0
++
++    invoke-interface {p0, v0}, Ljava/util/stream/Stream;->collect(Ljava/util/stream/Collector;)Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ljava/util/List;
++
++    invoke-static {v1}, Ljava/util/Collections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;
++
++    move-result-object v1
++
++    return-object v1
++.end method
