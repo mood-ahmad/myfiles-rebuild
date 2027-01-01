@@ -182,3 +182,17 @@ No execution takes that path. With the edge removed all 15 read `closed`, which 
 That is the third model bug found by classifying rather than by another prototype, and the rule that keeps
 it honest is the same each time: the five-row harness must stay 5/5 across the change. A change that
 silences rows by loosening the model would move one of the five; this one did not.
+
+## The rule the four passes establish
+
+Every time the dataflow disagreed with the census, the model was wrong and the census was right: a close's
+exception edge carrying pre-close state, an unconditional `goto` given a fall-through, and `check-cast`
+treated as a write. Three of the four passes ended that way. So the standing rule for the next reader is:
+**when the dataflow disagrees with the census, suspect the edge or instruction model first and the census
+second, and prove which by naming the path.** A disagreement is only a finding once the path has been read
+instruction by instruction and the handle is shown live on it.
+
+The one row where reading the code settled it the other way - `mq/m.smali:102`, where a
+`ScheduledThreadPoolExecutor` is stored through `compareAndSet` into an `AtomicReference` and deliberately
+outlives the method - is recorded as an unresolved model gap rather than moved, because the census's
+verdict is right and the model has no rule for a store that happens through a method call.

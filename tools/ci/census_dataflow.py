@@ -69,7 +69,11 @@ def blocks_of(lines):
             line_block[i] = bi
     for bi, b in enumerate(blocks):
         last = lines[b['e'] - 1].strip() if b['e'] > b['s'] else ''
-        if not TERMINAL.match(last) and bi + 1 < len(blocks):
+        # An unconditional `goto` has one successor, its target. Adding the fall-through as well invents a
+        # path that does not exist, and in the SCS analyzer family that path ran from `goto :goto_1` into
+        # the next block and on to a `return` that the close at :goto_1 had already preceded - 14 rows
+        # read as leaks because of one extra edge (BasicNlpAnalyzer:969).
+        if not TERMINAL.match(last) and not last.startswith('goto') and bi + 1 < len(blocks):
             b['succ'].add(bi + 1)
         b['targets'] = set()
         if BRANCH.match(last):
@@ -200,6 +204,11 @@ def verdict(all_lines, open_line, reg, fam):
                     cur.add(d)
                 else:
                     cur.discard(d)
+                continue
+            # A check-cast re-tags the same reference; it does not produce a new object, so it must not be
+            # treated as a write. Counting it as one killed the handle at
+            # ConfirmDeleteDialogFragment:508, one instruction after the executor was created.
+            if op.startswith('check-cast'):
                 continue
             if is_dst(op) and rs and rs[0] in cur:
                 # The handle is owned while ANY register still holds it. An alias that is overwritten while

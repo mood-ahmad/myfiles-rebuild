@@ -1,33 +1,34 @@
 # The census dataflow delta, printed in full
 
 The prototype in `tools/ci/census_dataflow.py` run over the 309 handle rows in `tools/ci/unclosed-resource.tsv`
-against the tree the patches build. **28 rows move.** This table is the working record of the acceptance
-test, not a verdict: a row may only move when its current verdict is demonstrably wrong, and each row here
-needs a named reason before anything is wired into the census. The last column carries the instruction the
-dataflow used to decide - the exit the handle was live at, or the instruction that dropped the last
-register holding it.
+against the tree the patches build. **26 rows move.** A row may only move when its current verdict is
+demonstrably wrong, and each row here needs a named reason before anything is wired into the census. The
+last column carries the instruction the dataflow used to decide - the exit the handle was live at, or the
+instruction that dropped the last register holding it.
 
 ## Classified
 
-**21 rows were a closing call's exception edge** - it carried the state before the close, so a handler that
-catches a throw from `close()` or from the `Lsg/z1;->e` helper was handed a live handle. Fixed; those rows
-no longer move.
+**21 rows: a closing call's exception edge** carried the state before the close, so a handler catching a
+throw from `close()` or from the `Lsg/z1;->e` helper was handed a live handle. Fixed.
 
-**15 rows were the SCS analyzer family**, and they were one bug, not fifteen leaks: every one of them opens
-an `ExecutorService`, submits, waits, and shuts down at `:goto_1` before the single `return`. The model's
-live exit came from an invented fall-through edge after an unconditional `goto` - `goto :goto_1` fell
-through into the block at the next line, which ran on to `:goto_3` and the `return`, a path no execution
-takes. Removing that edge moved all 15 back to `closed`, which is what the census says, and the five-row
-harness stayed 5/5. The rows: `BasicNlpAnalyzer:969` and `:1563`, `DocumentCategoryClassifier:988`,
-`:1135` and `:1426`, `BasicEntityExtractor:767` and `:2124`, `EventCategoryClassifier:214`,
-`EventExtractor:317`, `LanguageDetector:260`, `KeyPhraseExtractor:419`, `ReminderEntityExtractor:254` and
-`:499`, `UnitConverter:85` and `:215`.
+**15 rows: the SCS analyzer family**, one invented edge - an unconditional `goto` given a fall-through -
+so `goto :goto_1` appeared to run on to the return past the `shutdownNow`. Fixed.
+
+**2 rows: `check-cast` treated as a write.** It re-tags the same reference and does not produce a new
+object, so it must not drop the handle: `ConfirmDeleteDialogFragment:500` had its executor killed one
+instruction after creation, at the `check-cast` that casts it to `ThreadPoolExecutor`, and
+`AbsMenuUpdateOperator:726` the same way. Both read `closed` again after the fix, which is what the census
+says, and both were the two rows flagged as production-shaped: a ThreadPoolExecutor whose shutdown is
+skipped by a model artifact, not by the code.
+
+**1 row classified by reading the code, left open because the census is right: `mq/m.smali:102`.** A
+`ScheduledThreadPoolExecutor` is created, `compareAndSet` puts it into an `AtomicReference`, and the path
+that wins the race returns with it live *on purpose* - it is the live scheduler, and the path that loses
+the race shuts it down at `:131`. The model cannot see the store because it happens through
+`compareAndSet`, not an `sput-object`, so the row reads as leaked. The census's `closed` is the correct
+verdict; the row stays in the table as an unresolved model gap with the reason named.
 
 ## Unclassified
-
-Every row below still needs its own reason: the instruction, the path and the state that decide whether the
-census is wrong or the model is still losing a close. A row whose reason cannot be named stays open and
-stays in this table.
 
 | file:line | now | new | what decided it |
 |---|---|---|---|
@@ -45,8 +46,6 @@ stays in this table.
 | `smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali:225` | unclosed | closed | 218 'return-void' |
 | `smali_classes3/com/samsung/android/sdk/scs/ai/language/Suggester.smali:452` | unclosed | closed | 197 'return-void' |
 | `smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali:153` | unclosed | closed | 248 'return-void' |
-| `smali_classes3/com/sec/android/app/myfiles/ui/dialog/ConfirmDeleteDialogFragment.smali:500` | closed | unclosed | 206 'return-object p0' \| died at 33 check-cast v1, Ljava/util/concurrent/ThreadPoolExecutor; |
-| `smali_classes3/com/sec/android/app/myfiles/ui/menu/operator/AbsMenuUpdateOperator.smali:726` | closed | unclosed | 505 'return v5' \| died at 231 check-cast v12, Ljava/util/concurrent/ThreadPoolExecutor; |
 | `smali_classes3/fg/b.smali:151` | helper-owned | unclosed | 139 'return v3' |
 | `smali_classes3/fp/l.smali:703` | closed | unclosed | 525 'return-void' \| died at 229 const-string v11, "getNsmBriefInfo() ] Exception: " |
 | `smali_classes3/hg/a.smali:576` | helper-owned | unclosed | 144 'return-object p1' \| died at 54 const-string v0, "select * from logs_v2" |
