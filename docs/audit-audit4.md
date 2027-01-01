@@ -55,6 +55,7 @@ number to re-measure before quoting.
 | F-046 | `settings/general` and `settings/help` do not exist in the shipped app, so the two routes cannot report anything but `missing`. `res/xml/settings_home_page.xml` declares every row the settings screen has - About, Allow mobile data usage, Cloud accounts, Edit home, File management, Advanced, Privacy, Contact us, Customization service, Permissions, Labs, Select text in images, Show cloud files in categories, Show hidden files, Use in-app viewer, Show file summaries, Show on apps screen - and neither General nor Help is among them: not hidden behind `isPreferenceVisible`, absent from the file. `res/values/strings.xml` has no title string for either, only unrelated `smartcard_general_*` and `broker_helper_*` keys | `tree/res/xml/settings_home_page.xml` (the full title and key list); `tree/res/values/strings.xml` | **NOT A DEFECT - never existed.** The two remaining screens of the milestone are rows the shipped app never had, the same shape as Storage and Notifications before his patches added them. What each needs, in the terms the working patches use: a preference in `settings_home_page.xml`, a key and a title string, a route in `tools/ci/routes.tsv`, and whatever page the row opens - all inside `smali_classes3_SettingHome_settings_rows.patch`, which already owns `SettingHome.smali`. Storage and Notifications reached `ok` that way, which is the evidence the shape works | settings, resources |
 | F-047 | Two arms of the walk recorded `ok` without judging anything: the `@scroll` arm and the root arm (`selector` `-`). `settings/bottom` exists to answer whether "About My Files" is below the fold and could report `ok` while the text was absent; the home route could report `ok` on "the process is alive and the dump worked" while standing on another screen | `tools/ci/ui-walk.sh:372`, `tools/ci/ui-walk.sh:388` at `97f29aaf`; `tools/tests/test_walk_verdict.sh` | **FIXED in this branch, verification-pending**: both arms now judge the promise the way the rest of the file does - no expect text records `unverified` with its reason, an absent text records `wrong-screen` naming what was wanted and what was on the screen, only a kept promise records `ok`. Proved by running the test against his file unchanged (`2 ok record(s) with no judge or activity check above them (3 earned)`) and against the fix (`5 earned, 0 bare`). **Verification-pending**: a CI run of the walk, because only a device says what the two arms now record | tools/ci/ |
 | F-048 | The file-operations stage reported success with nothing behind it. Its verdict was a `FAILED` flag plus one of two sentences, and `wall` - the status 13 sites record when the harness cannot reach the folder browser - never set the flag, so a run whose every row was `wall` exited 0 and printed "every file operation worked, checked on the device"; a run with no rows printed the same thing. `tools/ci/aosp-smoke.sh` gates on that exit code, so CI went green | `tools/ci/file-ops.sh` (the verdict block before this commit); `tools/ci/aosp-smoke.sh:256-265`; `tools/tests/test_file_ops.py` | **FIXED in this branch, verification-pending**: the verdict is now `tools/ci/fileops_verdict.py`, which reads the rows and requires every one to be `worked`, `skipped` or `refused`, with at least one row. Proved by mutation before the fix - inverting the failure gate and swapping the two summary sentences both left the suite green (7 tests, 0 failures) - and after it by `tools/tests/test_fileops_verdict.py`: an all-wall tsv exits 1 naming each row, an empty tsv exits 1, a missing file exits 1, a skipped run prints the skipped sentence. **Verification-pending**: one CI run of the stage, because the new exit path has not been through the workflow yet | tools/ci/ |
+| F-049 | The trash has a screen and no check on either side of it. Deleting moves the file to `<volume>/.Trash` (`ee/a.smali:33`, `zm/d.smali:62`, `CannotMoveToTrashDialogFragment`, and `TrashFileListPage` registered at `MyFilesApplication.smali:68`), but nothing in the repository ever proves a deleted file can come back: `tools/ci/file-ops.sh` checks only that the source path is gone (`ls -d` on the deleted folder), and `tools/ci/routes.tsv` has no Trash route, so the screen that exists to restore from is never opened by any run | `ee/a.smali:33`; `zm/d.smali:62`; `MyFilesApplication.smali:68`; `tools/ci/file-ops.sh` (the delete row); `tools/ci/routes.tsv` | **OPEN** - not a defect in the code: a gap in what is proved. A delete that moves a file somewhere the app cannot show would pass every check tonight. The fix is a `home/trash` route with an expect text and a `restore` row in the file-ops harness that deletes a probe, opens Trash, restores it, and checks with `ls` that the file is back where it started | tools/ci/ |
 | F-024 | The only workflow was manual and needed a keystore, so a push ran nothing | `.github/workflows/` | FIXED `143d53dd` (`checks.yml`, toolchain-free, on push and PR) | CI |
 | F-025 | Which patch owns a file, and in what order the patches apply, was discoverable only by reading `apply.sh` and `ORDER` | `patches/` | FIXED `143d53dd` (`tools/patch_ownership.py` reading `ORDER`, `docs/patch-ownership.md`, 212 files mapped) | docs, tools |
 
@@ -910,6 +911,41 @@ worked, checked on the device" and exited 0 into a CI gate that trusts that exit
 
 F-048 is that hole and its fix: `tools/ci/fileops_verdict.py` reads the rows instead of a flag, and
 `tools/tests/test_fileops_verdict.py` holds eight behaviours, each of which fails if its rule is removed.
+
+## A surface read of the app's own logic, section 3: the record that does not survive, the trash, and the notification
+
+Three reads, in the order the register named them, on the 88-patch tree.
+
+**The operation record does not survive the service.** `qm/k` is a static singleton over a
+`ConcurrentHashMap`, a `SparseArray` and an `AtomicInteger` (`qm/k.smali:7-13`), and it writes nothing
+anywhere: no `SharedPreferences`, no `ContentValues`, no file, no database. So the registry of running
+operations dies with the process. There is no operation history to fall back on either: the app's
+`DataHistoryDatabase` is written by `LabWorker` for file changes and read through `wk/b.q(Cursor)` by the
+labs history page, and neither `OperationService` nor `qm` references it.
+
+What keeps that from being a defect is the service itself: it is a properly typed foreground service -
+`foregroundServiceType="dataSync"` in the manifest, `FOREGROUND_SERVICE_DATA_SYNC` declared, and
+`startForeground(id, notification, 1)` at `OperationService.smali:1149` - so the system does not casually
+kill it, and the only `stopSelf` in the file is inside `onTimeout` (`:1294`), the API-35 short-service path a
+`dataSync` service does not take. `onDestroy` (`:476`) logs and calls super. If the process dies anyway
+(crash, force-stop, a device reboot), the running and queued operations vanish with no record and no report
+- and what is left on disk is a partially written destination, which is F-022's damage and is already
+decided (temporary sibling, then rename).
+
+**Verdict: a note, not a row.** The lead that sent this read is answered - nothing persists, so there is
+nothing to resume and nothing to read at startup - and the consequence is already covered by F-022.
+
+**The trash has a screen and no check on either side of it.** Delete moves the file to `<volume>/.Trash`
+(`ee/a.smali:33`, `zm/d.smali:62`), there is a `CannotMoveToTrashDialogFragment` for the volumes that cannot
+take one, and `TrashFileListPage` is registered as a page (`MyFilesApplication.smali:68`). The delete row in
+`tools/ci/file-ops.sh` checks the source path is gone and records free blocks before and after without
+judging them - which is right, because "the file left its folder" is the user's claim and a trash is
+allowed to keep the bytes. What nothing checks is the other half: that a deleted file can come back. That is
+F-049, a gap rather than a defect, with the route and the restore row named as its fix.
+
+**The progress notification is wired end to end.** Cancelled on finish (`OperationFinishReceiver.smali:167`,
+`OperationService.smali:713`), channel created before every notify (read at the tenth rebase), permission
+declared and requested at run time. Nothing to file.
 
 ## The next surface, named before it is read
 
