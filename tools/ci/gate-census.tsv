@@ -23,7 +23,7 @@ tools/check_content_authorities.py	build.sh	code names a content:// authority th
 tools/check_guards.py	build.sh, verify.sh	a guard is inverted (if-ge where if-lt belongs), so an unguarded site passes as guarded	tests/test_check_guards.py, tests/test_check_guards_cli.py	proved
 tools/check_hidden_api.py	build.sh	a compat wrapper looks up a member the inventory does not name	tests/test_hidden_api.py	proved
 tools/check_manifest_refs.py	build.sh	a resource the manifest references is not in the APK's table, or the manifest references none at all	tests/test_manifest_refs.py	proved
-tools/check_platform_surface.py	ci/platform-surface.sh	a platform surface the app relies on differs from the recorded one	-	no-failure-test
+tools/check_platform_surface.py	ci/platform-surface.sh	a method missing from a class the platform publishes, or a jar too small to be a platform (exit 2)	tests/test_platform_surface.py	proved
 tools/check_resource_files.py	build.sh	a file-backed resource entry has no decoded file, or a decoded file has no entry	tests/test_resource_files.py	proved
 tools/check_resource_ids.py	build.sh, verify.sh	a resource id referenced in smali is not in the shipped table, a locale key has no default, or aapt2 cannot dump	tests/test_resource_ids.py	proved
 tools/check_sequenced_collections.py	build.sh, verify.sh	code calls a Java 21 SequencedCollection method, or an exception names a site that no longer exists	tests/test_sequenced_collections.py	proved

@@ -273,13 +273,18 @@ def main(argv):
             print("      %s" % s)
         if len(sites[(c, m)]) > 5:
             print("      ... %d more sites" % (len(sites[(c, m)]) - 5))
+    # A missing method on a class the platform publishes cannot work at run time: it is the shape that killed
+    # OperationService when setShortCriticalText ran on a device. This used to print and return 0, and
+    # tools/ci/platform-surface.sh grepped for the "0 distinct methods missing" line to decide - a gate whose
+    # failure lived in a grep. The exit code is the answer now.
+    failed = bool(missing_method)
     print("\n%d distinct calls into classes the platform jar does not publish (%d sites) - @hide or vendor"
           % (len(unknown_class), sum(unknown_class.values())))
     for (c, m) in sorted(unknown_class)[:40]:
         print("  L%s;->%s  (%d sites, first %s)" % (c, m, len(sites[(c, m)]), sites[(c, m)][0]))
     if len(unknown_class) > 40:
         print("  ... %d more" % (len(unknown_class) - 40))
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

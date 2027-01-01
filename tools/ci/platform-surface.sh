@@ -46,13 +46,8 @@ fi
 $PY tools/check_platform_surface.py --tree "$TREE" --jar "$OUT/framework.jar" --dexdump "$DEXDUMP" > "$OUT/report.txt" 2>&1
 status=$?
 cat "$OUT/report.txt"
-if [ "$status" = 2 ]; then
-  echo "::error::the platform-surface check did not run: $(tail -1 "$OUT/report.txt")" >&2
-  exit 2
-fi
-# The tool exits 0 even with findings; the count is what decides.
-if grep -q "^0 distinct methods missing" "$OUT/report.txt"; then
-  exit 0
-fi
-echo "::error::framework calls the platform does not provide (see $OUT/report.txt)" >&2
-exit 1
+case "$status" in
+  0) exit 0 ;;
+  2) echo "::error::the platform-surface check did not run: $(tail -1 "$OUT/report.txt")" >&2; exit 2 ;;
+  *) echo "::error::framework calls the platform does not provide (see $OUT/report.txt)" >&2; exit 1 ;;
+esac
