@@ -64,7 +64,7 @@ class ManageStorageNavigationTests(unittest.TestCase):
         # finding setIntent somewhere in the patch would let it land in another method and
         # leave xm.l.y() cloning the stale Activity.getIntent().
         self.assertIn("@@ -3435,0 +3456,4 @@", source)
-        insertion = source.split("@@ -3435,0 +3456,4 @@", 1)[1].split("\\ndiff --git ", 1)[0]
+        insertion = source.split("@@ -3435,0 +3456,4 @@", 1)[1].split("\ndiff --git ", 1)[0]
         self.assertIn("+    invoke-virtual {p0, p1}, Landroid/app/Activity;->setIntent(Landroid/content/Intent;)V",
                       insertion)
         main = os.path.join(ROOT, "tree", "smali_classes3", "com", "sec", "android",
