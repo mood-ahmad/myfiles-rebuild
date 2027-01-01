@@ -14,6 +14,7 @@
 # create folders; it just cannot do it there.
 #
 # Operations, in order, each on files this script owns:
+#   sort-menu       open the list's sort popup and verify all four sort choices are reachable
 #   create-folder   make a folder in Internal storage, check the directory exists
 #   rename          rename it, check the new path exists and the old one does not
 #   copy            copy the probe file into the folder, check it exists in both places
@@ -25,9 +26,13 @@
 #   restore         bring the deleted folder back out of the Trash, check it is at its old path again
 #   create-special-name  create "ops sp-ace_2" - a space in a name, typed the way a person types it
 #   create-long-name     create a 120-character name; refused is an answer, a crash is not
+#   create-empty-name    confirm the dialog with the field empty; the directory says whether anything was made
+#   create-quoted-name   create a name with a double quote in it, typed through the device shell so it arrives
+#   open-after-delete    remove the file with adb while its row is on screen, then tap the row
 #
 # Output under $OPS_OUT (default "walk"): fileops.txt, one line per operation with both evidences, the
-# ui.xml each operation read (ui-ops-<op>.xml), and a screenshot of each viewer step (ops-<op>.png).
+# ui.xml each operation read (ui-ops-<op>.xml), and a screenshot of each viewer step and each edge-case row
+# (ops-<op>.png), so a person can look at what the row saw.
 # Exit status: 0 when every operation worked, 1 when one did not, 2 when the harness could not read the
 # screen or the app was not in front.
 set -uo pipefail
@@ -56,8 +61,8 @@ declare -A RESULT   # op -> worked|failed|wall|blocked, so a later operation can
 dump() {
   local i
   for i in 1 2; do
-    if timeout 12s adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
-      adb pull /sdcard/ui.xml "$OUT/ui-ops.xml" </dev/null >/dev/null 2>&1
+    if timeout 12s adb shell uiautomator dump /data/local/tmp/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
+      adb pull /data/local/tmp/ui.xml "$OUT/ui-ops.xml" </dev/null >/dev/null 2>&1
       [ -s "$OUT/ui-ops.xml" ] && return 0
     fi
     sleep 1
@@ -86,11 +91,20 @@ resumed() {
 }
 tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
-seen()  { $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd'|' - | cut -c1-400; }
+# BOTTOM_NOTE says why a row was tapped inside the strip the safe tap normally refuses. It rides with the
+# screen column so the evidence explains the tap instead of leaving it to look like an ordinary one.
+BOTTOM_NOTE=""
+seen()  {
+  local t
+  t=$($PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd'|' - | cut -c1-400)
+  [ -n "$BOTTOM_NOTE" ] && t="$t [$BOTTOM_NOTE]"
+  printf '%s' "$t"
+}
 shot()  { adb exec-out screencap -p </dev/null > "$OUT/ops-$1.png" 2>/dev/null; }
 record(){  # record <op> <result> <screen> <device>
   printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/fileops.txt"
   RESULT[$1]=$2
+  BOTTOM_NOTE=""  # one row's note must not colour the next row's screen
   [ -s "$OUT/ui-ops.xml" ] && cp "$OUT/ui-ops.xml" "$OUT/ui-ops-$1.xml"
 }
 fail()  { record "$1" "failed" "$2" "$3"; FAILED=1; }
@@ -148,6 +162,7 @@ row_missing() {  # row_missing <name> <max swipes>: why a row was not reached, w
   fi
 }
 listing() { adb shell ls -1 "$1" </dev/null 2>/dev/null | tr -d '\r' | paste -sd' ' -; }
+listing_lines() { adb shell ls -1 "$1" </dev/null 2>/dev/null | tr -d '\r'; }
 freeblocks() { adb shell df -k /sdcard </dev/null 2>/dev/null | awk 'NR==2{print $4}' | tr -d '\r'; }
 
 # A node by its text: exact first, then case-insensitive, because this build's menus are not consistent
@@ -166,6 +181,22 @@ find_bottom() {
   $PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$1" --last 2>/dev/null
 }
 tap_node() { local c=$1; [ -n "$c" ] || return 1; tap ${c% *} ${c#* }; sleep 1.5; }
+
+# await_text <label> [tries]: dump again until the label is on screen. The selection toolbar is drawn
+# after the tap that opens it, so the dump taken straight after a tap can still show the screen without
+# it. Run 53127260373 read that screen, found no Rename and called rename failed on a device where the
+# folder had been selected - the toolbar it was looking for appeared a moment later.
+await_text() {
+  local want=$1 tries=${2:-3} i=0 c
+  while :; do
+    c=$(find_text "$want")
+    [ -n "$c" ] && { printf '%s\n' "$c"; return 0; }
+    i=$((i + 1))
+    [ "$i" -ge "$tries" ] && return 1
+    sleep 1
+    dump || return 1
+  done
+}
 # swipe_up: scroll the list, computed from the device's own screen size. This emulator reports
 # 320x640, so the hard-coded "540 1600 to 540 800" started and ended off the display and scrolled
 # nothing - which is why every row below the first screenful read as absent.
@@ -252,6 +283,13 @@ browser_on_screen() {
   t=$(seen)
   case "$t" in *"Recent files"*|*"Install files"*) return 1 ;; esac
   case "$t" in *"Internal storage"*) return 0 ;; esac
+  # The browser's title can leave the accessibility tree - the Essentials header takes its place - while the
+  # screen is still the folder list, and then every row below reported a wall it never hit (run 53106045877,
+  # the three edge-case rows). A folder list still says what it is structurally: an up control, and rows
+  # counted in items rather than sized in bytes.
+  case "$t" in
+    *"Navigate up"*) case "$t" in *" items"*|*" item"*) return 0 ;; esac ;;
+  esac
   return 1
 }
 find_scroll() {  # find_scroll <label> [max swipes]: look, then scroll until the row is on screen
@@ -261,7 +299,15 @@ find_scroll() {  # find_scroll <label> [max swipes]: look, then scroll until the
   local want=$1 max=${2:-6} i=0 c before
   printf '0' > "$OUT/.scrollblocked"
   while :; do
-    c=$(find_text "$want") && { printf '%s\n' "$c"; return 0; }
+    c=$(find_text "$want")
+    if [ -n "$c" ]; then
+      # A row whose centre sits in the bottom strip is not tappable: the tap lands on whatever the app pins
+      # there, which on the home screen is the search bar (run 53119205905 tapped Trash at y=601 and opened
+      # Search). The walk refuses those coordinates; this does too, and scrolls once more to bring the row up.
+      if [ "${c##* }" -lt "${SAFE_BOTTOM:-560}" ]; then
+        printf '%s\n' "$c"; return 0
+      fi
+    fi
     [ "$i" -ge "$max" ] && return 1
     before=$(screen_sig)
     swipe_up
@@ -278,9 +324,24 @@ find_scroll() {  # find_scroll <label> [max swipes]: look, then scroll until the
     i=$((i + 1))
   done
 }
+find_any() {  # find_any <label>: the row is on screen but inside the bottom strip find_scroll refuses
+  local c
+  c=$(find_text "$1") || return 1
+  printf '%s\n' "$c"
+}
 select_row() {  # select_row <name>
   local c
-  c=$(find_scroll "$1") || return 1
+  BOTTOM_NOTE=""
+  if ! c=$(find_scroll "$1"); then
+    # The row is on screen but its centre sits in the bottom strip the safe tap refuses, and the list is
+    # already at its end so no swipe can bring it up. Run 53130324093 lost copy and move that way: the
+    # listing fitted on one screen once the harness stopped writing ui.xml into it, walk-probe.txt sat at
+    # y=596 with nothing drawn below it, and the step reported "the list did not move" about a row it was
+    # looking at. Tap it, and let the caller's own check - an action on the selection toolbar - say whether
+    # the tap landed on the row or on chrome.
+    c=$(find_any "$1") || return 1
+    BOTTOM_NOTE="the row was tapped at y=${c##* } in the bottom strip because the list could not scroll"
+  fi
   long_press_node "$c"
   dump || return 1
   alive || return 2
@@ -306,6 +367,41 @@ pick_destination() {  # pick_destination <folder>: get the copy/move picker onto
 }
 
 # ---------------------------------------------------------------- the operations
+
+op_sort_menu() {
+  local c labels missing="" label screen
+  open_storage || { record sort-menu "wall" "could not reach the file-list screen: $(seen)" "no menu check made"; return; }
+  c=$(find_text "Sort by") || {
+    fail sort-menu "the file-list screen has no accessible Sort by control: $(seen)" ""
+    return
+  }
+  tap_node "$c"
+  dump || {
+    fail sort-menu "could not read the screen after tapping Sort by" ""
+    return
+  }
+  if ! alive; then
+    capture_crash
+    fail sort-menu "the app died opening the sort menu" ""
+    return
+  fi
+  labels=$("$PY" tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null)
+  for label in Name Time Type Size; do
+    if ! printf '%s\n' "$labels" | grep -Fxq "$label"; then
+      missing="${missing}${missing:+, }$label"
+    fi
+  done
+  shot sort-menu
+  screen=$(seen)
+  back
+  sleep 1
+  dump || true
+  if [ -z "$missing" ]; then
+    record sort-menu "worked" "$screen" "Sort by popup opened with Name, Time, Type and Size; see ops-sort-menu.png"
+  else
+    fail sort-menu "$screen" "Sort by popup is missing menu choices: $missing; see ops-sort-menu.png"
+  fi
+}
 
 op_create_folder() {
   local c screen
@@ -346,10 +442,10 @@ op_rename() {
   select_row "$FOLDER"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail rename "the process died selecting $FOLDER" ""; return; }
   [ $rc -ne 0 ] && { fail rename "$(row_missing "$FOLDER" 6); screen: $(seen)" ""; return; }
-  c=$(find_text "Rename")
+  c=$(await_text "Rename" 2)
   if [ -z "$c" ]; then
     c=$(find_text "More options") || c=$(find_text "More")
-    [ -n "$c" ] && { tap_node "$c"; dump || true; c=$(find_text "Rename"); }
+    [ -n "$c" ] && { tap_node "$c"; dump || true; c=$(await_text "Rename" 2); }
   fi
   # On API 33 the long-press can leave the row unselected while the overflow remains available.
   # Its explicit Select action is the supported fallback: enter selection mode, tap the folder row,
@@ -360,7 +456,15 @@ op_rename() {
       tap_node "$c"; dump || true
       c=$(find_scroll "$FOLDER" 6) || { fail rename "Select mode opened but $FOLDER could not be reached: $(seen)" ""; return; }
       tap_node "$c"; dump || true
-      c=$(find_text "Rename")
+      c=$(await_text "Rename" 2)
+      if [ -z "$c" ] && find_text "0" >/dev/null; then
+        # The toolbar is up and counts zero, so the tap landed before the list was ready to take a
+        # selection. Tap the row once more; only done when the count is still zero, so a selection
+        # that did register is never toggled back off.
+        c=$(find_scroll "$FOLDER" 3) || { fail rename "Select mode opened but $FOLDER could not be reached: $(seen)" ""; return; }
+        tap_node "$c"; dump || true
+        c=$(await_text "Rename" 2)
+      fi
     fi
   fi
   [ -n "$c" ] || { fail rename "no Rename action after long-press and Select fallback: $(seen)" ""; return; }
@@ -623,7 +727,9 @@ echo "== file operations =="
 # copy. The CI emulator is fresh every run, which is exactly why this would never have shown up there.
 SPECIAL_NAME="ops sp-ace_2"
 LONG_NAME=$(printf 'L%.0s' $(seq 1 120))
-adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" "$ROOT/$SPECIAL_NAME" "$ROOT/$LONG_NAME" </dev/null >/dev/null 2>&1
+QUOTED_NAME='ops"q'
+QUOTED=$QUOTED_NAME
+adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" "$ROOT/$SPECIAL_NAME" "$ROOT/$LONG_NAME" "$ROOT/$QUOTED" </dev/null >/dev/null 2>&1
 adb shell rm -f "$ROOT/$NAME" "$ROOT/$PNG" "$ROOT/Download/$NAME" "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
 adb shell mkdir -p "$ROOT/Download" </dev/null >/dev/null 2>&1
 printf 'walk probe\n' > /tmp/walk-probe.txt
@@ -689,6 +795,112 @@ op_create_long_name() {
   op_create_named create-long-name "$LONG_NAME" "$LONG_NAME"
 }
 
+# The dialog is opened the same way every time; three rows need it and none of them should drift from the
+# others, so it is one function rather than three copies.
+open_create_dialog() {
+  local c
+  c=$(find_text "More options") || c=$(find_text "More")
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 1; dump || true
+    tap_any "Create folder" "New folder" && return 0
+    back; sleep 1; dump || true
+    c=$(find_text "Create folder")
+    [ -n "$c" ] && { tap_node "$c"; sleep 1; dump || true; return 0; }
+  fi
+  press_center; sleep 2; dump || true
+  tap_any "Create folder" "New folder" && return 0
+  return 1
+}
+
+op_create_empty_name() {
+  local label=create-empty-name before after screen
+  open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
+  before=$(listing "$ROOT")
+  open_create_dialog || { record "$label" "wall" "no create-folder entry; screen: $(seen)" "no directory check made"; return; }
+  # The field is not empty when the dialog opens - it pre-fills "Folder 1" - so "confirm it empty" has to
+  # clear it first, or the row would be about the default name. Run 53108735315 showed exactly that: the
+  # screen was still `Create folder|Folder 1|Cancel|Create`, and the row called the default name an empty one.
+  local dels; dels=$(printf 'KEYCODE_DEL %.0s' $(seq 1 40))
+  adb shell input keyevent KEYCODE_MOVE_END $dels </dev/null >/dev/null 2>&1
+  sleep 1; dump || true
+  shot "$label"
+  if seen | grep -qF "Folder 1"; then
+    record "$label" "wall" "the name field still carries its default: $(seen)" "no directory check made"
+    back; sleep 1; dump || true
+    return
+  fi
+  tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button with the field cleared: $(seen)" "no directory check made"; return; }
+  sleep 2; dump || true
+  screen=$(seen)
+  if ! alive; then capture_crash; fail "$label" "the process died on an empty name" ""; return; fi
+  after=$(listing "$ROOT")
+  if [ "$before" = "$after" ]; then
+    record "$label" "refused" "$screen" "the field was cleared and the listing is unchanged: $(printf '%s' "$after" | cut -c1-200)"
+  else
+    # A new entry after an empty confirm is a finding, whichever way it got there: either the app made a
+    # folder nobody named, or the clear did not land and this row tested something else. The name says which.
+    fail "$label" "$screen" "the directory changed: before '$before' after '$after'"
+  fi
+  back; sleep 1; dump || true
+}
+
+op_create_quoted_name() {
+  local label=create-quoted-name c screen before
+  open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
+  before=$(listing_lines "$ROOT")
+  open_create_dialog || { record "$label" "wall" "no create-folder entry; screen: $(seen)" "no directory check made"; return; }
+  # A double quote is the character a name field most often trips on. It has to reach the device shell
+  # inside single quotes, or adb's own shell eats it and the app is tested with a name nobody typed.
+  adb shell "input text 'ops\"q'" </dev/null >/dev/null 2>&1
+  sleep 1; dump || true
+  shot "$label"
+  tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
+  wait_exists "$ROOT/$QUOTED" 10 || true
+  dump || true
+  screen=$(seen)
+  if ! alive; then capture_crash; fail "$label" "the process died creating a name with a quote" ""; return; fi
+  if exists "$ROOT/$QUOTED"; then
+    record "$label" "worked" "$screen" "ls -d '$ROOT/$QUOTED' exists after ${WAITED}s"
+  else
+    # Run 53108735315 recorded `refused` while the screen said `New item added` and the directory held
+    # `opsq`: the quote never arrived, so the app was asked for a different name and the row called that a
+    # refusal. A name that appears and was not asked for is the one outcome this may not record as quiet.
+    newname=$(listing_lines "$ROOT" | grep -vxF -- "$(printf '%s' "$before")" | head -1)
+    if [ -n "$newname" ]; then
+      record "$label" "cannot-type" "$screen" \
+        "asked for 'ops\"q' and the device holds '$newname': adb cannot deliver the quote, so this case needs a different harness (cleaned up)"
+      adb shell rm -rf "$ROOT/$newname" </dev/null >/dev/null 2>&1
+    else
+      record "$label" "refused" "$screen" "no '$ROOT/$QUOTED' and nothing new appeared; ls $ROOT: $(listing "$ROOT" | cut -c1-200)"
+    fi
+  fi
+}
+
+op_open_after_delete() {
+  local label=open-after-delete c screen
+  open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
+  c=$(find_text "Download")
+  [ -n "$c" ] || { record "$label" "wall" "no Download folder in the browser: $(seen)" "no device check made"; return; }
+  tap_node "$c"; sleep 2; dump || true
+  # The row has to be on the screen before the file is removed, or this would be a row about a file that was
+  # never listed. Then it is deleted underneath the app - the case where a list is stale and a person taps it.
+  c=$(find_text "$NAME")
+  [ -n "$c" ] || { record "$label" "wall" "$NAME is not listed in Download: $(seen)" "no device check made"; return; }
+  adb shell rm -f "$ROOT/Download/$NAME" </dev/null >/dev/null 2>&1
+  tap_node "$c"; sleep 3; dump || true
+  shot "$label"
+  screen=$(seen)
+  if ! alive; then capture_crash; fail "$label" "the process died opening a file deleted underneath it" ""; return; fi
+  if exists "$ROOT/Download/$NAME"; then
+    fail "$label" "$screen" "$ROOT/Download/$NAME still exists, so nothing was deleted"
+  else
+    # What the app does is either refresh the list or say it cannot open the file; both are handled, and the
+    # screen is the evidence for which. The one thing it may not do is die, which is checked above.
+    record "$label" "handled" "$screen" "$ROOT/Download/$NAME was removed with adb while its row was on screen; the app stayed up"
+  fi
+}
+
+op_sort_menu
 op_create_folder
 op_rename
 op_copy
@@ -700,6 +912,9 @@ op_delete
 op_restore
 op_create_special_name
 op_create_long_name
+op_create_empty_name
+op_create_quoted_name
+op_open_after_delete
 
 echo "== operations =="
 cat "$OUT/fileops.txt"
@@ -715,6 +930,8 @@ fi
 # harness never reached the folder browser) or a run with no rows at all used to reach the line below with
 # FAILED still 0 and print "every file operation worked". tools/ci/fileops_verdict.py is that verdict as a
 # program with its own tests (tools/tests/test_fileops_verdict.py), and it fails on any status that is not
-# `worked` or `skipped`.
+# one of worked, skipped, refused, cannot-type or handled. Its summary names every row that never ran, which
+# is the sentence the shell version here used to build inline - so the wording survived the move into a
+# program, and a row the harness could not type is named instead of passing as a refusal.
 "$PY" "$(dirname "$0")/fileops_verdict.py" "$OUT/fileops.txt"
 exit $?

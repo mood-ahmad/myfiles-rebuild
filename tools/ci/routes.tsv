@@ -7,6 +7,11 @@
 # signatures, so a route never depends on what the previous route left on screen. A route id is also its
 # screenshot name and the name a defect is reported under, which is why it reads like a path.
 #
+# @chain:a|b|c taps several texts in order, each on the screen the previous tap left; a step written
+# @long:<text> holds the row instead of tapping it, which is how the app enters selection mode. A
+# screen behind a selection ("select the file, More options, Details") cannot be written as one tap,
+# which is why it had no route at all until the grammar grew.
+#
 # @first means "the first real list row on this screen" - a folder in a category, a file in a folder.
 # A screen with no rows reports `empty`, not `missing`: the category is empty, the selector is fine.
 #
@@ -56,12 +61,18 @@ home/videos	home	Videos	Keep track of all the movies and videos on your phone he
 # entry and `home/install` already walks it, so a route for a tile that does not exist only ever
 # reported "no node matching".
 home/install	home	Install files	Installation files
-# home/trash: the screen that exists to bring a deleted file back, and the only promise in this table that
-# is an empty state. "Trash" alone would not do - the home tile carries the same word, so a tap that opened
-# nothing would still find it and read ok. The trash list's own empty text ("No trash", res/values/strings
-# .xml:no_trash via ui/pages/filelist/empty/EmptyString) is what only this screen shows, and a fresh
-# emulator's trash is empty when the walk runs.
-home/trash	home	Trash	empty:No trash
+# home/trash-empty: the same screen as home/trash, asserting the other state. "Trash" alone would not do - the
+# home tile carries the same word, so a tap that opened nothing would still find it and read ok. The promise
+# here is the empty state's own header, because a fresh emulator's trash is empty when the walk runs and the
+# list has no row to open.
+#
+# This row first promised `empty:No trash`, the string at res/values/strings.xml:no_trash via
+# ui/pages/filelist/empty/EmptyString. The only run that has reached the screen (53121995181, api 33) recorded
+# its empty state as "No files or folders" over "Any files or folders you delete will stay in the Trash for 30
+# days before they're deleted forever" - the generic list-empty header, not that string. A promise no run has
+# seen is a row that reports wrong-screen about the table rather than about the app, so the promise is the text
+# the run recorded and home/trash keeps the trash-specific sentence.
+home/trash-empty	home	Trash	empty:No files or folders
 home/recent	home	Recent files	Today
 # home/recent asserts "Today", the date-group header of the files the harness itself pushed minutes earlier.
 # It is content rather than structure, and that was the reason it used to be left empty - but the screen has
@@ -96,3 +107,7 @@ settings/about	settings	About My Files	App info
 # @scroll: two swipes up the content column, then a dump. It answers questions a plain dump cannot,
 # like whether "About My Files" sits below the fold of the settings screen or is absent from the build.
 settings/bottom	settings	@scroll	About My Files
+home/downloads/details	home/downloads	@chain:@long:walk-probe.txt|More options|Details	Source app
+home/docs/pdf	home/docs	walk-probe.pdf	Annotation
+home/downloads/zip	home/downloads	walk-probe.zip	Extract
+home/trash	home	Trash	Any files or folders you delete

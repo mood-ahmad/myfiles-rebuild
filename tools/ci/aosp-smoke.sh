@@ -80,8 +80,8 @@ if printf '%s' "$focus" | grep -q 'Application Not Responding: com.google.androi
   echo "== Pixel Launcher ANR dialog detected; wait and restore My Files =="
   {
     echo "Detected: Pixel Launcher ANR dialog"
-    adb shell uiautomator dump /sdcard/launcher-anr.xml 2>&1
-    adb pull /sdcard/launcher-anr.xml launcher-anr.xml 2>&1
+    adb shell uiautomator dump /data/local/tmp/launcher-anr.xml 2>&1
+    adb pull /data/local/tmp/launcher-anr.xml launcher-anr.xml 2>&1
   } > launcher-anr-recovery.txt
   wait_coord=$(python tools/ci/uiauto.py find "launcher-anr.xml" text "Wait" 2>/dev/null)
   if [ -z "$wait_coord" ]; then
@@ -187,6 +187,27 @@ if [ "${WALK:-1}" = "1" ]; then
     -d file:///sdcard/Documents/walk-probe.pdf </dev/null >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
     -d file:///sdcard/Pictures/walk-probe.png </dev/null >/dev/null 2>&1
+
+  # A compressed file, so PreviewCompressedActivity has something to preview. It is a real deflated
+  # zip made here, not a text file renamed .zip: the app reads the central directory before it shows
+  # anything, and a stub would prove only that the tap happened.
+  python3 - <<'ZIP'
+import zipfile
+with zipfile.ZipFile("/tmp/walk-probe.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    z.writestr("walk-probe.txt", "walk probe\n")
+ZIP
+  adb push /tmp/walk-probe.zip /sdcard/Download/walk-probe.zip </dev/null >/dev/null 2>&1
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
+    -d file:///sdcard/Download/walk-probe.zip </dev/null >/dev/null 2>&1
+  # Which APK is on the device decides whether the native-only routes can be walked at all: a fast build
+  # strips the native libraries the SPen PDF engine needs, so those routes are recorded `skipped` there and
+  # walked for real on the native judge (P-14).
+  if [ "${SMOKE_STRIP_NATIVE:-0}" = "1" ]; then
+    WALK_NATIVE=0
+  else
+    WALK_NATIVE=${WALK_NATIVE:-1}
+  fi
+  export WALK_NATIVE
   PKG="$PKG" ACT="$ACT" bash tools/ci/ui-walk.sh
   WALK_STATUS=$?
   echo "walk exit: $WALK_STATUS"
@@ -231,7 +252,17 @@ if [ "${WALK:-1}" = "1" ]; then
   # walk exits 0 either way. routes.expected.tsv records the status every route is expected to report, so a
   # regression is a red run instead of a shorter report. The check is proved to fail: mark a route `ok`
   # that reports `missing` and it names the route and exits 1.
-  if ! python3 tools/ci/check_walk.py "${WALK_OUT:-walk}/report.txt" tools/ci/routes.expected.tsv; then
+  # The expected statuses follow the build: a route the native-only list covers is expected `skipped` on a
+  # stripped APK and keeps its own expectation on a native one. A run that skipped a route and a run that
+  # walked it therefore both compare against what they should have done, not against each other.
+  EXPECTED=tools/ci/routes.expected.tsv
+  if [ "${WALK_NATIVE:-1}" != "1" ] && [ -f tools/ci/routes.native.tsv ]; then
+    EXPECTED="${WALK_OUT:-walk}/routes.expected.tsv"
+    awk -F'\t' 'BEGIN{OFS="\t"} FNR==NR { if ($0 !~ /^#/ && NF) skip[$1]=1; next }
+                 { if ($1 in skip) $2="skipped"; print }' \
+      tools/ci/routes.native.tsv tools/ci/routes.expected.tsv > "$EXPECTED"
+  fi
+  if ! python3 tools/ci/check_walk.py "${WALK_OUT:-walk}/report.txt" "$EXPECTED"; then
     echo "::error::the walk did not report the status every route is expected to have; see walk/report.txt and tools/ci/routes.expected.tsv"
     exit 1
   fi
@@ -244,6 +275,15 @@ if [ "${WALK:-1}" = "1" ]; then
   dump_crash() {
     adb logcat -b crash -d > "${WALK_OUT:-walk}/$1-crash-buffer.txt" 2>/dev/null
     adb logcat -d -t 3000 > "${WALK_OUT:-walk}/$1-logcat-tail.txt" 2>/dev/null
+    # A crash in the buffer that is not this app's still belongs in the run's output. The harness's own
+    # UiAutomation thread dies this way - run 53124492716 (api33) carried "FATAL EXCEPTION: UiAutomation /
+    # Bad file descriptor" at 10:22:56 with every route green - and nothing else in the run said so, because
+    # that crash exists only in this buffer. A dead accessibility connection turns every later dump into
+    # `dump-failed`, so it is worth one line even when it costs nothing this time.
+    if grep -q "FATAL EXCEPTION" "${WALK_OUT:-walk}/$1-crash-buffer.txt" 2>/dev/null \
+       && ! grep -q "Process: $PKG" "${WALK_OUT:-walk}/$1-crash-buffer.txt" 2>/dev/null; then
+      echo "note: the crash buffer carries a crash that is not this app's: $(grep -m1 'FATAL EXCEPTION' "${WALK_OUT:-walk}/$1-crash-buffer.txt" | tr -d '\r')"
+    fi
   }
   dump_crash after-walk
 

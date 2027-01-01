@@ -1,5 +1,6 @@
 """Regression checks for file-operations that depend on native SDK libraries."""
 import os
+import re
 import sys
 import unittest
 
@@ -15,6 +16,14 @@ class FileOpsNativeTests(unittest.TestCase):
     def setUpClass(cls):
         with open(SCRIPT, encoding="utf-8") as fh:
             cls.script = fh.read()
+
+    def test_sort_menu_is_opened_and_all_four_choices_are_verified(self):
+        self.assertIn('op_sort_menu() {', self.script)
+        self.assertIn('c=$(find_text "Sort by")', self.script)
+        self.assertIn('for label in Name Time Type Size; do', self.script)
+        self.assertIn('grep -Fxq "$label"', self.script)
+        self.assertIn('op_sort_menu\nop_create_folder', self.script)
+        self.assertIn('ops-sort-menu.png', self.script)
 
     def test_pdf_checks_the_running_abi_specific_native_viewer(self):
         self.assertIn('adb shell getprop ro.product.cpu.abi', self.script)
@@ -49,20 +58,37 @@ class FileOpsNativeTests(unittest.TestCase):
         entries = {"lib/arm64-v8a/libSPenPdfViewer.so"}
         self.assertEqual("arm64-v8a", select_pdf_abi("arm64-v8a", "arm64-v8a,armeabi-v7a", entries))
 
+    def test_every_operation_defined_is_also_run(self):
+        # An op_* function that nothing calls never runs, never fails, and never appears in fileops.txt - a
+        # row that exists in the script and nowhere else. The run list is the only place that decides.
+        with open(os.path.join(ROOT, "tools", "ci", "file-ops.sh"), encoding="utf-8") as fh:
+            script = fh.read()
+        defined = set(re.findall(r"^(op_[a-z_]+)\(\)", script, re.M))
+        # A call is the name at the start of a line, with arguments or without; a definition is the name
+        # followed by "()", so the two cannot be confused.
+        called = set(re.findall(r"^\s*(op_[a-z_]+)(?:\s|$)", script, re.M))
+        self.assertTrue(defined, "no op_* function found - did the shape move?")
+        self.assertEqual(sorted(defined - called), [],
+                         "these operations are defined and never run")
+
     def test_rename_falls_back_to_explicit_select_mode_when_long_press_does_not_select(self):
         self.assertIn('c=$(find_text "Select")', self.script)
         self.assertIn('tap_node "$c"; dump || true', self.script)
         self.assertIn('c=$(find_scroll "$FOLDER" 6)', self.script)
         self.assertIn('no Rename action after long-press and Select fallback', self.script)
 
-    def test_summary_does_not_claim_skipped_operations_were_run(self):
+    def test_summary_does_not_claim_skipped_or_untyped_operations_were_run(self):
         # The summary is decided in tools/ci/fileops_verdict.py since it became a program with behaviour
         # tests (tools/tests/test_fileops_verdict.py); this keeps the sentences in one place and points at
-        # it rather than at the shell script that used to hold them.
+        # it rather than at the shell script that used to hold them. "every file operation worked" may not
+        # cover a row that was skipped, or one the harness could not type: run 53108735315 recorded a name
+        # the app never received, and the row called it a refusal.
         with open(os.path.join(ROOT, "tools", "ci", "fileops_verdict.py"), encoding="utf-8") as fh:
             verdict = fh.read()
         self.assertIn('all runnable file operations worked', verdict)
+        self.assertIn('not run or not typable', verdict)
         self.assertIn('native-only operations were skipped', verdict)
+        self.assertIn('cannot-type', verdict)
         self.assertIn('fileops_verdict.py', self.script)
 
 

@@ -47,6 +47,10 @@ on:
         description: "Append this to the package id, e.g. .port, so a test build installs beside an earlier one"
         required: false
         default: ""
+      verify_run:
+        description: "Run id whose native-arm64-apk artifact to install UNCHANGED and walk (empty = do not run the shippable job)"
+        required: false
+        default: ""
 
 jobs:
   # Build once on x86_64: Google's Linux Android SDK native tools (zipalign/aapt2/etc.) are
@@ -238,7 +242,9 @@ jobs:
           target: ${{ matrix.target }}
           arch: ${{ matrix.arch }}
           disable-animations: true
-          script: bash tools/ci/aosp-smoke.sh
+          # A native job keeps its libraries; a fast job strips them, and the walk must know which one it
+          # has before it calls a screen the app cannot show a crash (P-14).
+          script: WALK_NATIVE=${{ matrix.strip_native == 'false' && '1' || '0' }} bash tools/ci/aosp-smoke.sh
 
       # P-04: a run that fails before the walk leaves nothing behind, because the emulator is started by
       # the action above and a boot that never completes is not visible from inside our script. Run
@@ -284,6 +290,11 @@ jobs:
             walk/fileops-crash.txt
             walk/ui-ops.xml
             walk/ui-ops-*.xml
+            # The walk keeps the dump and the tapped coordinates for every route it could not prove; without
+            # these two lines it wrote them and the artifact dropped them, so the evidence existed nowhere a
+            # person could look (run 53116735883, home/trash).
+            walk/ui-*.xml
+            walk/tap-*.txt
             walk/ops-*.png
             walk/shots
             walk/dumps
@@ -356,3 +367,80 @@ jobs:
             echo "::warning::could not publish the evidence to the ci-reports branch; the run page summary above is the only copy"
           fi
           exit 0
+
+  # P-22: the artifact a device runs has never been the artifact a person installs. Every emulator job
+  # here builds with SMOKE_STRIP_NATIVE=1, because an x86_64 emulator cannot load the arm64 libraries, and
+  # the update jobs rewrite the update URL. This job builds nothing: it downloads the artifact a named run
+  # produced, checks it is the binary that ships, installs it unchanged and walks it on both levels. A
+  # rebuild here would be a different binary with a different versionCode wearing the same name.
+  shippable:
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_run != ''
+    strategy:
+      fail-fast: false
+      # API 35 Google APIs image, not a plain 33/34 AOSP one: the shippable APK carries arm64-v8a libraries
+      # and nothing else, so a plain x86_64 image refuses it with INSTALL_FAILED_NO_MATCHING_ABIS (measured
+      # on runs 53104296674 and 53106117716, both legs). The Google APIs image is the only hosted one that
+      # translates arm64 for the emulator, which is why the native judge already uses it.
+      matrix:
+        api_level: ["35"]
+        target: ["google_apis"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download the candidate APK from run ${{ inputs.verify_run }}
+        uses: actions/download-artifact@v4
+        with:
+          name: native-arm64-apk
+          path: candidate
+          run-id: ${{ inputs.verify_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check the candidate is the binary that ships
+        run: |
+          set -euo pipefail
+          {
+            echo "### shippable api${{ matrix.api_level }} (${{ matrix.target }}) from run ${{ inputs.verify_run }}"
+            echo '```'
+            bash tools/ci/verify-candidate-apk.sh \
+              --apk candidate/filemanager.apk \
+              --package-id-file candidate/package-id.txt \
+              --expect-package com.mhmdahmd.myfiles
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install the candidate unchanged and walk it
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api_level }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          disable-animations: true
+          # One line on purpose: the emulator action hands the script to sh -c, and a backslash
+          # continuation arrives as a literal "\" that sh runs as a command (exit 127, "\: not found").
+          # Run 53104296674 died that way on both levels, after the candidate check had passed.
+          script: APK=$PWD/candidate/filemanager.apk PKG=$(cat candidate/package-id.txt) SMOKE_STRIP_NATIVE=0 WALK_NATIVE=1 bash tools/ci/aosp-smoke.sh
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shippable-api${{ matrix.api_level }}
+          path: |
+            walk/
+            install.log
+            launch.log
+          if-no-files-found: warn

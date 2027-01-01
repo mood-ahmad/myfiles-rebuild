@@ -9,7 +9,7 @@ home/audio	ok
 home/videos	ok
 home/install	ok
 home/recent	ok
-home/trash	ok
+home/trash-empty	ok
 home/storage	ok
 home/manage	ok
 home/search	ok
@@ -30,3 +30,7 @@ settings/general	missing
 settings/help	missing
 settings/about	ok
 settings/bottom	ok
+home/downloads/details	ok
+home/docs/pdf	ok
+home/downloads/zip	ok
+home/trash	ok

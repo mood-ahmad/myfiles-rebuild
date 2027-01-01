@@ -82,6 +82,47 @@ class DocsNumberTests(unittest.TestCase):
         self.assertTrue(want in prose(AGENTS),
                         "AGENTS.md does not quote the unknown baseline as %r" % want)
 
+    def test_agents_md_anchors_every_patch_count(self):
+        # "all 87 patches apply" was true at one commit and stayed in the file after the set became 88 - the
+        # same rot as the walk figure. A count is allowed only where it is a claim about a named moment: the
+        # sentence names the commit or run it came from, or the number is the set's current size.
+        current = len([n for n in os.listdir(os.path.join(ROOT, "patches")) if n.endswith(".patch")])
+        text = prose(AGENTS)
+        for m in re.finditer(r"(\d+) patches", text):
+            sentence = text[max(0, text.rfind(". ", 0, m.start()) + 2):text.find(". ", m.end())]
+            anchored = re.search(r"\b[0-9a-f]{7,40}\b|\b\d{8,}\b", sentence)
+            self.assertTrue(anchored or int(m.group(1)) == current,
+                            "AGENTS.md says %s patches and names neither a commit nor a run: %r"
+                            % (m.group(1), sentence[:160]))
+
+    def test_the_programme_anchors_its_route_count_too(self):
+        # The count lives in docs/audit-programme.md as well as AGENTS.md, and it went stale there the moment a
+        # route was added: 24 while the table held 25. Same rule, same check.
+        routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
+        current = len([line for line in read(routes).splitlines()
+                       if line.strip() and not line.lstrip().startswith("#")])
+        doc = prose(os.path.join(ROOT, "docs", "audit-programme.md"))
+        for m in re.finditer(r"\*\*(\d+)\*\* routes", doc):
+            sentence = doc[max(0, doc.rfind(". ", 0, m.start()) + 2):doc.find(". ", m.end())]
+            anchored = re.search(r"\b[0-9a-f]{7,40}\b|\b\d{8,}\b", sentence)
+            self.assertTrue(anchored or int(m.group(1)) == current,
+                            "docs/audit-programme.md says %s routes and names neither a commit nor a run"
+                            % m.group(1))
+
+    def test_agents_md_anchors_every_route_count(self):
+        # A count of routes is a claim about tools/ci/routes.tsv at one moment. Either the sentence says which
+        # commit or run it came from, or the number has to be the table's current count.
+        routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
+        current = len([line for line in read(routes).splitlines()
+                       if line.strip() and not line.lstrip().startswith("#")])
+        text = prose(AGENTS)
+        for m in re.finditer(r"(\d+) routes", text):
+            sentence = text[max(0, text.rfind(". ", 0, m.start()) + 2):text.find(". ", m.end())]
+            anchored = re.search(r"\b[0-9a-f]{7,40}\b|\b\d{8,}\b", sentence)
+            self.assertTrue(anchored or int(m.group(1)) == current,
+                            "AGENTS.md says %s routes and names neither a commit nor a run: %r"
+                            % (m.group(1), sentence[:160]))
+
     def test_agents_md_names_every_status_the_walk_records(self):
         statuses = set(RECORD.findall(read(WALK)))
         self.assertTrue(statuses, "no literal status found in tools/ci/ui-walk.sh - did the record shape move?")

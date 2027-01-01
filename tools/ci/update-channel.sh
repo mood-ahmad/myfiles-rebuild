@@ -35,8 +35,8 @@ capture() {
 }
 trap capture EXIT
 dump() {
-  timeout 12s adb shell uiautomator dump "/sdcard/ui-$1.xml" </dev/null >/dev/null 2>&1 || return 1
-  timeout 12s adb pull "/sdcard/ui-$1.xml" "$OUT/ui-$1.xml" </dev/null >/dev/null 2>&1 || return 1
+  timeout 12s adb shell uiautomator dump "/data/local/tmp/ui-$1.xml" </dev/null >/dev/null 2>&1 || return 1
+  timeout 12s adb pull "/data/local/tmp/ui-$1.xml" "$OUT/ui-$1.xml" </dev/null >/dev/null 2>&1 || return 1
   [ -s "$OUT/ui-$1.xml" ]
 }
 texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'|' -; }

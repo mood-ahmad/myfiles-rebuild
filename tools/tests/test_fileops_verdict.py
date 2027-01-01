@@ -37,8 +37,21 @@ class FileOpsVerdictTests(unittest.TestCase):
         got = run(["open-pdf\tskipped\t\tnative PDF engine unavailable for x86_64",
                    "copy\tworked\tscreen\tthe file appeared"])
         self.assertEqual(0, got.returncode, got.stdout + got.stderr)
+        self.assertIn("not run or not typable: open-pdf (skipped)", got.stdout)
         self.assertIn("native-only operations were skipped", got.stdout)
         self.assertNotIn("every file operation worked", got.stdout)
+
+    def test_a_name_the_harness_could_not_type_is_green_and_named(self):
+        # Main's harness records `cannot-type` when the field will not take the text: the operation never
+        # ran, and that is the harness's failure, not the app's. It must not be green silently either.
+        got = run(["create-quoted-name\tcannot-type\tscreen\tthe field would not take the name",
+                   "copy\tworked\tscreen\tthe file appeared"])
+        self.assertEqual(0, got.returncode, got.stdout + got.stderr)
+        self.assertIn("not run or not typable: create-quoted-name (cannot-type)", got.stdout)
+
+    def test_an_operation_the_app_survived_is_green(self):
+        got = run(["open-after-delete\thandled\tscreen\tthe row's file was removed and the app stayed up"])
+        self.assertEqual(0, got.returncode, got.stdout + got.stderr)
 
     def test_a_failed_operation_is_red(self):
         got = run(["copy\tfailed\tscreen\tno file in the destination"])

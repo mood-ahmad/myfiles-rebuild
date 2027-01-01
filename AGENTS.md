@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5bfe30c13e45fab34de1f38240b5c43deba4b78d -->
+<!-- state_commit: c3dcd2d6a668abd4552adca616616ce41d26255a -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -43,7 +43,7 @@ answer with a command, never by trusting this paragraph:
     git fetch origin && git merge-base --is-ancestor origin/port/aosp origin/main && echo merged || echo NOT MERGED
     git log --oneline origin/main..origin/port/aosp | wc -l     # commits on port/aosp that main does not have
 
-- **A copy killed mid-write can leave a truncated file under the destination name.** A process kill runs no cleanup handler, so the partial file stays; the same-storage move path is atomic (a rename) and is not affected. The fix is temp-file-then-rename in the writers, and there are two of them, both app code: the copy path writes through `cg/a` and the extract path through `vj/g.D` (`vj/g.smali:227`), which opens `new FileOutputStream` on the destination itself at `:394-404` after creating the parent directories (`sn/a.f`, `:390`) - no temporary name, and `renameTo` appears zero times in every class under `vj/`. Extract does **not** go through zip4j's task classes: nothing outside the bundled library references `ExtractAllFilesTask`, `ExtractFileTask` or `UnzipUtil`, and the app's own zip tasks (`vj/b`, `vj/g`, `vj/d`, `vj/f`, instantiated at `sk/i.smali:353-370`) use zip4j only for `ZipFile`, `ZipInputStream` and the model types. So this is one change of the approved shape in each writer, not a change inside a library. Deliberately not taken **yet**, because it is decided and sequenced after the four screens - not because it is a library problem.
+- **A copy killed mid-write can leave a truncated file under the destination name.** A process kill runs no cleanup handler, so the partial file stays; the same-storage move path is atomic (a rename) and is not affected. The fix would be temp-file-then-rename in the writers, and there are two of them, both app code: the copy path writes through `cg/a` and the extract path through `vj/g.D` (`vj/g.smali:227`), which opens `new FileOutputStream` on the destination itself at `:394-404` after creating the parent directories (`sn/a.f`, `:390`) - no temporary name, and `renameTo` appears zero times in every class under `vj/`. Extract does **not** go through zip4j's task classes: nothing outside the bundled library references `ExtractAllFilesTask`, `ExtractFileTask` or `UnzipUtil`, and the app's own zip tasks (`vj/b`, `vj/g`, `vj/d`, `vj/f`, instantiated at `sk/i.smali:353-370`) use zip4j only for `ZipFile`, `ZipInputStream` and the model types. So this is one change of the approved shape in each writer, not a change inside a library. Deliberately not taken **yet**, because it is decided and sequenced after the four screens - not because it is a library problem.
 
 ## The package id and the signing key are final
 
@@ -64,7 +64,266 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
+**A committed patch had never applied (2027-01-01).** `smali_classes3_FileListPage_initial_floating_decorator.patch`
+at `d3e3d869` was written by hand with a guessed hunk header and a context line the tree does not have (a
+blank line between `initViewStub()` and `:cond_0`), so `patches/apply.sh` refused it and both `native-apk`
+and `update-channel` went red on that commit - the apply gate did its job. Regenerated from the tree with
+`tools/mkpatch.sh`: every patch `patches/ORDER` names applies at zero offset with no fuzz. The test that came with it reads the
+patch's own text for token order, so it would pass on a patch that cannot apply; the apply gate is what
+caught this, and the test of the tree that was owed is the entry below this one.
+
+**A green Python job proved nothing about the build (2027-01-01).** The job runs unittest over
+`tools/tests`, and no test there ever applied a patch to `tree/`, so `d3e3d869` shipped a patch that could
+not apply and the Python check stayed green on it; only the smoke preflight said so, at the price of an
+emulator run. `tools/tests/test_patches_apply_to_tree.py` now applies the whole set to a copy of every file
+the patches name, fails if patch(1) reports an offset or fuzz, and then reads the patched `initLayout()` to
+check the floating decorator is attached there. Proved by planting the broken patch: the test fails on it
+and passes on the regenerated one. The patch-text test that came with it is gone - it read the patch's own
+words, so it passed on the patch that could not apply.
+
+**The route table's grammar grew (2027-01-01).** A route was `(parent, one selector, expect)`, so a
+screen behind a selection - hold the file, `More options`, `Details` - could not be written down at all,
+which is why `DetailsActivity` had no route. `tools/ci/ui-walk.sh` now reads `@chain:a|b|c`: several taps,
+each on the screen the last one left, and `@long:<text>` holds a row to enter selection mode. Its first
+route, `home/downloads/details`, went in as a recording pass: it reported `unverified` and wrote the screen's
+texts down, and the promise was frozen from a run rather than guessed - it asserts `Source app` now. Tests: every `@chain` route names at least
+two steps, every route has an expected status, and the walk has the branch. Proved by planting a one-step
+chain and by dropping a row from `routes.expected.tsv`; both fail, and both pass restored.
+
+**Two viewer screens had a probe and no route (2027-01-01).** The smoke script has seeded a real PDF
+since the PDF viewer was fixed, and no route ever opened it; `PreviewCompressedActivity` had neither a
+probe nor a route. `home/docs/pdf` opens the seeded PDF and `home/downloads/zip` opens a real deflated zip
+(built with `zipfile`, not a text file renamed), so the compressed preview reads a central directory. Both
+went in as recording passes until a run said what those screens carry. A test holds the probe to the device: it
+fails when the zip is built and never pushed, which is what the first version of it did not catch.
+
+**The spec quoted two counts that had moved (2027-01-01).** Five sentences said the patch set applied in
+full, quoting a size that had moved by one since they were written, and the compatibility section, under a heading that calls itself current, said the
+suite passes 69 tests while it passes 87. Both figures are gone: the prose names `patches/ORDER`, which the
+build reads, and the test count is left to the job's own output. Two guards hold it - no bare "N patches"
+anywhere in the file, and a route count must name its commit or run unless it is the table's current count.
+Proved by planting a bare patch count and an unanchored route count: both fail. The earlier line that said a test
+of the tree was still owed now points at the entry that added it, because that stopped being true an hour
+after it was written.
+
+**A route found a crash that had been invisible for a day (2027-01-01).** `home/docs/pdf` taps the PDF probe
+the smoke script has seeded all along, and on the fast x86_64 APK the app dies: `PdfViewerActivity` cannot
+inflate `SpenPdfViewer`, because the SPen PDF engine ships arm64-v8a libraries and a fast build strips them
+(P-14, run `53096533827`). No route had ever opened a PDF, which is why nothing said so. The fix is not a
+smile and a shrug: `tools/ci/routes.native.tsv` names the routes that need the native APK, the walk records
+them `skipped` with that reason on a stripped build, and the smoke script hands `check_walk` the statuses
+that match the build it walked - so a stripped run is judged on what it could do, and the API-35 native
+judge is where the PDF viewer has to prove itself. Whether the app should also render a PDF without
+Samsung's engine is the owner's call and is with him.
+
+**Two recording passes froze their promises (2027-01-01).** Run `53096533827` (api34) recorded what the
+chain and the compressed preview actually show, so both routes assert it now instead of reporting
+`unverified`: `home/downloads/details` promises `Source app` (the dialog lists Size, Last modified, Path and
+Source app for `/Internal storage/Download/walk-probe.txt`) and `home/downloads/zip` promises `Extract` (the
+preview lists the zip's one entry and offers Cancel and Extract). Both are `ok` in `routes.expected.tsv`, so
+a screen that stops opening is a red run rather than a shorter report. `home/docs/pdf` promises `Annotation`,
+which came from the native judge - the only build that can show that screen - and the stripped builds report it
+`skipped` with the reason instead.
+
+**The route table had a duplicate row (2027-01-01).** `home/docs/pdf` went in twice - once when the viewer
+routes landed, once while the native-APK work restored it - so the walk would have walked it twice and the
+table read as one route too many. `rows()` collapses a repeated id, so nothing else could see it. The row is
+gone and `test_no_route_is_listed_twice` now fails on any repeat, because a table whose ids are meant to be
+unique needs a check that says so.
+
+**A shell guard died on its first route (2027-01-01).** `${NATIVE_ONLY[$route]}` on a route that is not in
+the native-only list is an unbound variable, and the walk runs under `set -u`: the first route killed the
+walk, after the emulator had booted. Runs `53101262012` and `53101221037` show it (`ui-walk.sh: line 352:
+NATIVE_ONLY[$route]: unbound variable`). Every associative read in the walk now carries `:-`, and a test
+refuses any `${NAME[...]}` without one - the class, not the instance, because this is the second time a
+shell branch was proved by reading it instead of running it.
+
+**The PDF viewer works where it can (2027-01-01).** The API-35 native job of run `53101262012` walked
+`home/docs/pdf` for real and the viewer opened: `PDF probe|Back|walk-probe.pdf|Find|More options|Annotation`,
+then `page 1|...` once it finished loading. That is P-14 answered on the device that can run Samsung's
+engine. The route promises `Annotation`, which both dumps carry and the file list does not, and it is `ok` in
+`routes.expected.tsv`; the stripped builds keep reporting it `skipped`.
+
+**The test that guards the shell did not import `re` (2027-01-01).** `94a01499` added the array-read guard
+and the suite went red on the first run of it: `NameError: name 're' is not defined`. Caught by running the
+suite before trusting the push, which is the whole reason the suite runs before every push.
+
+**The guard caught the line it was written for (2027-01-01).** The second `${NATIVE_ONLY[$route]}` read sat
+inside the branch that proves the key exists, so it was safe - and the guard failed it anyway. The rule is
+blunt on purpose: a read carries `:-`, or the suite says no. `79e46433`'s suite was red until this one fixed
+the line, which is the guard doing what a guard is for.
+
+**Three more edge cases are rows now (2027-01-01).** `create-empty-name` confirms the dialog with the field
+empty and lets the directory listing say whether anything was made; `create-quoted-name` types `ops"q`
+through the device shell, because an unquoted quote is eaten by adb's own shell and the app would be tested
+with a name nobody typed; `open-after-delete` puts the row on screen, removes the file with `adb shell rm`
+underneath it, and requires the tap to leave the app alive. Two cases are deliberately not rows: non-ASCII
+cannot be typed by `adb input text` at all, and a permission failure needs a directory the app cannot write,
+which the emulator's shared storage does not provide - `chmod` on `/sdcard` is a no-op there. Both are
+written down as decisions in `docs/audit-programme.md` item 7 rather than left as gaps. A test now refuses
+an `op_*` function that nothing calls: a row defined and never run is a row that cannot fail.
+
+**Three file-ops rows hit a wall that was not there (2027-01-01).** `create-empty-name`, `create-quoted-name`
+and `open-after-delete` all reported `wall` in run `53106045877`, and the screen in the evidence is the folder
+browser: `Navigate up|...|Essentials|Essentials|Type, Sort by|...|Download|2 items`. `browser_on_screen`
+wanted the literal text "Internal storage", which the Essentials header displaces once the browser is already
+open, so the guard refused a screen it was looking at. It now also accepts the structural signature - an up
+control and rows counted in items - which a category page and the home screen do not carry. The rows will say
+what they found on the next run, which is the point of them.
+
+**A test imported a library the CI job never installed (2027-01-01).** `test_workflow_contracts` parses the
+workflows with `yaml`, and the Python job installs nothing, so it failed with `ModuleNotFoundError: No module
+named 'yaml'` on every push from `eb081c2c` until this. Local runs were green because this machine happens to
+have PyYAML, which is exactly why a green local suite is not evidence about CI. The job now installs what its
+tests import, and the step says why.
+
+**Two edge-case rows said something they had not proved (2027-01-01).** Run `53108735315` recorded
+`create-empty-name` as `refused` while the screen still said `Create folder|Folder 1|Cancel|Create`: the dialog
+pre-fills the name, so nothing was ever confirmed empty. The row clears the field first now, and a name that
+appears after an empty confirm fails it. `create-quoted-name` recorded `refused` while the screen said `New
+item added` and the directory held `opsq` - the quote never reached the app, so the row was calling a name it
+never asked for a refusal. It compares the directory now and reports `cannot-type` with the name the app
+actually received. `open-after-delete` was honest: the app refreshed the list and stayed up. The summary line
+no longer says "every file operation worked" while a row was skipped or could not be typed.
+
+**The three edge-case rows are honest now (2027-01-01).** Run `53111372588` at `dbe21643`, all three
+levels green: `create-empty-name` clears the field and its screen reads `Create folder|Cancel|Create` with the
+listing unchanged, so `refused` means what it says; `create-quoted-name` reports `cannot-type` and names the
+entry the app actually received (`opsq`), then removes it; `open-after-delete` stays `handled`. Each row now
+writes a screenshot as well as the dump, so the evidence for a refusal is a picture of the dialog with an
+empty field rather than a sentence about it.
+
+**Item 6's logcat read found a screen nobody had tapped (2027-01-01).** Run `53111372588` at `dbe21643` is
+clean in every buffer - no `FATAL EXCEPTION`, no `ANR in`, all four crash buffers empty at all three levels -
+and the app's own exceptions are absence branches: `PackageCheckUtils` probing Samsung packages that do not
+exist on AOSP, and `SecurityException: Failed to find provider sectrash`. That provider is Samsung's Trash, so
+the storage screens read `Trash 0 B` because it is missing, and nothing had ever tapped Trash to see what the
+app does about it. `home/trash` is a route now - it began as a recording pass and is frozen to `ok` on
+`Any files or folders you delete`, because an absent provider is exactly where a fallback is worth proving
+(run `53132880228`).
+
+**A route tapped something and the artifact could not say what (2027-01-01).** `home/trash` recorded
+`Navigate up|Filters, Collapsed|Filters|Search|More options` and its screenshot is the app's search screen with
+the keyboard up: the tap did not open Trash. The walk keeps only `report.txt` and screenshots, so there was no
+dump to say which node carried the text "Trash" or where it sat - the finding cannot be followed up without
+another emulator run, which is the expensive way to ask a question the dump already answered. Every route that
+is not `ok` now keeps its `ui-<route>.xml` and a `tap-<route>.txt` with the coordinates it tapped and the
+screen it tapped them on; `ok` and `skipped` rows are left out so the artifact keeps its size.
+
+**The programme's route count went stale the hour a route was added (2027-01-01).** `docs/audit-programme.md`
+said one fewer route than the table held - the same rot the bar section had this morning, one file over. It says 25 and names the command that produces the number, and
+`test_the_programme_anchors_its_route_count_too` applies the AGENTS.md rule to that file as well. The doc also
+says what `home/trash` is for: Trash is backed by Samsung's `sectrash` provider, which AOSP does not have, so the
+route records what the app does when the provider behind the screen is missing.
+
+**The walk wrote the evidence and the artifact dropped it (2027-01-01).** `cf495f39` made the walk keep
+`ui-<route>.xml` and `tap-<route>.txt` for every route it could not prove, and run `53116735883` wrote them -
+but the upload step lists its files one by one and neither pattern was in the list, so the artifact carried
+none of them. Same shape as everything else today: the thing existed and nothing took it anywhere. Both are in
+the upload now, and a test refuses a workflow that leaves them out. The `home/trash` question is still open
+because the dump was dropped, not because it was not made.
+
+**The home Trash tile sits under the search bar (2027-01-01).** Run `53119205905` finally carried the tap
+log: `tapped Trash at 93 601` on a 320x640 screen, and the screen that opened is the app's search screen. `93
+601` is inside the bottom strip the walk already refuses for a scrolled find - `SAFE_BOTTOM` is 560 - but a
+direct hit skipped that check and tapped anyway. A direct hit in the strip now scrolls once and re-finds; if
+the node is still there it is genuinely bottom-anchored (the search bar itself is) and its coordinates stand.
+The walk also keeps the dump the tap was computed from, `ui-<route>-before.xml`, because the dump taken
+afterwards answers a different question: `home/trash`'s kept dump was the search screen and could not say
+where "Trash" was.
+
+**Two scroll helpers, each missing the other's guard (2027-01-01).** `ui-walk.sh`'s `find_scrolled` and
+`file-ops.sh`'s `find_scroll` are the same idea written twice. The walk refused a row whose centre sits in the
+bottom strip; file-ops did not, so a row there could be tapped through the search bar. file-ops noticed a swipe
+that moved nothing; the walk did not, so it could answer `missing` from a list it had not scrolled. Both now
+carry both rules, and a test holds each to the other's guard. They stay two functions because each reads its
+own dump (`ui.xml`, `ui-ops.xml`) and records into its own file, and merging them means threading both through
+every call site - a change to the harness with no evidence behind it, on the night the harness is what has been
+wrong. Item 5's bar allows a duplicate that is explained; this is that, with the guards fixed. The strip rule
+has one exception since `63ef2aa6`: when the list cannot move at all, the row cannot be scrolled out of the
+strip, and file-ops taps it anyway and says in the screen column that it did - see the failure patterns.
+
+**Trash opens on AOSP, and the tap needed to be above the search bar (2027-01-01).** Run `53121995181` at
+`3723893f`: the walk scrolled once, tapped Trash at y=537 instead of 601, and the app opened its Trash screen -
+title `Trash`, breadcrumb `home > Trash`, empty state `No files or folders` / `Any files or folders you delete
+will stay in the Trash for 30 days`. Samsung's `sectrash` provider is absent on this image and the screen does
+not need it. The route promises `Any files or folders you delete`, which only that screen carries, and is `ok`
+in `routes.expected.tsv`; `home/search`, which taps a genuinely bottom-anchored Search, stayed `ok` under the
+new scroll-once rule.
+
+**A crash in the buffer that is not ours (2027-01-01).** Run `53124492716` at `606debe4` is green at all
+three levels - api33/34 22 ok, 2 missing, 1 skipped; api35 23 ok, 2 missing; `home/trash` `ok` everywhere - and
+its api33 crash buffer still carries `FATAL EXCEPTION: UiAutomation` / `Bad file descriptor` at 10:22:56. That
+is the harness's accessibility thread, it appears in no other file, and nothing in the run's output mentioned
+it. `dump_crash` now prints a line when a buffer carries a crash that is not this app's: it costs nothing when
+it is noise and it is the first sign of the failure mode where every later dump becomes `dump-failed`.
+
+**The new test used a module the file does not import (2027-01-01).** `2598366b`'s test called `os.path.join`
+in a module that imports only `pathlib`, and the suite caught it before the push landed anywhere but main -
+which is one commit too late, again. It uses the pathlib form the file already uses.
+
 ## Where the work stands (2027-01-01)
+
+**P-12 SCS fallback trace (2027-01-01).** The apparent call-site count was inflated by synthetic callback
+classes: the `com.samsung.android.sdk.scs.ai.language.b` and `ai.asr.tasks.a` instances used by
+`ui/pages/c`, `ui/pages/n`, `MyFilesProvider`, `AddSmbServerDialogFragment`, and `DataHistoryPage`
+are `Consumer` adapters, not service binds. The reachable BNLP path in `PickerResultSender` reaches
+`BasicNlpAnalyzer`: it checks `FEATURE_TEXT_GET_BNLP` before calling the service and returns an empty list
+when unsupported; timeout and exception paths return null, which `analyzeCore` converts to an empty list.
+The Short Summary setting is gated by the offline language-model package and is turned off when that package
+is absent. The LongTextSummarizer path checks failed Tasks and reports them through its callback; the SCS
+ConnectionManager notifies the listener when binding returns false. These are now covered by static
+regression tests. Samsung-device runtime proof is still needed; no claim is made that AOSP can execute the
+Samsung service itself.
+
+**The registers now say what the runs proved (2027-01-01).** Run `53132880228` at `63ef2aa6` settled five
+entries in `PROBLEMS.md` that still read "CI pending" (P-10, P-15, P-22, P-25, P-14), and `docs/audit-programme.md`
+item 7 now says where its edge cases stand and that the three typing and permission decisions are the owner's.
+The sweep that produced both also corrected claims in this file that had been true at one commit and were read
+later: the file-operations section counted seven rows where the log carries thirteen, the walk section placed
+the Settings entries behind a `settings/filemanagement` route that exists in no table, the `@first` lesson said
+the routes still had no expect text, the image route's promise was given as `@blank-screen` when it is
+`@image-opened`, `docs/` was said to hold five files when it holds eight, the fast-judge commands named an
+`arch` input the workflow does not declare, and the arm64 bar was written in that same invented vocabulary.
+
+**The file-operations gate was red on API 34, and the cause was the harness (2027-01-01).** Run
+`53127260373` at `72eb5d21` passed API 33 and failed API 34 in the file-operations step: `rename` reported
+"no Rename action after long-press and Select fallback" while the screen it kept showed selection mode
+open with a zero count. Two harness defects fed it. Every `uiautomator` dump in `tools/ci` was written to
+`/sdcard/ui.xml`, which is a real file in the folder the pass is listing - the app showed it beside the
+probe files and the rows the pass taps moved underneath it. And `op_rename` read the dump taken
+immediately after the tap that opens the selection toolbar, so a toolbar drawn a moment later read as an
+absent action. All five dump sites now write `/data/local/tmp`, `await_text` re-dumps before an action is
+called missing, and the rename step taps the row once more only when the toolbar is up and still counts
+zero. That fix passed the walk and exposed the next harness defect in the same place: with no `ui.xml` in
+Internal storage the listing fits on one screen, `walk-probe.txt` sat at y=596 with nothing drawn below it,
+and `find_scroll` refused the tap because the safe-tap guard puts everything below y=560 off limits (on the
+home screen that strip is the search bar). Copy and move reported "the list did not move" about a row they
+were looking at (`53130324093`, api33 walk still 22 ok). `select_row` now taps the row when the list cannot
+move, and the screen column carries a note saying the tap was made in the strip and why.
+
+**The bar section quoted a figure from a month of commits ago (2027-01-01).** "Remaining work" item 1
+still said 8 ok / 5 crash / 2 missing / 5 unreachable-parent / 1 wrong-app while the artifact at `aaae5eca`
+reads 19 ok / 2 missing / 0 unverified / 0 crash. The figure was true when it was written and nothing ever
+looked at it again, which is the failure this file lists - inside the section that sets the bar. It names its
+run now, and the parked velocity note follows the current floor ratchet (44 -> 41, not 45 -> 42).
+
+**P-21 now has a behavioural check in the file-operations pass (2027-01-01).** Before the create/rename
+sequence, `op_sort_menu` opens Internal storage, taps the accessible `Sort by` spinner, and requires the
+actual popup to expose all four choices from `sort_by_type_menu.xml`: Name, Time, Type and Size. It captures
+`ops-sort-menu.png` and closes the popup without changing the selected sort. This tests the thing the
+geometry dump cannot establish: that the sort control is visible and tappable. The check is source-committed;
+the API 33/34 runtime verdict is pending.
+
+**P-21's initial-decoration call is now at the list's construction boundary (2027-01-01).** The
+API-34 probe (`53088024613`) saw `FloatingLayoutItemDecorator.getItemOffsets` run 357 times on API 33
+and never on API 34. The missing call is now placed in `ListBehavior.initRecyclerView()`, after the
+RecyclerView and its margin listener are initialized, passing null because the path-bar top reservation is
+constant and not an inset value. This is the exact call site exercised by every file-list construction,
+and it leaves the later inset callback free to update bottom padding. The prior `FileListPage.initLayout()`
+patch was removed: it was a less direct caller and passed a stale bottom-inset sentinel. The clean-tree
+patch test now asserts the call in the patched `ListBehavior` method. Runtime proof on API 33/34 is still
+required; source-level correctness is not a substitute for the sort popup opening on-device.
 
 **The first follow-up test correction had an escaping error (2027-01-01).** Run `53095668187` caught
 that the new route-table lookup split on the two literal characters `\\t` rather than a tab, so it found
@@ -97,8 +356,8 @@ patch's own reference, and the second needs git history. Both say SKIPPED with t
 still fail when the input is there and the tree is wrong - proved by deleting `SettingHome.smali` against a
 recorded baseline (`class refs FAILED`) and by running inside a one-commit repository (`agents STALE`).
 
-**Current compatibility verification (2027-01-01).** The Python regression suite passes 69 tests
-at `9927fb6c` (run `53083579924`). The source preflight passed on both API 33 and API 34 in run
+**Compatibility verification at that run (2027-01-01).** The Python regression suite passed at `9927fb6c` (run `53083579924`); the number of tests is in that job's
+own output rather than here, because it changes every time a test is added and a figure in this file would not. The source preflight passed on both API 33 and API 34 in run
 `53080327234`; full git history is fetched before it runs (`fetch-depth: 0`). The API-33 fast emulator
 walk on `5b209e8e` reached 19 routes without a crash, but the file-operations probe exposed a native
 PDF-viewer dependency: `SpenPdfViewer` calls `SpenResources.Native_ClearResources()`, and the x86_64
@@ -137,8 +396,9 @@ is what two documents do when nothing compares them; the programme carries the f
 `check_manifest_refs`' manifest side: the APK's own `AndroidManifest.xml` with one attribute's reference
 value rewritten to `0x7f13ffff`, handed back through the gate's `--manifest` option, fails with
 `<application android:theme> = 0x7f13ffff` while the unpatched manifest resolves all 69 references. The
-four source-only gates still unproven are `check_sequenced_collections`, `check_classvalue_probe`,
-`check_class_refs` and `check_agents` - the last has failed in the wild four times, so history proves it.
+four source-only gates that were unproven at that point - `check_sequenced_collections`,
+`check_classvalue_probe`, `check_class_refs` and `check_agents` - were proved afterwards, each by planting its
+fault; "Four more gates proved to fail" below names the fault and the message for each.
 
 **The five APK-reading gates are proved to fail (2027-01-01).** Against the `aosp-smoke-api34`
 artifact of run `53071688114` at `aaae5eca`, each fault planted in a copy: a `const 0x7f13ffff` fails
@@ -151,10 +411,9 @@ malformed one fails its format check, and the artifact re-signed with the throwa
 SHA-256 verified" on a run that verified the manifest's shape and nothing about the release - a manifest
 carrying sixty-four zeroes passed it. The line now says what was checked and which flag checks the rest.
 
-**The operation service cancels its queue when it is torn down (2027-01-01).** `OperationService.onDestroy` used to log and call super with every registered operation still in `qm/k.b`; it now cancels each one through `qm/k.b(I)` before super, so a teardown goes through the app's own cancel path, whose writer deletes the partial destination (`cg/a.smali:3924-3944`). `tools/guards/check_service_teardown.py` runs in `verify.sh` with the tree and fails both when the cancel is removed from the service and when one appears in the activity's teardown - leaving the screen must keep the copy running. The patch is `patches/smali_classes3_OperationService_cancel_on_teardown.patch`, ORDER now names 104, and the fix is **verification-pending**: the assembler gate builds it, no device has run it.
-
 **The patch set applies, and no wrapper is orphaned (2027-01-01).** `patches/apply.sh` on a clean
-decode of the head applies all 95 patches at zero offset, dry-run first, which is the check the build does
+decode of the head applies every patch `patches/ORDER` names at zero offset, dry-run first, which is the
+check the build does
 at step 4 and the one a patch collision fails. Against that patched tree every `ui/compat` wrapper has a
 caller - the three `*Compat` classes with none are library classes (`SeslLinearLayoutCompat`,
 `RemoteActionCompat`) and a manifest-declared provider (`EpisodeCompatProvider`), none of them ours - and no
@@ -219,11 +478,13 @@ for a base that is not in the tree. Both were true when written and neither was 
 
 **Patch queue deduplicated:** `patches/ORDER` now applies the `SectionIndexerHandler` `SortedSet.first()` replacement once. Two differently named patch files carried the identical hunk; the second application was rejected as already applied and prevented both API-33 and API-34 smoke builds from reaching compilation.
 
-**AOSP smoke now runs on critical pushes:** changes to the build, patches, decoded tree, base APK, or this workflow trigger the Java-layer emulator judge on API 33 and 34. Push runs default to x86_64 with native libraries stripped; manual dispatch still supports arm64 with native libraries for the full milestone-1 check.
+**AOSP smoke now runs on critical pushes:** changes to the build, patches, decoded tree, base APK, or this workflow trigger the Java-layer emulator judge on API 33 and 34. Push runs default to x86_64 with native libraries stripped. A dispatch runs the row its inputs describe, and the
+unstripped ARM64 APK is reached with `api_level=35` and `strip_native=false`, which puts it on the API-35 image's
+ABI translation - there is no `arch` input to ask for.
 
 **Second patch conflict corrected:** the old `smali_classes2_b1_short_critical_text.patch` added a `NoSuchMethodError` catch around the Samsung notification call, while the later `smali_classes2_b1_g_sem_short_critical.patch` replaced that same call with `HiddenApiCompat.semSetShortCriticalText`. The wrapper already catches the missing Samsung method, so the older patch was redundant and incompatible; it has been removed, retaining the wrapper-based compatibility path.
 
-**TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
+**TypedValue conversion correction:** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. It was written awaiting the judge and the judge has passed it many times since - it is in `patches/ORDER` and the API-33/34 runs are green.
 
 **Port branch integration status:** the 73-commit `port/aosp` work was integrated into `main` by merge
 commit `8cdc1cf1`, followed by a merge-back commit `b1a935bb` that carried the vendor-ratchet fix into
@@ -263,8 +524,8 @@ with `versionCode: 0` until a stable release exists. Its archive URL is pinned t
 moving `/latest/` URLs, mismatched tags/assets, invalid digests and enabled prereleases. CI checks the live
 HTTPS manifest and verifies its pinned tag, asset and digest. The emulator's `file://` fixture tests the
 worker's notification behavior only; it is not claimed as an Android TLS test.
-Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
-it is **`25d7ccb`**.
+Read the head from git - `git log --oneline -1` - and never from this paragraph; a hash written here was
+true for one commit and then became a lie in the file that says so.
 
 **Green at both levels, with every operation proven on the device.** Runs `52988736373` (33) and
 `52988739462` (34) at `b2db70b4` both conclude **success**: 17 routes `ok`, 4 `missing`, 0 crash, and all
@@ -273,13 +534,13 @@ move, open-text, open-image, delete. `open-text` is settled by the screenshot: t
 own text under its title. `delete` is a move to the Trash, which is what the app is supposed to do, and the
 free-block delta in that row is noise.
 
-**Three `missing` routes are a fact about the build, now from the code as well as the walk.**
+**The `missing` routes are a fact about the build, now from the code as well as the walk.**
 `res/xml/settings_home_page.xml` IS the settings screen, and it carries Cloud accounts, File management,
 Edit home, Advanced, Privacy and About My Files - there is no Notifications, General or Help preference in
-it at all, hidden or otherwise. About My Files does exist. Those three screens belong to milestone 2;
-`docs/port-milestone2.md` says what each one needs and what the resource table costs. Storage is no longer
-one of them: it was built as a port row in smali (no resource rebuild) and it is `ok` - see "The Storage row
-works on the device".
+it at all, hidden or otherwise. About My Files does exist. Two of those three are built as port rows in smali,
+with no resource rebuild, and are `ok` on the device: Storage (see "The Storage row works on the device") and
+Notifications. General and Help stay `missing` and belong to milestone 2; `docs/port-milestone2.md` says what
+each one needs and what the resource table costs.
 
 **The judge can now be read by anyone.** The workflow publishes `walk/report.txt`, `walk/fileops.txt` and
 the dumps to a `ci-reports` branch and to the run page summary, using the job's own token
@@ -301,6 +562,16 @@ they bind every future run:
 `tools/ci/test-publish-reports.sh` and `tools/ci/test-prune-reports.sh` prove all three against a bare
 repository with no device and no network, and `tools/ci/test-workflow-publish-step.sh` runs the workflow step
 itself the same way - it caught two failures that cost a full emulator run each when they only existed in CI.
+**The artifact a person installs is walked too, and it is a different artifact.** Every emulator job here builds
+with `SMOKE_STRIP_NATIVE=1` because an x86_64 image cannot load the arm64 libraries, so the build the walk installs
+carries no `lib/*.so` at all; the build that ships is 60,571,516 bytes with `arm64-v8a` libraries and nothing else.
+A plain x86_64 AOSP image refuses it with `INSTALL_FAILED_NO_MATCHING_ABIS`, which is why the `shippable` job in this
+workflow runs on the API 35 Google APIs image with arm64 translation, installs a named run's `native-arm64-apk`
+artifact unchanged and walks it: run `53107836198` installed it (`install exit: 0`), matched `routes.expected.tsv`
+over 24 routes with 22 ok and the same 2 missing screens, and did all nine file operations including `open-pdf`.
+Verdicts from the stripped build are verdicts about the code; they are not verdicts about the binary that ships, and
+saying so is part of reporting one.
+
 Proven end to end at run `53087985961`: the log reads `not published (run passed, 501449 bytes):
 after-walk-logcat-tail.txt` and `published run-53087985961-api34 to ci-reports (2 file(s) left out)`, and the
 directory on the branch carries `report.txt` with no tail. Run them before changing either script, and break the rule on
@@ -322,12 +593,31 @@ this repository", and the run dies in preflight before the APK. That happened tw
 and at `f195bd6f`. `tools/pipeline/stamp-agents.sh --amend` now derives the marker from `HEAD^` and refuses
 if the named commit is not an ancestor of the amended HEAD.
 
+**One run at a time, and the lock is not optional.** `tools/pipeline/run-lock.sh acquire --note "..."` at the
+top of a run, `release --id` at the end of it. A run that finds a fresh lock prints `DEFER` and exits without
+touching anything; a lock older than 45 minutes is stale, is broken, and the break is appended to
+`.run-lock.breaks` with the id that held it, so a lock that keeps going stale is visible. This exists because
+two runs in one tree cost the same thing four times tonight - the AGENTS marker written from a HEAD another
+run then amended, P-21 rewritten under a row being edited, and a push claiming a change its commit did not
+carry. `tools/pipeline/test-run-lock.sh` proves all of it, including that a deferral changes nothing.
+
+**Read before you write, and read the file back after.** Any file another run may have touched in the last
+hour - `AGENTS.md`, `PROBLEMS.md`, `REVIEW.md`, a workflow, a guard - is read immediately before the edit, and
+the edit is confirmed by reading the file after it. The one failure that matters is a claim the tree does not
+support, and a commit message that describes work its commit does not carry is exactly that. It happened at
+`b27321e9`: the message said P-21 carried a measurement, another run had rewritten the row in the same
+minutes, and the edit silently did not apply.
+
+**The review of the other branch runs at the end of a normal run, not as its own wake.** Doing it from a
+separate wake is what put two runs in the same files. The hourly wake is a fallback for a quiet hour: when it
+fires and the lock is held, it defers.
+
 **This commit exists because the build refused the four before it.** They built, assembled, signed and were
 refused by the AGENTS.md freshness gate: "AGENTS.md was last changed at b2db70b4 and HEAD is 4 commits past
 it (limit 2)". The gate is right, and the lesson is that a push of several commits has to carry this file
 with it.
 
-### The last two runs, in full
+### Two runs from the same evening, in full
 
 - 33: run **`52960832111`**, 34: run **`52960845802`**, both at `8cb88ad9`, both conclusion **failure**.
 - Walk at `c7cca9ff` (runs `52973763017` at 33, `52973765586` at 34): **17 ok, 4 missing, 0
@@ -360,36 +650,46 @@ now backs out and relaunches once before it reports a wall. The copy is now
 
 `tools/ci/file-ops.sh` drives seven operations through the app's own menus and judges each one **on the
 device** (`adb shell ls`, `df`), never by what the screen claims: create-folder, rename, copy, move,
-open-text, open-image, delete. It writes `walk/fileops.txt` - one line per operation, `op<TAB>result<TAB>
-screen<TAB>device` - keeps each operation's dump as `walk/ui-ops-<op>.xml`, and screenshots both viewer
-steps as `walk/ops-open-text.png` and `walk/ops-open-image.png`. Exit 0 all worked, 1 an operation failed,
-2 the harness could not run. `tools/ci/aosp-smoke.sh` turns 1 or 2 into a red run; there is no `|| true`
-in front of it any more, deliberately.
-
-The verdict itself is `tools/ci/fileops_verdict.py`, a program that reads the rows: every row must be
-`worked`, `skipped` or `refused`, and there must be at least one row. It replaced the shell's own
-`FAILED`-flag test, under which a run whose every row was `wall` - the harness never reached the folder
-browser - exited 0 and printed "every file operation worked", because `wall` never set the flag. Its tests
-are behavioural (`tools/tests/test_fileops_verdict.py`), not sentence-matching: the old ones stayed green
-with the failure gate inverted.
+open-text, open-image, delete. Six more rows are named cases rather than operations - a special-character
+name, a 120-character name, an empty name, a quoted name, the PDF viewer, and a file deleted underneath its
+own row - and `wc -l walk/fileops.txt` answers how many rows the file carries today (thirteen at the time
+of writing, at run `53132880228`). It writes `walk/fileops.txt` - one line per row, `op<TAB>result<TAB>
+screen<TAB>device` - keeps each row's dump as `walk/ui-ops-<op>.xml`, and screenshots both viewer steps as
+`walk/ops-open-text.png` and `walk/ops-open-image.png`. Exit 0 all worked, 1 an operation failed, 2 the
+harness could not run. `tools/ci/aosp-smoke.sh` turns 1 or 2 into a red run; there is no `|| true` in front
+of it any more, deliberately.
 
 Verdicts so far, each with the run that proves it:
 
-- **create-folder: works.** Runs `52951587217` (33) and `52951598953` (34) at `bb9b7097`, repeated at
-  `90374541` (`52957116901`, `52957129491`). Device: `ls -d /sdcard/ops-folder exists`. Screen:
-  `ops-folder | New item added | 0 items`. It runs in **Internal storage**, not in Downloads, and that is
-  the finding that unlocked it: the Downloads screen is a *category page*, its overflow is
-  `Select | View | Trash | Settings`, and `res/menu/local_file_list_page_menu.xml` ships
-  `menu_create_folder` with `visible="false"` because a category is a saved query, not a directory.
+- **create-folder: works at both levels.** Runs `52951587217` (33) and `52951598953` (34) at `bb9b7097`,
+  repeated at `90374541` (`52957116901`, `52957129491`) and again at `72eb5d21` (`53127260373`). Device:
+  `ls -d /sdcard/ops-folder exists`. Screen: `ops-folder | New item added | 0 items`. It runs in
+  **Internal storage**, not in Downloads, and that is the finding that unlocked it: the Downloads screen is
+  a *category page*, its overflow is `Select | View | Trash | Settings`, and
+  `res/menu/local_file_list_page_menu.xml` ships `menu_create_folder` with `visible="false"` because a
+  category is a saved query, not a directory.
+- **rename, copy, move, delete: work at both levels.** The api33 and api34 jobs of run `53124492716` at
+  `606debe4` both record `worked` with a device line behind each: `ls -d` shows `ops-renamed` and no
+  `ops-folder`, the copy lands inside it, the move puts the probe file there, and `delete` is a move to the
+  Trash (`/sdcard/ops-renamed is gone`; the free-block delta in that row is noise). The api34 failure in
+  `53127260373` is the harness defect described under "Where the work stands", not the app.
+- **open-text: works.** The viewer opens on the probe file, the dump shows its title plus `walk probe` - the
+  file's own text - and `walk/ops-open-text.png` shows it rendered.
 - **open-image: works.** Both levels: the png opens, the process stays up, the screen is image-only. The
   evidence is the screenshot, and an image viewer has no text to assert on.
-- **rename, copy, move, delete: no verdict.** None of them has ever reached its own action. First the
-  category page hid the menu (run `52949237609`), then the row was below the fold and the scroll did not
-  work (runs `52957116901`, `52957129491`). Do not upgrade these to "works" or to "walls" until a run
-  reaches the action and `fileops.txt` carries the device line.
-- **open-text: unsettled.** The viewer opens on the probe file and the dump shows the title and nothing
-  else. Whether the viewer refuses to render the text or uiautomator simply cannot see it is answered by
-  `walk/ops-open-text.png` - look at the pixels. No run has got that far yet.
+- **open-pdf: works on the native judge, skipped on the stripped ones.** The stripped x86_64 APK carries no
+  `lib/x86_64/libSPenPdfViewer.so`, so API 33 and 34 say `skipped` instead of counting a pass. API 35 runs the
+  native APK and the row is `worked` in run `53132880228`: `walk/shots/home_docs_pdf.png` shows the viewer with
+  the probe page rendered and the file's name in the header.
+- **create-special-name and create-long-name: work.** `ops sp-ace_2` and the 120-character name
+  (`printf 'L%.0s' $(seq 1 120)`) are both on the device after their step, checked with `ls -d` on the
+  exact path.
+- **create-empty-name: refused.** The field is cleared and Create leaves the listing unchanged.
+- **create-quoted-name: cannot-type.** `adb input text` cannot deliver a `"`, so the device holds `opsq`
+  where the step asked for `ops"q`. That is a harness limit, recorded as one, and the folder it made is
+  cleaned up.
+- **open-after-delete: handled.** The probe file is removed with `adb` while its row is on screen and the
+  app stays up.
 
 ### The off-screen swipe, and what it invalidated
 
@@ -511,8 +811,8 @@ against a working copy that had an earlier version of the same change in it, so 
 any offset - the gate said so before the build reached step 4.
 
 **Dropped, not guessed at.** Rebuilding it would mean inventing the code it was diffed against, so the patch
-and its ORDER line are gone (`87 patches`), and `tools/tests/test_sem_blur_compat.py` skips itself with the
-reason instead of failing on a missing file. If the blur compat is wanted, it needs regenerating with
+and its ORDER line are gone (`patches/ORDER` is one shorter). `tools/tests/test_sem_blur_compat.py` checks the
+compat where it now lives - inside the two patches that own those files - instead of failing on a missing one. If the blur compat is wanted, it needs regenerating with
 `tools/mkpatch.sh` from a clean decode, into the patch that already owns each file.
 
 ### The first edge case found a harness defect, not an app one
@@ -550,18 +850,6 @@ so nothing in the tree moved:
 
 The five that read a built APK - `check_resource_ids`, `check_content_authorities`, `check_manifest_refs`,
 `check_update_asset`, `check-release` - need a build with the fault planted, which is the next pass.
-
-### Four more gates proved to fail
-
-Plant the fault, watch the gate refuse, revert - in copies of a fresh decode, so the tree did not move:
-
-- `check_sequenced_collections.py`: a planted `List.getFirst()` - names the site and the Android-era equivalent.
-- `check_classvalue_probe.py`: the `vu/l;->a:Z` probe renamed - "constructs a cache with no branch on the vu/l probe flag", three sites.
-- `check_class_refs.py`: `EventCallback.smali` deleted - names the class and the five sites that still point at it.
-- `check_walk.py`: a route removed from the table - "expected X, the walk never reported it".
-
-The five that read a built APK - `check_resource_ids`, `check_content_authorities`, `check_manifest_refs`,
-`check_update_asset`, `check-release` - need a build with the fault planted, which is the next pass.
 `docs/audit-programme.md` carries the table with the exact fault and the exact message for each.
 
 ### The audit programme, and the first route it caught
@@ -574,8 +862,8 @@ duplicated mechanisms, the full logcat and crash buffers, file operations under 
 Its first item found four routes that were expected `ok` with nothing asserted: `home`, `home/videos`,
 `home/recent` and `settings/bottom`. Three now promise a text only their screen carries - `Utilities`, the
 Videos empty-state sentence, and `About My Files` (which sits below the fold, so it also proves the scroll).
-`home/recent` has no such text - its only distinguishing label is the date header, which is content - so it
-reports `unverified`.
+`home/recent` had no such text at that point - its only distinguishing label is the date header, which is
+content - and it reports `unverified` no longer: it promises `Today` now (P-10, run `53132880228`).
 
 And the walk itself now refuses to call that `ok`: an empty expect column records `unverified` with "no expect
 text: nothing on this screen was asserted", the same shape as `@blank-screen`. `tools/tests/test_walk_routes.py`
@@ -643,23 +931,25 @@ pass on the flags-on APK from 53048542430.
 
 Making `home/images/first` assert something found a behaviour, not a harness gap: tapping an image in My
 Files opens `com.android.gallery3d/.app.GalleryActivity`, not the app's own `ImageViewerActivity`
-(`topResumedActivity=ActivityRecord{... com.android.gallery3d/.app.GalleryActivity}`). The route is back on
-`@blank-screen` / `unverified` until that is settled - asserting our own viewer would be a green line for
-something the app does not do. The `@image-viewer` token and its `judge_expect` entry are in the harness,
-unused by any route, ready for the day the viewer question is answered. PROBLEMS.md carries it as P-08.
+(`topResumedActivity=ActivityRecord{... com.android.gallery3d/.app.GalleryActivity}`). The route went back to
+`@blank-screen` / `unverified` while that was unsettled - asserting our own viewer would have been a green line
+for something the app does not do. P-08 answered it: the shipped app hands images to the device's default
+viewer too, so both answers are correct and the route promises `@image-opened`.
 
 ### A route can assert a screen it cannot read (`9e9f735d`)
 
 `home/images/first` reported `unverified` in every green report, because an image viewer carries a picture
-and no text and the route had nothing to check. It has something now: the expect column carries a token,
-`@image-viewer`, and the route asserts the resumed activity is `ImageViewerActivity`, the process is alive
-and the screen carries no text. A tap that misses leaves the file list resumed, which is how the route once
-read `ok` on the wrong screen.
+and no text and the route had nothing to check. It has something now: the expect column carries the token
+`@image-opened`, and the route asserts which activity is resumed - the device's default viewer or the app's own
+`ImageViewerActivity`, both correct answers, since P-08 found the shipped app delegating the same way - with the
+app's own screen still in front as the failure, the process alive. A tap that misses leaves the file list
+resumed, which is how the route once read `ok` on the wrong screen.
 
 A token in the expect column is not text. `judge_expect` compares that column to the screen's texts, and it
-now recognises `@image-viewer` the way it already recognised `@blank-screen` - run 53061260942 failed the
-route with "expected '@image-viewer' on the screen" before that was fixed, which is the cheap version of
-this mistake.
+recognises `@image-opened` the way it recognises `@blank-screen` - run 53061260942 failed the route with
+"expected '@image-viewer' on the screen" before that was fixed, which is the cheap version of this mistake.
+`@image-viewer` was the stricter token of the first version, which asserted our own viewer; it is gone from
+the harness because it would have failed the correct behaviour.
 
 ### General and Help are not missing screens (`ff2622f5`)
 
@@ -693,7 +983,7 @@ Reverting is one commit and the flag work stays either way.
 This is the only change in the build that can make the app unusable in a way no code fix can rescue, so a
 green pair at the new default is the proof that matters - not a green pair at the old one.
 
-### The resource half of the next settings page, behind a flag that defaults off
+### The resource half of the next settings page (the flag defaulted off at that commit)
 
 Two commits, `c2303d33` and `5a107b83`, add `RES_FROM_TREE` to the repack step. It exists because the
 repack writes the ORIGINAL zip's entries, so nothing under the tree's `res/` ever reached the APK - and a new
@@ -707,10 +997,12 @@ and the app died at launch on `network_security_config` - and writes those entri
 the original of the same name and adding the ones the original does not have. If the flag is on and that APK
 carries no `res/`, the build stops and says so instead of shipping an archive the table cannot address.
 
-**Default off**, so the shipped build is byte-identical and the green head cannot move: on a normal build the
-only new code that runs is one `os.environ` read. Nothing is built with it until the owner says which of the
-three settings pages he wants; when he does, that page is a row in smali, a route, an expect text only that
-screen carries, and a device run to prove it.
+**Default off at that commit**, so the shipped build was byte-identical and the green head could not move: on
+a normal build the only new code that ran was one `os.environ` read. The default is 1 now - the owner's
+decision, `b849b570`, two sections up - so this is the mechanism that made the settings pages buildable, not a
+switch still waiting to be flipped. What is still waiting on him is which of the three pages he wants; when he
+says, that page is a row in smali, a route, an expect text only that screen carries, and a device run to prove
+it.
 
 ### Green at both levels with the new promises (`b508bc64`)
 
@@ -754,7 +1046,7 @@ message names the patch and the header, and the ORDER message names the patch th
 
 `smali_classes3_SettingHome_sem_is_popover.patch` is gone: its edit lives in
 `smali_classes3_SettingHome_storage_row.patch` with the row's, because SettingHome.smali is one file and gets
-one patch. The set is 87 patches now.
+one patch. The set is every patch `patches/ORDER` names, and that file is the count.
 
 ### Two patches on the same lines, again
 
@@ -776,11 +1068,13 @@ no text to assert, report the route `unverified` rather than `ok`. Never let a r
 
 - `home/downloads/first` now promises `walk probe`, the text viewer's own content - not the file's name,
   which the list also carries.
-- `home/images/first` promises `@blank-screen`: the image viewer's dump has no nodes at all (screenshot
-  `ops-open-image.png` is a fullscreen image on black, no chrome). The walk judges that promise by the screen
-  going blank while the process stays up and then records **`unverified`**, with a note saying the screen
-  carried no text to assert. `routes.expected.tsv` expects `unverified`, so the run is honest rather than
-  green-on-nothing.
+- `home/images/first` promises `@image-opened`. It cannot promise text - the screen is a picture - so the
+  walk asserts the one thing that is checkable there: which activity is resumed. Both outcomes are correct
+  and the report says which happened, because the app hands an image to the device's default viewer when one
+  resolves (P-08) and opens its own viewer only when nothing does; the route fails when our own screen is
+  still in front, which is a tap that did nothing. `routes.expected.tsv` expects `ok`. `@blank-screen` still
+  exists for a screen that carries no text and no activity to name, and such a route is recorded
+  **`unverified`** and may never be expected `ok`.
 - `tools/tests/test_walk_routes.py` holds the rule: every `@first` route must carry an expect text, and no
   route promising `@blank-screen` may be expected `ok`.
 
@@ -798,9 +1092,9 @@ above y=100, and both of these sit at y=111 and y=112.
 `ImageButton`/`Button` classes - a row in this app is a TextView or a layout. `tools/tests/test_uiauto_first.py`
 holds both dumps from that run's first-logs and asserts the row below the chrome.
 
-The `ok` on the home screen is the part that matters beyond this fix: `home/images/first` has no frozen
-expect text, so a route that opens the wrong screen still reports success. The `@first` routes need expect
-texts before they can be trusted.
+The `ok` on the home screen was the part that mattered beyond that fix: `home/images/first` had no frozen
+expect text then, so a route that opened the wrong screen still reported success. That gap is closed - every
+`@first` route in `routes.tsv` carries an expect text now, and the section below says how each one is judged.
 
 ### A hunk count that says 60 for a 61-line hunk
 
@@ -808,8 +1102,7 @@ texts before they can be trusted.
 `patch -p1 -F0` stopped at line 73 with `**** malformed patch` and the build died at step 4 - the same
 failure shape as the loudness patch an hour earlier, a different cause. `test_manage_storage_navigation`
 caught it on the tip (`61 != 60`), which is the test doing its job; nothing had regenerated the patch after
-the edit that added a line to that hunk. Regenerated with `tools/mkpatch.sh` from a clean decode in
-`abeb50b1`; 88 patches apply at zero offset again.
+the edit that added a line to that hunk. Regenerated with `tools/mkpatch.sh` from a clean decode in `abeb50b1`; every patch `patches/ORDER` names applies at zero offset again.
 
 ### A patch that `git apply` takes and `patch` does not
 
@@ -818,7 +1111,7 @@ the edit that added a line to that hunk. Regenerated with `tools/mkpatch.sh` fro
 hunk's context and counts were right; the two tools simply disagree. **The build's tool is `patch`**, and
 `tools/mkpatch.sh` is the only thing that writes a patch both of them accept - so the rule is not "the
 patch looks right", it is "`patch -p1 -F0 --dry-run` on the pristine tree says ok". Regenerated with
-`mkpatch.sh`; all 87 patches now apply at zero offset to a clean decode.
+`mkpatch.sh`; every patch in `patches/ORDER` now applies at zero offset to a clean decode.
 
 ### The wall the working swipe found: `ScrollFeedbackProvider`
 
@@ -893,15 +1186,26 @@ at a time.
 
 ### Open items, in order
 
-1. Get one run that drives the six remaining operations to a verdict, with `fileops.txt` lines behind
-   each. `launch_home` polling is in; the next run is the test.
-2. Settle `open-text` from `walk/ops-open-text.png`.
-3. Fix `restore()` after a scrolled settings screen, so the four `unreachable-parent` rows stop masking
-   whether General, Help and About exist.
-4. Re-apply the floating-feature compat with a version parse that tolerates a missing value.
-5. A visible message for the unhandled voice intent, plus the same resolve check on the other implicit
-   intents.
-6. Everything else in "Remaining work, in order" below, which is unchanged.
+1. **arm64 on a real device.** The closest the judge reaches is the API-35 image installing the
+   ARM64-only native APK unchanged and walking it through ABI translation, and that is green: run
+   `53132880228`, api35, 23 ok / 2 missing with the PDF viewer working. What is left is a genuine arm64
+   CPU, and the hosted ARM64 runner ships no emulator package - so this one is blocked outside the
+   repository rather than by anything in it.
+2. **A visible message for the unhandled voice intent, and the same resolve check on every other implicit
+   intent on a browsing path.** Bar: a run that taps the voice button and reads a message, not a silent
+   no-op.
+3. **The PDF question for the owner.** The APK carries no `lib/x86_64/libSPenPdfViewer.so`, so on the
+   x86_64 judge the native viewer cannot render a PDF at all and the row says `skipped` rather than
+   pretending. What the owner has to decide is whether "this build cannot display PDFs" is acceptable on a
+   device whose ABI cannot run Samsung's engine, or whether the port needs a viewer of its own. Nothing in
+   this repository can answer that.
+4. **Milestone 2**, then milestone 3: the Samsung services listed under "Remaining work, in order" below.
+
+Items that were open this morning and are closed, so nobody reopens them: the six remaining file
+operations each reach their action and are judged on the device (`53124492716`, both levels); `open-text`
+is settled by `walk/ops-open-text.png`, where the viewer shows the file's own text; `restore()` now
+requires a "Navigate up" before it treats the app as home, so no route reads `unreachable-parent` any
+more; and the floating-feature compat is back in with the null answer handled at `pl/c.b`.
 
 ## The route: build, judge, walk
 
@@ -930,7 +1234,7 @@ for `build/tree` and exits 1 telling you to build first or pass a tree.
 
 The order inside `build.sh` matters and is not the order you would guess: the binary manifest and
 `resources.arsc` are patched in place on the base APK's own files before anything is decoded, then the APK
-is decoded to `build/tree`, then `patches/apply.sh` applies all 95 patches (each dry-run first, at zero
+is decoded to `build/tree`, then `patches/apply.sh` applies every patch `patches/ORDER` names (each dry-run first, at zero
 offset, no fuzz), then the smali is compiled to dex, the zip is repacked, aligned and signed, and finally
 `tools/check-release.py` compares the artifact with the commit it names, the certificate with the project
 fingerprint and the tree's cleanliness.
@@ -942,20 +1246,7 @@ API floor and guard polarity (`check_api_level.py`, `check_guards.py`), content:
 (`check_resource_ids.py`). `tools/verify.sh` runs the source-tree gates against an existing decode, then runs the API-floor and
 guard-polarity gates when `API_XML` is supplied, and the resource/authority gates when the built APK,
 `AAPT2` and authority map are supplied. It is not a substitute for `build.sh`'s final manifest, archive,
-signing and release-provenance checks. One of the gates it runs is the catch census,
-`tools/ci/swallowed_catch.py --check`: it fails on a catch that `tools/ci/swallowed-catch.tsv` does not
-record, and on any handler that does nothing observable and has no reading written beside it. Its scope is
-computed from the tree, not listed - the app package, plus the operation engine, derived from `ih/i` (the
-operation interface) as whatever the executors reach in two calls that also touches a file - so the gate's
-scope and its table cannot disagree.
-
-Its sibling is the discarded-value census, `tools/ci/discarded_result.py --check` (step 3i): a failure can vanish
-without a catch, when a call answers false, -1 or a short count and nobody looks, so every such call in the tree
-is recorded in `tools/ci/discarded-result.tsv` with the verdict on its value and a reading beside it - 161 sites,
-67 of them discarded - and the gate refuses a new site, a vanished one, and a discarded value with no reading.
-`write` and `close` on ordinary streams are deliberately not in it: they return void and throw, so they belong to
-the catch census, and only `PrintStream`/`PrintWriter` (which swallow IO errors into `checkError()`) are counted
-there.
+signing and release-provenance checks.
 
 `ALLOW_FOREIGN_CERT=1` relaxes only the certificate comparison, for a local build signed with a throwaway
 key. The workflow never sets it.
@@ -964,29 +1255,35 @@ key. The workflow never sets it.
 
     export GH_TOKEN=<a token with the workflow scope on this repository>
     gh auth status                    # if this fails, the commands below cannot work
-    gh workflow run aosp-smoke -f arch=x86_64 -f strip_native=true -f api_level=34
+    gh workflow run aosp-smoke -f strip_native=true -f api_level=34
     gh run list --workflow=aosp-smoke --limit 1 --json databaseId,headSha,status
     gh run watch <databaseId>
     gh run view <databaseId> --json conclusion,headSha
     gh run download <databaseId> -n aosp-smoke-api34 -D /tmp/art
 
-Inputs: `arch` (`x86_64` fast, `arm64-v8a` real), `strip_native` (`true` strips the native libraries for
-the fast judge), `api_level` (34 normally, **33 when the floor is what you are testing**).
+Inputs, as `.github/workflows/aosp-smoke.yml` declares them - `gh workflow run` refuses an input the file
+does not declare, and this paragraph used to name an `arch` input that does not exist: `api_level` (33, 34
+or 35; below 33 the APK cannot install), `strip_native` (`true` strips the native libraries for the fast
+judge, and `false` with `api_level=35` is the ARM64-only native APK through ABI translation),
+`resource_rebuild` and `res_from_tree` (both default `1`), `package_suffix` (install beside an earlier
+build), and `verify_run` (a run id whose `native-arm64-apk` artifact is installed unchanged; the shippable
+job does not run without it). A push to `main` runs the whole matrix instead - 33 and 34 stripped, 35 native
+- and a dispatch runs the one row its inputs describe.
 
 **A run counts only when its `headSha` is the commit being claimed.** The build embeds `build-info.json`
 naming its commit; a green run from an earlier commit proves nothing about this one.
 
 ### The 33 launch and the walk
 
-    gh workflow run aosp-smoke -f arch=x86_64 -f strip_native=true -f api_level=33
+    gh workflow run aosp-smoke -f strip_native=true -f api_level=33
 
 That is the only run that proves the floor claim, and it is the only place the walk at 33 happens.
 
 The harness is `tools/ci/aosp-smoke.sh`: install, launch, grant permissions, screenshot, then
 `tools/ci/ui-walk.sh`, which drives `tools/ci/uiauto.py` over the route table `tools/ci/routes.tsv`. The
-table is data, one route per line (`route`, `parent`, selector); a new screen is a line, not a script
-change. The Settings tree is four entries deep behind `settings/filemanagement` (storage, notifications,
-general, help) plus `settings/about`, which sits outside it.
+table is data, one route per line (`route`, `parent`, selector, expected text); a new screen is a line, not a
+script change. The Settings entries hang off `settings` in the table itself - storage, notifications, general,
+help - plus `settings/about` and `settings/bottom`, which scrolls to the end of the same page.
 
 The artifact carries what the workflow's `Keep the evidence` step uploads, and that step in
 `.github/workflows/aosp-smoke.yml` is the list - one copy, so this paragraph cannot drift from it. The files
@@ -1001,8 +1298,10 @@ not, or the screen contradicted it - the status that catches an `ok` standing on
 (the section has no rows, so there was nothing to open), `stuck` (`@scroll` promised movement and two swipes
 left the screen identical), `unverified` (nothing was promised, so nothing was asserted), `slow` (no change
 within the timeout), `missing` (no node matching the selector), `unreachable-parent` (the walk could not get
-back to the parent route), `crash` (a FATAL EXCEPTION in our package), `wrong-app` (the focused window was
-not ours) and `dump-failed` (`uiautomator` could not read the screen twice). The third column says `blank` or
+back to the parent route), `skipped` (the route needs the native APK and this build stripped it - see
+`tools/ci/routes.native.tsv`, so the route is not run rather than run and blamed), `crash` (a FATAL
+EXCEPTION in our package), `wrong-app` (the focused window was not ours) and `dump-failed`
+(`uiautomator` could not read the screen twice). The third column says `blank` or
 `content`. `wrong-app` and `dump-failed` make the walk exit 2, which the smoke script reports as a harness
 failure rather than an app crash.
 
@@ -1039,6 +1338,11 @@ or, with no SDK installed, from the platform zip:
     class. A merge is the only thing allowed to move this number up, and it says so here.
   - 46 -> 44: `Api34.streamToList` and `Api34.deriveDimension` had no callers left once the patches
     converted those sites, so both methods went and their lines with them.
+  - 44 -> 43: `androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity` is instrumentation
+    scaffolding whose three activity elements are already out of the built manifest, so the only launch
+    behind `ActivityOptions.setPendingIntentBackgroundActivityStartMode` (API 34) is a launch that cannot
+    happen. `smali_classes2_androidx_test_bootstrap_options.patch` drops the setter and keeps the basic
+    conversion - the call is gone from the tree, not hidden from the scanner.
 - a site is recorded once per file, so a *second* call site of the same method in an already-listed file
   would not fail the gate. Counting per call site is a known gap, not a feature.
 - **What the remaining 44 are, measured by the file each line names.** One is the app's own: the guarded
@@ -1063,14 +1367,24 @@ file is the arbiter - quote the measurement, not this paragraph.
 
 ### Other documents, and what each is for
 
-`docs/` holds five files, and none of them overrides this one:
+`ls docs/` answers how many documents there are (eight at the time of writing), and none of them overrides
+this one:
 
+- `docs/README.md` - the index of the rest.
 - `docs/build-environment.md` - the toolchain versions and the keystore facts. It duplicates the keystore
   paragraph below; if they disagree, `tools/check-env.sh` is the arbiter.
 - `docs/port-milestone1.md` - the milestone definition and its measured cost.
+- `docs/port-milestone2.md` - the services that are still Samsung's and the screens that are not here.
 - `docs/hidden-api-inventory.md` - the hidden framework members and their wrappers.
 - `docs/device-check-list.md` - what to check by hand on a real device.
+- `docs/audit-programme.md` - the owner's standing instruction to keep auditing, and the programme it sets.
 - `docs/audit-cycle1.md` - the first audit's findings, kept as history.
+- `docs/audit-audit4.md` - the fourth audit's register: one row per finding and per area swept, 61 rows,
+  and the coverage claim the rest of this work is measured against.
+- `docs/brief-2027-01-01.md` - the one-page state of the branch: what is built, what is proved, what is
+  open, and the five decisions that are the owner's.
+- `docs/proposal-failure-visibility.md` - F-061: a failed copy, move or delete tells the user nothing. Two
+  possible fixes and the strings, written up and not implemented until he answers.
 
 ## The rules that are not negotiable
 
@@ -1114,7 +1428,15 @@ Each one exists because it failed first.
 ## Remaining work, in order, each with its bar
 
 1. **A green walk at 33.** Bar: every route `ok` or a named reason, no crash in `walk/crashes.txt`, and the
-   run's conclusion `success`. Today: 8 ok, 5 crash, 2 missing, 5 unreachable-parent, 1 wrong-app.
+   run's conclusion `success`. Held today by run `53132880228` at `63ef2aa6`, from its artifacts: **22 ok, 2
+   missing, 1 skipped, 0 crash** on API 33 and on API 34, **23 ok, 2 missing** on API 35, every one of the
+   thirteen file-operation rows with a device line behind it, and all three jobs `success`. The two missing
+   are General and Help, which this base version never had (P-01, P-02); the skip is the PDF row on 33 and 34,
+   whose stripped APK carries no native engine, and on 35 that row is `worked`. The figure this line quoted
+   before - 19 ok from run `53071688114` - and the "8 ok, 5 crash, 2 missing, 5 unreachable-parent, 1
+   wrong-app" it quoted before that are the failure pattern this file lists, sitting in the section that sets
+   the bar. Every figure here names its run, and a figure without one is not a bar.
+
 2. **The next wall the walk finds.** The last one was `Stream.toList()` (13 sites, now one compat call).
    Whatever the next crash names gets a real fix, and `check_guards.py` checks any guard it needs.
 3. **Shrink the API floor baseline, one site per fix, each with its run.** Bar: the count and the ratchet
@@ -1122,7 +1444,7 @@ Each one exists because it failed first.
    pre-34 equivalent, so it needs a decision, not a substitute.
    - **Parked, not pending: the three velocity sites in `p1/c.smali`.** They are guarded and the guard is
      verified (run `52917983181`, `OK 4, INVERTED 0`). They could leave the baseline by deleting the 34
-     path and calling the API-1 overloads always, which would take the count from 45 to 42. That was
+     path and calling the API-1 overloads always, which would take the count from 44 to 41. That was
      offered and refused, and the reason belongs here: on 34 and up the per-device fling values would
      become the default ones, so the number would fall because behaviour was quietly reduced. A baseline
      that records a real guarded site is honest; a smaller one bought that way is worse than the number it
@@ -1130,7 +1452,10 @@ Each one exists because it failed first.
      that goes to the owner with the tradeoff named, not a fix folded into a shrink.
 4. **Re-run the fast judge at 34 after each of the above.** Bar: still green, so a 33 fix is shown not to
    have broken the level we already had.
-5. **arm64 with native libraries.** Bar: a green run with `arch=arm64-v8a strip_native=false`.
+5. **arm64 with native libraries.** Bar: the native APK installed unchanged and walked on real arm64
+   hardware. Held as far as the judge can hold it by run `53132880228`'s api35 job (23 ok / 2 missing, the
+   native PDF viewer `worked`); the ARM64-only path through ABI translation is what that job runs, and a
+   genuine arm64 emulator is not available to the workflow.
    - **Second piece: `SemFloatingFeature` goes through a compat class.** Five call sites in
      `smali_classes3/af/c.smali` and `smali_classes3/pl/c.smali` read Samsung's floating-feature flags
      directly, and naming that class in an instruction throws `NoClassDefFoundError` on a plain image
@@ -1273,6 +1598,19 @@ diffs against it.
 - A tool that silently did only the first of N files (`mkpatch.sh` under `pipefail`).
 - A measurement taken against a stale copy, then reported as a property of HEAD.
 - A number that was true at one commit and quoted after it stopped being true.
+- A harness that writes its own files into the folder it is testing: `uiautomator dump /sdcard/ui.xml` left
+  a 51 KB `ui.xml` in Internal storage, so the app listed it, the probe rows moved under the pass, and run
+  `53127260373` failed the rename step on a screen that had nothing to do with renaming. Dumps go to
+  `/data/local/tmp`, and `test_harness_dump_location` fails any `tools/ci/*.sh` that dumps into shared
+  storage.
+- A dump taken one frame after the tap that opens a toolbar: the screen is drawn, the action is not in it
+  yet, and the step reads "no Rename" on a device that has just selected the row. `file-ops.sh` re-dumps
+  (`await_text`) before it calls an action absent.
+- A safe-tap guard that outlived the screen it was written for: `find_scroll` refuses every row whose centre
+  is below y=560, because on the home screen that strip is the search bar. A listing that fits on one screen
+  cannot scroll its bottom row out of the strip, so a visible row became "the list did not move" and copy
+  and move never ran (`53130324093`). When the list cannot move, the row is tapped and the evidence says
+  the tap was made in the strip.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
 - A regression test imported a legacy command-line shim as a Python module, causing argparse to exit during test discovery. Import the implementation module under `tools/guards/` instead.
 - An API-ownership heuristic treated any branch using a constant and a label after a call as a valid guard. It did not prove the other operand was `SDK_INT`, did not check branch direction, used the app floor instead of the member's introduction API, and ignored fields and type declarations. The ownership gate now delegates member proofs to `check_guards.py` and includes field/type references.
@@ -1315,34 +1653,90 @@ diffs against it.
 - **A fallback that is worse than the crash it replaces**: an accessibility wrapper answered with an empty
   action list, so TalkBack silently stopped describing the list instead of failing loudly.
 
+**The operation service cancels its queue when it is torn down (2027-01-01).** `OperationService.onDestroy` used
+to log and call super with every registered operation still in `qm/k.b`; it now cancels each one through
+`qm/k.b(I)` before super, so a teardown goes through the app's own cancel path, whose writer deletes the partial
+destination (`cg/a.smali:3924-3944`). `tools/guards/check_service_teardown.py` runs in `verify.sh` with the tree
+and fails both when the cancel is removed from the service and when one appears in the activity's teardown -
+leaving the screen must keep the copy running. The patch is
+`patches/smali_classes3_OperationService_cancel_on_teardown.patch`; the fix is **verification-pending**: the
+assembler gate builds it, no device has run it.
+
+**Two censuses, because a failure can vanish with or without a catch (2027-01-01).** `tools/ci/swallowed_catch.py
+--check` (verify step 3f) fails on a catch that `tools/ci/swallowed-catch.tsv` does not record, and on any handler
+that does nothing observable and has no reading written beside it. Its scope is computed from the tree, not listed
+- the app package plus the operation engine, derived from `ih/i` (the operation interface) as whatever the
+executors reach in two calls that also touches a file - so the gate's scope and its table cannot disagree. Its
+sibling is `tools/ci/discarded_result.py --check` (step 3i): a failure can vanish without a catch, when a call
+answers false, -1 or a short count and nobody looks, so every such call is recorded in
+`tools/ci/discarded-result.tsv` with the verdict on its value and a reading beside it - 161 sites, 67 of them
+discarded - and the gate refuses a new site, a vanished one, and a discarded value with no reading. `write` and
+`close` on ordinary streams are deliberately not in it: they return void and throw, so they belong to the catch
+census, and only `PrintStream`/`PrintWriter` (which swallow IO errors into `checkError()`) are counted there.
+
+**The file-operations verdict is a program, and its summary names what did not run (2027-01-01).**
+`tools/ci/fileops_verdict.py` reads the rows instead of a flag the shell sets. It replaced the shell's own
+`FAILED` test, under which a run whose every row was `wall` - the harness never reached the folder browser - exited
+0 and printed "every file operation worked", because `wall` never set the flag. It fails on any status that is not
+one of `worked`, `skipped`, `refused`, `cannot-type` or `handled`, and its summary lists every row that never ran
+with its status ("not run or not typable: create-quoted-name (cannot-type)"), which is the sentence the harness
+used to build inline. Its tests are behavioural (`tools/tests/test_fileops_verdict.py`), not sentence-matching: the
+old ones stayed green with the failure gate inverted. `tools/ci/compress_verdict.py` is the same move for the
+forced-compress-failure stage, whose three answers are "seen and gone", "seen and still there" and "never seen" -
+the last of which used to read as a pass.
+
+**The log archive's descriptor is closed on both paths (2027-01-01).** `e7/i.c(Bundle, String)` opens the log
+archive with `ParcelFileDescriptor.open`, reads `getStatSize()` and never closed it - one descriptor per log zip.
+The descriptor now lives in `v4` (one local added so the catch can still see it after `p1` is reused for the
+exception), closed before the try region ends and closed again in the catch behind an `if-eqz`, because the open
+itself may be what threw. `tools/guards/check_pfd_close.py` (step 3l) asserts the close in the method and in every
+catch whose range brackets the open: red on the pre-fix tree naming `:401`, green after.
+
+**Resources opened and never closed: a census, and the lesson it cost (2027-01-01).** `tools/ci/unclosed_resource.py`
+writes `tools/ci/unclosed-resource.tsv`: 381 opens that carry a handle, with what happens to each. Cursors 204 (182
+closed in the same method, 9 unclosed, 8 result dropped, 5 handed out), streams 27, databases 13, executors 65 (20
+shut down, 44 with no shutdown in the method), observers 10 and receivers 62 - observers and receivers judged at
+class level, because the undo lives in another method. **The lesson**: Kotlin's `use {}` compiles to a catchall
+calling `sg/z1.e(Closeable, Throwable)`. A search for `Cursor;->close` cannot see it, so three sites were ranked as
+leaking cursors that had been closed all along; "this file contains no close" was true and the conclusion drawn from
+it was false. When a census says a file contains no close, the next question is what form the close takes in this
+language. 129 rows carry a verdict and no reading, deliberately: do not rank what has not been read.
+
+**The run-readiness table (2027-01-01).** `tools/ci/run_readiness.py` generates `tools/ci/run-readiness.tsv` from
+`git log` and the file lists: one line per commit, mapping it to the failure sites it could plausibly cause
+(assembler, walk, file-ops, build-gates, pipeline, release, docs). `--check` exits 1 on a commit that lands on no
+site, and verify step 3e runs it, so a commit nobody could place cannot be made. The branch carries commits with no
+run behind any of them; when the first run goes red, this is the difference between a table and a hand bisect.
+
 ## Starting cold: the state a fresh agent needs
 
-**The branch.** `port5`, tip as of this section `5bfe30c1` (95 patches after the log-zip fix). `main` is the port
-and is ours; `port/aosp` is the owner's and is never touched. Nothing is pushed - this box has no credentials, and
-the delivery is a bundle written to `/workspace/port5-a1cb504c-*.bundle` and handed to the owner.
+**The branch.** `port5`, tip as of this section `MERGE_TIP` (96 patches). `main` is the port and is ours;
+`port/aosp` is the owner's and is never touched. Nothing is pushed - this box has no credentials, and the delivery
+is a bundle written to `/workspace/port5-a1cb504c-*.bundle` and handed to the owner. The branch was merged with
+`main` at `8f3e5c57` on 2027-01-01: 67 commits of main's route, walk and file-operations work came in, four files
+conflicted (this one, `patches/ORDER`, `tools/ci/file-ops.sh`, `tools/tests/test_file_ops.py`), and the merge commit
+records how each was resolved.
 
-**The numbers, and where each lives.** 95 patches, all applying at zero offset under `patches/apply.sh` (dry-run
-first, `-F0`, an offset is a failure). 50 gates in `tools/ci/gate-census.tsv`, 40 proved to fail. 58 register rows
-in `docs/audit-audit4.md`. Assembler gate 58,936,044 bytes (apktool 2.11.1, `--no-res --api-level 33`); resources,
-signing, dex verification and runtime are not verified and no device has run any of it.
+**The numbers, and where each lives.** 96 patches, all applying at zero offset under `patches/apply.sh` (dry-run
+first, `-F0`, an offset is a failure). 50 gates in `tools/ci/gate-census.tsv`, 40 of them proved to fail by
+breaking the thing they guard. 61 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
+regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
+each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
+--api-level 33`); resources, signing, dex verification and runtime are not verified and **no device has run any of
+it**.
 
 **Fixed and guarded** (each with a guard proved red first, wired into `tools/pipeline/verify.sh`): the collection
 counter hang, the short file list, the low-space gate, the zip short write, the destination folder, the log-zip
-descriptor. **Written up and not fixed**: F-061, a failed operation tells the user nothing - the proposal with the
-strings is `docs/proposal-failure-visibility.md`, and it waits on the owner's words.
+descriptor, the service teardown cancel. **Written up and not fixed**: F-061, a failed operation tells the user
+nothing - the proposal with the strings is `docs/proposal-failure-visibility.md`, and it waits on the owner's words.
 
 **Open with the owner**: push (himself or a write-scoped token in the vault); F-061's channel and strings;
 `setLineHeight` guard or baseline; the four-screen milestone; and the behaviour-under-failure rows listed at the end
-of the register.
+of the register. None of them is an agent's to decide.
 
 **Unread and deliberately so**: 129 rows in `tools/ci/unclosed-resource.tsv` carry a verdict but no reading -
 executors with no shutdown, receivers with no unregister in their class, databases, streams. Do not rank them
 without reading them; that rule exists because this table produced two corrections in one afternoon.
-
-**The lesson worth carrying.** Kotlin's `use {}` compiles to a catchall calling `sg/z1.e(Closeable, Throwable)`. A
-search for `Cursor;->close` cannot see it, so three sites were ranked as leaking cursors that were closed all
-along. When a census says "this file contains no close", the next question is what form the close takes in this
-language, not whether the file leaks.
 
 **The next three things, in this order.**
 1. Teach `tools/ci/unclosed_resource.py` to mark an executor held in a `static` field or fetched from a singleton

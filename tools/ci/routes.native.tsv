@@ -1,0 +1,10 @@
+# Routes that only mean anything on the APK that still carries its native libraries.
+#
+# route	why it needs the native build
+#
+# The fast smoke APK strips native libraries to keep the emulator job quick. The SPen PDF engine ships
+# arm64-v8a libraries only, so on a stripped x86_64 build PdfViewerActivity cannot inflate its view and
+# the app dies - P-14, which is a fast-test/ABI mismatch rather than a defect in the shipped APK. The walk
+# records these routes `skipped` with the reason below instead of calling a crash a finding about the app,
+# and the API-35 native judge walks them for real.
+home/docs/pdf	the SPen PDF engine is arm64-v8a native code, and a fast smoke APK strips it (P-14)

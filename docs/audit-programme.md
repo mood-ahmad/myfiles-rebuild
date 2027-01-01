@@ -20,19 +20,32 @@ parent list also carries. All three happened on 2026-12-31: `home/images/first` 
 Images list itself carries.
 
 **Coverage, measured 2027-01-01.** `tree/AndroidManifest.xml` declares **32** activities under
-`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **21** routes. Every route asserts something, but a
-route only exists for a screen one tap reaches from its parent, so these app-owned screens have none:
+`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **27** routes (2027-01-01, after the merge with main brought its four and this branch
+added its two, and the count is a
+command rather than a memory: `grep -vc '^#' tools/ci/routes.tsv`). A route exists for a screen one tap
+reaches from its parent, and the grammar now also has a `@chain:` selector that taps several texts in order
+(one step may be `@long:`, a held row, which is how the app enters selection mode), so a screen behind a
+selection can be written down. `home/downloads/details` uses it - hold `walk-probe.txt`, tap `More options`,
+tap `Details`. `home/trash` taps Trash. Samsung's `sectrash` provider is absent on AOSP, and run
+`53121995181` shows the app does not need it: the screen opens with its own title, breadcrumb and empty
+state (`No files or folders`), so the route promises `Any files or folders you delete` - text that only
+Trash carries - and is `ok` in `routes.expected.tsv`. The two viewer routes that were also missing need no chain, only a file to open, and both
+probes now exist: `home/docs/pdf` opens the seeded PDF, `home/downloads/zip` opens a real deflated zip so
+`PreviewCompressedActivity` has a central directory to read. All three are recording passes until a run
+shows what those screens carry. The screens with no route at all are:
 `ui.DetailsActivity`, `ui.PreviewCompressedActivity`, `ui.labs.LabsActivity`, `ui.settings.OpenSourceActivity`,
 `ui.settings.SearchSettingsActivity`, `ui.settings.AllowMobileDataActivity`, `ui.settings.EditHomeActivity`,
 `ui.settings.LargeFileSizeActivity`, `ui.settings.PermissionNoticeActivity`, `ui.NetworkStorageManageActivity`,
 `ui.PickerActivity`, `ui.CopyMovePathPickerActivity`, `ui.viewer.document.pdf.PdfViewerActivity`,
 `ui.viewer.audio.AudioViewerActivity`, `ui.viewer.media.VideoViewerActivity`, `ui.SFinderExecutionActivity`.
-That is not a defect in the app: it is the route table's grammar. A route is `(parent, one selector, expect)`,
-and a screen behind a selection ("select the file, More, Details"), a sub-page, or an intent cannot be written
-in it. `CopyMovePathPickerActivity` is driven by `file-ops.sh` rather than the walk, which is why it is the one
-of the sixteen with device evidence. **Done for coverage means the grammar grows** - a `chain` column naming
-several taps, or a per-screen driver like `file-ops.sh` - and then Details and Preview compressed are the two
-worth having first, because they are what a person opens on a file they already found.
+Most of that is not a defect in the app: it is the route table's grammar. A route is
+`(parent, one selector, expect)`, and a screen behind a selection, a sub-page, or an intent still cannot be
+written in it - `@chain:` covers several taps, not a different start (an intent) or a sub-page whose text
+nothing on the previous screen promises. `CopyMovePathPickerActivity` is driven by `file-ops.sh` rather than the walk, which is why it is the one
+of the sixteen with device evidence. **Done for coverage means the grammar grows**, and it grew: the
+`@chain:` selector landed with Details as its first route. Preview compressed is the next one worth having -
+it needs a compressed file seeded on the device the way `walk-probe.txt` is, which is a job for the smoke
+script rather than the walk.
 
 **Done when.** Every route expected `ok` names a text that appears only after that route's tap, and the run
 that proves it is recorded in the ledger.
@@ -154,6 +167,21 @@ over the compat classes and the build steps, looking for a second path to the sa
 `FATAL EXCEPTION` in the harness's own instrumentation is a finding even when the run is green - the api34 run
 on 2026-12-31 carried a UiAutomation "Bad file descriptor" that nothing else would have shown.
 
+**Where it stands (2027-01-01).** Run `53111372588` (`dbe21643`), all three levels: `crashes.txt`,
+`walk/crashes.txt`, `after-walk-crash-buffer.txt` and `after-ops-crash-buffer.txt` are empty everywhere, and no
+logcat line contains `FATAL EXCEPTION` or `ANR in`. The app's own exceptions in those logs are two kinds, both
+absence branches doing their job: `PackageCheckUtils` probing `com.samsung.android.scs`, `...samsungapps` and
+`...networkstoragemanager` (none of which exist on AOSP), and a `SecurityException` from `Failed to find
+provider sectrash for user 0` - Samsung's Trash provider. That last one is why the storage screens read `Trash
+0 B`, and it is the reason a `home/trash` route was added: nothing has ever tapped Trash, and a provider that
+is absent is exactly where a fallback is worth proving.
+
+**Named from run `53124492716` (`606debe4`).** The api33 job's `after-walk` and `after-ops` crash buffers
+carry one `FATAL EXCEPTION: UiAutomation` / `java.lang.RuntimeException: Bad file descriptor` at 10:22:56, with
+every route `ok` and `crashes.txt` empty. It is the harness's accessibility thread, not the app - and it exists
+in no other file, which is why the buffer is worth reading. The smoke script now prints a line when a buffer
+carries a crash that is not this app's, so the next one is in the run's output instead of only in a buffer.
+
 **Done when.** Each judged run has its buffers read and anything unexpected is named in the ledger.
 
 ## 7. File operations under the edge cases
@@ -168,11 +196,28 @@ limit (`create-special-name`, `create-long-name`). Covered without a row of its 
 file - the move step meets the "Skip | Replace | Rename" dialog and answers Replace, and it is judged by the
 device (the file is in the destination and gone from the source). The caveat is worth writing down: both files
 are the same probe copied from the same source, so the check cannot prove the bytes were rewritten - only that
-the move happened rather than being skipped. Still to build: an empty name, quotes and non-ASCII in a name
-(`adb input text` cannot type non-ASCII at all, so that one needs a decision about what it can prove), a
-permission failure in a read-only directory, and delete-then-open.
+the move happened rather than being skipped. Rows added 2027-01-01, and what the device said about them (run `53108735315`):
+an empty name (`create-empty-name`) - the dialog opens with `Folder 1` already in the field, so the row clears
+it first and only then confirms; the listing decides, and a name appearing after an empty confirm fails the
+row. Delete-then-open (`open-after-delete`) - the row is on screen, `adb shell rm` removes the file underneath
+it, the tap has to leave the app alive, and the app refreshed the list. A name with a double quote
+(`create-quoted-name`) - the first version asked for `ops"q`, the app created `opsq`, and the row called that
+a refusal; a name that appears and was not asked for may not be recorded as quiet, so the row now compares the
+directory and reports `cannot-type` with the name the app actually received. That is the same finding as
+non-ASCII: `adb input text` cannot deliver these characters, so both need a different harness (an IME, or a
+file pushed with the name already on it) rather than a script tweak. A permission failure is not a row either:
+it needs a directory the app cannot write, and `chmod` on the emulator's `/sdcard` is a no-op, so the row would
+be theatre. Those three are decisions for the owner, not gaps in the script.
 
-**Done when.** Each case has a row in `walk/fileops.txt` with the device-side evidence, at both API levels.
+**Where it stands now (run `53132880228` at `63ef2aa6`).** Every row in this section is on every level the
+judge runs: `create-special-name` and `create-long-name` `worked`, `create-empty-name` `refused`,
+`create-quoted-name` `cannot-type`, `open-after-delete` `handled`, and the overwrite dialog is answered by the
+move row, which the device line judges. The three decisions above - a quote and a non-ASCII name need a typing
+harness this script does not have, a permission failure needs a directory the app cannot write - are with the
+owner, not with the script.
+
+**Done when.** Each case has a row in `walk/fileops.txt` with the device-side evidence, at every API level the
+judge runs.
 
 ## 8. API floor, vendor ratchet and unknown baseline drift
 

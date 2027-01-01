@@ -35,7 +35,16 @@ def workflow_commands():
     return [m.group(1).strip() for m in (RUN_LINE.match(l) for l in lines) if m]
 
 
+def checks():
+    """The workflow's commands that check something, which are the ones verify.sh has to run too."""
+    return [c for c in workflow_commands() if not SETUP.match(c)]
+
+
 PYTHON_WORDS = ("python", "python3")
+# A step that installs what the tests import is not a check: it is the job setting up its own environment, and
+# verify.sh runs on a box where that dependency is already there. It is the only kind of command exempted, and
+# the exemption is a name, not a judgement about importance.
+SETUP = re.compile(r"^(python3?\s+-m\s+)?pip3?\s")
 
 
 def body(command):
@@ -53,15 +62,17 @@ def needs_python(command):
 
 
 class VerifyRunsCiTests(unittest.TestCase):
-    def test_the_workflow_still_declares_commands(self):
-        # A parser that finds nothing would make every assertion below vacuous.
-        self.assertGreaterEqual(len(workflow_commands()), 2,
-                                "no run: commands found in %s" % os.path.basename(WORKFLOW))
+    def test_the_workflow_still_declares_checks(self):
+        # A parser that finds nothing, or that exempts everything, would make every assertion below vacuous.
+        self.assertGreaterEqual(len(checks()), 2,
+                                "no checking run: commands found in %s" % os.path.basename(WORKFLOW))
+        self.assertGreaterEqual(len(workflow_commands()), len(checks()),
+                                "the setup exemption swallowed a command it should not")
 
     def test_verify_runs_every_command_the_workflow_runs(self):
         with open(VERIFY, encoding="utf-8") as fh:
             text = fh.read()
-        for command in workflow_commands():
+        for command in checks():
             want = body(command)
             self.assertTrue(want in text,
                             "the workflow runs `%s` and verify.sh does not: a green verify.sh would say "
@@ -73,7 +84,7 @@ class VerifyRunsCiTests(unittest.TestCase):
         # to check.
         with open(VERIFY, encoding="utf-8") as fh:
             lines = fh.read().splitlines()
-        for command in workflow_commands():
+        for command in checks():
             if not needs_python(command):
                 continue
             want = body(command)

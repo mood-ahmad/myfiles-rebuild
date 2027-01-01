@@ -1,17 +1,44 @@
 commit	site(s)	files	subject
-ff5d5e6f	tests,pipeline	2	verify: the regression tests run here, with the command the workflow runs, and a test holds the two files together
+8140292c	assembler,walk,file-ops,tests,pipeline,docs	33	merge: main at 8f3e5c57 - its route, walk and file-ops work, with four conflicts resolved by hand
+c3dcd2d6	tests,pipeline	3	verify: the regression tests run here, with the command the workflow runs, and a test holds the two files together
 401ccc11	tests	2	tests: the manifest-refs guard is loaded by path, so the suite no longer depends on import order
 d77e7720	tests	2	tests: the F-045 guard finds its hunk by content, not by a comment that moved
+8f3e5c57	docs	1	docs: refresh AGENTS state marker
 8b553ba5	assembler,build-gates,tests,pipeline,docs	9	fix: the log zip closes its descriptor on both paths, and the handover a fresh agent starts from
+1c353e8c	tests,docs	3	test: verify Samsung SCS absence fallbacks
 5bfe30c1	docs	4	census: correct F-065 - three of the five ranked leaks are closed by Kotlin's use {}
 1787ecb7	docs	4	census: resources opened and never closed - 381 opens, the trash path's cursors among them
+702ecb02	docs	1	AGENTS.md: the settings section counts the screens that are actually missing
+44a0ec2a	assembler	1	fix: anchor list padding patch as a zero-context insertion
+85268339	docs	2	review: his PDF step is sound, his premise is not
+feff0363	assembler	1	fix: anchor list padding patch on the margin listener
+61feebf6	assembler	1	fix: emit a valid unified hunk for list padding patch
+200983d4	file-ops,tests,docs	4	test: exercise the sort popup in file operations
+e4381a0e	assembler,tests,docs	7	fix: initialise file-list decoration from ListBehavior
+e962ff4e	docs	1	AGENTS.md: two change entries that never got their verdict, and the arch input again
+95ee974e	docs	1	AGENTS.md: two sentences that called themselves current are dated now
+261ec058	docs	1	AGENTS.md: the resource-flag section says what the flag defaults to now
+1c13c289	docs	1	AGENTS.md: the image route's two headings describe the token it actually carries
+ffc6242c	docs	1	AGENTS.md: one copy of the gate proofs, and three sentences that had stopped being true
+2f771340	docs	1	AGENTS.md: the routes called recording passes have all been frozen
+da40f911	docs	2	audit-programme: item 7 says where its edge cases stand, and AGENTS.md records the sweep
+7f1d9cc5	docs	1	PROBLEMS.md: five entries stop saying "CI pending" and name the run that settled them
 11375b13	docs	2	docs: one-page brief for the owner - numbers, the five fixes in his terms, the five decisions, what a device run settles
 8e606952	assembler,build-gates,tests,pipeline,docs	9	fix: a destination folder that cannot be created fails the copy before the bytes
+7d0e2549	tests,docs	2	docs: AGENTS.md lists the documents that exist, and a test holds the list
+4bed61b9	docs	1	AGENTS.md: the image route's promise is the one the table carries
 dc8b001e	assembler,build-gates,tests,pipeline,docs	11	fix: the zip writer writes the whole buffer, and fails instead of spinning on a channel that takes nothing
 c4380690	tests,pipeline,docs	7	census: the failure nobody looks at - 161 calls whose return value is the failure signal, 67 discarded
+d910e243	docs	1	AGENTS.md: the walk section describes the route table that exists
+55918b2c	tests,docs	2	docs: the fast-judge commands name inputs the workflow actually declares
+53fc5fba	docs	1	AGENTS.md: the scroll-helper section names the one exception to the strip rule
+f3eadf48	docs	1	AGENTS.md: the file-operations section counts what the file actually carries
+52a5622a	docs	1	AGENTS.md: the bar's figure is the run that just held it
+63ef2aa6	file-ops,docs	2	file-ops: tap a visible row the safe-tap guard cannot reach, and stop the open-items list lying
 be0145c8	docs	2	docs: proposal for F-061 - the strings, the lines, and the guard, for his one-word answer
 5432adbb	docs	2	register: F-061 - a failed operation builds no notification, says nothing in the dialog, and leaves the partial file looking finished
 6d8a170f	assembler,build-gates,tests,pipeline,docs	6	operation engine: a StatFs read that throws means low space, not free space
+462accc9	walk,file-ops,tests,docs	7	file-ops: keep the harness out of the folder it lists, and stop reading a toolbar one frame early
 359bd9ad	assembler,build-gates,tests,docs	9	operation engine: a folder that could not be read fails the operation instead of shrinking it
 6a359bfb	assembler,build-gates,tests,pipeline,docs	7	operation engine: the collection counter comes down when a folder fails
 d09e1d05	tests,docs	5	app code: the operation engine censused, and two ways an operation lies about its file list
@@ -23,11 +50,23 @@ b3df9c32	file-ops,tests,docs	4	file-ops: pin the 30-day notice to the Trash scre
 efeb7ab7	docs	2	register: F-053 corrected - there is a user-initiated empty, the automatic expiry is what is missing
 66ba99c9	docs	2	register: F-053 - the trash promises 30 days and this APK never deletes anything
 a77f655d	docs	2	register: the trash's 30-day promise, and the four places the constant lives
+72eb5d21	tests,docs	2	tests: use pathlib in the workflow contract test, the module does not import os
+2598366b	tests,docs	4	ci: say when the crash buffer carries a crash that is not the app's
 88795630	docs	2	register: F-052, the delete-to-trash move located, and the trash is a path mirror
+606debe4	walk,docs	4	walk: freeze Trash's promise from the run that reached it
+7615f0ad	docs	2	problems: P-21 needs a behavioural assertion, because the geometry one would fail on a good build
+3723893f	walk,file-ops,tests,docs	4	ci: the two scroll helpers each get the guard the other proved
+c7629090	walk,docs	2	walk: a direct hit in the bottom strip is not tappable either
+1a9e38a9	tests,pipeline,docs	3	ci: upload the dump and tap log the walk keeps, because nothing was taking them
 e973344f	docs	2	register: F-049's trash locators were filters, not the move
 02d01297	docs	2	docs: the gate that could only ever be green, written up as the example
+3660f559	docs	1	agents: the route-count guard caught the sentence that described the rot
+c22954ab	docs	1	agents: the state line I just wrote was thinking out loud
 06a35f88	docs	2	ci: the census, final for this pass - 34 proved, no row left with no failure test
+85343274	docs	1	review: his four, and the two that main cannot have
+ec663082	tests,docs	3	docs: the programme's route count was one behind the table, and a guard now holds it
 10922cc2	build-gates,tests,docs	5	ci: the platform-surface check can fail now, instead of a grep deciding
+cf495f39	walk,tests,docs	3	walk: a route that is not ok keeps the dump and the coordinates it tapped
 f7a189dd	tests,docs	6	ci: the forced-compress-failure verdict becomes a program, so it can fail in a test
 6d4aeb8d	build-gates,tests,release,docs	3	release: a file that is not an APK is refused with a sentence, not a traceback
 94ca63aa	docs	2	ci: the census row says 32, which is what the table counts
@@ -53,11 +92,34 @@ e2886723	tests,docs	3	ci: check_resource_ids.py gets a failure test at its entry
 897d1beb	docs	3	ci: a census of every gate, and whether anything can make it fail
 9169f320	assembler,build-gates,tests,docs	5	operation service: the dataSync timeout cancels too, through the same path
 2fab10b9	assembler,build-gates,tests,pipeline,docs	7	operation service: cancel the registered operations when the service is torn down
+2da51052	walk,docs	4	walk: Trash has never been tapped, and the logcat says why that matters
+7a305214	file-ops,docs	2	file-ops: the edge-case rows keep a screenshot too
+dbe21643	file-ops,tests,docs	4	file-ops: the empty-name and quoted-name rows were reporting things they had not proved
+0adb85e7	docs	3	problems: the shippable APK is walked, and the verdicts it changes are qualifiers not results
+0dd17385	pipeline,docs	2	ci: install pyyaml, because the workflow contract test imports it
+b4478e2a	file-ops,docs	2	file-ops: the browser check refused a screen it was looking at
+aa443695	pipeline,docs	3	ci: the shippable APK needs the arm64-translation image, because 33/34 refuse it
+eb081c2c	tests,pipeline,docs	3	ci: the shippable script is one line, and the shape is a test now
+37dce2a0	file-ops,tests,docs	4	file-ops: an empty name, a quoted name, and a tap on a file deleted underneath it
+91e249ec	docs	3	problems: the shippable gap takes the next free id, because P-22 and P-23 were taken twice
+5082b18a	pipeline,docs	3	ci: walk the APK a person would install, from a named run, unchanged
+19212a24	docs	3	review: his P-21 fix is kept out for a second mechanism, and P-22 is the bigger find
+33eda7ca	walk,docs	2	walk: the second NATIVE_ONLY read carries its default too
+79e46433	tests,docs	2	tests: import re in the module that now uses it
+94a01499	walk,tests,docs	5	walk: `${NATIVE_ONLY[$route]}` was unbound, so the walk died on its first route
 e86aa925	walk	1	routes: say why settings/general and settings/help are missing, next to them
 472bfbc7	build-gates,tests	5	floor: the caller count becomes a column that something reads back
 b559883e	build-gates,tests,docs	3	floor: a type-resolved caller count, because the name-based one was noise
+f2bc4c22	walk,tests,docs	3	walk: drop the duplicate home/docs/pdf row and make a repeat impossible
+d97a201c	walk,docs	3	walk: freeze the two promises the recording pass wrote down
+4cbe97a8	walk,tests,pipeline,docs	8	walk: the routes that need the native APK are skipped on a stripped build, not blamed on the app
+e5793e29	tests,docs	2	tests: the patch-count guard allows history that names its commit, and the state line stops quoting one
+319a6d1b	tests,docs	2	agents: the spec quoted two counts that had moved, so the counts go and guards take their place
 d4dd02ab	tests,docs	2	walk: the @back arm is shown to fail, without a device
 80bdd35f	walk,docs	4	walk: the back button becomes a step, so the predictive-back path is exercised or ruled out
+59389872	pipeline,docs	4	pipeline: one run at a time, and a read-back after every write
+a79f6228	docs	2	problems: P-21 carries his listener numbers, and this time it really does
+b27321e9	docs	2	review: his four commits narrow P-21 to the listener, and one is a lesson about smali
 ce348c25	build-gates,docs	3	floor: the 32 walked - 31 cannot-tell, 1 unguarded app-code caller
 f21a10f2	build-gates,tests,docs	5	floor: the call-graph tool runs in 4s, and it corrects the ClassValue answer by refusing
 225f5748	tests,docs	3	audit: the scanner's remaining blind spot, measured
@@ -65,12 +127,18 @@ a2436c2b	build-gates,tests,pipeline,docs	6	floor: classify all 43 baseline sites
 5c1be399	docs	2	register: the ClassValue sites are proved guarded, and three cells get their base
 1701ba5f	docs	2	register: the ClassValue sites are a chain, not a proof - not closed
 39e3aca4	docs	2	register: the floor shrink 44 -> 43, the run it owes, and the queue behind it
+c0a49156	walk,tests,docs	6	walk: two viewer screens that had a probe and no route
 d925917c	assembler,docs	4	floor: 44 -> 43, the androidx.test helper's API-34 setter goes
+9355671d	walk,tests,docs	6	walk: a @chain selector, so a screen behind a selection has a route at all
+db2d5d30	tests,docs	3	test: prove the patch set applies to the tree, in the job that was green while it did not
 808030ce	docs	2	register: the last green walk at 33, read from its own report, and the five promises a static audit flags
+db4de166	assembler,docs	2	fix: regenerate the FileListPage patch from the tree, because it never applied
 5637e795	docs	1	agents: the extract window is app code, not a library, and the reason it is not taken is sequencing
 4e361faf	docs	2	register: F-049 fixed in the branch, and the extract window measured
+c0554fcc	docs	1	agents: the bar section names its run, because its figure had stopped being true
 c96d7874	walk,file-ops,tests	4	F-049: the Trash gets a route and a restore row, so a delete has to be reversible
 a410104f	docs	2	register: the operation record, the trash, and the notification - three reads settled
+d3e3d869	assembler,tests,docs	5	fix: attach floating top decoration during initial list setup
 d7fa1b0e	docs	1	agents: this branch's ceilings sentence and the marker, re-applied after the rebase
 b0248c48	file-ops	1	file-ops: the verdict is called with $PY, like every other python call in the script
 fa7d3e3e	docs	2	register: the operation queue, and F-048 - the file-ops verdict that judged nothing

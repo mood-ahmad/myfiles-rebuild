@@ -42,12 +42,26 @@ RULES = (
     ("tests", ("tools/tests/",)),
     ("pipeline", ("tools/pipeline/", ".github/")),
     ("release", ("tools/ci/release-check.sh", "tools/guards/check-release.py")),
-    ("docs", ("docs/", "AGENTS.md", "tools/ci/gate-census.tsv", "proposals/")),
+    ("docs", ("docs/", "AGENTS.md", "PROBLEMS.md", "REVIEW.md", "tools/ci/gate-census.tsv", "proposals/")),
 )
 
 
 def git(*args):
     return subprocess.run(["git"] + list(args), capture_output=True, text=True, check=True).stdout
+
+
+def first_parent_diff(sha):
+    """The files a merge commit brought in, which `git log --name-only` does not print for a merge.
+
+    A merge has no diff of its own until it is compared with a parent, so the log leaves its file list empty and
+    the commit lands on no site - which reads as "nobody can place this commit" about the one commit that is
+    placed by construction. The first parent is the line the merge was made on, so its diff is exactly what came
+    in. Not `--first-parent` on the log: that would also stop the walk at the merge and hide the commits it
+    brought, which are the ones a red run most needs.
+    """
+    got = subprocess.run(["git", "diff", "--name-only", sha + "^1", sha],
+                         capture_output=True, text=True)
+    return [l.strip() for l in got.stdout.splitlines() if l.strip()]
 
 
 def commits(base):
@@ -63,6 +77,9 @@ def commits(base):
             cur["files"].append(line.strip())
     if cur:
         records.append(cur)
+    for c in records:
+        if not c["files"]:
+            c["files"] = first_parent_diff(c["sha"])
     return records
 
 

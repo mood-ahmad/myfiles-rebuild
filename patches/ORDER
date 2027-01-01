@@ -107,3 +107,4 @@ smali_classes3_wj_a_collection_failure.patch
 smali_classes3_ov_y_write_all.patch
 smali_classes3_ov_k_write_all.patch
 smali_classes2_e7_i_log_zip_close.patch
+smali_classes3_ListBehavior_init_list_padding.patch

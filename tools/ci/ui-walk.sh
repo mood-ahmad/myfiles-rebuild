@@ -37,8 +37,8 @@ declare -A SIG
 dump()  {
   local i
   for i in 1 2; do
-    if timeout 12s adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
-      adb pull /sdcard/ui.xml "$OUT/ui.xml" </dev/null >/dev/null 2>&1
+    if timeout 12s adb shell uiautomator dump /data/local/tmp/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
+      adb pull /data/local/tmp/ui.xml "$OUT/ui.xml" </dev/null >/dev/null 2>&1
       [ -s "$OUT/ui.xml" ] && return 0
     fi
     sleep 1
@@ -82,11 +82,31 @@ ensure_app() {
 }
 sig()   { $PY tools/ci/uiauto.py sig "$OUT/ui.xml" 2>/dev/null; }
 tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
+# A long press is what the app calls a selection: the same coordinates held for 800ms, the duration
+# file-ops.sh proved on the same list. Chain steps use it to select a row before opening its menu.
+long_press() { adb shell input swipe "$1" "$2" "$1" "$2" 800 </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
 alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]; }
 launch(){ adb shell am start -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1; sleep 3; ensure_app; }
 
-record() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/report.txt"; }
+record() {
+  printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/report.txt"
+  # Keep the screen a route could not prove. Without it a wrong screen is a sentence about a screen nobody can
+  # look at: `home/trash` tapped something and the app opened its search field, and the artifact held no dump to
+  # say which node had been tapped or where it sat. `ok` and `skipped` rows stay out of it, so the artifact
+  # keeps its size.
+  case "$2" in
+    ok|skipped) ;;
+    *)
+      if [ -f "$OUT/ui.xml" ]; then
+        cp "$OUT/ui.xml" "$OUT/ui-$(printf '%s' "$1" | tr '/' '_').xml" 2>/dev/null
+      fi
+      if [ -f "$OUT/.pretap.xml" ]; then
+        cp "$OUT/.pretap.xml" "$OUT/ui-$(printf '%s' "$1" | tr '/' '_')-before.xml" 2>/dev/null
+      fi
+      ;;
+  esac
+}
 
 shot() {  # shot <route>
   adb exec-out screencap -p </dev/null > "$OUT/shots/${1//\//_}.png" 2>/dev/null
@@ -164,12 +184,34 @@ find_scrolled() {
   # in a subshell never comes back, which is why the first version reported "0 swipe(s)" after swiping.
   printf '0' > "$OUT/.scrolled"
   coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
-  [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+  if [ -n "$coords" ]; then
+    # A direct hit can still sit in the bottom strip. The home screen's Trash tile does: its centre is at
+    # y=601 on a 320x640 screen, under the search bar, so tapping it opened Search (run 53119205905, tap log
+    # `tapped Trash at 93 601`). Scroll once and re-find. If the node is still in the strip afterwards it is
+    # genuinely bottom-anchored - the search bar itself is - and its coordinates are the right ones.
+    if tap_below_fold "$coords"; then
+      printf '%s\n' "$coords"; return 0
+    fi
+    swipe_up
+    dump || return 1
+    SCROLLED=1
+    printf '1' > "$OUT/.scrolled"
+    coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
+    [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+  fi
   for i in $(seq 1 "$SCROLLS"); do
+    local_before=$(sig)
     swipe_up
     dump || return 1
     SCROLLED=$i
     printf '%s' "$i" > "$OUT/.scrolled"
+    # A swipe that does not move the screen proves nothing about what is below it. file-ops.sh has refused to
+    # call a row missing on a screen that never moved since run 52951587217; the walk had the same hole and
+    # answered `missing` from a list it had not actually scrolled.
+    if [ "$(sig)" = "$local_before" ]; then
+      printf '1' > "$OUT/.scrollblocked"
+      return 1
+    fi
     coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
     if [ -n "$coords" ]; then
       # A row that is found but sits in the bottom strip is not tappable: its centre is under the
@@ -321,6 +363,18 @@ if ! dump; then
 fi
 SIG[home]=$(sig)
 
+# Routes that need the native APK (see tools/ci/routes.native.tsv). WALK_NATIVE=1 means the APK under test
+# still carries its native libraries; anything else means a stripped fast build, where those routes are
+# recorded `skipped` with their reason rather than run and reported as a crash about the app.
+declare -A NATIVE_ONLY
+NATIVE_ROUTES=${NATIVE_ROUTES:-tools/ci/routes.native.tsv}
+if [ -f "$NATIVE_ROUTES" ]; then
+  while IFS=$'\t' read -r nr nwhy <&4; do
+    case "$nr" in ''|'#'*) continue;; esac
+    NATIVE_ONLY[${nr%%$'\r'}]=${nwhy%%$'\r'}
+  done 4< "$NATIVE_ROUTES"
+fi
+
 declare -A PARENT SELECTOR EXPECT
 while IFS=$'\t' read -r r p sel exp <&3; do
   case "$r" in ''|'#'*) continue;; esac
@@ -333,6 +387,13 @@ done 3< "$ROUTES"
 while IFS=$'\t' read -r route parent selector expect <&3; do
   case "$route" in ''|'#'*) continue;; esac
   parent=${parent%%$'\r'}; selector=${selector%%$'\r'}; expect=${expect%%$'\r'}
+
+  if [ "${WALK_NATIVE:-1}" != "1" ] && [ -n "${NATIVE_ONLY[$route]:-}" ]; then
+    # Not run, and not called a defect: the APK under test has no native libraries to run this screen.
+    # The reason travels with the row so the report says why rather than leaving a gap.
+    record "$route" "skipped" "-" "needs the native APK: ${NATIVE_ONLY[$route]:-}"
+    continue
+  fi
 
   if [ "$parent" != "-" ]; then
     if ! restore "$parent"; then
@@ -456,6 +517,94 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
 
   dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice"; continue; }
   local_before=$(sig)
+
+  # @chain:<step>|<step>|... : several taps, because a route's parent is where a person starts, not
+  # where they stop. A screen behind a selection ("select the file, More, Details") was unreachable in
+  # this grammar, which is why Details and Preview compressed had no route at all. Each step is a text
+  # to tap, or @long:<text> to hold, which is how the app enters selection mode. A step that cannot be
+  # found stops the route at that step and names it, so the report says which tap failed rather than
+  # calling the whole screen missing.
+  if [ "${selector#@chain:}" != "$selector" ]; then
+    chain=${selector#@chain:}
+    steps=()
+    IFS='|' read -r -a steps <<< "$chain"
+    stepno=0
+    for step in "${steps[@]}"; do
+      stepno=$((stepno + 1))
+      hold=0
+      case "$step" in
+        @long:*) hold=1; step=${step#@long:} ;;
+      esac
+      dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice before chain step $stepno"; break; }
+      local_before=$(sig)
+      coords=$(find_scrolled "$step")
+      if [ -z "$coords" ]; then
+        shot "$route"
+        if [ -z "$(expect_of "$route")" ]; then
+          # The recording pass: nothing was promised, so a step that is not there is evidence to freeze
+          # the promise from, not a defect claim. Once the route asserts a text, the same missing step is
+          # `missing` and the run is red.
+          record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+            "chain step $stepno: no node matching '$step' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up; screen: $(texts)"
+        else
+          record "$route" "missing" "-" \
+            "chain step $stepno: no node matching '$step' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up"
+        fi
+        break
+      fi
+      if [ "$hold" = 1 ]; then
+        # shellcheck disable=SC2086
+        long_press $coords
+      else
+        # shellcheck disable=SC2086
+        tap $coords
+      fi
+      if ! wait_for_change "$local_before" && [ "$hold" = 0 ]; then
+        # One retry, as for a single tap: the first tap can land while the screen is still settling.
+        # shellcheck disable=SC2086
+        tap $coords
+      fi
+      if ! wait_for_change "$local_before"; then
+        shot "$route"
+        if [ -z "$(expect_of "$route")" ]; then
+          record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+            "chain step $stepno: the screen did not change within $((BOUND / 2))s after tapping '$step'; screen: $(texts)"
+        else
+          record "$route" "slow" "$(is_blank && echo blank || echo content)" \
+            "chain step $stepno: no change within $((BOUND / 2))s after tapping '$step': $(texts)"
+        fi
+        break
+      fi
+      if ! alive; then
+        shot "$route"
+        crash_block
+        record "$route" "crash" "-" "process gone after chain step $stepno ('$step')"
+        launch
+        dump
+        SIG[home]=$(sig)
+        break
+      fi
+      if [ "$stepno" = "${#steps[@]}" ]; then
+        dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice after the last chain tap"; break; }
+        SIG[$route]=$(sig)
+        shot "$route"
+        if [ -z "$(expect_of "$route")" ]; then
+          # The recording pass: the chain reached somewhere, and what is there is written down so the
+          # promise can be frozen from evidence. Not an `ok`, for the same reason as a single tap.
+          record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+            "no expect text: the chain '$chain' reached this screen and nothing on it was asserted: $(texts)"
+        elif ! judge_expect "$route"; then
+          record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+            "expected '$(expect_of "$route")' after the chain '$chain'; screen: $(texts)"
+        else
+          record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
+        fi
+        break
+      fi
+    done
+    continue
+  fi
+
   if [ "$selector" = "@first" ]; then
     # What the rule picked, and the screen it picked it on, both on the record. A route whose tap
     # leaves the list and a route whose tap lands on the right row look identical in the report
@@ -492,10 +641,21 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
       record "$route" "empty" "$(is_blank && echo blank || echo content)" "no list row to open: $(texts)"
       continue
     fi
-    record "$route" "missing" "-" "no node matching '$selector' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up"
+    if [ -f "$OUT/.scrollblocked" ]; then
+      record "$route" "missing" "-" "no node matching '$selector', and the list stopped moving after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) - it is not there, and nothing below was reachable either"
+      rm -f "$OUT/.scrollblocked"
+    else
+      record "$route" "missing" "-" "no node matching '$selector' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up"
+    fi
     continue
   fi
 
+  printf 'tapped %s at %s; screen before: %s\n' "$selector" "$coords" "$(texts)" \
+    > "$OUT/tap-$(printf '%s' "$route" | tr '/' '_').txt"
+  # The dump the tap was computed from. The dump taken afterwards is the screen the route landed on, which is
+  # a different question: `home/trash`'s kept dump was the search screen, so it could not say which node
+  # carried "Trash" or where it sat.
+  cp "$OUT/ui.xml" "$OUT/.pretap.xml" 2>/dev/null || true
   # shellcheck disable=SC2086
   tap $coords
   if ! wait_for_change "$local_before"; then

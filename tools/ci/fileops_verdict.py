@@ -26,11 +26,16 @@ SKIPPED = "skipped"
 # `refused` is an answer, not a failure: op_create_named records it when the filesystem will not take a
 # name a person could type (a 120-character name), and the row then says so instead of the app dying.
 REFUSED = "refused"
-ALLOWED = (WORKED, SKIPPED, REFUSED)
+# `cannot-type` is the harness's failure, not the app's: the field would not take the text, so the
+# operation never ran. `handled` is a pass with a different shape: the file was removed from under an open
+# row and the app stayed up. Both arrived with main's file-operations harness; a status this program does
+# not know is a failure, deliberately, so a new one cannot pass unread.
+CANNOT_TYPE = "cannot-type"
+HANDLED = "handled"
+ALLOWED = (WORKED, SKIPPED, REFUSED, CANNOT_TYPE, HANDLED)
 
 WORKED_LINE = "every file operation worked, checked on the device"
-SKIPPED_LINE = ("all runnable file operations worked; native-only operations were skipped when the matching "
-                "ABI library was absent")
+SKIPPED_NOTE = ("native-only operations were skipped where the matching ABI library was absent")
 
 
 def rows(path):
@@ -72,9 +77,20 @@ def main(argv):
     counts = {}
     for _, status, _ in recorded:
         counts[status] = counts.get(status, 0) + 1
-    print("worked %d, skipped %d, refused %d"
-          % (counts.get(WORKED, 0), counts.get(SKIPPED, 0), counts.get(REFUSED, 0)))
-    print(SKIPPED_LINE if counts.get(SKIPPED) else WORKED_LINE)
+    print("worked %d, skipped %d, refused %d, cannot-type %d, handled %d"
+          % (counts.get(WORKED, 0), counts.get(SKIPPED, 0), counts.get(REFUSED, 0),
+             counts.get(CANNOT_TYPE, 0), counts.get(HANDLED, 0)))
+    # The summary names every row that never ran, and why: "every file operation worked" covering a row that
+    # was skipped, or one the harness could not type, is the sentence this program exists to refuse. `refused`
+    # and `handled` are not in this list - both are the app answering, which is the operation working.
+    notrun = [(r, s) for r, s, _ in recorded if s in (SKIPPED, CANNOT_TYPE)]
+    if notrun:
+        print("all runnable file operations worked; not run or not typable: %s"
+              % ", ".join("%s (%s)" % (r, s) for r, s in notrun))
+        if counts.get(SKIPPED):
+            print(SKIPPED_NOTE)
+    else:
+        print(WORKED_LINE)
     return 0
 
 

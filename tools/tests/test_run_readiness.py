@@ -62,6 +62,32 @@ class RunReadinessTests(unittest.TestCase):
         self.assertIn("walk", out)
         self.assertIn("file-ops", out)
 
+    def test_a_merge_commit_is_placed_by_what_it_brought_in(self):
+        # `git log --name-only` prints no file list for a merge, so the one commit that is placed by
+        # construction landed on no site and --check refused the branch's own merge.
+        d, base = repo_with("tools/ci/ui-walk.sh")
+        git(d, "checkout", "-q", "-b", "side", base)
+        os.makedirs(os.path.join(d, "patches"), exist_ok=True)
+        open(os.path.join(d, "patches", "side.patch"), "w").write("z")
+        git(d, "add", "-A")
+        git(d, "commit", "-qm", "side change")
+        git(d, "checkout", "-q", "master")
+        git(d, "merge", "-q", "--no-ff", "-m", "the merge", "side")
+        code, out = run(d, base, "--check")
+        self.assertEqual(0, code, out)
+        code, out = run(d, base)
+        self.assertIn("the merge", out)
+        self.assertIn("assembler", out)
+
+    def test_the_two_prose_registers_are_docs(self):
+        # PROBLEMS.md and REVIEW.md are registers, like AGENTS.md: a commit that only corrects one of them
+        # changes nothing a run executes, and it landed on no site until they were named.
+        for path in ("PROBLEMS.md", "REVIEW.md"):
+            d, base = repo_with(path)
+            code, out = run(d, base, "--check")
+            self.assertEqual(0, code, out)
+            self.assertIn("docs", run(d, base)[1])
+
     def test_a_patch_change_is_an_assembler_site(self):
         d, base = repo_with("patches/something.patch")
         code, out = run(d, base, "--site", "assembler")
