@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: db2d5d303fd2aa5c18f4dd267eb6ba8568cda4a2 -->
+<!-- state_commit: 9355671d55a51a2a4b7efcfd1c0ed3fd13fd889d -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -89,6 +89,13 @@ route, `home/downloads/details`, is a recording pass: it reports `unverified` an
 down, and the promise is frozen from a run rather than guessed. Tests: every `@chain` route names at least
 two steps, every route has an expected status, and the walk has the branch. Proved by planting a one-step
 chain and by dropping a row from `routes.expected.tsv`; both fail, and both pass restored.
+
+**Two viewer screens had a probe and no route (2027-01-01).** The smoke script has seeded a real PDF
+since the PDF viewer was fixed, and no route ever opened it; `PreviewCompressedActivity` had neither a
+probe nor a route. `home/docs/pdf` opens the seeded PDF and `home/downloads/zip` opens a real deflated zip
+(built with `zipfile`, not a text file renamed), so the compressed preview reads a central directory. Both
+are recording passes until a run says what those screens carry. A test holds the probe to the device: it
+fails when the zip is built and never pushed, which is what the first version of it did not catch.
 
 ## Where the work stands (2027-01-01)
 

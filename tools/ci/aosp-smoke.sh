@@ -187,6 +187,18 @@ if [ "${WALK:-1}" = "1" ]; then
     -d file:///sdcard/Documents/walk-probe.pdf </dev/null >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
     -d file:///sdcard/Pictures/walk-probe.png </dev/null >/dev/null 2>&1
+
+  # A compressed file, so PreviewCompressedActivity has something to preview. It is a real deflated
+  # zip made here, not a text file renamed .zip: the app reads the central directory before it shows
+  # anything, and a stub would prove only that the tap happened.
+  python3 - <<'ZIP'
+import zipfile
+with zipfile.ZipFile("/tmp/walk-probe.zip", "w", zipfile.ZIP_DEFLATED) as z:
+    z.writestr("walk-probe.txt", "walk probe\n")
+ZIP
+  adb push /tmp/walk-probe.zip /sdcard/Download/walk-probe.zip </dev/null >/dev/null 2>&1
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
+    -d file:///sdcard/Download/walk-probe.zip </dev/null >/dev/null 2>&1
   PKG="$PKG" ACT="$ACT" bash tools/ci/ui-walk.sh
   WALK_STATUS=$?
   echo "walk exit: $WALK_STATUS"

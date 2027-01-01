@@ -78,6 +78,22 @@ class WalkRouteTests(unittest.TestCase):
                       "the walk has no branch that runs a @chain selector")
         self.assertIn("@long:*", walk, "the walk has no step that holds a row instead of tapping it")
 
+    def test_compressed_probe_is_seeded_before_the_walk(self):
+        # PreviewCompressedActivity reads a zip's central directory before it shows anything, so the
+        # probe has to be a real zip and has to exist before the walk starts, or the route reports a
+        # missing row and reads like a defect in the app.
+        with open(SMOKE, encoding="utf-8") as fh:
+            smoke = fh.read()
+        walk = smoke.find("bash tools/ci/ui-walk.sh")
+        build = smoke.find("/tmp/walk-probe.zip")
+        push = smoke.find("adb push /tmp/walk-probe.zip /sdcard/Download/walk-probe.zip")
+        self.assertGreaterEqual(build, 0, "the compressed probe is never built")
+        self.assertGreaterEqual(push, 0, "the compressed probe is built and never pushed to the device")
+        self.assertIn("zipfile.ZipFile", smoke, "the compressed probe must be a real zip, not a renamed file")
+        self.assertLess(push, walk, "the compressed probe is pushed after the walk has already started")
+        self.assertIn("adb shell rm -f /sdcard/Download/walk-probe.*", smoke,
+                      "stale probes are not cleared, so the zip route can open an older file")
+
     def test_download_probe_cleans_stale_files_before_seeding_the_first_row(self):
         with open(SMOKE, encoding="utf-8") as fh:
             smoke = fh.read()

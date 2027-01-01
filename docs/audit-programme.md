@@ -20,12 +20,14 @@ parent list also carries. All three happened on 2026-12-31: `home/images/first` 
 Images list itself carries.
 
 **Coverage, measured 2027-01-01.** `tree/AndroidManifest.xml` declares **32** activities under
-`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **22** routes. A route exists for a screen one tap
+`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **24** routes. A route exists for a screen one tap
 reaches from its parent, and the grammar now also has a `@chain:` selector that taps several texts in order
 (one step may be `@long:`, a held row, which is how the app enters selection mode), so a screen behind a
 selection can be written down. `home/downloads/details` uses it - hold `walk-probe.txt`, tap `More options`,
-tap `Details` - and is a recording pass until a run shows what that screen carries. The screens with no
-route at all are:
+tap `Details`. The two viewer routes that were also missing need no chain, only a file to open, and both
+probes now exist: `home/docs/pdf` opens the seeded PDF, `home/downloads/zip` opens a real deflated zip so
+`PreviewCompressedActivity` has a central directory to read. All three are recording passes until a run
+shows what those screens carry. The screens with no route at all are:
 `ui.DetailsActivity`, `ui.PreviewCompressedActivity`, `ui.labs.LabsActivity`, `ui.settings.OpenSourceActivity`,
 `ui.settings.SearchSettingsActivity`, `ui.settings.AllowMobileDataActivity`, `ui.settings.EditHomeActivity`,
 `ui.settings.LargeFileSizeActivity`, `ui.settings.PermissionNoticeActivity`, `ui.NetworkStorageManageActivity`,
