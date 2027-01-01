@@ -1,0 +1,14 @@
+diff --git a/smali_classes3/ak/j.smali b/smali_classes3/ak/j.smali
+--- a/smali_classes3/ak/j.smali
++++ b/smali_classes3/ak/j.smali
+@@ -3555,6 +3555,10 @@
+     :catch_1
+     move v13, v6
+ 
++    if-eqz v12, :cond_dma_done
++    invoke-interface {v12}, Landroid/database/Cursor;->close()V
++    :cond_dma_done
++
+     goto :goto_3
+ 
+     :cond_7

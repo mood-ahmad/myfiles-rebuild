@@ -310,6 +310,10 @@ CASES = [
     # The helper-owned class, which the dataflow had no word for until the 13-row reading: the callee
     # owns the handle, so this method must not close it. Without this row the rule would be untested.
     ('smali_classes2/k6/g.smali', 263, 'v1', 'db', 'helper-owned'),
+    # F-084. The cursor is closed at :3549 on the normal path and abandoned when the iteration throws
+    # into catch_1. cursor_close_ak_j_dma_iteration.patch closes it there behind a null test; remove
+    # that patch and this row reads unclosed, which is what makes it a guard rather than a record.
+    ('smali_classes3/ak/j.smali', 3524, 'v12', 'cursor', 'closed'),
 ]
 
 if __name__ == '__main__':
