@@ -20,6 +20,13 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertIn('am start -W -n "$ACT"', smoke)
         self.assertIn('mCurrentFocus.*$PKG', smoke)
 
+    def test_problem_ledger_keeps_the_full_audit_history(self):
+        ledger = (ROOT / "PROBLEMS.md").read_text()
+        self.assertTrue(ledger.startswith("# Problems\\n"))
+        for row in ("| P-01 |", "| P-19 |", "| P-20 |", "| P-21 |", "| P-22 |", "| P-23 |"):
+            self.assertIn(row, ledger)
+        self.assertGreaterEqual(sum(line.startswith("| P-") for line in ledger.splitlines()), 24)
+
     def test_dispatch_matrix_escapes_json_braces_for_format(self):
         workflow = (ROOT / ".github" / "workflows" / "aosp-smoke.yml").read_text()
         self.assertIn('fromJSON(format(\'[{{"api_level":"{0}"', workflow)
