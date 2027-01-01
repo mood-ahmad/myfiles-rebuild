@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 606debe46e2dbb62e38505721100327d6ea0e0f1 -->
+<!-- state_commit: 2598366b868d195fa11054846354666bfc49802c -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -253,6 +253,10 @@ its api33 crash buffer still carries `FATAL EXCEPTION: UiAutomation` / `Bad file
 is the harness's accessibility thread, it appears in no other file, and nothing in the run's output mentioned
 it. `dump_crash` now prints a line when a buffer carries a crash that is not this app's: it costs nothing when
 it is noise and it is the first sign of the failure mode where every later dump becomes `dump-failed`.
+
+**The new test used a module the file does not import (2027-01-01).** `2598366b`'s test called `os.path.join`
+in a module that imports only `pathlib`, and the suite caught it before the push landed anywhere but main -
+which is one commit too late, again. It uses the pathlib form the file already uses.
 
 ## Where the work stands (2027-01-01)
 

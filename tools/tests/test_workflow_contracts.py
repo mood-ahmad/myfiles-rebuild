@@ -39,8 +39,7 @@ class WorkflowContractTests(unittest.TestCase):
         # The crash buffer holds crashes that never reach logcat - the harness's own UiAutomation thread is the
         # one that dies this way - and run 53124492716 (api33) had one with every route green and nothing in
         # the output saying so. A crash in the buffer that is not the app's gets a line.
-        with open(os.path.join(ROOT, "tools", "ci", "aosp-smoke.sh"), encoding="utf-8") as fh:
-            smoke = fh.read()
+        smoke = (ROOT / "tools" / "ci" / "aosp-smoke.sh").read_text()
         self.assertIn("the crash buffer carries a crash that is not this app's", smoke)
 
     def test_the_artifact_carries_the_evidence_the_walk_keeps(self):
