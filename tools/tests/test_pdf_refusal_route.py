@@ -76,8 +76,11 @@ class PdfRefusalRouteTests(unittest.TestCase):
         self.assertIn("if-nez v0, :cond_have_toolbar", patch)
         refusal = patch.split(":cond_fb", 1)[1] if ":cond_fb" in patch else ""
         self.assertIn("const/4 v0, 0x0", refusal, "the refusal path must return null, not a bare Toolbar")
-        # And the toolbar the refusal view draws is still built into the layout, so the screen has one.
-        self.assertIn("fallbackToolbar:Landroidx/appcompat/widget/Toolbar;", patch)
+        # And the refusal view carries no Toolbar at all: a bare `new Toolbar(context)` has none of the
+        # internal arrays the AppCompat theme initialises, so it died in onMeasure (run 53178584403). The
+        # screen is the sentence in a FrameLayout.
+        self.assertNotIn("fallbackToolbar", patch)
+        self.assertIn("Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V", patch)
 
 
 if __name__ == "__main__":
