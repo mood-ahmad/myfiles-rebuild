@@ -4,7 +4,7 @@ The live hunt list. One line per known problem: where it sits, what it affects, 
 Statuses: **open**, **cause found**, **fixed and proven**, **cannot reproduce**. A fix moves to "fixed and
 proven" only with the run ids that prove it; anything unproven says so.
 
-Last updated: 2027-01-01, after `e64b38a3`; native PDF verification and the stale-download fixture are tracked separately.
+Last updated: 2027-01-01, after `0fcc8d25`; native PDF verification and the stale-download fixture are tracked separately.
 
 | # | Where it sits | What it affects | Status |
 |---|---|---|---|

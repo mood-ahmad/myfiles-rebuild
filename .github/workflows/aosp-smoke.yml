@@ -1,10 +1,8 @@
 name: aosp-smoke
 
-# The judge for the port: a plain AOSP image, not a Samsung one and not a Google APIs image that
-# carries Samsung anything. It builds the APK from this tree, installs it, launches MainActivity and
-# keeps the logcat, install log and a screenshot. The app declares minSdk 33, so the install succeeds
-# on any API 33+ image and what the job reports from there is the port's own state: run 52888895484
-# installed and launched, then died in MyFilesApplication.onCreate on a missing Knox class.
+# API 33/34 Java-layer judges use plain AOSP. The API-35 native-library judge uses Google APIs only
+# for the reported ARM ABI translation path; it is not a Samsung image. Each judge builds or downloads
+# this tree's APK, installs it, launches MainActivity and keeps logs, reports and screenshots.
 # Push runs include fast Java-layer judges (x86_64, API 33/34) and a native-library judge on an
 # x86_64 API-35 Google APIs image. API 35 has a reported ARM ABI translation path for ARM-only APKs;
 # the CI run must prove that the native PDF/S Pen path actually installs and runs.
@@ -12,7 +10,7 @@ name: aosp-smoke
 run-name: >-
   aosp-smoke ${{ github.event_name == 'push' && 'x86_64-fast+arm64-translation' || inputs.arch || 'x86_64' }}
   api${{ github.event_name == 'push' && '33+34' || inputs.api_level || '34' }}
-  ${{ github.event_name == 'push' && 'fast+native' || (inputs.strip_native == 'false' && 'real (native libs present)' || 'fast (java layer only)') }}
+  ${{ github.event_name == 'push' && 'fast+arm-translation' || (inputs.strip_native == 'false' && 'real (native libs present)' || 'fast (java layer only)') }}
   ${{ inputs.resource_rebuild == '1' && 'resource-rebuild' || '' }}
 
 on:
@@ -228,16 +226,6 @@ jobs:
             | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-
-      - name: Inspect native ARM64 virtualization
-        if: env.APK != '' && matrix.native_arm64 == 'true'
-        run: |
-          uname -m
-          if [ -c /dev/kvm ]; then
-            ls -l /dev/kvm
-          else
-            echo "::warning::/dev/kvm is not exposed; the emulator will attempt its default ARM64 acceleration path"
-          fi
 
       - name: Boot AOSP and install
         if: env.APK != ''
