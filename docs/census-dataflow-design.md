@@ -170,3 +170,15 @@ The remaining 45 are listed in `docs/census-dataflow-delta.md` with the instruct
 largest single shape is a `return` reached with the handle still live - 14 of them in the SCS analyzer
 family - and the question for each is whether that return is reachable with the handle open on some path,
 which is answered by naming the path or leaving the row open.
+
+## Fourth pass: the SCS analyzer family, and an edge that does not exist
+
+15 of the remaining rows were one shape: an `ExecutorService` opened, a task submitted, a result awaited,
+and `shutdownNow` called at `:goto_1` before the method's single `return`. Every one read as leaked, and the
+cause was one invented edge - an unconditional `goto` was given both its target and its fall-through as
+successors, so `goto :goto_1` appeared to fall into the block on the next line and run on to the `return`.
+No execution takes that path. With the edge removed all 15 read `closed`, which is what the census says.
+
+That is the third model bug found by classifying rather than by another prototype, and the rule that keeps
+it honest is the same each time: the five-row harness must stay 5/5 across the change. A change that
+silences rows by loosening the model would move one of the five; this one did not.
