@@ -71,10 +71,13 @@ the level where the guarded API is absent (33 for API-34 calls), which is what t
 does, and the ledger names it.
 
 **Resolution of the startup leads (2027-01-01; run 53051303169 API 33).**
-- `DomainType 103` is `BaiduHomeItem` (`Lok/a`). `HomePage` registers key `0x67` only when
-  `Ls9/a;->i:Z` is true, and `BaiduHomeItem.n()` checks that same flag plus optional-feature conditions.
-  The missing map entry is therefore an optional integration not registered in this environment; the
-  controller returns no item and the Home page continues. No core route failure or crash was observed.
+- `DomainType 103` is `BaiduHomeItem` (`Lok/a`), and it is **intentionally not present on the port**.
+  `HomePage` registers key `0x67` only when `Ls9/a;->i:Z` is true, and `BaiduHomeItem.n()` checks that same
+  flag plus optional-feature conditions. The port keeps that gate exactly as Samsung shipped it and registers
+  no card for the key, so the type resolves to no item, the controller returns nothing, and the Home page
+  continues. This is a deliberate exclusion rather than a missing entry: the card is a Samsung partner
+  integration that needs Samsung's partner services, which the AOSP port does not carry. No core route failure
+  or crash was observed. Reopen it only if a user-visible home item is expected on a Samsung build.
 - The empty `StoragePathUtils` path is the normal initial-launch path: `LaunchPages.getStartPath`
   logs the empty default, then `LaunchPages.setPageInfo` classifies it as `HOME` with domain type
   `-1`. That is the home sentinel, not a broken file path.
