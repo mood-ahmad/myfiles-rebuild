@@ -8,6 +8,7 @@ prints the ids the real manifest references, so the passing case is the real ref
 drops exactly one id, which is what a missing resource looks like to this gate. If the extraction of references
 from the binary manifest ever breaks, test_the_real_manifest_references_71_resources goes red first.
 """
+import importlib.util
 import os
 import subprocess
 import sys
@@ -24,7 +25,18 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "guards"))
 
 
 def refs():
-    import check_manifest_refs as gate
+    """The guard's own functions, loaded from its file rather than by module name.
+
+    `import check_manifest_refs` was ambiguous: tools/check_manifest_refs.py is a shim that runpy's the real
+    guard with run_name="__main__", so importing the shim parses *the test runner's* argv and exits 2. Which
+    one an import finds depends on the order other test modules left sys.path in - this module passed alone
+    and errored under `unittest discover`, where a module that had inserted tools/ at the front ran first.
+    Loading the guard by path with a private name cannot see the shim at all, and cannot run main().
+    """
+    path = os.path.join(ROOT, "tools", "guards", "check_manifest_refs.py")
+    spec = importlib.util.spec_from_file_location("_manifest_refs_guard", path)
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
     return gate.manifest_refs(gate.verify_manifest.read_manifest(APK))
 
 

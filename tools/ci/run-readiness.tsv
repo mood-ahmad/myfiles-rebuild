@@ -1,5 +1,6 @@
 commit	site(s)	files	subject
-bcb910d9	tests	1	tests: the F-045 guard finds its hunk by content, not by a comment that moved
+233a2c76	tests	1	tests: the manifest-refs guard is loaded by path, so the suite no longer depends on import order
+d77e7720	tests	2	tests: the F-045 guard finds its hunk by content, not by a comment that moved
 8b553ba5	assembler,build-gates,tests,pipeline,docs	9	fix: the log zip closes its descriptor on both paths, and the handover a fresh agent starts from
 5bfe30c1	docs	4	census: correct F-065 - three of the five ranked leaks are closed by Kotlin's use {}
 1787ecb7	docs	4	census: resources opened and never closed - 381 opens, the trash path's cursors among them
