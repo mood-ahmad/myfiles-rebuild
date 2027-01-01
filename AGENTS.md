@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: db1f9346b99122ebb49b1875ef604e1b4d7f6aa2 -->
+<!-- state_commit: 473231869b9cfdd23cbc537d5deec8878b6ae47d -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -66,21 +66,19 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 
 ## Where the work stands (2027-01-01)
 
-**Current compatibility verification (2027-01-01).** The Python regression suite passes 65 tests at
-`b1ab76c1` (run `53079986621`). The API-33 and API-34 fast AOSP smoke jobs at that commit built and
-signed both APKs, then refused before emulator boot because `AGENTS.md` was three commits behind
-(run `53079986640`, jobs `164367185364` and `164367185688`). This commit refreshes the state marker
-and wires a fast preflight ahead of the expensive build. Device/runtime verification remains pending
-until a fresh API-33/API-34 run reaches and passes the emulator walk.
+**The newcomer's first command told the truth about two things it could not check (2027-01-01).**
+`tools/verify.sh` on a clean decode reported `class refs FAILED` and `agents STALE`, and neither was a
+defect: the first has no baseline until a build writes one, so it cannot separate R8's five removals from a
+patch's own reference, and the second needs git history. Both say SKIPPED with the reason now, and both
+still fail when the input is there and the tree is wrong - proved by deleting `SettingHome.smali` against a
+recorded baseline (`class refs FAILED`) and by running inside a one-commit repository (`agents STALE`).
 
-**The fast preflight now executes the guards it advertises (2027-01-01).** The previous `--guards` loop
-only checked whether two files existed and then ran a class-reference scan against the unpatched base
-tree. It now applies the ordered patches in a temporary copy, runs the same API-34 compatibility patch
-as the build, compares class references against the pre-patch baseline, and runs the source-only vendor,
-Java-21, ClassValue and update-asset gates. When `API_XML` is available it also runs the API-floor,
-guard-polarity and ownership checks. The AOSP workflow runs this preflight before building; resource-id
-checks remain an artifact gate because they require the built APK and `aapt2`.
-
+**Current compatibility verification (2027-01-01).** The full Python regression suite passes 65 tests on
+`77d1c72a` (run `53078308333`). API-33 and API-34 APKs at `259dbe84` both completed assembly
+and signing with the pinned certificate, but neither reached emulator boot: both stopped at the
+`AGENTS.md freshness` gate because this marker was three commits behind (run `53078238294`, jobs
+`164361564748` and `164361565072`). This commit updates the state marker. Rerun both API levels before
+claiming device/runtime verification.
 
 
 **The loudness check refused a correct tree, and the fault was its own (2027-01-01).** The API-35
@@ -161,7 +159,7 @@ for a base that is not in the tree. Both were true when written and neither was 
 
 **`port/aosp` merged into `main` (5767c486).** The owner had been committing to `port/aosp` himself, 73 commits of Java-21/API-34 compat, Knox and UserId guard repairs, the app icon, an app-side update check and a tools split into identity/guards/pipeline with a shim at every old path. Six files conflicted; every one kept both sides: the branch keeps the pipeline structure and its newer gates (ownership-split API floor, SequencedCollection, ClassValue probe), `main` keeps the guard-polarity check and the unknown-class baseline, both now called from `tools/pipeline/build.sh` step 9b. `tools/check_api_level.py` stays the importable full version because `tools/check_guards.py` imports it; the branch copy under `tools/guards/` is the pre-baseline scanner that `check_api_ownership.py` loads by path.
 
-**Offline verifier coverage corrected:** `tools/verify.sh` now enforces the API-floor baseline and guard-polarity check when `API_XML` is supplied, and the resource-id, manifest-reference and content-authority checks when a built APK and its authority map are supplied. Missing optional inputs are reported as SKIPPED; this script does not replace the full signed-artifact checks in `build.sh`.
+**Offline verifier coverage corrected:** `tools/verify.sh` now enforces the API-floor baseline and guard-polarity check when `API_XML` is supplied, and the resource-id, manifest-reference and content-authority checks when a built APK and its authority map are supplied. Missing optional inputs are reported as SKIPPED; this script does not replace the full signed-artifact checks in `build.sh`. Two of those SKIPPED cases were failures before 2027-01-01 and both were wrong: the class-reference gate refused every tree when no build had written `build/known-missing.txt` (it cannot tell the five classes R8 removed from the shipped APK from a patch's own), and the AGENTS.md marker check reported STALE in a tree copied without its history, which no file can answer.
 
 **Guard checker scope corrected:** `tools/check_guards.py` now scopes SDK reads and branch labels to the method containing the call, normalizes reversed comparison operands, and reports equality comparisons as UNKNOWN instead of treating them as valid lower-bound guards. Regression coverage lives in `tools/tests/test_check_guards.py` and runs with `python3 -m unittest discover -s tools/tests -p 'test_*.py'`; a push/PR workflow now runs that suite automatically.
 
@@ -836,7 +834,6 @@ at a time.
 ### First ten minutes, from a fresh clone (no SDK, no keystore)
 
     git clone https://github.com/mood-ahmad/myfiles-rebuild && cd myfiles-rebuild
-    tools/pipeline/preflight.sh --guards                         # freshness, patches and source-only guards
     tools/check-env.sh                                            # names what is missing, exits 1
     python3 tools/check_vendor_classes.py --tree tree --top 20    # Samsung-class counter, works on tree/
     python3 tools/check_agents.py --repo .                        # this file's marker

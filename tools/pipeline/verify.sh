@@ -42,10 +42,17 @@ echo
 BASELINE=$ROOT/build/known-missing.txt
 if [ -f "$BASELINE" ]; then
   out=$("$PYTHON" "$ROOT/tools/check_class_refs.py" --tree "$TREE" --baseline "$BASELINE" 2>&1)
+  if [ $? -eq 0 ]; then say "class refs" "OK"; else say "class refs" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 else
+  # Without a build's baseline this gate cannot tell the five classes R8 removed from the shipped APK
+  # from one a patch introduced, so it refuses every tree - including a clean one. That is not a failure
+  # of the tree, and reporting it as one sends a newcomer looking for a defect that is not there. It is
+  # SKIPPED with the reason, the same as the other gates whose input is absent, and a build writes the
+  # baseline that makes it run.
   out=$("$PYTHON" "$ROOT/tools/check_class_refs.py" --tree "$TREE" 2>&1)
+  say "class refs" "SKIPPED (no $BASELINE: run a build, which records it, or pass a tree a build has seen)"
+  printf '%s\n' "$out" | sed -n '1,3p'
 fi
-if [ $? -eq 0 ]; then say "class refs" "OK"; else say "class refs" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
 # 2. Instructions that resolve a Samsung class AOSP never has, held to the ratchets.
 out=$("$PYTHON" "$ROOT/tools/check_vendor_classes.py" --tree "$TREE" --max "$VENDOR_MAX" \
@@ -58,7 +65,15 @@ fi
 
 # 3. AGENTS.md has to describe this tree, not a past one.
 out=$("$PYTHON" "$ROOT/tools/check_agents.py" --repo "$ROOT" 2>&1)
-if [ $? -eq 0 ]; then say "agents" "OK"; else say "agents" "STALE"; printf '%s\n' "$out"; fail=1; fi
+if [ $? -eq 0 ]; then
+  say "agents" "OK"
+elif ! git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
+  # A tree copied without its history cannot answer this, and saying STALE would be a claim about a file
+  # nothing checked. The build, which always runs in a clone, is where this gate has force.
+  say "agents" "SKIPPED (not a git repository, so the marker cannot be checked; the build runs this in a clone)"
+else
+  say "agents" "STALE"; printf '%s\n' "$out"; fail=1
+fi
 
 # 3a. The three tree-only gates build.sh runs and this script did not. A verify that runs fewer guards
 #     than the build is worse than no verify: it is trusted, and it passes what CI will fail. Each is
