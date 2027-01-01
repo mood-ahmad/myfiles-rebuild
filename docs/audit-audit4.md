@@ -969,6 +969,31 @@ one of them is inside a library that is re-patched on upgrade" - is wrong on the
 it records ("deliberately not taken") rests on that mechanism. The register keeps the measurement; the
 sentence in AGENTS.md is his to change, and it was reported to main with the two file:line anchors.
 
+### What the last green walk at 33 actually says, and one promise that is not in our APK
+
+Read from the ci-reports branch rather than from a summary: run `53092989411` at `17369b9c`, api 33, run
+conclusion success. `report.txt` is 21 rows - 19 `ok`, 2 `missing` (`settings/general`, `settings/help`), no
+`unverified`, no `wrong-screen`, no `crash`. That matches `tools/ci/routes.expected.tsv` line for line, and
+the only difference is `home/trash`, added in this branch and not yet walked, so the next run is the one that
+settles it.
+
+A static audit of the table against the tree - every route's selector and expect text looked up in
+`res/values*/strings.xml` and in every `const-string` in the smali - flags five rows, and four of them are
+false positives worth writing down so nobody "fixes" them:
+
+- `home/downloads/first` names `walk-probe.txt` and `walk probe`: the harness creates both. Not strings in
+  the app, and they must not be.
+- `settings/general` and `settings/help` name `General` and `Help`: they are absent from the build, which is
+  F-046, and the rows are expected `missing` for exactly that reason.
+- `settings/notifications` promises "All My Files notifications", which appears nowhere in the APK, the
+  patches or the docs except that one line in `routes.tsv`. It is real: the row opens the **system's**
+  per-app notification settings, whose master toggle is labelled "All <app label> notifications" by Android
+  itself, and the app's own label is "My Files". The promise is satisfied on a screen that is not ours, which
+  is what that row is for - the entry works. It must not be replaced with a string from our resources.
+
+So the audit's honest conclusion: every promise in the table is either a text this app shows, a file the
+harness creates, or a text the system shows for us. No route is green on nothing.
+
 ## The next surface, named before it is read
 
 `settings/general` and `settings/help` are the two rows of the four-screen milestone that have not moved,
