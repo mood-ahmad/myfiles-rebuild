@@ -257,6 +257,16 @@ READINGS = {
         'added to the list at :442 and handed to l1->i at :567, which writes each descriptor into the binder '
         'Parcel and transacts; l1 closes nothing in f, i or j, so the hand-off is the SDK convention and the '
         "service's own close is outside this tree",
+    # A store the bytecode spells as a reflective call. `clearState()` shuts the previous static executors down
+    # (:487 and :491) and installs the new ones into the same static fields through `java.lang.reflect.Field->set`,
+    # with the field fetched by name two instructions earlier, so the class owns both pools for the process
+    # lifetime and nothing here is a leak.
+    ('smali_classes2/com/microsoft/identity/common/java/controllers/CommandDispatcher.smali', '507'):
+        'installed into the static field sSilentExecutor of this class: fetched by name at :495 and set through '
+        'Field->set at :513, and clearState shuts the previous one down at :487 - process-lifetime',
+    ('smali_classes2/com/microsoft/identity/common/java/controllers/CommandDispatcher.smali', '529'):
+        'installed into the static field sInteractiveExecutor of this class: fetched by name at :521 and set '
+        'through Field->set at :533, and clearState shuts the previous one down at :491 - process-lifetime',
     ('smali_classes3/mq/o.smali', '78'):
         'stored in the instance field Lmq/o;->a at :95 and in the static Lmq/m;->c map at :92, so it outlives '
         'the constructor - process-lifetime; the purge runnable j2/l only purges and drops already-shutdown '

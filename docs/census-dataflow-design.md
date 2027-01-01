@@ -239,3 +239,29 @@ the evidence: it is the SDK's ownership convention (the service takes the descri
 path. What this tree cannot show is the service's own close, because the implementation runs in Samsung's process,
 outside this APK. The verdict word stays `escapes` so the column stays comparable, and the row's note carries the
 qualifier.
+
+## The standing risk: every list of mnemonics is incomplete
+
+Three of the seven model bugs were the same shape, and it is worth naming as a rule rather than as three
+incidents: the model's idea of an instruction was a partial list, and the partiality showed up as one wrong
+verdict on one row rather than as a crash.
+
+- `move-result` treated as an overwrite instead of the definition of the handle (bug 3).
+- An unconditional `goto` given both its target and its fall-through as successors (15 rows).
+- A write test that listed the dash forms of the mnemonics (`const-string`, `const-wide`) and not the slash
+  forms, so `const/4 v7, 0x0` did not clear `v7` (`vj/b.smali:1721`).
+
+So: **a verdict that surprises you is a missing instruction form first, and a wrong rule second.** The first
+thing to check is whether the instruction at the row was parsed at all, and the second is whether the form
+appears in the list the rule enumerates. This is also why the reflection store needed its own rule: the
+bytecode spells `Field->set(Object, Object)` as an ordinary virtual call, and no `sput-object` appears anywhere,
+so a model that enumerates the store instructions will always miss it.
+
+## The one bug a test caught before a reading did
+
+The static-store rule - a cursor, stream or database in a static field is a leak, not a hand-off, while an
+executor there is `process-lifetime` - was found by the unit suite's own probe
+(`test_a_cursor_in_a_static_field_is_not_process_lifetime`) when the wiring made the model answer the probe's
+row, and it moved no table row. Every other bug in this file was found by reading a row and finding the model
+wrong. That is the direction the harness should keep growing: a probe is cheaper than a reading and catches a
+class of error rather than a case of it.

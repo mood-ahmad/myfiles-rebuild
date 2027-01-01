@@ -27,6 +27,11 @@ RETAINS = re.compile(r'(?:AtomicReference|ConcurrentHashMap|ConcurrentLinkedQueu
                      r'Collection|Set);?->(?:compareAndSet|put|putIfAbsent|add|addLast|offer|set)\(')
 CAN_THROW = re.compile(r'^(invoke-|new-instance|new-array|aget|aput|iget|iput|sget|sput|div-|rem-|'
                        r'check-cast|array-length|monitor-enter|throw|fill-array-data|const-class)')
+# A store the bytecode does not spell as a store. `java.lang.reflect.Field->set(Object, Object)` puts the value
+# argument into a field, so for the purposes of this model it is `iput-object`/`sput-object` with the field's name
+# in a string constant instead of in the instruction. `CommandDispatcher.clearState()` is the shape that needed it:
+# it shuts the old static executors down and installs new ones into the same static fields through reflection.
+REFLECT_STORE = re.compile(r'Ljava/lang/reflect/Field;->set\(Ljava/lang/Object;Ljava/lang/Object;\)V')
 CLOSE_HELPER = re.compile(r'Lsg/z1;->e\(Ljava/io/Closeable;')
 CLOSES = {'cursor': ('close',), 'stream': ('close',), 'db': ('close',), 'executor': ('shutdown', 'shutdownNow')}
 
@@ -189,6 +194,13 @@ def verdict(all_lines, open_line, reg, fam):
                 continue
             op, rs = regs(t)
             live_reads = [r for r in rs if r in cur]
+            if t.startswith('invoke-') and REFLECT_STORE.search(t):
+                _m = re.search(r'\{([^}]*)\}', t)
+                _named = [x.strip() for x in _m.group(1).split(',')] if _m else []
+                if [r for r in _named if r in cur]:
+                    curf.add('process-lifetime' if fam == 'executor' else 'escapes')
+                    cur = set()
+                    break
             if t.startswith('invoke-') and RETAINS.search(t):
                 _m = re.search(r'\{([^}]*)\}', t)
                 _named = [x.strip() for x in _m.group(1).split(',')] if _m else []
@@ -347,6 +359,12 @@ CASES = [
     # handed to an ExecutorCompletionService at :1727, and nothing in the class shuts it down: unclosed is
     # the reading, and this row is what proves a write clears the register.
     ('smali_classes3/vj/b.smali', 1721, 'v7', 'executor', 'unclosed'),
+    # A store the bytecode does not spell as a store. `CommandDispatcher.clearState()` shuts the old static
+    # executors down (`shutdownNow` at :487 and :491) and installs new ones into the same static fields through
+    # `java.lang.reflect.Field->set` at :513 and :533, with the field names as constants (`sSilentExecutor` at
+    # :495, `sInteractiveExecutor` at :521). No `sput-object` appears, so the model called both rows unclosed.
+    ('smali_classes2/com/microsoft/identity/common/java/controllers/CommandDispatcher.smali', 507, 'v2',
+     'executor', 'process-lifetime'),
 ]
 
 if __name__ == '__main__':
