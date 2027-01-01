@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d82c7430d4172330edb18a22970d3659a7f2bb99 -->
+<!-- state_commit: 82eb2a5f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -275,6 +275,8 @@ is absent. The LongTextSummarizer path checks failed Tasks and reports them thro
 ConnectionManager notifies the listener when binding returns false. These are now covered by static
 regression tests. Samsung-device runtime proof is still needed; no claim is made that AOSP can execute the
 Samsung service itself.
+
+**P-04 has its first real occurrence with evidence (2027-01-01).** Run `53158214577` at `96e0a24a`, a docs-only commit, failed `Boot AOSP and install` on api34 and api35: the captured state shows `emulator-5554 offline` after `install.log` said `Success` and `launch.log` said `Status: ok` - the device dropped off adb rather than never booting, which is the shape P-04's note predicted. The failed jobs were re-run; PROBLEMS.md carries the evidence.
 
 **Item 5's two halves are measured now (2027-01-01).** The unused half: 18 resources on the tree at
 `ecd36bbb` - 15 drawables and 3 strings, all Samsung's, nothing the port draws or reads. The duplicate half, on
