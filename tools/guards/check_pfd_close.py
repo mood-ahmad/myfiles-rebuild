@@ -12,12 +12,12 @@ import sys
 
 TARGET = "smali_classes2/e7/i.smali"
 OPEN = re.compile(
-    r"Landroid/os/ParcelFileDescriptor;->open\\([^)]*\\)"
+    r"Landroid/os/ParcelFileDescriptor;->open\([^)]*\)"
     r"Landroid/os/ParcelFileDescriptor;"
 )
 CATCH = re.compile(
-    r"^\\.catch\\s+\\S+\\s+\\{\\s*:(\\S+)\\s+"
-    r"\\.\\.\\s*:(\\S+)\\}\\s*:(\\S+)\\s*$"
+    r"^\.catch\s+\S+\s+\{\s*:(\S+)\s+"
+    r"\.\.\s*:(\S+)\}\s*:(\S+)\s*$"
 )
 
 
@@ -51,8 +51,8 @@ def main():
             continue
         reg = nxt.split()[-1].rstrip(",")
         close = re.compile(
-            r"invoke-\\S+\\s+\\{" + re.escape(reg) +
-            r"\\}, Landroid/os/ParcelFileDescriptor;->close\\(\\)V"
+            r"invoke-\S+\s+\{" + re.escape(reg) +
+            r"\}, Landroid/os/ParcelFileDescriptor;->close\(\)V"
         )
         end = i
         while end < len(lines) and not lines[end].startswith(".end method"):
@@ -68,7 +68,7 @@ def main():
             print("%s:%d has no :try_end_0 boundary" % (TARGET, i + 1))
             bad += 1
             continue
-        transfer = re.compile(r"^move-object\\s+p1,\\s*" + re.escape(reg) + r"$")
+        transfer = re.compile(r"^move-object\s+p1,\s*" + re.escape(reg) + r"$")
         if not any(transfer.match(lines[t].strip()) for t in range(i + 1, try_end)):
             print("%s:%d the success path does not transfer %s to Bundle value register p1"
                   % (TARGET, i + 1, reg))
