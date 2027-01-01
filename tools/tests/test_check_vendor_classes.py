@@ -162,7 +162,7 @@ new-instance p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
         self.assertIn("REFUSE:", err)
 
 
-    def loudness_guard_files(self, owner_branch="if-lt", codec_branch="if-lt", api_level="0x23"):
+    def loudness_guard_files(self, owner_branch="if-lt", codec_branch="if-lt", api_level="0x23", cleanup_branch="if-lt", exception_branch="if-lt"):
         return {
             "smali_classes3/di/s0.smali": """.class public Ldi/s0;
 .method public p(I)V
@@ -188,7 +188,26 @@ new-instance p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
     :cond_2
     return-void
 .end method
-""" % codec_branch,
+
+.method public k()V
+    .locals 5
+    if-eqz v3, :cond_1
+    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v4, 0x23
+    %s v3, v4, :cond_1
+    check-cast v1, Landroid/media/LoudnessCodecController;
+    :cond_1
+    :goto_1
+    if-eqz v4, :cond_3
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+    const/16 v4, 0x23
+    %s v0, v4, :cond_3
+    check-cast v2, Landroid/media/LoudnessCodecController;
+    :cond_3
+    const/4 v0, 0x1
+    iput-boolean v0, p0, Llj/f;->a:Z
+.end method
+""" % (codec_branch, cleanup_branch, exception_branch),
         }
 
     def test_loudness_api35_references_are_guarded_in_both_paths(self):
@@ -218,6 +237,38 @@ new-instance p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
                 path = os.path.join(root, rel)
                 os.makedirs(os.path.dirname(path), exist_ok=True)
                 with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(content)
+            self.assertFalse(check_vendor_classes.loudness_api35_guard_is_safe(root))
+
+    def test_loudness_api35_guard_rejects_unprotected_codec_cleanup(self):
+        files = self.loudness_guard_files(cleanup_branch="if-ge")
+        with tempfile.TemporaryDirectory() as root:
+            for rel, content in files.items():
+                path = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(content)
+            self.assertFalse(check_vendor_classes.loudness_api35_guard_is_safe(root))
+
+    def test_loudness_api35_guard_rejects_unprotected_cleanup_exception_path(self):
+        files = self.loudness_guard_files(exception_branch="if-ge")
+        with tempfile.TemporaryDirectory() as root:
+            for rel, content in files.items():
+                path = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(content)
+            self.assertFalse(check_vendor_classes.loudness_api35_guard_is_safe(root))
+
+    def test_loudness_api35_guard_requires_restoring_cleanup_flag(self):
+        files = self.loudness_guard_files()
+        path = "smali_classes3/lj/f.smali"
+        files[path] = files[path].replace("    const/4 v0, 0x1\n    iput-boolean", "    iput-boolean")
+        with tempfile.TemporaryDirectory() as root:
+            for rel, content in files.items():
+                target = os.path.join(root, rel)
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                with open(target, "w", encoding="utf-8") as fh:
                     fh.write(content)
             self.assertFalse(check_vendor_classes.loudness_api35_guard_is_safe(root))
 

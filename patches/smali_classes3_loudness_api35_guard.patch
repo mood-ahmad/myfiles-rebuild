@@ -41,3 +41,31 @@
      iget-object p2, p1, Ldi/s0;->k:Ljava/lang/Object;
  
      check-cast p2, Landroid/media/LoudnessCodecController;
+@@ -952,6 +952,9 @@
+     move-result v3
+ 
+     if-eqz v3, :cond_1
++    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v4, 0x23
++    if-lt v3, v4, :cond_1
+ 
+     iget-object v1, v1, Ldi/s0;->k:Ljava/lang/Object;
+ 
+@@ -997,6 +1000,9 @@
+     move-result v4
+ 
+     if-eqz v4, :cond_3
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++    const/16 v4, 0x23
++    if-lt v0, v4, :cond_3
+ 
+     iget-object v2, v2, Ldi/s0;->k:Ljava/lang/Object;
+ 
+@@ -1007,6 +1013,7 @@
+     invoke-virtual {v2, v3}, Landroid/media/LoudnessCodecController;->removeMediaCodec(Landroid/media/MediaCodec;)V
+ 
+     :cond_3
++    const/4 v0, 0x1
+     iget-object v2, p0, Llj/f;->c:Ljava/lang/Object;
+ 
+     check-cast v2, Landroid/media/MediaCodec;

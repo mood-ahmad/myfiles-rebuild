@@ -180,7 +180,8 @@ def loudness_api35_guard_is_safe(tree):
         codec,
         ".method public static a(Llj/f;Landroid/media/MediaFormat;Landroid/view/Surface;Landroid/media/MediaCrypto;I)V",
     )
-    if owner_method is None or codec_method is None:
+    cleanup_method = _method_body(codec, ".method public k()V")
+    if owner_method is None or codec_method is None or cleanup_method is None:
         return False
 
     owner_refs = (
@@ -198,7 +199,22 @@ def loudness_api35_guard_is_safe(tree):
     codec_safe = _api35_guard_precedes_refs(
         codec_method, "p2", "p3", "cond_2", codec_refs
     )
-    return owner_safe and codec_safe
+    cleanup_normal_safe = _api35_guard_precedes_refs(
+        cleanup_method, "v3", "v4", "cond_1", codec_refs
+    )
+    exception_start = cleanup_method.find(":goto_1")
+    cleanup_exception = cleanup_method[exception_start:] if exception_start >= 0 else ""
+    cleanup_exception_safe = _api35_guard_precedes_refs(
+        cleanup_exception, "v0", "v4", "cond_3", codec_refs
+    )
+    cleanup_exception_restores_flag = bool(re.search(
+        r"(?m)^\s*:cond_3\s*$\n\s*const/4 v0, 0x1\s*$",
+        cleanup_method,
+    ))
+    return (
+        owner_safe and codec_safe and cleanup_normal_safe
+        and cleanup_exception_safe and cleanup_exception_restores_flag
+    )
 
 
 def defined_classes(tree):
