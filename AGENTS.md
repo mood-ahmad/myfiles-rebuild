@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 4d00487d2d2bcabaffcf4d00dac851c6e85daf89 -->
+<!-- state_commit: 535df31d44b64a485e0fdb1ed007a22b4e5c3b82 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1740,6 +1740,24 @@ same hour refused heads for commits that could not have staled anything. It also
 requires the `state_commit` marker above to name the commit whose tree this file describes - the commit
 that is HEAD before the one writing it. Forgetting it fails the next CI build, which is the worst place to
 find out.
+
+### A smali patch is proven by a run that launches the app, not by a check that reads text
+
+P-36 is the reason this paragraph exists. The port of `8b553ba5` passed every check in this project - the guard
+that came with it, `verify.sh`, the unit suite - and then crashed the app on the first launch with
+`java.lang.VerifyError: Verifier rejected class e7.i ... register v6 has type Imprecise Constant ... but expected
+Reference: android.os.Parcelable`, because the patch reused a `String` parameter register for a `ParcelFileDescriptor`
+on one path and the verifier rejected the whole method.
+
+Nothing here assembles or verifies a dex. `verify.sh` reads the tree, the unit tests read text, and the guards read
+instructions they expect to find - so a method that cannot verify passes all of them. Until a real verifier check
+exists, the rule is:
+
+* a change under `smali*/` is **not** proven by `verify.sh` or the unit suite, whatever they say;
+* it is proven when a run installs the APK and the app launches - the walk's first-launch row, or a device;
+* the commit message says which run, and if there is no run yet it says "not yet proven on a device" in those words.
+
+A plausible reading of the smali is not evidence. The only cheap instrument for this class today is the emulator.
 
 ## How patches are authored and verified
 
