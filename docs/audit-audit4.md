@@ -1100,6 +1100,27 @@ inventory that also changes what it describes cannot be trusted.
 two are unclassified in the only sense that matters - their callers have not been read - and two the tree
 cannot settle. That is the honest state of the shrink, and it is what the four readings were pointing at.
 
+### The scanner's remaining blind spot, measured rather than assumed
+
+The site that crashed the search route at 33 was a field read, which the scanner could not see until it
+learned to scan `sget`/`sput`/`iget`/`iput`. The same question asked on purpose, with a synthetic tree:
+
+| what the tree contains | reported? |
+|---|---|
+| `new-instance Landroid/graphics/Gainmap;` and its `<init>` (above floor) | **yes** - one call site, gate fails |
+| a field DECLARED as `Landroid/graphics/Gainmap;` and never touched | **no** - not counted at all |
+| `check-cast` / `instance-of` / `const-class` on an above-floor type | in the scanner's regex (`check_api_level.py:78-84`), so counted |
+
+So the remaining gap is type references that are not calls: a field's declared type, a parameter type. On ART
+those fail when they are used, not when the class loads, which makes the gap lower severity than the field
+read was - but it is the same family, and it is now pinned by `tools/tests/test_api_level_blind_spots.py`,
+which asserts the positive control (construction is caught) and records the negative case rather than leaving
+it to be rediscovered.
+
+**The 32 callers were not traced in this pass.** The run ended before that work started; the classification
+stands at 9 guarded, 32 with no guard in the enclosing method, 2 unknown, and the next pass's first job is the
+callers, app-code first.
+
 ## The next surface, named before it is read
 
 `settings/general` and `settings/help` are the two rows of the four-screen milestone that have not moved,
