@@ -14,7 +14,7 @@ import unittest
 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TOOL = os.path.join(ROOT, "tools", "check_guard_polarity.py")
+TOOL = os.path.join(ROOT, "tools", "guards", "check_guard_polarity.py")
 
 spec = importlib.util.spec_from_file_location("check_guard_polarity", TOOL)
 guard = importlib.util.module_from_spec(spec)

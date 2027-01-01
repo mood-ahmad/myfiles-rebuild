@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d38505f5ac9cd8bba77e283515c189b329c75ace -->
+<!-- state_commit: 852c4adf627142289e6d28e920c6fb3bcd7134cc -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1621,8 +1621,14 @@ command now instead of a count.
   only runs for a null object. Five guards in `patches/` had it backwards - one in `counters_refresh`, two
   each in `knox_compat` and `user_id_compat` - so every reflective compatibility shim returned null whenever
   its receiver existed and would have thrown when it did not, and the counters refresh never ran at all.
-  `tools/check_guard_polarity.py --repo .` reads `patches/` for the shape and `tools/tests/test_guard_polarity.py`
-  runs it; the shape is a two-letter difference in a diff, so it is checked, not read.
+  Two gates read `patches/` for the shape, because a two-letter difference in a diff is not something a reader
+  catches: `tools/guards/check_guard_polarity.py` looks at what the fall-through does with the register, and
+  `tools/guards/check_branch_direction.py` compares both sides of the branch (its other rule decides SDK guards
+  from `api-versions.xml`). Both run in `tools/pipeline/preflight.sh --guards`, and each has a test that
+  pins the shape in both directions. The second one came from `port/aosp` and was judged by running it against
+  this patch set before and after the fix: it named the same five guards on the old tree and nothing on the
+  new one. Point either gate at a tree without the patch set applied and its answers are meaningless - the
+  line numbers belong to the patched file.
 - This smali rejects any register above **v15** whatever `.locals` says - `iget-object` and
   `move-result-object` alike. A fix that needs a temp register has to find one below 16 or move the work
   into a helper.
