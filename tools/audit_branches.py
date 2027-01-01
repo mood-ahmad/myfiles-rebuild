@@ -100,6 +100,7 @@ def main():
     for p in sorted(glob.glob('patches/*.patch')):
         cur = None
         newline = None
+        comment = []
         for line in open(p, errors='replace'):
             if line.startswith('+++ b/'):
                 cur = line[6:].strip()
@@ -112,20 +113,25 @@ def main():
                 continue
             if line.startswith('+') and not line.startswith('+++'):
                 body = line[1:].rstrip('\n')
+                stripped = body.strip()
+                if stripped.startswith('#'):
+                    comment.append(stripped.lstrip('# ').strip())
+                elif stripped:
+                    comment = []
                 if re.match(r'^\s+if-[a-z0-9/]+\s', body):
                     labs = re.findall(r':(\w+)', body)
                     regs = re.findall(r'\b([vp]\d+)\b', body.split(',')[0])
                     rows.append((os.path.basename(p), cur, newline, body.strip(), regs,
-                                 (':' + labs[-1]) if labs else ''))
+                                 (':' + labs[-1]) if labs else '', ' '.join(comment[-2:])))
                 newline += 1
             elif line.startswith(' '):
                 newline += 1
 
     print('# Every branch the patches add, and what it does\n')
-    print('| # | patch | method | branch | when -> where -> means | reads in one sentence |')
+    print('| # | patch | method | branch | what the patch says it is for | when -> where -> means |')
     print('| --- | --- | --- | --- | --- | --- |')
     unread = 0
-    for i, (p, f, n, ins, regs, tgt) in enumerate(rows, 1):
+    for i, (p, f, n, ins, regs, tgt, intent) in enumerate(rows, 1):
         ft = tt = ctx = ''
         try:
             lines = open(os.path.join(TREE, f), errors='replace').read().split('\n')
@@ -148,7 +154,7 @@ def main():
         s, ok = sentence(ins, regs, ft, tt, tgt)
         if not ok:
             unread += 1
-        print('| %d | %s | %s | `%s` | %s | %s |' % (i, p, ctx, ins, s, 'yes' if ok else 'NO'))
+        print('| %d | %s | %s | `%s` | %s | %s |' % (i, p, ctx, ins, intent.replace('|', '/')[:90], s))
     print('\n%d branch(es) added by patches; %d could not be read in one sentence.' % (len(rows), unread))
     return 1 if unread else 0
 

@@ -1,8 +1,8 @@
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
-index 86cdcd0e..0ff1dd9d 100644
+index 86cdcd0e..6f9c0ae8 100644
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
-@@ -2236,6 +2236,63 @@
+@@ -2236,6 +2236,45 @@
  .method public onCreate(Landroid/os/Bundle;)V
      .locals 4
  
@@ -24,39 +24,21 @@ index 86cdcd0e..0ff1dd9d 100644
 +
 +    invoke-static {v0, v1}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
 +
-+    new-instance v0, Landroid/widget/TextView;
++    const-string v0, "This device cannot open PDF files: the document engine is not available."
 +
-+    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
++    const/4 v1, 0x1
 +
-+    const-string v1, "This device cannot open PDF files.\nThe document viewer needs the S Pen library, which is not available here."
++    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 +
-+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++    move-result-object v0
 +
-+    const/high16 v1, 0x41900000
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 +
-+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
++    const-string v0, "PdfViewerActivity"
 +
-+    const/16 v1, 0x11
++    const-string v1, "Spen SDK unavailable: the activity was never created, finishing"
 +
-+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
-+
-+    const/16 v1, 0x30
-+
-+    invoke-virtual {v0, v1, v1, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
-+
-+    new-instance v1, Landroid/widget/FrameLayout;
-+
-+    invoke-direct {v1, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
-+
-+    const/4 v2, -0x1
-+
-+    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
-+
-+    invoke-direct {v3, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
-+
-+    invoke-virtual {v1, v0, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-+
-+    invoke-virtual {p0, v1}, Lh/p;->setContentView(Landroid/view/View;)V
++    invoke-static {v0, v1}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
 +
 +    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
 +
@@ -66,7 +48,23 @@ index 86cdcd0e..0ff1dd9d 100644
      invoke-super {p0, p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->onCreate(Landroid/os/Bundle;)V
  
      invoke-direct {p0, p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initManager(Landroid/os/Bundle;)V
-@@ -2358,8 +2415,14 @@
+@@ -2329,6 +2368,15 @@
+ 
+     invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pageview/PageViewPopupHelper;->dismissIfShowing()V
+ 
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++
++    if-nez v0, :cond_super_destroy
++
++    # Refused before super.onCreate ran (the S Pen SDK is not available): the parent's teardown has nothing
++    # to undo and its state was never initialised, so calling it is what a half-created activity cannot survive.
++    return-void
++
++    :cond_super_destroy
+     invoke-super {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->onDestroy()V
+ 
+     iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->goToTopManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/scroll/PdfGoToTopManager;
+@@ -2358,8 +2406,14 @@
      invoke-virtual {v1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;->clear()V
  
      :cond_2

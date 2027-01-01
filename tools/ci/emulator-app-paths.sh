@@ -210,7 +210,12 @@ record "pdf viewer" "crash count" "$(crash_lines)"
 # The library load that cannot succeed on this build: Spen.loadLibrary catches it and calls printStackTrace,
 # so it arrives as System.err. Recording it is the difference between "the viewer opened" and "the viewer
 # opened after the load failed and was handled".
-adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "UnsatisfiedLink|System.err|SPen|sdk.pen" | tail -20 > "$OUT/pdf-logcat.txt"
+adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "UnsatisfiedLink|System.err|SPen|sdk.pen|AndroidRuntime" | tail -40 > "$OUT/pdf-logcat.txt"
+# The exception itself, not only the lines around it: the first version of this step recorded "the app died"
+# with no trace at all, because start_app clears the crash buffer and the PDF step's own grep did not match
+# AndroidRuntime. The trace is what says whether the guard ran and what happened after it.
+adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' > "$OUT/pdf-crash.txt"
+record "pdf viewer" "crash trace" "$(grep -m3 -E "FATAL|Exception|Error" "$OUT/pdf-crash.txt" | cut -c1-150 | paste -sd' /' -)"
 record "pdf viewer" "library load" "$(grep -m2 -iE 'UnsatisfiedLink|System.err|Spen SDK unavailable' "$OUT/pdf-logcat.txt" | cut -c1-140 | paste -sd' /' -)"
 
 # 2. the context sheet: a long press on the file is what opens a bottom sheet (za/d).
