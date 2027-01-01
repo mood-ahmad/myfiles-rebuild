@@ -1059,17 +1059,21 @@ op_open_image
 # `alive` catches; with it the viewer stays and says so in a toast. The toast is not asserted, because a
 # transient one is not reliably in a dump - the survival is.
 op_open_video() {
-  local c screen i row ok=0 absent=""
+  local c screen i row ok=0 absent="" act
   open_storage || { record open-video "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
   c=$(find_scroll "$VIDEO") || { record open-video "wall" "$(row_missing "$VIDEO" 6): $(seen)" "no device check made"; return; }
   tap_node "$c"; sleep 4; dump || true
   if ! alive; then capture_crash; fail open-video "the process died opening $VIDEO" ""; return; fi
   screen=$(seen)
-  # Either this app's viewer or the device's own player may answer. Which one is the app's shipped behaviour and
-  # is recorded, but only this app's viewer has the two rows this operation exists for.
-  if ! printf '%s' "$screen" | grep -qiE 'Edit|More options'; then
+  # The activity decides, not a word on the screen. The first version looked for "More options" and run
+  # 53195804712 showed why that is not enough: the storage root's own overflow carries that word, so a tap that
+  # never left the folder browser was read as "we are in the video viewer, but this build has no Edit row" - a
+  # skipped row describing the wrong screen. Only our own viewer has the two rows this operation exists for.
+  act=$(resumed)
+  if ! printf '%s' "$act" | grep -q 'VideoViewerActivity'; then
     shot open-video
-    record open-video "handled" "$screen" "$VIDEO opened outside this app's viewer, so its Edit and player rows were not exercised"
+    record open-video "handled" "$screen" \
+      "$VIDEO did not open in this app's viewer - resumed: ${act:-nothing reported}; its Edit and player rows were not exercised"
     return
   fi
   for row in "Edit" "Open in video player"; do
@@ -1103,7 +1107,7 @@ op_open_video() {
     sleep 2; dump || true; screen=$(seen)
   done
   if [ "$ok" = 1 ]; then
-    record open-video "worked" "$screen" "the video viewer stayed up through its Edit and player rows; see ops-open-video.png${absent:+ (no $absent row on this build)}"
+    record open-video "worked" "$screen" "the video viewer stayed up through its Edit and player rows; resumed: ${act:-?}; see ops-open-video.png${absent:+ (no $absent row on this build)}"
   else
     record open-video "skipped" "$screen" "the overflow offers neither Edit nor Open in video player on this build"
   fi
