@@ -10,7 +10,7 @@ bar as main (build, guard, and the 33/34 walk with a verdict that can fail).
 Status vocabulary: `merged` (on main, with the run that proves it), `ported` (the lesson is on main, adapted to the
 harness main runs), `kept out` (with the reason), `pending` (read next pass).
 
-Divergence base `e7c51c65` (12-31 19:17). Last pass: 2027-01-01 05:09, 44 commits.
+Divergence base `e7c51c65` (12-31 19:17). Last pass: 2027-01-01, 45 commits.
 
 | commit | when | what it does | verdict | why |
 | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Divergence base `e7c51c65` (12-31 19:17). Last pass: 2027-01-01 05:09, 44 commit
 
 * `cc9485fc` kept out; the reasoning is in the row and in PROBLEMS.md P-13.
 
-* Nothing else merged yet: the other 42 are harness and CI work, and the harness main runs is `tools/ci/file-ops.sh`.
+* Nothing else merged yet: the other 43 are harness and CI work, and the harness main runs is `tools/ci/file-ops.sh`.
 
   His `tools/ci/emulator-app-ops.sh` is not merged as a second harness - two harnesses make a green run mean two
 
