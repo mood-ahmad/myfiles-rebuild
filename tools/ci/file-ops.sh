@@ -21,6 +21,8 @@
 #   move            move the probe file into the folder, check it left the source
 #   open-text       open the probe text file, check the viewer shows its content
 #   open-image      open the probe png, check the viewer shows something and did not crash
+#   open-video      open the probe mp4 and tap Edit and Open in video player - the two rows whose intents
+#                   name Samsung packages - and check the viewer is still up afterwards (P-27, P-32)
 #   open-pdf        open the probe pdf, check a document viewer is in front and did not crash
 #   delete          delete the folder, check it is gone from the filesystem
 #   create-special-name  create "ops sp-ace_2" - a space in a name, typed the way a person types it
@@ -48,6 +50,7 @@ ROOT=/sdcard
 NAME=${OPS_FILE:-walk-probe.txt}
 PNG=${OPS_PNG:-walk-probe.png}
 PDF=${OPS_PDF:-walk-probe.pdf}
+VIDEO=${OPS_VIDEO:-walk-probe.mp4}
 FOLDER=${OPS_FOLDER:-ops-folder}
 RENAMED=${OPS_RENAMED:-ops-renamed}
 
@@ -847,7 +850,7 @@ LONG_NAME=$(printf 'L%.0s' $(seq 1 120))
 QUOTED_NAME='ops"q'
 QUOTED=$QUOTED_NAME
 adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" "$ROOT/$SPECIAL_NAME" "$ROOT/$LONG_NAME" "$ROOT/$QUOTED" </dev/null >/dev/null 2>&1
-adb shell rm -f "$ROOT/$NAME" "$ROOT/$PNG" "$ROOT/Download/$NAME" "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
+adb shell rm -f "$ROOT/$NAME" "$ROOT/$PNG" "$ROOT/Download/$NAME" "/sdcard/Pictures/$PNG" "$ROOT/$VIDEO" "/sdcard/Movies/$VIDEO" </dev/null >/dev/null 2>&1
 adb shell mkdir -p "$ROOT/Download" </dev/null >/dev/null 2>&1
 printf 'walk probe\n' > /tmp/walk-probe.txt
 adb push /tmp/walk-probe.txt "$ROOT/$NAME" </dev/null >/dev/null 2>&1
@@ -859,10 +862,19 @@ adb push /tmp/walk-probe.txt "$ROOT/Download/$NAME" </dev/null >/dev/null 2>&1
 # contradict it.
 printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAU0lEQVR42u3PMREAAAgDsfpXhivQwNAtf28g2aR6pjwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwPs2oR0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAwLsDdIcNWtPJNHMAAAAASUVORK5CYII=' \
   | base64 -d > /tmp/walk-probe.png
+# A one-second 64x64 black MP4, 1835 bytes, made with ffmpeg. The video viewer had no route and no operation
+# at all, so the two menu rows P-27 and P-32 guard (Samsung's Video Editor and Samsung's video player) were
+# proven to assemble and never to run: nothing in the harness opened a video, which is why the walk reports
+# "No videos" and why a tap on those rows was never exercised.
+printf '%s' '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' \
+  | base64 -d > /tmp/walk-probe.mp4
+adb shell mkdir -p /sdcard/Movies </dev/null >/dev/null 2>&1
+adb push /tmp/walk-probe.mp4 "$ROOT/$VIDEO" </dev/null >/dev/null 2>&1
+adb push /tmp/walk-probe.mp4 "/sdcard/Movies/$VIDEO" </dev/null >/dev/null 2>&1
 adb shell mkdir -p /sdcard/Pictures </dev/null >/dev/null 2>&1
 adb push /tmp/walk-probe.png "$ROOT/$PNG" </dev/null >/dev/null 2>&1
 adb push /tmp/walk-probe.png "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
-for p in "$ROOT/$NAME" "$ROOT/Download/$NAME" "$ROOT/$PNG" "/sdcard/Pictures/$PNG"; do
+for p in "$ROOT/$NAME" "$ROOT/Download/$NAME" "$ROOT/$PNG" "/sdcard/Pictures/$PNG" "$ROOT/$VIDEO" "/sdcard/Movies/$VIDEO"; do
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$p" </dev/null >/dev/null 2>&1
 done
 
@@ -1026,6 +1038,65 @@ op_copy
 op_move
 op_open_text
 op_open_image
+
+# The video viewer is the one screen with two guarded menu rows and no way to reach them, which is why P-27 and
+# P-32 are assemble-only. This opens the probe video and taps Edit and Open in video player - the two rows whose
+# intents name Samsung packages - and judges the one thing the guard promises: the viewer is still there
+# afterwards. Without the guard the handler throws ActivityNotFoundException and the process dies, which is what
+# `alive` catches; with it the viewer stays and says so in a toast. The toast is not asserted, because a
+# transient one is not reliably in a dump - the survival is.
+op_open_video() {
+  local c screen i row ok=0 absent=""
+  open_storage || { record open-video "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
+  c=$(find_scroll "$VIDEO") || { record open-video "wall" "$(row_missing "$VIDEO" 6): $(seen)" "no device check made"; return; }
+  tap_node "$c"; sleep 4; dump || true
+  if ! alive; then capture_crash; fail open-video "the process died opening $VIDEO" ""; return; fi
+  screen=$(seen)
+  # Either this app's viewer or the device's own player may answer. Which one is the app's shipped behaviour and
+  # is recorded, but only this app's viewer has the two rows this operation exists for.
+  if ! printf '%s' "$screen" | grep -qiE 'Edit|More options'; then
+    shot open-video
+    record open-video "handled" "$screen" "$VIDEO opened outside this app's viewer, so its Edit and player rows were not exercised"
+    return
+  fi
+  for row in "Edit" "Open in video player"; do
+    dump || true
+    c=$(find_text "More options") || c=$(find_text "More")
+    if [ -z "${c:-}" ]; then
+      record open-video "wall" "$(seen)" "the video viewer has no More options control, so '$row' could not be reached"
+      return
+    fi
+    tap_node "$c"; sleep 1; dump || true
+    c=$(find_text "$row") || c=""
+    if [ -z "$c" ]; then
+      # Not every build offers both rows: a missing row is collected and reported once at the end, not failed,
+      # and the other row still runs. One line per operation keeps the counts readable.
+      back; sleep 1
+      absent="${absent}${absent:+, }$row"
+      continue
+    fi
+    tap_node "$c"; sleep 3; dump || true
+    if ! alive; then
+      capture_crash
+      fail open-video "the process died tapping '$row' - the guard on that intent did not run" ""
+      return
+    fi
+    ok=1
+  done
+  shot open-video
+  screen=$(seen)
+  for i in 1 2 3; do
+    [ -n "$screen" ] && break
+    sleep 2; dump || true; screen=$(seen)
+  done
+  if [ "$ok" = 1 ]; then
+    record open-video "worked" "$screen" "the video viewer stayed up through its Edit and player rows; see ops-open-video.png${absent:+ (no $absent row on this build)}"
+  else
+    record open-video "skipped" "$screen" "the overflow offers neither Edit nor Open in video player on this build"
+  fi
+  back; sleep 1; back; sleep 1
+}
+op_open_video
 op_open_pdf
 op_delete
 op_create_special_name

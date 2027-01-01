@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7689fd45bab372ab48446ad10fa0a3f93180ffd7 -->
+<!-- state_commit: e6725045 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -681,9 +681,13 @@ now backs out and relaunches once before it reports a wall. The copy is now
 
 ### The file-operations gate
 
-`tools/ci/file-ops.sh` drives seven operations through the app's own menus and judges each one **on the
+`tools/ci/file-ops.sh` drives eight operations through the app's own menus and judges each one **on the
 device** (`adb shell ls`, `df`), never by what the screen claims: create-folder, rename, copy, move,
-open-text, open-image, delete. Six more rows are named cases rather than operations - a special-character
+open-text, open-image, open-video, delete. `open-video` exists because the video viewer had no operation at
+all: it seeds a one-second 64x64 MP4, opens it, and taps the two menu rows whose intents name Samsung
+packages - Edit and Open in video player - then judges the one thing those guards promise, that the viewer is
+still up. A missing row is `skipped`, a row that kills the process is `failed` with the crash buffer, and a
+player outside this app is `handled` with the screen that shows it (P-27, P-32). Six more rows are named cases rather than operations - a special-character
 name, a 120-character name, an empty name, a quoted name, the PDF viewer, and a file deleted underneath its
 own row - and `wc -l walk/fileops.txt` answers how many rows the file carries today (thirteen at the time
 of writing, at run `53132880228`). It writes `walk/fileops.txt` - one line per row, `op<TAB>result<TAB>
