@@ -68,3 +68,4 @@ tools/guards/check_write_all.py	verify.sh	a channel write outside the write-all 
 tools/guards/check_destination_folder.py	verify.sh	a mkdir in si/b whose result is dropped, or no site that turns a false into a throw on the engine channel	tests/test_destination_folder.py	proved
 tools/guards/check_pfd_close.py	verify.sh	a ParcelFileDescriptor open in the log-zip path with no close, or a close that skips the catch handler	tests/test_pfd_close.py	proved
 tools/ci/unclosed_resource.py	verify.sh	an open that carries a handle is missing from unclosed-resource.tsv, has vanished from the tree, or carries a verdict this tree no longer produces (UNRECORDED, GONE, MISMATCH)	tests/test_unclosed_resource.py	proved
+tools/guards/check_cursor_close.py	verify.sh	a query in a class whose cursor is closed nowhere in that class, is handed to a method the row does not name, or is dropped with no register holding it	tests/test_cursor_close.py	proved

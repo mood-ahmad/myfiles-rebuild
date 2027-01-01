@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: a8212a4e94591678fbe976bcf4503bb5ac3307f7 -->
+<!-- state_commit: dce66352afdae5ed2d2bcd36f998f053fffe52b0 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1838,8 +1838,8 @@ conflicted (this one, `patches/ORDER`, `tools/ci/file-ops.sh`, `tools/tests/test
 records how each was resolved.
 
 **The numbers, and where each lives.** 100 patches, all applying at zero offset under `patches/apply.sh` (dry-run
-first, `-F0`, an offset is a failure). 51 gates in `tools/ci/gate-census.tsv`, 41 of them proved to fail by
-breaking the thing they guard. 61 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
+first, `-F0`, an offset is a failure). 52 gates in `tools/ci/gate-census.tsv`, 42 of them proved to fail by
+breaking the thing they guard. 68 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
 --api-level 33`), and for this branch's 100 patches it is **58,936,941 bytes**, measured 2027-01-01 on a fresh decode
@@ -1862,11 +1862,15 @@ exists because this table produced two corrections in one afternoon. The 20 exec
 first family answered rather than counted: `process-lifetime`, with the field named in the row.
 
 **The next three things, in this order.**
-1. Read the 33 `unclosed` rows, cursors first: a cursor left open on a large folder is the family with a
-   measured leak already confirmed in it, and the census now fails verify when the table drifts (step 3m).
-2. The cursor guard F-065 describes: every `ContentResolver.query`, `SQLiteDatabase.query` and `rawQuery` in a
-   class must have a close in that class, `sg/z1.e` counted as a close, an ownership transfer allowed only by
-   naming the method that closes it. Build the guard first and watch it fail on the two unread candidates
-   (`di/b.smali:370`, `qh/b.smali:258`) before deciding whether either is a leak.
+1. The cursor guard is built (F-065's shape, verify.sh step 3n) and it answered the two candidates it was built
+   for: both are leaks (`di/b.smali:370` is F-072, `qh/b.smali:258` is F-073), and building it turned up five more
+   cursor rows - F-067 the androidx suggestion cursor, F-068 a dead accessor, F-069 a caller too long to clear,
+   F-070 a wrapper with one leaking caller, F-071 eight cursors dropped in one SDK module. Fix them one per
+   commit, F-072 and F-073 first, and let the gate carry the rest. The gate holds the debt to a number, not a
+   list: `--expect-open 15` in step 3n fails when the open rows are not exactly 15, so closing one has to lower
+   the number in the same commit and a new leak fails before it can hide in a list.
+2. Read the remaining `unclosed` rows the census lists - 9 databases, 14 executors with neither a shutdown nor a
+   field holding them, 7 streams, 3 cursors - reading each before ranking it, because this table produced two
+   corrections in one afternoon.
 3. Then the five behaviour-under-failure rows, in whatever order the owner picks - and only after he has answered,
    because each one is a choice between retry, report and accept.

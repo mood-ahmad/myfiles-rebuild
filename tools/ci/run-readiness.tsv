@@ -1,5 +1,6 @@
 commit	site(s)	files	subject
-0bd301ec	docs	2	docs: the assembler number is this branch's own, the API gate is exercised, and the reconciliation's cost is recorded
+8f608dde	build-gates,tests,pipeline,docs	7	guards: every cursor a query opens is closed by its class, or its row names who closes it
+dce66352	docs	3	docs: the assembler number is this branch's own, the API gate is exercised, and the reconciliation's cost is recorded
 a8212a4e	docs	3	register: the port/aosp reconciliation, analysed and dropped - and the PDF guard a device run proved never fires
 e336fa90	docs	3	docs: the owner works on main, so this branch owns port5 and main merges at one agreed point
 9eb21677	assembler,walk,file-ops,build-gates,tests,pipeline,docs	39	merge: main at 2374288d - 55 commits of the owner's own work, three prose conflicts, and the censuses re-measured

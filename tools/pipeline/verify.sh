@@ -171,6 +171,17 @@ if [ $rc -eq 0 ]; then say "resource census" "OK"
 elif [ $rc -eq 2 ]; then say "resource census" "SKIPPED (this tree is a base decode; the census is measured on the built tree)"
 else say "resource census" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
 
+# 3n. Every cursor a query opens must be closed by the class that opened it, or the row must name what owns
+#     it. Class-level, because the close can live in a helper - and `sg/z1;->e(` counts, since Kotlin's
+#     `use {}` compiles to a catchall calling it, so three files the census ranked as leaking had closed all
+#     along. The gate does not claim the tree has no leaks; it claims the table is the whole truth about them,
+#     which is the part that drifted twice today with nothing watching.
+out=$("$PYTHON" "$ROOT/tools/guards/check_cursor_close.py" --check --require-patched --expect-open 15 --tree "$TREE" 2>&1)
+rc=$?
+if [ $rc -eq 0 ]; then say "cursor close" "OK ($(printf '%s\n' "$out" | tail -1 | sed 's/^OK: //'))"
+elif [ $rc -eq 2 ]; then say "cursor close" "SKIPPED (this tree is a base decode; the table is measured on the built tree)"
+else say "cursor close" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then
