@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b4478e2af2bed95a8d5097913fcb15f4dc34da9b -->
+<!-- state_commit: 0dd17385efcd934e3f2f1d1657a14e07224bc684 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -427,6 +427,16 @@ they bind every future run:
 `tools/ci/test-publish-reports.sh` and `tools/ci/test-prune-reports.sh` prove all three against a bare
 repository with no device and no network, and `tools/ci/test-workflow-publish-step.sh` runs the workflow step
 itself the same way - it caught two failures that cost a full emulator run each when they only existed in CI.
+**The artifact a person installs is walked too, and it is a different artifact.** Every emulator job here builds
+with `SMOKE_STRIP_NATIVE=1` because an x86_64 image cannot load the arm64 libraries, so the build the walk installs
+carries no `lib/*.so` at all; the build that ships is 60,571,516 bytes with `arm64-v8a` libraries and nothing else.
+A plain x86_64 AOSP image refuses it with `INSTALL_FAILED_NO_MATCHING_ABIS`, which is why the `shippable` job in this
+workflow runs on the API 35 Google APIs image with arm64 translation, installs a named run's `native-arm64-apk`
+artifact unchanged and walks it: run `53107836198` installed it (`install exit: 0`), matched `routes.expected.tsv`
+over 24 routes with 22 ok and the same 2 missing screens, and did all nine file operations including `open-pdf`.
+Verdicts from the stripped build are verdicts about the code; they are not verdicts about the binary that ships, and
+saying so is part of reporting one.
+
 Proven end to end at run `53087985961`: the log reads `not published (run passed, 501449 bytes):
 after-walk-logcat-tail.txt` and `published run-53087985961-api34 to ci-reports (2 file(s) left out)`, and the
 directory on the branch carries `report.txt` with no tail. Run them before changing either script, and break the rule on
