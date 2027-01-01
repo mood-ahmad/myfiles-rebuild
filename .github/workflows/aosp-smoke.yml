@@ -371,8 +371,13 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.verify_run != ''
     strategy:
       fail-fast: false
+      # API 35 Google APIs image, not a plain 33/34 AOSP one: the shippable APK carries arm64-v8a libraries
+      # and nothing else, so a plain x86_64 image refuses it with INSTALL_FAILED_NO_MATCHING_ABIS (measured
+      # on runs 53104296674 and 53106117716, both legs). The Google APIs image is the only hosted one that
+      # translates arm64 for the emulator, which is why the native judge already uses it.
       matrix:
-        api_level: ["33", "34"]
+        api_level: ["35"]
+        target: ["google_apis"]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -395,7 +400,7 @@ jobs:
         run: |
           set -euo pipefail
           {
-            echo "### shippable api${{ matrix.api_level }} from run ${{ inputs.verify_run }}"
+            echo "### shippable api${{ matrix.api_level }} (${{ matrix.target }}) from run ${{ inputs.verify_run }}"
             echo '```'
             bash tools/ci/verify-candidate-apk.sh \
               --apk candidate/filemanager.apk \
@@ -415,7 +420,7 @@ jobs:
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api_level }}
-          target: default
+          target: ${{ matrix.target }}
           arch: x86_64
           disable-animations: true
           # One line on purpose: the emulator action hands the script to sh -c, and a backslash
