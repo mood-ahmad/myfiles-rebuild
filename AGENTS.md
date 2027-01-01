@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 6f34773a8ead11d8d54a108a33b4d3850c0d2af4 -->
+<!-- state_commit: 1716c073b261c0d69fde51c3256a0665692a917b -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -847,10 +847,15 @@ The artifact carries:
     walk/shots/*.png          # one screenshot per route
     walk/after-walk-crash-buffer.txt  walk/after-ops-crash-buffer.txt   # read again after each stage
 
-`walk/report.txt` statuses, all of them: `ok`, `blank` (as the third column), `slow`, `missing`,
-`unreachable-parent`, `crash`, `wrong-app` (the app was not the focused window), `dump-failed`
-(`uiautomator` could not read the screen twice). `wrong-app` and `dump-failed` make the walk exit 2, which
-the smoke script reports as a harness failure rather than an app crash.
+`walk/report.txt` statuses, all of them: `ok` (the route's promise was on the screen), `wrong-screen` (it was
+not, or the screen contradicted it - the status that catches an `ok` standing on the wrong screen), `empty`
+(the section has no rows, so there was nothing to open), `stuck` (`@scroll` promised movement and two swipes
+left the screen identical), `unverified` (nothing was promised, so nothing was asserted), `slow` (no change
+within the timeout), `missing` (no node matching the selector), `unreachable-parent` (the walk could not get
+back to the parent route), `crash` (a FATAL EXCEPTION in our package), `wrong-app` (the focused window was
+not ours) and `dump-failed` (`uiautomator` could not read the screen twice). The third column says `blank` or
+`content`. `wrong-app` and `dump-failed` make the walk exit 2, which the smoke script reports as a harness
+failure rather than an app crash.
 
 ### The API floor gate and the platform table
 

@@ -48,6 +48,10 @@ def vendor_ceiling(name):
     return int(m.group(1))
 
 
+WALK = os.path.join(ROOT, "tools", "ci", "ui-walk.sh")
+RECORD = re.compile(r'record "\$route" "([a-z-]+)"')
+
+
 class DocsNumberTests(unittest.TestCase):
     def test_the_floor_baseline_is_its_own_ratchet(self):
         self.assertEqual(len(entries(FLOOR)), ratchet(FLOOR),
@@ -77,6 +81,14 @@ class DocsNumberTests(unittest.TestCase):
         want = "%d classes over %d sites" % (classes, len(rows))
         self.assertTrue(want in prose(AGENTS),
                         "AGENTS.md does not quote the unknown baseline as %r" % want)
+
+    def test_agents_md_names_every_status_the_walk_records(self):
+        statuses = set(RECORD.findall(read(WALK)))
+        self.assertTrue(statuses, "no literal status found in tools/ci/ui-walk.sh - did the record shape move?")
+        agents = prose(AGENTS)
+        missing = sorted(s for s in statuses if "`%s`" % s not in agents)
+        self.assertEqual(missing, [],
+                         "the walk records %s and AGENTS.md never names them" % ", ".join(missing))
 
 
 if __name__ == "__main__":
