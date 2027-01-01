@@ -17,6 +17,22 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
      invoke-direct {p0, v0}, Lcom/sec/android/app/myfiles/ui/MainActivity;->enterPage(Z)V
  
      invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/MainActivity;->getActivityHelper()Lcom/sec/android/app/myfiles/ui/ActivityHelper;
+@@ -1956,0 +1965,14 @@
++    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
++    move-result-object v0
++    invoke-virtual {v0}, Landroid/content/Intent;->getAction()Ljava/lang/String;
++    move-result-object v0
++    const-string v1, "com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE"
++    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v0
++    if-eqz v0, :cond_1
++    invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/MainActivity;->getActivityHandler()Lcom/sec/android/app/myfiles/ui/ActivityHandler;
++    move-result-object v0
++    invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
++    move-result-object v1
++    invoke-virtual {v0, v1}, Lcom/sec/android/app/myfiles/ui/ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V
++    :cond_1
+
 @@ -2572,7 +2581,7 @@
  .end method
  
