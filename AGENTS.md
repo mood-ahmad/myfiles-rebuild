@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 44b2f5cf -->
+<!-- state_commit: 7689fd45bab372ab48446ad10fa0a3f93180ffd7 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -263,6 +263,8 @@ in a module that imports only `pathlib`, and the suite caught it before the push
 which is one commit too late, again. It uses the pathlib form the file already uses.
 
 ## Where the work stands (2027-01-01)
+
+**The PDF refusal is decided by the failure, not by a proxy (2027-01-01).** `spenInstance` is non-null even when the native library did not load, because `initialize(Context)` returns void and swallows it - measured by `home/docs/pdf-refusal` recording `crash` on `53166306657`. `onCreateBeforeViewCreation` now attempts `initBinding()` inside a `catch Throwable` (an `UnsatisfiedLinkError` is an Error) and builds the refusal view from the handler.
 
 **P-31 has a cause and a fix (2027-01-01).** Run `53167458926` reproduced the black first launch on the grant path and its log names the defect: `afterAcquirePermissions()` calls `enterPage(false)`, and that path is exactly the one where `onCreate` returned before building a page, so no page is ever entered - `needEnterPage - false` and then no `replaceFragment`, no `HomePage`, while the second launch logs `true` and both. The argument is `true` now, and the pass proves it at both levels: `53169916894` (api34) and `53170923888` (api33) both read the home screen with all eight categories at 15 s, at 30 s and after re-entering, where `53167458926` on the same pass read one label, `My Files`. The shippable artifact is proved too: run `53172864814`'s shippable job installed the arm64 APK (`Performing Streamed Install` / `Success`) and its `walk/report.txt` reads `first-launch ok content PASS: the home screen is up: all 8 categories, 21 labels on screen`.
 

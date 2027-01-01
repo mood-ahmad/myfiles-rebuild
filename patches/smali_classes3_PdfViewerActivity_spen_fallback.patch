@@ -140,7 +140,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      const/4 v0, 0x0
  
      if-eqz p1, :cond_0
-@@ -2305,18 +2353,144 @@
+@@ -2305,21 +2353,165 @@
      invoke-virtual {p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/page/PdfPageLayoutController;->applyInitialPageLayout()V
  
      :cond_3
@@ -163,19 +163,40 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  
 +    # The S Pen SDK is a hard dependency of the only PDF view this activity can inflate: the layout's
 +    # com.samsung.android.sdk.view.SpenPdfViewer calls SpenResources.setResources from its constructor, which
-+    # reaches a native method, so on a device without those libraries the inflation throws InflateException
-+    # and the process dies - after initSpenSdk had already caught the load failure and logged it. The check is
-+    # the same one the SDK init performs, and it decides here, before anything is inflated: without the SDK
-+    # the activity gets a plain view with a sentence on it instead of a layout that needs the library.
++    # reaches a native method, so on a device without those libraries the inflation throws and the process
++    # dies. The first cut of this guard tested spenInstance for null, and run 53166306657 measured that this is
++    # the wrong signal: initSpenSdk stores a Spen instance even when the library load failed, because
++    # initialize(Context) returns void and swallows the failure, so the guard never fired and the crash stayed.
++    # The refusal is decided by the failure itself now: the inflate is attempted, and any Throwable ends in the
++    # refusal view. An UnsatisfiedLinkError is an Error rather than an Exception, which is why the handler
++    # catches Throwable.
      invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initSpenSdk()V
  
-+    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->spenInstance:Lcom/samsung/android/sdk/pen/Spen;
++    :try_start_0
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initBinding()V
++    :try_end_0
++    return-void
 +
-+    if-nez v0, :cond_spen_ok
++    :catch_all
++    move-exception v5
 +
 +    const-string v0, "PdfViewerActivity"
 +
-+    const-string v1, "Spen SDK unavailable: showing the refusal view instead of inflating SpenPdfViewer"
++    new-instance v1, Ljava/lang/StringBuilder;
++
++    const-string v2, "Spen SDK unavailable, refusing the view instead of dying: "
++
++    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
++
++    invoke-virtual {v5}, Ljava/lang/Throwable;->toString()Ljava/lang/String;
++
++    move-result-object v2
++
++    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
++
++    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
++
++    move-result-object v1
 +
 +    invoke-static {v0, v1}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
 +
@@ -279,14 +300,14 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
 +    invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 +
 +    iput-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
-+
-+    return-void
-+
-+    :cond_spen_ok
-     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initBinding()V
  
      return-void
-@@ -2358,8 +2532,14 @@
++
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_all
+ .end method
+ 
+ .method public onDestroy()V
+@@ -2358,8 +2550,14 @@
      invoke-virtual {v1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;->clear()V
  
      :cond_2
@@ -301,7 +322,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      iput-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->pdfViewerManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;
  
      iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->scrollBarManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/scroll/PdfScrollBarManager;
-@@ -2880,6 +3060,14 @@
+@@ -2880,6 +3078,14 @@
  
      iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
  
@@ -316,7 +337,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      if-eqz v0, :cond_3
  
      invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getPdfView()Lcom/samsung/android/sdk/view/SpenPdfViewer;
-@@ -3012,6 +3200,13 @@
+@@ -3012,6 +3218,13 @@
  .method public showPageViewPopupWindow()V
      .locals 5
  
