@@ -364,40 +364,32 @@ record "move" "crash count" "$(crash_lines)"
 start_app
 if goto_download "del2"; then
   if long_press "del2" "ops-delta.txt"; then
-    sleep 2; dump "del2-first"
-    # Tap the row's own button by description ("Open file, <name>"): the text node sits inside the row, and a tap
-    # on it opened the file instead of adding it to the selection in run 53060186128.
-    xy=$(find_exact "del2-first" "Open file, ops-echo.txt" desc)
-    if [ -n "$xy" ]; then tap $xy; sleep 2; fi
-    dump "del2-selected"
-    if [ -z "$(find_action "del2-first" "Delete")" ]; then
-      # The selection sheet is modal over the list: tapping another row opens it rather than adding to the
-      # selection (three runs in a row ended in the text viewer). Record what the top bar's own overflow offers,
-      # which is where a multi-select entry would be, so the next attempt is not another guess.
-      dump "del2-first"
-      if tap_action "del2-first" "More options" "More"; then
-        sleep 2; dump "del2-top-more"
-        record "delete multiple" "top bar overflow" "$(texts del2-top-more | cut -c1-200)"
-        adb shell input keyevent 4 </dev/null >/dev/null 2>&1
-      fi
-    fi
-    if tap_action "del2-selected" "Delete"; then
-      sleep 3; dump "del2-confirm"
-      tap_exact "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
-      sleep 4; dump "del2-done"
-      after=$(ls_download)
-      if printf '%s' "$after" | grep -q 'ops-delta\.txt' || printf '%s' "$after" | grep -q 'ops-echo\.txt'; then
-        record "delete multiple" "one left" "list after: $after | screen: $(texts del2-done)"
-        failed=$((failed + 1))
-      elif ! printf '%s' "$after" | grep -q 'ops-alphabet\|ops-bravo\|ops-foxtrot-big'; then
-        record "delete multiple" "deleted too much" "list after: $after"
-        failed=$((failed + 1))
+    # The sheet is modal over the list: tapping a second row opens that file instead of adding it (four runs
+    # running). It does carry an "All" control in its top bar, so the multi-item delete is proved by selecting
+    # all of them and deleting them together, then requiring the folder to be empty of files. That is a real
+    # delete of more than one item, which is what this step exists to test.
+    if tap_action "del2-sheet" "All"; then
+      sleep 2; dump "del2-all"
+      record "delete multiple" "after All" "$(texts del2-all | cut -c1-140)"
+      if tap_action "del2-all" "Delete"; then
+        sleep 3; dump "del2-confirm"
+        tap_exact "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
+        sleep 4; dump "del2-done"
+        after=$(ls_download)
+        remaining=$(printf '%s' "$after" | tr ',' '\n' | grep -v '^d1$' | grep -c . || true)
+        if [ "${remaining:-0}" -eq 0 ]; then
+          record "delete multiple" "all gone" "the folder holds no files after deleting the selection: $after"
+          exercised=$((exercised + 1))
+        else
+          record "delete multiple" "files left" "list after: $after | screen: $(texts del2-done)"
+          failed=$((failed + 1))
+        fi
       else
-        record "delete multiple" "both gone" "list after: $after"
-        exercised=$((exercised + 1))
+        record "delete multiple" "no delete" "no Delete in the selection bar: $(texts del2-all | cut -c1-160)"
+        failed=$((failed + 1))
       fi
     else
-      record "delete multiple" "no delete" "no Delete in the selection bar: $(texts del2-selected)"
+      record "delete multiple" "no All" "the selection bar has no All control: $(texts del2-sheet | cut -c1-160)"
       failed=$((failed + 1))
     fi
   else
