@@ -572,16 +572,28 @@ op_delete() {
 }
 
 # op_restore: the other half of a delete, and the only check anywhere that the Trash can give a file back.
-# Deleting moves the file to <volume>/.Trash (ee/a.smali:33, zm/d.smali:62), and until this row existed
-# nothing in the repository proved a deleted file could come back: the delete row checks the source path is
-# gone, which is true whether the file was restored-able or thrown into a hole. A trash that cannot restore
-# would have passed every check we had.
+# Deleting moves the file into a mirror of its own path under the trash directory - si/b.q (si/b.smali:2306-2783)
+# builds <trashDir>/<original relative path>/.!%#@$ (marker at :2545-2551), which is what makes a restore possible
+# at all - and until this row existed nothing in the repository proved a deleted file could come back: the delete
+# row checks the source path is gone, which is true whether the file was restored-able or thrown into a hole. A
+# trash that cannot restore would have passed every check we had. (ee/a.smali and zm/d.smali are FileFilter.accept
+# implementations that keep .Trash out of listings - they were cited here for years and they are not the move.)
 op_restore() {
   local c screen
   needs delete || { blocked restore "delete did not work, so nothing is in the Trash to restore"; return; }
   launch_home || { record restore "wall" "could not launch" "no device check made"; return; }
   c=$(find_text "Trash") || { record restore "wall" "no Trash tile on the home screen: $(seen)" "no device check made"; return; }
   tap_node "$c"; sleep 2; dump || true
+  # The 30-day notice, checked here because this is the only moment the trash is known to hold something -
+  # the string is local_trash_notify_content_30days_warning (0x7f13035b) and TrashFileListAdapter.makeNotifyText
+  # (:586) puts it on the trash screen. F-053 says nothing in the app expires a trash entry, so this row does not
+  # settle whether the promise is kept; it pins the promise to the screen, so a future change to either is caught.
+  notice=$(find_text "permanently deleted after 30 days") || notice=$(find_scroll "permanently deleted after 30 days" 3)
+  if [ -n "${notice:-}" ]; then
+    record trash_notice "worked" "$(seen)" "the Trash screen carries the 30-day notice at $notice"
+  else
+    fail trash_notice "$(seen)" "no 30-day notice on the Trash screen, and the trash holds $RENAMED: $(row_missing "permanently deleted after 30 days" 3)"
+  fi
   c=$(find_scroll "$RENAMED" 4) || { fail restore "$(row_missing "$RENAMED" 4) on the Trash screen: $(seen)" ""; return; }
   long_press_node "$c"; dump || true
   c=$(find_text "Restore")

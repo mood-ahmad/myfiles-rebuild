@@ -66,6 +66,17 @@ class FileOpsVerdictTests(unittest.TestCase):
         self.assertEqual(0, got.returncode, got.stdout)
         self.assertIn("every file operation worked", got.stdout)
 
+    def test_the_trash_notice_row_is_a_verdict_like_any_other(self):
+        # the 30-day notice is pinned to the Trash screen by a row in file-ops.sh; a run where the notice is
+        # missing must be red, and one where it is present must not be the only row claiming success
+        rows = ["delete\tworked\tscreen\tgone", "trash_notice\tworked\tscreen\tthe notice is there",
+                "restore\tworked\tscreen\tback"]
+        self.assertEqual(0, run(rows).returncode)
+        rows[1] = "trash_notice\tfailed\tscreen\tno 30-day notice on the Trash screen"
+        got = run(rows)
+        self.assertEqual(1, got.returncode, "a missing notice must fail the run")
+        self.assertIn("trash_notice", got.stdout)
+
     def test_a_run_with_no_rows_is_red(self):
         got = run([])
         self.assertEqual(1, got.returncode)
