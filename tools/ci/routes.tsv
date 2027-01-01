@@ -23,6 +23,10 @@
 #   - `@scroll` promises movement instead of a new screen: its row is `stuck` when two swipes leave the
 #     screen identical, because that is the state in which a list's contents were once called absent.
 #   - `@first` promises the section's empty-state text when it finds nothing to open.
+#   - `@image-viewer` is the promise for the image viewer: the resumed activity must be the app's
+#     ImageViewerActivity, the process must be alive, and the screen must carry no text. It replaced
+#     `@blank-screen` on this route, which could only ever report `unverified` - the longest-standing
+#     unknown in every green report until 2027-01-01.
 #   - `@blank-screen` is the promise for a screen that carries no text at all. The image viewer is one:
 #     the dump has no nodes, so nothing can be asserted positively. The route reports `unverified`, never
 #     `ok` - run 53028950813 reported home/images/first ok while standing on the home screen, which is
@@ -38,7 +42,7 @@ home/downloads	home	Downloads	File view
 home/downloads/first	home/downloads	@first	walk probe
 home/docs	home	Docs	TXT
 home/images	home	Images	File view
-home/images/first	home/images	@first	@blank-screen
+home/images/first	home/images	@first	@image-viewer
 home/audio	home	Audio	Audio files
 home/videos	home	Videos	Keep track of all the movies and videos on your phone here.
 # home/videos has no expect text: the only unique text on that screen is its empty state ("No videos"),

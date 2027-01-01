@@ -475,6 +475,37 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
       "no expect text: nothing on this screen was asserted: $(texts)"
     continue
   fi
+  if [ "$(expect_of "$route")" = "@image-viewer" ]; then
+    # An image viewer carries a picture and no text, so there is nothing on the screen to assert - but the
+    # screen it is standing on can be asserted. The resumed activity has to be the app's own
+    # ImageViewerActivity, the process has to be up, and the screen has to carry no text. A tap that
+    # missed leaves the file list resumed, which is exactly how run 53028950813 read this route ok while
+    # standing on the wrong screen.
+    if ! alive; then
+      shot "$route"
+      crash_block
+      record "$route" "crash" "-" "process gone after opening the image"
+      SIG[$route]=$(sig)
+      continue
+    fi
+    RESUMED=$(adb shell dumpsys activity activities </dev/null 2>/dev/null | grep -m1 -E 'mResumedActivity|topResumedActivity' | tr -d '\r')
+    # Some images print the resumed line only under a different dump; the focused window names the same
+    # activity, so it is a fallback and not a weaker check - it still has to name the viewer.
+    [ -n "$RESUMED" ] || RESUMED=$(focus)
+    if [ "$(is_blank && echo blank || echo content)" != "blank" ]; then
+      record "$route" "wrong-screen" "content" "the image viewer should carry no text, but the screen does: $(texts)"
+      SIG[$route]=$(sig)
+      continue
+    fi
+    case "$RESUMED" in
+      *ImageViewerActivity*)
+        record "$route" "ok" "blank" "resumed activity is the image viewer and the screen carries no text: $RESUMED" ;;
+      *)
+        record "$route" "wrong-screen" "blank" "the resumed activity is not the image viewer: ${RESUMED:-no resumed activity line}" ;;
+    esac
+    SIG[$route]=$(sig)
+    continue
+  fi
   if [ "$(expect_of "$route")" = "@blank-screen" ]; then
     # The tap is proved by the screen going blank while the process stays up, which is not the same as
     # the right screen opening. A green line has to assert something, so this one does not claim ok.
