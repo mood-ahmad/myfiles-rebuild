@@ -44,7 +44,7 @@ tools/ci/ui-walk.sh	aosp-smoke.sh	a route's promise is not kept, a route records
 tools/ci/file-ops.sh	aosp-smoke.sh	an operation fails or the harness cannot reach the folder browser	tests/test_fileops_verdict.py	proved
 tools/ci/aosp-smoke.sh	workflow	a walk route, a file operation, a crash, or the publish step fails [needs adb and an emulator; the harness has neither]	-	cannot-be-driven-here
 tools/ci/update-channel.sh	workflow	the update channel answers with the wrong version or asset	tests/test_ci_command_timeouts.py	function-level
-tools/ci/compress-failure.sh	workflow	a compression failure is not surfaced	tests/test_ci_command_timeouts.py	function-level
+tools/ci/compress-failure.sh	workflow	the archive is still there after the forced failure, or was never created	tests/test_compress_verdict.py [the verdict is tools/ci/compress_verdict.py; the device flow that feeds it is not drivable here]	proved
 tools/ci/emulator-compress-failure.sh	workflow	as compress-failure.sh, on an emulator [needs an emulator]	-	cannot-be-driven-here
 tools/ci/emulator-update-channel.sh	workflow	as update-channel.sh, on an emulator [needs an emulator]	-	cannot-be-driven-here
 tools/ci/platform-surface.sh	workflow	the platform surface differs from the recording [needs a device to record the surface]	-	cannot-be-driven-here

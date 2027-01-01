@@ -375,22 +375,28 @@ listing > "$OUT/listing-after.txt"
 dump "after"
 adb logcat -d -t 3000 </dev/null 2>/dev/null | grep -i "$PKG\|Compress\|Source file not found\|zip" | tail -80 > "$OUT/logcat.txt"
 
-if [ -z "$seen" ]; then
+# The verdict is a program (tools/ci/compress_verdict.py), not the last lines of this script, so it can be
+# tested: the three answers are "seen and gone" (the cleanup ran), "seen and still there" (the defect), and
+# "never seen" (the run proves nothing, which must not read as a pass). This script keeps only the device work.
+now=$(zip_state)
+state=$($PY tools/ci/compress_verdict.py --seen "$seen" --now "$now")
+rc=$?
+verdict_name=$(printf '%s' "$state" | cut -f1)
+verdict_text=$(printf '%s' "$state" | cut -f2)
+if [ "$verdict_name" = "never-created" ]; then
   record "archive" "never-created" "no zip appeared at all; the operation failed before it wrote anything"
-  echo "::error::the archive was never created, so there is nothing to clean up and this run proves nothing" >&2
-  exit 1
+else
+  record "result" "$verdict_name" "$verdict_text"
 fi
-
-if [ -z "$(zip_state)" ]; then
-  record "result" "gone" "the archive was seen ($seen) and is not there any more"
-  echo "== the archive was seen ($seen) and is gone after the forced failure =="
+if [ "$rc" -eq 0 ]; then
+  echo "== $verdict_text =="
   exit 0
 fi
-
-record "result" "still-there" "$(zip_state)"
-echo "::error::the half-written archive survived the failure: $(zip_state)" >&2
-echo "   listing after:" >&2
-cat "$OUT/listing-after.txt" >&2
+echo "::error::$verdict_text" >&2
+if [ "$verdict_name" = "still-there" ]; then
+  echo "   listing after:" >&2
+  cat "$OUT/listing-after.txt" >&2
+fi
 exit 1
 
 # (touch: the push trigger runs this scenario; see the on: block)
