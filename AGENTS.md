@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: cbe749ad1a4c41397c75da99f0909bc32d3bc1fb -->
+<!-- state_commit: 0f05142b57f2aa8b0e06d8caa773e195dbcb3cf6 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -81,10 +81,8 @@ PDF-viewer dependency: `SpenPdfViewer` calls `SpenResources.Native_ClearResource
 fast APK has no matching native libraries because they are intentionally stripped. The ARM64 runner
 can boot the native emulator, but the official Android SDK's Linux native build tools are x86_64-only;
 attempting to install/use them on ARM64 stops before APK build. The workflow now builds one unstripped APK
-on x86_64 and transfers it as an artifact to the native ARM64 runtime job. The first split-job run on `3317dd77` passed preflight and entered the unstripped APK build; the next run on
-`cbe749ad` stopped at the AGENTS freshness gate because its marker named a non-existent commit
-(`66bb8809`). The marker is corrected here before another run. The API-34 ARM64 emulator test has not
-yet reached installation. Native PDF runtime verification remains pending.
+on x86_64 and transfers it as an artifact to the native ARM64 runtime job. The API-34 ARM64 emulator test
+has not yet reached installation. Native PDF runtime verification remains pending.
 
 **The fast preflight executes the actual source gates (2027-01-01).** It applies the ordered patches in a
 temporary copy, runs the build's API-34 compatibility patch, compares class references against the

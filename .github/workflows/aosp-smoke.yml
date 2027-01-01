@@ -322,44 +322,28 @@ jobs:
               echo '```'
             fi
           } >> "$GITHUB_STEP_SUMMARY"
-          DIR="run-${GITHUB_RUN_ID}-api${{ matrix.api_level }}"
-          URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          W="$RUNNER_TEMP/reports-repo"
-          rm -rf "$W"
-          # A clone of the reports branch when it exists, a fresh orphan when it does not. The token is a
-          # masked secret, so it cannot leak into a log through a failed command line.
-          if ! git clone -q --depth 1 --branch ci-reports "$URL" "$W" 2>/dev/null; then
-            mkdir -p "$W"
-            git -C "$W" init -q
-            git -C "$W" checkout -q --orphan ci-reports
-            git -C "$W" remote add origin "$URL"
+          # The publishing rules live in a script, so they can be proved without a device: a run with no
+          # report.txt is refused rather than committed as an empty directory, and a logcat tail is
+          # published only when the run did not pass. tools/ci/test-publish-reports.sh shows both outcomes
+          # against a bare repository, including the refusal.
+          set +e
+          bash tools/ci/publish-reports.sh \
+            --reports "$RUNNER_TEMP/reports" \
+            --run-id "$GITHUB_RUN_ID" --api "${{ matrix.api_level }}" \
+            --arch "${{ inputs.arch || 'x86_64' }}" --sha "$GITHUB_SHA" \
+            --status "${{ job.status }}" \
+            --remote "$URL"
+          publish_rc=$?
+          set -e
+          if [ "$publish_rc" -eq 4 ]; then
+            # The evidence was never written: say so where a person will see it, and do not commit a
+            # directory that answers nothing.
+            echo "::warning::run ${GITHUB_RUN_ID} produced no report.txt, so no evidence was published"
+            {
+              echo "### No evidence was published for api${{ matrix.api_level }} ${GITHUB_SHA:0:8}"
+              echo 'The judge wrote no `report.txt`, so the run directory would have been empty. The run page is the only record.'
+            } >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$publish_rc" -ne 0 ]; then
+            echo "::warning::could not publish the evidence to the ci-reports branch; the run page summary above is the only copy"
           fi
-          git -C "$W" config user.name "ci-reports"
-          git -C "$W" config user.email "ci-reports@users.noreply.github.com"
-          mkdir -p "$W/$DIR"
-          cp -r "$RUNNER_TEMP/reports/." "$W/$DIR"/ 2>/dev/null || true
-          printf 'run\t%s\nsha\t%s\napi\t%s\narch\t%s\nat\t%s\n' \
-            "$GITHUB_RUN_ID" "$GITHUB_SHA" "${{ matrix.api_level }}" "${{ inputs.arch || 'x86_64' }}" \
-            "$(date -u +%FT%TZ)" > "$W/$DIR/run.txt"
-          printf '%s\t%s\t%s\t%s\n' "$GITHUB_RUN_ID" "${{ matrix.api_level }}" "${GITHUB_SHA:0:8}" \
-            "$(date -u +%FT%TZ)" >> "$W/index.tsv"
-          git -C "$W" add -A
-          if git -C "$W" diff --cached --quiet; then
-            echo "nothing to publish"
-            exit 0
-          fi
-          git -C "$W" commit -q -m "ci: evidence for run ${GITHUB_RUN_ID} (api ${{ matrix.api_level }}, ${GITHUB_SHA:0:8})"
-          # Two runs of the same head push here at the same time - 33 and 34 always do - so a rejected
-          # push is expected and answered by replaying the commit on top of the newer branch, not by
-          # failing the run.
-          for i in 1 2 3 4 5; do
-            if git -C "$W" push -q origin HEAD:ci-reports 2>/dev/null; then
-              echo "published to the ci-reports branch as $DIR"
-              exit 0
-            fi
-            sleep $((i * 3))
-            git -C "$W" fetch -q origin ci-reports 2>/dev/null || true
-            git -C "$W" rebase -q origin/ci-reports 2>/dev/null || true
-          done
-          echo "::warning::could not publish the evidence to the ci-reports branch; the run page summary above is the only copy"
           exit 0
