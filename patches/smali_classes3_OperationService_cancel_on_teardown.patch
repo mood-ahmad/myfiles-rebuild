@@ -22,7 +22,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/operation/Oper
      invoke-super {p0, p1, p2}, Landroid/app/Service;->onTimeout(II)V
  
      new-instance v0, Ljava/lang/StringBuilder;
-@@ -1295,3 +1302,59 @@
+@@ -1295,3 +1302,47 @@
  
      return-void
  .end method
@@ -70,15 +70,3 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/operation/Oper
 +    return-void
 +.end method
 +
-+.method public final onTimeout(I)V
-+    .locals 2
-+
-+    # The platform calls this one for a foreground service type with a time limit, dataSync among them. The
-+    # class only overrode the API-35 onTimeout(II), so at the dataSync deadline the default handler ran, the
-+    # service was never stopped and the queued operations died with the process.
-+    invoke-direct {p0}, Lcom/sec/android/app/myfiles/presenter/operation/OperationService;->cancelAllOperations()V
-+
-+    invoke-super {p0, p1}, Landroid/app/Service;->onTimeout(I)V
-+
-+    return-void
-+.end method
