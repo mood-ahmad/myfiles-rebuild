@@ -1471,6 +1471,7 @@ this one:
 - `docs/audit-programme.md` - the owner's standing instruction to keep auditing, and the programme it sets.
 - `docs/audit-cycle1.md` - the first audit's findings, kept as history.
 - `docs/audit-audit4.md` - the fourth audit's register: one row per finding and per area swept, 61 rows,
+- `docs/census-dataflow-delta.md` - the 66 rows the prototype moves, with the instruction that decided each; unclassified working record, nothing applied to the census.
 - `docs/census-dataflow-design.md` - the resource census rewrite: the graph and the transfer function it is built from, the six prototype bugs the five-row harness found, and the acceptance test as a number. Read it before touching the census.
   and the coverage claim the rest of this work is measured against.
 - `docs/brief-2027-01-01.md` - the one-page state of the branch: what is built, what is proved, what is
