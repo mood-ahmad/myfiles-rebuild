@@ -62,7 +62,6 @@ class ManageStorageNavigationTests(unittest.TestCase):
         with open(patch, encoding="utf-8") as fh:
             source = fh.read()
         self.assertIn("Activity;->setIntent(Landroid/content/Intent;)V", source)
-        self.assertIn("invoke-static {p0, p1}, Lxm/l;->y", source) if False else None
         # The assignment must be in onNewIntent before the no-storage-permission branch
         # hands control to xm.l.y(), which clones Activity.getIntent().
         main = os.path.join(ROOT, "tree", "smali_classes3", "com", "sec", "android",
