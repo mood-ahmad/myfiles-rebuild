@@ -2,17 +2,16 @@
 """The operation service must cancel its registered work on every teardown path - and the activity must not.
 
 Two defects this holds shut. `OperationService.onDestroy` logged and called super with every running operation
-still registered, so a teardown dropped the queue. And the class overrode only the API-35 `onTimeout(int, int)`
-shortService callback, never `onTimeout(int)`, which is the one the platform calls for a foreground service type
-with a time limit (`dataSync` among them) - so at the dataSync deadline the default handler ran, the app never
-stopped the service, and the queued operations died with the process.
+still registered, so a teardown dropped the queue. The service is declared `dataSync`, whose time-limit callback
+is API-35 `onTimeout(int, int)`; the existing override stopped the service but did not cancel the registered
+operations first, so a timed-out operation could leave its partial destination behind.
 
 The fix is one cancel path - `cancelAllOperations()`, which cancels each registered operation through the app's
 own `qm/k.b(I)`, the call the progress dialog's cancel button makes, whose writer deletes the partial destination
 (`cg/a.smali:3924-3944`). This check reads the tree, follows a one-level call into a private method of the same
 class, and fails when:
   - OperationService.onDestroy does not cancel before super;
-  - OperationService.onTimeout(int) is missing, or does not cancel;
+  - OperationService.onTimeout(int, int) is missing, does not cancel before `stopSelf()`, or does not stop the service;
   - a cancel appears in the activity's teardown, OperationDelegate.onDestroy - leaving the screen must keep the
     copy running, and that would turn "keeps going" into "press back and your copy dies".
 
@@ -96,13 +95,18 @@ def main(argv=None):
             bad.append("OperationService.onDestroy cancels only after super.onDestroy() - the service is already "
                        "torn down at that point")
 
-    if "onTimeout(I)" not in service:
-        bad.append("OperationService does not override onTimeout(int) - the dataSync deadline callback - so the "
-                   "default handler runs, the app never stops the service, and the queued operations die with the "
-                   "process")
-    elif not cancels(service["onTimeout(I)"], service_by_name):
-        bad.append("OperationService.onTimeout(int) does not cancel the registered operations (%s) before it stops"
-                   % CANCEL)
+    if "onTimeout(II)" not in service:
+        bad.append("OperationService does not override onTimeout(int, int), the API-35 dataSync timeout callback")
+    else:
+        timeout = service["onTimeout(II)"]
+        if not cancels(timeout, service_by_name):
+            bad.append("OperationService.onTimeout(int, int) does not cancel the registered operations (%s)"
+                       % CANCEL)
+        if "Landroid/app/Service;->stopSelf()V" not in timeout:
+            bad.append("OperationService.onTimeout(int, int) does not stop the timed-out service")
+        elif "cancelAllOperations" in timeout and timeout.index("cancelAllOperations") > timeout.index(
+                "Landroid/app/Service;->stopSelf()V"):
+            bad.append("OperationService.onTimeout(int, int) stops the service before cancelling its operations")
 
     if "onDestroy()" in delegate and cancels(delegate["onDestroy()"], delegate_by_name):
         bad.append("OperationDelegate.onDestroy cancels the operations - leaving the screen would kill a running "
@@ -113,7 +117,7 @@ def main(argv=None):
         for b in bad:
             print("             %s" % b)
         return 1
-    print("OK: onDestroy and onTimeout(int) both cancel the registered operations; the activity's teardown does not")
+    print("OK: onDestroy and the dataSync onTimeout(int, int) both cancel before teardown; the activity's teardown does not")
     return 0
 
 
