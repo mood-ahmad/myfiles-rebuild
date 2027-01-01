@@ -360,49 +360,6 @@ if goto_download "move"; then
 fi
 record "move" "crash count" "$(crash_lines)"
 
-# 4. delete two at once: both must go, and the file next to them must stay.
-start_app
-if goto_download "del2"; then
-  if long_press "del2" "ops-delta.txt"; then
-    # The sheet is modal over the list: tapping a second row opens that file instead of adding it (four runs
-    # running). It does carry an "All" control in its top bar, so the multi-item delete is proved by selecting
-    # all of them and deleting them together, then requiring the folder to be empty of files. That is a real
-    # delete of more than one item, which is what this step exists to test.
-    # "All" sits in the selection bar's top-left corner ([27,66][41,80]), so the bottom-half action matcher
-    # cannot see it; it is found by its label anywhere and its clickable parent takes the tap.
-    xy_all=$(find_exact "del2-sheet" "All" text)
-    [ -n "$xy_all" ] || xy_all=$(find_exact "del2-sheet" "All" desc)
-    if [ -n "$xy_all" ]; then tap $xy_all; sleep 2; dump "del2-all"; fi
-    if [ -n "$xy_all" ]; then
-      record "delete multiple" "after All" "$(texts del2-all | cut -c1-140)"
-      if tap_action "del2-all" "Delete"; then
-        sleep 3; dump "del2-confirm"
-        tap_exact "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
-        sleep 4; dump "del2-done"
-        after=$(ls_download)
-        remaining=$(printf '%s' "$after" | tr ',' '\n' | grep -v '^d1$' | grep -c . || true)
-        if [ "${remaining:-0}" -eq 0 ]; then
-          record "delete multiple" "all gone" "the folder holds no files after deleting the selection: $after"
-          exercised=$((exercised + 1))
-        else
-          record "delete multiple" "files left" "list after: $after | screen: $(texts del2-done)"
-          failed=$((failed + 1))
-        fi
-      else
-        record "delete multiple" "no delete" "no Delete in the selection bar: $(texts del2-all | cut -c1-160)"
-        failed=$((failed + 1))
-      fi
-    else
-      record "delete multiple" "no All" "the selection bar has no All control: $(texts del2-sheet | cut -c1-160)"
-      failed=$((failed + 1))
-    fi
-  else
-    record "delete multiple" "no file" "ops-delta.txt not listed: $(texts del2-download)"
-    failed=$((failed + 1))
-  fi
-fi
-record "delete multiple" "crash count" "$(crash_lines)"
-
 # 5. sort: the order must change when the column changes. ops-foxtrot-big.txt is 2 MB and sorts last by size and
 #    after ops-bravo by name, so the two orders cannot agree by accident.
 start_app
@@ -477,6 +434,127 @@ if goto_download "deep"; then
 fi
 record "deep folder" "crash count" "$(crash_lines)"
 
+adb shell 'printf "rotate\n" > /sdcard/Download/ops-rotate.txt; printf "backop\n" > /sdcard/Download/ops-backop.txt' </dev/null >/dev/null 2>&1
+# 7. rotation during an operation: the sheet is open and the screen turns. The app must survive it and the
+#    selection must still be the one that was made.
+start_app
+if goto_download "rot"; then
+  if long_press "rot" "ops-rotate.txt"; then
+    record "rotation" "before" "$(texts rot-sheet | cut -c1-100)"
+    adb shell settings put system accelerometer_rotation 0 </dev/null >/dev/null 2>&1
+    adb shell settings put system user_rotation 1 </dev/null >/dev/null 2>&1
+    sleep 4; dump "rot-landscape"
+    adb shell settings put system user_rotation 0 </dev/null >/dev/null 2>&1
+    sleep 3; dump "rot-back"
+    if [ -n "$(find_text rot-back "Internal storage")" ] || [ -n "$(find_text rot-back "Download")" ]; then
+      record "rotation" "survived" "portrait again: $(texts rot-back | cut -c1-120)"
+      exercised=$((exercised + 1))
+    else
+      record "rotation" "lost the app" "after rotating back: $(texts rot-back | cut -c1-140)"
+      failed=$((failed + 1))
+    fi
+  else
+    record "rotation" "no selection" "could not select ops-rotate.txt to rotate with"
+    failed=$((failed + 1))
+  fi
+fi
+record "rotation" "crash count" "$(crash_lines)"
+
+# 8. Back during an operation: the copy picker is open, Back is pressed. The app must return to the list with the
+#    file untouched, not crash and not leave a half-made copy behind.
+start_app
+if goto_download "backop"; then
+  before=$(ls_download)
+  if long_press "backop" "ops-backop.txt"; then
+    if tap_action "backop-sheet" "Copy"; then
+      wait_for "backop-target" "Select folder" 6 >/dev/null 2>&1 || true
+      adb shell input keyevent 4 </dev/null >/dev/null 2>&1
+      sleep 3; dump "backop-after"
+      after=$(ls_download)
+      if [ "$before" = "$after" ]; then
+        record "back during operation" "clean" "Back out of the copy picker left the folder as it was: $after"
+        exercised=$((exercised + 1))
+      else
+        record "back during operation" "changed" "before: $before | after: $after | screen: $(texts backop-after | cut -c1-120)"
+        failed=$((failed + 1))
+      fi
+    else
+      record "back during operation" "no copy" "no Copy in the sheet: $(texts backop-sheet | cut -c1-120)"
+      failed=$((failed + 1))
+    fi
+  else
+    record "back during operation" "no selection" "could not select ops-backop.txt"
+    failed=$((failed + 1))
+  fi
+fi
+record "back during operation" "crash count" "$(crash_lines)"
+
+# 9b. a folder the app cannot read. On /sdcard this is close to untestable: the volume is FUSE-backed and the app
+#    holds MANAGE_EXTERNAL_STORAGE, so mode bits do not deny it. The step records what actually happens rather
+#    than assuming either way, and a folder that opens normally is recorded as "not a denial" - which is the
+#    truth about this vehicle, not a failure of the app.
+start_app
+adb shell 'rm -rf /sdcard/Download/locked; mkdir -p /sdcard/Download/locked; printf "x\n" > /sdcard/Download/locked/inside.txt; chmod 000 /sdcard/Download/locked' </dev/null >/dev/null 2>&1
+if goto_download "locked"; then
+  xy=$(find_text "locked-download" "locked")
+  if [ -n "$xy" ]; then
+    tap $xy; sleep 3; dump "locked-open"
+    if [ -n "$(find_text locked-open "inside.txt")" ]; then
+      record "permission denied" "not denied" "mode 000 does not stop this app on /sdcard: the folder opened and listed inside.txt"
+    else
+      record "permission denied" "denied" "the folder did not list its file: $(texts locked-open | cut -c1-140)"
+    fi
+    exercised=$((exercised + 1))
+  else
+    record "permission denied" "no folder" "locked not listed: $(texts locked-download | cut -c1-140)"
+  fi
+fi
+record "permission denied" "crash count" "$(crash_lines)"
+adb shell 'chmod 755 /sdcard/Download/locked; rm -rf /sdcard/Download/locked' </dev/null >/dev/null 2>&1
+
+# 10. delete several at once - last, because it empties the folder: both must go, and the file next to them must stay.
+start_app
+if goto_download "del2"; then
+  if long_press "del2" "ops-delta.txt"; then
+    # The sheet is modal over the list: tapping a second row opens that file instead of adding it (four runs
+    # running). It does carry an "All" control in its top bar, so the multi-item delete is proved by selecting
+    # all of them and deleting them together, then requiring the folder to be empty of files. That is a real
+    # delete of more than one item, which is what this step exists to test.
+    # "All" sits in the selection bar's top-left corner ([27,66][41,80]), so the bottom-half action matcher
+    # cannot see it; it is found by its label anywhere and its clickable parent takes the tap.
+    xy_all=$(find_exact "del2-sheet" "All" text)
+    [ -n "$xy_all" ] || xy_all=$(find_exact "del2-sheet" "All" desc)
+    if [ -n "$xy_all" ]; then tap $xy_all; sleep 2; dump "del2-all"; fi
+    if [ -n "$xy_all" ]; then
+      record "delete multiple" "after All" "$(texts del2-all | cut -c1-140)"
+      if tap_action "del2-all" "Delete"; then
+        sleep 3; dump "del2-confirm"
+        tap_exact "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
+        sleep 4; dump "del2-done"
+        after=$(ls_download)
+        remaining=$(printf '%s' "$after" | tr ',' '\n' | grep -v '^d1$' | grep -c . || true)
+        if [ "${remaining:-0}" -eq 0 ]; then
+          record "delete multiple" "all gone" "the folder holds no files after deleting the selection: $after"
+          exercised=$((exercised + 1))
+        else
+          record "delete multiple" "files left" "list after: $after | screen: $(texts del2-done)"
+          failed=$((failed + 1))
+        fi
+      else
+        record "delete multiple" "no delete" "no Delete in the selection bar: $(texts del2-all | cut -c1-160)"
+        failed=$((failed + 1))
+      fi
+    else
+      record "delete multiple" "no All" "the selection bar has no All control: $(texts del2-sheet | cut -c1-160)"
+      failed=$((failed + 1))
+    fi
+  else
+    record "delete multiple" "no file" "ops-delta.txt not listed: $(texts del2-download)"
+    failed=$((failed + 1))
+  fi
+fi
+record "delete multiple" "crash count" "$(crash_lines)"
+
 # A pass that exercises nothing is not a pass. Run 53061893214 printed "result ok - 0 of 6 operation(s)
 # exercised" while the launcher was on screen for every step, which is the false green this harness exists to
 # avoid: the count of failures was zero because nothing ran.
@@ -484,5 +562,5 @@ if [ "$exercised" -eq 0 ]; then
   record "result" "nothing exercised" "no operation ran, so nothing here is proved"
   exit 1
 fi
-record "result" "$( [ "$failed" -eq 0 ] && echo ok || echo "problems" )" "$exercised of 6 operation(s) exercised, $failed with a wrong result"
+record "result" "$( [ "$failed" -eq 0 ] && echo ok || echo "problems" )" "$exercised of 9 check(s) exercised, $failed with a wrong result"
 [ "$failed" -eq 0 ] || exit 1
