@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 85343274722eeda7b20fd5f1cc0a085ae0155ff7 -->
+<!-- state_commit: c22954aba7da3b325e8baafee10ce39a739083c8 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -209,7 +209,7 @@ is not `ok` now keeps its `ui-<route>.xml` and a `tap-<route>.txt` with the coor
 screen it tapped them on; `ok` and `skipped` rows are left out so the artifact keeps its size.
 
 **The programme's route count went stale the hour a route was added (2027-01-01).** `docs/audit-programme.md`
-said 24 routes while the table held 25 - the same rot the bar section had this morning, one file over. It says 25 and names the command that produces the number, and
+said one fewer route than the table held - the same rot the bar section had this morning, one file over. It says 25 and names the command that produces the number, and
 `test_the_programme_anchors_its_route_count_too` applies the AGENTS.md rule to that file as well. The doc also
 says what `home/trash` is for: Trash is backed by Samsung's `sectrash` provider, which AOSP does not have, so the
 route records what the app does when the provider behind the screen is missing.
