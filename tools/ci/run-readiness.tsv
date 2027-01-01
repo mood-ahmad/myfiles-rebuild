@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+138fcbc9	docs	4	docs: the seven stream rows read to their method ends - six leaks, one census misread (F-078)
 0e41fc11	docs	4	docs: F-069 is a hand-off into rg/c, which closes its cursors - third over-read of the same kind
 136cef2f	tests,docs	6	census: a database from the SQLiteOpenHelper is the helper's, not a leak (F-077)
 f8b6d524	docs	4	docs: F-069 is a leak, not a hand-off - the register is reused for the result and the cursor goes

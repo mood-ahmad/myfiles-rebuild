@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0e41fc11545a8baac851160baaadd623fefd3741 -->
+<!-- state_commit: 138fcbc99b711a56452b72575f10133083a140da -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1857,7 +1857,7 @@ of the register. None of them is an agent's to decide.
 
 **Unread and deliberately so**: 22 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 1
 cursor (F-076, where the guard and the census disagree and the guard is right), 14 executors with neither a
-shutdown nor a field holding them, 7 streams (read: six leaks, one census misread - F-078) - and 43
+shutdown nor a field holding them, 7 streams (read: one census misread, one hand-off to `Archive.close()`, five unresolved - F-078) - and 43
 observer/receiver registrations have no unregister in their class. Do not rank them without reading them; that rule
 exists because this table produced two corrections in one afternoon. The 20 executors in a static field are the
 first family answered rather than counted: `process-lifetime`, with the field named in the row.
