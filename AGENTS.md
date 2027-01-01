@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0fc6d929d21a825272aae58d87562ee5cddffb81 -->
+<!-- state_commit: 0f2bfad270e135da03182b51858a577f61695091 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1645,6 +1645,7 @@ shown to fail on the tree without it before it was merged:
 | --- | --- | --- | --- |
 | `6d8a170f` | `20e0c8e8` | A `StatFs` read that throws is unknown space, and unknown space is refused, not treated as free. | `tools/tests/test_low_space_gate_patch.py` reads the patch `main` ships: it fails on the unfixed patch and on a `return v0`, passes on the fix. |
 | `dc8b001e` | `20d95e34` | The zip writer writes the whole buffer, and fails instead of spinning on a zero-byte write. | The guard exits 1 on the pristine tree naming all five raw writes and "0 call sites go through the helper, expected 5"; 0 on the patched tree; 94 patches at zero offset. |
+| `2fab10b9` | `0f2bfad2` | Operations registered with the operation service are cancelled when the service is torn down. `onTimeout()` logs and calls `stopSelf()` without touching a registered operation, so at the platform's dataSync deadline the process can go away with work still queued and a destination half written. Cancelling goes through the app's own cancel path (`qm/k.b(I)`), whose writer deletes the partial destination. The activity's teardown stays a bridge to super: leaving the screen must not cancel a copy. | The guard exits 1 on the tree without the patch, naming `OperationService.onDestroy` and `Lqm/k;->b(I)V`, and 0 with it; a fresh decode of the shipped base APK takes all 95 patches at zero offset and the suite reads `verify: OK`. |
 
 **Rejected, and why.**
 
