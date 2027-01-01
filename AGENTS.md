@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3660f559d0dd579b6538e8ee298d73c55dfc380e -->
+<!-- state_commit: 1a9e38a93a8ce1b0bc421510d026007d0585224f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -220,6 +220,15 @@ but the upload step lists its files one by one and neither pattern was in the li
 none of them. Same shape as everything else today: the thing existed and nothing took it anywhere. Both are in
 the upload now, and a test refuses a workflow that leaves them out. The `home/trash` question is still open
 because the dump was dropped, not because it was not made.
+
+**The home Trash tile sits under the search bar (2027-01-01).** Run `53119205905` finally carried the tap
+log: `tapped Trash at 93 601` on a 320x640 screen, and the screen that opened is the app's search screen. `93
+601` is inside the bottom strip the walk already refuses for a scrolled find - `SAFE_BOTTOM` is 560 - but a
+direct hit skipped that check and tapped anyway. A direct hit in the strip now scrolls once and re-finds; if
+the node is still there it is genuinely bottom-anchored (the search bar itself is) and its coordinates stand.
+The walk also keeps the dump the tap was computed from, `ui-<route>-before.xml`, because the dump taken
+afterwards answers a different question: `home/trash`'s kept dump was the search screen and could not say
+where "Trash" was.
 
 ## Where the work stands (2027-01-01)
 

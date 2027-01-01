@@ -97,7 +97,14 @@ record() {
   # keeps its size.
   case "$2" in
     ok|skipped) ;;
-    *) [ -f "$OUT/ui.xml" ] && cp "$OUT/ui.xml" "$OUT/ui-$(printf '%s' "$1" | tr '/' '_').xml" 2>/dev/null ;;
+    *)
+      if [ -f "$OUT/ui.xml" ]; then
+        cp "$OUT/ui.xml" "$OUT/ui-$(printf '%s' "$1" | tr '/' '_').xml" 2>/dev/null
+      fi
+      if [ -f "$OUT/.pretap.xml" ]; then
+        cp "$OUT/.pretap.xml" "$OUT/ui-$(printf '%s' "$1" | tr '/' '_')-before.xml" 2>/dev/null
+      fi
+      ;;
   esac
 }
 
@@ -177,7 +184,21 @@ find_scrolled() {
   # in a subshell never comes back, which is why the first version reported "0 swipe(s)" after swiping.
   printf '0' > "$OUT/.scrolled"
   coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
-  [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+  if [ -n "$coords" ]; then
+    # A direct hit can still sit in the bottom strip. The home screen's Trash tile does: its centre is at
+    # y=601 on a 320x640 screen, under the search bar, so tapping it opened Search (run 53119205905, tap log
+    # `tapped Trash at 93 601`). Scroll once and re-find. If the node is still in the strip afterwards it is
+    # genuinely bottom-anchored - the search bar itself is - and its coordinates are the right ones.
+    if tap_below_fold "$coords"; then
+      printf '%s\n' "$coords"; return 0
+    fi
+    swipe_up
+    dump || return 1
+    SCROLLED=1
+    printf '1' > "$OUT/.scrolled"
+    coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
+    [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
+  fi
   for i in $(seq 1 "$SCROLLS"); do
     swipe_up
     dump || return 1
@@ -553,6 +574,10 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
 
   printf 'tapped %s at %s; screen before: %s\n' "$selector" "$coords" "$(texts)" \
     > "$OUT/tap-$(printf '%s' "$route" | tr '/' '_').txt"
+  # The dump the tap was computed from. The dump taken afterwards is the screen the route landed on, which is
+  # a different question: `home/trash`'s kept dump was the search screen, so it could not say which node
+  # carried "Trash" or where it sat.
+  cp "$OUT/ui.xml" "$OUT/.pretap.xml" 2>/dev/null || true
   # shellcheck disable=SC2086
   tap $coords
   if ! wait_for_change "$local_before"; then
