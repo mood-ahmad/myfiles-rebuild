@@ -120,6 +120,9 @@ jobs:
           test -f "$SDK/platforms/android-34/data/api-versions.xml"
           echo "API_XML=$SDK/platforms/android-34/data/api-versions.xml" >> "$GITHUB_ENV"
 
+      - name: Fast preflight before APK build
+        run: bash tools/pipeline/preflight.sh --guards
+
       - name: Build the APK
         if: env.KS_B64 != ''
         run: |
