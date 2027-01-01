@@ -75,17 +75,26 @@ snapshot() {  # $1 = label
   echo "-- $label: $(tr '\n' '|' < "$FL/texts-$label.txt" | cut -c1-400)"
 }
 
-tap_allow() {  # tap the permission dialog's own Allow, the way he did
+tap_allow() {  # tap the permission dialog's own Allow, the way he did, and prove the dialog closed
   local attempt text coord
   for attempt in 1 2 3 4 5; do
     timeout 12s adb shell uiautomator dump /data/local/tmp/fl-tap.xml > /dev/null 2>&1
     adb pull /data/local/tmp/fl-tap.xml "$FL/ui-tap.xml" > /dev/null 2>&1
-    for text in "Allow" "While using the app" "ALLOW"; do
-      coord=$(python3 tools/ci/uiauto.py find "$FL/ui-tap.xml" text "$text" 2>/dev/null)
+    for text in "ALLOW" "Allow" "While using the app"; do
+      # `exact`, not `find`: the dialog's message is "Allow My Files to send you notifications?", which
+      # contains "Allow", and the substring search tapped that sentence instead of the button - run
+      # 53166095609 tapped at 160 280, the dialog stayed up, and the permission was never granted.
+      coord=$(python3 tools/ci/uiauto.py exact "$FL/ui-tap.xml" text "$text" 2>/dev/null)
       if [ -n "$coord" ]; then
-        echo "tapped the dialog's '$text' at $coord"
+        echo "tapped the dialog's '$text' at $coord (exact match)"
         adb shell input tap $coord
-        return 0
+        sleep 2
+        timeout 12s adb shell uiautomator dump /data/local/tmp/fl-tap2.xml > /dev/null 2>&1
+        adb pull /data/local/tmp/fl-tap2.xml "$FL/ui-tap2.xml" > /dev/null 2>&1
+        if [ -z "$(python3 tools/ci/uiauto.py exact "$FL/ui-tap2.xml" text "$text" 2>/dev/null)" ]; then
+          return 0
+        fi
+        echo "the dialog is still up after tapping '$text'"
       fi
     done
     sleep 2
@@ -116,9 +125,20 @@ echo "== granting the runtime permission the dialog asks for =="
 tap_allow; echo "tap-allow exit: $?"
 sleep 3; snapshot 08
 
+echo "== the grant the dialog was asked for =="
+adb shell dumpsys package "$PKG" 2>/dev/null | sed -n '/runtime permissions:/,/^$/p' > "$FL/grants-after-dialog.txt"
+head -8 "$FL/grants-after-dialog.txt"
+if ! grep -q "android.permission.POST_NOTIFICATIONS: granted=true" "$FL/grants-after-dialog.txt"; then
+  echo "::error::the dialog was dismissed without granting POST_NOTIFICATIONS, so this run would measure the state after a denial; see $FL/grants-after-dialog.txt"
+  adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus' | head -2
+  exit 1
+fi
+
 echo "== granting all-files access, which is what the settings toggle does =="
 adb shell appops set "$PKG" MANAGE_EXTERNAL_STORAGE allow
 sleep 2
+echo "== screen in front before leaving the settings page =="
+adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus' | head -2 | tee "$FL/focus-before-back.txt"
 # Back out of the settings screen, which is what returns to the app and completes the permission activity.
 adb shell input keyevent 4
 sleep 5; snapshot 15

@@ -9,6 +9,7 @@ those answers so the shell script stays a shell script.
   uiauto.py texts  ui.xml            every visible text and content-desc, one per line
   uiauto.py sig    ui.xml            a short signature of the screen (stable across re-dumps)
   uiauto.py find   ui.xml text "Images"   "x y" centre of the first matching node, exit 1 if none
+  uiauto.py exact  ui.xml text "ALLOW"    "x y" centre of the node whose label IS that text
   uiauto.py blank  ui.xml            exit 0 when the screen carries no real text (status bar ignored)
 
 A node matches on text first, then content-desc, both case-insensitively and by substring, because the
@@ -194,6 +195,27 @@ def main(argv):
         # A screen with fewer than two real labels is the app showing nothing: one label is a title or a
         # toolbar, and a working screen always carries more than that.
         return 0 if len(visible_labels(root)) < 2 else 1
+
+    if command == "exact":
+        # `find` matches by substring, which is what the walk wants for long labels and exactly wrong for a
+        # button on a dialog: "Allow My Files to send you notifications?" contains "Allow", so a substring
+        # search for the Allow button returns the sentence above it. Run 53166095609 tapped that sentence at
+        # 160 280, the dialog stayed up, and the permission was never granted - the first-launch run then
+        # measured the state after a denial while saying it had granted. Exact match, on text or description.
+        value = argv[4] if len(argv) > 4 else ""
+        want = value.strip().lower()
+        for node in nodes(root):
+            if node.get("package") in IGNORE_PACKAGES:
+                continue
+            for field in ("text", "content-desc"):
+                if (node.get(field) or "").strip().lower() != want:
+                    continue
+                centre = bounds_centre(node)
+                if centre:
+                    print("%d %d" % centre)
+                    return 0
+        sys.stderr.write("exact: no node labelled %r\n" % value)
+        return 1
 
     if command == "first":
         # The first real list row: clickable, carrying a label, and INSIDE the list that scrolls.
