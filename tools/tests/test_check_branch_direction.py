@@ -70,6 +70,37 @@ class BranchDirectionTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("and 1 null guard(s)", r.stdout)
 
+    def test_a_register_used_only_as_an_argument_still_counts(self):
+        # The PDF refusal shipped `if-nez v1, :cond_no_text` before `Resources.getText(v1)`, and this gate passed
+        # it because it counted only the receiver of an invoke. The register there is an argument. Run
+        # 53189834930 measured the result: a refusal screen whose TextView was empty, because the text was set
+        # only when the id was NOT found.
+        smali = """\
+.class public Lx/Z;
+.method public static b(Landroid/content/res/Resources;I)V
+    .locals 2
+    if-nez p1, :cond_no_text
+    invoke-virtual {p0, p1}, Landroid/content/res/Resources;->getText(I)Ljava/lang/CharSequence;
+    move-result-object v0
+    :cond_no_text
+    return-void
+.end method
+"""
+        # Rule B lives here, not in the polarity checker: a null argument is not a crash, so that one stays
+        # dereference-only on purpose. This asserts the gate whose question is which side reads the value.
+        with tempfile.TemporaryDirectory() as tmp:
+            tree = os.path.join(tmp, "tree", "x")
+            patches = os.path.join(tmp, "patches")
+            os.makedirs(tree)
+            os.makedirs(patches)
+            open(os.path.join(tree, "Z.smali"), "w", encoding="utf-8").write(smali)
+            added = "\n".join("+" + line for line in smali.splitlines())
+            open(os.path.join(patches, "p.patch"), "w", encoding="utf-8").write(
+                "--- a/x/Z.smali\n+++ b/x/Z.smali\n@@ -1,8 +1,8 @@\n" + added + "\n")
+            r = run(os.path.join(tmp, "tree"), patches)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("falls through only when p1 is null", r.stdout)
+
     def test_a_tree_that_does_not_line_up_is_skipped_not_a_crash(self):
         # The patch numbers lines in the patched file. Pointed at a tree that is shorter, the gate must pass
         # over the file, not die: a gate that raises on a mismatched tree reports a red nobody can act on.

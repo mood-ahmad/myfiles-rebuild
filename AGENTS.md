@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5de1688178aa1d55da8c080bba52c1853bb7aa43 -->
+<!-- state_commit: ec92d51d0434e145698570e7c66ecc01494ba5ee -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1750,6 +1750,14 @@ command now instead of a count.
   only runs for a null object. Five guards in `patches/` had it backwards - one in `counters_refresh`, two
   each in `knox_compat` and `user_id_compat` - so every reflective compatibility shim returned null whenever
   its receiver existed and would have thrown when it did not, and the counters refresh never ran at all.
+  **A register used as a call argument counts (2027-01-01).** The PDF refusal shipped
+  `if-nez v1, :cond_no_text` before `Resources.getText(v1)` and both gates passed it: the polarity checker looks
+  for the register as a receiver or an iget source, and the branch-direction gate counted only the first operand
+  of an invoke. The screen was the measurement - a refusal view whose TextView was empty, because the text was set
+  only when the string id was NOT found (run `53189834930`). The branch-direction gate now counts every register
+  in an invoke's operand list, which took it from 36 to 57 guards it can decide, and it fails the previous
+  version of that patch by name. The polarity checker stays dereference-only on purpose: a null handed to a callee
+  is not a crash, and a gate that cries wolf on it stops being read.
   Two gates read `patches/` for the shape, because a two-letter difference in a diff is not something a reader
   catches: `tools/guards/check_guard_polarity.py` looks at what the fall-through does with the register, and
   `tools/guards/check_branch_direction.py` compares both sides of the branch (its other rule decides SDK guards

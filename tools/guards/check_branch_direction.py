@@ -151,8 +151,17 @@ def uses(ins_list, reg):
         ops = [o.strip() for o in parts[1].split(',')] if len(parts) > 1 else []
         reads = []
         writes = []
-        if op.startswith(('invoke-virtual', 'invoke-interface', 'invoke-direct', 'invoke-super')):
-            reads.append(ops[0].strip('{} '))
+        if op.startswith(('invoke-virtual', 'invoke-interface', 'invoke-direct', 'invoke-super',
+                          'invoke-static', 'invoke-polymorphic', 'invoke-custom')):
+            # Every register in the operand list is read, not just the receiver. The first version took only
+            # ops[0], which is why the PDF refusal's `if-nez v1, :cond_no_text` before
+            # `Resources.getText(v1)` went through this gate: v1 is an argument there, not a receiver, so the
+            # fall-through looked like it never touched the register the branch had just tested for zero.
+            # A register passed as an argument is a use even when the callee tolerates null: the question this
+            # gate asks is which side of the branch reads the tested value, not whether reading it can crash.
+            for operand in parts[1:]:
+                for regname in re.findall(r'\b[vp]\d+\b', operand):
+                    reads.append(regname)
         elif op.startswith('iget'):
             reads.append(ops[1] if len(ops) > 1 else '')
             writes.append(ops[0])
