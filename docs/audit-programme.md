@@ -157,7 +157,18 @@ evidence recorded here.
 patches. The mechanical part is the patch set (`tools/tests/test_patch_set.py`); the rest is a reading pass
 over the compat classes and the build steps, looking for a second path to the same edit.
 
-**Done when.** Every duplicate found is either removed or explained in AGENTS.md as the one that stayed.
+**The unused half, measured (2027-01-01).** A resource is unused when nothing names it: `public.xml` gives every
+resource an id, so a resource is referenced if its id appears as a constant anywhere under `tree/smali*`, or its
+`@type/name` appears in any XML in the tree (manifest included), or its name appears as a string constant in
+smali for a `getIdentifier` lookup. Names that aapt generated are excluded (`root_alias_NNN` for a repeated
+layout, `$foo__N` inside an animated vector). On the tree at `ecd36bbb` that leaves **18**: 15 drawables and 3
+strings, every one of them Samsung's - the four AirView pointer shapes, the S Pen pointer/resize art,
+`my_files_flat_icon`, `change_style_arrow`, and the three `customization_service_*` strings. Nothing the port
+draws or reads is in the list. What this cannot see is a resource whose name is assembled at runtime; none of
+the 18 is named in any smali string, so that hole does not change this list.
+
+**Done when.** Every duplicate found is either removed or explained in AGENTS.md as the one that stayed, and the
+unused list is either empty or explained.
 
 ## 6. The full walk's logcat and crash buffers, not just the summary
 
