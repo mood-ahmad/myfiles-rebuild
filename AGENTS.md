@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 02a78d9f59982e52e1fbe819b54d5223cfb5f855 -->
+<!-- state_commit: 9d40f33e2a73e84e824a653e5d10b7fe26df8abf -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1187,6 +1187,22 @@ in two different ways within minutes - the off-screen swipe and the floating-fea
 one of them had to throw its work away. Before any push: `git fetch origin && git log --oneline -3
 origin/main`. If origin already carries the fix, reset onto it instead of merging a duplicate. One commit
 at a time.
+
+**Two rules, because the paragraph above was advice and advice lost twice more (2027-01-01).** On this
+evening one pass reverted two of another pass's edits to this file, and both passes spent a red run on the
+same patch. The rules are mechanical now:
+
+- **A pass takes the lock before it touches anything.** `/workspace/run-lock.sh acquire --note "what this
+  pass is for"`; exit 75 means another pass holds it and is younger than 35 minutes, and the pass ends
+  quietly without reading or writing anything. A lock older than that belongs to a pass that has ended:
+  `acquire` takes it over and appends the takeover to the ledger, so a crash cannot wedge the work.
+  `release` at the end, `status` to see who holds it. The lock lives in the workspace every pass shares,
+  not in the repository - a lock committed here would be a commit of its own and would race the thing it
+  exists to prevent.
+- **A push whose base moved is redone, not retried.** After building an edit, re-read `origin/main`. If it
+  is not the commit the file was read from, the edit is rebuilt from the new tip - re-read the exact file,
+  redo the change - rather than pushed onto the old base or dropped. A push script that aborts on a moved
+  head is half of this; the other half is that the pass redoes the edit instead of ending with nothing.
 
 ### Open items, in order
 
