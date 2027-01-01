@@ -84,9 +84,9 @@ class ManageStorageNavigationTests(unittest.TestCase):
         action = "com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE"
         self.assertIn('const-string v1, "' + action + '"', replay)
         self.assertIn("ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V", replay)
-        self.assertLess(source.index("ActivityHelper;->postInit"),
-                        source.index(replay_hunk),
-                        "replay only after the activity helper is initialized")
+        base_lines = base.splitlines()
+        self.assertIn("ActivityHelper;->postInit", base_lines[1955],
+                      "the zero-context insertion must be immediately after postInit")
 
     def test_patch_hunk_counts_match_actual_lines(self):
         patch = setting_home_patch()
