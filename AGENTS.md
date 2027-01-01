@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7636d92310d47bfb05d618ce96ba7511235453be -->
+<!-- state_commit: f8b6d524327336053a68222b39ea8638f5f60b02 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1839,7 +1839,7 @@ records how each was resolved.
 
 **The numbers, and where each lives.** 103 patches, all applying at zero offset under `patches/apply.sh` (dry-run
 first, `-F0`, an offset is a failure). 52 gates in `tools/ci/gate-census.tsv`, 42 of them proved to fail by
-breaking the thing they guard. 72 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
+breaking the thing they guard. 73 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
 --api-level 33`), and for this branch's 103 patches it is **58,937,031 bytes**, measured 2027-01-01 on a fresh decode
@@ -1855,8 +1855,9 @@ nothing - the proposal with the strings is `docs/proposal-failure-visibility.md`
 `setLineHeight` guard or baseline; the four-screen milestone; and the behaviour-under-failure rows listed at the end
 of the register. None of them is an agent's to decide.
 
-**Unread and deliberately so**: 31 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 1
-cursor, 9 databases, 14 executors with neither a shutdown nor a field holding them, 7 streams - and 43
+**Unread and deliberately so**: 22 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 1
+cursor (F-076, where the guard and the census disagree and the guard is right), 14 executors with neither a
+shutdown nor a field holding them, 7 streams - and 43
 observer/receiver registrations have no unregister in their class. Do not rank them without reading them; that rule
 exists because this table produced two corrections in one afternoon. The 20 executors in a static field are the
 first family answered rather than counted: `process-lifetime`, with the field named in the row.

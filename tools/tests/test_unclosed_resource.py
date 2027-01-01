@@ -174,6 +174,27 @@ class UnclosedResourceTests(unittest.TestCase):
         self.assertEqual(0, got.returncode, got.stdout + got.stderr)
         self.assertEqual([("cursor", "closed", "")], verdict_of(rows))
 
+    def test_a_helper_database_is_owned_by_the_helper(self):
+        # Nine rows read `unclosed` for calling getWritableDatabase and walking away. The helper caches that
+        # handle and closes it in its own close(); a caller closing it breaks every later caller.
+        got, rows = run(tree(method("""
+    invoke-virtual {p0}, Landroid/database/sqlite/SQLiteOpenHelper;->getWritableDatabase()Landroid/database/sqlite/SQLiteDatabase;
+    move-result-object v0
+    return-void""", flags="public")))
+        self.assertEqual(0, got.returncode, got.stdout + got.stderr)
+        self.assertEqual([("db", "helper-owned", "the SQLiteOpenHelper owns this handle; closing it would break every later caller")], verdict_of(rows))
+
+    def test_the_helper_rule_does_not_fire_for_a_database_the_census_does_not_watch(self):
+        # `openOrCreateDatabase` is not in the census's open list at all, so no row is produced - which is the
+        # right answer to "does the helper rule fire for it" (it must not) and a reminder that the list is
+        # narrower than the class: the census watches the two helper getters, not every database opener.
+        got, rows = run(tree(method("""
+    invoke-static {v0, v1}, Landroid/database/sqlite/SQLiteDatabase;->openOrCreateDatabase(Ljava/lang/String;Landroid/database/sqlite/SQLiteDatabase$CursorFactory;)Landroid/database/sqlite/SQLiteDatabase;
+    move-result-object v0
+    return-void""")))
+        self.assertEqual(0, got.returncode, got.stdout + got.stderr)
+        self.assertEqual([], verdict_of(rows))
+
 
 if __name__ == "__main__":
     unittest.main()

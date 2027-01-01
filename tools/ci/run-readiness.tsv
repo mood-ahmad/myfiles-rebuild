@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+f8b6d524	docs	4	docs: F-069 is a leak, not a hand-off - the register is reused for the result and the cursor goes
 7636d923	docs	4	docs: F-070's second caller forwards the cursor, it does not drop it
 033eb743	docs	4	docs: the census fix for F-076 was tried and reverted, and the revert is the finding
 05eeb32c	assembler,pipeline,docs	8	fix: the eight dropped cursors in GeneralQuery are taken and closed (F-071)

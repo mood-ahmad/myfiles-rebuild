@@ -123,6 +123,17 @@ def scan(path, root):
             if t.startswith(('return-object', 'iput-object')) and reg in toks:
                 verdict = 'escapes'
                 break
+            if fam == 'db' and ('SQLiteOpenHelper;->getWritableDatabase(' in sig
+                                or 'SQLiteOpenHelper;->getReadableDatabase(' in sig):
+                # The helper owns the handle. `getWritableDatabase()` returns the helper's cached database,
+                # opened on first use and closed by the helper's own close(); a caller that closed it would
+                # break every later caller in the process. Nine rows were listed `unclosed` for this and
+                # closing any of them would be the wrong fix - the answer is the owner, not a close. The rule
+                # is on the callee, not on the family: a `SQLiteDatabase.openOrCreateDatabase` the code opens
+                # itself is still its own to close, and stays unclosed.
+                verdict = 'helper-owned'
+                note = 'the SQLiteOpenHelper owns this handle; closing it would break every later caller'
+                break
             if t.startswith('sput-object') and reg in toks:
                 # A handle in a static field belongs to the class loader's lifetime, not to the method. For an
                 # executor that is the normal shape of a shared pool - `Executors.newCachedThreadPool()` into
