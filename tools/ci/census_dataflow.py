@@ -18,8 +18,13 @@ BRANCH = re.compile(r'^(goto|if-[a-z]+)\b')
 TERMINAL = re.compile(r'^(return|throw)\b')
 CATCH = re.compile(r'^\.catch(?:all)?\s+\S*\s*\{:try_start_(\w+)\s*\.\.\s*:try_end_(\w+)\}\s*(:\S+)')
 REG = re.compile(r'^[vp]\d+$')
-RETAINS = re.compile(r'(?:AtomicReference|ConcurrentHashMap|HashMap|Map|List|ArrayList|Collection)'
+RETAINS_UNUSED = re.compile(r'(?:AtomicReference|ConcurrentHashMap|HashMap|Map|List|ArrayList|Collection)'
                      r'->(?:compareAndSet|put|add|addLast|offer|set)\(',)
+# A smali type descriptor ends with a semicolon before the arrow: `AtomicReference;->compareAndSet(`.
+# The first version of this rule matched `AtomicReference->compareAndSet(` and never fired, which is why
+# mq/m.smali:102 read as leaked for a day.
+RETAINS = re.compile(r'(?:AtomicReference|ConcurrentHashMap|ConcurrentLinkedQueue|HashMap|ArrayList|Map|List|'
+                     r'Collection|Set);?->(?:compareAndSet|put|putIfAbsent|add|addLast|offer|set)\(')
 CAN_THROW = re.compile(r'^(invoke-|new-instance|new-array|aget|aput|iget|iput|sget|sput|div-|rem-|'
                        r'check-cast|array-length|monitor-enter|throw|fill-array-data|const-class)')
 CLOSE_HELPER = re.compile(r'Lsg/z1;->e\(Ljava/io/Closeable;')
@@ -179,6 +184,13 @@ def verdict(all_lines, open_line, reg, fam):
                 continue
             op, rs = regs(t)
             live_reads = [r for r in rs if r in cur]
+            if t.startswith('invoke-') and RETAINS.search(t):
+                _m = re.search(r'\{([^}]*)\}', t)
+                _named = [x.strip() for x in _m.group(1).split(',')] if _m else []
+                if [r for r in _named if r in cur]:
+                    curf.add('process-lifetime' if fam == 'executor' else 'escapes')
+                    cur = set()
+                    break
             if t.startswith('invoke-'):
                 # Registers are passed in braces: `invoke-interface {p1}, ...`. Splitting the line on spaces
                 # never yields a bare register, so a brace-blind close test finds no close at all (bug 5).
