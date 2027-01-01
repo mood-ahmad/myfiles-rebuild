@@ -61,15 +61,23 @@ class PdfRefusalRouteTests(unittest.TestCase):
         # table has always carried rather than a crash on getText(0).
         self.assertIn('const-string v1, "pdf_file_open_error"', patch)
 
-    def test_get_toolbar_never_returns_null_in_the_refusal_path(self):
+    def test_the_base_skips_its_action_bar_when_a_viewer_has_no_toolbar(self):
+        # Settled by measurement, not by argument. Run 53175607003 tapped a PDF on a stripped build and the
+        # process died inside Toolbar.setTitle, reached from setSupportActionBar with the real Toolbar the
+        # refusal path used to return; before that it died with a null one. Both are the same mistake: the
+        # base configures an action bar for a screen that has no toolbar. initToolbar returns early now, and
+        # getToolbar returns null in the refusal path.
         patch = read(PATCH)
-        self.assertIn("fallbackToolbar:Landroidx/appcompat/widget/Toolbar;", patch)
-        # The refusal branch of getToolbar returns the toolbar it built; returning null there is what the
-        # review asked to settle, because AppCompat's setSupportActionBar(null) reverts to a window decor
-        # action bar this theme does not provide and throws instead of drawing nothing.
+        # The guard lives in the base's initToolbar: it returns before setSupportActionBar when the viewer
+        # hands it no toolbar. The hunk starts after the getToolbar call, so the label and the branch are what
+        # the patch shows.
+        self.assertIn("AbsDocumentViewerActivity.smali", patch)
+        self.assertIn(":cond_have_toolbar", patch)
+        self.assertIn("if-nez v0, :cond_have_toolbar", patch)
         refusal = patch.split(":cond_fb", 1)[1] if ":cond_fb" in patch else ""
-        self.assertIn("fallbackToolbar", refusal)
-        self.assertNotIn("const/4 v0, 0x0", refusal.split("return-object", 1)[0])
+        self.assertIn("const/4 v0, 0x0", refusal, "the refusal path must return null, not a bare Toolbar")
+        # And the toolbar the refusal view draws is still built into the layout, so the screen has one.
+        self.assertIn("fallbackToolbar:Landroidx/appcompat/widget/Toolbar;", patch)
 
 
 if __name__ == "__main__":

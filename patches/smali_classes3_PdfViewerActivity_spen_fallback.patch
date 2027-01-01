@@ -59,7 +59,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  .end method
  
  .method public getFloatingPaneLayout()Lah/o1;
-@@ -1867,17 +1881,25 @@
+@@ -1867,17 +1881,29 @@
  .end method
  
  .method public getToolbar()Landroidx/appcompat/widget/Toolbar;
@@ -83,15 +83,19 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
 +    return-object v0
 +
 +    :cond_fb
-+    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackToolbar:Landroidx/appcompat/widget/Toolbar;
-+
-+    if-eqz v0, :cond_0
++    # Null, and the base now tolerates it: run 53175607003 measured what happens when it does not. The
++    # refusal path used to hand a bare Toolbar to the base's initToolbar, which passes it to
++    # setSupportActionBar, whose ToolbarActionBar constructor calls Toolbar.setTitle and throws
++    # NullPointerException inside Toolbar itself - so "a real Toolbar instead of null" was not the safe
++    # answer either. initToolbar returns early when this is null, and the refusal view carries its own
++    # toolbar in the layout for the look of the screen.
++    const/4 v0, 0x0
 +
 +    return-object v0
  
      :cond_0
      const-string p0, "binding"
-@@ -1892,6 +1914,17 @@
+@@ -1892,6 +1918,17 @@
  .method public handleMenuItemClick(Landroid/view/MenuItem;)Z
      .locals 10
  
@@ -109,7 +113,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      const-string v0, "menuItem"
  
      invoke-static {p1, v0}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
-@@ -2064,6 +2097,15 @@
+@@ -2064,6 +2101,15 @@
  .method public initDocumentView()V
      .locals 9
  
@@ -125,7 +129,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      new-instance v0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;
  
      invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->getInstanceId()I
-@@ -2238,8 +2280,14 @@
+@@ -2238,8 +2284,14 @@
  
      invoke-super {p0, p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->onCreate(Landroid/os/Bundle;)V
  
@@ -140,7 +144,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      const/4 v0, 0x0
  
      if-eqz p1, :cond_0
-@@ -2305,21 +2353,165 @@
+@@ -2305,21 +2357,165 @@
      invoke-virtual {p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/page/PdfPageLayoutController;->applyInitialPageLayout()V
  
      :cond_3
@@ -307,7 +311,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  .end method
  
  .method public onDestroy()V
-@@ -2358,8 +2550,14 @@
+@@ -2358,8 +2554,14 @@
      invoke-virtual {v1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;->clear()V
  
      :cond_2
@@ -322,7 +326,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      iput-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->pdfViewerManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;
  
      iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->scrollBarManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/scroll/PdfScrollBarManager;
-@@ -2880,6 +3078,14 @@
+@@ -2880,6 +3082,14 @@
  
      iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
  
@@ -337,7 +341,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      if-eqz v0, :cond_3
  
      invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getPdfView()Lcom/samsung/android/sdk/view/SpenPdfViewer;
-@@ -3012,6 +3218,13 @@
+@@ -3012,6 +3222,13 @@
  .method public showPageViewPopupWindow()V
      .locals 5
  
@@ -351,3 +355,23 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      sget-object v0, Lcom/sec/android/app/myfiles/ui/viewer/document/pageview/PageViewPopupHelper;->INSTANCE:Lcom/sec/android/app/myfiles/ui/viewer/document/pageview/PageViewPopupHelper;
  
      iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity.smali
+@@ -1167,6 +1167,16 @@
+ 
+     move-result-object v0
+ 
++    # A viewer with no toolbar has no action bar to configure. This used to be unconditional, and the PDF
++    # refusal path - an activity that refuses its layout because the S Pen library is absent - died in
++    # setSupportActionBar instead of showing the sentence, first with a null toolbar and then, when it was
++    # given a real one, inside Toolbar.setTitle (run 53175607003). Nothing below here is needed for a screen
++    # that only says why it cannot open the file.
++    if-nez v0, :cond_have_toolbar
++
++    return-void
++
++    :cond_have_toolbar
+     invoke-virtual {p0, v0}, Lh/p;->setSupportActionBar(Landroidx/appcompat/widget/Toolbar;)V
+ 
+     invoke-virtual {p0}, Lh/p;->getSupportActionBar()Lh/b;
