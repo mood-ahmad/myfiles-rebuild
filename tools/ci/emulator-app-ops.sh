@@ -423,8 +423,37 @@ if goto_download "sort"; then
       failed=$((failed + 1))
     fi
   else
-    record "sort" "no sort control" "the sort menu never opened: $(texts sort-menu | cut -c1-140)"
-    failed=$((failed + 1))
+    # api34 twice, api33 never: the arrow tap leaves the file list on screen. The dump at that moment shows the
+    # Spinner present and clickable ([185,88][271,126] on 34, [185,138][271,176] on 33), so this is not a
+    # coordinate error. Two explanations remain and they are distinguishable: the popup did not open, or it opened
+    # in a window uiautomator did not capture. If it opened, tapping where its items must be changes the chip; if
+    # it did not, nothing changes. So the fallback taps the fourth item's likely position and reads the chip.
+    spin=$($PY - "$OUT/ui-sort-download.xml" <<'PYEOF'
+import sys, xml.etree.ElementTree as ET
+root = ET.parse(sys.argv[1]).getroot()
+for n in root.iter():
+    if n.get("class","").endswith("Spinner") and "Sort by" in (n.get("content-desc") or ""):
+        b = n.get("bounds") or ""
+        l, t, r, b2 = (int(v) for v in b.replace("][", ",").strip("[]").split(","))
+        print("%d %d" % ((l + r) // 2, b2 + 4 * 45))
+        break
+PYEOF
+)
+    if [ -n "$spin" ]; then
+      tap $spin; sleep 3; dump "sort-blind"
+      blind=$(texts sort-blind | cut -c1-80)
+      record "sort" "blind tap where Size should be" "$blind"
+      if printf '%s' "$blind" | grep -q 'Size, Sort by'; then
+        record "sort" "popup was open" "the tap changed the chip to Size, so the menu had opened and uiautomator did not capture it"
+        exercised=$((exercised + 1))
+      else
+        record "sort" "no sort control" "the sort menu did not open: $(texts sort-menu | cut -c1-140)"
+        failed=$((failed + 1))
+      fi
+    else
+      record "sort" "no sort control" "the sort menu never opened and the Spinner could not be found: $(texts sort-menu | cut -c1-140)"
+      failed=$((failed + 1))
+    fi
   fi
 fi
 record "sort" "crash count" "$(crash_lines)"
