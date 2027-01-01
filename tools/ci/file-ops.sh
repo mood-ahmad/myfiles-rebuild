@@ -24,6 +24,9 @@
 #   delete          delete the folder, check it is gone from the filesystem
 #   create-special-name  create "ops sp-ace_2" - a space in a name, typed the way a person types it
 #   create-long-name     create a 120-character name; refused is an answer, a crash is not
+#   create-empty-name    confirm the dialog with the field empty; the directory says whether anything was made
+#   create-quoted-name   create a name with a double quote in it, typed through the device shell so it arrives
+#   open-after-delete    remove the file with adb while its row is on screen, then tap the row
 #
 # Output under $OPS_OUT (default "walk"): fileops.txt, one line per operation with both evidences, the
 # ui.xml each operation read (ui-ops-<op>.xml), and a screenshot of each viewer step (ops-<op>.png).
@@ -578,7 +581,9 @@ echo "== file operations =="
 # copy. The CI emulator is fresh every run, which is exactly why this would never have shown up there.
 SPECIAL_NAME="ops sp-ace_2"
 LONG_NAME=$(printf 'L%.0s' $(seq 1 120))
-adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" "$ROOT/$SPECIAL_NAME" "$ROOT/$LONG_NAME" </dev/null >/dev/null 2>&1
+QUOTED_NAME='ops"q'
+QUOTED=$QUOTED_NAME
+adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" "$ROOT/$SPECIAL_NAME" "$ROOT/$LONG_NAME" "$ROOT/$QUOTED" </dev/null >/dev/null 2>&1
 adb shell rm -f "$ROOT/$NAME" "$ROOT/$PNG" "$ROOT/Download/$NAME" "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
 adb shell mkdir -p "$ROOT/Download" </dev/null >/dev/null 2>&1
 printf 'walk probe\n' > /tmp/walk-probe.txt
@@ -644,6 +649,87 @@ op_create_long_name() {
   op_create_named create-long-name "$LONG_NAME" "$LONG_NAME"
 }
 
+# The dialog is opened the same way every time; three rows need it and none of them should drift from the
+# others, so it is one function rather than three copies.
+open_create_dialog() {
+  local c
+  c=$(find_text "More options") || c=$(find_text "More")
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 1; dump || true
+    tap_any "Create folder" "New folder" && return 0
+    back; sleep 1; dump || true
+    c=$(find_text "Create folder")
+    [ -n "$c" ] && { tap_node "$c"; sleep 1; dump || true; return 0; }
+  fi
+  press_center; sleep 2; dump || true
+  tap_any "Create folder" "New folder" && return 0
+  return 1
+}
+
+op_create_empty_name() {
+  local label=create-empty-name before after screen
+  open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
+  before=$(listing "$ROOT")
+  open_create_dialog || { record "$label" "wall" "no create-folder entry; screen: $(seen)" "no directory check made"; return; }
+  # Nothing is typed: the row is what happens when a person opens the dialog and confirms it with the field
+  # empty. Either the button refuses to fire or the app creates something - both are answers, and the
+  # directory says which. A crash is the only failure that needs no interpretation.
+  tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button with the field empty: $(seen)" "no directory check made"; return; }
+  sleep 2; dump || true
+  screen=$(seen)
+  if ! alive; then capture_crash; fail "$label" "the process died on an empty name" ""; return; fi
+  after=$(listing "$ROOT")
+  if [ "$before" = "$after" ]; then
+    record "$label" "refused" "$screen" "the listing is unchanged after confirming an empty name: $(printf '%s' "$after" | cut -c1-200)"
+  else
+    fail "$label" "$screen" "the directory changed: before '$before' after '$after'"
+  fi
+  back; sleep 1; dump || true
+}
+
+op_create_quoted_name() {
+  local label=create-quoted-name c screen
+  open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
+  open_create_dialog || { record "$label" "wall" "no create-folder entry; screen: $(seen)" "no directory check made"; return; }
+  # A double quote is the character a name field most often trips on. It has to reach the device shell
+  # inside single quotes, or adb's own shell eats it and the app is tested with a name nobody typed.
+  adb shell "input text 'ops\"q'" </dev/null >/dev/null 2>&1
+  sleep 1; dump || true
+  tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
+  wait_exists "$ROOT/$QUOTED" 10 || true
+  dump || true
+  screen=$(seen)
+  if ! alive; then capture_crash; fail "$label" "the process died creating a name with a quote" ""; return; fi
+  if exists "$ROOT/$QUOTED"; then
+    record "$label" "worked" "$screen" "ls -d '$ROOT/$QUOTED' exists after ${WAITED}s"
+  else
+    record "$label" "refused" "$screen" "no '$ROOT/$QUOTED'; ls $ROOT: $(listing "$ROOT" | cut -c1-200)"
+  fi
+}
+
+op_open_after_delete() {
+  local label=open-after-delete c screen
+  open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
+  c=$(find_text "Download")
+  [ -n "$c" ] || { record "$label" "wall" "no Download folder in the browser: $(seen)" "no device check made"; return; }
+  tap_node "$c"; sleep 2; dump || true
+  # The row has to be on the screen before the file is removed, or this would be a row about a file that was
+  # never listed. Then it is deleted underneath the app - the case where a list is stale and a person taps it.
+  c=$(find_text "$NAME")
+  [ -n "$c" ] || { record "$label" "wall" "$NAME is not listed in Download: $(seen)" "no device check made"; return; }
+  adb shell rm -f "$ROOT/Download/$NAME" </dev/null >/dev/null 2>&1
+  tap_node "$c"; sleep 3; dump || true
+  screen=$(seen)
+  if ! alive; then capture_crash; fail "$label" "the process died opening a file deleted underneath it" ""; return; fi
+  if exists "$ROOT/Download/$NAME"; then
+    fail "$label" "$screen" "$ROOT/Download/$NAME still exists, so nothing was deleted"
+  else
+    # What the app does is either refresh the list or say it cannot open the file; both are handled, and the
+    # screen is the evidence for which. The one thing it may not do is die, which is checked above.
+    record "$label" "handled" "$screen" "$ROOT/Download/$NAME was removed with adb while its row was on screen; the app stayed up"
+  fi
+}
+
 op_create_folder
 op_rename
 op_copy
@@ -654,6 +740,9 @@ op_open_pdf
 op_delete
 op_create_special_name
 op_create_long_name
+op_create_empty_name
+op_create_quoted_name
+op_open_after_delete
 
 echo "== operations =="
 cat "$OUT/fileops.txt"

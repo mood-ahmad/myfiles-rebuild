@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5082b18adebceb535b0c40aa9bb5572753095a29 -->
+<!-- state_commit: 91e249ecf172c253eb0efaba4a415de73e3dbd41 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -151,6 +151,16 @@ suite before trusting the push, which is the whole reason the suite runs before 
 inside the branch that proves the key exists, so it was safe - and the guard failed it anyway. The rule is
 blunt on purpose: a read carries `:-`, or the suite says no. `79e46433`'s suite was red until this one fixed
 the line, which is the guard doing what a guard is for.
+
+**Three more edge cases are rows now (2027-01-01).** `create-empty-name` confirms the dialog with the field
+empty and lets the directory listing say whether anything was made; `create-quoted-name` types `ops"q`
+through the device shell, because an unquoted quote is eaten by adb's own shell and the app would be tested
+with a name nobody typed; `open-after-delete` puts the row on screen, removes the file with `adb shell rm`
+underneath it, and requires the tap to leave the app alive. Two cases are deliberately not rows: non-ASCII
+cannot be typed by `adb input text` at all, and a permission failure needs a directory the app cannot write,
+which the emulator's shared storage does not provide - `chmod` on `/sdcard` is a no-op there. Both are
+written down as decisions in `docs/audit-programme.md` item 7 rather than left as gaps. A test now refuses
+an `op_*` function that nothing calls: a row defined and never run is a row that cannot fail.
 
 ## Where the work stands (2027-01-01)
 

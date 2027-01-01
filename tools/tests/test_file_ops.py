@@ -1,5 +1,6 @@
 """Regression checks for file-operations that depend on native SDK libraries."""
 import os
+import re
 import sys
 import unittest
 
@@ -48,6 +49,19 @@ class FileOpsNativeTests(unittest.TestCase):
     def test_arm64_device_keeps_its_native_abi(self):
         entries = {"lib/arm64-v8a/libSPenPdfViewer.so"}
         self.assertEqual("arm64-v8a", select_pdf_abi("arm64-v8a", "arm64-v8a,armeabi-v7a", entries))
+
+    def test_every_operation_defined_is_also_run(self):
+        # An op_* function that nothing calls never runs, never fails, and never appears in fileops.txt - a
+        # row that exists in the script and nowhere else. The run list is the only place that decides.
+        with open(os.path.join(ROOT, "tools", "ci", "file-ops.sh"), encoding="utf-8") as fh:
+            script = fh.read()
+        defined = set(re.findall(r"^(op_[a-z_]+)\(\)", script, re.M))
+        # A call is the name at the start of a line, with arguments or without; a definition is the name
+        # followed by "()", so the two cannot be confused.
+        called = set(re.findall(r"^\s*(op_[a-z_]+)(?:\s|$)", script, re.M))
+        self.assertTrue(defined, "no op_* function found - did the shape move?")
+        self.assertEqual(sorted(defined - called), [],
+                         "these operations are defined and never run")
 
     def test_rename_falls_back_to_explicit_select_mode_when_long_press_does_not_select(self):
         self.assertIn('c=$(find_text "Select")', self.script)

@@ -176,9 +176,16 @@ limit (`create-special-name`, `create-long-name`). Covered without a row of its 
 file - the move step meets the "Skip | Replace | Rename" dialog and answers Replace, and it is judged by the
 device (the file is in the destination and gone from the source). The caveat is worth writing down: both files
 are the same probe copied from the same source, so the check cannot prove the bytes were rewritten - only that
-the move happened rather than being skipped. Still to build: an empty name, quotes and non-ASCII in a name
-(`adb input text` cannot type non-ASCII at all, so that one needs a decision about what it can prove), a
-permission failure in a read-only directory, and delete-then-open.
+the move happened rather than being skipped. Rows added 2027-01-01: an empty name (`create-empty-name` - the dialog is
+confirmed with the field empty and the directory listing decides whether anything was made), a name with a
+double quote in it (`create-quoted-name` - typed through the device shell, because adb's own shell eats an
+unquoted quote and the app would be tested with a name nobody typed), and delete-then-open
+(`open-after-delete` - the row is on screen, `adb shell rm` removes the file underneath it, and the tap has
+to leave the app alive and say something). Two cases are not rows, and this is why rather than an omission:
+non-ASCII cannot be typed by `adb input text` at all, so a row would test the harness rather than the app;
+and a permission failure needs a directory the app cannot write, which the emulator's shared storage does not
+provide - `chmod` on `/sdcard` is a no-op there, so any row would be theatre. If either is wanted, it needs a
+device or a mount where the condition can actually be created, and that is a decision, not a script change.
 
 **Done when.** Each case has a row in `walk/fileops.txt` with the device-side evidence, at both API levels.
 
