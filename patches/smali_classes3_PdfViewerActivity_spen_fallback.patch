@@ -1,0 +1,266 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
+index 86cdcd0e..69e091fc 100644
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
+@@ -208,6 +208,8 @@
+ 
+ .field private spenInstance:Lcom/samsung/android/sdk/pen/Spen;
+ 
++.field private fallbackView:Landroid/view/View;
++
+ 
+ # direct methods
+ .method static constructor <clinit>()V
+@@ -1813,26 +1815,36 @@
+ .end method
+ 
+ .method public getContentView()Landroid/view/View;
+-    .locals 0
++    .locals 1
+ 
+-    iget-object p0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++    # A local register, not p0: the verifier tracks p0 as PdfViewerBinding after the first iget-object and
++    # then rejects the read of fallbackView from it ("cannot access instance field ... from object of type
++    # PdfViewerBinding"), which is a VerifyError at class load and kills the process before onCreate.
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
+ 
+-    if-eqz p0, :cond_0
++    if-eqz v0, :cond_fb
+ 
+-    invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getRoot()Landroid/view/View;
++    invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getRoot()Landroid/view/View;
+ 
+-    move-result-object p0
++    move-result-object v0
+ 
+-    return-object p0
++    return-object v0
++
++    :cond_fb
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
++
++    if-eqz v0, :cond_0
++
++    return-object v0
+ 
+     :cond_0
+-    const-string p0, "binding"
++    const-string v0, "binding"
+ 
+-    invoke-static {p0}, Lkotlin/jvm/internal/j;->l(Ljava/lang/String;)V
++    invoke-static {v0}, Lkotlin/jvm/internal/j;->l(Ljava/lang/String;)V
+ 
+-    const/4 p0, 0x0
++    const/4 v0, 0x0
+ 
+-    throw p0
++    throw v0
+ .end method
+ 
+ .method public getFloatingPaneLayout()Lah/o1;
+@@ -1867,17 +1879,27 @@
+ .end method
+ 
+ .method public getToolbar()Landroidx/appcompat/widget/Toolbar;
+-    .locals 0
++    .locals 1
+ 
+-    iget-object p0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++    # Same shape as getContentView: the binding in a local, so the fallback read through p0 verifies.
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
+ 
+-    if-eqz p0, :cond_0
++    if-eqz v0, :cond_fb
+ 
+-    invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getToolbar()Landroidx/appcompat/widget/Toolbar;
++    invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getToolbar()Landroidx/appcompat/widget/Toolbar;
+ 
+-    move-result-object p0
++    move-result-object v0
+ 
+-    return-object p0
++    return-object v0
++
++    :cond_fb
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
++
++    if-eqz v0, :cond_0
++
++    const/4 v0, 0x0
++
++    return-object v0
+ 
+     :cond_0
+     const-string p0, "binding"
+@@ -1892,6 +1914,17 @@
+ .method public handleMenuItemClick(Landroid/view/MenuItem;)Z
+     .locals 10
+ 
++    # The refusal view has no menu of its own, but the base registers a menu provider either way and a click
++    # would reach the binding below. Returning false is "not handled", which is exactly right here.
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++
++    if-nez v0, :cond_menu
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :cond_menu
+     const-string v0, "menuItem"
+ 
+     invoke-static {p1, v0}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
+@@ -2064,6 +2097,15 @@
+ .method public initDocumentView()V
+     .locals 9
+ 
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++
++    if-nez v0, :cond_doc_view
++
++    # The refusal view is up and there is no viewer manager to build: the base posts initCommonComponents,
++    # which reaches this after the toolbar, and everything below reads the binding.
++    return-void
++
++    :cond_doc_view
+     new-instance v0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;
+ 
+     invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->getInstanceId()I
+@@ -2238,8 +2280,14 @@
+ 
+     invoke-super {p0, p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->onCreate(Landroid/os/Bundle;)V
+ 
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
++
++    if-nez v0, :after_init_manager
++
+     invoke-direct {p0, p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initManager(Landroid/os/Bundle;)V
+ 
++    :after_init_manager
++
+     const/4 v0, 0x0
+ 
+     if-eqz p1, :cond_0
+@@ -2305,18 +2353,77 @@
+     invoke-virtual {p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/page/PdfPageLayoutController;->applyInitialPageLayout()V
+ 
+     :cond_3
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
++
++    if-nez v0, :after_init_model
++
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initModelFeature()V
+ 
++    :after_init_model
++
+     return-void
+ .end method
+ 
+ .method public onCreateBeforeViewCreation()V
+-    .locals 0
++    .locals 4
+ 
+     invoke-super {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->onCreateBeforeViewCreation()V
+ 
++    # The S Pen SDK is a hard dependency of the only PDF view this activity can inflate: the layout's
++    # com.samsung.android.sdk.view.SpenPdfViewer calls SpenResources.setResources from its constructor, which
++    # reaches a native method, so on a device without those libraries the inflation throws InflateException
++    # and the process dies - after initSpenSdk had already caught the load failure and logged it. The check is
++    # the same one the SDK init performs, and it decides here, before anything is inflated: without the SDK
++    # the activity gets a plain view with a sentence on it instead of a layout that needs the library.
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initSpenSdk()V
+ 
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->spenInstance:Lcom/samsung/android/sdk/pen/Spen;
++
++    if-nez v0, :cond_spen_ok
++
++    const-string v0, "PdfViewerActivity"
++
++    const-string v1, "Spen SDK unavailable: showing the refusal view instead of inflating SpenPdfViewer"
++
++    invoke-static {v0, v1}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
++
++    new-instance v0, Landroid/widget/TextView;
++
++    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
++
++    const-string v1, "This device cannot open PDF files.\nThe document viewer needs the S Pen library, which is not available here."
++
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    const/high16 v1, 0x41900000
++
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
++
++    const/16 v1, 0x11
++
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
++
++    const/16 v1, 0x30
++
++    invoke-virtual {v0, v1, v1, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    new-instance v1, Landroid/widget/FrameLayout;
++
++    invoke-direct {v1, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
++
++    const/4 v3, -0x1
++
++    new-instance v2, Landroid/widget/FrameLayout$LayoutParams;
++
++    invoke-direct {v2, v3, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v1, v0, v2}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    iput-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
++
++    return-void
++
++    :cond_spen_ok
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initBinding()V
+ 
+     return-void
+@@ -2358,8 +2465,14 @@
+     invoke-virtual {v1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;->clear()V
+ 
+     :cond_2
++    iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++
++    if-eqz v1, :cond_rvr
++
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->releasePdfViewResources()V
+ 
++    :cond_rvr
++
+     iput-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->pdfViewerManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;
+ 
+     iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->scrollBarManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/scroll/PdfScrollBarManager;
+@@ -2880,6 +2993,14 @@
+ 
+     iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
+ 
++    if-nez v0, :cond_show
++
++    # Nothing was loaded: with the refusal view there is no manager to report content, and the binding is
++    # what this method would read. Cheap insurance against a lifecycle callback arriving anyway.
++    return-void
++
++    :cond_show
++
+     if-eqz v0, :cond_3
+ 
+     invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getPdfView()Lcom/samsung/android/sdk/view/SpenPdfViewer;
+@@ -3012,6 +3133,13 @@
+ .method public showPageViewPopupWindow()V
+     .locals 5
+ 
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++
++    if-nez v0, :cond_popup
++
++    return-void
++
++    :cond_popup
+     sget-object v0, Lcom/sec/android/app/myfiles/ui/viewer/document/pageview/PageViewPopupHelper;->INSTANCE:Lcom/sec/android/app/myfiles/ui/viewer/document/pageview/PageViewPopupHelper;
+ 
+     iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
