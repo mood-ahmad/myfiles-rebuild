@@ -88,9 +88,20 @@ def cert_sha256(apk, apksigner):
     return None, "no certificate SHA-256 digest in apksigner output"
 
 
+class Refusal(Exception):
+    """Something about the APK makes the check impossible: say so, do not trace back."""
+
+
 def version_code(apk):
     """Read versionCode straight out of the binary manifest, no build-tools needed."""
-    data = zipfile.ZipFile(apk).read("AndroidManifest.xml")
+    try:
+        with zipfile.ZipFile(apk) as archive:
+            data = archive.read("AndroidManifest.xml")
+    except zipfile.BadZipFile:
+        raise Refusal("%s is not a zip file, so it is not an APK: nothing here can be checked against a "
+                      "commit" % apk)
+    except KeyError:
+        raise Refusal("%s has no AndroidManifest.xml, so it is not an APK" % apk)
     # string pool
     (pool_type, pool_hsize, pool_size, count, _styles, flags, strings_start,
      _styles_start) = struct.unpack_from("<HHIIIIII", data, 8)
@@ -171,7 +182,11 @@ def main():
               "count is not the real one. Run 'git fetch --unshallow' and try again.",
               file=sys.stderr)
         return 1
-    code = version_code(args.apk)
+    try:
+        code = version_code(args.apk)
+    except Refusal as exc:
+        print("REFUSE: %s" % exc, file=sys.stderr)
+        return 1
     md5 = hashlib.md5(open(args.apk, "rb").read()).hexdigest()
     size = os.path.getsize(args.apk)
 
