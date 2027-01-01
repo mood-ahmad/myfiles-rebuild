@@ -1,0 +1,34 @@
+diff --git a/res/xml/searchable.xml b/res/xml/searchable.xml
+--- a/res/xml/searchable.xml
++++ b/res/xml/searchable.xml
+@@ -1,5 +1,5 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<searchable android:label="@string/app_name" android:hint="@string/app_name" android:searchSuggestAuthority="myfiles" android:searchSuggestSelection=" ?" android:searchSuggestIntentAction="android.intent.action.VIEW" android:voiceSearchMode="launchRecognizer|showVoiceSearchButton" android:voiceLanguageModel="free_form" android:searchSuggestThreshold="1" android:includeInGlobalSearch="false"
++<searchable android:label="@string/app_name" android:hint="@string/app_name" android:searchSuggestAuthority="com.mhmdahmd.myfiles.provider" android:searchSuggestSelection=" ?" android:searchSuggestIntentAction="android.intent.action.VIEW" android:voiceSearchMode="launchRecognizer|showVoiceSearchButton" android:voiceLanguageModel="free_form" android:searchSuggestThreshold="1" android:includeInGlobalSearch="false"
+   xmlns:android="http://schemas.android.com/apk/res/android">
+     <extra-attr android:name="includeInInsightSearch" android:value="true" />
+     <extra-attr android:name="searchLayoutStyle" android:value="suggest_template_content_file" />
+diff --git a/res/raw/msal_config_eng_binary.json b/res/raw/msal_config_eng_binary.json
+--- a/res/raw/msal_config_eng_binary.json
++++ b/res/raw/msal_config_eng_binary.json
+@@ -1,7 +1,7 @@
+ {
+   "client_id": "d5e6af94-cdf0-4cf4-bc48-f9bfba16b189",
+   "authorization_user_agent": "WEBVIEW",
+-  "redirect_uri": "msauth://com.sec.android.app.myfiles/JxluOGuHXnat9wDn6oTkxu7jPfo%3D",
++  "redirect_uri": "msauth://com.mhmdahmd.myfiles/JxluOGuHXnat9wDn6oTkxu7jPfo%3D",
+   "account_mode": "MULTIPLE",
+   "broker_redirect_uri_registered": "true",
+   "authorities": [
+diff --git a/res/raw/msal_config_user_binary.json b/res/raw/msal_config_user_binary.json
+--- a/res/raw/msal_config_user_binary.json
++++ b/res/raw/msal_config_user_binary.json
+@@ -1,7 +1,7 @@
+ {
+   "client_id": "d5e6af94-cdf0-4cf4-bc48-f9bfba16b189",
+   "authorization_user_agent": "WEBVIEW",
+-  "redirect_uri": "msauth://com.sec.android.app.myfiles/nKUXDzgZGd%2FgRG%2FNqxixmhQ7MWM%3D",
++  "redirect_uri": "msauth://com.mhmdahmd.myfiles/nKUXDzgZGd%2FgRG%2FNqxixmhQ7MWM%3D",
+   "account_mode": "MULTIPLE",
+   "broker_redirect_uri_registered": "true",
+   "authorities": [

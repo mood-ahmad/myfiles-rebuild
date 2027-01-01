@@ -337,9 +337,10 @@ echo "   pointing the app's package references at the new package"
 # manifest and the smali moved with the rename; these did not, and each one is a feature that cannot work -
 # the system asks an authority nothing answers (D-07) and the browser returns to a package that is not
 # installed (D-01). The rename table is the one patch_manifest.py wrote, not a second copy.
-echo "   carrying the identity into the resources"
+echo "   checking the identity inside the resources"
 "$PYTHON" "$ROOT/tools/identity/patch_identity_resources.py" --tree "$TREE" \
-  --authority-map "$WORK/authority-map.json" --old-pkg "$OLD_PKG" --new-pkg "$NEW_PKG" --rewrite
+  --authority-map "$WORK/authority-map.json" --old-pkg "$OLD_PKG" --new-pkg "$NEW_PKG" --check \
+  || die "a resource still names the pre-rename identity (see above)"
 
 # ------------------------------------------------------------- 5. dex
 echo "== 5/7 rebuild the dex =="

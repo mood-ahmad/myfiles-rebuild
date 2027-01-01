@@ -129,6 +129,11 @@ if [ $? -eq 0 ]; then say "identity in resources" "OK"; else say "identity in re
 out=$("$PYTHON" "$ROOT/tools/check_open_work.py" --agents "$ROOT/AGENTS.md" --problems "$ROOT/PROBLEMS.md" 2>&1)
 if [ $? -eq 0 ]; then say "open work" "OK"; else say "open work" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3m. An operation's file collection must not wait on a counter a failed folder never decrements. Ported from
+#     port5's 6a359bfb; the guard reads the applied tree, so an unapplied patch fails it.
+out=$("$PYTHON" "$ROOT/tools/guards/check_collection_counter.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "collection counter" "OK"; else say "collection counter" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

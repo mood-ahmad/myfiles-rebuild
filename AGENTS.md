@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: bba683b2d9f3ada7dbcbc993d7499f429729f1d0 -->
+<!-- state_commit: a5219f882b2dd3a232a43237933164e6d61c4f88 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1689,7 +1689,7 @@ shown to fail on the tree without it before it was merged:
 | `6d8a170f` | `20e0c8e8` | A `StatFs` read that throws is unknown space, and unknown space is refused, not treated as free. | `tools/tests/test_low_space_gate_patch.py` reads the patch `main` ships: it fails on the unfixed patch and on a `return v0`, passes on the fix. |
 | `dc8b001e` | `20d95e34` | The zip writer writes the whole buffer, and fails instead of spinning on a zero-byte write. | The guard exits 1 on the pristine tree naming all five raw writes and "0 call sites go through the helper, expected 5"; 0 on the patched tree; `verify.sh` reads `verify: OK` on a fresh decode with the whole set applied. |
 | `2fab10b9` | `0f2bfad2` | Operations registered with the operation service are cancelled when the service is torn down. `onTimeout()` logs and calls `stopSelf()` without touching a registered operation, so at the platform's dataSync deadline the process can go away with work still queued and a destination half written. Cancelling goes through the app's own cancel path (`qm/k.b(I)`), whose writer deletes the partial destination. The activity's teardown stays a bridge to super: leaving the screen must not cancel a copy. | The guard exits 1 on the tree without the patch, naming `OperationService.onDestroy` and `Lqm/k;->b(I)V`, and 0 with it; a fresh decode of the shipped base APK applies the ordered patch set at zero offset and the suite reads `verify: OK`. |
-
+| `6a359bfb` / `359bd9ad` | this commit | An operation's file collection no longer waits on a counter a failed folder never decrements. `vj/b` submits one callable per folder, each incrementing an `AtomicInteger`, and the consumer loops while it is above zero; an `ExecutionException` (a folder walk that threw anything but the app's own `ch/c`) was printed and sent back to the loop head without the decrement, so `take()` blocked and a compress or extract hung instead of failing. An `InterruptedException` took the same path. The fix decrements before returning to the loop and makes an interrupt leave the loop with the flag restored. | The guard fails on the tree without the patch, naming all three problems (no decrement, the interrupt returning to `:goto_5`, no `Thread.interrupt()`), and passes with it; a fresh decode takes all 97 patches at zero offset and `verify.sh` reads `verify: OK`. |
 **Rejected, and why.**
 
 | what | why |

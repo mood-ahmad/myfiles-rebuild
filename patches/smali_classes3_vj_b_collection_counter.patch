@@ -1,0 +1,27 @@
+diff --git a/smali_classes3/vj/b.smali b/smali_classes3/vj/b.smali
+--- a/smali_classes3/vj/b.smali
++++ b/smali_classes3/vj/b.smali
+@@ -1880,6 +1880,8 @@
+     goto :goto_7
+ 
+     :goto_6
++    invoke-virtual {v13}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
++
+     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+ 
+     goto :goto_5
+@@ -1887,7 +1889,13 @@
+     :goto_7
+     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+ 
+-    goto :goto_5
++    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
++
++    goto :cond_c
+ 
+     :cond_c
+     invoke-virtual {v4}, Ljava/util/ArrayList;->iterator()Ljava/util/Iterator;

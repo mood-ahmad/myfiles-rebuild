@@ -1,0 +1,127 @@
+"""The collection counter guard must fail on the tree that had the hang.
+
+`vj/b.v` counts its folder tasks in an `AtomicInteger` and loops while it is above zero. The defect was that the
+ExecutionException path returned to the loop without decrementing, so the counter could never reach zero and
+`take()` waited on it forever - a compress or extract that hangs instead of failing.
+
+This drives `tools/guards/check_collection_counter.py` at its own exit code, on throwaway trees that carry the
+two shapes: the fixed handler and the one that was shipped. The pre-fix tree is the fixture, because that is the
+only honest proof that the check would have caught it.
+"""
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+GUARD = os.path.join(ROOT, "tools", "guards", "check_collection_counter.py")
+TARGET = "smali_classes3/vj/b.smali"
+
+HEADER = ".class public Lvj/b;\n.super Ljava/lang/Object;\n\n"
+
+BODY = """.method public final v(Lih/b;Lhh/p;Landroid/util/SparseArray;)Lih/k;
+    .locals 18
+
+    :cond_a
+    :goto_5
+    invoke-virtual {v13}, Ljava/util/concurrent/atomic/AtomicInteger;->get()I
+
+    move-result v0
+
+    if-lez v0, :cond_c
+
+    :try_start_0
+    invoke-virtual {v12}, Ljava/util/concurrent/ExecutorCompletionService;->take()Ljava/util/concurrent/Future;
+
+    invoke-virtual {v13}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+    :try_end_0
+    .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/util/concurrent/ExecutionException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_5
+
+    :catch_0
+    move-exception v0
+
+    goto :goto_6
+
+    :catch_1
+    move-exception v0
+
+    goto :goto_7
+
+    :goto_6
+%s
+    :goto_7
+%s
+    :cond_c
+    return-object v0
+.end method
+"""
+
+FIXED_EXEC = """    invoke-virtual {v13}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+
+    goto :goto_5
+"""
+
+FIXED_INT = """    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+
+    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Thread;->interrupt()V
+
+    goto :cond_c
+"""
+
+OLD_EXEC = """    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+
+    goto :goto_5
+"""
+
+OLD_INT = OLD_EXEC
+
+
+def tree(exec_body, int_body):
+    d = tempfile.mkdtemp()
+    path = os.path.join(d, TARGET)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as fh:
+        fh.write(HEADER + BODY % (exec_body, int_body))
+    return d
+
+
+def run(d):
+    got = subprocess.run([sys.executable, GUARD, "--tree", d], capture_output=True, text=True)
+    return got.returncode, got.stdout + got.stderr
+
+
+class CollectionCounterTests(unittest.TestCase):
+    def test_the_fixed_handler_passes(self):
+        code, out = run(tree(FIXED_EXEC, FIXED_INT))
+        self.assertEqual(0, code, out)
+
+    def test_the_shipped_handler_fails_and_names_the_counter(self):
+        code, out = run(tree(OLD_EXEC, OLD_INT))
+        self.assertEqual(1, code, out)
+        self.assertIn("does not decrement the counter", out)
+
+    def test_an_interrupt_that_returns_to_the_loop_fails(self):
+        code, out = run(tree(FIXED_EXEC, OLD_INT))
+        self.assertEqual(1, code, out)
+        self.assertIn("returns to the loop head", out)
+        self.assertIn("interrupt flag", out)
+
+    def test_a_tree_without_the_collection_step_refuses(self):
+        d = tempfile.mkdtemp()
+        code, out = run(d)
+        self.assertEqual(2, code, out)
+        self.assertIn("No such file", out)
+
+
+if __name__ == "__main__":
+    unittest.main()
