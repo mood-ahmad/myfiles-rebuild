@@ -41,6 +41,8 @@ class FileOpsNativeTests(unittest.TestCase):
         self.assertIn('aaa-big.txt', self.script)
         self.assertIn('zzz-small.txt', self.script)
         self.assertIn('touch -t 202001010000', self.script)
+        self.assertIn('find_text "Date"', self.script)
+        self.assertIn('order by Date', self.script)
 
 
     def test_a_switch_is_proved_by_its_effect_on_the_list(self):
@@ -52,6 +54,8 @@ class FileOpsNativeTests(unittest.TestCase):
                       self.script)
         # It has to be put back, or every operation after it runs on a list with a stray dot file in it.
         self.assertIn('rm -f $ROOT/.hidden-probe', self.script)
+        self.assertIn('the hidden-file setting could not be restored to OFF', self.script)
+        self.assertIn('restoring OFF', self.script)
 
     def test_pdf_checks_the_running_abi_specific_native_viewer(self):
         self.assertIn('adb shell getprop ro.product.cpu.abi', self.script)
