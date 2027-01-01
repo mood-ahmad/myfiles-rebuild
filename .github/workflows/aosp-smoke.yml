@@ -290,6 +290,11 @@ jobs:
             walk/fileops-crash.txt
             walk/ui-ops.xml
             walk/ui-ops-*.xml
+            # The walk keeps the dump and the tapped coordinates for every route it could not prove; without
+            # these two lines it wrote them and the artifact dropped them, so the evidence existed nowhere a
+            # person could look (run 53116735883, home/trash).
+            walk/ui-*.xml
+            walk/tap-*.txt
             walk/ops-*.png
             walk/shots
             walk/after-walk-*

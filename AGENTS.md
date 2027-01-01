@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c22954aba7da3b325e8baafee10ce39a739083c8 -->
+<!-- state_commit: 3660f559d0dd579b6538e8ee298d73c55dfc380e -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -213,6 +213,13 @@ said one fewer route than the table held - the same rot the bar section had this
 `test_the_programme_anchors_its_route_count_too` applies the AGENTS.md rule to that file as well. The doc also
 says what `home/trash` is for: Trash is backed by Samsung's `sectrash` provider, which AOSP does not have, so the
 route records what the app does when the provider behind the screen is missing.
+
+**The walk wrote the evidence and the artifact dropped it (2027-01-01).** `cf495f39` made the walk keep
+`ui-<route>.xml` and `tap-<route>.txt` for every route it could not prove, and run `53116735883` wrote them -
+but the upload step lists its files one by one and neither pattern was in the list, so the artifact carried
+none of them. Same shape as everything else today: the thing existed and nothing took it anywhere. Both are in
+the upload now, and a test refuses a workflow that leaves them out. The `home/trash` question is still open
+because the dump was dropped, not because it was not made.
 
 ## Where the work stands (2027-01-01)
 

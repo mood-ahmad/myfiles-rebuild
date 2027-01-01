@@ -35,6 +35,16 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertEqual(set(ids), {"P-%02d" % n for n in range(1, len(ids) + 1)},
                          "the ledger must use each problem ID from P-01 through P-%02d exactly once" % len(ids))
 
+    def test_the_artifact_carries_the_evidence_the_walk_keeps(self):
+        # The walk writes a dump and a tap log for every route it could not prove, and the upload lists its
+        # files one by one. Run 53116735883 wrote them and the artifact dropped them, so the finding had no
+        # evidence anywhere a person could look. A file the harness writes and the upload never takes is the
+        # same failure as a test that cannot fail.
+        workflow = (ROOT / ".github" / "workflows" / "aosp-smoke.yml").read_text()
+        for needed in ("walk/ui-*.xml", "walk/tap-*.txt"):
+            self.assertIn(needed, workflow,
+                          "the artifact upload does not take %s, which the walk writes" % needed)
+
     def test_emulator_script_is_one_line(self):
         """The emulator action hands `script` to sh -c, and a backslash continuation arrives as a literal
         "\" that sh runs as a command: exit 127, "\: not found", after the emulator has booted and the
