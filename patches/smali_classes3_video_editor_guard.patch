@@ -8,8 +8,8 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/VideoVie
 +    # The editor is Samsung's Video Editor (com.sec.android.app.vepreload), named by package and class, and a
 +    # plain AOSP image has no such package. An explicit intent to a missing package throws
 +    # ActivityNotFoundException from startActivity and takes the viewer down with it, which is the same failure
-+    # the voice button had before 65619751. Resolve it first and say so once; the player path below is a VIEW
-+    # intent the system always answers.
++    # the voice button had before 65619751. Resolve it first and say so once. The player path below names a
++    # package the same way, so it gets the same check.
 +    invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/media/VideoViewerActivity;->getPackageManager()Landroid/content/pm/PackageManager;
 +
 +    move-result-object v3
@@ -36,3 +36,37 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/VideoVie
      invoke-virtual {p0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
  
      return-void
+@@ -792,6 +820,33 @@
+ 
+     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+ 
++    # Same defect as the editor above, one menu row over: this intent names Samsung's video player by package
++    # and class (com.samsung.android.video/.player.activity.MoviePlayer), so it is not a VIEW intent the system
++    # can answer with anything - on an image without that package startActivity throws ActivityNotFoundException
++    # and takes the viewer down. Resolve it first and say so once, exactly as the editor path does.
++    invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/media/VideoViewerActivity;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v1
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v1, v0, v2}, Landroid/content/pm/PackageManager;->resolveActivity(Landroid/content/Intent;I)Landroid/content/pm/ResolveInfo;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_player_available
++
++    const-string v1, "No video player on this device"
++
++    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v1
++
++    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
++
++    return-void
++
++    :cond_player_available
+     invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+ 
+     invoke-virtual {p0}, Landroid/app/Activity;->finish()V

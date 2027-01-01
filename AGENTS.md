@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: dce0a1dd790092521687b328950634a96653076d -->
+<!-- state_commit: 6e33f42c -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1251,7 +1251,14 @@ same patch. The rules are mechanical now:
    is non-null, inside `catch Exception`. The real remainder is bigger than the list implied: 46 files call
    `Context;->startActivity(Landroid/content/Intent;)V` (`grep -rl ... tree | wc -l`), and most have no resolve
    check in the file at all, so the audit has to go site by site and separate the ones that launch this app's
-   own activities from the ones that name a package AOSP may not have.
+   own activities from the ones that name a package AOSP may not have. The site-by-site pass found the second
+   defect of the same class in the same file: `openVideoPlayer()` names `com.samsung.android.video` and its
+   player class explicitly and started it with no resolve and no catch, so the menu row next to the editor took
+   the viewer down the same way (P-32). `patches/smali_classes3_video_editor_guard.patch` now guards both, since
+   one file has one patch. What the same pass cleared: every `samsungapps://ProductDetail/` launch in the app
+   (`InstallSLCDialogFragment`, `InstallBaiduNetdiskDialogFragment`, `DownloadGear360ViewerDialogFragment`,
+   `PdfEditorManager.installNotes`, `tl/v1`) sits inside a `catch`, so a missing Galaxy Store logs a failure
+   instead of crashing - the class of defect is the launch that has neither a resolve nor a catch.
 3. **The PDF question for the owner.** The APK carries no `lib/x86_64/libSPenPdfViewer.so`, so on the
    x86_64 judge the native viewer cannot render a PDF at all and the row says `skipped` rather than
    pretending. What the owner has to decide is whether "this build cannot display PDFs" is acceptable on a
