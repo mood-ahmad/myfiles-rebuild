@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d910e2434d5157d5d6bcb4dd30dee825da5fed55 -->
+<!-- state_commit: 4bed61b9a52b5e1b7faed7658bd09538a58f89f6 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1335,13 +1335,17 @@ file is the arbiter - quote the measurement, not this paragraph.
 
 ### Other documents, and what each is for
 
-`docs/` holds five files, and none of them overrides this one:
+`ls docs/` answers how many documents there are (eight at the time of writing), and none of them overrides
+this one:
 
+- `docs/README.md` - the index of the rest.
 - `docs/build-environment.md` - the toolchain versions and the keystore facts. It duplicates the keystore
   paragraph below; if they disagree, `tools/check-env.sh` is the arbiter.
 - `docs/port-milestone1.md` - the milestone definition and its measured cost.
+- `docs/port-milestone2.md` - the services that are still Samsung's and the screens that are not here.
 - `docs/hidden-api-inventory.md` - the hidden framework members and their wrappers.
 - `docs/device-check-list.md` - what to check by hand on a real device.
+- `docs/audit-programme.md` - the owner's standing instruction to keep auditing, and the programme it sets.
 - `docs/audit-cycle1.md` - the first audit's findings, kept as history.
 
 ## The rules that are not negotiable
