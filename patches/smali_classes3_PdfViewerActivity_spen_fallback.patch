@@ -62,7 +62,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  .end method
  
  .method public getFloatingPaneLayout()Lah/o1;
-@@ -1867,17 +1884,34 @@
+@@ -1867,18 +1884,32 @@
  .end method
  
  .method public getToolbar()Landroidx/appcompat/widget/Toolbar;
