@@ -1764,3 +1764,43 @@ ranked because they have not been read: `di/b.smali:370` and `qh/b.smali:258`.
 The guard this shape warrants, now scoped against the corrected list: every `ContentResolver.query`,
 `SQLiteDatabase.query` and `rawQuery` in a class must have a close in that class, `sg/z1.e` counts as a close, and
 an ownership transfer is allowed only by naming the method that closes it - never by exempting the class.
+
+## The gate that was narrower than its name: `verify.sh` against CI, 2027-01-01
+
+**The gap.** Two commands, both called "the tests", that were never the same command. `tools/pipeline/verify.sh`
+ran the guards and left the regression suite to `tools/pipeline/preflight.sh`, which runs four modules by name
+(`test_patch_set`, `test_check_guards`, `test_check_api_level`, `test_check_vendor_classes`).
+`.github/workflows/python-tests.yml` runs `python -m unittest discover -s tools/tests -p "test_*.py"` - every module,
+every class. Nothing in the tree compared the two, so "verify: OK" was a claim about a subset while it read as a
+claim about the whole, and the two reports the owner got at 15:44 and 15:47 said the branch verified clean while
+its own CI command was red.
+
+**What it hid, measured.** Two defects, both green under `verify.sh` and both red under the workflow's command.
+
+- `test_move_source_already_gone` located its hunk with the prose marker `"A move whose source is already gone"`.
+  Commit `8e606952` (14:27:43) regenerated `patches/smali_classes3_si_b_removed_info.patch` and its comment now
+  reads "The move wanted the source gone", so the marker matched nothing and three of the four tests errored - on a
+  tree where the fix was present and correct. Red for 8 commits and about 85 minutes, from `8e606952` to
+  `d77e7720`, the commit that selects the hunk by `:cond_delete_source` instead.
+- `test_manifest_refs` imported `check_manifest_refs` by module name, and `tools/check_manifest_refs.py` is a shim
+  that runpy's the real guard with `run_name="__main__"`: importing the shim parses *the test runner's* argv and
+  argparse exits 2. Which module the name resolves to depends on the order other modules left `sys.path` in, so the
+  test passed alone and errored under discovery. That one has been true since at least `3def0daf` (2026-12-31), 302
+  commits, and nobody could see it because nothing ran the whole suite. Fixed in `401ccc11` by loading the guard by
+  path.
+
+**What would have caught it sooner.** A gate that reads the workflow's own commands rather than a list someone
+wrote by hand. `verify.sh` step 6 now runs exactly the two commands `python-tests.yml` declares, and
+`tools/tests/test_verify_runs_ci.py` reads the workflow and fails when a declared command is missing from
+`verify.sh`, when a python command is run under an interpreter other than `$PYTHON`, when a `run: |` block appears
+that the reader cannot see whole, or when its own parse finds no commands at all. Both directions were proved by
+breaking them: deleting the invocation from `verify.sh` fails naming the missing command, and adding a step to the
+workflow alone fails naming the step.
+
+**The pattern, because this is the second time today.** The first was the walk reporting `home/images/first` `ok`
+while standing on the home screen, because the route asserted no text: the gate measured "the screen changed and
+the process lived" under a name that said "the route works". Both are the same defect - a name wider than the check
+- and both were invisible for the same reason: the check was the only thing anyone read. The rule that follows is
+not "write more gates". It is that when a gate's scope is a subset of what its name claims, the name has to say
+so, and something else has to compare the subset with the whole. `verify.sh` now says which commands it runs, and a
+test holds those commands to the workflow's.
