@@ -200,10 +200,18 @@ find_scrolled() {
     [ -n "$coords" ] && { printf '%s\n' "$coords"; return 0; }
   fi
   for i in $(seq 1 "$SCROLLS"); do
+    local_before=$(sig)
     swipe_up
     dump || return 1
     SCROLLED=$i
     printf '%s' "$i" > "$OUT/.scrolled"
+    # A swipe that does not move the screen proves nothing about what is below it. file-ops.sh has refused to
+    # call a row missing on a screen that never moved since run 52951587217; the walk had the same hole and
+    # answered `missing` from a list it had not actually scrolled.
+    if [ "$(sig)" = "$local_before" ]; then
+      printf '1' > "$OUT/.scrollblocked"
+      return 1
+    fi
     coords=$($PY tools/ci/uiauto.py find "$OUT/ui.xml" text "$text" 2>/dev/null)
     if [ -n "$coords" ]; then
       # A row that is found but sits in the bottom strip is not tappable: its centre is under the
@@ -568,7 +576,12 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
       record "$route" "empty" "$(is_blank && echo blank || echo content)" "no list row to open: $(texts)"
       continue
     fi
-    record "$route" "missing" "-" "no node matching '$selector' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up"
+    if [ -f "$OUT/.scrollblocked" ]; then
+      record "$route" "missing" "-" "no node matching '$selector', and the list stopped moving after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) - it is not there, and nothing below was reachable either"
+      rm -f "$OUT/.scrollblocked"
+    else
+      record "$route" "missing" "-" "no node matching '$selector' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up"
+    fi
     continue
   fi
 

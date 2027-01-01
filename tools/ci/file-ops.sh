@@ -272,7 +272,15 @@ find_scroll() {  # find_scroll <label> [max swipes]: look, then scroll until the
   local want=$1 max=${2:-6} i=0 c before
   printf '0' > "$OUT/.scrollblocked"
   while :; do
-    c=$(find_text "$want") && { printf '%s\n' "$c"; return 0; }
+    c=$(find_text "$want")
+    if [ -n "$c" ]; then
+      # A row whose centre sits in the bottom strip is not tappable: the tap lands on whatever the app pins
+      # there, which on the home screen is the search bar (run 53119205905 tapped Trash at y=601 and opened
+      # Search). The walk refuses those coordinates; this does too, and scrolls once more to bring the row up.
+      if [ "${c##* }" -lt "${SAFE_BOTTOM:-560}" ]; then
+        printf '%s\n' "$c"; return 0
+      fi
+    fi
     [ "$i" -ge "$max" ] && return 1
     before=$(screen_sig)
     swipe_up

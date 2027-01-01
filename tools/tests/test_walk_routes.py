@@ -80,6 +80,19 @@ class WalkRouteTests(unittest.TestCase):
                 self.assertTrue(step.replace("@long:", "").strip(),
                                 "%s has an empty chain step: %r" % (route, parts[2]))
 
+    def test_the_two_scroll_helpers_share_the_same_two_rules(self):
+        # ui-walk.sh's find_scrolled and file-ops.sh's find_scroll are the same idea written twice. Each had
+        # a guard the other lacked - the walk refused coordinates in the bottom strip, file-ops detected a
+        # swipe that moved nothing - so a row could be called missing by a list that never scrolled, or a tap
+        # could land on the search bar. Both now carry both rules; they stay two functions because each reads
+        # its own dump and records into its own file, and merging them would mean threading both through.
+        with open(WALK, encoding="utf-8") as fh:
+            walk = fh.read()
+        with open(os.path.join(ROOT, "tools", "ci", "file-ops.sh"), encoding="utf-8") as fh:
+            ops = fh.read()
+        self.assertIn("scrollblocked", walk, "the walk does not notice a swipe that moved nothing")
+        self.assertIn("SAFE_BOTTOM", ops, "file-ops does not refuse a row in the bottom strip")
+
     def test_the_walk_keeps_the_screen_it_could_not_prove(self):
         # home/trash tapped something and the app opened its search field; the artifact had no dump to say which
         # node was tapped, so the finding could not be followed up without another emulator run. A route that is
