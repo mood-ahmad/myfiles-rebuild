@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c31068d9c99a05707a416eada6908808564b7bc5 -->
+<!-- state_commit: b6e997db8758ae0235864ff210e9fa84f803eac8 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1542,7 +1542,7 @@ because anyone copies it:
 - **3. Content search, built by us.** [rows: P-12] Row `P-12`. Approved by the owner on 2027-01-01 22:00 with a fixed scope:
   text and PDF, extraction on demand, no standing index, no daemon, the search screen keeps its empty state on
   no match, a file that cannot be read is named rather than skipped, and the app stays responsive.
-  *Closes when* `docs/port-content-search.md` is merged first, then a walk route types a query, reads a hit from
+  *Closes when* `docs/port-content-search.md` (written, in this repo) is followed by a walk route that types a query, reads a hit from
   a `.txt` and from a PDF, reads the named failure for a file it cannot read, and a frame-timing check shows no
   main-thread stall while it searches.
 - **4. The `port5` fixes.** [rows: none yet - the record is the decision table above] **Closed 2027-01-01.** All seven are merged, each with a guard or a tie test that fails without it:
