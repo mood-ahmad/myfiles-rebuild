@@ -92,8 +92,8 @@ class ManageStorageNavigationTests(unittest.TestCase):
 
         # Downloads can sort a competing image probe before the text probe. The selector must therefore
         # name the exact seeded text file, while the promise must be content shown by its viewer.
-        download_rows = [row.split("\\t") for row in rows
-                         if row.split("\\t")[0] == "home/downloads/first"]
+        download_rows = [row.split("\t") for row in rows
+                         if row.split("\t")[0] == "home/downloads/first"]
         self.assertEqual(len(download_rows), 1, "home/downloads/first must be one route row")
         self.assertEqual(download_rows[0][2], "walk-probe.txt",
                          "Downloads must target the seeded text probe, not an arbitrary first row")
