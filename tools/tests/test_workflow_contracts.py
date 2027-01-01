@@ -29,8 +29,11 @@ class WorkflowContractTests(unittest.TestCase):
         ids = [line.split("|", 2)[1].strip()
                for line in ledger.splitlines() if line.startswith("| P-")]
         self.assertEqual(len(ids), len(set(ids)), "problem IDs must be unique")
-        self.assertEqual(set(ids), {"P-%02d" % n for n in range(1, 25)},
-                         "the ledger must contain each problem ID from P-01 through P-24 exactly once")
+        # Contiguous from P-01 up to the number of rows, not a fixed ceiling: the ledger gains rows as the
+        # hunt finds things, and a hard-coded 24 turned two new problems into a red suite instead of a
+        # longer list. What must hold is that every number between 1 and the count is used exactly once.
+        self.assertEqual(set(ids), {"P-%02d" % n for n in range(1, len(ids) + 1)},
+                         "the ledger must use each problem ID from P-01 through P-%02d exactly once" % len(ids))
 
     def test_dispatch_matrix_escapes_json_braces_for_format(self):
         workflow = (ROOT / ".github" / "workflows" / "aosp-smoke.yml").read_text()
