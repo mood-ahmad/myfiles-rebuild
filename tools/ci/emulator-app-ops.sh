@@ -392,15 +392,53 @@ start_app
 if goto_download "sort"; then
   first_by_name=$(printf '%s' "$(texts sort-download)" | cut -d'|' -f1)
   record "sort" "default order" "$(texts sort-download | cut -c1-200)"
+  # The logcat in run 53079310322 shows the popup was there on api34: a PopupWindow is created at 03:07:48 and
+  # disposed at 03:07:52, while the dump taken in between showed only the file list. So on 14 the popup opens and
+  # the dump neither captures it nor leaves it alone. Driving it means not dumping in between: tap the arrow, then
+  # tap where the fourth item must be, then read the chip. The popup's four items sit ~50 px apart starting at the
+  # control's bottom edge, so the fourth is about 139 px below it, on both layouts.
+  spin_pos=$($PY - "$OUT/ui-sort-download.xml" <<'PYEOF'
+import sys, xml.etree.ElementTree as ET
+root = ET.parse(sys.argv[1]).getroot()
+for n in root.iter():
+    if n.get("class","").endswith("Spinner") and "Sort by" in (n.get("content-desc") or ""):
+        b = n.get("bounds") or ""
+        l, t, r, b2 = (int(v) for v in b.replace("][", ",").strip("[]").split(","))
+        print("%d %d %d %d" % ((l + r) // 2, (t + b2) // 2, r - 8, b2 + 139))
+        break
+PYEOF
+)
+  # A recording of the taps, because a dump cannot settle whether the popup opened: run 53079310322's logcat
+  # shows a PopupWindow created and disposed while the dumps in between show only the list. The recording is the
+  # evidence that says "the popup opened" or "the handler never ran" without inference.
+  adb shell screenrecord --time-limit 12 --bit-rate 2000000 /sdcard/sort.mp4 </dev/null >/dev/null 2>&1 &
+  rec_pid=$!
   opened=0
   for try in 1 2 3; do
     if tap_right_edge "sort-download" "Name, Sort by" || tap_right_edge "sort-download" "Sort by"; then
       sleep 2; dump "sort-menu"
       if [ -n "$(find_exact sort-menu "Size" text)" ]; then opened=1; break; fi
       record "sort" "menu did not open" "attempt $try: $(texts sort-menu | cut -c1-120)"
+      if [ "$try" = "1" ] && [ -n "$spin_pos" ]; then
+        set -- $spin_pos
+        tap "$3" "$2"; sleep 1
+        tap "$1" "$4"; sleep 2; dump "sort-nodump"
+        chip=$(texts sort-nodump | cut -c1-60)
+        record "sort" "arrow then item without a dump between" "$chip"
+        if printf '%s' "$chip" | grep -q 'Size, Sort by'; then
+          record "sort" "exercised" "the popup opened and Size was taken without a dump in between: $chip"
+          exercised=$((exercised + 1)); opened=2; break
+        fi
+      fi
     fi
   done
-  if [ "$opened" = "1" ]; then
+  sleep 1
+  adb pull /sdcard/sort.mp4 "$OUT/sort.mp4" </dev/null >/dev/null 2>&1 || true
+  adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "PopupWindow|Spinner|SortBy|sort" | tail -25 > "$OUT/sort-logcat.txt"
+  record "sort" "recording" "$(ls -l "$OUT/sort.mp4" 2>/dev/null | awk '{print $5" bytes"}') and $(wc -l < "$OUT/sort-logcat.txt" | tr -d ' ') log line(s)"
+  if [ "$opened" = "2" ]; then
+    : # already counted above
+  elif [ "$opened" = "1" ]; then
     record "sort" "menu" "$(texts sort-menu | cut -c1-200)"
     if tap_text "sort-menu" "Size"; then
       sleep 3; dump "sort-size"
