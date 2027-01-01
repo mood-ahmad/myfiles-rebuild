@@ -670,5 +670,5 @@ fi
 # FAILED still 0 and print "every file operation worked". tools/ci/fileops_verdict.py is that verdict as a
 # program with its own tests (tools/tests/test_fileops_verdict.py), and it fails on any status that is not
 # `worked` or `skipped`.
-python3 "$(dirname "$0")/fileops_verdict.py" "$OUT/fileops.txt"
+"$PY" "$(dirname "$0")/fileops_verdict.py" "$OUT/fileops.txt"
 exit $?
