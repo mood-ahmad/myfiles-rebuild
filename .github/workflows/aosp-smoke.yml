@@ -13,8 +13,17 @@ run-name: >-
   ${{ github.event_name == 'push' && 'fast+arm-translation' || (inputs.strip_native == 'false' && 'real (native libs present)' || 'fast (java layer only)') }}
   ${{ inputs.resource_rebuild == '1' && 'resource-rebuild' || '' }}
 
+# One judge per branch at a time. On the evening of 2027-01-01 six aosp-smoke runs were live at once, each
+# booting up to three emulators, and every run from about 17:30 failed in "Boot AOSP and install" with the
+# device going offline after a successful install and launch - the contention P-04 predicted. A push now
+# cancels the run for the commit it supersedes, which is the same tree proved with less hardware, while a
+# dispatch keeps its own group so a targeted single-level run is never cancelled by a push.
+concurrency:
+  group: aosp-smoke-${{ github.ref }}${{ github.event_name == 'push' && '' || '-dispatch' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
 on:
-  # Run the fast Java-layer judge and the native ARM64 PDF judge on critical paths. Manual dispatch
+  # Run the fast Java-layer judge and the native ARM64 PDF judge on critical paths. Manual dispatch and the native ARM64 PDF judge on critical paths. Manual dispatch
   # still supports one chosen API/architecture and native-library mode.
   push:
     branches: [main]

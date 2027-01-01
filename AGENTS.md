@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 852c4adf627142289e6d28e920c6fb3bcd7134cc -->
+<!-- state_commit: 6ced33c6 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1321,6 +1321,13 @@ job does not run without it), and `first_launch` (`1` reproduces the first launc
 instead of walking: nothing granted, launch, grant while the app is running, and judge the screen that
 follows - P-31). A push to `main` runs the whole matrix instead - 33 and 34 stripped, 35 native
 - and a dispatch runs the one row its inputs describe.
+
+**One judge per branch at a time (2027-01-01).** Six `aosp-smoke` runs were live at once that evening - two
+passes pushing, plus single-level dispatches - and every run from about 17:30 failed in "Boot AOSP and install"
+with the device going offline after a successful install and launch, on docs-only commits as well. That is the
+contention P-04 predicted, not a regression in the tree. `aosp-smoke.yml` now has a `concurrency` group: a push
+cancels the run for the commit it supersedes (same tree, less hardware), and a dispatch keeps its own group so a
+targeted single-level run is never cancelled by a push.
 
 **A run counts only when its `headSha` is the commit being claimed.** The build embeds `build-info.json`
 naming its commit; a green run from an earlier commit proves nothing about this one.
