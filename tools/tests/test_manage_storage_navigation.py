@@ -78,12 +78,16 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertLess(method.index(super_call), method.index("invoke-static {p0, p1}, Lxm/l;->y"))
         self.assertIn("smali_classes3_activity_transitions.patch",
                       open(os.path.join(ROOT, "patches", "ORDER"), encoding="utf-8").read())
-        replay_hunk = "@@ -1956,0 +1965,14 @@"
+        replay_hunk = "@@ -1956,0 +1966,14 @@"
         self.assertIn(replay_hunk, source)
         replay = source.split(replay_hunk, 1)[1].split("\ndiff --git ", 1)[0]
         action = "com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE"
         self.assertIn('const-string v1, "' + action + '"', replay)
         self.assertIn("ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V", replay)
+        save_hunk = "@@ -1952,3 +1961,4 @@"
+        self.assertIn(save_hunk, source)
+        saved = source.split(save_hunk, 1)[1].split("\\ndiff --git ", 1)[0]
+        self.assertIn("+    move-object v1, p0", saved)
         base_lines = base.splitlines()
         self.assertIn("ActivityHelper;->postInit", base_lines[1955],
                       "the zero-context insertion must be immediately after postInit")
