@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 60212f3e3317c45fac2930c059e4c013e2a2892b -->
+<!-- state_commit: 7375c987568e9c3024b8f954c6152adf6b26fd1f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1545,10 +1545,9 @@ because anyone copies it:
   *Closes when* `docs/port-content-search.md` is merged first, then a walk route types a query, reads a hit from
   a `.txt` and from a PDF, reads the named failure for a file it cannot read, and a frame-timing check shows no
   main-thread stall while it searches.
-- **4. The `port5` fixes still to come.** [rows: none yet - each gets its row when it lands] Landed so far:
-  `6d8a170f`, `dc8b001e`, `2fab10b9` and `6a359bfb`/`359bd9ad`, each with a guard that fails without it. Still
-  open: `9169f320` (the dataSync timeout cancels too), `b67425ec` (a move whose source is already gone), and
-  `8b553ba5` (the log zip closes its descriptor on both paths), in that order, each one commit.
+- **4. The `port5` fixes.** [done] All seven are merged, each with a guard or a tie test that fails without it:
+  `6d8a170f`, `dc8b001e`, `2fab10b9` + `9169f320` (one cancel path, both teardowns), `6a359bfb`/`359bd9ad`,
+  `b67425ec` and `8b553ba5`. Each has its decision row in "What came in from the other branches".
   *Closes when* each is merged with its guard failing on the tree without it and passing with it, its decision
   row in "What came in from the other branches" written in the same commit, and the suite green on a fresh
   decode.
@@ -1693,7 +1692,7 @@ shown to fail on the tree without it before it was merged:
 | `6a359bfb` / `359bd9ad` | this commit | An operation's file collection no longer waits on a counter a failed folder never decrements. `vj/b` submits one callable per folder, each incrementing an `AtomicInteger`, and the consumer loops while it is above zero; an `ExecutionException` (a folder walk that threw anything but the app's own `ch/c`) was printed and sent back to the loop head without the decrement, so `take()` blocked and a compress or extract hung instead of failing. An `InterruptedException` took the same path. The fix decrements before returning to the loop and makes an interrupt leave the loop with the flag restored. | The guard fails on the tree without the patch, naming all three problems (no decrement, the interrupt returning to `:goto_5`, no `Thread.interrupt()`), and passes with it; a fresh decode takes all 97 patches at zero offset and `verify.sh` reads `verify: OK`. |
 | `9169f320` | this commit | The operation service overrode only the API-35 `onTimeout(int, int)` and never `onTimeout(int)` - the callback the platform makes for a foreground service type with a time limit, `dataSync` among them - so at the dataSync deadline the default handler ran, the service was never stopped, and the queued operations died with the process. Both teardown paths now cancel through one private `cancelAllOperations()`, the same path the progress dialog's cancel button takes, and `onTimeout(int)` cancels before letting super run. | The guard fails on the tree without the patch, naming both problems, and on the tree with only the earlier onDestroy fix, naming the missing `onTimeout(int)`; it passes with the patch, all 97 patches apply at zero offset on a fresh decode and `verify.sh` reads `verify: OK`. |**Rejected, and why.**
 | `b67425ec` | this commit | A move whose source is already gone has succeeded, not failed (F-045). After the copy, `si/b.C()` deletes the source and throws `ch/g` with `ch/a.K` when `File.delete()` returns false - which it does when the user, another app or the media scanner removed the source while the copy held an open descriptor, although the move did everything it was asked. One condition now asks first: if the source is not there, the success path is taken. The delete and its throw are untouched, and the patch removes no line. | His test is the instrument and it is a tie: it reads the patch main actually ships, so it fails when the condition is absent or inverted. One change to his version: it expected `if-eqz v2, :cond_delete_source`, which would have jumped to the delete when the file was gone - the branch is `if-eqz v2, :cond_source_gone`, and the test now pins that, with a label so the skip cannot fall through into the throw. All 97 patches apply at zero offset on a fresh decode and `verify.sh` reads `verify: OK`. |
-| what | why |
+| `8b553ba5` | this commit | The log-zip helper `e7/i.c(Bundle, String)` opened a `ParcelFileDescriptor` and closed it on one path only, so a failure left the descriptor open and the archive unwritable. The patch gives it a null default and one close on both paths. | The guard exits 1 on the tree without the patch ("the descriptor in p1 is never closed") and 0 with it; all 98 patches apply at zero offset on a fresh decode and `verify.sh` reads `verify: OK`. || what | why |
 | --- | --- |
 | The defect register, 40 rows, `F-045` through `F-065` | `main`'s ledger is `PROBLEMS.md`, and one file cannot be both. The rows worth having are the ones with a guard behind them, and those are the code fixes above. |
 | The CI vocabulary: gate census, discarded-result, one-judge-per-branch | `main` runs one matrix. A second vocabulary for the same facts is a second truth, and the two would drift. |
