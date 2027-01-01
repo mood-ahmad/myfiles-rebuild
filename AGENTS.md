@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 84f9d37c1149a522e745fb6ab56f9df364b22e99 -->
+<!-- state_commit: 9c2984d1cf4dae26b3a432906207482fba1ddebc -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -331,6 +331,22 @@ by'` on Images. Two holes, both now closed:
 - the **Spinner** class is the view-mode and sort control on this app's list screens, and its description
   ("File view", "Date, Sort by") is chrome. `is_navigation` rejects the class and both descriptions, and the
   fallback now asks `is_navigation` too.
+
+### A patch generated against a tree that main does not have
+
+`9c2984d1` added `smali_classes3_abs_dialog_sem_blur_compat.patch`, and the patch-set gate refused it on three
+counts at once: its `@@ -423,96 +423,56 @@` declared 96 old lines and carried 97, and it claimed two files
+that already have an owner - `AbsDialogStyleActivity.smali` (claimed by `activity_transitions`) and
+`HiddenApiCompat.smali` (claimed by `hidden_api_wrappers`). Under the surface it was worse: the block it
+replaces, a `setBlurEffect(Landroid/view/View;Landroid/view/SemBlurInfo;)V` method, is not in the tree at all.
+The only mention of `SemBlurInfo` in that file today is a string in a metadata array. The patch was generated
+against a working copy that had an earlier version of the same change in it, so it can never apply to main at
+any offset - the gate said so before the build reached step 4.
+
+**Dropped, not guessed at.** Rebuilding it would mean inventing the code it was diffed against, so the patch
+and its ORDER line are gone (`87 patches`), and `tools/tests/test_sem_blur_compat.py` skips itself with the
+reason instead of failing on a missing file. If the blur compat is wanted, it needs regenerating with
+`tools/mkpatch.sh` from a clean decode, into the patch that already owns each file.
 
 ### File operations get the names people type
 

@@ -6,6 +6,10 @@ PATCH = os.path.join(ROOT, "patches", "smali_classes3_abs_dialog_sem_blur_compat
 ORDER = os.path.join(ROOT, "patches", "ORDER")
 
 
+@unittest.skipUnless(os.path.exists(PATCH),
+                     "the blur compat patch is not in the tree: it was generated against a base that main "
+                     "does not have, so it could never apply (see AGENTS.md). The test comes back with the "
+                     "patch, regenerated from a clean decode.")
 class SemBlurCompatibilityTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
