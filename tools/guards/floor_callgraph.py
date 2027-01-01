@@ -8,7 +8,7 @@ graph once and answers from it.
 
 Edges are invoke-* and field accesses. Resolution follows three things a name-based search misses: an
 interface method to every implementor's method of the same name, a superclass method to every subclass
-override, and a class's own methods by (class, name). The index is built in one pass and can be cached.
+override, and a class's own methods by (class, name). The index is built in one pass; nothing is cached, because the walk is fast enough without it.
 
 Verdicts per site:
   guarded-in-method   a guard is in the site's own method (nothing to walk)
@@ -17,7 +17,7 @@ Verdicts per site:
   cannot-tell         the walk ran out of frames or the site could not be resolved, with the reason
 
   tools/guards/floor_callgraph.py --tree build/tree --site 'Lsg/z;->f(Lor/d;)Lru/b;'
-  tools/guards/floor_callgraph.py --tree build/tree --guards tools/api-floor-guards.tsv --out walk.tsv
+  tools/guards/floor_callgraph.py --tree build/tree --site 'Lq1/b;-><clinit>()V'
 """
 import argparse, collections, glob, json, os, re, sys
 
@@ -98,25 +98,10 @@ if __name__ == "__main__":
     ap.add_argument("--tree", required=True)
     ap.add_argument("--site", action="append", default=[], help="class->method to walk")
     ap.add_argument("--depth", type=int, default=6)
-    ap.add_argument("--cache", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
-    if args.cache and os.path.exists(args.cache):
-        c = json.load(open(args.cache))
-        sup = c["sup"]
-        impl = collections.defaultdict(set, {k: set(v) for k, v in c["impl"].items()})
-        methods = {tuple(k.split("->", 1)): tuple(v) for k, v in c["methods"].items()}
-        body = {tuple(k.split("->", 1)): v for k, v in c["body"].items()}
-        edges_of = collections.defaultdict(set, {tuple(k.split("->", 1)): set(map(tuple, v)) for k, v in c["edges"].items()})
-    else:
-        sup, impl, methods, body, edges_of = build(args.tree)
-        if args.cache:
-            json.dump({"sup": sup, "impl": {k: sorted(v) for k, v in impl.items()},
-                       "methods": {k[0] + "->" + k[1]: list(v) for k, v in methods.items()},
-                       "body": {k[0] + "->" + k[1]: v for k, v in body.items()},
-                       "edges": {k[0] + "->" + k[1]: [list(t) for t in v] for k, v in edges_of.items()}},
-                      open(args.cache, "w"))
+    sup, impl, methods, body, edges_of = build(args.tree)
     rev, subs = index(methods, sup, impl)
     def same_name(c, name):
         return [(c, name)] + [(i, name) for i in impl.get(c, ())] + [(x, name) for x in subs.get(c, ())] \
