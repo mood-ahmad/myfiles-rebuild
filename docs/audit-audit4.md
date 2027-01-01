@@ -760,6 +760,48 @@ dropped with `verify_manifest` exit 0; `tools/verify.sh` green; assembler 58,936
 which is his `SettingHome` patch growing by 18 lines. 75 python tests, 0 failures, 3 skipped; the shell
 tests green, including the walk-verdict test rewritten here for his new arm shape.
 
+## The thirteenth rebase: `0058b3d7`, and the ledger test that is red on his own tree
+
+Main moved from `97f29aaf` to `0058b3d7`; the port is 43 commits on it. Two commits were dropped rather than
+carried: the branch-local AGENTS.md ceilings sentence (his file was rewritten again, and the sentence is
+re-applied at the tip against this tree's `tools/ratchets.env`, which still says 47 where his says 45) and
+nothing else - F-047's walk fix survives the delta untouched, because his `ui-walk.sh` still records `ok` in
+five places and judges in two.
+
+The four checks that keep breaking, all intact: F-038's instruction unit in `tools/guards/check_api_level.py`
+(1 hit), `${NEW_PKG}.permission.MANAGE_*` in `tools/pipeline/build.sh` (2), F-045's guard in
+`patches/smali_classes3_si_b_removed_info.patch` (2), and the walk's arms (4 `judge_expect "$route"` sites
+against 5 `record ... "ok"`, every one earned - the proof is `tools/tests/test_walk_verdict.sh`, which
+reports 0 unearned here and 2 against his file unchanged). `patches/ORDER` still 88.
+
+Four screens unchanged: storage `ok`, notifications `ok`, general `missing`, help `missing`.
+
+Two reds came out of this delta, and the first is his:
+
+- `tools/tests/test_workflow_contracts.py` asserts `ledger.startswith("# Problems\\n")` - a literal
+  backslash-n, which no file has. Red on his own tree at `0058b3d7` in a clean worktree, 4 tests and 1
+  failure, the same line. One character changed: the assertion now asks for the newline the ledger starts
+  with. The ledger itself is fine and starts with `# Problems`.
+- This branch's own walk-verdict test expected `judge_expect` to return 2 for a route with no promise. His
+  contract returns 0 and lets the arm decide, which is what this branch's arms now do; the unit expectation
+  moved to 0 and the arms check keeps the rule.
+
+What his delta added, from the files rather than the messages: `REVIEW.md`, his parallel `port/aosp` work
+answered one line per commit with `merged`/`ported`/`kept out`/`pending`; a CI evidence publisher and a
+reports-pruning job with their own tests (`tools/ci/publish-reports.sh`, `tools/ci/prune-reports.sh`,
+`tools/pipeline/preflight.sh`); `PROBLEMS.md` restored whole and carried to P-23, including P-18 corrected
+- the Samsung SDK classes are bundled, so there is no missing-class crash - and P-19 through P-23 all
+CI-visible defects from runs, not suspicions. His `hidden_api_wrappers` patch changed shape, which is why
+the reflective lookup count fell from 54 to 53 with nothing undocumented.
+
+**Re-measured at `0058b3d7`, on a tree decoded fresh from `base/myfiles-15.6.03.3.apk` and patched by
+`patches/apply.sh`:** 88 patches at zero offset; 55 unknown classes named in 455 resolving instructions with
+the 84-pair baseline unchanged; 47 vendor operands across 13 classes and 13 member sites across 12 members;
+53 of 53 reflective lookups documented; 2,042 = 2,042 resource files in 28 directories; 15 permissions
+dropped with `verify_manifest` exit 0; `tools/verify.sh` green; assembler 58,936,227 bytes
+(`java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33`). 78 bytes above `97f29aaf`'s 58,936,149.
+91 python tests, 0 failures, 3 skipped; the shell tests green.
+
 ## A surface read of the app's own logic, section 1: the write and read paths
 
 Started at `9307a74b`, on the 88-patch tree. The first two rows this pass produced were wrong and are
