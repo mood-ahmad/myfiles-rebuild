@@ -4,7 +4,7 @@ The live hunt list. One line per known problem: where it sits, what it affects, 
 Statuses: **open**, **cause found**, **fixed and proven**, **cannot reproduce**. A fix moves to "fixed and
 proven" only with the run ids that prove it; anything unproven says so.
 
-Last updated: 2027-01-01, after `0634032e`; P-12 checker correction and jump-before-label regression added, CI pending.
+Last updated: 2027-01-01, after `392dd33f`; Blur wrapper patch content corrected, CI pending.
 
 | # | Where it sits | What it affects | Status |
 |---|---|---|---|
