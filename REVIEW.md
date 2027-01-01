@@ -97,6 +97,23 @@ Divergence base `e7c51c65` (12-31 19:17). Last pass: 2027-01-01 18:30, 53 commit
 | `d5f1e787` | 01-01 18:03 | Guard the last two binding readers and declare the list closed | merged with the series as `1607e9ad` | Guards `handleMenuItemClick` and `getToolbar`. One point to settle before a port: `getToolbar` returns null in the refusal path, and nothing in the series proves the base tolerates a null toolbar - the proof owed is the refusal screen on a stripped build, not only the crash it prevents. |
 | `a01b7e05` | 01-01 16:33 | Fix five inverted guards, and check for the shape from now on | pending - the guard fix is already on main, the two instruments are not | Main fixed the same five guards independently as P-28 and has `tools/check_guard_polarity.py` for the null-guard shape in `patches/`. His instruments are broader and worth taking: `check_branch_direction.py` decides an SDK-floor guard's direction against the platform's own `api-versions.xml` (main's checker does not look at floor guards at all), and `audit_branches.py` prints one sentence per added branch so a patch whose comment disagrees with its code shows up. Not ported yet; it is a work item, not a merge. |
 
+## `port5` (reviewed 2027-01-01 21:40)
+
+127 commits on `origin/port5` that `main` does not have, 116 files, +15412/-589. Nothing in the range touches
+the refusal screen, Manage storage, the permission flow or transitions: measured by path, no commit there
+touches `MainActivity`, `PermissionActivity`, `PdfViewerActivity`, `ManageStorageActivity`,
+`activity_transitions.patch` or `api34_compat.patch`. His work on this branch is a different axis - a defect
+register and the guards behind it.
+
+| what | commits | verdict |
+| --- | --- | --- |
+| The defect register, 40 rows | `register:` commits, F-045 through F-065 | kept out as a branch merge: main's ledger is `PROBLEMS.md` and one file cannot be both. The rows worth having are the ones with a guard behind them, listed below. |
+| Code fixes with a guard and a test each | `dc8b001e` (zip writer writes the whole buffer), `8e606952` (a destination folder that cannot be created fails the copy), `6d8a170f` (a StatFs read that throws is low space, not free space), `359bd9ad` and `6a359bfb` (the collection counter when a folder fails), `2fab10b9` (operations cancelled on service teardown), `9169f320` (dataSync timeout cancels too), `b67425ec` (a move whose source is already gone is the state it wanted), `8b553ba5` (the log zip closes its descriptor on both paths) | pending - each is a real defect and each needs re-measuring against main's tree before it lands. The shape is the one to copy: fix, guard, test, wired into `verify.sh`. |
+| Guards and their tests | `check_write_all`, `check_destination_folder`, `check_low_space_gate`, `check_collection_counter`, `check_service_teardown`, `check_swallowed_catch`, `check_unclosed_resource`, `check_hidden_api`, `check_manifest_refs`, `check_patch_manifest_permission`, `check_platform_surface`, `check_resource_ids`, `check_resource_files`, `check_release_check`, `check_run_readiness`, `check_gate_census`, `check_sequenced_collections`, `check_verify_runs_ci`, `check_pdf_native_abi_cli`, `check_update_asset_cli`, `check_pfd_close`, `check_uiauto_cli`, `check_move_source_already_gone` | pending - main has a smaller guard set. Porting 23 guards is not a merge, it is a week; the order that pays first is the ones whose fix main still needs (`write_all`, `destination_folder`, `low_space_gate`, `collection_counter`). |
+| API floor and call-graph work | the six `floor:` commits, `a2436c2b`, `ce348c25`, `f21a10f2`, `d925917c`, `472bfbc7`, `b559883e` | pending - main runs its own floor gates; his caller-count columns are a different instrument and are worth reading before either is trusted. |
+| CI and run-readiness | 24 `ci:` commits, including `655a12c0` (a run-readiness table generated from the commits) | kept out: main's CI is the matrix it has, and a second CI vocabulary is what the one-harness rule exists to prevent. |
+| Two merges of `main` into the branch | `0324c03a` (main at `8f3e5c57`, four conflicts by hand), `9eb21677` (main at `2374288d`, three prose conflicts) | noted, not merged back: they carry main into his branch, so nothing of main's is lost and nothing of his arrives here through them. |
+
 ## What this pass did
 
 * The PDF-refusal series is on main as `1607e9ad`, his authorship, with the three conditions as `f3f4b760`.
