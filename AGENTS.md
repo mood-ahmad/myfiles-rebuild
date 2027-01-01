@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: a79f6228d1fe9dcea95223e53a291fca5393fa26 -->
+<!-- state_commit: 59389872760837d1721eb312b6f17545dfed72f2 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -68,9 +68,9 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 at `d3e3d869` was written by hand with a guessed hunk header and a context line the tree does not have (a
 blank line between `initViewStub()` and `:cond_0`), so `patches/apply.sh` refused it and both `native-apk`
 and `update-channel` went red on that commit - the apply gate did its job. Regenerated from the tree with
-`tools/mkpatch.sh`: all 88 patches apply at zero offset with no fuzz. The test that came with it reads the
+`tools/mkpatch.sh`: every patch `patches/ORDER` names applies at zero offset with no fuzz. The test that came with it reads the
 patch's own text for token order, so it would pass on a patch that cannot apply; the apply gate is what
-caught this, and a test of the tree is still owed.
+caught this, and the test of the tree that was owed is the entry below this one.
 
 **A green Python job proved nothing about the build (2027-01-01).** The job runs unittest over
 `tools/tests`, and no test there ever applied a patch to `tree/`, so `d3e3d869` shipped a patch that could
@@ -96,6 +96,15 @@ probe nor a route. `home/docs/pdf` opens the seeded PDF and `home/downloads/zip`
 (built with `zipfile`, not a text file renamed), so the compressed preview reads a central directory. Both
 are recording passes until a run says what those screens carry. A test holds the probe to the device: it
 fails when the zip is built and never pushed, which is what the first version of it did not catch.
+
+**The spec quoted two counts that had moved (2027-01-01).** Five sentences said "all 87 patches apply"
+after the set became 88, and the compatibility section, under a heading that calls itself current, said the
+suite passes 69 tests while it passes 87. Both figures are gone: the prose names `patches/ORDER`, which the
+build reads, and the test count is left to the job's own output. Two guards hold it - no bare "N patches"
+anywhere in the file, and a route count must name its commit or run unless it is the table's current count.
+Proved by planting "87 patches" and an unanchored "30 routes": both fail. The earlier line that said a test
+of the tree was still owed now points at the entry that added it, because that stopped being true an hour
+after it was written.
 
 ## Where the work stands (2027-01-01)
 
@@ -145,8 +154,8 @@ patch's own reference, and the second needs git history. Both say SKIPPED with t
 still fail when the input is there and the tree is wrong - proved by deleting `SettingHome.smali` against a
 recorded baseline (`class refs FAILED`) and by running inside a one-commit repository (`agents STALE`).
 
-**Current compatibility verification (2027-01-01).** The Python regression suite passes 69 tests
-at `9927fb6c` (run `53083579924`). The source preflight passed on both API 33 and API 34 in run
+**Current compatibility verification (2027-01-01).** The Python regression suite passes at `9927fb6c` (run `53083579924`); the number of tests is in that job's
+own output rather than here, because it changes every time a test is added and a figure in this file would not. The source preflight passed on both API 33 and API 34 in run
 `53080327234`; full git history is fetched before it runs (`fetch-depth: 0`). The API-33 fast emulator
 walk on `5b209e8e` reached 19 routes without a crash, but the file-operations probe exposed a native
 PDF-viewer dependency: `SpenPdfViewer` calls `SpenResources.Native_ClearResources()`, and the x86_64
@@ -200,7 +209,8 @@ SHA-256 verified" on a run that verified the manifest's shape and nothing about 
 carrying sixty-four zeroes passed it. The line now says what was checked and which flag checks the rest.
 
 **The patch set applies, and no wrapper is orphaned (2027-01-01).** `patches/apply.sh` on a clean
-decode of the head applies all 87 patches at zero offset, dry-run first, which is the check the build does
+decode of the head applies every patch `patches/ORDER` names at zero offset, dry-run first, which is the
+check the build does
 at step 4 and the one a patch collision fails. Against that patched tree every `ui/compat` wrapper has a
 caller - the three `*Compat` classes with none are library classes (`SeslLinearLayoutCompat`,
 `RemoteActionCompat`) and a manifest-declared provider (`EpisodeCompatProvider`), none of them ours - and no
@@ -569,7 +579,7 @@ against a working copy that had an earlier version of the same change in it, so 
 any offset - the gate said so before the build reached step 4.
 
 **Dropped, not guessed at.** Rebuilding it would mean inventing the code it was diffed against, so the patch
-and its ORDER line are gone (`87 patches`), and `tools/tests/test_sem_blur_compat.py` skips itself with the
+and its ORDER line are gone (`patches/ORDER` is one shorter), and `tools/tests/test_sem_blur_compat.py` skips itself with the
 reason instead of failing on a missing file. If the blur compat is wanted, it needs regenerating with
 `tools/mkpatch.sh` from a clean decode, into the patch that already owns each file.
 
@@ -812,7 +822,7 @@ message names the patch and the header, and the ORDER message names the patch th
 
 `smali_classes3_SettingHome_sem_is_popover.patch` is gone: its edit lives in
 `smali_classes3_SettingHome_storage_row.patch` with the row's, because SettingHome.smali is one file and gets
-one patch. The set is 87 patches now.
+one patch. The set is every patch `patches/ORDER` names, and that file is the count.
 
 ### Two patches on the same lines, again
 
@@ -866,8 +876,7 @@ texts before they can be trusted.
 `patch -p1 -F0` stopped at line 73 with `**** malformed patch` and the build died at step 4 - the same
 failure shape as the loudness patch an hour earlier, a different cause. `test_manage_storage_navigation`
 caught it on the tip (`61 != 60`), which is the test doing its job; nothing had regenerated the patch after
-the edit that added a line to that hunk. Regenerated with `tools/mkpatch.sh` from a clean decode in
-`abeb50b1`; 88 patches apply at zero offset again.
+the edit that added a line to that hunk. Regenerated with `tools/mkpatch.sh` from a clean decode in `abeb50b1`; every patch `patches/ORDER` names applies at zero offset again.
 
 ### A patch that `git apply` takes and `patch` does not
 
@@ -876,7 +885,7 @@ the edit that added a line to that hunk. Regenerated with `tools/mkpatch.sh` fro
 hunk's context and counts were right; the two tools simply disagree. **The build's tool is `patch`**, and
 `tools/mkpatch.sh` is the only thing that writes a patch both of them accept - so the rule is not "the
 patch looks right", it is "`patch -p1 -F0 --dry-run` on the pristine tree says ok". Regenerated with
-`mkpatch.sh`; all 87 patches now apply at zero offset to a clean decode.
+`mkpatch.sh`; every patch in `patches/ORDER` now applies at zero offset to a clean decode.
 
 ### The wall the working swipe found: `ScrollFeedbackProvider`
 
@@ -988,7 +997,7 @@ for `build/tree` and exits 1 telling you to build first or pass a tree.
 
 The order inside `build.sh` matters and is not the order you would guess: the binary manifest and
 `resources.arsc` are patched in place on the base APK's own files before anything is decoded, then the APK
-is decoded to `build/tree`, then `patches/apply.sh` applies all 87 patches (each dry-run first, at zero
+is decoded to `build/tree`, then `patches/apply.sh` applies every patch `patches/ORDER` names (each dry-run first, at zero
 offset, no fuzz), then the smali is compiled to dex, the zip is repacked, aligned and signed, and finally
 `tools/check-release.py` compares the artifact with the commit it names, the certificate with the project
 fingerprint and the tree's cleanliness.
