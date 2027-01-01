@@ -138,17 +138,25 @@ trap capture EXIT
 start_app() {
   adb shell am force-stop "$PKG" </dev/null >/dev/null 2>&1
   sleep 1
-  adb shell am start -W -S -f 0x00008000 -n "$ACT" </dev/null >/dev/null 2>&1
-  sleep 6
-  dump home
   local i
-  for i in 1 2 3; do
+  for i in 1 2 3 4; do
+    adb shell am start -W -S -f 0x00008000 -n "$ACT" </dev/null >/dev/null 2>&1
+    sleep 8
+    dump home
     [ -n "$(find_text home "Internal storage")" ] && return 0
+    # Run 53061893214 reported "0 of 6 exercised" with the launcher on screen: the app was started (logcat shows
+    # "Displayed MainActivity: +528ms") but the first dump came before the list rendered, and the old loop pressed
+    # Back three times, which walked out of the app. When the launcher is what is on screen, start the app again;
+    # only press Back when the app itself is in front on the wrong screen.
+    if grep -q "com.android.launcher" "$OUT/ui-home.xml" 2>/dev/null; then
+      record "start_app" "launcher on screen" "attempt $i: the app is not in front, starting it again"
+      continue
+    fi
     adb shell input keyevent 4 </dev/null >/dev/null 2>&1
     sleep 2
-    dump home
   done
-  return 0
+  record "start_app" "failed" "could not get to the app home: $(texts home)"
+  return 1
 }
 
 goto_download() {
@@ -419,5 +427,12 @@ if goto_download "deep"; then
 fi
 record "deep folder" "crash count" "$(crash_lines)"
 
+# A pass that exercises nothing is not a pass. Run 53061893214 printed "result ok - 0 of 6 operation(s)
+# exercised" while the launcher was on screen for every step, which is the false green this harness exists to
+# avoid: the count of failures was zero because nothing ran.
+if [ "$exercised" -eq 0 ]; then
+  record "result" "nothing exercised" "no operation ran, so nothing here is proved"
+  exit 1
+fi
 record "result" "$( [ "$failed" -eq 0 ] && echo ok || echo "problems" )" "$exercised of 6 operation(s) exercised, $failed with a wrong result"
 [ "$failed" -eq 0 ] || exit 1
