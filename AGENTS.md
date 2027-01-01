@@ -264,6 +264,8 @@ which is one commit too late, again. It uses the pathlib form the file already u
 
 ## Where the work stands (2027-01-01)
 
+**P-31 has a cause and a fix (2027-01-01).** Run `53167458926` reproduced the black first launch on the grant path and its log names the defect: `afterAcquirePermissions()` calls `enterPage(false)`, and that path is exactly the one where `onCreate` returned before building a page, so no page is ever entered - `needEnterPage - false` and then no `replaceFragment`, no `HomePage`, while the second launch logs `true` and both. The argument is `true` now. The first-launch pass (`FIRST_LAUNCH=1`) is the check that can fail, and it is the only thing that proves this fix.
+
 **The PDF refusal is merged, and the first launch after an install is now a measurement (2027-01-01).** The
 owner's PDF-refusal series from `port/aosp` is on `main` as `1607e9ad` with his authorship, under three
 conditions that are `f3f4b760`: the refusal sentence is the string resource `port_pdf_unavailable` resolved by

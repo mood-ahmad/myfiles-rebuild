@@ -1,7 +1,23 @@
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali
-@@ -2572,7 +2572,7 @@
+@@ -1937,6 +1937,15 @@
+     :cond_0
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/MainActivity;->initActivity()V
+ 
++    # The page has to be entered here, and the argument is the whole defect. This method runs only on the
++    # path where onCreate returned before it ever built a page - it started PermissionActivity and returned -
++    # so there is no page to keep, and enterPage(false) does not create one: run 53167458926's log shows
++    # "enterPage, needEnterPage - false" and then no replaceFragment and no HomePage at all, while the second
++    # launch logs "needEnterPage - true" followed by "PageChanged [empty] -> [HOME()]". The window, the app bar
++    # and the title drew either way, which is the black screen with a title bar the owner reported after
++    # granting the permissions.
++    const/4 v0, 0x1
++
+     invoke-direct {p0, v0}, Lcom/sec/android/app/myfiles/ui/MainActivity;->enterPage(Z)V
+ 
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/MainActivity;->getActivityHelper()Lcom/sec/android/app/myfiles/ui/ActivityHelper;
+@@ -2572,7 +2581,7 @@
  .end method
  
  .method public onCreate(Landroid/os/Bundle;)V
@@ -10,7 +26,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
  
      sget-object v0, Ljq/b;->k:Ljq/b;
  
-@@ -2601,6 +2601,18 @@
+@@ -2601,6 +2610,18 @@
      if-nez v0, :cond_1
  
      invoke-super {p0, p1}, Landroidx/fragment/app/q0;->onCreate(Landroid/os/Bundle;)V
