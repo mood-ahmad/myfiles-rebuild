@@ -98,6 +98,13 @@ if [ $? -eq 0 ]; then say "classvalue probe" "OK"; else say "classvalue probe" "
 out=$("$PYTHON" "$ROOT/tools/guards/check_update_asset.py" 2>&1)
 if [ $? -eq 0 ]; then say "update asset" "OK"; else say "update asset" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3h. The low-space gate must fail safe: a StatFs read that throws was read as "space is fine", so the copy
+#     started on a volume nothing had measured and failed mid-write instead of before it. Ported from
+#     port5's 6d8a170f; tools/tests/test_low_space_gate_patch.py is what points the guard at the patch main
+#     actually ships, because his own test builds both trees itself and passes either way.
+out=$("$PYTHON" "$ROOT/tools/guards/check_low_space_gate.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "low space gate" "OK"; else say "low space gate" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

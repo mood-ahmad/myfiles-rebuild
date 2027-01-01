@@ -1,13 +1,7 @@
-# StatFs-based space check for one directory, so a write can ask about the volume it is about to
-# write into instead of the data partition. d(String) answers the question; f(File) is the throwing
-# form the write paths call - it measures the nearest existing ancestor of the file's directory,
-# because a destination folder that does not exist yet lives on the same volume as the ancestor it
-# will be created under, and it returns silently only when no ancestor exists at all. Same
-# arithmetic as sn/a.b(): 5 percent of the volume total, clamped between 300 MB and 1 GB.
 diff --git a/smali_classes3/sn/a.smali b/smali_classes3/sn/a.smali
 --- a/smali_classes3/sn/a.smali
 +++ b/smali_classes3/sn/a.smali
-@@ -288,3 +288,137 @@
+@@ -288,3 +288,143 @@
  
      return-void
  .end method
@@ -79,7 +73,13 @@ diff --git a/smali_classes3/sn/a.smali b/smali_classes3/sn/a.smali
 +    :catch_0
 +    move-exception v1
 +
-+    return v0
++    # A StatFs read that throws is not "space is fine". Returning the zero register here read a failed
++    # measurement as free space, so the gate never threw and the copy started on a volume nothing had
++    # measured, failing mid-write instead of before it. The failure mode of a check must not be "pass":
++    # the exception means the space is unknown, and unknown is refused.
++    const/4 v1, 0x1
++
++    return v1
 +.end method
 +
 +.method public static f(Ljava/io/File;)V
