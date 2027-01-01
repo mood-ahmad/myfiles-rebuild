@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 53fc5fba59fecb1a1c770192ac46a1505d632dbe -->
+<!-- state_commit: 55918b2c75e5b6aa817ee61c69cc545c35683e53 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1252,9 +1252,9 @@ That is the only run that proves the floor claim, and it is the only place the w
 
 The harness is `tools/ci/aosp-smoke.sh`: install, launch, grant permissions, screenshot, then
 `tools/ci/ui-walk.sh`, which drives `tools/ci/uiauto.py` over the route table `tools/ci/routes.tsv`. The
-table is data, one route per line (`route`, `parent`, selector); a new screen is a line, not a script
-change. The Settings tree is four entries deep behind `settings/filemanagement` (storage, notifications,
-general, help) plus `settings/about`, which sits outside it.
+table is data, one route per line (`route`, `parent`, selector, expected text); a new screen is a line, not a
+script change. The Settings entries hang off `settings` in the table itself - storage, notifications, general,
+help - plus `settings/about` and `settings/bottom`, which scrolls to the end of the same page.
 
 The artifact carries what the workflow's `Keep the evidence` step uploads, and that step in
 `.github/workflows/aosp-smoke.yml` is the list - one copy, so this paragraph cannot drift from it. The files
