@@ -98,6 +98,12 @@ if [ $? -eq 0 ]; then say "classvalue probe" "OK"; else say "classvalue probe" "
 out=$("$PYTHON" "$ROOT/tools/guards/check_update_asset.py" 2>&1)
 if [ $? -eq 0 ]; then say "update asset" "OK"; else say "update asset" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3c. The floor classification must still describe the baseline, and each guard it cites must still be the
+#     code it names: a classification that outlives its guard is worse than none, because it reads as work
+#     that is finished. This is the inventory's own guard, so it runs wherever the tree is checked.
+out=$("$PYTHON" "$ROOT/tools/guards/check_floor_classification.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "floor classification" "OK"; else say "floor classification" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

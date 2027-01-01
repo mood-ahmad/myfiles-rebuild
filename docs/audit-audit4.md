@@ -1070,6 +1070,36 @@ baseline line guarded or unguarded, with the guard named, so the shrink can be a
 actually unguarded and the guarded ones can be recognised as finished work. That is a decision for him, and it
 is the one the four readings were pointing at.
 
+### The floor, classified: 9 guarded, 32 with no guard in the method, 2 unknown
+
+The baseline says what is above the floor. It does not say whether a site is guarded, and that is the whole
+question for the shrink: a guarded site is finished work, an unguarded one is a crash waiting for its path.
+`tools/api-floor-guards.tsv` now classifies all 43, one line per baseline line, and
+`tools/guards/check_floor_classification.py` keeps it true - the same sites in the same order, a verdict from
+the fixed set, and for anything called guarded, evidence as `path:line` that `tools/verify.sh` reads back out
+of the tree, so a guard that moves or disappears fails the check instead of leaving a classification
+describing code that is no longer there. No site was edited to make this true: it is an inventory, and an
+inventory that also changes what it describes cannot be trusted.
+
+- **guarded-in-method, 6.** An `SDK_INT` branch in the method itself: `Api34.smali:14`, `p1/c.smali:109`,
+  `:138`, `:218`, `p1/i1.smali:60`, `q1/b.smali:418`. The last is the field read that crashed the search route
+  at 33 before the tool could see field reads at all.
+- **guarded-at-caller, 3.** The `ClassValue` sites. The guard is not in `sg/z`, `sg/r0` or `vu/p`; it is in
+  `ru/j.<clinit>`, which picks the ClassValue implementation only when `vu/l.a` is true, and `vu/l.a` is a
+  `Class.forName("java.lang.ClassValue")` probe in a try/catch.
+- **no-guard-in-method, 32.** Exactly that: the enclosing method has no branch selecting the call. It does not
+  mean the site is reachable unguarded - the caller has not been traced, and for library code the caller is
+  often where the guard lives. That tracing is the next pass's work, and it is why this bucket is not called
+  "unguarded".
+- **unknown, 2.** `androidx/media3/ui/PlayerView.setSurfaceLifecycle(I)` (a catch is in the method but no
+  branch selects the call) and `m3/a0.unregisterDeviceIdChangeListener` (same shape). What would settle
+  either is the caller that registers what the method unregisters. The unknown bucket is a finding in itself:
+  two sites where the tree does not answer the question.
+
+**The number to give him is not 43 and not 42.** Nine are finished work, three of them proved tonight. Thirty
+two are unclassified in the only sense that matters - their callers have not been read - and two the tree
+cannot settle. That is the honest state of the shrink, and it is what the four readings were pointing at.
+
 ## The next surface, named before it is read
 
 `settings/general` and `settings/help` are the two rows of the four-screen milestone that have not moved,
