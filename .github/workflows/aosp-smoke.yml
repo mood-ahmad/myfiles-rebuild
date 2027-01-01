@@ -28,6 +28,10 @@ on:
         description: "AOSP API level to boot (33, 34, 35 - below 33 the APK cannot install)"
         required: false
         default: "34"
+      probe_sort_inset:
+        description: "Diagnostic: build with the sort-inset probe (Log.d lines from the list's top-inset decoration). Never for a build anyone installs."
+        required: false
+        default: "false"
 
 jobs:
   smoke:
@@ -56,7 +60,10 @@ jobs:
         if: env.KS_B64 != ''
         run: |
           chmod +x tools/build.sh
-          SMOKE_STRIP_NATIVE=${{ inputs.strip_native == 'true' && '1' || '0' }} ./tools/build.sh
+          # Diagnostic build only: three Log.d lines that say whether the list's top-inset decoration is
+          # attached and whether its 50 px branch ran. Off unless the dispatch asks for it.
+          PROBE_SORT_INSET=${{ inputs.probe_sort_inset == 'true' && '1' || '' }} \
+            SMOKE_STRIP_NATIVE=${{ inputs.strip_native == 'true' && '1' || '0' }} ./tools/build.sh
           echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
 
       # A judge that can be green without having tested anything is worse than no judge, because we

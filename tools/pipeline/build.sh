@@ -240,6 +240,14 @@ echo "== 4/7 apply the smali patches =="
 # count per file, so a tree change stops the build instead of silently dropping a guard.
 "$PYTHON" "$ROOT/tools/patch_api34_calls.py" --tree "$TREE"
 
+# Diagnostic probe, applied only when a run asks for it: three Log.d lines that say whether the list's
+# top-inset decoration is attached and whether its 50 px branch ran. That answers why the api34 sort row
+# sits behind the breadcrumb, which no static read can. Never in a normal build, and the run that uses it
+# says so in its own log.
+if [ -n "${PROBE_SORT_INSET:-}" ]; then
+  "$PYTHON" "$ROOT/tools/ci/sort-inset-probe.py" --tree "$TREE"
+fi
+
 # Diagnostic patches, applied after the set and never part of it: a CI run that needs to see inside a
 # method it cannot explain passes a patch here. Empty by default, so a normal build is byte-for-byte what
 # it was; a run that uses it says so in its own log, and the patch it points at is never in ORDER.
