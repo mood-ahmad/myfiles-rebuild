@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 6e33f42c -->
+<!-- state_commit: 44b2f5cf -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1258,7 +1258,12 @@ same patch. The rules are mechanical now:
    one file has one patch. What the same pass cleared: every `samsungapps://ProductDetail/` launch in the app
    (`InstallSLCDialogFragment`, `InstallBaiduNetdiskDialogFragment`, `DownloadGear360ViewerDialogFragment`,
    `PdfEditorManager.installNotes`, `tl/v1`) sits inside a `catch`, so a missing Galaxy Store logs a failure
-   instead of crashing - the class of defect is the launch that has neither a resolve nor a catch.
+   instead of crashing - the class of defect is the launch that has neither a resolve nor a catch. A third one
+   turned up under the same rule: `SettingCloudAccount`'s "More Microsoft apps" button started OneDrive's own
+   action with no resolve and no catch, so tapping it on an image without OneDrive took the settings screen down
+   (P-33, `patches/smali_classes3_setting_cloud_account_guard.patch`). Standard system actions were cleared the
+   same way: `SearchUtils` and `SettingsActivity` send `package:` and `android.settings.APPLICATION_SETTINGS`,
+   which AOSP Settings always answers.
 3. **The PDF question for the owner.** The APK carries no `lib/x86_64/libSPenPdfViewer.so`, so on the
    x86_64 judge the native viewer cannot render a PDF at all and the row says `skipped` rather than
    pretending. What the owner has to decide is whether "this build cannot display PDFs" is acceptable on a
