@@ -158,7 +158,10 @@ start_app() {
     adb shell am start -W -S -f 0x00008000 -n "$ACT" </dev/null >/dev/null 2>&1
     sleep 8
     dump home
-    [ -n "$(find_text home "Internal storage")" ] && return 0
+    # "Internal storage" is on the home screen AND in the folder picker's breadcrumb, so a picker left open by
+    # the previous step passed this check and the next step then ran against the picker (run 53066446331: the
+    # delete step's "selection bar" was the move picker). The home screen is the one with the category tiles.
+    if [ -n "$(find_text home "Recent files")" ] && [ -z "$(find_text home "Select folder")" ]; then return 0; fi
     # Run 53061893214 reported "0 of 6 exercised" with the launcher on screen: the app was started (logcat shows
     # "Displayed MainActivity: +528ms") but the first dump came before the list rendered, and the old loop pressed
     # Back three times, which walked out of the app. When the launcher is what is on screen, start the app again;
@@ -320,18 +323,25 @@ if goto_download "move"; then
     if tap_action "move-sheet" "Move"; then
       if wait_for "move-target" "Select folder"; then
         record "move" "picker" "$(texts move-target | cut -c1-140)"
-        tap_exact "move-target" "Move here" >/dev/null 2>&1 || tap_action "move-target" "Move here" >/dev/null 2>&1 || true
+        # Move it into d1 rather than into Download, where it already is: the same-folder case is what left the
+        # picker open with nothing moved in run 53066446331, and a move to a different folder is the operation
+        # worth proving anyway.
+        xy=$(find_exact "move-target" "d1" desc)
+        [ -n "$xy" ] || xy=$(find_text "move-target" "d1")
+        if [ -n "$xy" ]; then tap $xy; sleep 3; dump "move-target-d1"; fi
+        tap_exact "move-target-d1" "Move here" >/dev/null 2>&1 || tap_exact "move-target" "Move here" >/dev/null 2>&1 || true
+        sleep 4; dump "move-done"
       else
         record "move" "no picker" "no Select folder after Move: $(texts move-target | cut -c1-160)"
       fi
-      sleep 3; dump "move-done"
       after=$(ls_download)
       if printf '%s' "$after" | grep -q 'ops-charlie\.txt'; then
         record "move" "still in download" "list after: $after | screen: $(texts move-done)"
         failed=$((failed + 1))
       else
-        found=$(adb shell find /storage/emulated/0 -name 'ops-charlie.txt' </dev/null 2>/dev/null | tr -d '\r' | head -2 | paste -sd'|' -)
-        if [ -n "$found" ]; then
+        found=$(adb shell ls -1 /sdcard/Download/d1 </dev/null 2>/dev/null | tr -d '\r' | grep -c '^ops-charlie.txt$')
+        found="$found in d1; $(adb shell find /storage/emulated/0 -name 'ops-charlie.txt' </dev/null 2>/dev/null | tr -d '\r' | head -2 | paste -sd'|' -)"
+        if printf '%s' "$found" | grep -q '^1 in d1'; then
           record "move" "moved" "left Download, now at: $found"
           exercised=$((exercised + 1))
         else
