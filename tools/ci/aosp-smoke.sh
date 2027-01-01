@@ -271,6 +271,14 @@ ZIP
                  { if ($1 in skip) $2="skipped"; print }' \
       tools/ci/routes.native.tsv tools/ci/routes.expected.tsv > "$EXPECTED"
   fi
+  # And the other direction: a route that only means anything without the native libraries is expected
+  # `skipped` on the native build, where the screen it asserts cannot be on show.
+  if [ "${WALK_NATIVE:-1}" = "1" ] && [ -f tools/ci/routes.stripped.tsv ]; then
+    EXPECTED="${WALK_OUT:-walk}/routes.expected.tsv"
+    awk -F'\t' 'BEGIN{OFS="\t"} FNR==NR { if ($0 !~ /^#/ && NF) skip[$1]=1; next }
+                 { if ($1 in skip) $2="skipped"; print }' \
+      tools/ci/routes.stripped.tsv tools/ci/routes.expected.tsv > "$EXPECTED"
+  fi
   if ! python3 tools/ci/check_walk.py "${WALK_OUT:-walk}/report.txt" "$EXPECTED"; then
     echo "::error::the walk did not report the status every route is expected to have; see walk/report.txt and tools/ci/routes.expected.tsv"
     exit 1

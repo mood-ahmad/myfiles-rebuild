@@ -1,0 +1,10 @@
+diff --git a/res/values/strings.xml b/res/values/strings.xml
+--- a/res/values/strings.xml
++++ b/res/values/strings.xml
+@@ -1556,4 +1556,6 @@
+     <string name="yubikit_prompt_plug_in_or_tap">Hold your YubiKey flat against the back of your device, or connect it via USB.</string>
+     <string name="yubikit_prompt_wait">Please wait…</string>
+     <string name="zip_estimated_dialog_continue_button">Continue</string>
++    <string name="port_notifications_title">Notifications</string>
++    <string name="port_pdf_unavailable">This device cannot open PDF files. The document viewer needs the S Pen library, which is not available here.</string>
+ </resources>
