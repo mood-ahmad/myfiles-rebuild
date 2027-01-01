@@ -20,7 +20,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/operation/Oper
 +    invoke-direct {p0}, Lcom/sec/android/app/myfiles/presenter/operation/OperationService;->cancelAllOperations()V
 +
      invoke-super {p0, p1, p2}, Landroid/app/Service;->onTimeout(II)V
-
+ 
 @@ -1295,3 +1302,47 @@
  
      return-void
