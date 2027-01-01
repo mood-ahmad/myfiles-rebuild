@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: feff0363456c11598dc43f5513573fba4e55f2b7 -->
+<!-- state_commit: 44a0ec2ab5395b77f7cccd72af36abd6c309fa7b -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -522,13 +522,13 @@ move, open-text, open-image, delete. `open-text` is settled by the screenshot: t
 own text under its title. `delete` is a move to the Trash, which is what the app is supposed to do, and the
 free-block delta in that row is noise.
 
-**Three `missing` routes are a fact about the build, now from the code as well as the walk.**
+**The `missing` routes are a fact about the build, now from the code as well as the walk.**
 `res/xml/settings_home_page.xml` IS the settings screen, and it carries Cloud accounts, File management,
 Edit home, Advanced, Privacy and About My Files - there is no Notifications, General or Help preference in
-it at all, hidden or otherwise. About My Files does exist. Those three screens belong to milestone 2;
-`docs/port-milestone2.md` says what each one needs and what the resource table costs. Storage is no longer
-one of them: it was built as a port row in smali (no resource rebuild) and it is `ok` - see "The Storage row
-works on the device".
+it at all, hidden or otherwise. About My Files does exist. Two of those three are built as port rows in smali,
+with no resource rebuild, and are `ok` on the device: Storage (see "The Storage row works on the device") and
+Notifications. General and Help stay `missing` and belong to milestone 2; `docs/port-milestone2.md` says what
+each one needs and what the resource table costs.
 
 **The judge can now be read by anyone.** The workflow publishes `walk/report.txt`, `walk/fileops.txt` and
 the dumps to a `ci-reports` branch and to the run page summary, using the job's own token
