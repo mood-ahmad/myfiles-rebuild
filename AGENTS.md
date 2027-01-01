@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 03300cde9cd8f4170a9fdb763d51a5cd3779e6b9 -->
+<!-- state_commit: 9eae1435c9147939db782d9b2bb8d6723143556b -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -74,17 +74,16 @@ still fail when the input is there and the tree is wrong - proved by deleting `S
 recorded baseline (`class refs FAILED`) and by running inside a one-commit repository (`agents STALE`).
 
 **Current compatibility verification (2027-01-01).** The Python regression suite passes 69 tests
-at `03300cde` (run `53083209652`). The source preflight passed on both API 33 and API 34 in run
+at `9eae1435` (run `53083344659`). The source preflight passed on both API 33 and API 34 in run
 `53080327234`; full git history is fetched before it runs (`fetch-depth: 0`). The API-33 fast emulator
 walk on `5b209e8e` reached 19 routes without a crash, but the file-operations probe exposed a native
 PDF-viewer dependency: `SpenPdfViewer` calls `SpenResources.Native_ClearResources()`, and the x86_64
-fast APK has no matching native libraries because they are intentionally stripped. This does not prove
-the arm64 native build fails. The workflow now sends the native API-34 job to a native ARM64 runner
-(`ubuntu-24.04-arm`) rather than trying to boot an ARM image under x86_64 QEMU. Its SDK is installed
-under the runner's writable temporary directory when the image has no preinstalled SDK. The first run
-after this change (53083209596) installed the SDK successfully; API-33 preflight then caught that this
-file's state marker was five commits behind. The marker and this status are updated here before the next
-run. Native PDF runtime verification remains pending.
+fast APK has no matching native libraries because they are intentionally stripped. The native API-34
+job now runs on `ubuntu-24.04-arm`, and its SDK is installed under the runner's writable temporary
+directory. In run `53083344692`, API-34 ARM64 passed preflight but the APK build stopped because the
+runner did not have Android build-tools 35+, specifically a 16 KiB-capable `zipalign`. The workflow now
+installs and verifies `build-tools;35.0.0` and `platform-tools` alongside the API-34 platform before
+building. The rerun is pending. Native PDF runtime verification remains pending.
 
 **The fast preflight executes the actual source gates (2027-01-01).** It applies the ordered patches in a
 temporary copy, runs the build's API-34 compatibility patch, compares class references against the

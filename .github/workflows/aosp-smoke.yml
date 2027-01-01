@@ -129,8 +129,10 @@ jobs:
             exit 1
           fi
           yes | "$SM" --licenses > /dev/null 2>&1 || true
-          "$SM" "platforms;android-34" > /dev/null
+          "$SM" "platforms;android-34" "build-tools;35.0.0" "platform-tools" > /dev/null
           test -f "$SDK/platforms/android-34/data/api-versions.xml"
+          test -x "$SDK/build-tools/35.0.0/zipalign"
+          "$SDK/build-tools/35.0.0/zipalign" 2>&1 | grep -F -- '-P <pagesize_kb>'
           echo "API_XML=$SDK/platforms/android-34/data/api-versions.xml" >> "$GITHUB_ENV"
 
       - name: Fast preflight before APK build
