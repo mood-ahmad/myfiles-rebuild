@@ -23,3 +23,5 @@ com.sec.android.app.myfiles.presenter.receiver.AccountRemovedReceiver | ACCOUNT_
 com.microsoft.identity.client.BrowserTabActivity | MSAL redirect activity, must be reachable from the browser
 com.microsoft.identity.client.CurrentTaskBrowserTabActivity | MSAL redirect activity, must be reachable from the browser
 com.samsung.android.sdk.bixby2.provider.CapsuleProvider | Bixby capsule provider, addressed by authority
+com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider | unexported by build.sh, kept here only if the removal is reverted
+com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider | unexported by build.sh, kept here only if the removal is reverted
