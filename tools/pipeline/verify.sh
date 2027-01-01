@@ -201,6 +201,26 @@ else
   say "resource ids" "skipped (set APK=build/filemanager.apk AAPT2=... to run it)"
 fi
 
+# 6. The regression tests, with the exact commands .github/workflows/python-tests.yml runs. This step exists
+#    because "verify: OK" and "CI green" once meant different things: the workflow runs
+#    `python -m unittest discover -s tools/tests -p "test_*.py"` and nothing ran that command whole, so a tree
+#    with four errors in it verified clean (8b553ba5, 2027-01-01). tools/tests/test_verify_runs_ci.py reads the
+#    workflow and fails when a command it declares is missing here, or is run under an interpreter of its own.
+echo
+echo "6. regression tests (the commands the workflow runs)"
+out=$( cd "$ROOT" && "$PYTHON" -m unittest discover -s tools/tests -p "test_*.py" 2>&1 )
+if [ $? -eq 0 ]; then
+  say "unit tests" "OK ($(printf '%s\n' "$out" | sed -n 's/^Ran \([0-9]*\) tests.*/\1/p' | tail -1) tests)"
+else
+  say "unit tests" "FAILED"; printf '%s\n' "$out" | grep -E '^(FAIL|ERROR|Ran |FAILED)' | head -20; fail=1
+fi
+out=$( cd "$ROOT" && for f in tools/tests/test_*.sh; do echo "== $f"; bash "$f" || exit 1; done 2>&1 )
+if [ $? -eq 0 ]; then
+  say "shell tests" "OK ($(printf '%s\n' "$out" | grep -c '^== ') file(s))"
+else
+  say "shell tests" "FAILED"; printf '%s\n' "$out" | tail -20; fail=1
+fi
+
 echo
 if [ $fail -ne 0 ]; then echo "verify: FAILED" >&2; exit 1; fi
 echo "verify: OK"
