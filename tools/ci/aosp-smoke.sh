@@ -160,6 +160,18 @@ if adb shell dumpsys window 2>/dev/null | grep -q 'mCurrentFocus.*GrantPermissio
 fi
 echo "launched with no crash"
 
+# P-29: exercise onNewIntent while all-files access is denied. The probe restores the grant
+# before the ordinary route walk, and keeps its own stack, UI, screenshot and logcat evidence.
+if [ "${MANAGE_STORAGE_HANDOFF:-1}" = "1" ]; then
+  echo "== Manage Storage permission hand-off =="
+  bash tools/ci/manage-storage-handoff.sh "$PKG" "$ACT"
+  HANDOFF=$?
+  if [ "$HANDOFF" -ne 0 ]; then
+    echo "::error::Manage Storage permission hand-off failed"
+    exit "$HANDOFF"
+  fi
+fi
+
 # The launch proves one screen. The walk proves the app: every route in tools/ci/routes.tsv, a screenshot
 # each, crashes recorded against the screen they happened on, and the walk carrying on past them.
 if [ "${WALK:-1}" = "1" ]; then
