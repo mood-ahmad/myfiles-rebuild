@@ -994,6 +994,41 @@ false positives worth writing down so nobody "fixes" them:
 So the audit's honest conclusion: every promise in the table is either a text this app shows, a file the
 harness creates, or a text the system shows for us. No route is green on nothing.
 
+## The floor shrink, one site at a time: 44 -> 43
+
+The order is the owner's: a green walk at 33 first (it is green - see the section above), then the next wall
+the walk finds (none), then the API floor baseline, one site per fix with its run, then the fast judge at 34
+after each, then arm64 with native libraries. This is the first site.
+
+**What went.** `androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity` called
+`ActivityOptions.setPendingIntentBackgroundActivityStartMode` (API 34). The class family is instrumentation-test
+scaffolding: its three activity elements are already stripped from the built manifest by
+`patch_manifest.py`'s default (no `--keep-test-activities`), and nothing in the tree references the family
+except itself - so the only launch behind that call is a launch that cannot happen, and on 33 the call would
+have thrown `NoSuchMethodError` before it could matter.
+
+**How it went.** `patches/smali_classes2_androidx_test_bootstrap_options.patch` drops the setter and keeps the
+basic `ActivityOptions` conversion, so the method still builds the same bundle minus a mode nothing reads on
+this device. The call is gone from the tree, not hidden from the scanner - a reflective rewrite would have
+made the number fall without making the app safer, which is the stub this order forbids.
+
+**Measured.** 89 patches apply at zero offset to a fresh decode of `base/myfiles-15.6.03.3.apk`;
+`check_api_level.py --floors 33 --fail-above 33 --baseline tools/api-floor-baseline.tsv` reports 43 sites
+against a ratchet of 43; the tree assembles at 58,935,974 bytes, 253 fewer than 58,936,227. The ratchet, the
+count and AGENTS.md's sentence moved together.
+
+**The run is owed.** The bar is that a closed site names its run, and this branch is not pushed, so the entry
+stands as verification-pending until an api33 + api34 pair lands on it.
+
+**The queue behind it, least risk first.** The MSAL FIDO credential-manager sites (`c9/c`,
+`CredManFidoManager`) - check first whether the app's sign-in reaches FIDO at all, because a site in code no
+path loads is the same shape as this one; then `androidx/media3/ui/PlayerView.setSurfaceLifecycle(I)`; then
+`java/lang/ClassValue` (`vu/p` subclasses it, `sg/r0` and `sg/z` call it, and both are referenced from
+androidx.preference and androidx.dynamicanimation, so that one is reachable and needs a real pre-34 path, not a
+deletion). Named tradeoffs, not substitutes: `TextView.setLineHeight(IF)` has no faithful pre-34 equivalent
+and needs his decision; the `p1/c` velocity sites stay parked, because deleting the 34 path would take 45 to 42
+by quietly reducing behaviour, which he refused.
+
 ## The next surface, named before it is read
 
 `settings/general` and `settings/help` are the two rows of the four-screen milestone that have not moved,
