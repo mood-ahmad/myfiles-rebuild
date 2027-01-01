@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7375c987568e9c3024b8f954c6152adf6b26fd1f -->
+<!-- state_commit: c31068d9c99a05707a416eada6908808564b7bc5 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1545,7 +1545,7 @@ because anyone copies it:
   *Closes when* `docs/port-content-search.md` is merged first, then a walk route types a query, reads a hit from
   a `.txt` and from a PDF, reads the named failure for a file it cannot read, and a frame-timing check shows no
   main-thread stall while it searches.
-- **4. The `port5` fixes.** [done] All seven are merged, each with a guard or a tie test that fails without it:
+- **4. The `port5` fixes.** [rows: none yet - the record is the decision table above] **Closed 2027-01-01.** All seven are merged, each with a guard or a tie test that fails without it:
   `6d8a170f`, `dc8b001e`, `2fab10b9` + `9169f320` (one cancel path, both teardowns), `6a359bfb`/`359bd9ad`,
   `b67425ec` and `8b553ba5`. Each has its decision row in "What came in from the other branches".
   *Closes when* each is merged with its guard failing on the tree without it and passing with it, its decision
