@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 913ea3e0ce2feacec8168a90a74197b1b36be327 -->
+<!-- state_commit: cd0aa1098deb86f1a3446f19349ab172431d07e5 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -263,6 +263,8 @@ in a module that imports only `pathlib`, and the suite caught it before the push
 which is one commit too late, again. It uses the pathlib form the file already uses.
 
 ## Where the work stands (2027-01-01)
+
+**The run lock was per checkout, which is why it never held (2027-01-01).** `run-lock.sh` wrote `$ROOT/.run-lock`, and two runs of the agent work from two checkouts of the same repository, so each had its own lock and neither saw the other - an overlapping run pushed commits while this one held the lock and believed the tree was its own. The lock now lives at `${MYFILES_LOCK_DIR:-/tmp}/myfiles-run-lock`, outside every checkout, and a lock written by an older checkout is moved into that path rather than ignored. Every run, including one started by a wake, acquires it before touching the tree.
 
 **Trunk first (2027-01-01).** `913ea3e0` hand-edited the PDF patch and left a hunk whose header and body disagreed, so the patch would not apply and `test_every_hunk_matches_its_header` failed on the head - every run refused at preflight. It is reverted forward rather than repaired in place: the body does not match the pristine tree at hunk 3, so no header fix makes it apply, and a red trunk blocks every proof. A patch is regenerated with `tools/pipeline/mkpatch.sh` from an applied tree, never edited by hand.
 

@@ -18,9 +18,22 @@
 set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-LOCK="$ROOT/.run-lock"
-BREAKS="$ROOT/.run-lock.breaks"
+# The lock does NOT live in the checkout, and that was the defect. Two runs of the agent work from two
+# checkouts of the same repository, and a lock at $ROOT/.run-lock is one lock per checkout: tonight an
+# overlapping run pushed two commits while this one held the lock and believed the tree was its own. The
+# path is outside every checkout by default and can be moved with MYFILES_LOCK_DIR for a run that wants its
+# own lane. The old in-repo file is still honoured while it is fresh, so a run on an older checkout cannot
+# walk into a locked tree just because it looks in the wrong place.
+LOCK_DIR=${MYFILES_LOCK_DIR:-${TMPDIR:-/tmp}}
+LOCK="$LOCK_DIR/myfiles-run-lock"
+LEGACY_LOCK="$ROOT/.run-lock"
+BREAKS="$LOCK_DIR/myfiles-run-lock.breaks"
 MAX_AGE_MIN=${MAX_AGE_MIN:-45}
+# A lock written by a checkout from before this change is moved into the shared path rather than ignored:
+# ignoring it is exactly how two runs end up in one tree.
+if [ ! -f "$LOCK" ] && [ -f "$LEGACY_LOCK" ]; then
+  mv "$LEGACY_LOCK" "$LOCK" 2>/dev/null || true
+fi
 cmd=${1:-status}
 shift 2>/dev/null || true
 
@@ -77,7 +90,7 @@ case "$cmd" in
       echo "refusing to release: the lock is held by ${L_ID:-?}, not by ${id:-<no --id given>}" >&2
       exit 1
     fi
-    rm -f "$LOCK"
+    rm -f "$LOCK" "$LEGACY_LOCK"
     echo "released $id" >&2
     ;;
   status)
