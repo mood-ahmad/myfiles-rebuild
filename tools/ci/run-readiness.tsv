@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+6f49cd76	docs	3	docs: the five SCS descriptor rows are leaks, settled outside the tree (F-078)
 c318c99d	docs	3	docs: F-079 refined - mq/j shows the shutdown shape, mq/e has no owner that calls one
 12517041	docs	3	docs: the 14 unclosed executors read into three shapes (F-079)
 80d38d37	docs	3	docs: F-078 corrected - the junrar descriptor is handed to Archive, and the five SDK rows are unresolved
