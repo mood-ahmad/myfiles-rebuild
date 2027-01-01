@@ -86,7 +86,7 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertIn("ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V", replay)
         save_hunk = "@@ -1952,3 +1961,4 @@"
         self.assertIn(save_hunk, source)
-        saved = source.split(save_hunk, 1)[1].split("\\ndiff --git ", 1)[0]
+        saved = source.split(save_hunk, 1)[1].split("\ndiff --git ", 1)[0]
         self.assertIn("+    move-object v1, p0", saved)
         base_lines = base.splitlines()
         self.assertIn("ActivityHelper;->postInit", base_lines[1955],
