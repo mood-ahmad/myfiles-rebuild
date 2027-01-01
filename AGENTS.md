@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 2da51052f07c753dafc80a804acc6b33ab5d72c1 -->
+<!-- state_commit: cf495f39a57416fb2abc3186c863d7242e677dd9 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -207,6 +207,13 @@ dump to say which node carried the text "Trash" or where it sat - the finding ca
 another emulator run, which is the expensive way to ask a question the dump already answered. Every route that
 is not `ok` now keeps its `ui-<route>.xml` and a `tap-<route>.txt` with the coordinates it tapped and the
 screen it tapped them on; `ok` and `skipped` rows are left out so the artifact keeps its size.
+
+**The programme's route count went stale the hour a route was added (2027-01-01).** `docs/audit-programme.md`
+said 25 routes after `home/trash` landed - no: it said 24, and the table held 25, which is the same rot the bar
+section had this morning, one file over. It says 25 and names the command that produces the number, and
+`test_the_programme_anchors_its_route_count_too` applies the AGENTS.md rule to that file as well. The doc also
+says what `home/trash` is for: Trash is backed by Samsung's `sectrash` provider, which AOSP does not have, so the
+route records what the app does when the provider behind the screen is missing.
 
 ## Where the work stands (2027-01-01)
 

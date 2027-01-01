@@ -20,11 +20,14 @@ parent list also carries. All three happened on 2026-12-31: `home/images/first` 
 Images list itself carries.
 
 **Coverage, measured 2027-01-01.** `tree/AndroidManifest.xml` declares **32** activities under
-`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **24** routes. A route exists for a screen one tap
+`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **25** routes (2027-01-01, and the count is a
+command rather than a memory: `grep -vc '^#' tools/ci/routes.tsv`). A route exists for a screen one tap
 reaches from its parent, and the grammar now also has a `@chain:` selector that taps several texts in order
 (one step may be `@long:`, a held row, which is how the app enters selection mode), so a screen behind a
 selection can be written down. `home/downloads/details` uses it - hold `walk-probe.txt`, tap `More options`,
-tap `Details`. The two viewer routes that were also missing need no chain, only a file to open, and both
+tap `Details`. `home/trash` taps Trash, which is backed by Samsung's `sectrash`
+provider - absent on AOSP, so what that route records is the app's behaviour when the provider behind the screen
+is not there. The two viewer routes that were also missing need no chain, only a file to open, and both
 probes now exist: `home/docs/pdf` opens the seeded PDF, `home/downloads/zip` opens a real deflated zip so
 `PreviewCompressedActivity` has a central directory to read. All three are recording passes until a run
 shows what those screens carry. The screens with no route at all are:

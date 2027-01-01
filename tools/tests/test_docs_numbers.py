@@ -95,6 +95,20 @@ class DocsNumberTests(unittest.TestCase):
                             "AGENTS.md says %s patches and names neither a commit nor a run: %r"
                             % (m.group(1), sentence[:160]))
 
+    def test_the_programme_anchors_its_route_count_too(self):
+        # The count lives in docs/audit-programme.md as well as AGENTS.md, and it went stale there the moment a
+        # route was added: 24 while the table held 25. Same rule, same check.
+        routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
+        current = len([line for line in read(routes).splitlines()
+                       if line.strip() and not line.lstrip().startswith("#")])
+        doc = prose(os.path.join(ROOT, "docs", "audit-programme.md"))
+        for m in re.finditer(r"\*\*(\d+)\*\* routes", doc):
+            sentence = doc[max(0, doc.rfind(". ", 0, m.start()) + 2):doc.find(". ", m.end())]
+            anchored = re.search(r"\b[0-9a-f]{7,40}\b|\b\d{8,}\b", sentence)
+            self.assertTrue(anchored or int(m.group(1)) == current,
+                            "docs/audit-programme.md says %s routes and names neither a commit nor a run"
+                            % m.group(1))
+
     def test_agents_md_anchors_every_route_count(self):
         # A count of routes is a claim about tools/ci/routes.tsv at one moment. Either the sentence says which
         # commit or run it came from, or the number has to be the table's current count.
