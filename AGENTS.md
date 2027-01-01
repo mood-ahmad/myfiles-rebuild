@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 63ef2aa6491549c39ef54ccaefd740c0fd3b2484 -->
+<!-- state_commit: 52a5622a404fc63941a81d6ef9a4a7ecb2967c3f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -580,7 +580,7 @@ refused by the AGENTS.md freshness gate: "AGENTS.md was last changed at b2db70b4
 it (limit 2)". The gate is right, and the lesson is that a push of several commits has to carry this file
 with it.
 
-### The last two runs, in full
+### Two runs from the same evening, in full
 
 - 33: run **`52960832111`**, 34: run **`52960845802`**, both at `8cb88ad9`, both conclusion **failure**.
 - Walk at `c7cca9ff` (runs `52973763017` at 33, `52973765586` at 34): **17 ok, 4 missing, 0
@@ -613,11 +613,14 @@ now backs out and relaunches once before it reports a wall. The copy is now
 
 `tools/ci/file-ops.sh` drives seven operations through the app's own menus and judges each one **on the
 device** (`adb shell ls`, `df`), never by what the screen claims: create-folder, rename, copy, move,
-open-text, open-image, delete. It writes `walk/fileops.txt` - one line per operation, `op<TAB>result<TAB>
-screen<TAB>device` - keeps each operation's dump as `walk/ui-ops-<op>.xml`, and screenshots both viewer
-steps as `walk/ops-open-text.png` and `walk/ops-open-image.png`. Exit 0 all worked, 1 an operation failed,
-2 the harness could not run. `tools/ci/aosp-smoke.sh` turns 1 or 2 into a red run; there is no `|| true`
-in front of it any more, deliberately.
+open-text, open-image, delete. Six more rows are named cases rather than operations - a special-character
+name, a 120-character name, an empty name, a quoted name, the PDF viewer, and a file deleted underneath its
+own row - and `wc -l walk/fileops.txt` answers how many rows the file carries today (thirteen at the time
+of writing, at run `53132880228`). It writes `walk/fileops.txt` - one line per row, `op<TAB>result<TAB>
+screen<TAB>device` - keeps each row's dump as `walk/ui-ops-<op>.xml`, and screenshots both viewer steps as
+`walk/ops-open-text.png` and `walk/ops-open-image.png`. Exit 0 all worked, 1 an operation failed, 2 the
+harness could not run. `tools/ci/aosp-smoke.sh` turns 1 or 2 into a red run; there is no `|| true` in front
+of it any more, deliberately.
 
 Verdicts so far, each with the run that proves it:
 
