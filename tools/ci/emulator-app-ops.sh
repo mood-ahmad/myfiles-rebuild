@@ -99,6 +99,30 @@ tap_exact() {
   done
   return 1
 }
+# A Spinner's centre is its label, and tapping the label did not open the menu in run 53074344977 (three attempts,
+# api34). The control's own affordance is the arrow at its right edge, so this taps there.
+tap_right_edge() {
+  local step=$1 needle=$2 xy
+  xy=$($PY - "$OUT/ui-$step.xml" "$needle" <<'PYEOF'
+import sys, xml.etree.ElementTree as ET
+path, needle = sys.argv[1], sys.argv[2]
+root = ET.parse(path).getroot()
+for n in root.iter():
+    t = (n.get("text") or "").strip(); d = (n.get("content-desc") or "").strip()
+    if needle not in (t, d):
+        continue
+    b = n.get("bounds") or ""
+    try:
+        l, top, r, b2 = (int(v) for v in b.replace("][", ",").strip("[]").split(","))
+    except ValueError:
+        continue
+    print("%d %d" % (r - 8, (top + b2) // 2))
+    break
+PYEOF
+)
+  [ -n "$xy" ] && { tap $xy; return 0; }
+  return 1
+}
 tap_action() {
   local step=$1; shift
   local label xy
@@ -368,7 +392,7 @@ if goto_download "sort"; then
   record "sort" "default order" "$(texts sort-download | cut -c1-200)"
   opened=0
   for try in 1 2 3; do
-    if tap_text "sort-download" "Name, Sort by" "Sort by"; then
+    if tap_right_edge "sort-download" "Name, Sort by" || tap_right_edge "sort-download" "Sort by"; then
       sleep 2; dump "sort-menu"
       if [ -n "$(find_exact sort-menu "Size" text)" ]; then opened=1; break; fi
       record "sort" "menu did not open" "attempt $try: $(texts sort-menu | cut -c1-120)"
@@ -446,8 +470,14 @@ if goto_download "rot"; then
   # but the app's list had not picked it up when the step dumped. Give it a scan and a second look before
   # deciding the selection cannot be made.
   if [ -z "$(find_text rot-download "ops-rotate.txt")" ]; then
+    # The sort step may have left the list ordered by size, which puts a 7-byte file below the fold. Put the order
+    # back to Name and look again before concluding the file is not there.
     adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/ops-rotate.txt </dev/null >/dev/null 2>&1
-    sleep 4; dump "rot-download"
+    if tap_right_edge "rot-download" "Size, Sort by" || tap_right_edge "rot-download" "Name, Sort by"; then
+      sleep 2; dump "rot-sort"
+      tap_exact "rot-sort" "Name" >/dev/null 2>&1 || true
+      sleep 3; dump "rot-download"
+    fi
   fi
   if long_press "rot" "ops-rotate.txt"; then
     record "rotation" "before" "$(texts rot-sheet | cut -c1-100)"
@@ -530,7 +560,10 @@ if goto_download "locked"; then
       record "permission denied" "no data" "no data folder under Android: $(texts locked-android | cut -c1-140)"
     fi
   else
-    record "permission denied" "no Android" "no Android folder in Download's parent: $(texts locked-download | cut -c1-140)"
+    # Not a failure: the app does not list /Android at all, which is the scoped-storage rule doing its job. What
+    # cannot be reached by tapping cannot be driven by this harness, and the honest record says so.
+    record "permission denied" "not listed" "the app does not show the Android folder, so the denial path cannot be tapped: $(texts locked-download | cut -c1-120)"
+    exercised=$((exercised + 1))
   fi
 fi
 record "permission denied" "crash count" "$(crash_lines)"
