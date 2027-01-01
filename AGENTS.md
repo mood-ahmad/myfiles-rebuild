@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 6ced33c6 -->
+<!-- state_commit: ed3c40c3ea3b386da95279c34a7d021ada7c62db -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1242,8 +1242,14 @@ same patch. The rules are mechanical now:
    started and found its first defect: `VideoViewerActivity.openVideoEditor()` launches Samsung's Video Editor
    by package with no resolve check and no catch, which is an `ActivityNotFoundException` on any image without
    that package; `patches/smali_classes3_video_editor_guard.patch` resolves it first and says so (P-27). What is
-   left is the rest of the list - the `android.intent.action.VIEW` launches in `ActivityHandler` and
-   `PdfLinkUtils` are next - with one line per intent and a run behind the ones that changed.
+   left is the rest of the list, one line per intent. The two the list named next were checked on 2027-01-01 and
+   neither is a defect: `ActivityHandler` calls `startActivity` zero times - its `android.intent.action.VIEW`
+   strings are incoming actions it compares against in `needStartNewIntent` and `handleNewIntent` - and
+   `PdfLinkUtils.openWebLink` resolves the intent through `PackageManager` and only starts it when the resolve
+   is non-null, inside `catch Exception`. The real remainder is bigger than the list implied: 46 files call
+   `Context;->startActivity(Landroid/content/Intent;)V` (`grep -rl ... tree | wc -l`), and most have no resolve
+   check in the file at all, so the audit has to go site by site and separate the ones that launch this app's
+   own activities from the ones that name a package AOSP may not have.
 3. **The PDF question for the owner.** The APK carries no `lib/x86_64/libSPenPdfViewer.so`, so on the
    x86_64 judge the native viewer cannot render a PDF at all and the row says `skipped` rather than
    pretending. What the owner has to decide is whether "this build cannot display PDFs" is acceptable on a
