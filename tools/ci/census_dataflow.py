@@ -112,6 +112,13 @@ def verdict(all_lines, open_line, reg, fam):
     start = max(i for i in range(open_line + 1) if all_lines[i].lstrip().startswith('.method'))
     end = next((i for i in range(open_line, len(all_lines)) if all_lines[i].lstrip().startswith('.end method')), len(all_lines))
     lines = all_lines[start:end]
+    # A handle whose owner is the callee is not this method's to close. SQLiteOpenHelper caches the
+    # database it returns, and closing it per call would break every later caller - which is what the
+    # census's helper-owned verdict says, and the only family in this census where the census was right
+    # and the dataflow had no word for it (13 rows: k6/g, fg/b, hg/a, sg/g1, all through Lig/a, which is
+    # smali_classes3/ig/a.smali:2, `.super Landroid/database/sqlite/SQLiteOpenHelper;`).
+    if re.search(r'Landroid/database/sqlite/SQLiteOpenHelper;->get(?:Writable|Readable)Database\(', all_lines[open_line]):
+        return 'helper-owned'
     open_line -= start
     blocks, line_block, instr_handler = blocks_of(lines)
     sb = line_block[open_line]
@@ -300,6 +307,9 @@ CASES = [
     # it cannot serve as the control either. This row is a census-unclosed executor the dataflow also
     # reads unclosed, so the harness keeps a true positive while the expectation it had is corrected.
     ('smali_classes2/a9/d.smali', 83, 'p0', 'executor', 'unclosed'),
+    # The helper-owned class, which the dataflow had no word for until the 13-row reading: the callee
+    # owns the handle, so this method must not close it. Without this row the rule would be untested.
+    ('smali_classes2/k6/g.smali', 263, 'v1', 'db', 'helper-owned'),
 ]
 
 if __name__ == '__main__':

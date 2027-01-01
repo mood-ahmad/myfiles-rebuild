@@ -208,3 +208,15 @@ instructions that can throw (`invoke-*`, `new-*`, field and array access, divisi
 A companion rule was written at the same time and moved nothing on its own: Kotlin's null-assert intrinsics
 (`Lkotlin/jvm/internal/j;->c/d/e`) throw only when their argument is null, so the handler that catches one
 holds no handle. It is kept because it is true, and it is recorded here as not having been the cause.
+
+## Sixth pass: the model learns a word for the census's answer
+
+13 rows were a `SQLiteDatabase` from `SQLiteOpenHelper.getWritableDatabase()` or `getReadableDatabase()`,
+reached through `Lig/a` (`smali_classes3/ig/a.smali:2`, `.super Landroid/database/sqlite/SQLiteOpenHelper;`,
+no `close()` of its own). The helper caches that database and owns it; closing it per call would break every
+later caller. The model had no class for that, so it said `escapes` for six and `unclosed` for seven. It now
+says `helper-owned` and agrees with the census on all 13.
+
+This is the only family in this census where the census was right and the dataflow was not merely imprecise
+but had no word for the answer, and it is the reason the vocabulary is part of the model rather than a
+presentation detail.
