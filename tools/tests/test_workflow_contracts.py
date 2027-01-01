@@ -23,9 +23,14 @@ class WorkflowContractTests(unittest.TestCase):
     def test_problem_ledger_keeps_the_full_audit_history(self):
         ledger = (ROOT / "PROBLEMS.md").read_text()
         self.assertTrue(ledger.startswith("# Problems\n"))
-        for row in ("| P-01 |", "| P-19 |", "| P-20 |", "| P-21 |", "| P-22 |", "| P-23 |"):
+        for row in ("| P-01 |", "| P-18 |", "| P-19 |", "| P-20 |", "| P-21 |", "| P-22 |", "| P-23 |", "| P-24 |"):
             self.assertIn(row, ledger)
         self.assertGreaterEqual(sum(line.startswith("| P-") for line in ledger.splitlines()), 24)
+        ids = [line.split("|", 2)[1].strip()
+               for line in ledger.splitlines() if line.startswith("| P-")]
+        self.assertEqual(len(ids), len(set(ids)), "problem IDs must be unique")
+        self.assertEqual(set(ids), {"P-%02d" % n for n in range(1, 25)},
+                         "the ledger must contain each problem ID from P-01 through P-24 exactly once")
 
     def test_dispatch_matrix_escapes_json_braces_for_format(self):
         workflow = (ROOT / ".github" / "workflows" / "aosp-smoke.yml").read_text()
