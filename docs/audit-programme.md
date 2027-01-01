@@ -43,10 +43,21 @@ the level where the guarded API is absent (33 for API-34 calls), which is what t
 **Done when.** Each guard has either a device run at the level that exercises its fallback, or a test that
 does, and the ledger names it.
 
-**Open leads from that logcat**, to chase rather than assume:
-`HomePageController: Invalid DomainType : 103 does not exist in homeItemsMap` and
-`StoragePathUtils: getPageId() domainType is unknown, path :` (an empty path). Neither is fatal, both are the
-app saying a type it expected is not in its own table.
+**Resolution of the startup leads (2027-01-01; run 53051303169 API 33).**
+- `DomainType 103` is `BaiduHomeItem` (`Lok/a`). `HomePage` registers key `0x67` only when
+  `Ls9/a;->i:Z` is true, and `BaiduHomeItem.n()` checks that same flag plus optional-feature conditions.
+  The missing map entry is therefore an optional integration not registered in this environment; the
+  controller returns no item and the Home page continues. No core route failure or crash was observed.
+- The empty `StoragePathUtils` path is the normal initial-launch path: `LaunchPages.getStartPath`
+  logs the empty default, then `LaunchPages.setPageInfo` classifies it as `HOME` with domain type
+  `-1`. That is the home sentinel, not a broken file path.
+- The same log contains an AOSP SQLite warning for `COLLATE UNICODE_NATURAL`. The repository catches
+  that query failure and falls back to `FileSystemDataSource`; the log records 15 loaded items and
+  `FileListController` reports success. The fallback is live; natural-sort parity remains unmeasured.
+
+These are now classified as nonfatal compatibility diagnostics, not unexplained startup defects. Reopen
+them only if a user-visible home item is missing, the initial route changes, or the fallback loses files.
+
 
 ## 3. Every claim in AGENTS.md and docs/ is checked against the tree
 
