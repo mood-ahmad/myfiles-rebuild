@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 462accc9a0bc858072aeff2d8e771ded9f848160 -->
+<!-- state_commit: 63ef2aa6491549c39ef54ccaefd740c0fd3b2484 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -637,8 +637,10 @@ Verdicts so far, each with the run that proves it:
   file's own text - and `walk/ops-open-text.png` shows it rendered.
 - **open-image: works.** Both levels: the png opens, the process stays up, the screen is image-only. The
   evidence is the screenshot, and an image viewer has no text to assert on.
-- **open-pdf: skipped, not passed.** The APK carries no `lib/x86_64/libSPenPdfViewer.so`, so the x86_64
-  emulator cannot exercise the native PDF viewer. The row says so instead of counting as a pass.
+- **open-pdf: works on the native judge, skipped on the stripped ones.** The stripped x86_64 APK carries no
+  `lib/x86_64/libSPenPdfViewer.so`, so API 33 and 34 say `skipped` instead of counting a pass. API 35 runs the
+  native APK and the row is `worked` in run `53132880228`: `walk/shots/home_docs_pdf.png` shows the viewer with
+  the probe page rendered and the file's name in the header.
 - **create-special-name and create-long-name: work.** `ops sp-ace_2` and the 120-character name
   (`printf 'L%.0s' $(seq 1 120)`) are both on the device after their step, checked with `ls -d` on the
   exact path.
@@ -1369,12 +1371,14 @@ Each one exists because it failed first.
 ## Remaining work, in order, each with its bar
 
 1. **A green walk at 33.** Bar: every route `ok` or a named reason, no crash in `walk/crashes.txt`, and the
-   run's conclusion `success`. Today, from the artifact of run `53071688114` at `aaae5eca`: **19 ok, 2
-   missing, 0 unverified, 0 crash**, all nine file-operation rows `worked`, and both levels `success`. The two
-   missing are General and Help, which this base version never had (P-01, P-02). This line read "8 ok, 5 crash,
-   2 missing, 5 unreachable-parent, 1 wrong-app" long after those numbers stopped being true - the failure
-   pattern this file lists, sitting in the section that sets the bar. Every figure here names its run from now
-   on, and a figure without one is not a bar.
+   run's conclusion `success`. Held today by run `53132880228` at `63ef2aa6`, from its artifacts: **22 ok, 2
+   missing, 1 skipped, 0 crash** on API 33 and on API 34, **23 ok, 2 missing** on API 35, every one of the
+   thirteen file-operation rows with a device line behind it, and all three jobs `success`. The two missing
+   are General and Help, which this base version never had (P-01, P-02); the skip is the PDF row on 33 and 34,
+   whose stripped APK carries no native engine, and on 35 that row is `worked`. The figure this line quoted
+   before - 19 ok from run `53071688114` - and the "8 ok, 5 crash, 2 missing, 5 unreachable-parent, 1
+   wrong-app" it quoted before that are the failure pattern this file lists, sitting in the section that sets
+   the bar. Every figure here names its run, and a figure without one is not a bar.
 
 2. **The next wall the walk finds.** The last one was `Stream.toList()` (13 sites, now one compat call).
    Whatever the next crash names gets a real fix, and `check_guards.py` checks any guard it needs.
