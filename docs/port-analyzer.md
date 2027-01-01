@@ -71,3 +71,31 @@ it is a feature the app was never built to provide itself.
   but no run has typed a query and read the "cannot search inside files" answer.
 * Samsung-device runtime confirmation of the fallback, which P-12 has carried as open since it was written;
   it needs a Samsung device, not a run.
+
+## Advanced search: the same answer through a different door
+
+Advanced search has two halves, and only one of them needs Samsung.
+
+**In the app**, it is the search screen and its filters - `SearchFilterView`, the filter items under
+`ui/pages/filelist/search/`, and the `home/search` route that opens it. Measured working on a plain AOSP
+image: `home/search` taps Search and requires the filter control, and it was `ok` in the shippable walk of
+run `53107836198`.
+
+**On the device**, it is two content providers the app declares so Samsung's own search can index and query
+its files:
+
+* `DeviceSearchIndexProvider`, authority `com.sec.android.app.myfiles.deviceSearch.DeviceSearchIndexProvider`
+* `DeviceSearchAdvancedProvider`, which extends `SamsungSearchProvider` from `com/samsung/android/lib/
+  galaxyfinder/` - bundled in the APK, so the class loads without Samsung firmware
+
+Both declare `android:permission="com.samsung.android.provider.indexing.permission.ACCESS_PROVIDER"`. On a
+plain device that permission is not defined by anyone, so no caller can hold it and the providers are
+effectively unreachable rather than broken. Nothing on AOSP queries them anyway: the consumer is Samsung's
+Finder, which is not on the device. One app file touches `galaxyfinder` in total.
+
+**So:** nothing breaks below Android 15, and nothing needs rebuilding for parity. The visible half - search
+with its filters - works. The device half is a hook into a search app that is not there, guarded by a
+permission that does not exist, and it fails closed.
+
+**Not measured:** no run has applied a filter and read the filtered result list. The screen opening is
+measured; a filter narrowing the list is not.
