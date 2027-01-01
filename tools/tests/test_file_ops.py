@@ -17,6 +17,14 @@ class FileOpsNativeTests(unittest.TestCase):
         with open(SCRIPT, encoding="utf-8") as fh:
             cls.script = fh.read()
 
+    def test_sort_menu_is_opened_and_all_four_choices_are_verified(self):
+        self.assertIn('op_sort_menu() {', self.script)
+        self.assertIn('c=$(find_text "Sort by")', self.script)
+        self.assertIn('for label in Name Time Type Size; do', self.script)
+        self.assertIn('grep -Fxq "$label"', self.script)
+        self.assertIn('op_sort_menu\nop_create_folder', self.script)
+        self.assertIn('ops-sort-menu.png', self.script)
+
     def test_pdf_checks_the_running_abi_specific_native_viewer(self):
         self.assertIn('adb shell getprop ro.product.cpu.abi', self.script)
         self.assertIn('adb shell getprop ro.product.cpu.abilist', self.script)

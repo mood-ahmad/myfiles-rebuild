@@ -14,6 +14,7 @@
 # create folders; it just cannot do it there.
 #
 # Operations, in order, each on files this script owns:
+#   sort-menu       open the list's sort popup and verify all four sort choices are reachable
 #   create-folder   make a folder in Internal storage, check the directory exists
 #   rename          rename it, check the new path exists and the old one does not
 #   copy            copy the probe file into the folder, check it exists in both places
@@ -365,6 +366,41 @@ pick_destination() {  # pick_destination <folder>: get the copy/move picker onto
 }
 
 # ---------------------------------------------------------------- the operations
+
+op_sort_menu() {
+  local c labels missing="" label screen
+  open_storage || { record sort-menu "wall" "could not reach the file-list screen: $(seen)" "no menu check made"; return; }
+  c=$(find_text "Sort by") || {
+    fail sort-menu "the file-list screen has no accessible Sort by control: $(seen)" ""
+    return
+  }
+  tap_node "$c"
+  dump || {
+    fail sort-menu "could not read the screen after tapping Sort by" ""
+    return
+  }
+  if ! alive; then
+    capture_crash
+    fail sort-menu "the app died opening the sort menu" ""
+    return
+  fi
+  labels=$("$PY" tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null)
+  for label in Name Time Type Size; do
+    if ! printf '%s\n' "$labels" | grep -Fxq "$label"; then
+      missing="${missing}${missing:+, }$label"
+    fi
+  done
+  shot sort-menu
+  screen=$(seen)
+  back
+  sleep 1
+  dump || true
+  if [ -z "$missing" ]; then
+    record sort-menu "worked" "$screen" "Sort by popup opened with Name, Time, Type and Size; see ops-sort-menu.png"
+  else
+    fail sort-menu "$screen" "Sort by popup is missing menu choices: $missing; see ops-sort-menu.png"
+  fi
+}
 
 op_create_folder() {
   local c screen
@@ -819,6 +855,7 @@ op_open_after_delete() {
   fi
 }
 
+op_sort_menu
 op_create_folder
 op_rename
 op_copy

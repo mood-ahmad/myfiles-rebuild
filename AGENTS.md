@@ -296,6 +296,13 @@ reads 19 ok / 2 missing / 0 unverified / 0 crash. The figure was true when it wa
 looked at it again, which is the failure this file lists - inside the section that sets the bar. It names its
 run now, and the parked velocity note follows the current floor ratchet (44 -> 41, not 45 -> 42).
 
+**P-21 now has a behavioural check in the file-operations pass (2027-01-01).** Before the create/rename
+sequence, `op_sort_menu` opens Internal storage, taps the accessible `Sort by` spinner, and requires the
+actual popup to expose all four choices from `sort_by_type_menu.xml`: Name, Time, Type and Size. It captures
+`ops-sort-menu.png` and closes the popup without changing the selected sort. This tests the thing the
+geometry dump cannot establish: that the sort control is visible and tappable. The check is source-committed;
+the API 33/34 runtime verdict is pending.
+
 **P-21's initial-decoration call is now at the list's construction boundary (2027-01-01).** The
 API-34 probe (`53088024613`) saw `FloatingLayoutItemDecorator.getItemOffsets` run 357 times on API 33
 and never on API 34. The missing call is now placed in `ListBehavior.initRecyclerView()`, after the
