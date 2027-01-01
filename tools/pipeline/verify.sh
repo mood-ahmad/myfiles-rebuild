@@ -110,6 +110,12 @@ if [ $? -eq 0 ]; then say "floor classification" "OK"; else say "floor classific
 out=$("$PYTHON" "$ROOT/tools/guards/check_service_teardown.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "service teardown" "OK"; else say "service teardown" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3e. Every commit on this branch must land on a failure site in the run-readiness table: a commit nobody can
+#     place is the one that turns a red run into a hand bisect. tools/ci/run-readiness.tsv is generated from
+#     git log by the same script, and this refuses a commit that would not appear in it.
+out=$("$PYTHON" "$ROOT/tools/ci/run_readiness.py" --check 2>&1)
+if [ $? -eq 0 ]; then say "run readiness" "OK"; else say "run readiness" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

@@ -1,0 +1,104 @@
+commit	site(s)	files	subject
+b3df9c32	file-ops,tests,docs	4	file-ops: pin the 30-day notice to the Trash screen, and fix the locators in op_restore's comment
+526b985f	docs	2	register: F-054 - the notification counter is incremented once and decremented three times
+2b97cdb9	docs	2	register: the restore destination is computed from the layout, and four candidates ruled out
+efeb7ab7	docs	2	register: F-053 corrected - there is a user-initiated empty, the automatic expiry is what is missing
+66ba99c9	docs	2	register: F-053 - the trash promises 30 days and this APK never deletes anything
+a77f655d	docs	2	register: the trash's 30-day promise, and the four places the constant lives
+88795630	docs	2	register: F-052, the delete-to-trash move located, and the trash is a path mirror
+e973344f	docs	2	register: F-049's trash locators were filters, not the move
+02d01297	docs	2	docs: the gate that could only ever be green, written up as the example
+06a35f88	docs	2	ci: the census, final for this pass - 34 proved, no row left with no failure test
+10922cc2	build-gates,tests,docs	5	ci: the platform-surface check can fail now, instead of a grep deciding
+f7a189dd	tests,docs	6	ci: the forced-compress-failure verdict becomes a program, so it can fail in a test
+6d4aeb8d	build-gates,tests,release,docs	3	release: a file that is not an APK is refused with a sentence, not a traceback
+94ca63aa	docs	2	ci: the census row says 32, which is what the table counts
+42372df9	docs	3	ci: the census after the eight - 31 proved, two device scripts left
+6e9e5ad6	tests,docs	3	ci: floor_callgraph.py gets its verdicts tested through the CLI
+fa02b849	tests,docs	3	ci: check_guards.py gets its exit codes tested
+276f6269	tests,docs	3	ci: check_update_asset.py gets its exit codes tested
+a83b4cea	tests,docs	3	ci: pdf_native_abi.py gets its exit codes tested
+a8f7d29e	docs	1	ci: the @blank-screen arm is driven from the shipped text of the walk
+943273ff	tests,docs	4	ci: uiauto.py gets its exit codes tested, not just its judgements
+1fb5a8f0	tests,release,docs	4	release: the check that was invoked by nothing now has an invocation
+7b967f2f	docs	3	ci: the census, final - 25 proved, and the gates that cannot be driven here
+34ed9ee0	tests,docs	3	ci: check_agents.py gets a failure test at its entry point
+9bfea64d	tests,docs	3	ci: check_content_authorities.py gets a failure test at its entry point
+e2886723	tests,docs	3	ci: check_resource_ids.py gets a failure test at its entry point
+8d3c99fa	tests,docs	3	ci: check_manifest_refs.py gets a failure test at its entry point
+596c9d71	tests,docs	5	ci: check_hidden_api.py gets a failure test at its entry point
+1cf66b5e	tests,docs	3	ci: check_sequenced_collections.py gets a failure test at its entry point
+00d9536b	tests,docs	3	ci: check_classvalue_probe.py gets a failure test at its entry point
+9f3958fe	tests,docs	3	ci: check_class_refs.py gets a failure test at its entry point
+971a5043	docs	2	ci: record that check_walk.py's row is now proved
+083ca1c7	tests,docs	2	ci: check_walk.py gets the failure test it never had
+897d1beb	docs	3	ci: a census of every gate, and whether anything can make it fail
+9169f320	assembler,build-gates,tests,docs	5	operation service: the dataSync timeout cancels too, through the same path
+2fab10b9	assembler,build-gates,tests,pipeline,docs	7	operation service: cancel the registered operations when the service is torn down
+e86aa925	walk	1	routes: say why settings/general and settings/help are missing, next to them
+472bfbc7	build-gates,tests	5	floor: the caller count becomes a column that something reads back
+b559883e	build-gates,tests,docs	3	floor: a type-resolved caller count, because the name-based one was noise
+d4dd02ab	tests,docs	2	walk: the @back arm is shown to fail, without a device
+80bdd35f	walk,docs	4	walk: the back button becomes a step, so the predictive-back path is exercised or ruled out
+ce348c25	build-gates,docs	3	floor: the 32 walked - 31 cannot-tell, 1 unguarded app-code caller
+f21a10f2	build-gates,tests,docs	5	floor: the call-graph tool runs in 4s, and it corrects the ClassValue answer by refusing
+225f5748	tests,docs	3	audit: the scanner's remaining blind spot, measured
+a2436c2b	build-gates,tests,pipeline,docs	6	floor: classify all 43 baseline sites, and keep the classification true
+5c1be399	docs	2	register: the ClassValue sites are proved guarded, and three cells get their base
+1701ba5f	docs	2	register: the ClassValue sites are a chain, not a proof - not closed
+39e3aca4	docs	2	register: the floor shrink 44 -> 43, the run it owes, and the queue behind it
+d925917c	assembler,docs	4	floor: 44 -> 43, the androidx.test helper's API-34 setter goes
+808030ce	docs	2	register: the last green walk at 33, read from its own report, and the five promises a static audit flags
+5637e795	docs	1	agents: the extract window is app code, not a library, and the reason it is not taken is sequencing
+4e361faf	docs	2	register: F-049 fixed in the branch, and the extract window measured
+c96d7874	walk,file-ops,tests	4	F-049: the Trash gets a route and a restore row, so a delete has to be reversible
+a410104f	docs	2	register: the operation record, the trash, and the notification - three reads settled
+d7fa1b0e	docs	1	agents: this branch's ceilings sentence and the marker, re-applied after the rebase
+b0248c48	file-ops	1	file-ops: the verdict is called with $PY, like every other python call in the script
+fa7d3e3e	docs	2	register: the operation queue, and F-048 - the file-ops verdict that judged nothing
+d788daac	file-ops,tests	4	file-ops: the verdict reads the rows, so a run that reached only walls is red
+f3e8bded	docs	1	register: the thirteenth rebase, 0058b3d7
+93298c3f	tests	1	tests: three reds at 0058b3d7, two of them his and one of mine
+0ccbe8c8	docs	1	register: the twelfth rebase, 97f29aaf, and F-047
+465cc84b	walk,tests,docs	3	walk: two arms recorded ok without judging anything
+b2ab99fd	docs	1	register: the eleventh rebase, f1838f7c
+5817757d	docs	1	register: the settings-intent alarm is a false alarm, and the measurement that settles it
+9923f3bc	docs	1	register: cancellation is clean; the settings intents are a loud lead that one read settles
+8867e69e	docs	1	register: the notification service, read and clean
+4d6e6c51	docs	1	register: the settings rows are settled - two mechanisms, no dead rows, and the shape of General and Help
+16e2cf50	docs	1	register: where the settings-row scan stops, and why it stops there
+2cd02a5d	docs	2	register: F-046 - General and Help never existed; AGENTS.md gains the hunk-numbering trap
+4a4ee8f9	docs	1	register: the two missing settings rows never existed in the shipped app
+063ef6d9	docs	1	register: the scan method as a sentence, and the next surface named before it is read
+b8b40f58	tests,docs	2	test: point the F-045 test at the patch that owns the file
+b67425ec	assembler,tests,docs	3	move: a source that is already gone is the state the move wanted (F-045)
+0c91bad0	docs	1	register: the error-path scan, and the three discarded results in the whole app
+3c3f2ce5	docs	1	register: F-045, a move that reports failure after it succeeded; and the catchall non-row
+e3b84e7b	docs	1	register: the exception question closes - the exception cannot escape
+538dcc2c	docs	1	register: the exception question, recorded as an open read rather than a row
+a1c2eae1	docs	1	register: F-044, two operations on one file, with the line where the guard is not
+9ab29c1c	docs	1	register: retract F-042, correct F-043, and say how the false row got filed
+f5cab20d	docs	1	register: surface read of the write path, two rows and what was found fine
+fb785baf	docs	1	register: 9307a74b, and his test fix replaces ours
+5d02ef9b	docs	1	rebase onto 1fb26f86, and the three tests his patch rename left pointing at the old name
+04246a6c	pipeline,docs	2	rebase onto 81054a77: the unit his regeneration removed, and the package rename
+28cc1315	tests,docs	2	test: the fixture records the .super pair his gate now counts
+b108b27b	build-gates,docs	3	rebase onto 5ac2ce4e: re-apply the instruction unit, and record F-022's decision
+b6ca5472	docs	1	proposals: say which of them were applied
+06142046	docs	1	register: restore the nine rows the port dropped, F-022 among them
+23bb6b65	build-gates	2	check_api_level: one copy, in guards/, and a shim that can be imported
+b1fbac2b	build-gates,pipeline	2	patch_manifest: drop the 15 permissions the app never uses, in the build
+dfc536a8	docs	1	register: no cell quotes d78e7a88 any more, and the three lost guards are named
+17417e03	docs	4	proposals: the 15 dead permissions and F-041, written to be decided rather than shipped
+e4bb5515	build-gates,tests,pipeline,docs	5	check_hidden_api: restore the guard that every compat lookup is written down
+af5d2f74	build-gates,tests	3	verify_manifest: read android:exported's type, not just its value
+9a0b97f9	build-gates,tests,pipeline	5	check_resource_files: the table and the decoded tree must name the same files
+97737821	docs	1	register: re-measure the numbers on 54a7a3bd, and say which are still d78e7a88's
+48b99379	walk,tests,pipeline	4	ui-walk: a route with no promise is unchecked, not ok
+b7274f95	build-gates,tests,pipeline	3	patch_manifest: declare a permission the base APK does not carry, and wire it in
+4a333f0e	build-gates,tests	3	check_vendor_classes: see a Sem class in an android/ subpackage
+8756d245	docs	1	register: F-041 says what happens the day someone follows the shim convention
+6ba1e330	tests	1	test: the unknown-class baseline counts instructions, four outcomes
+b2ae5395	docs	1	register: port the audit to the 54a7a3bd layout, record the duplicate check_api_level.py (F-041)
+16aff793	assembler	2	ACCOUNT_REMOVED: act only on the system uid's broadcast
+09231448	build-gates	2	check_api_level: count the instruction, not the pair, and make the baseline say how many

@@ -1127,6 +1127,40 @@ it to be rediscovered.
 stands at 9 guarded, 32 with no guard in the enclosing method, 2 unknown, and the next pass's first job is the
 callers, app-code first.
 
+## Which commit a red run implicates, before the run happens
+
+This branch carries 103 commits since `a1cb504c` with no run behind any of them. If the first run goes red, the expensive
+mistake is bisecting by hand; the cheap one is a table that maps a failure site to the commits that could cause it.
+
+`tools/ci/run-readiness.tsv` is that table, and it is **generated from the commits** - `tools/ci/run_readiness.py` reads
+`git log` and each commit's file list and places it on every site those files serve:
+
+- **assembler** - it changes `patches/`: the decoded tree, and therefore what apktool assembles.
+- **walk** - `ui-walk.sh`, `routes.tsv`, `routes.expected.tsv`, `check_walk.py`, `uiauto.py`.
+- **file-ops** - `file-ops.sh`, `fileops_verdict.py`, `pdf_native_abi.py`, `uiauto.py`.
+- **build-gates** - `tools/check_*.py`, `tools/guards/*`, `tools/identity/*`.
+- **tests** - `tools/tests/*`.
+- **pipeline** - `tools/pipeline/*`, `.github/*`.
+- **release** - `release-check.sh`, `check-release.py`.
+- **docs** - `docs/*`, `AGENTS.md`, `gate-census.tsv`, `proposals/*`: no run depends on it.
+
+Shared harness code is listed under every site it serves, and that is the honest part: `uiauto.py` is used by the walk,
+by file-ops and by the compress-failure script, so a commit touching it can break any of the three. Nothing in the table
+claims a commit is innocent - a commit appears under a site because it *could* cause that failure, which is the list of
+things to read first, not a probability.
+
+Two guards keep it true. `tools/ci/run_readiness.py --check` fails when a commit lands on no site at all - the row that
+would send someone bisecting - and it runs in `verify.sh`, so a commit added without a home turns the local gate red.
+`tools/tests/test_run_readiness.py` proves that refusal in throwaway repositories, and that a shared file is listed under
+every site it serves. Regenerate the table with `tools/ci/run_readiness.py > tools/ci/run-readiness.tsv` whenever anything
+lands.
+
+**How to use it on a red run.** Read the failure site first, then `tools/ci/run_readiness.py --site <site>`: that is the
+candidate list, newest first, and the newest commit on the list is the first to read. If the failure is at the walk, the
+five walk commits; if it is the assembler, the five patch commits; if it is a build gate, the eighteen; if it is the
+device install, the assembler list plus anything touching the manifest. A failure that none of them explains is itself the
+finding, and it means the table has a site it does not know about yet.
+
 ## The gate that could only ever be green, and why it is the example
 
 `tools/guards/check_platform_surface.py` exists for one reason, and it is the best reason any gate in this repo has:
