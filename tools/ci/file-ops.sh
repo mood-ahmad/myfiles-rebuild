@@ -665,13 +665,10 @@ if ! alive; then
   echo "::error::the app died during the file operations; see $OUT/fileops-crash.txt"
   exit 2
 fi
-if [ "$FAILED" -ne 0 ]; then
-  echo "::error::a file operation did not work; see $OUT/fileops.txt for the screen and the device evidence"
-  exit 1
-fi
-if awk -F'\t' '$2=="skipped"{found=1} END{exit !found}' "$OUT/fileops.txt"; then
-  echo "all runnable file operations worked; native-only operations were skipped when the matching ABI library was absent"
-else
-  echo "every file operation worked, checked on the device"
-fi
-exit 0
+# The verdict is read from the rows, not from a flag the script sets: a run where every row is `wall` (the
+# harness never reached the folder browser) or a run with no rows at all used to reach the line below with
+# FAILED still 0 and print "every file operation worked". tools/ci/fileops_verdict.py is that verdict as a
+# program with its own tests (tools/tests/test_fileops_verdict.py), and it fails on any status that is not
+# `worked` or `skipped`.
+python3 "$(dirname "$0")/fileops_verdict.py" "$OUT/fileops.txt"
+exit $?

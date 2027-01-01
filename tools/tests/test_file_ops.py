@@ -56,8 +56,14 @@ class FileOpsNativeTests(unittest.TestCase):
         self.assertIn('no Rename action after long-press and Select fallback', self.script)
 
     def test_summary_does_not_claim_skipped_operations_were_run(self):
-        self.assertIn('all runnable file operations worked', self.script)
-        self.assertIn('native-only operations were skipped', self.script)
+        # The summary is decided in tools/ci/fileops_verdict.py since it became a program with behaviour
+        # tests (tools/tests/test_fileops_verdict.py); this keeps the sentences in one place and points at
+        # it rather than at the shell script that used to hold them.
+        with open(os.path.join(ROOT, "tools", "ci", "fileops_verdict.py"), encoding="utf-8") as fh:
+            verdict = fh.read()
+        self.assertIn('all runnable file operations worked', verdict)
+        self.assertIn('native-only operations were skipped', verdict)
+        self.assertIn('fileops_verdict.py', self.script)
 
 
 if __name__ == "__main__":
