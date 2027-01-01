@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: aaae5eca622873e86cbad422c7dd28faeb1e5f6f -->
+<!-- state_commit: 97f29aaf7dbda31a4bfbba831280a6330d92c826 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,13 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2026-12-31)
+
+**Every gate that reads a built APK is proved to fail (2027-01-01).** The last half was
+`check_manifest_refs`' manifest side: the APK's own `AndroidManifest.xml` with one attribute's reference
+value rewritten to `0x7f13ffff`, handed back through the gate's `--manifest` option, fails with
+`<application android:theme> = 0x7f13ffff` while the unpatched manifest resolves all 69 references. The
+four source-only gates still unproven are `check_sequenced_collections`, `check_classvalue_probe`,
+`check_class_refs` and `check_agents` - the last has failed in the wild four times, so history proves it.
 
 **The five APK-reading gates are proved to fail (2027-01-01).** Against the `aosp-smoke-api34`
 artifact of run `53071688114` at `aaae5eca`, each fault planted in a copy: a `const 0x7f13ffff` fails

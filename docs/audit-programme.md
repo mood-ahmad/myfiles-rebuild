@@ -77,8 +77,11 @@ tree or of the APK, never in the tree itself:
   Worth knowing: `0x7f1fffff` passes, because a literal whose type byte the table does not define is not a
   resource id at all - that is the `Float.MAX_VALUE` exclusion working, not a hole.
 - `check_manifest_refs` - the same planted id: `FAIL: 1 resource id(s) the code loads are in a type the table
-  defines but name no entry in it`. Its manifest half needs a table fault rather than a code fault and is
-  still unproven.
+  defines but name no entry in it`. Its manifest half, done the same day: the APK's own `AndroidManifest.xml`
+  with one attribute's reference value rewritten to `0x7f13ffff` (the file's start-element chunks walked, the
+  first `dataType == 0x01` attribute found, its four data bytes replaced), passed back through the gate's own
+  `--manifest` option: `FAIL: 1 resource reference(s) in the manifest are not in the shipped table:
+  <application android:theme> = 0x7f13ffff`. The unpatched manifest passes with all 69 references resolved.
 - `check_content_authorities` - a literal changed to `content://com.mhmdahmd.myfiles.PROVIDER/probe`: `FAIL:
   ... (declared as 'com.mhmdahmd.myfiles.provider' - the case differs)`.
 - `check_update_asset` - a malformed digest fails on format; a well-formed but wrong digest fails only under
@@ -89,9 +92,9 @@ tree or of the APK, never in the tree itself:
 - `check-release` - the artifact re-signed with the throwaway key: `REFUSE: this APK is signed by
   31a5cf30..., not by the project certificate ef5061bb...`.
 
-**Still not proved.** `check_manifest_refs`' manifest half (needs a planted `resources.arsc` fault),
-`check_sequenced_collections`, `check_classvalue_probe`, `check_class_refs`, and `check_agents` (which has
-failed in the wild four times, so it is proved by history).
+**Still not proved.** `check_sequenced_collections`, `check_classvalue_probe`, `check_class_refs`, and
+`check_agents` (which has failed in the wild four times, so it is proved by history). Every gate that reads a
+built APK is now proved to fail for its own reason.
 
 **Done when.** Every gate in `build.sh` has been seen to fail for its own reason at least once, with the
 evidence recorded here.
