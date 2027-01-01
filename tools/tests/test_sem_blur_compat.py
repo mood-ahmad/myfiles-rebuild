@@ -74,7 +74,7 @@ class SemBlurCompatibilityTests(unittest.TestCase):
             self.wrapper_patch,
             "smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali",
         )
-        self.assertEqual(declared, len(helper.splitlines()))
+        self.assertEqual(declared, len(helper.split("\n")))
 
     def test_reflector_uses_the_actual_hidden_view_method_name(self):
         self.assertIn('const-string v2, "hidden_semSetBlurInfo"', self.reflector)
