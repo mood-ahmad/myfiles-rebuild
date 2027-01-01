@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: f2bc4c22b1157b18133ec98a81956e273a6eb4fa -->
+<!-- state_commit: 94a01499495ee1fcb3cece2f0182ab5f192aa095 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -142,6 +142,10 @@ shell branch was proved by reading it instead of running it.
 then `page 1|...` once it finished loading. That is P-14 answered on the device that can run Samsung's
 engine. The route promises `Annotation`, which both dumps carry and the file list does not, and it is `ok` in
 `routes.expected.tsv`; the stripped builds keep reporting it `skipped`.
+
+**The test that guards the shell did not import `re` (2027-01-01).** `94a01499` added the array-read guard
+and the suite went red on the first run of it: `NameError: name 're' is not defined`. Caught by running the
+suite before trusting the push, which is the whole reason the suite runs before every push.
 
 ## Where the work stands (2027-01-01)
 

@@ -5,6 +5,7 @@ home/images/first `ok` while standing on the home screen, because the route had 
 changed the screen, the process lived, and nothing checked WHICH screen it was.
 """
 import os
+import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
