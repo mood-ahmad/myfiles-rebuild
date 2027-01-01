@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: eddde4baef921a1545fe811322e01cd71a8219fd -->
+<!-- state_commit: dbb6a63de0a23e5d7338379ce27db8b7fd795e5c -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -273,7 +273,11 @@ they bind every future run:
    directory is pruned still has its summary on its own run page.
 
 `tools/ci/test-publish-reports.sh` and `tools/ci/test-prune-reports.sh` prove all three against a bare
-repository with no device and no network. Run them before changing either script, and break the rule on
+repository with no device and no network, and `tools/ci/test-workflow-publish-step.sh` runs the workflow step
+itself the same way - it caught two failures that cost a full emulator run each when they only existed in CI.
+Proven end to end at run `53087985961`: the log reads `not published (run passed, 501449 bytes):
+after-walk-logcat-tail.txt` and `published run-53087985961-api34 to ci-reports (2 file(s) left out)`, and the
+directory on the branch carries `report.txt` with no tail. Run them before changing either script, and break the rule on
 purpose once: six of the publisher's eleven checks fail when the two rules are removed.
 
 **Two mechanisms in the walk that did not exist this morning.** `tools/ci/routes.expected.tsv` with
