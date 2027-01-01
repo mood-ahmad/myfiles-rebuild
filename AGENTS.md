@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 473231869b9cfdd23cbc537d5deec8878b6ae47d -->
+<!-- state_commit: 7ca95b448eeb20cd8dd3c4f10d61c5a1834cbabf -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -73,12 +73,21 @@ patch's own reference, and the second needs git history. Both say SKIPPED with t
 still fail when the input is there and the tree is wrong - proved by deleting `SettingHome.smali` against a
 recorded baseline (`class refs FAILED`) and by running inside a one-commit repository (`agents STALE`).
 
-**Current compatibility verification (2027-01-01).** The full Python regression suite passes 65 tests on
-`77d1c72a` (run `53078308333`). API-33 and API-34 APKs at `259dbe84` both completed assembly
-and signing with the pinned certificate, but neither reached emulator boot: both stopped at the
-`AGENTS.md freshness` gate because this marker was three commits behind (run `53078238294`, jobs
-`164361564748` and `164361565072`). This commit updates the state marker. Rerun both API levels before
-claiming device/runtime verification.
+**Current compatibility verification (2027-01-01).** The Python regression suite passes 65 tests at
+`b1ab76c1` (run `53079986621`). The API-33 and API-34 fast AOSP smoke jobs at that commit built and
+signed both APKs, then refused before emulator boot because `AGENTS.md` was three commits behind
+(run `53079986640`, jobs `164367185364` and `164367185688`). This commit refreshes the state marker
+and wires a fast preflight ahead of the expensive build. Device/runtime verification remains pending
+until a fresh API-33/API-34 run reaches and passes the emulator walk.
+
+**The fast preflight now executes the guards it advertises (2027-01-01).** The previous `--guards` loop
+only checked whether two files existed and then ran a class-reference scan against the unpatched base
+tree. It now applies the ordered patches in a temporary copy, runs the same API-34 compatibility patch
+as the build, compares class references against the pre-patch baseline, and runs the source-only vendor,
+Java-21, ClassValue and update-asset gates. When `API_XML` is available it also runs the API-floor,
+guard-polarity and ownership checks. The AOSP workflow runs this preflight before building; resource-id
+checks remain an artifact gate because they require the built APK and `aapt2`.
+
 
 
 **The loudness check refused a correct tree, and the fault was its own (2027-01-01).** The API-35
@@ -834,6 +843,7 @@ at a time.
 ### First ten minutes, from a fresh clone (no SDK, no keystore)
 
     git clone https://github.com/mood-ahmad/myfiles-rebuild && cd myfiles-rebuild
+    tools/pipeline/preflight.sh --guards                         # freshness, patches and source-only guards
     tools/check-env.sh                                            # names what is missing, exits 1
     python3 tools/check_vendor_classes.py --tree tree --top 20    # Samsung-class counter, works on tree/
     python3 tools/check_agents.py --repo .                        # this file's marker
