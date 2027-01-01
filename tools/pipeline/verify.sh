@@ -161,6 +161,16 @@ if [ $? -eq 0 ]; then say "destination folder" "OK"; else say "destination folde
 out=$("$PYTHON" "$ROOT/tools/guards/check_pfd_close.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "log zip close" "OK"; else say "log zip close" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3m. Every open that carries a handle must be in the census table with the verdict this tree produces. The
+#     table is only worth reading if a drifted row fails something, and it drifted twice today without a gate:
+#     `unclosed_resource.py --check` existed and nothing called it. Measured on the patched tree, because the
+#     patches add and move sites, so a base decode is SKIPPED with the reason rather than passing quietly.
+out=$("$PYTHON" "$ROOT/tools/ci/unclosed_resource.py" --check --require-patched --tree "$TREE" 2>&1)
+rc=$?
+if [ $rc -eq 0 ]; then say "resource census" "OK"
+elif [ $rc -eq 2 ]; then say "resource census" "SKIPPED (this tree is a base decode; the census is measured on the built tree)"
+else say "resource census" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

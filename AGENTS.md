@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 05200d4089e9a18b02b24b074ad05f70360ee176 -->
+<!-- state_commit: 74c1db11a09547f6d5c68efe4d7a14c7ffb7c952 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1723,7 +1723,7 @@ conflicted (this one, `patches/ORDER`, `tools/ci/file-ops.sh`, `tools/tests/test
 records how each was resolved.
 
 **The numbers, and where each lives.** 96 patches, all applying at zero offset under `patches/apply.sh` (dry-run
-first, `-F0`, an offset is a failure). 50 gates in `tools/ci/gate-census.tsv`, 40 of them proved to fail by
+first, `-F0`, an offset is a failure). 51 gates in `tools/ci/gate-census.tsv`, 41 of them proved to fail by
 breaking the thing they guard. 61 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
@@ -1746,9 +1746,8 @@ exists because this table produced two corrections in one afternoon. The 20 exec
 first family answered rather than counted: `process-lifetime`, with the field named in the row.
 
 **The next three things, in this order.**
-1. Wire `tools/ci/unclosed_resource.py --check` into `verify.sh` (it is the one census with a table and no gate
-   running it), then read the 33 `unclosed` rows, cursors first: a cursor left open on a large folder is the family
-   with a measured leak already confirmed in it.
+1. Read the 33 `unclosed` rows, cursors first: a cursor left open on a large folder is the family with a
+   measured leak already confirmed in it, and the census now fails verify when the table drifts (step 3m).
 2. The cursor guard F-065 describes: every `ContentResolver.query`, `SQLiteDatabase.query` and `rawQuery` in a
    class must have a close in that class, `sg/z1.e` counted as a close, an ownership transfer allowed only by
    naming the method that closes it. Build the guard first and watch it fail on the two unread candidates

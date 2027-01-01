@@ -167,9 +167,30 @@ def collect(root):
     return fixed
 
 
+PATCHED_MARKER = 'a(Ljava/nio/channels/SeekableByteChannel;Ljava/nio/ByteBuffer;)V'
+PATCHED_FILE = os.path.join('smali_classes3', 'ov', 'y.smali')
+
+
+def is_patched(tree):
+    """True when the tree carries a construct only the patch set adds.
+
+    The marker is the whole-buffer write helper `ov/y.a(SeekableByteChannel, ByteBuffer)`, which
+    `smali_classes3_ov_y_write_all.patch` introduces and no base decode has. It is a marker rather than a
+    general question because the answer has to be cheap and it has to be right about one thing: whether this
+    tree is the one the table was measured on.
+    """
+    path = os.path.join(tree, PATCHED_FILE)
+    if not os.path.isfile(path):
+        return False
+    with open(path, encoding='utf-8', errors='replace') as fh:
+        return PATCHED_MARKER in fh.read()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--tree', required=True)
+    ap.add_argument('--require-patched', action='store_true',
+                    help='exit 2 on a base decode: the table is measured on the tree the patches produce')
     ap.add_argument('--tsv', default=os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                                   'unclosed-resource.tsv'))
     ap.add_argument('--check', action='store_true')
@@ -177,6 +198,10 @@ def main():
     if not any(d.startswith('smali') and os.path.isdir(os.path.join(a.tree, d))
                for d in (os.listdir(a.tree) if os.path.isdir(a.tree) else [])):
         print('NOT A DECODED TREE: %s has no smali directory' % a.tree)
+        return 2
+    if a.require_patched and not is_patched(a.tree):
+        print('resource census: SKIPPED - %s is a base decode, not the tree the patches produce; the census '
+              'is measured on the built tree' % a.tree, file=sys.stderr)
         return 2
     rows = collect(a.tree)
     if not a.check:
