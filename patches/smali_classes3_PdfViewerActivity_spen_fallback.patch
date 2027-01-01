@@ -62,7 +62,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  .end method
  
  .method public getFloatingPaneLayout()Lah/o1;
-@@ -1867,17 +1884,40 @@
+@@ -1867,17 +1884,29 @@
  .end method
  
  .method public getToolbar()Landroidx/appcompat/widget/Toolbar;
@@ -70,18 +70,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
 +    .locals 1
  
 -    iget-object p0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
-+    # The catch may run after view binding was assigned but before inflation finished. In that state
-+    # binding is non-null while fallbackView is the only valid screen. Check it first, as getContentView
-+    # does, or this method returns a half-inflated Toolbar and the base crashes in setSupportActionBar.
-+    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
-+
-+    if-eqz v0, :cond_check_binding
-+
-+    const/4 v0, 0x0
-+
-+    return-object v0
-+
-+    :cond_check_binding
++    # Same shape as getContentView: the binding in a local, so the fallback read through p0 verifies.
 +    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
  
 -    if-eqz p0, :cond_0
@@ -95,9 +84,14 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  
 -    return-object p0
 +    return-object v0
- 
++
 +    :cond_fb
-+    # No binding and no fallback: there is no action bar to install.
++    # Null, and the base now tolerates it: run 53175607003 measured what happens when it does not. The
++    # refusal path used to hand a bare Toolbar to the base's initToolbar, which passes it to
++    # setSupportActionBar, whose ToolbarActionBar constructor calls Toolbar.setTitle and throws
++    # NullPointerException inside Toolbar itself - so "a real Toolbar instead of null" was not the safe
++    # answer either. initToolbar returns early when this is null, and the refusal view carries its own
++    # toolbar in the layout for the look of the screen.
 +    const/4 v0, 0x0
 +
 +    return-object v0

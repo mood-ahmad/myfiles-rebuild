@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: e6725045 -->
+<!-- state_commit: 913ea3e0ce2feacec8168a90a74197b1b36be327 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -263,6 +263,8 @@ in a module that imports only `pathlib`, and the suite caught it before the push
 which is one commit too late, again. It uses the pathlib form the file already uses.
 
 ## Where the work stands (2027-01-01)
+
+**Trunk first (2027-01-01).** `913ea3e0` hand-edited the PDF patch and left a hunk whose header and body disagreed, so the patch would not apply and `test_every_hunk_matches_its_header` failed on the head - every run refused at preflight. It is reverted forward rather than repaired in place: the body does not match the pristine tree at hunk 3, so no header fix makes it apply, and a red trunk blocks every proof. A patch is regenerated with `tools/pipeline/mkpatch.sh` from an applied tree, never edited by hand.
 
 **The PDF refusal is decided by the failure, not by a proxy (2027-01-01).** `spenInstance` is non-null even when the native library did not load, because `initialize(Context)` returns void and swallows it - measured by `home/docs/pdf-refusal` recording `crash` on `53166306657`. `onCreateBeforeViewCreation` now attempts `initBinding()` inside a `catch Throwable` (an `UnsatisfiedLinkError` is an Error) and builds the refusal view from the handler.
 
