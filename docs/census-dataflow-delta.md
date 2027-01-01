@@ -24,6 +24,23 @@ demonstrably wrong; the last column carries the instruction the dataflow used to
   `AtomicReference` and deliberately outliving the method; the model has no rule for a store that happens
   through a method call.
 
+## Classified - the census is right, and the model has no word for it
+
+**All 13 helper-owned rows trace to one callee**: `Landroid/database/sqlite/SQLiteOpenHelper;->getWritableDatabase()`
+or `getReadableDatabase()`, reached through `Lig/a;`, which is `smali_classes3/ig/a.smali:2` -
+`.super Landroid/database/sqlite/SQLiteOpenHelper;` - and defines no `close()` and no override of either
+method. So the database object is the framework helper's cached instance and the helper owns it; closing it
+per call would break every later caller, which is exactly what the census's note says. The rows do not move.
+What the model reports is a vocabulary gap, not a disagreement: 6 of them (`k6/g.smali:263`, `:272`, `:294`,
+`:308`, `:392`, `:406`) it calls `escapes`, which is the same finding in weaker words, and 7 it calls
+`unclosed` (`fg/b.smali:151`, `hg/a.smali:576`, `:760`, `sg/g1.smali:100`, `:109`, `:164`, `:334`).
+
+**One consequence to settle before anything is wired in**: the five-row harness requires `sg/g1:334` to read
+`unclosed`, and the census carries it as `helper-owned`. The harness expectation was written from the
+census's unclosed list, and reading the code the census's label is the right one - the row is the
+`getReadableDatabase` handle, not the cursor opened later in the same method. The harness expectation for
+that row needs revisiting rather than the row being moved to satisfy it.
+
 ## Open
 
 * **`ak/j.smali:3524`** - the cursor is closed at `:3549` on the path through `:goto_2`, and the row's live
