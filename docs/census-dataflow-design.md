@@ -94,3 +94,17 @@ The table `tools/ci/unclosed-resource.tsv` has 381 rows. The rewrite is accepted
   table already records.
 * Obfuscated code with overlapping try ranges. The `.catch` directives give exact ranges, so this is a
   parser question rather than a model one, and it is checked by the row count.
+
+## First implementation attempt: the numbers
+
+A prototype of this design was built against the patched tree and run over the table. It moved **287 of
+309** handle rows - almost all of them from `closed` to `unclosed` - so it is wrong, not merely
+incomplete, and it was deleted rather than wired in. The prototype is recorded here because its failure
+mode is the useful part: it reproduced the direction of failure of the second attempt (closes not found,
+so every site reads as leaked), which means the graph or the transfer function is losing the close rather
+than the domain being too small.
+
+What the next attempt should do differently: run it against **five rows first** - `V15UserProfileModule:866`,
+`Extractor:225`, `WritingComposer:153`, `Suggester:452` (all must read `closed`) and `sg/g1:334` (must
+stay `unclosed`) - and get those five right before touching the table. The full-table delta is the
+acceptance test, not the development loop.

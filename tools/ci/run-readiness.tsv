@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+e666c8a5	docs	3	docs: the census rewrite designed before it is built, with the acceptance test as a number
 ad02435d	docs	3	docs: the third census attempt fails too, and three failures name the shape of the real fix (F-076)
 9b7d47fa	docs	3	docs: what a third-party maintenance broadcast can do, and the permission search is a clear negative (F-082)
 2d21b0c1	docs	3	docs: MaintenanceModeReceiver reads no extras, so the exposure is a trigger and not a payload (F-082)
