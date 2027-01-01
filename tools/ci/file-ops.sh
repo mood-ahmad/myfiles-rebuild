@@ -22,6 +22,7 @@
 #   open-image      open the probe png, check the viewer shows something and did not crash
 #   open-pdf        open the probe pdf, check a document viewer is in front and did not crash
 #   delete          delete the folder, check it is gone from the filesystem
+#   restore         bring the deleted folder back out of the Trash, check it is at its old path again
 #   create-special-name  create "ops sp-ace_2" - a space in a name, typed the way a person types it
 #   create-long-name     create a 120-character name; refused is an answer, a crash is not
 #
@@ -570,6 +571,38 @@ op_delete() {
   fi
 }
 
+# op_restore: the other half of a delete, and the only check anywhere that the Trash can give a file back.
+# Deleting moves the file to <volume>/.Trash (ee/a.smali:33, zm/d.smali:62), and until this row existed
+# nothing in the repository proved a deleted file could come back: the delete row checks the source path is
+# gone, which is true whether the file was restored-able or thrown into a hole. A trash that cannot restore
+# would have passed every check we had.
+op_restore() {
+  local c screen
+  needs delete || { blocked restore "delete did not work, so nothing is in the Trash to restore"; return; }
+  launch_home || { record restore "wall" "could not launch" "no device check made"; return; }
+  c=$(find_text "Trash") || { record restore "wall" "no Trash tile on the home screen: $(seen)" "no device check made"; return; }
+  tap_node "$c"; sleep 2; dump || true
+  c=$(find_scroll "$RENAMED" 4) || { fail restore "$(row_missing "$RENAMED" 4) on the Trash screen: $(seen)" ""; return; }
+  long_press_node "$c"; dump || true
+  c=$(find_text "Restore")
+  if [ -z "$c" ]; then
+    c=$(find_text "More options") || c=$(find_text "More")
+    [ -n "${c:-}" ] && { tap_node "$c"; dump || true; c=$(find_text "Restore"); }
+  fi
+  [ -n "${c:-}" ] || { fail restore "no Restore action on the Trash selection: $(seen)" ""; return; }
+  tap_node "$c"; sleep 2; dump || true
+  tap_confirm "Restore" "OK" "Done" "Yes" || true
+  wait_exists "$ROOT/$RENAMED" 15 || true
+  dump || true
+  if ! alive; then capture_crash; fail restore "the process died while restoring" ""; return; fi
+  screen=$(seen)
+  if exists "$ROOT/$RENAMED"; then
+    record restore "worked" "$screen" "$RENAMED is back at $ROOT/$RENAMED after ${WAITED}s"
+  else
+    fail restore "$screen" "after ${WAITED}s $RENAMED is still not at $ROOT; ls $ROOT: $(listing "$ROOT")"
+  fi
+}
+
 # ---------------------------------------------------------------- the run
 
 echo "== file operations =="
@@ -652,6 +685,7 @@ op_open_text
 op_open_image
 op_open_pdf
 op_delete
+op_restore
 op_create_special_name
 op_create_long_name
 

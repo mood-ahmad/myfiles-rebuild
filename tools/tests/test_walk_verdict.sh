@@ -26,7 +26,7 @@ fi
 # shellcheck disable=SC1090
 . "$work/fn.sh"
 
-declare -A EXPECT=([probe]="File management" [empty]="empty:No items" [none]="")
+declare -A EXPECT=([probe]="File management" [empty]="empty:No items" [trash]="empty:No trash" [none]="")
 SCREEN=""
 find_plain() { case "$SCREEN" in *"$1"*) echo "10 20" ;; *) return 1 ;; esac; }
 texts() { printf '%s' "$SCREEN"; }
@@ -47,6 +47,11 @@ check 0 none            "Downloads|Docs"           "no promise is recorded, not 
 check 0 probe           "File management|Advanced" "a promise on the screen is kept"
 check 1 probe           "Downloads|Docs"           "a promise that is absent is broken"
 check 0 empty           "No items|Advanced"        "an empty: promise is kept by the empty-state text"
+# The Trash route's promise is an empty state, and the case it has to survive is the one that made it an
+# empty state instead of the word "Trash": the home screen carries a Trash tile, so a tap that opened
+# nothing would still find "Trash" on the screen it was already on.
+check 0 trash           "No trash|Internal storage" "the trash screen's own empty text keeps the promise"
+check 1 trash           "Trash|Recent files"        "the home screen's Trash tile does not: it has the word and not the promise"
 check 1 empty           "Downloads|Docs"           "an empty: promise that is absent is broken"
 
 if grep -q '^none' "$OUT/expect-candidates.tsv"; then

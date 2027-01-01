@@ -51,6 +51,12 @@ home/videos	home	Videos	Keep track of all the movies and videos on your phone he
 # entry and `home/install` already walks it, so a route for a tile that does not exist only ever
 # reported "no node matching".
 home/install	home	Install files	Installation files
+# home/trash: the screen that exists to bring a deleted file back, and the only promise in this table that
+# is an empty state. "Trash" alone would not do - the home tile carries the same word, so a tap that opened
+# nothing would still find it and read ok. The trash list's own empty text ("No trash", res/values/strings
+# .xml:no_trash via ui/pages/filelist/empty/EmptyString) is what only this screen shows, and a fresh
+# emulator's trash is empty when the walk runs.
+home/trash	home	Trash	empty:No trash
 home/recent	home	Recent files	Today
 # home/recent asserts "Today", the date-group header of the files the harness itself pushed minutes earlier.
 # It is content rather than structure, and that was the reason it used to be left empty - but the screen has
