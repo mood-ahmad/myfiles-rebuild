@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+400fa0d7	docs	4	correct: the five exported components are already handled by the build (F-081 withdrawn)
 7c9f24af	docs	3	docs: F-081 carries the exact change, and the two receivers are told apart by their broadcasts
 b87d9f8e	docs	3	docs: t3/r0's executor is instance-owned through two wrappers and nothing shuts it down (F-079)
 d279e87a	build-gates,tests,pipeline,docs	8	guards: the exported surface is checked by something that runs here (F-080, F-081)

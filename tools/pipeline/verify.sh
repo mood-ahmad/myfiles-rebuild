@@ -182,16 +182,25 @@ if [ $rc -eq 0 ]; then say "cursor close" "OK ($(printf '%s\n' "$out" | tail -1 
 elif [ $rc -eq 2 ]; then say "cursor close" "SKIPPED (this tree is a base decode; the table is measured on the built tree)"
 else say "cursor close" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
 
-# 3o. The exported surface of the decoded manifest. verify_manifest.py holds these rules for the built binary
-#     manifest and is wired into build.sh only, which cannot run here - so the surface that matters most on a
-#     file manager was checked by nothing that runs on this box. Two rules: an intent filter needs an explicit
-#     android:exported, and an exported component with no android:permission must be in the allowlist or in the
-#     baseline with the finding that owns it.
-out=$("$PYTHON" "$ROOT/tools/guards/check_manifest_exported.py" --manifest "$TREE/AndroidManifest.xml" \
-      --allowlist "$ROOT/tools/exported-allowlist.txt" --baseline "$ROOT/tools/manifest-exported-baseline.txt" 2>&1)
+# 3o. The exported surface. The manifest that ships is the one build.sh writes ($WORK/AndroidManifest.xml),
+#     not the decoded tree's - the tree is the pre-patch artifact, and patch_manifest.py removes the three
+#     androidx.test activities and unexports two receivers before the APK is assembled. Checking the tree and
+#     calling the difference a finding was this step's first mistake, so: check the built manifest when there
+#     is one, and when there is not, check the tree and say so in the result, carrying the components the build
+#     already handles in the baseline rather than in the allowlist.
+EXPORTED_BASELINE=""
+EXPORTED_MODE="built manifest"
+MANIFEST_SRC="$ROOT/build/AndroidManifest.xml"
+if [ ! -f "$MANIFEST_SRC" ]; then
+  MANIFEST_SRC="$TREE/AndroidManifest.xml"
+  EXPORTED_BASELINE="--baseline $ROOT/tools/manifest-exported-baseline.txt"
+  EXPORTED_MODE="pre-patch manifest, baseline carries what the build already fixes"
+fi
+out=$("$PYTHON" "$ROOT/tools/guards/check_manifest_exported.py" --manifest "$MANIFEST_SRC" \
+      --allowlist "$ROOT/tools/exported-allowlist.txt" $EXPORTED_BASELINE 2>&1)
 rc=$?
-if [ $rc -eq 0 ]; then say "manifest exported" "OK ($(printf '%s\n' "$out" | tail -1 | sed 's/^OK: //'))"
-elif [ $rc -eq 2 ]; then say "manifest exported" "SKIPPED (no decoded manifest in $TREE)"
+if [ $rc -eq 0 ]; then say "manifest exported" "OK ($EXPORTED_MODE; $(printf '%s\n' "$out" | tail -1 | sed 's/^OK[: ]*//'))"
+elif [ $rc -eq 2 ]; then say "manifest exported" "SKIPPED (no manifest at $MANIFEST_SRC)"
 else say "manifest exported" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
 
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK

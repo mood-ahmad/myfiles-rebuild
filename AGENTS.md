@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7c9f24af2e37fd6a2b4b77b776f44ae7f98a98fb -->
+<!-- state_commit: 400fa0d71eebe13db84e060e1a73ec755973c682 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1839,7 +1839,7 @@ records how each was resolved.
 
 **The numbers, and where each lives.** 105 patches, all applying at zero offset under `patches/apply.sh` (dry-run
 first, `-F0`, an offset is a failure). 53 gates in `tools/ci/gate-census.tsv`, 43 of them proved to fail by
-breaking the thing they guard. 77 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
+breaking the thing they guard. 78 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
 --api-level 33`), and for this branch's 105 patches it is **58,937,090 bytes**, measured 2027-01-01 on a fresh decode
@@ -1862,6 +1862,11 @@ outright (`DEFAULT_REMOVE`) and `build.sh:254`-`:255` unexports both receivers. 
 pre-patch manifest because this box has no built manifest to read. That is the finding: a gate pointed at the
 wrong artifact is worth less than no gate, because it reads either way. The five lines in
 `tools/manifest-exported-baseline.txt` are an artifact of the input and the file says so.
+
+**The build unexports two receivers, and a non-exported receiver cannot hear the system.** `build.sh:254`-`:255`
+unexport `MaintenanceModeReceiver` and `CustomizationServiceReceiver`; `exported="false"` means only the owning app's
+broadcasts are delivered, and both of those receivers wait for broadcasts sent by someone else (the system, and
+Samsung's maintenance service). That is F-082 and it is the port's own regression, introduced in `5785e0c1`.
 
 **Unread and deliberately so**: 22 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 1
 cursor (F-076, where the guard and the census disagree and the guard is right), 14 executors read into three shapes (F-079): two held by the instance, two
