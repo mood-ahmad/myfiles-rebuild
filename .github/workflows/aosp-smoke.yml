@@ -307,7 +307,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/reports"
           for f in walk/report.txt walk/crashes.txt walk/fileops.txt walk/fileops-crash.txt \
                    walk/after-walk-* walk/after-ops-* walk/expect-candidates.tsv walk/ui-ops*.xml \
-                   install.log launch.log sdk.txt apk-sha256.txt; do
+                   install.log launch.log sdk.txt apk-sha256.txt launcher-anr-recovery.txt launcher-anr.xml; do
             [ -e "$f" ] && cp "$f" "$RUNNER_TEMP/reports/" 2>/dev/null
           done
           # The run page shows this without anyone holding a token, which is the point: a run nobody can

@@ -71,6 +71,40 @@ if adb shell dumpsys window 2>/dev/null | grep -q 'mCurrentFocus.*permissioncont
   sleep 10
 fi
 
+# The API-35 Google APIs image can leave the Pixel Launcher in its own ANR dialog while My Files is
+# already drawn and alive underneath it. That dialog steals focus from the app and makes the walk
+# abort before its first route. Dismiss only this identified launcher dialog via its visible Wait
+# control, then explicitly bring My Files back and verify the focused window before continuing.
+focus=$(adb shell dumpsys window 2>/dev/null | tr -d '\r')
+if printf '%s' "$focus" | grep -q 'Application Not Responding: com.google.android.apps.nexuslauncher'; then
+  echo "== Pixel Launcher ANR dialog detected; wait and restore My Files =="
+  {
+    echo "Detected: Pixel Launcher ANR dialog"
+    adb shell uiautomator dump /sdcard/launcher-anr.xml 2>&1
+    adb pull /sdcard/launcher-anr.xml "$RUNNER_TEMP/launcher-anr.xml" 2>&1
+  } > launcher-anr-recovery.txt
+  wait_coord=$(python tools/ci/uiauto.py find "$RUNNER_TEMP/launcher-anr.xml" text "Wait" 2>/dev/null)
+  if [ -z "$wait_coord" ]; then
+    echo "::error::launcher ANR dialog has no accessible Wait control; see launcher-anr-recovery.txt"
+    exit 1
+  fi
+  adb shell input tap ${wait_coord% *} ${wait_coord#* } </dev/null >/dev/null 2>&1
+  sleep 3
+  timeout 30s adb shell am start -W -n "$ACT" >> launch.log 2>&1
+  for attempt in 1 2 3 4 5 6; do
+    sleep 2
+    focus=$(adb shell dumpsys window 2>/dev/null | tr -d '\r')
+    if printf '%s' "$focus" | grep -q "mCurrentFocus.*$PKG"; then
+      echo "My Files regained focus after launcher ANR"
+      break
+    fi
+  done
+  if ! printf '%s' "$focus" | grep -q "mCurrentFocus.*$PKG"; then
+    echo "::error::My Files did not regain focus after dismissing launcher ANR; see launcher-anr-recovery.txt"
+    exit 1
+  fi
+fi
+
 adb shell pidof "$PKG" > pid.txt
 echo "pid: $(cat pid.txt)"
 adb exec-out screencap -p > screen.png 2>/dev/null
