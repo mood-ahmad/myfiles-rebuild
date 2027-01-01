@@ -680,6 +680,16 @@ if [ -n "${avail_kb:-}" ] && [ "$avail_kb" -gt 500000 ]; then
 
   if goto_download "full"; then
     before_d1=$(adb shell "ls -1 /sdcard/Download/d1 2>/dev/null" </dev/null 2>/dev/null | tr -d '\r' | sort | paste -sd, -)
+    # The sort step left the list ordered by Size ascending, so the 600 MB file is the last row and sits below
+    # the fold: the dump has no node for it and the press cannot find it. Run 53106995387 recorded "no
+    # selection" on both levels with the file present on disk. Scroll to the end first.
+    dump "full-download"
+    for _ in 1 2 3 4 5 6; do
+      [ -n "$(find_text "full-download" "ops-hotel-big.bin")" ] && break
+      adb shell input swipe 160 520 160 180 300 </dev/null >/dev/null 2>&1
+      sleep 1
+      dump "full-download"
+    done
     if long_press "full" "ops-hotel-big.bin"; then
       if tap_action "full-sheet" "Copy"; then
         wait_for "full-target" "Select folder" 6 >/dev/null 2>&1 || true
