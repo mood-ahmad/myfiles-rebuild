@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5637e7959402252eb6361b1146badc1238c21b4b -->
+<!-- state_commit: 808030ce1a01c373fad0fefda8febcd352b302e2 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1013,7 +1013,7 @@ or, with no SDK installed, from the platform zip:
 
 - a call site above the floor that the baseline does not list **fails the build**;
 - a missing baseline file is exit 2, not a pass; a missing `api-versions.xml` fails the build too;
-- the baseline opens with `# ratchet: 44` and **may only shrink**: the tool fails when the file holds more
+- the baseline opens with `# ratchet: 43` and **may only shrink**: the tool fails when the file holds more
   entries than that number, and `--emit-baseline` refuses to write a larger set than the file it replaces.
   Its history, because the number has moved in both directions and each move has a reason:
   - 55 -> 45: the thirteen `Stream.toList()` sites became one compat call.

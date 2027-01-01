@@ -1,4 +1,4 @@
-# ratchet: 44
+# ratchet: 43
 # 46 -> 44 on 2026-12-31: Api34.streamToList and Api34.deriveDimension had no callers left - the patches
 # convert the Stream.toList sites to StreamCompat and the deriveDimension site is inlined - so both
 # methods went, and with them two lines that recorded a call nothing made.
@@ -10,6 +10,11 @@
 # permission for new ones: build.sh fails on any site that is not listed, and this number may not grow.
 # Shrinking it is the work: every line removed is a call site that was fixed or proved unreachable.
 #
+# 44 -> 43 on 2027-01-01: the androidx.test BootstrapActivity setter went. The class family exists for
+# instrumentation tests, its three activity elements are already stripped from the built manifest, and
+# nothing else in the tree references it - so the call could only ever run in a launch that cannot
+# happen. patches/smali_classes2_androidx_test_bootstrap_options.patch drops the setter and keeps the
+# basic ActivityOptions conversion. The ratchet moves with the count, as it must.
 # This number rose once, from 54 to 55, on 2026-12-31, and not because new defects arrived: the tool
 # could not see field reads at all. check_api_level.py scanned invoke instructions only, so an API-34
 # FIELD read was invisible - which is how AccessibilityAction.ACTION_SCROLL_IN_DIRECTION crashed the
@@ -21,7 +26,6 @@
 # wrapped in Collections.unmodifiableList() - unmodifiable and null-tolerant, like the original.
 # That is 9 lines gone from this file, which is what the ratchet is for.
 android/app/Activity->overrideActivityTransition(III)V	smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali
-android/app/ActivityOptions->setPendingIntentBackgroundActivityStartMode(I)Landroid/app/ActivityOptions;	smali_classes2/androidx/test/core/app/InstrumentationActivityInvoker$BootstrapActivity.smali
 android/content/Context->createDeviceContext(I)Landroid/content/Context;	smali_classes2/o3/z.smali
 android/content/Context->getDeviceId()I	smali_classes2/o3/h0.smali
 android/content/Context->getDeviceId()I	smali_classes2/o3/z.smali

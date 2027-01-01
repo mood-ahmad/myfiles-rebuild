@@ -1,0 +1,23 @@
+# The first line off the API-floor baseline: an androidx.test instrumentation helper that cannot be
+# launched. androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity exists to let
+# instrumentation tests start an activity, and its three activity elements are already removed from the
+# built manifest (patch_manifest.py's default, no --keep-test-activities), so nothing can start it in the
+# shipped app and nothing in the tree references the class family except itself. What it still costs is one
+# above-floor call site: ActivityOptions.setPendingIntentBackgroundActivityStartMode is API 34, and on 33 the
+# method would throw NoSuchMethodError if it ever ran. The setter is dropped and the basic options are
+# converted as before - no behaviour is lost, because the only behaviour behind it was a test launch that
+# cannot happen.
+diff --git a/smali_classes2/androidx/test/core/app/InstrumentationActivityInvoker$BootstrapActivity.smali b/smali_classes2/androidx/test/core/app/InstrumentationActivityInvoker$BootstrapActivity.smali
+--- a/smali_classes2/androidx/test/core/app/InstrumentationActivityInvoker$BootstrapActivity.smali
++++ b/smali_classes2/androidx/test/core/app/InstrumentationActivityInvoker$BootstrapActivity.smali
+@@ -163,10 +163,6 @@
+ 
+     invoke-static {}, Landroid/app/ActivityOptions;->makeBasic()Landroid/app/ActivityOptions;
+ 
+-    move-result-object v3
+-
+-    invoke-virtual {v3, v0}, Landroid/app/ActivityOptions;->setPendingIntentBackgroundActivityStartMode(I)Landroid/app/ActivityOptions;
+-
+     move-result-object v0
+ 
+     invoke-virtual {v0}, Landroid/app/ActivityOptions;->toBundle()Landroid/os/Bundle;
