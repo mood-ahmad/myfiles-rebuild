@@ -128,6 +128,36 @@ goto_download() {
 # A file of our own, not anything preloaded.
 adb shell 'mkdir -p /sdcard/Download && printf "probe line one\nprobe line two\n" > /sdcard/Download/probe.txt' </dev/null >/dev/null 2>&1
 adb shell ls -l /sdcard/Download/probe.txt </dev/null 2>/dev/null | tr -d '\r' > "$OUT/probe-file.txt"
+
+# A real one-page PDF, built here so the offsets in the cross-reference table are correct: a viewer that
+# refuses a malformed file would look exactly like a viewer that crashed, and the point of the PDF step below
+# is to tell those apart. Written before the first launch, because a file created after the app starts is not
+# in its list.
+$PY - > /tmp/probe.pdf <<'PDFEOF'
+import sys
+objs = [
+    b"<</Type/Catalog/Pages 2 0 R>>",
+    b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+    b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>",
+    None,  # content stream, built below
+    b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>",
+]
+stream = b"BT /F1 18 Tf 20 100 Td (probe pdf) Tj ET"
+objs[3] = b"<</Length %d>>stream\n" % len(stream) + stream + b"\nendstream"
+out = bytearray(b"%PDF-1.4\n")
+offsets = []
+for i, body in enumerate(objs, 1):
+    offsets.append(len(out))
+    out += b"%d 0 obj" % i + body + b"endobj\n"
+xref = len(out)
+out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1)
+for off in offsets:
+    out += b"%010d 00000 n \n" % off
+out += b"trailer<</Size %d/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, xref)
+sys.stdout.buffer.write(bytes(out))
+PDFEOF
+adb push /tmp/probe.pdf /sdcard/Download/probe.pdf </dev/null >/dev/null 2>&1
+adb shell ls -l /sdcard/Download/probe.pdf </dev/null 2>/dev/null | tr -d '\r' > "$OUT/probe-pdf.txt"
 adb logcat -c </dev/null >/dev/null 2>&1
 
 exercised=0
@@ -146,6 +176,29 @@ if goto_download "viewer"; then
   fi
 fi
 record "viewer" "crash count" "$(crash_lines)"
+
+# 1b. the PDF viewer. This is the one screen in the app that loads the S Pen libraries: PdfViewerActivity's
+#     onCreateBeforeViewCreation calls initSpenSdk, which constructs Spen and calls initialize, which loads 24
+#     of the 26 libraries in the APK by name. On the stripped build none of them exists, which is the
+#     all-libraries-missing case, and every load is caught per library - so this step is what turns that
+#     argument into evidence: the viewer must open and the app must not crash.
+start_app
+if goto_download "pdf"; then
+  xy=$(find_text "pdf-download" "probe.pdf")
+  if [ -n "$xy" ]; then
+    tap $xy; sleep 12; dump "pdf-open"
+    record "pdf viewer" "after tap" "$(texts pdf-open | cut -c1-180)"
+    exercised=$((exercised + 1))
+  else
+    record "pdf viewer" "no file" "probe.pdf not listed: $(texts pdf-download | cut -c1-160)"
+  fi
+fi
+record "pdf viewer" "crash count" "$(crash_lines)"
+# The library load that cannot succeed on this build: Spen.loadLibrary catches it and calls printStackTrace,
+# so it arrives as System.err. Recording it is the difference between "the viewer opened" and "the viewer
+# opened after the load failed and was handled".
+adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "UnsatisfiedLink|System.err|SPen|sdk.pen" | tail -20 > "$OUT/pdf-logcat.txt"
+record "pdf viewer" "library load" "$(grep -m2 -iE 'UnsatisfiedLink|System.err' "$OUT/pdf-logcat.txt" | cut -c1-120 | paste -sd' /' -)"
 
 # 2. the context sheet: a long press on the file is what opens a bottom sheet (za/d).
 start_app
@@ -331,5 +384,5 @@ if [ "$exercised" = "0" ]; then
   record "result" "FAIL" "no path was exercised - this is not a pass, it is a script that never reached a screen"
   exit 1
 fi
-record "result" "ok" "$exercised of 6 path(s) exercised, no fatal exception"
+record "result" "ok" "$exercised of 7 path(s) exercised, no fatal exception"
 exit 0
