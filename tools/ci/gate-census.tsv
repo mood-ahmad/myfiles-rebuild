@@ -33,7 +33,7 @@ tools/guards/check-release.py	- (not invoked by build.sh or verify.sh)	unknown	-
 tools/guards/floor_callers.py	by hand, and by check_floor_classification.py --tree	a receiver's declared type is not the declaring class, so the frame is not counted	tests/test_floor_callers.py	proved
 tools/guards/floor_callgraph.py	by hand	a guard is not recognised as a guard (bare try_start, for instance)	tests/test_floor_callgraph_guard.py	function-level
 tools/guards/reach.py	by hand	unknown	-	unknown
-tools/ci/check_walk.py	aosp-smoke.sh	the walk's report disagrees with routes.expected.tsv in either direction	-	no-failure-test
+tools/ci/check_walk.py	aosp-smoke.sh	the walk's report disagrees with routes.expected.tsv in either direction	tests/test_check_walk.py	proved
 tools/ci/fileops_verdict.py	file-ops.sh	an operation row is neither ok nor a named wall, or FAILED is set with every row wall	tests/test_fileops_verdict.py	proved
 tools/ci/pdf_native_abi.py	file-ops.sh	no device ABI has a bundled PDF renderer	tests/test_file_ops.py	function-level
 tools/ci/uiauto.py	ui-walk.sh, aosp-smoke.sh	`find` returns nothing for the text, `blank` sees real text	tests/test_uiauto_first.py	function-level
