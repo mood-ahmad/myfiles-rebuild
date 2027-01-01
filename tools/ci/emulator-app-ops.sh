@@ -435,10 +435,20 @@ fi
 record "deep folder" "crash count" "$(crash_lines)"
 
 adb shell 'printf "rotate\n" > /sdcard/Download/ops-rotate.txt; printf "backop\n" > /sdcard/Download/ops-backop.txt' </dev/null >/dev/null 2>&1
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/ops-rotate.txt </dev/null >/dev/null 2>&1
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/ops-backop.txt </dev/null >/dev/null 2>&1
+sleep 3
 # 7. rotation during an operation: the sheet is open and the screen turns. The app must survive it and the
 #    selection must still be the one that was made.
 start_app
 if goto_download "rot"; then
+  # Run 53071280379/53072591858 both said "could not select ops-rotate.txt": the file was written to the volume
+  # but the app's list had not picked it up when the step dumped. Give it a scan and a second look before
+  # deciding the selection cannot be made.
+  if [ -z "$(find_text rot-download "ops-rotate.txt")" ]; then
+    adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/ops-rotate.txt </dev/null >/dev/null 2>&1
+    sleep 4; dump "rot-download"
+  fi
   if long_press "rot" "ops-rotate.txt"; then
     record "rotation" "before" "$(texts rot-sheet | cut -c1-100)"
     adb shell settings put system accelerometer_rotation 0 </dev/null >/dev/null 2>&1
@@ -489,28 +499,42 @@ if goto_download "backop"; then
 fi
 record "back during operation" "crash count" "$(crash_lines)"
 
-# 9b. a folder the app cannot read. On /sdcard this is close to untestable: the volume is FUSE-backed and the app
-#    holds MANAGE_EXTERNAL_STORAGE, so mode bits do not deny it. The step records what actually happens rather
-#    than assuming either way, and a folder that opens normally is recorded as "not a denial" - which is the
-#    truth about this vehicle, not a failure of the app.
+# 9b. a folder the app cannot read. The first attempt used mode 000 on /sdcard and the app opened it anyway
+#     (runs 53071280379 and 53072591858: "not denied, the folder opened and listed inside.txt"), which is the
+#     truth about that vehicle - the volume is FUSE-backed and the app holds MANAGE_EXTERNAL_STORAGE, so Unix
+#     mode bits are not the gate. The gate that does exist on Android 11+ is /Android/data: it belongs to the
+#     app that owns each package, and no other app can read it, whatever storage permission it holds. That is
+#     the folder this step now tries to open.
 start_app
-adb shell 'rm -rf /sdcard/Download/locked; mkdir -p /sdcard/Download/locked; printf "x\n" > /sdcard/Download/locked/inside.txt; chmod 000 /sdcard/Download/locked' </dev/null >/dev/null 2>&1
+adb shell 'mkdir -p /sdcard/Android/data/com.example.notmyfiles/files; printf "x\n" > /sdcard/Android/data/com.example.notmyfiles/files/inside.txt' </dev/null >/dev/null 2>&1
 if goto_download "locked"; then
-  xy=$(find_text "locked-download" "locked")
+  xy=$(find_text "locked-download" "Android")
   if [ -n "$xy" ]; then
-    tap $xy; sleep 3; dump "locked-open"
-    if [ -n "$(find_text locked-open "inside.txt")" ]; then
-      record "permission denied" "not denied" "mode 000 does not stop this app on /sdcard: the folder opened and listed inside.txt"
+    tap $xy; sleep 3; dump "locked-android"
+    xy=$(find_text "locked-android" "data")
+    if [ -n "$xy" ]; then
+      tap $xy; sleep 3; dump "locked-data"
+      xy=$(find_text "locked-data" "com.example.notmyfiles")
+      if [ -n "$xy" ]; then
+        tap $xy; sleep 3; dump "locked-open"
+        if [ -n "$(find_text locked-open "files")" ] || [ -n "$(find_text locked-open "inside.txt")" ]; then
+          record "permission denied" "not denied" "the app opened another package's /Android/data folder: $(texts locked-open | cut -c1-120)"
+        else
+          record "permission denied" "denied" "another package's /Android/data did not list its contents: $(texts locked-open | cut -c1-140)"
+        fi
+        exercised=$((exercised + 1))
+      else
+        record "permission denied" "no package folder" "com.example.notmyfiles not listed under /Android/data: $(texts locked-data | cut -c1-140)"
+      fi
     else
-      record "permission denied" "denied" "the folder did not list its file: $(texts locked-open | cut -c1-140)"
+      record "permission denied" "no data" "no data folder under Android: $(texts locked-android | cut -c1-140)"
     fi
-    exercised=$((exercised + 1))
   else
-    record "permission denied" "no folder" "locked not listed: $(texts locked-download | cut -c1-140)"
+    record "permission denied" "no Android" "no Android folder in Download's parent: $(texts locked-download | cut -c1-140)"
   fi
 fi
 record "permission denied" "crash count" "$(crash_lines)"
-adb shell 'chmod 755 /sdcard/Download/locked; rm -rf /sdcard/Download/locked' </dev/null >/dev/null 2>&1
+adb shell 'rm -rf /sdcard/Android/data/com.example.notmyfiles' </dev/null >/dev/null 2>&1
 
 # 10. delete several at once - last, because it empties the folder: both must go, and the file next to them must stay.
 start_app
