@@ -460,6 +460,9 @@ op_toggle_hidden() {
   screen=$(seen)
   shot toggle-hidden
   open_storage || { fail toggle-hidden "$screen" "could not return to the file list after enabling the switch"; adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1; return; }
+  # The evidence has to be the screen the check read. Run 53195804712 recorded the settings screen here, so the
+  # row said the hidden file was not in "the list" while showing a screen that has no list on it at all.
+  screen=$(seen)
   after=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
 
   # Restore the original OFF state before later operations. Otherwise this test contaminates their list.
@@ -1021,8 +1024,14 @@ op_open_after_delete() {
   open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
   # find_scroll, not find_text: run 53165243009 recorded this row as a wall with the storage root on screen and
   # Download simply below the fold, which is a row that never ran dressed up as a row that could not run.
+  # Download is alphabetical: Alarms, Android, Audiobooks, DCIM, Documents, Download, Movies... Run 53195804712
+  # scrolled DOWN past it and recorded a wall listing Music, Pictures, Podcasts. find_scroll only goes one way, so
+  # the list is walked back to the top first - three downward swipes - and only then searched.
+  local k
+  for k in 1 2 3; do adb shell input swipe 160 200 160 560 200 </dev/null >/dev/null 2>&1; sleep 1; done
+  dump || true
   c=$(find_scroll "Download")
-  [ -n "$c" ] || { record "$label" "wall" "no Download folder in the browser after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s): $(seen)" "no device check made"; return; }
+  [ -n "$c" ] || { record "$label" "wall" "no Download folder in the browser after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) from the top: $(seen)" "no device check made"; return; }
   tap_node "$c"; sleep 2; dump || true
   # The row has to be on the screen before the file is removed, or this would be a row about a file that was
   # never listed. Then it is deleted underneath the app - the case where a list is stale and a person taps it.
