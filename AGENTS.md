@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 8043d2b53c7cc329abc836b314267655004bebcf -->
+<!-- state_commit: 5bc5268edd6aad27519f0f9289dcd023348494e7 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1352,12 +1352,22 @@ instead of walking: nothing granted, launch, grant while the app is running, and
 follows - P-31). A push to `main` runs the whole matrix instead - 33 and 34 stripped, 35 native
 - and a dispatch runs the one row its inputs describe.
 
+**A pass pushes once, at the end (2027-01-01).** An edit is complete and proved locally - suite, `apply.sh`, the
+gates - before it goes out, not one fix at a time. This is not "push less often" as a preference: every push to
+`main` dispatches the whole matrix, so a pass that pushes five times in ten minutes asks for five matrices and,
+before the concurrency rule below, killed the runs that would have reported on its own work. One push, one run,
+one verdict. Two passes on the repo at once makes this sharper, not looser.
+
 **One judge per branch at a time (2027-01-01).** Six `aosp-smoke` runs were live at once that evening - two
 passes pushing, plus single-level dispatches - and every run from about 17:30 failed in "Boot AOSP and install"
 with the device going offline after a successful install and launch, on docs-only commits as well. That is the
-contention P-04 predicted, not a regression in the tree. `aosp-smoke.yml` now has a `concurrency` group: a push
-cancels the run for the commit it supersedes (same tree, less hardware), and a dispatch keeps its own group so a
-targeted single-level run is never cancelled by a push.
+contention P-04 predicted, not a regression in the tree. `aosp-smoke.yml` now has a `concurrency` group so that
+one judge runs per branch: a second push queues behind the run in flight instead of stacking three more
+emulators, and GitHub keeps only the newest pending run, so the commits in between are skipped rather than
+queued forever. It does **not** cancel in progress - that version was tried the same evening and starved the
+evidence, killing three runs at eight to eleven minutes while two passes pushed every few minutes. A dispatch
+has its own group, so a targeted single-level run never queues behind a push; that is the way to get a verdict
+about a named commit while other work is landing.
 
 **A run counts only when its `headSha` is the commit being claimed.** The build embeds `build-info.json`
 naming its commit; a green run from an earlier commit proves nothing about this one.

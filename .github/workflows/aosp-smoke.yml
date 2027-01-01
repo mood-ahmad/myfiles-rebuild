@@ -20,7 +20,12 @@ run-name: >-
 # dispatch keeps its own group so a targeted single-level run is never cancelled by a push.
 concurrency:
   group: aosp-smoke-${{ github.ref }}${{ github.event_name == 'push' && '' || '-dispatch' }}
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  # Not cancel-in-progress. Cancelling looked tidier and starved the evidence: on 2027-01-01 evening two passes
+  # pushed every two to five minutes, so three matrix runs in a row were killed at eight to eleven minutes and
+  # nothing was ever allowed to report. With cancel off, GitHub keeps one run in flight and only the newest
+  # pending run per group, so the intermediate commits are skipped rather than stacked, and no finished or
+  # in-flight verdict is thrown away. A dispatch has its own group and never queues behind a push.
+  cancel-in-progress: false
 
 on:
   # Run the fast Java-layer judge and the native ARM64 PDF judge on critical paths. Manual dispatch and the native ARM64 PDF judge on critical paths. Manual dispatch
