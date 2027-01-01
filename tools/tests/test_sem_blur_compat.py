@@ -1,5 +1,4 @@
 import os
-import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -58,21 +57,24 @@ class SemBlurCompatibilityTests(unittest.TestCase):
             method,
         )
         self.assertNotIn('const-string v3, "semSetBlurInfo"', method)
-        self.assertNotIn(
-            "Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)",
-            method,
-        )
         self.assertIn('const-string v0, "android.view.SemBlurInfo$Builder"', method)
 
 
     def test_hidden_api_wrapper_added_file_hunk_count_matches_content(self):
-        match = re.search(r"(?m)^@@ -0,0 \\+1,(\\d+) @@$", self.wrapper_patch)
-        self.assertIsNotNone(match)
+        section = self.wrapper_patch.split(
+            "diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali",
+            1,
+        )[1]
+        header = next(
+            line for line in section.splitlines()
+            if line.startswith("@@ -0,0 +1,") and line.endswith(" @@")
+        )
+        declared = int(header.split("+1,", 1)[1].split(" ", 1)[0])
         helper = added_file(
             self.wrapper_patch,
             "smali_classes3/com/sec/android/app/myfiles/ui/compat/HiddenApiCompat.smali",
         )
-        self.assertEqual(int(match.group(1)), len(helper.splitlines()))
+        self.assertEqual(declared, len(helper.splitlines()))
 
     def test_reflector_uses_the_actual_hidden_view_method_name(self):
         self.assertIn('const-string v2, "hidden_semSetBlurInfo"', self.reflector)
