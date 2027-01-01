@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: e98d0098d4df8203085ccff803ba83c22b72606b -->
+<!-- state_commit: f195bd6fa2a101e7eb19a1b0dc6f13d9a1eb3f58 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -285,11 +285,12 @@ route may be empty any more: `tools/tests/test_walk_routes.py` requires a promis
 screen with no text to assert (the image viewer) promises `@blank-screen` and reports `unverified`, never
 `ok`.
 
-**Stamp this file last, and never amend again after stamping.** `tools/pipeline/stamp-agents.sh` writes the
-commit that `state_commit` names, so re-running `git commit --amend` after it leaves the file pointing at a hash
-that no longer exists; `check_agents.py` then refuses the build with "names state_commit ..., which is not a
-commit in this repository" and every run on that head dies in preflight before the APK. That happened to
-`0b9d4f61` tonight: the gate was right and the order was wrong.
+**Stamp this file last, and in `--amend` mode the marker names the commit's parent.** An amend gives the
+commit a new hash, so a marker written from the pre-amend HEAD names a commit that no longer exists;
+`check_agents.py` then refuses every run on that head with "names state_commit ..., which is not a commit in
+this repository", and the run dies in preflight before the APK. That happened twice tonight, at `0b9d4f61`
+and at `f195bd6f`. `tools/pipeline/stamp-agents.sh --amend` now derives the marker from `HEAD^` and refuses
+if the named commit is not an ancestor of the amended HEAD.
 
 **This commit exists because the build refused the four before it.** They built, assembled, signed and were
 refused by the AGENTS.md freshness gate: "AGENTS.md was last changed at b2db70b4 and HEAD is 4 commits past
