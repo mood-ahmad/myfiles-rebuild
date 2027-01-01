@@ -321,6 +321,7 @@ jobs:
             walk/expect-candidates.tsv
             walk/first-*.txt
             first-launch
+            manage-storage-handoff
           if-no-files-found: warn
 
       # An artifact is only readable by someone holding a token: even on a public repository the download
@@ -341,7 +342,7 @@ jobs:
           for f in walk/report.txt walk/crashes.txt walk/fileops.txt walk/fileops-crash.txt \
                    walk/after-walk-* walk/after-ops-* walk/expect-candidates.tsv walk/ui-ops*.xml \
                    install.log launch.log sdk.txt apk-sha256.txt launcher-anr-recovery.txt launcher-anr.xml \
-                   first-launch/*; do
+                   first-launch/* manage-storage-handoff/*; do
             [ -e "$f" ] && cp "$f" "$RUNNER_TEMP/reports/" 2>/dev/null
           done
           # The run page shows this without anyone holding a token, which is the point: a run nobody can
