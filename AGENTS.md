@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: e71387a2180f173b4dab2d9028d0540cd7231101 -->
+<!-- state_commit: 05eeb32c620574f0b6c00f4aeb7dc930b876eb6c -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1872,8 +1872,10 @@ first family answered rather than counted: `process-lifetime`, with the field na
    fixed too (`cursor_close_smali_classes3_qh_b.patch`), and the census now reads it `closed`: its scan stops at
    a catch handler's `move-exception` no longer, which is F-075 fixed with two tests (a close after the merge is
    seen; a handler-only close still counts). One row still disagrees - `V15UserProfileModule.smali:866`, where the
-   census stops at a register reuse and the guard reads it closed (F-076); the code is not at fault and the fix is
-   to give the census the guard's register tracking. The rest are one per commit. The gate holds the debt to a number, not a list: `--expect-open
+   census stops at a register reuse and the guard reads it closed (F-076); the code is not at fault. A first fix -
+   keep scanning when a close still names the register - was tried and reverted: it also read
+   `sg/g1.smali:334` closed, a database whose register is reused for a cursor closed later, so it traded one false
+   positive for one false negative. The census needs the guard's per-site register tracking instead. The rest are one per commit. The gate holds the debt to a number, not a list: `--expect-open
    5` in step 3n fails when the open rows are not exactly 13, so closing one has to lower the number in the same
    commit and a new leak fails before it can hide in a list.
 2. Read the remaining `unclosed` rows the census lists - 9 databases, 14 executors with neither a shutdown nor a
