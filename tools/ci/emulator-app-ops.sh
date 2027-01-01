@@ -527,7 +527,9 @@ if goto_download "del2"; then
     if [ -n "$xy_all" ]; then tap $xy_all; sleep 2; dump "del2-all"; fi
     if [ -n "$xy_all" ]; then
       record "delete multiple" "after All" "$(texts del2-all | cut -c1-140)"
-      if tap_action "del2-all" "Delete"; then
+      # With more than one item selected the bar renames the button: it reads "Delete all", not "Delete"
+      # (8 selected in run 53071192320). The exact matcher looked for "Delete" and found nothing.
+      if tap_action "del2-all" "Delete all" "Delete"; then
         sleep 3; dump "del2-confirm"
         tap_exact "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
         sleep 4; dump "del2-done"
