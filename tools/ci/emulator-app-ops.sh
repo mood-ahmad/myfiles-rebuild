@@ -76,6 +76,20 @@ for n in root.iter():
         break
 PYEOF
 }
+# The folder picker and the duplicate-name dialog appear after the action, not with it: run 53064707608 tapped
+# "Move here" into a dump taken before the picker existed, and recorded "still in download". This waits for a
+# label to show up, re-dumping, and gives up with a recorded reason rather than tapping blind.
+wait_for() {
+  local step=$1 label=$2 tries=${3:-8} i
+  for i in $(seq 1 "$tries"); do
+    dump "$step"
+    if [ -n "$(find_exact "$step" "$label" text)" ] || [ -n "$(find_exact "$step" "$label" desc)" ] || [ -n "$(find_text "$step" "$label")" ]; then
+      return 0
+    fi
+    sleep 2
+  done
+  return 1
+}
 tap_exact() {
   local step=$1; shift
   local label xy
@@ -268,9 +282,16 @@ start_app
 if goto_download "copy"; then
   if long_press "copy" "ops-bravo.txt"; then
     if tap_action "copy-sheet" "Copy"; then
-      sleep 3; dump "copy-target"
-      # the copy flow asks where to put it: accept the folder it offers
-      tap_action "copy-target" "Paste" "Paste here" "Done" "Copy here" >/dev/null 2>&1 || tap_exact "copy-target" "Paste" "Done" >/dev/null 2>&1 || true
+      # Copying into the folder the file is already in makes the app ask what to do about the name collision
+      # ("Rename file?" with Skip and Rename), which run 53064707608 recorded as "not copied" because nothing
+      # answered it. Either screen is handled: the picker if it comes, then the conflict dialog if it comes.
+      wait_for "copy-target" "Select folder" 6 >/dev/null 2>&1 || true
+      record "copy" "target screen" "$(texts copy-target | cut -c1-140)"
+      tap_exact "copy-target" "Paste here" "Copy here" "Move here" "Paste" "Done" >/dev/null 2>&1 || true
+      if wait_for "copy-conflict" "Rename file?" 5; then
+        record "copy" "conflict dialog" "$(texts copy-conflict | cut -c1-140)"
+        tap_exact "copy-conflict" "Rename" >/dev/null 2>&1 || true
+      fi
       sleep 3; dump "copy-done"
       after=$(ls_download)
       n=$(printf '%s' "$after" | tr ',' '\n' | grep -c 'ops-bravo')
@@ -297,8 +318,12 @@ start_app
 if goto_download "move"; then
   if long_press "move" "ops-charlie.txt"; then
     if tap_action "move-sheet" "Move"; then
-      sleep 3; dump "move-target"
-      tap_action "move-target" "Paste" "Paste here" "Done" "Move here" >/dev/null 2>&1 || tap_exact "move-target" "Paste" "Done" >/dev/null 2>&1 || true
+      if wait_for "move-target" "Select folder"; then
+        record "move" "picker" "$(texts move-target | cut -c1-140)"
+        tap_exact "move-target" "Move here" >/dev/null 2>&1 || tap_action "move-target" "Move here" >/dev/null 2>&1 || true
+      else
+        record "move" "no picker" "no Select folder after Move: $(texts move-target | cut -c1-160)"
+      fi
       sleep 3; dump "move-done"
       after=$(ls_download)
       if printf '%s' "$after" | grep -q 'ops-charlie\.txt'; then
@@ -335,6 +360,17 @@ if goto_download "del2"; then
     xy=$(find_exact "del2-first" "Open file, ops-echo.txt" desc)
     if [ -n "$xy" ]; then tap $xy; sleep 2; fi
     dump "del2-selected"
+    if [ -z "$(find_action "del2-first" "Delete")" ]; then
+      # The selection sheet is modal over the list: tapping another row opens it rather than adding to the
+      # selection (three runs in a row ended in the text viewer). Record what the top bar's own overflow offers,
+      # which is where a multi-select entry would be, so the next attempt is not another guess.
+      dump "del2-first"
+      if tap_action "del2-first" "More options" "More"; then
+        sleep 2; dump "del2-top-more"
+        record "delete multiple" "top bar overflow" "$(texts del2-top-more | cut -c1-200)"
+        adb shell input keyevent 4 </dev/null >/dev/null 2>&1
+      fi
+    fi
     if tap_action "del2-selected" "Delete"; then
       sleep 3; dump "del2-confirm"
       tap_exact "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
@@ -367,8 +403,15 @@ start_app
 if goto_download "sort"; then
   first_by_name=$(printf '%s' "$(texts sort-download)" | cut -d'|' -f1)
   record "sort" "default order" "$(texts sort-download | cut -c1-200)"
-  if tap_text "sort-download" "Name, Sort by" "Sort by" "Name"; then
-    sleep 2; dump "sort-menu"
+  opened=0
+  for try in 1 2 3; do
+    if tap_text "sort-download" "Name, Sort by" "Sort by"; then
+      sleep 2; dump "sort-menu"
+      if [ -n "$(find_exact sort-menu "Size" text)" ]; then opened=1; break; fi
+      record "sort" "menu did not open" "attempt $try: $(texts sort-menu | cut -c1-120)"
+    fi
+  done
+  if [ "$opened" = "1" ]; then
     record "sort" "menu" "$(texts sort-menu | cut -c1-200)"
     if tap_text "sort-menu" "Size"; then
       sleep 3; dump "sort-size"
@@ -391,7 +434,7 @@ if goto_download "sort"; then
       failed=$((failed + 1))
     fi
   else
-    record "sort" "no sort control" "no sort chip on the page: $(texts sort-download)"
+    record "sort" "no sort control" "the sort menu never opened: $(texts sort-menu | cut -c1-140)"
     failed=$((failed + 1))
   fi
 fi
