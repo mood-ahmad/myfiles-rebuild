@@ -26,7 +26,7 @@ fi
 # shellcheck disable=SC1090
 . "$work/fn.sh"
 
-declare -A EXPECT=([probe]="File management" [empty]="empty:No items" [trash]="empty:No trash" [none]="")
+declare -A EXPECT=([probe]="File management" [empty]="empty:No items" [trash]="empty:No trash" [back]="Recent files" [none]="")
 SCREEN=""
 find_plain() { case "$SCREEN" in *"$1"*) echo "10 20" ;; *) return 1 ;; esac; }
 texts() { printf '%s' "$SCREEN"; }
@@ -51,6 +51,11 @@ check 0 empty           "No items|Advanced"        "an empty: promise is kept by
 # empty state instead of the word "Trash": the home screen carries a Trash tile, so a tap that opened
 # nothing would still find "Trash" on the screen it was already on.
 check 0 trash           "No trash|Internal storage" "the trash screen's own empty text keeps the promise"
+# The @back route's promise, and the case that makes it worth having: a back press that did nothing leaves
+# the Downloads screen, whose own text is "File view" - so the promise fails there, which is the difference
+# between a back that worked and a back that was never wired up.
+check 0 back            "Recent files|Install files" "the home screen after a back press keeps the promise"
+check 1 back            "File view|Downloads"        "the Downloads screen does not: back that did nothing is wrong-screen, not ok"
 check 1 trash           "Trash|Recent files"        "the home screen's Trash tile does not: it has the word and not the promise"
 check 1 empty           "Downloads|Docs"           "an empty: promise that is absent is broken"
 
