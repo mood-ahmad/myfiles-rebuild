@@ -193,6 +193,10 @@ if goto_download "pdf"; then
     alive=$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')
     record "pdf viewer" "after tap" "$(texts pdf-open | cut -c1-180)"
     record "pdf viewer" "process alive" "${alive:-no}"
+    # On the stripped build the SDK cannot load, so the screen has to be the refusal sentence, in words a
+    # person can read - not a blank viewer and not a crash. On a device with the libraries this is "no" and
+    # the viewer itself is what the dump shows.
+    record "pdf viewer" "refusal view" "$(texts pdf-open | grep -c 'cannot open PDF' || true)"
     # Reaching a screen is not the same as the app surviving it. start_app clears the crash buffer, so a
     # crash is counted inside the step and remembered for the final result: the first version of this step
     # recorded "crash count 1" with a launcher screenshot and the run still ended "ok 7 of 7".
