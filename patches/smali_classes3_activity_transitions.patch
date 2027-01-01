@@ -45,7 +45,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
  
      iget-object p1, p0, Lcom/sec/android/app/myfiles/ui/MainActivity;->logTag:Ljava/lang/String;
  
-@@ -3434,5 +3455,9 @@
+@@ -3433,5 +3454,9 @@
      invoke-static {p1, v0}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
  
      invoke-super {p0, p1}, Landroidx/activity/q;->onNewIntent(Landroid/content/Intent;)V
