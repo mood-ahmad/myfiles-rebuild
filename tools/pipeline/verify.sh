@@ -112,6 +112,12 @@ if [ $? -eq 0 ]; then say "low space gate" "OK"; else say "low space gate" "FAIL
 out=$("$PYTHON" "$ROOT/tools/guards/check_write_all.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "write all" "OK"; else say "write all" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3j. Registered operations must be cancelled when the service is torn down, or a copy outlives the component
+#     that asked for it. Ported from port5's 2fab10b9; the guard reads the applied tree, so an unapplied patch
+#     fails it.
+out=$("$PYTHON" "$ROOT/tools/guards/check_service_teardown.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "service teardown" "OK"; else say "service teardown" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

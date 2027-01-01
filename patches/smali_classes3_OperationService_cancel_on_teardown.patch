@@ -1,0 +1,51 @@
+--- a/smali_classes3/com/sec/android/app/myfiles/presenter/operation/OperationService.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/presenter/operation/OperationService.smali
+@@ -482,6 +482,48 @@
+ 
+     invoke-static {v0, v1}, Leh/a;->q(Ljava/lang/String;Ljava/lang/String;)V
+ 
++    # Every teardown of this service used to drop the queue on the floor. onTimeout() logs and calls
++    # stopSelf() (OperationService.smali:1267-1300) without touching a single registered operation, and this
++    # method did the same, so at the platform's dataSync deadline the process could go away with operations
++    # still queued and a destination half written. Cancelling them here goes through the app's own cancel path
++    # (qm/k.b(I), :142-186, the call the progress dialog's cancel button makes), whose writer notices the flag
++    # and deletes the partial destination (cg/a.smali:3924-3944). The registry is in-memory only, so an empty
++    # map is the normal case after a clean finish: OperationFinishReceiver removes each record at :305.
++    #
++    # This belongs here and nowhere else: leaving the screen must not cancel a copy. The activity's teardown
++    # (OperationDelegate.onDestroy) is a bridge to super and stays one.
++    sget-object v0, Lqm/k;->b:Ljava/util/concurrent/ConcurrentHashMap;
++
++    invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->keySet()Ljava/util/Set;
++
++    move-result-object v0
++
++    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
++
++    move-result-object v0
++
++    :goto_0
++    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
++
++    move-result-object v1
++
++    check-cast v1, Ljava/lang/Integer;
++
++    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
++
++    move-result v1
++
++    invoke-static {v1}, Lqm/k;->b(I)V
++
++    goto :goto_0
++
++    :cond_0
+     invoke-super {p0}, Landroid/app/Service;->onDestroy()V
+ 
+     return-void
