@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7ca95b448eeb20cd8dd3c4f10d61c5a1834cbabf -->
+<!-- state_commit: 2b3c4a908665784b13bacc35847e8b61f650f7a8 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -73,21 +73,22 @@ patch's own reference, and the second needs git history. Both say SKIPPED with t
 still fail when the input is there and the tree is wrong - proved by deleting `SettingHome.smali` against a
 recorded baseline (`class refs FAILED`) and by running inside a one-commit repository (`agents STALE`).
 
-**Current compatibility verification (2027-01-01).** The Python regression suite passes 65 tests at
-`b1ab76c1` (run `53079986621`). The API-33 and API-34 fast AOSP smoke jobs at that commit built and
-signed both APKs, then refused before emulator boot because `AGENTS.md` was three commits behind
-(run `53079986640`, jobs `164367185364` and `164367185688`). This commit refreshes the state marker
-and wires a fast preflight ahead of the expensive build. Device/runtime verification remains pending
-until a fresh API-33/API-34 run reaches and passes the emulator walk.
+**Current compatibility verification (2027-01-01).** The Python regression suite passes 66 tests at
+`2b3c4a90` (run `53080576007`). The source preflight passed on both API 33 and API 34 in run
+`53080327234`; full git history is fetched before it runs (`fetch-depth: 0`). The API-33 fast emulator
+walk on `5b209e8e` reached 19 routes without a crash, but the file-operations probe exposed a native
+PDF-viewer dependency: `SpenPdfViewer` calls `SpenResources.Native_ClearResources()`, and the x86_64
+fast APK has no matching native libraries because they are intentionally stripped. This does not prove
+the arm64 native build fails. The workflow now includes a real API-34 arm64-v8a job with native libraries
+present; the fast x86_64 job records PDF as skipped when its ABI library is absent. Native PDF runtime
+verification remains pending.
 
-**The fast preflight now executes the guards it advertises (2027-01-01).** The previous `--guards` loop
-only checked whether two files existed and then ran a class-reference scan against the unpatched base
-tree. It now applies the ordered patches in a temporary copy, runs the same API-34 compatibility patch
-as the build, compares class references against the pre-patch baseline, and runs the source-only vendor,
-Java-21, ClassValue and update-asset gates. When `API_XML` is available it also runs the API-floor,
-guard-polarity and ownership checks. The AOSP workflow runs this preflight before building; resource-id
-checks remain an artifact gate because they require the built APK and `aapt2`.
-
+**The fast preflight executes the actual source gates (2027-01-01).** It applies the ordered patches in a
+temporary copy, runs the build's API-34 compatibility patch, compares class references against the
+pre-patch baseline, and runs the vendor, Java-21, ClassValue and update-asset gates. When `API_XML` is
+available it also runs API-floor, guard-polarity and ownership checks. The AOSP workflow runs this before
+the APK build; resource-id checks remain an artifact gate because they require the built APK and
+`aapt2`.
 
 
 **The loudness check refused a correct tree, and the fault was its own (2027-01-01).** The API-35

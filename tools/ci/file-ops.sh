@@ -489,7 +489,18 @@ op_open_image() {
 }
 
 op_open_pdf() {
-  local c screen front
+  local c screen front abi
+  # The fast x86_64 APK deliberately strips native libraries. SpenPdfViewer is a native widget,
+  # so opening it in that build deterministically crashes with UnsatisfiedLinkError. Skip only when
+  # this APK has no PDF-viewer library for the running device ABI; the arm64 native job still exercises it.
+  if [ -n "${APK:-}" ] && [ -f "$APK" ]; then
+    abi=$(adb shell getprop ro.product.cpu.abi </dev/null 2>/dev/null | tr -d '\r')
+    if [ -n "$abi" ] && ! unzip -Z1 "$APK" 2>/dev/null | grep -Fx "lib/$abi/libSPenPdfViewer.so" >/dev/null; then
+      record open-pdf "skipped" "native PDF engine unavailable for $abi" \
+        "APK has no lib/$abi/libSPenPdfViewer.so; this build cannot exercise the native PDF viewer"
+      return
+    fi
+  fi
   launch_home || { record open-pdf "wall" "could not launch" "no device check made"; return; }
   c=$(find_scroll "Docs") || { fail open-pdf "no Documents tile: $(seen)" ""; return; }
   tap_node "$c"; sleep 2; dump || true
@@ -642,5 +653,9 @@ if [ "$FAILED" -ne 0 ]; then
   echo "::error::a file operation did not work; see $OUT/fileops.txt for the screen and the device evidence"
   exit 1
 fi
-echo "every file operation worked, checked on the device"
+if awk -F'\t' '$2=="skipped"{found=1} END{exit !found}' "$OUT/fileops.txt"; then
+  echo "all runnable file operations worked; native-only operations were skipped when the matching ABI library was absent"
+else
+  echo "every file operation worked, checked on the device"
+fi
 exit 0
