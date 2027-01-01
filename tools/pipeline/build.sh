@@ -541,6 +541,9 @@ printf '%s\n' "$VERIFY_OUT" | sed -n '1,3p'
 
 echo "== AGENTS.md freshness =="
 "$PYTHON" "$ROOT/tools/check_agents.py" --repo "$ROOT" || die "AGENTS.md is stale (see above)"
+# The open-work list is the same truth as the ledger, not a second copy of it.
+"$PYTHON" "$ROOT/tools/check_open_work.py" --agents "$ROOT/AGENTS.md" --problems "$ROOT/PROBLEMS.md" \
+  || die "AGENTS.md's open-work list disagrees with PROBLEMS.md (see above)"
 
 echo "== verify the built APK =="
 # Every check below appends to one problem file and prints what it found. Nothing

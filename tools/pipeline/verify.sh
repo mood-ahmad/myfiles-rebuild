@@ -124,6 +124,11 @@ if [ $? -eq 0 ]; then say "service teardown" "OK"; else say "service teardown" "
 out=$("$PYTHON" "$ROOT/tools/identity/patch_identity_resources.py" --tree "$TREE" --check 2>&1)
 if [ $? -eq 0 ]; then say "identity in resources" "OK"; else say "identity in resources" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3l. The open-work list in AGENTS.md against the ledger. An item that names a row nobody wrote, or that is
+#     ticked while its row still reads open, is a status nobody can check.
+out=$("$PYTHON" "$ROOT/tools/check_open_work.py" --agents "$ROOT/AGENTS.md" --problems "$ROOT/PROBLEMS.md" 2>&1)
+if [ $? -eq 0 ]; then say "open work" "OK"; else say "open work" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

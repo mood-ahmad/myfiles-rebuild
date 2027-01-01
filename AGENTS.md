@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 313a0af233d5981b4f612a54673f5d700680dcd8 -->
+<!-- state_commit: bba683b2d9f3ada7dbcbc993d7499f429729f1d0 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1514,6 +1514,49 @@ Each one exists because it failed first.
   every installed phone one uninstall.
 - **No release URL, tag or version is quoted unless it was fetched and seen to resolve.** *Failure:* a
   release link was sent to the owner described as a fact before the tag existed.
+
+## Open work, and what closes each item
+
+This is the whole open front, in one place, and it is the same on every branch because of how it travels, not
+because anyone copies it:
+
+* `main` is the only trunk, and this section is written there and nowhere else. A branch (`port/aosp`, `port5`,
+  a release cut) picks it up by merging or rebasing onto `main`; it never keeps its own copy, so there is
+  nothing to drift. If a branch needs a change here, the change goes to `main` first and reaches the branch on
+  its next merge.
+* The ledger rows it names are the record. `tools/check_open_work.py` (wired into the build and into
+  `verify.sh`) fails when an item names a row that does not exist, or when an item is marked done while one of
+  its rows is still open. A tick nobody can check is not a done.
+* Each item says what closes it. "Done" means that evidence exists and is named here - a run id, a guard shown
+  failing without the fix, a device log - not that someone worked on it.
+
+- **1. The audit's remaining defects.** [rows: D-03 D-04 D-05 D-06 D-08] Rows `D-03`, `D-04`, `D-05`, `D-06`, `D-08` in `PROBLEMS.md`; `D-01`,
+  `D-02`, `D-07`, `D-09` are closed and `P-34` (the checker that counted strings as usage) is fixed.
+  *Closes when* every named row reads closed with its own evidence: a guard that fails without the fix and
+  passes with it, or - for `D-05` - a run with the `appops` grant removed that walks the All-files page to the
+  end and reads the permission state afterwards.
+- **2. The PDF open crash and its refusal route.** [rows: P-35 P-14] Rows `P-35` and `P-14`, and the walk route `home/docs/pdf-refusal` in
+  `tools/ci/routes.tsv`. Four rounds have each been killed by a measurement, which is the route working.
+  *Closes when* one run reads `home/docs/pdf-refusal ok` with `cannot open PDF files` on api33 and api34, and
+  `home/docs/pdf ok` still holds on the native judge, in the same run id.
+- **3. Content search, built by us.** [rows: P-12] Row `P-12`. Approved by the owner on 2027-01-01 22:00 with a fixed scope:
+  text and PDF, extraction on demand, no standing index, no daemon, the search screen keeps its empty state on
+  no match, a file that cannot be read is named rather than skipped, and the app stays responsive.
+  *Closes when* `docs/port-content-search.md` is merged first, then a walk route types a query, reads a hit from
+  a `.txt` and from a PDF, reads the named failure for a file it cannot read, and a frame-timing check shows no
+  main-thread stall while it searches.
+- **4. The four remaining `port5` fixes.** [rows: none yet - each gets its row when it lands] `6a359bfb`/`359bd9ad` (collection counter), `9169f320` (dataSync
+  timeout), `b67425ec` (a move whose source is already gone), `8b553ba5` (the log zip closes its descriptor),
+  in that order, each one commit.
+  *Closes when* each is merged with its guard failing on the tree without it and passing with it, its decision
+  row in "What came in from the other branches" written in the same commit, and the suite green on a fresh
+  decode.
+- **5. OneDrive sign-in, built as a feature.** [rows: D-01] Row `D-01`, three layers, the first already fixed. Needs an app
+  registration under the owner's Microsoft account and a redirect hash computed from our own signing
+  certificate at build time.
+  *Closes when* the `msauth` scheme is registered in the shipped manifest, the redirect is a build output, and a
+  real sign-in on a phone returns to the app and lists the account's files - a device result, not a code
+  reading.
 
 ## Remaining work, in order, each with its bar
 
