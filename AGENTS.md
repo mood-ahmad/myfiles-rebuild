@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 8dc0962180fbe42bc16571806deac85c7099675d -->
+<!-- state_commit: 86141a6d50db4d5fc23e0af491b88a9d6f26a8e2 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,12 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2026-12-31)
+
+**The artifact list is a pointer now, not a copy (2027-01-01).** The paragraph that listed what the
+artifact carries named eight files; the workflow's `Keep the evidence` step uploads eighteen, so a reader
+could not know the file-ops evidence, the `@first` logs or `expect-candidates.tsv` were in there. The
+paragraph names that step as the list now and keeps only the files worth knowing by name - the same rule as
+the patch count, because a list in prose drifts exactly like a number in prose.
 
 **The numbers in this file are a test now (2027-01-01).** `tools/tests/test_docs_numbers.py` reads the
 floor ratchet out of `tools/api-floor-baseline.tsv`, the two vendor ceilings out of `tools/ratchets.env` and
@@ -837,15 +843,13 @@ table is data, one route per line (`route`, `parent`, selector); a new screen is
 change. The Settings tree is four entries deep behind `settings/filemanagement` (storage, notifications,
 general, help) plus `settings/about`, which sits outside it.
 
-The artifact carries:
-
-    install.log  launch.log  logcat.txt  crash-buffer.txt  crashes.txt  screen.png  pid.txt  sdk.txt
-    apk-sha256.txt            # APK hash, every classes*.dex hash, the embedded build-info
-    build/filemanager.apk     # the bytes that were installed
-    walk/report.txt           # one line per route
-    walk/crashes.txt          # complete FATAL EXCEPTION blocks in our package
-    walk/shots/*.png          # one screenshot per route
-    walk/after-walk-crash-buffer.txt  walk/after-ops-crash-buffer.txt   # read again after each stage
+The artifact carries what the workflow's `Keep the evidence` step uploads, and that step in
+`.github/workflows/aosp-smoke.yml` is the list - one copy, so this paragraph cannot drift from it. The files
+worth knowing about by name: `build/filemanager.apk` (the bytes that were installed), `apk-sha256.txt` (the
+APK and every `classes*.dex` hash plus the embedded build-info), `walk/report.txt` (one line per route),
+`walk/fileops.txt` (one line per file operation, with its device check), `walk/shots/*.png` (one screenshot
+per route), `walk/first-*.txt` (which node each `@first` route tapped) and the `after-walk-`/`after-ops-`
+buffers, which are the crash buffers read again after each stage.
 
 `walk/report.txt` statuses, all of them: `ok` (the route's promise was on the screen), `wrong-screen` (it was
 not, or the screen contradicted it - the status that catches an `ok` standing on the wrong screen), `empty`
