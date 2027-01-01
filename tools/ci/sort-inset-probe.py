@@ -19,6 +19,7 @@ the build that sets it is a diagnostic one. Remove this file and its call site o
   PROBE_SORT_INSET=1 ./tools/build.sh
 """
 import argparse
+import re
 import sys
 
 LOG = ('    const-string {tag}, "MFDBG"\n\n'
@@ -27,21 +28,45 @@ LOG = ('    const-string {tag}, "MFDBG"\n\n'
 
 DECORATOR = "smali_classes3/com/sec/android/app/myfiles/ui/widget/FloatingLayoutItemDecorator.smali"
 BEHAVIOR = "smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali"
+PAGE = "smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/FileListPage.smali"
 
-# method signature -> (locals before, locals after, [(anchor, text to log after the anchor)])
+CALL_PADDING = "    invoke-interface {%s}, Ljk/j;->initRecyclerViewPadding(Ljava/lang/Integer;)V\n"
+
+# method signature -> [(anchor, text to log right after the anchor)]
 EDITS = {
     DECORATOR: [
-        (".method public getItemOffsets(", "    .locals 2", "    .locals 4", [
-            ("    .locals 4\n", ("v2", "v3", "getItemOffsets entry")),
-            ("    iput p0, p1, Landroid/graphics/Rect;->top:I\n", ("v2", "v3", "decorator top applied")),
+        (".method public getItemOffsets(", [
+            ("    .locals 2\n", "getItemOffsets entry"),
+            ("    iput p0, p1, Landroid/graphics/Rect;->top:I\n", "decorator top applied"),
         ]),
     ],
     BEHAVIOR: [
-        (".method public initRecyclerViewPadding(", "    .locals 2", "    .locals 4", [
-            ("    .locals 4\n", ("v2", "v3", "initRecyclerViewPadding")),
+        (".method public initRecyclerViewPadding(", [
+            ("    .locals 2\n", "initRecyclerViewPadding"),
         ]),
-        (".method public final removeItemDecoration()", "    .locals 1", "    .locals 3", [
-            ("    .locals 3\n", ("v1", "v2", "removeItemDecoration")),
+        (".method public final removeItemDecoration()", [
+            ("    .locals 1\n", "removeItemDecoration"),
+        ]),
+        # The other three call sites, each logged before the call: whichever fires on 13 and not on 14 is
+        # the path that is skipped.
+        (".method public initViewAsToAdapter(", [
+            (CALL_PADDING % "p0, v0", "call site: initViewAsToAdapter"),
+        ]),
+        (".method private final initRealRatio(", [
+            (CALL_PADDING % "p0, v1", "call site: initRealRatio"),
+        ]),
+        (".method private static final initObserverForCategory$lambda$0(", [
+            ("    invoke-virtual {p0, v2}, Lcom/sec/android/app/myfiles/ui/pages/filelist/ListBehavior;->"
+             "initRecyclerViewPadding(Ljava/lang/Integer;)V\n", "call site: category observer"),
+        ]),
+    ],
+    PAGE: [
+        # The page-level caller: entered at all, and did the guard let it through.
+        (".method public applySystemInsetWithFlexibleSpacing(", [
+            ("    .locals 11\n", "inset callback entered"),
+        ]),
+        (".method private static final applySystemInsetWithFlexibleSpacing$lambda$0(", [
+            (CALL_PADDING % "v0, v1", "inset changed -> padding"),
         ]),
     ],
 }
@@ -49,21 +74,25 @@ EDITS = {
 
 def patch_file(path, specs):
     src = open(path, encoding="utf-8").read()
-    for sig, old_locals, new_locals, anchors in specs:
+    for sig, anchors in specs:
         start = src.find(sig)
         if start < 0:
             sys.exit("%s: method not found: %s" % (path, sig))
         end = src.find("\n.end method", start)
         body = src[start:end]
-        if body.count(old_locals + "\n") != 1:
-            sys.exit("%s: %s: expected one %r, found %d"
-                     % (path, sig, old_locals, body.count(old_locals + "\n")))
-        body = body.replace(old_locals + "\n", new_locals + "\n", 1)
-        for anchor, (tag, msg, text) in anchors:
+        # Two registers past the method's own locals, so nothing the method already uses is touched.
+        m = re.search(r"^    \.locals (\d+)$", body, re.M)
+        if not m:
+            sys.exit("%s: %s: no .locals" % (path, sig))
+        count = int(m.group(1))
+        tag, msg = "v%d" % count, "v%d" % (count + 1)
+        for anchor, text in anchors:
             if body.count(anchor) != 1:
                 sys.exit("%s: %s: anchor %r appears %d times"
                          % (path, sig, anchor.strip(), body.count(anchor)))
             body = body.replace(anchor, anchor + "\n" + LOG.format(tag=tag, msg=msg, text=text), 1)
+        # The locals bump goes last: one of the anchors above is the locals line itself.
+        body = body.replace(m.group(0), "    .locals %d" % (count + 2), 1)
         src = src[:start] + body + src[end:]
     open(path, "w", encoding="utf-8").write(src)
     print("sort-inset probe: patched", path)
