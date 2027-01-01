@@ -230,6 +230,8 @@ APP_ICON_ARG=""
   --version-code "$VERSION_CODE" --authority-map "$WORK/authority-map.json" \
   --unexport com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeReceiver \
   --unexport com.sec.android.app.myfiles.presenter.receiver.CustomizationServiceReceiver \
+  --unexport com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider \
+  --unexport com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider \
   | tee "$WORK/patch-manifest.log"
 "$PYTHON" "$ROOT/tools/verify_manifest.py" --src "$WORK/AndroidManifest.xml" --old "$OLD_PKG" \
   --new "$NEW_PKG" --authority-map "$WORK/authority-map.json" \

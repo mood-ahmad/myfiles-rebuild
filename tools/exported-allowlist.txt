@@ -4,6 +4,11 @@
 # here with its reason.
 # Components that are exported without a permission, and why. Anything exported without a
 # permission and not named here fails the build.
+#
+# The two Samsung search *CraftTest* providers used to be here with the reason "addressed by authority".
+# That was a rationalisation: they are test artifacts that shipped in a release build, one of them builds a
+# file path from /storage/emulated/0/Download/ai_craft/content/ (D-08), and nothing needs them reachable.
+# build.sh now unexports both, so they are not on this list and cannot come back without failing the build.
 com.sec.android.app.myfiles.ui.MainActivity | the launcher entry
 com.sec.android.app.myfiles.ui.MultiInstanceLaunchActivity | task entry point the system and other apps use
 com.sec.android.app.myfiles.ui.SettingsActivity | settings screen other apps open by intent
@@ -14,8 +19,6 @@ com.sec.android.app.myfiles.ui.DetailsActivity | details view other apps open
 com.sec.android.app.myfiles.external.providers.MyFilesProvider | document provider the picker and other apps read
 com.sec.android.app.myfiles.presenter.providers.MeridianProvider | Samsung SDK provider, addressed by authority
 com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeMediaUsageProvider | Samsung maintenance-mode provider, addressed by authority
-com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider | Samsung search test provider, addressed by authority
-com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider | Samsung search test provider, addressed by authority
 com.sec.android.app.myfiles.presenter.receiver.AccountRemovedReceiver | ACCOUNT_REMOVED is a protected broadcast; only the system sends it
 com.microsoft.identity.client.BrowserTabActivity | MSAL redirect activity, must be reachable from the browser
 com.microsoft.identity.client.CurrentTaskBrowserTabActivity | MSAL redirect activity, must be reachable from the browser
