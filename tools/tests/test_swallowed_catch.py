@@ -48,7 +48,7 @@ def table(tree):
     if os.path.exists(tsv):
         with open(tsv) as fh:
             for line in fh:
-                if line.startswith("#") or line.startswith("file\t"):
+                if line.startswith("#") or line.startswith("scope\t") or line.startswith("file\t"):
                     continue
                 if line.strip():
                     rows.append(line.rstrip("\n").split("\t"))
@@ -62,14 +62,14 @@ class SwallowedCatchTests(unittest.TestCase):
         code, out, rows = table(tree)
         self.assertEqual(1, code, out)
         self.assertIn("no judgement", out)
-        self.assertEqual(["silent"], [r[6] for r in rows])
+        self.assertEqual(["silent"], [r[7] for r in rows])
 
     def test_a_rethrow_is_not_a_swallow(self):
         tree = tempfile.mkdtemp()
         write(tree, PKG + "/T.smali", HEADER + method("    :catch_0\n    move-exception v0\n\n    throw v0\n"))
         code, out, rows = table(tree)
         self.assertEqual(0, code, out)
-        self.assertEqual(["rethrow"], [r[6] for r in rows])
+        self.assertEqual(["rethrow"], [r[7] for r in rows])
 
     def test_the_generated_enum_switch_is_not_a_swallow(self):
         tree = tempfile.mkdtemp()
@@ -78,7 +78,7 @@ class SwallowedCatchTests(unittest.TestCase):
                               ".catch Ljava/lang/NoSuchFieldError; {:try_start_0 .. :try_end_0} :catch_0"))
         code, out, rows = table(tree)
         self.assertEqual(0, code, out)
-        self.assertEqual(["enum-map"], [r[6] for r in rows])
+        self.assertEqual(["enum-map"], [r[7] for r in rows])
 
     def test_logging_through_the_app_logger_counts_as_logged(self):
         tree = tempfile.mkdtemp()
@@ -92,7 +92,7 @@ class SwallowedCatchTests(unittest.TestCase):
             "    invoke-static {v0, v0}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V\n\n"))
         code, out, rows = table(tree)
         self.assertEqual(0, code, out)
-        self.assertEqual(["logged"], [r[6] for r in rows])
+        self.assertEqual(["logged"], [r[7] for r in rows])
 
     def test_a_print_callback_is_a_failure_the_caller_sees(self):
         tree = tempfile.mkdtemp()
@@ -101,7 +101,7 @@ class SwallowedCatchTests(unittest.TestCase):
             "    invoke-virtual {v0}, Landroid/print/PrintDocumentAdapter$WriteResultCallback;->onWriteFailed(Ljava/lang/CharSequence;)V\n\n"))
         code, out, rows = table(tree)
         self.assertEqual(0, code, out)
-        self.assertEqual(["propagates"], [r[6] for r in rows])
+        self.assertEqual(["propagates"], [r[7] for r in rows])
 
     def test_a_catch_missing_from_the_table_is_a_mismatch(self):
         tree = tempfile.mkdtemp()
@@ -114,6 +114,35 @@ class SwallowedCatchTests(unittest.TestCase):
         code, out = run(tree, "--check", "--tsv", tsv)
         self.assertEqual(1, code, out)
         self.assertIn("MISMATCH", out)
+
+    def test_the_operation_engine_is_derived_from_the_operation_interface(self):
+        # The engine is obfuscated and has no package of its own, so the scope is computed: a class that
+        # references ih/i and touches a file is in it, and one that does neither is not. This is the check that
+        # the scope cannot silently come out empty, which is what happened the first time it was wired.
+        tree = tempfile.mkdtemp()
+        write(tree, "smali/ih/i.smali",
+              ".class public interface abstract Lih/i;\n.super Ljava/lang/Object;\n")
+        write(tree, "smali/zz/engine.smali",
+              ".class public final Lzz/engine;\n.super Ljava/lang/Object;\n\n"
+              ".method public run(Lih/i;)V\n    .locals 1\n\n"
+              "    :try_start_0\n"
+              "    new-instance v0, Ljava/io/File;\n"
+              "    :try_end_0\n"
+              "    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0\n\n"
+              "    return-void\n\n    :catch_0\n    move-exception v0\n\n    throw v0\n.end method\n")
+        write(tree, "smali/zz/elsewhere.smali",
+              ".class public final Lzz/elsewhere;\n.super Ljava/lang/Object;\n\n"
+              ".method public run()V\n    .locals 1\n\n"
+              "    :try_start_0\n"
+              "    invoke-static {}, Landroid/os/SystemClock;->uptimeMillis()J\n"
+              "    :try_end_0\n"
+              "    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0\n\n"
+              "    return-void\n\n    :catch_0\n    move-exception v0\n\n    throw v0\n.end method\n")
+        code, out, rows = table(tree)
+        self.assertEqual(0, code, out)
+        scopes = dict((r[1].split("/")[-1], r[0]) for r in rows)
+        self.assertEqual("engine", scopes.get("engine.smali"), out)
+        self.assertNotIn("elsewhere.smali", scopes, out)
 
     def test_a_base_decode_is_skipped_rather_than_failed(self):
         # The census is measured on the tree the patches produce. On a base decode every judgement is stale for a

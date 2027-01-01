@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 655a12c060367804ef5bab45e762864fb012f7c7 -->
+<!-- state_commit: 87cca109779639ca893322867652c35ea6639441 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -942,10 +942,12 @@ API floor and guard polarity (`check_api_level.py`, `check_guards.py`), content:
 (`check_resource_ids.py`). `tools/verify.sh` runs the source-tree gates against an existing decode, then runs the API-floor and
 guard-polarity gates when `API_XML` is supplied, and the resource/authority gates when the built APK,
 `AAPT2` and authority map are supplied. It is not a substitute for `build.sh`'s final manifest, archive,
-signing and release-provenance checks. One of the gates it runs is the app-package catch census,
-`tools/ci/swallowed_catch.py --check`: it fails on a catch in `com/sec/android/app/myfiles` that
-`tools/ci/swallowed-catch.tsv` does not record, and on any handler that does nothing observable and has no
-reading written beside it.
+signing and release-provenance checks. One of the gates it runs is the catch census,
+`tools/ci/swallowed_catch.py --check`: it fails on a catch that `tools/ci/swallowed-catch.tsv` does not
+record, and on any handler that does nothing observable and has no reading written beside it. Its scope is
+computed from the tree, not listed - the app package, plus the operation engine, derived from `ih/i` (the
+operation interface) as whatever the executors reach in two calls that also touches a file - so the gate's
+scope and its table cannot disagree.
 
 `ALLOW_FOREIGN_CERT=1` relaxes only the certificate comparison, for a local build signed with a throwaway
 key. The workflow never sets it.

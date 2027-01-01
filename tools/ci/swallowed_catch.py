@@ -25,6 +25,17 @@ import re
 import sys
 
 PKG = 'com/sec/android/app/myfiles'
+# The operation engine - the classes that copy, move, delete and extract - is obfuscated and has no package of
+# its own, so the scope is derived from the tree instead of listed: the roots are every class that implements or
+# references ih/i (the operation interface) plus OperationService, and the engine is whatever those roots reach
+# in two calls that also touches a file. A reader can repeat that measurement, and it moves with the tree
+# instead of going stale.
+OPERATION_INTERFACE = 'Lih/i;'
+OPERATION_ROOTS = ('Lcom/sec/android/app/myfiles/presenter/operation/OperationService;',)
+FILE_IO = re.compile(r'(Ljava/io/File(InputStream|OutputStream|Reader|Writer|Channel)?;'
+                     r'|Landroid/os/ParcelFileDescriptor;|Landroid/system/Os;|Ljava/nio/channels/'
+                     r'|Lnet/lingala/zip4j/|Landroid/content/ContentResolver;->open'
+                     r'|Ljava/io/RandomAccessFile;|Ljava/util/zip/)')
 
 CATCH_RE = re.compile(r'^\s*\.catch\s+(\S+)\s+\{(\S+)\s+\.\.\s+(\S+)\}\s+:(\S+)\s*$')
 CATCHALL_RE = re.compile(r'^\s*\.catchall\s+\{(\S+)\s+\.\.\s+(\S+)\}\s+:(\S+)\s*$')
@@ -62,6 +73,8 @@ CLASSES = {
                 'leaves the screen plainer and still correct',
     'documented-silent': 'silence stated in the file itself, with the reason',
     'diagnostic': 'the failure is written into the diagnostic stream the method exists to produce',
+    'cleanup': 'a cleanup step whose failure the operation does not depend on - closing a stream, deleting a '
+               'temp file, attaching a suppressed exception. Out of the ranking by the parent\'s rule',
     'partial-signal': "the handler returns the API's own failure value (a null descriptor), so the "
                       'framework tells the caller, but the cause is dropped',
     'stacktrace-only': 'printStackTrace is the only trace: System.err, no level, nothing a user or a '
@@ -187,6 +200,103 @@ JUDGEMENTS = [
     ('ui/viewer/document/pdf/menu/PdfMenuBuilder.smali', None, 'optional',
      'the "Process text" app list could not be read, so that submenu item is not offered'),
 
+    # ---- the operation engine, derived from ih/i rather than listed
+    ('smali_classes3/vj/b.smali', 'v', 'silent',
+     'THE FINDING. v(ih/b, hh/p, SparseArray) is the step that expands a selection into the list of files an '
+     'operation will act on. Each folder is walked by a Callable that increments an AtomicInteger at '
+     'construction (wj/a.<init>) and is decremented here after a successful Future.get(); this handler takes '
+     'an ExecutionException - a walk task that threw something other than the app\'s own ch/c - prints it and '
+     'loops without decrementing, so once the other futures are consumed take() blocks on a counter that will '
+     'never reach zero and the operation hangs. And a task that throws ch/c inside wj/a.call() logs "call() ] '
+     'e : " and returns its partial list, so the operation then works on fewer files than the user selected '
+     'and reports success'),
+    ('smali_classes3/sn/a.smali', 'd', 'silent',
+     'THE SECOND FINDING, and the same shape as the gate that could only be green. d(path) answers "is free '
+     'space below the reserve" - true means low - and the catch returns its zero, so a StatFs read that '
+     'throws is read as "space is fine" and f(File) never throws ch/f (ch/a.V). The copy then fails mid-write '
+     'instead of before it, with a different error, on a volume the check could not measure'),
+    ('smali_classes3/sn/a.smali', '<clinit>', 'optional',
+     'the static initialiser builds a log tag from a content:// URI; a failure leaves the tag empty'),
+    ('smali_classes3/si/b.smali', 'x', 'optional',
+     'the pre-operation file count for the progress bar: a folder that cannot be walked counts as 0 files, so '
+     'the progress total can be short. The operation verdict does not depend on it'),
+    ('smali_classes3/si/b.smali', 'z', 'propagates',
+     'deleteTrashFileInfo: a per-file Files.delete that throws clears the all-deleted flag the caller reads '
+     '(the BooleanRef it stores back at :cond_0), so the caller learns the trash entry was not fully removed; '
+     'the cause is only a stack trace'),
+    ('smali_classes3/vj/g.smali', 'o', 'optional',
+     'the is-encrypted probe: a zip that cannot be opened reports "not encrypted", and the extraction then '
+     'fails on its own path with a real error'),
+    ('smali_classes3/vj/g.smali', 't', 'partial-signal',
+     'the can-this-zip-be-read probe returns a boolean, so the caller learns no but not why; a password '
+     'failure is mapped through p(Exception) and comes back as true'),
+    ('smali_classes3/vj/g.smali', 'G', 'cleanup',
+     'deleting the half-written archive after the operation has already failed; it logs when the delete fails '
+     'too. The failure that matters is the one that got here'),
+    ('smali_classes3/vj/b.smali', 'v', 'silent', ''),
+    ('smali_classes3/hh/c.smali', 'execute', 'propagates',
+     "the executor's own exception type: the handler sets the failure flag and the error on the result the UI "
+     'reads (jh/c.b and jh/c.f) and prints the trace'),
+    ('smali_classes3/cg/a.smali', 'j', 'cleanup',
+     'addSuppressed in a finally: the exception being closed is attached to the one already propagating'),
+    ('smali_classes3/xm/l.smali', None, 'partial-signal',
+     'returns -1 for a size or length it could not read, which callers compare against; the reason is not '
+     'carried'),
+    ('smali_classes3/zm/a.smali', None, 'partial-signal',
+     'a MediaStore query that throws returns null or an empty list, which the caller reads as "no row for '
+     'this path" and takes its fallback path; the cause is not carried'),
+    ('smali_classes3/zm/b.smali', 'k', 'optional',
+     'the is-this-directory-empty probe: an unreadable directory reports "not empty", which leaves the folder '
+     'in place rather than removing one that may hold files - the safe direction'),
+    ('smali_classes2/z5/u.smali', 'J', 'optional',
+     'a mapped-buffer read returns null on IOException and the caller treats it as a cache miss'),
+    ('smali_classes3/xg/k.smali', 'k1', 'optional',
+     'CloneNotSupportedException: a fresh FileInfo is built instead of a clone'),
+    ('smali_classes3/ue/n.smali', None, 'optional',
+     'an empty stream is returned when the collection cannot be built'),
+    ('smali_classes3/aq/c.smali', None, 'probe',
+     'a parse failure returns the default enum value'),
+    ('smali_classes3/eg/b.smali', None, 'optional',
+     'a date parse or a settings read that throws keeps the caller\'s value'),
+    ('smali_classes3/ao/d.smali', 'F', 'cleanup',
+     'an interrupted Future.get restores the interrupt flag and returns; the interruption is the caller\'s to '
+     'see'),
+    ('smali_classes3/ao/d.smali', 'p0', 'probe',
+     'Class.forName failure returns null, which the caller checks'),
+    ('smali_classes3/bw/h.smali', None, 'optional',
+     'a colour parse failure falls through to the default bitmap'),
+    ('smali_classes3/fl/h0.smali', None, 'optional',
+     'a DOM document that cannot be built returns the caller\'s null'),
+    ('smali_classes2/f8/g.smali', None, 'probe',
+     'a name that is not valid in the detected charset is decoded as ISO-8859-1 instead of failing, so '
+     'archive entry names stay readable'),
+    ('smali_classes2/g3/e.smali', 'Y', 'cleanup',
+     'addSuppressed in a finally'),
+    ('smali_classes2/g3/e.smali', None, 'optional',
+     'a signature digest or a ZipModel that cannot be read returns the caller\'s default or null'),
+    ('smali_classes2/i9/i.smali', None, 'optional',
+     'a JSONException in a constructor leaves the fields unset'),
+    ('smali_classes2/s9/a.smali', None, 'optional',
+     'charset and format lookups fall back to the caller\'s default'),
+    ('smali_classes2/v7/b.smali', None, 'optional',
+     'lottie cache-key and state failures fall back to the default'),
+    ('smali_classes2/e7/i.smali', None, 'optional',
+     'a Room or SharedPreferences read that throws falls back to the default value'),
+    ('smali_classes2/e7/l.smali', None, 'optional',
+     'a thumbnail decode that throws returns null after deleting its temporary file'),
+    ('smali_classes2/a/a.smali', None, 'optional',
+     'reflection and cache helpers fall back to a default'),
+    ('smali_classes2/com/github/junrar/Archive.smali', None, 'logged',
+     "junrar's own logger (Archive.logger, Lnw/b) writes the failure, and the library's callers see a null or "
+     'a short result'),
+    ('smali_classes2/com/google/android/gms/internal/auth/g.smali', None, 'propagates',
+     'the thread uncaught-exception handler is invoked with the throwable, so the process-level handler still '
+     'sees it'),
+    ('smali_classes3/net/lingala/zip4j/ZipFile.smali', None, 'probe',
+     'isValidZipFile returns false for a file it cannot read, which is the method\'s contract'),
+    ('smali_classes3/sg/z1.smali', None, 'cleanup',
+     'addSuppressed, and a kotlin reflection field load that is logged at debug'),
+
     # ---- androidx code that came along with the app package
     ('ui/settings/fragment/k.smali', 'run', 'propagates',
      "androidx.work's ConstraintTrackingWorker: the delegate's exception completes the work future with "
@@ -210,6 +320,44 @@ JUDGEMENTS = [
      'a reflection scan for the menu id fails on one field and continues; if no field matches, the menu '
      'item has no name'),
 ]
+
+
+def engine_scope(by_class, app_prefix):
+    """The classes the operation loops run in, derived from the operation interface."""
+    cache = {}
+
+    def text(path):
+        if path not in cache:
+            try:
+                with open(path, encoding='utf-8', errors='replace') as fh:
+                    cache[path] = fh.read()
+            except OSError:
+                cache[path] = ''
+        return cache[path]
+
+    roots = set(cls for cls, path in by_class.items() if OPERATION_INTERFACE in text(path))
+    roots.update(OPERATION_ROOTS)
+    seen, frontier = set(), set(roots)
+    for _ in range(2):
+        nxt = set()
+        for cls in frontier:
+            if cls in seen:
+                continue
+            seen.add(cls)
+            path = by_class.get(cls)
+            if not path:
+                continue
+            for line in text(path).splitlines():
+                m = INVOKE_RE.match(line.strip())
+                if not m:
+                    continue
+                callee = m.group(2)
+                if callee in by_class and callee not in seen and not callee.startswith(app_prefix):
+                    nxt.add(callee)
+        frontier = nxt
+    return set(cls for cls in seen
+               if cls in by_class and not cls.startswith(app_prefix)
+               and FILE_IO.search(text(by_class[cls])))
 
 
 def method_bounds(lines):
@@ -380,6 +528,13 @@ def mechanical(resolver, rel, exc, body):
 FINAL_MECHANICAL = ('rethrow', 'enum-map', 'logged', 'propagates', 'reports-user')
 
 
+def method_matches(msub, name):
+    """Short method names are compared exactly: 'd' must not match 'delete'."""
+    if msub is None:
+        return True
+    return msub == name if len(msub) <= 3 else msub in name
+
+
 def judge(rel, method, exc, mech):
     if mech in FINAL_MECHANICAL:
         return None, None
@@ -388,7 +543,7 @@ def judge(rel, method, exc, mech):
         exc_wanted = entry[4] if len(entry) > 4 else None
         if not rel.endswith(suffix):
             continue
-        if msub is not None and msub not in method:
+        if not method_matches(msub, method):
             continue
         if exc_wanted is not None and exc_wanted != exc:
             continue
@@ -399,15 +554,26 @@ def judge(rel, method, exc, mech):
 def collect(tree):
     resolver = Resolver(tree)
     resolver.index()
+    engine = engine_scope(resolver.by_class, 'L' + PKG + '/')
+    in_scope = set()
+    for cls in engine:
+        path = resolver.by_class[cls]
+        in_scope.add(os.path.relpath(path, tree).replace(os.sep, '/'))
     rows = []
     for dirpath, _, filenames in os.walk(tree):
-        if PKG not in dirpath:
+        if PKG not in dirpath and not in_scope:
             continue
         for fn in sorted(filenames):
             if not fn.endswith('.smali'):
                 continue
             path = os.path.join(dirpath, fn)
             rel = os.path.relpath(path, tree).replace(os.sep, '/')
+            if PKG in rel:
+                scope = 'ui'
+            elif rel in in_scope:
+                scope = 'engine'
+            else:
+                continue
             with open(path, encoding='utf-8', errors='replace') as fh:
                 lines = fh.readlines()
             for mstart, mend, sig in method_bounds(lines):
@@ -430,19 +596,19 @@ def collect(tree):
                     hlabel = min(hits, key=lambda j: abs(j - idx))
                     body = follow(lines, instructions(lines, hlabel + 1, mend), mstart, mend)
                     cls = mechanical(resolver, rel, exc, body)
-                    jcls, reason = judge(rel, sig, exc, cls)
+                    jcls, reason = judge(rel, name_of(sig), exc, cls)
                     rows.append(dict(
-                        file=rel, line=idx + 1, exc=exc,
+                        file=rel, line=idx + 1, exc=exc, scope=scope,
                         kind='catchall' if exc == 'any' else 'catch',
                         method=name_of(sig), ret=ret_of(sig),
                         cls=jcls or cls, mechanical=cls,
                         judged=bool(jcls), reason=reason or '',
                     ))
-    rows.sort(key=lambda r: (r['file'], r['line']))
+    rows.sort(key=lambda r: (r['scope'], r['file'], r['line']))
     return rows
 
 
-COLS = ('file', 'line', 'exc', 'kind', 'method', 'ret', 'cls', 'reason')
+COLS = ('scope', 'file', 'line', 'exc', 'kind', 'method', 'ret', 'cls', 'reason')
 
 
 def write_tsv(rows, path, tree):
@@ -464,20 +630,20 @@ def read_tsv(path):
             if line.startswith('#') or not line.strip():
                 continue
             parts = line.rstrip('\n').split('\t')
-            if parts[0] == 'file':
+            if tuple(parts) == COLS:
                 continue
             rows.append(dict(zip(COLS, parts)))
     return rows
 
 
 def key(r):
-    return (r['file'], r['method'], r['exc'], r['cls'])
+    return (r['scope'], r['file'], r['method'], r['exc'], r['cls'])
 
 
 def counts_of(rows):
     counts = {}
     for r in rows:
-        counts[r['cls']] = counts.get(r['cls'], 0) + 1
+        counts[(r['scope'], r['cls'])] = counts.get((r['scope'], r['cls']), 0) + 1
     return counts
 
 
@@ -510,8 +676,8 @@ def main():
     if not args.check:
         write_tsv(rows, args.tsv, args.tree)
         print('%d catches -> %s' % (len(rows), args.tsv))
-        for cls, n in sorted(counts_of(rows).items(), key=lambda kv: -kv[1]):
-            print('  %-18s %d' % (cls, n))
+        for (scope, cls), n in sorted(counts_of(rows).items(), key=lambda kv: (kv[0][0], -kv[1])):
+            print('  %-7s %-18s %d' % (scope, cls, n))
         if unjudged:
             print('warning: %d silent catch(es) with no judgement:' % len(unjudged), file=sys.stderr)
             for r in unjudged:
@@ -544,7 +710,7 @@ def main():
         if not any(r['file'].endswith(suffix) for r in rows):
             bad += 1
             print('STALE JUDGEMENT %s - no such file in the tree' % suffix)
-        elif msub is not None and not any(r['file'].endswith(suffix) and msub in r['method']
+        elif msub is not None and not any(r['file'].endswith(suffix) and method_matches(msub, r['method'])
                                           for r in rows):
             bad += 1
             print('STALE JUDGEMENT %s %s - no catch in that method' % (suffix, msub))
