@@ -92,9 +92,22 @@ tree or of the APK, never in the tree itself:
 - `check-release` - the artifact re-signed with the throwaway key: `REFUSE: this APK is signed by
   31a5cf30..., not by the project certificate ef5061bb...`.
 
-**Still not proved.** `check_sequenced_collections`, `check_classvalue_probe`, `check_class_refs`, and
-`check_agents` (which has failed in the wild four times, so it is proved by history). Every gate that reads a
-built APK is now proved to fail for its own reason.
+**The source-only gates, re-proved the same day** (AGENTS.md already listed them as proved; this file still
+called them unproven, which is the kind of disagreement two documents drift into when nothing compares them):
+
+- `check_sequenced_collections` - a smali file calling `Ljava/util/List;->getFirst()`: `FAIL: 1 call(s) to a
+  Java 21 SequencedCollection method Android does not have`, with file and line.
+- `check_class_refs` - `SettingHome.smali` deleted: `REFUSE: 1 class reference(s) introduced by a patch point
+  at a class with no smali file in the tree`, naming 154 sites. Note the gate is two-phase: `--record` writes
+  the classes already missing in the base tree (5 of them today) and `--baseline` fails only on new ones, so
+  deleting a class nothing references proves nothing - the first attempt deleted `EventCallback`, which this
+  tree does not have, and the gate correctly stayed green.
+- `check_classvalue_probe` - the `vu/l;->a:Z` read renamed in `ru/j.smali`: `FAIL: ... constructs a cache with
+  no branch on the vu/l probe flag`, once per construction site.
+- `check_agents` is proved by history: it has refused four times in the wild, most recently at `116b9c29`,
+  where it named the marker and the commit the file's tree actually sat on.
+
+**Nothing in item 4 is left unproven.**
 
 **Done when.** Every gate in `build.sh` has been seen to fail for its own reason at least once, with the
 evidence recorded here.
