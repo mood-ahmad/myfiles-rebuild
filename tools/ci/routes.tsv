@@ -36,6 +36,11 @@
 home	-	-	Utilities
 home/downloads	home	Downloads	File view
 home/downloads/first	home/downloads	walk-probe.txt	walk probe
+# home/downloads/back: the only route whose step is the system back button. It opens Downloads (its parent),
+# presses back, and requires a home-only tile - so a back that did nothing leaves the Downloads screen and
+# its "File view" text, and the row is wrong-screen. It is also the only route that would enter androidx's
+# predictive-back path, where android.window.BackEvent (API 34) would be constructed if it ever is.
+home/downloads/back	home/downloads	@back	Recent files
 home/docs	home	Docs	TXT
 home/images	home	Images	File view
 home/images/first	home/images	@first	@image-opened

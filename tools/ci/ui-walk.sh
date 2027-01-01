@@ -351,6 +351,38 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
   # sits under the visible area of a list is invisible to a plain dump - which is why the settings
   # screen's report ends at the last switch it shows and cannot say whether "About My Files" is below
   # it or absent from the build. Two swipes up the content column, then the usual dump.
+  # @back: the system back button as a step of its own. Until this existed the walk pressed back only to
+  # return to a parent between routes, so nothing ever asserted that back does anything - and androidx's
+  # predictive-back path (android.window.BackEvent, API 34 only) is entered, if at all, through a back press.
+  # The promise is a text the parent screen carries: if back did not leave the screen, it is not there.
+  if [ "$selector" = "@back" ]; then
+    back
+    sleep 2
+    dump || { record "$route" "dump-failed" "-" "uiautomator dump failed after pressing back"; continue; }
+    if ! alive; then
+      shot "$route"
+      crash_block
+      record "$route" "crash" "-" "process gone after pressing back"
+      continue
+    fi
+    want=$(expect_of "$route")
+    if [ -z "$want" ]; then
+      shot "$route"
+      record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+        "back was pressed, but no expect text in routes.tsv says what should be on the screen: $(texts)"
+      continue
+    fi
+    if ! judge_expect "$route"; then
+      shot "$route"
+      record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+        "back was pressed and the screen carries no '$want': $(texts)"
+      continue
+    fi
+    shot "$route"
+    record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
+    continue
+  fi
+
   if [ "$selector" = "@scroll" ]; then
     local_before=$(sig)
     swipe_up
