@@ -253,7 +253,7 @@ failed=0
 # A clean set of files of our own, named so a leftover from another step cannot be mistaken for a result.
 prep() {
   adb shell "rm -rf $D/ops-*; mkdir -p $D/d1/d2/d3/d4/d5" </dev/null >/dev/null 2>&1
-  adb shell "printf 'one\n' > $D/ops-alpha.txt; printf 'two\n' > $D/ops-bravo.txt; printf 'three\n' > $D/ops-charlie.txt; printf 'four\n' > $D/ops-delta.txt; printf 'five\n' > $D/ops-echo.txt; printf 'six\n' > $D/ops-foxtrot-big.txt; printf 'deep line\n' > $D/d1/d2/d3/d4/d5/deep.txt" </dev/null >/dev/null 2>&1
+  adb shell "printf 'rotate\n' > $D/ops-rotate.txt; printf 'backop\n' > $D/ops-backop.txt; printf 'one\n' > $D/ops-alpha.txt; printf 'two\n' > $D/ops-bravo.txt; printf 'three\n' > $D/ops-charlie.txt; printf 'four\n' > $D/ops-delta.txt; printf 'five\n' > $D/ops-echo.txt; printf 'six\n' > $D/ops-foxtrot-big.txt; printf 'deep line\n' > $D/d1/d2/d3/d4/d5/deep.txt" </dev/null >/dev/null 2>&1
   adb shell "head -c 2000000 /dev/zero | tr '\\0' 'x' > $D/ops-foxtrot-big.txt" </dev/null >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$D/ops-alpha.txt </dev/null >/dev/null 2>&1
   record "prep" "files" "$(ls_download)"
@@ -458,10 +458,10 @@ if goto_download "deep"; then
 fi
 record "deep folder" "crash count" "$(crash_lines)"
 
-adb shell 'printf "rotate\n" > /sdcard/Download/ops-rotate.txt; printf "backop\n" > /sdcard/Download/ops-backop.txt' </dev/null >/dev/null 2>&1
-adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/ops-rotate.txt </dev/null >/dev/null 2>&1
-adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/ops-backop.txt </dev/null >/dev/null 2>&1
-sleep 3
+# ops-rotate.txt and ops-backop.txt are created in prep, before the app is first launched, and for a reason: a
+# file written to the volume later is not in the app's list, because the MEDIA_SCANNER_SCAN_FILE broadcast is
+# ignored on modern Android and the app reads MediaStore. That is why two runs in a row could not select
+# ops-rotate.txt - the file existed and the list did not know it.
 # 7. rotation during an operation: the sheet is open and the screen turns. The app must survive it and the
 #    selection must still be the one that was made.
 start_app
@@ -472,7 +472,6 @@ if goto_download "rot"; then
   if [ -z "$(find_text rot-download "ops-rotate.txt")" ]; then
     # The sort step may have left the list ordered by size, which puts a 7-byte file below the fold. Put the order
     # back to Name and look again before concluding the file is not there.
-    adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/ops-rotate.txt </dev/null >/dev/null 2>&1
     if tap_right_edge "rot-download" "Size, Sort by" || tap_right_edge "rot-download" "Name, Sort by"; then
       sleep 2; dump "rot-sort"
       tap_exact "rot-sort" "Name" >/dev/null 2>&1 || true
