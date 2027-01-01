@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0225d5f97a6c1979b961148a47e480ac0b5295b4 -->
+<!-- state_commit: 2f309e3813190eaacac7b6114e33969f262fc809 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,16 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2026-12-31)
+
+**An image opens in the device's viewer, and that is the app working as designed (2027-01-01).**
+`tl/a0.smali`'s `hasDefaultApp()` resolves the file's intent through the PackageManager: when a real default
+app answers, the intent keeps `android.intent.action.VIEW` and that app opens the file; only when nothing
+resolves does it set the app's own `ACTION_VIEW_IMAGE`, which only `ImageViewerActivity` handles. There is no
+Samsung branch in that path, so the shipped app hands images to the device's default viewer too - on a
+Samsung phone, Samsung Gallery. On AOSP that is `com.android.gallery3d`, which is why the walk's image route
+cannot assert our viewer (P-08, cause found, no change made). The same finding exposed P-09: `open-image`
+records `worked` from the process staying alive and never checks whose screen is in front, so it has been
+reporting our viewer opening a screen that belongs to gallery3d.
 
 **The suite went red twice for a table it was checking (2027-01-01).** `routes.tsv` moved
 `home/images/first` to `@image-viewer` and back to `@blank-screen` inside one hour, and the test that
