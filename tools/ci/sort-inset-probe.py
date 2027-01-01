@@ -68,7 +68,9 @@ EDITS = {
     ],
     "smali_classes3/com/sec/android/app/myfiles/ui/utils/LayoutUtils.smali": [
         (".method private final initWindowInsetListener(", [
-            ("    .locals 7\n", "initWindowInsetListener"),
+            # No entry log here: this method carries a Signature annotation right after .locals, and an
+            # instruction placed between the two is not valid smali. The attach count came from the run before.
+
             # The view the listener is attached to: its identity and whether it is in a window at all. A
             # listener on a view that is not attached is never dispatched to, which is one of the two shapes
             # left to rule out.
