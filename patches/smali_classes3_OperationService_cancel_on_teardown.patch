@@ -13,14 +13,9 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/operation/Oper
      invoke-super {p0}, Landroid/app/Service;->onDestroy()V
  
      return-void
-@@ -1267,5 +1272,7 @@
- .method public final onTimeout(II)V
-     .locals 2
- 
+@@ -1269,0 +1275,2 @@
 +    invoke-direct {p0}, Lcom/sec/android/app/myfiles/presenter/operation/OperationService;->cancelAllOperations()V
 +
-     invoke-super {p0, p1, p2}, Landroid/app/Service;->onTimeout(II)V
- 
 @@ -1295,3 +1302,47 @@
  
      return-void
