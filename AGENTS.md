@@ -1837,13 +1837,13 @@ pushed to `origin/port5` as of `9eb21677`; before that the only copies outside t
 conflicted (this one, `patches/ORDER`, `tools/ci/file-ops.sh`, `tools/tests/test_file_ops.py`), and the merge commit
 records how each was resolved.
 
-**The numbers, and where each lives.** 101 patches, all applying at zero offset under `patches/apply.sh` (dry-run
+**The numbers, and where each lives.** 102 patches, all applying at zero offset under `patches/apply.sh` (dry-run
 first, `-F0`, an offset is a failure). 52 gates in `tools/ci/gate-census.tsv`, 42 of them proved to fail by
-breaking the thing they guard. 69 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
+breaking the thing they guard. 70 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
---api-level 33`), and for this branch's 101 patches it is **58,937,013 bytes**, measured 2027-01-01 on a fresh decode
-with all 101 patches applied; resources, signing, dex verification and runtime are not verified and **no device
+--api-level 33`), and for this branch's 102 patches it is **58,937,014 bytes**, measured 2027-01-01 on a fresh decode
+with all 102 patches applied; resources, signing, dex verification and runtime are not verified and **no device
 has run any of it**.
 
 **Fixed and guarded** (each with a guard proved red first, wired into `tools/pipeline/verify.sh`): the collection
@@ -1866,10 +1866,12 @@ first family answered rather than counted: `process-lifetime`, with the field na
    for: both are leaks (`di/b.smali:370` is F-072, `qh/b.smali:258` is F-073), and building it turned up five more
    cursor rows - F-067 the androidx suggestion cursor, F-068 a dead accessor, F-069 a caller too long to clear,
    F-070 a wrapper with one leaking caller, F-071 eight cursors dropped in one SDK module. F-072 is fixed
-   (`patches/cursor_close_smali_classes3_di_b.patch`, closed after the read on both non-null paths); the rest are
-   one per commit, F-073 next. The gate holds the debt to a number, not a list: `--expect-open 14` in step 3n fails
-   when the open rows are not exactly 14, so closing one has to lower the number in the same commit and a new leak
-   fails before it can hide in a list.
+   (`patches/cursor_close_smali_classes3_di_b.patch`, closed after the read on both non-null paths) and F-073 is
+   fixed too (`cursor_close_smali_classes3_qh_b.patch`), though the census still reads it `unclosed` because its
+   scan stops at a catch handler's `move-exception` - F-075, and teaching the census to follow the merge is the
+   next tools piece. The rest are one per commit. The gate holds the debt to a number, not a list: `--expect-open
+   13` in step 3n fails when the open rows are not exactly 13, so closing one has to lower the number in the same
+   commit and a new leak fails before it can hide in a list.
 2. Read the remaining `unclosed` rows the census lists - 9 databases, 14 executors with neither a shutdown nor a
    field holding them, 7 streams, 3 cursors - reading each before ranking it, because this table produced two
    corrections in one afternoon.

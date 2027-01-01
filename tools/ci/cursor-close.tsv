@@ -181,7 +181,7 @@ smali_classes3/mk/t.smali	2479	g(Ljava/util/List;Lrm/d;)I	v6	closed
 smali_classes3/oh/a.smali	931	run()V	v4	closed	
 smali_classes3/oh/a.smali	1131	run()V	v6	closed	
 smali_classes3/oh/a.smali	2059	run()V	v7	closed	
-smali_classes3/qh/b.smali	258	n(Landroid/content/Context;Landroid/os/Bundle;Ljava/lang/String;Ljava/util/ArrayList;)V	v0	unclosed	the same ManageStorage query in the static size helper, never closed - F-073
+smali_classes3/qh/b.smali	258	n(Landroid/content/Context;Landroid/os/Bundle;Ljava/lang/String;Ljava/util/ArrayList;)V	v0	closed	
 smali_classes3/qh/l.smali	709	b(Landroid/content/Context;ILandroid/os/Bundle;Z)Ljava/util/List;	v9	closed	
 smali_classes3/ql/h.smali	566	c(Landroid/content/Context;Landroid/content/ClipData;Ljava/lang/String;Lzq/c;)Ljava/lang/Object;	v13	closed	
 smali_classes3/qn/b.smali	1512	N(Landroid/content/Context;Landroid/content/SharedPreferences$Editor;Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)V	p0	closed	

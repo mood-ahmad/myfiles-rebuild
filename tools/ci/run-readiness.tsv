@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+b93860bb	assembler,pipeline,docs	9	fix: the ManageStorage size query closes its cursor on both paths (F-072)
 c8dc0188	build-gates,tests,pipeline,docs	8	guards: every cursor a query opens is closed by its class, or its row names who closes it
 dce66352	docs	3	docs: the assembler number is this branch's own, the API gate is exercised, and the reconciliation's cost is recorded
 a8212a4e	docs	3	register: the port/aosp reconciliation, analysed and dropped - and the PDF guard a device run proved never fires
