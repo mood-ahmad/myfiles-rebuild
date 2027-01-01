@@ -237,7 +237,10 @@ def main():
     seen = set((r[0], str(r[1]), r[2], r[4]) for r in rows)
     for k in have:
         if k not in seen:
-            print('GONE %s:%s %s' % k)
+            # k is (file, line, method, family), so the message takes the three that name the row. It was
+            # `% k` on a 4-tuple: the branch raised TypeError instead of reporting, so a vanished row failed
+            # with a traceback and no row named - a gate whose failure path was never executed.
+            print('GONE %s:%s %s' % (k[0], k[1], k[3]))
             bad += 1
     if bad:
         print('%d mismatch(es)' % bad)

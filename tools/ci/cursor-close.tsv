@@ -165,7 +165,7 @@ smali_classes3/com/sec/android/app/myfiles/presenter/managers/worker/AiWorker.sm
 smali_classes3/com/sec/android/app/myfiles/presenter/managers/worker/AiWorker.smali	563	h(Lzq/c;)Ljava/lang/Object;	v6	closed	
 smali_classes3/com/sec/android/app/myfiles/ui/pages/labs/DeveloperOptions.smali	582	getAlreadyExtractedDocuments()Ljava/util/HashSet;	v2	closed	
 smali_classes3/com/sec/android/app/myfiles/ui/pages/labs/DeveloperOptions.smali	714	getDocumentsWithCondition()Ljava/util/List;	p0	closed	
-smali_classes3/di/b.smali	370	b(Lyf/a;)Ljava/util/List;	v15	unclosed	the ManageStorage request_app_size query, read then never closed - F-072
+smali_classes3/di/b.smali	370	b(Lyf/a;)Ljava/util/List;	v15	closed	
 smali_classes3/di/i.smali	317	m(Lug/i;Lug/g;)Ljava/util/List;	v3	closed	
 smali_classes3/di/i0.smali	2105	x(Lug/i;)Landroid/database/Cursor;	v1	closed	
 smali_classes3/di/k0.smali	1356	m(Lug/i;Lug/g;)Ljava/util/List;	v2	closed	
