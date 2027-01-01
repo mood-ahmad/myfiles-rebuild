@@ -418,11 +418,10 @@ jobs:
           target: default
           arch: x86_64
           disable-animations: true
-          script: |
-            APK=$PWD/candidate/filemanager.apk \
-            PKG=$(cat candidate/package-id.txt) \
-            SMOKE_STRIP_NATIVE=0 WALK_NATIVE=1 \
-            bash tools/ci/aosp-smoke.sh
+          # One line on purpose: the emulator action hands the script to sh -c, and a backslash
+          # continuation arrives as a literal "\" that sh runs as a command (exit 127, "\: not found").
+          # Run 53104296674 died that way on both levels, after the candidate check had passed.
+          script: APK=$PWD/candidate/filemanager.apk PKG=$(cat candidate/package-id.txt) SMOKE_STRIP_NATIVE=0 WALK_NATIVE=1 bash tools/ci/aosp-smoke.sh
 
       - name: Keep the evidence
         if: always()

@@ -35,6 +35,24 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertEqual(set(ids), {"P-%02d" % n for n in range(1, len(ids) + 1)},
                          "the ledger must use each problem ID from P-01 through P-%02d exactly once" % len(ids))
 
+    def test_emulator_script_is_one_line(self):
+        """The emulator action hands `script` to sh -c, and a backslash continuation arrives as a literal
+        "\" that sh runs as a command: exit 127, "\: not found", after the emulator has booted and the
+        candidate has been checked. Run 53104296674 died that way on both levels, so the shape is a rule."""
+        import yaml
+        for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+            doc = yaml.safe_load(path.read_text())
+            for job in (doc.get("jobs") or {}).values():
+                for step in job.get("steps") or []:
+                    uses = str(step.get("uses") or "")
+                    if "android-emulator-runner" not in uses:
+                        continue
+                    script = (step.get("with") or {}).get("script") or ""
+                    self.assertNotIn("\n", script,
+                                     "%s: %s has a multi-line script" % (path.name, step.get("name")))
+                    self.assertFalse(script.rstrip().endswith("\\"),
+                                     "%s: %s ends in a continuation" % (path.name, step.get("name")))
+
     def test_dispatch_matrix_escapes_json_braces_for_format(self):
         workflow = (ROOT / ".github" / "workflows" / "aosp-smoke.yml").read_text()
         self.assertIn('fromJSON(format(\'[{{"api_level":"{0}"', workflow)
