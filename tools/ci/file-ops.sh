@@ -95,7 +95,10 @@ capture_crash() {
 }
 
 # The device is the verdict. Each of these is a fact about the filesystem, not about a list.
-exists() { [ -n "$(adb shell ls -1d "$1" </dev/null 2>/dev/null | tr -d '\r')" ]; }
+# The path is quoted INSIDE the device command. `adb shell` joins its arguments and hands the string to sh,
+# so an unquoted path with a space became two arguments: run 53057054275 created "ops sp-ace_2", the screen
+# and `ls /sdcard` both showed it, and this check called it absent - a harness defect reported as an app one.
+exists() { [ -n "$(adb shell ls -1d "'$1'" </dev/null 2>/dev/null | tr -d '\r')" ]; }
 # The app writes through a foreground service, so a device check made at a fixed instant after a confirm
 # answers "has it happened yet", not "did it happen". These poll, and record how long the wait was so the
 # row can say it. A fixed three seconds turned a slow copy into "failed" twice today.

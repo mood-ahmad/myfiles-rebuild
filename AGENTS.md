@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 9c2984d1cf4dae26b3a432906207482fba1ddebc -->
+<!-- state_commit: 2a38f4b73ee24e134b3b8d714c08c12322ee4df3 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -347,6 +347,16 @@ any offset - the gate said so before the build reached step 4.
 and its ORDER line are gone (`87 patches`), and `tools/tests/test_sem_blur_compat.py` skips itself with the
 reason instead of failing on a missing file. If the blur compat is wanted, it needs regenerating with
 `tools/mkpatch.sh` from a clean decode, into the patch that already owns each file.
+
+### The first edge case found a harness defect, not an app one
+
+`create-special-name` came back `refused` in run `53057054275` while the screen showed `ops sp-ace_2` and the
+row's own `ls /sdcard` listed it. The app had done its job; `exists()` had not. `adb shell` joins its
+arguments and hands the string to `sh`, so `ls -1d /sdcard/ops sp-ace_2` became two paths and the check
+called the folder absent. The path is quoted inside the device command now.
+
+That is the audit working in both directions: the row was written to catch the app, and it caught the
+harness first. The row's status for a name the filesystem genuinely refuses stays `refused`.
 
 ### File operations get the names people type
 
