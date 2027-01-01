@@ -300,6 +300,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -uo pipefail
+          # The publisher pushes the report branch using this job-scoped token. Build the authenticated
+          # remote explicitly; relying on an unset URL made the cleanup step fail after a passing walk.
+          URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # Everything the judge wrote, collected before anything touches the repository.
           mkdir -p "$RUNNER_TEMP/reports"
           for f in walk/report.txt walk/crashes.txt walk/fileops.txt walk/fileops-crash.txt \
