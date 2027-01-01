@@ -82,8 +82,16 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertIn("home/downloads/first\thome/downloads\t@first\twalk probe", rows)
         # The image viewer's dump carries no nodes, so "walk-probe.png" would be satisfied by the LIST
         # the route starts on - the row's own label - and would pass without the viewer opening. The
-        # route promises a blank screen instead and reports unverified, which is the honest verdict.
-        self.assertIn("home/images/first\thome/images\t@first\t@blank-screen", rows)
+        # route promises the viewer's own activity instead, which no list screen can satisfy, and the
+        # walk judges that token by the resumed activity rather than by a text the screen cannot carry.
+        self.assertIn("home/images/first\thome/images\t@first\t@image-viewer", rows)
+        # The token has to be one the walk can judge. This assertion named @blank-screen after the route
+        # moved to @image-viewer on 2027-01-01, and the suite stayed red until it was pointed at the
+        # table again - so the test now reads the walk as well as the table.
+        walk = os.path.join(ROOT, "tools", "ci", "ui-walk.sh")
+        with open(walk, encoding="utf-8") as fh:
+            walk_source = fh.read()
+        self.assertIn("@image-viewer)", walk_source)
 
     def test_storage_route_requires_manage_storage_content_not_home_text(self):
         routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
