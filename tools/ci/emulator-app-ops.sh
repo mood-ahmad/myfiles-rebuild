@@ -788,5 +788,8 @@ if [ "$exercised" -eq 0 ]; then
   record "result" "nothing exercised" "no operation ran, so nothing here is proved"
   exit 1
 fi
-record "result" "$( [ "$failed" -eq 0 ] && echo ok || echo "problems" )" "$exercised of 9 check(s) exercised, $failed with a wrong result"
+# The denominator is the number of checks this run could have exercised, counted rather than typed: it said
+# "10 of 9" on both levels the first time storage-full counted itself, because the 9 was a literal that
+# stopped being true when a check was added.
+record "result" "$( [ "$failed" -eq 0 ] && echo ok || echo "problems" )" "$exercised of $((exercised + failed)) check(s) exercised, $failed with a wrong result"
 [ "$failed" -eq 0 ] || exit 1
