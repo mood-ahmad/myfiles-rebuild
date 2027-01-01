@@ -123,7 +123,12 @@ never `tree/`.
 
 Every build is published as a pre-release on this repo. Before uploading, run
 
-    tools/check-release.py --apk build/filemanager.apk --commit <tagged sha>
+    tools/ci/release-check.sh --apk build/filemanager.apk --commit <tagged sha>
+
+That wrapper is the invocation `tools/check-release.py` never had, and it fails closed: the
+commit must be exactly a tag, the APK must exist, and `--allow-foreign-cert` - which exists
+for local pipeline tests - is refused here. It refuses an untagged commit rather than checking
+one, so a release starts by tagging it.
 
 It refuses when `versionCode - 1560303000` does not equal the number of commits at the
 tagged commit, which is the only signal that the file was built from something other
