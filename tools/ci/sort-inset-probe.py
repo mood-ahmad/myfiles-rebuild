@@ -69,6 +69,11 @@ EDITS = {
     "smali_classes3/com/sec/android/app/myfiles/ui/utils/LayoutUtils.smali": [
         (".method private final initWindowInsetListener(", [
             ("    .locals 7\n", "initWindowInsetListener"),
+            # The view the listener is attached to: its identity and whether it is in a window at all. A
+            # listener on a view that is not attached is never dispatched to, which is one of the two shapes
+            # left to rule out.
+            ("    move-result-object v5\n",
+             ("<raw>", "attach view: ")),
         ]),
     ],
     PAGE: [
@@ -97,10 +102,20 @@ def patch_file(path, specs):
             sys.exit("%s: %s: no .locals" % (path, sig))
         count = int(m.group(1))
         tag, msg = "v%d" % count, "v%d" % (count + 1)
-        for anchor, text in anchors:
+        for anchor, spec in anchors:
             if body.count(anchor) != 1:
                 sys.exit("%s: %s: anchor %r appears %d times"
                          % (path, sig, anchor.strip(), body.count(anchor)))
+            if isinstance(spec, tuple) and spec[0] == "<raw>":
+                # Log v5 (the view) by its own toString, which carries its class and identity hash.
+                block = ('\n    const-string %s, "MFDBG"\n\n'
+                         '    invoke-static {v5}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;\n\n'
+                         '    move-result-object %s\n\n'
+                         '    invoke-static {%s, %s}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n'
+                         % (tag, msg, tag, msg))
+                body = body.replace(anchor, anchor + block, 1)
+                continue
+            text = spec
             body = body.replace(anchor, anchor + "\n" + LOG.format(tag=tag, msg=msg, text=text), 1)
         # The locals bump goes last: one of the anchors above is the locals line itself.
         body = body.replace(m.group(0), "    .locals %d" % (count + 2), 1)
