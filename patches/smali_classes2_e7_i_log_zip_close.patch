@@ -35,7 +35,7 @@ diff --git a/smali_classes2/e7/i.smali b/smali_classes2/e7/i.smali
  
      invoke-static {v0}, Leg/b;->n(Ljava/lang/String;)V
 +
-+    invoke-virtual {v4}, Landroid/os/ParcelFileDescriptor;->close()V
++    move-object p1, v4
      :try_end_0
      .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
  
