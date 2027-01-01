@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 11511976bed8862688d05f0b6a0cd6d85166f90f -->
+<!-- state_commit: 77d1c72af797ea3dcd17408b31b39b0d824193f7 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -64,7 +64,15 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
-## Where the work stands (2026-12-31)
+## Where the work stands (2027-01-01)
+
+**Current compatibility verification (2027-01-01).** The full Python regression suite passes 65 tests on
+`77d1c72a` (run `53078308333`). API-33 and API-34 APKs at `259dbe84` both completed assembly
+and signing with the pinned certificate, but neither reached emulator boot: both stopped at the
+`AGENTS.md freshness` gate because this marker was three commits behind (run `53078238294`, jobs
+`164361564748` and `164361565072`). This commit updates the state marker. Rerun both API levels before
+claiming device/runtime verification.
+
 
 **The loudness check refused a correct tree, and the fault was its own (2027-01-01).** The API-35
 loudness gate sliced the exception path with `cleanup_method.find(":goto_1")`, and `goto :goto_1` names
@@ -176,9 +184,11 @@ the branch before the final merge commit `16cc305e`. GitHub PR #2 itself remains
 treat its UI state as the source of truth for what is already in `main`. The current tree and commit graph
 are authoritative.
 
+**Dialog blur uses the existing Samsung reflector:** `activity_transitions.patch` removes direct `SemBlurInfo` type references from `AbsDialogStyleActivity` and routes both day and night presets through `HiddenApiCompat.semSetBlurInfo`. The helper builds the Samsung blur object reflectively and delegates the final View call to the existing `pl/g.K`, which resolves `hidden_semSetBlurInfo` through `s9/a.A` and invokes it through `s9/a.S`. `tools/tests/test_sem_blur_compat.py` checks the mode presets, reflector delegation, exact method name, and added-file patch hunk count. AOSP device verification is still pending.
+
 **Android 14 S Pen listener isolated from the API-33 class verifier (2027-01-01):** `SpenConfiguration` no longer declares the API-34 `HighContrastTextStateChangeListener` as a field type or directly invokes its add/remove methods. It stores the listener as `Object` and delegates to `ge/b` only when `SDK_INT >= 34`. The helper resolves the API-34 interface, methods, and existing `ge/a` callback class by reflection, without a direct callback-class reference. API 33 therefore does not load the callback class or resolve the missing interface. The helper catches reflective failures; the existing initial secure-setting read remains the fallback state. Regression coverage is in `tools/tests/test_spen_hct_isolation.py`; API-33 and API-34 emulator runs are required before this is called verified.
 
-**API-35 Loudness references guarded:** Android adds `LoudnessCodecController` in API 35. The port's audio controller lifecycle (`di/s0.p(I)`) and codec-configuration callback (`lj/f.a(...)`) both named that class directly without a floor guard. The ordered patch now branches around those references below API 35, and `check_vendor_classes.py` structurally requires the correct `SDK_INT >= 35` branch in both methods; regression tests reject an inverted branch and an API-34 threshold. This protects the optional loudness feature without raising the app floor or hiding the reference in the unknown-class baseline.
+**API-35 Loudness references guarded:** Android adds `LoudnessCodecController` in API 35. The port's audio controller lifecycle (`di/s0.p(I)`), codec-configuration callback (`lj/f.a(...)`), and both normal and exception cleanup branches in `lj/f.k()` now guard the API-35 references with `SDK_INT >= 35`. The cleanup guards still release `MediaCodec` on older Android and restore the release flag on the exception path. `check_vendor_classes.py` structurally checks all four paths and anchors the exception slice on the actual `:goto_1` label, not the earlier `goto :goto_1` instruction. Regression tests reject inverted branches, an API-34 threshold, unguarded cleanup paths, and a missing flag restore.
 
 
 **Update-channel CI follow-up:** the first run of the new production check exposed two harness defects, not an app defect: the Releases API check hit GitHub's unauthenticated rate limit, and the CI-only stub patch still expected the retired `update-channel` URL after the production URL moved to `main`. The workflow now authenticates its read-only API request with `github.token`, and the fixture patch targets the current main URL. Rerun `53027833951` passed on API 33 and 34: the reachable fixture produced one update notification, the unreachable fixture produced none, and both passes had empty crash reports. The production HTTPS manifest and pinned-release digest check also passed.
