@@ -472,6 +472,15 @@ can carry a name whose entry is absent) and fails the build naming every string 
 there. It is proved to fail on the flags-off APK from 53053239856 (naming `port_notifications_title`) and to
 pass on the flags-on APK from 53048542430.
 
+### Tapping an image opens the system gallery, not our viewer (found in `53062751926`)
+
+Making `home/images/first` assert something found a behaviour, not a harness gap: tapping an image in My
+Files opens `com.android.gallery3d/.app.GalleryActivity`, not the app's own `ImageViewerActivity`
+(`topResumedActivity=ActivityRecord{... com.android.gallery3d/.app.GalleryActivity}`). The route is back on
+`@blank-screen` / `unverified` until that is settled - asserting our own viewer would be a green line for
+something the app does not do. The `@image-viewer` token and its `judge_expect` entry are in the harness,
+unused by any route, ready for the day the viewer question is answered. PROBLEMS.md carries it as P-08.
+
 ### A route can assert a screen it cannot read (`9e9f735d`)
 
 `home/images/first` reported `unverified` in every green report, because an image viewer carries a picture
