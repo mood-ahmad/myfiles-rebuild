@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 1c13c28989ead002bd5fc661aba60468ba8ed0c2 -->
+<!-- state_commit: 261ec058b08c63029e7a6f4a86a5d21a0467f889 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -336,7 +336,7 @@ patch's own reference, and the second needs git history. Both say SKIPPED with t
 still fail when the input is there and the tree is wrong - proved by deleting `SettingHome.smali` against a
 recorded baseline (`class refs FAILED`) and by running inside a one-commit repository (`agents STALE`).
 
-**Current compatibility verification (2027-01-01).** The Python regression suite passes at `9927fb6c` (run `53083579924`); the number of tests is in that job's
+**Compatibility verification at that run (2027-01-01).** The Python regression suite passed at `9927fb6c` (run `53083579924`); the number of tests is in that job's
 own output rather than here, because it changes every time a test is added and a figure in this file would not. The source preflight passed on both API 33 and API 34 in run
 `53080327234`; full git history is fetched before it runs (`fetch-depth: 0`). The API-33 fast emulator
 walk on `5b209e8e` reached 19 routes without a crash, but the file-operations probe exposed a native
@@ -376,8 +376,9 @@ is what two documents do when nothing compares them; the programme carries the f
 `check_manifest_refs`' manifest side: the APK's own `AndroidManifest.xml` with one attribute's reference
 value rewritten to `0x7f13ffff`, handed back through the gate's `--manifest` option, fails with
 `<application android:theme> = 0x7f13ffff` while the unpatched manifest resolves all 69 references. The
-four source-only gates still unproven are `check_sequenced_collections`, `check_classvalue_probe`,
-`check_class_refs` and `check_agents` - the last has failed in the wild four times, so history proves it.
+four source-only gates that were unproven at that point - `check_sequenced_collections`,
+`check_classvalue_probe`, `check_class_refs` and `check_agents` - were proved afterwards, each by planting its
+fault; "Four more gates proved to fail" below names the fault and the message for each.
 
 **The five APK-reading gates are proved to fail (2027-01-01).** Against the `aosp-smoke-api34`
 artifact of run `53071688114` at `aaae5eca`, each fault planted in a copy: a `const 0x7f13ffff` fails
