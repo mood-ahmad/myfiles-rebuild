@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# The one path a pass uses to reach the repository.
+#
+# It exists because a rule only a reader can follow is not a rule. Twice now the same thing happened: two runs
+# of the agent worked in two checkouts of one repository, neither took the lock, both pushed to `main`, and the
+# result was four red runs on two files - a patch whose hunks matched neither tree, and a state marker written
+# from a HEAD the other run had already amended. Advice in a document did not stop it, so the steps live here.
+#
+# What it enforces, in order:
+#
+#   1. the lock      - `tools/pipeline/run-lock.sh acquire`; if another run holds it, this exits 75 and does
+#                      nothing else. The lock is released on every exit path, including a failed one.
+#   2. the base      - `--base <sha>` must be an ancestor of HEAD: the work was built on a commit that is
+#                      still in this branch's history, not on one that was rewritten underneath it.
+#   3. the tree      - `main` is fetched, and HEAD is rebased onto it, so a push can never be a force and never
+#                      rewrites anyone's commit. A conflict stops here with the rebase left for a human.
+#   4. the marker    - when the commits being pushed touch AGENTS.md, the state marker is restamped to the head
+#                      they are built on, and the commit is amended. Restamping after the rebase is the point:
+#                      the marker has to name a commit that still exists.
+#   5. the checks    - `check_agents.py` and `check_open_work.py` must pass on the result, so a push cannot
+#                      carry a state section that is stale or an open-work list that disagrees with the ledger.
+#   6. the ref       - `refs/heads/main` only. There is no option to push anywhere else, which is the other
+#                      half of the incident this file was written for.
+#
+# usage:
+#   tools/push.sh --base <sha> [--note "what this push is"]
+#   tools/push.sh --base <sha> --file AGENTS.md --file tools/push.sh     # only these paths must be clean
+#
+# Exit codes: 0 pushed, 1 a check failed, 2 bad usage, 75 another run holds the lock.
+set -uo pipefail
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$ROOT" || exit 2
+PYTHON=${PYTHON:-python3}
+REMOTE=${REMOTE:-origin}
+BASE=""
+NOTE=""
+FILES=()
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --base) BASE=${2:-}; shift 2 ;;
+    --note) NOTE=${2:-}; shift 2 ;;
+    --file) FILES+=("${2:-}"); shift 2 ;;
+    -h|--help) sed -n '2,32p' "$0"; exit 0 ;;
+    *) echo "push.sh: unknown argument $1" >&2; exit 2 ;;
+  esac
+done
+
+[ -n "$BASE" ] || { echo "push.sh: --base <sha> is required: the commit this work was built on" >&2; exit 2; }
+[ -n "$NOTE" ] || NOTE="push from $(git rev-parse --short HEAD)"
+
+die() { echo "push.sh: $*" >&2; exit 1; }
+
+# 1. the lock
+LOCK_ID=$(bash "$ROOT/tools/pipeline/run-lock.sh" acquire --note "$NOTE")
+rc=$?
+if [ $rc -eq 75 ]; then
+  echo "push.sh: DEFER - another run holds the lock; nothing was pushed" >&2
+  exit 75
+fi
+[ $rc -eq 0 ] || die "could not take the run lock (exit $rc)"
+trap 'bash "$ROOT/tools/pipeline/run-lock.sh" release --id "$LOCK_ID" >/dev/null 2>&1' EXIT
+
+# 2. the base: the work must sit on a commit that is still in this history
+git rev-parse --verify --quiet "$BASE^{commit}" >/dev/null || die "--base $BASE is not a commit in this repository"
+git merge-base --is-ancestor "$BASE" HEAD || die "--base $BASE is not an ancestor of HEAD: this work was built on a commit that is no longer in the branch"
+
+# 3. rebase onto the current main; never a force, never a rewrite of someone else's commit
+git fetch "$REMOTE" main --quiet || die "could not fetch $REMOTE/main"
+if ! git rebase "$REMOTE/main" >/tmp/push-rebase.log 2>&1; then
+  echo "push.sh: the rebase onto $REMOTE/main did not apply cleanly; resolve it and run again" >&2
+  tail -20 /tmp/push-rebase.log >&2
+  exit 1
+fi
+
+# 4. restamp the marker when this push carries AGENTS.md, after the rebase so it names a commit that exists
+if [ ${#FILES[@]} -gt 0 ]; then
+  CHANGED=$(git diff --name-only "$REMOTE/main..HEAD" -- "${FILES[@]}")
+else
+  CHANGED=$(git diff --name-only "$REMOTE/main..HEAD")
+fi
+if printf '%s\n' "$CHANGED" | grep -qx "AGENTS.md"; then
+  bash "$ROOT/tools/pipeline/stamp-agents.sh" --amend >/dev/null || die "could not restamp AGENTS.md"
+  echo "push.sh: restamped the state marker"
+fi
+
+# 5. the checks
+"$PYTHON" "$ROOT/tools/check_agents.py" --repo "$ROOT" >/tmp/push-agents.log 2>&1 \
+  || { echo "push.sh: AGENTS.md check failed" >&2; cat /tmp/push-agents.log >&2; exit 1; }
+"$PYTHON" "$ROOT/tools/check_open_work.py" --agents "$ROOT/AGENTS.md" --problems "$ROOT/PROBLEMS.md" >/tmp/push-open.log 2>&1 \
+  || { echo "push.sh: open-work check failed" >&2; cat /tmp/push-open.log >&2; exit 1; }
+
+# 6. one ref, and only one
+git push "$REMOTE" HEAD:refs/heads/main || die "push failed"
+echo "push.sh: pushed $(git rev-parse --short HEAD) to $REMOTE/main"
