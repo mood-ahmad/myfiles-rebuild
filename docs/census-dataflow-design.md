@@ -1,0 +1,96 @@
+# The resource census as a dataflow problem, not a scan
+
+The census in `tools/ci/unclosed_resource.py` answers one question per open: does this handle get closed,
+escape to someone else, or die unclosed. Today it answers with a linear scan of the method, and three
+attempts to make that scan smarter failed in the same direction - each read one class of close correctly
+and invented or lost another class, moving between 22 and 221 `unclosed` rows out of 381.
+
+This file is the design of the replacement, written so someone with none of that history can build it.
+
+## Why a scan cannot work
+
+In this bytecode a register does not hold a value; it holds a sequence of values. Kotlin's `use {}` puts a
+resource in a register, reuses **the same register** for the block's own results, and closes the resource in
+the catchall of the try that created it. A scan that stops when the register is written sees the close and
+cannot know it belongs to the resource; a scan that keeps looking until some close names the register finds
+closes that belong to other values (a database read as closed off a cursor's close, `sg/g1.smali:334`).
+
+Which value a register holds at a given instruction is a property of the path taken to get there. So the
+question is a control-flow question, and the answer is a dataflow.
+
+## The graph
+
+Per method, build basic blocks:
+
+* a new block starts at a label (`:cond_0`, `:try_start_1`, `:catchall_0`, ...) and after every
+  `goto`, `if-*`, `packed-switch`, `sparse-switch`, `return*`, `throw`;
+* edges are: fallthrough from the last instruction to the next block; the target(s) of a branch or switch;
+  and an **exception edge** from every block whose instructions fall inside a try range to the handler label
+  of that range, taken from the method's `.catch` directives:
+  `.catch Landroid/os/DeadObjectException; {:try_start_0 .. :try_end_0} :catch_0`.
+  A `.catchall` covers the same way. This is the edge that makes `use {}` work, and it is the edge every
+  linear scan misses.
+
+## The domain
+
+For one open site at a time, the state at a program point is the set of registers that hold **this** handle.
+The site's own register is the initial state. Nothing else is tracked, so the domain is small and the
+analysis is cheap: a method with 400 instructions and 30 blocks has at most a few thousand set operations.
+
+## The transfer function
+
+For an instruction with destination register `dst` and source registers `src`:
+
+* `move-object vA, vB`: if `vB` holds the handle, `vA` does too; if not, `vA` stops holding it.
+* `invoke-*` naming any register that holds the handle:
+  * if the callee is a close for this family (`Cursor;->close`, `SQLiteDatabase;->close`,
+    `ParcelFileDescriptor;->close`, `ExecutorService;->shutdown*`, `Closeable;->close`, or
+    `Lsg/z1;->e(Closeable, Throwable)` - Kotlin's `use {}` catchall) then the handle is **closed** on that
+    path and stops being live;
+  * otherwise the handle is still live afterwards (a method that takes a handle and does not close it is a
+    caller's problem, and naming one as a closer is a hand-off decision recorded in the table, not inferred).
+* `return-object vA` / `iput-object vA, ...`: the handle **escapes** on that path.
+* `sput-object vA, ...`: escapes, or `process-lifetime` for an executor (the existing family rule).
+* any other instruction writing `dst`: the handle **dies** on that path.
+
+## The join
+
+At a block with several predecessors the state is the **union** of the incoming sets: if any path can reach
+this point still holding the handle, the handle is live here. Closures are per path, so a block reached by
+one closed path and one live path is live - which is what "closed on every path out" means, and what a scan
+cannot express.
+
+## The verdict
+
+From the open site's block, propagate. The verdict is:
+
+* `closed` when the handle is not live at any method exit and never escapes;
+* `escapes` / `process-lifetime` when an escape edge is reached with it live;
+* `unclosed` when it is live at a method exit, **or** when it dies by overwrite on some path without a close.
+
+The second clause is the one the current scan gets right by accident and must not lose: a handle that is
+overwritten is leaked exactly as one that reaches `return-void` unclosed.
+
+## The acceptance test, as a number
+
+The table `tools/ci/unclosed-resource.tsv` has 381 rows. The rewrite is accepted when:
+
+1. every row whose verdict **changes** has a written reason in the delta table, and that reason is a
+   defect in the old verdict, not a preference - a row may only move if its current verdict is
+   demonstrably wrong;
+2. the rows that must move are known in advance: `V15UserProfileModule.smali:866` (closed, via the
+   `use {}` catchall), `Extractor.smali:225`, `WritingComposer.smali:153` and `Suggester.smali:452`
+   (closed, after the patches), and `sg/g1.smali:334` must **not** move;
+3. the total count moves by exactly the size of that set. Any other movement is a bug in the model, and the
+   right response is to revert and record it rather than to explain the extra rows away.
+
+## What would make this design wrong
+
+* A handler whose try region is entered from more than one place, so the exception edge carries a state the
+  handler was not written for. The union join is conservative here: it can only make a handle look live
+  where it is closed, never the reverse, so it fails towards `unclosed` - the safe direction for a census.
+* A close reached only through an indirect call (`invoke-interface` on an object that wraps the handle).
+  The model does not follow wrappers; those rows stay `unclosed` and belong in the hand-off decisions the
+  table already records.
+* Obfuscated code with overlapping try ranges. The `.catch` directives give exact ranges, so this is a
+  parser question rather than a model one, and it is checked by the row count.
