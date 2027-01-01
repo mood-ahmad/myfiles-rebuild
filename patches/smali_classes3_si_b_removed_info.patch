@@ -1,8 +1,3 @@
-# F1 and the write-time space check share si/b.smali, so they share one patch: a patch that
-# applies only after another patch to the same file cannot be dry-run against the pristine tree,
-# and apply.sh refuses an offset. The check measures before it creates anything and sets its flag
-# only after the check passes, so a failed check does not leave a retry unguarded and a destination
-# that aborts for space does not keep directories the user did not ask for.
 diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
 --- a/smali_classes3/si/b.smali
 +++ b/smali_classes3/si/b.smali
@@ -15,15 +10,36 @@ diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
  .field public final k:Lhh/r;
  
  .field public n:Lih/a;
-@@ -445,6 +447,7 @@
+@@ -425,6 +427,16 @@
+ 
+     if-eqz v0, :cond_4
+ 
++    # A move whose source is already gone has done what it was asked (F-045). The copy succeeded, and the
++    # delete below throws ch/g when it returns false - which a source removed by the user, another app or the
++    # media scanner while the copy held an open descriptor does. Ask first: if the source is not there, the
++    # state the move wanted is true, so it takes the success path. The delete and its throw stay as they are.
++    invoke-virtual {v1}, Ljava/io/File;->exists()Z
++
++    move-result v2
++
++    if-eqz v2, :cond_source_gone
++
+     invoke-virtual {v1}, Ljava/io/File;->delete()Z
+ 
+     move-result v1
+@@ -444,7 +456,11 @@
+ 
      throw p0
  
++    :cond_source_gone
++    goto :goto_2
++
      :cond_4
 +    return v0
      :goto_2
      iget-object p0, p0, Lsi/b;->k:Lhh/r;
  
-@@ -1020,6 +1023,36 @@
+@@ -1020,6 +1036,36 @@
  
      iget-object v13, v5, Lih/h;->c:Ljava/lang/String;
  
