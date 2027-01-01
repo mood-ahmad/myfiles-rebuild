@@ -1,4 +1,20 @@
 commit	site(s)	files	subject
+bcb910d9	tests	1	tests: the F-045 guard finds its hunk by content, not by a comment that moved
+8b553ba5	assembler,build-gates,tests,pipeline,docs	9	fix: the log zip closes its descriptor on both paths, and the handover a fresh agent starts from
+5bfe30c1	docs	4	census: correct F-065 - three of the five ranked leaks are closed by Kotlin's use {}
+1787ecb7	docs	4	census: resources opened and never closed - 381 opens, the trash path's cursors among them
+11375b13	docs	2	docs: one-page brief for the owner - numbers, the five fixes in his terms, the five decisions, what a device run settles
+8e606952	assembler,build-gates,tests,pipeline,docs	9	fix: a destination folder that cannot be created fails the copy before the bytes
+dc8b001e	assembler,build-gates,tests,pipeline,docs	11	fix: the zip writer writes the whole buffer, and fails instead of spinning on a channel that takes nothing
+c4380690	tests,pipeline,docs	7	census: the failure nobody looks at - 161 calls whose return value is the failure signal, 67 discarded
+be0145c8	docs	2	docs: proposal for F-061 - the strings, the lines, and the guard, for his one-word answer
+5432adbb	docs	2	register: F-061 - a failed operation builds no notification, says nothing in the dialog, and leaves the partial file looking finished
+6d8a170f	assembler,build-gates,tests,pipeline,docs	6	operation engine: a StatFs read that throws means low space, not free space
+359bd9ad	assembler,build-gates,tests,docs	9	operation engine: a folder that could not be read fails the operation instead of shrinking it
+6a359bfb	assembler,build-gates,tests,pipeline,docs	7	operation engine: the collection counter comes down when a folder fails
+d09e1d05	tests,docs	5	app code: the operation engine censused, and two ways an operation lies about its file list
+87cca109	tests,pipeline,docs	7	app code: 912 catches classified, so a silent failure is a row and not a suspicion
+655a12c0	tests,pipeline,docs	6	ci: a run-readiness table, generated from the commits, so a red run costs one look
 b3df9c32	file-ops,tests,docs	4	file-ops: pin the 30-day notice to the Trash screen, and fix the locators in op_restore's comment
 526b985f	docs	2	register: F-054 - the notification counter is incremented once and decremented three times
 2b97cdb9	docs	2	register: the restore destination is computed from the layout, and four candidates ruled out

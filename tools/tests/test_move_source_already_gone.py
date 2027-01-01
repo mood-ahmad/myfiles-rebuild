@@ -15,22 +15,30 @@ What it cannot prove, and the row says a device settles: that a copy holding an 
 reading after the source is unlinked. That is the kernel's behaviour, not this tree's.
 """
 import os
+import re
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OWNER = os.path.join(ROOT, "patches", "smali_classes3_si_b_removed_info.patch")
-MARK = "A move whose source is already gone"
 
 
 def f045_hunk():
+    """The hunk that carries the fix, selected by what it contains rather than by a comment.
+
+    It was selected by a prose marker, `MARK`, until 2027-01-01. The patch was regenerated that day and
+    its comment now reads "The move wanted the source gone", so the marker matched nothing and these
+    three tests errored on a tree where the fix was present and correct - a guard that fails while the
+    code is right, which is the surest way to stop a suite being read. The hunk is the one that asks
+    `:cond_delete_source`, and the patch has exactly one of those.
+    """
     with open(OWNER, encoding="utf-8") as fh:
         body = fh.read()
-    # The hunk header follows the marker comment; take it and stop at the next hunk header.
-    start = body.index("@@", body.index(MARK))
-    hdr_end = body.index("\n", start) + 1          # the header line ends with "@@" too
-    end = body.find("\n@@ ", hdr_end)
-    return body[start:] if end == -1 else body[start:end + 1]
+    hunks = [h for h in re.split(r"(?m)^(?=@@ )", body) if ":cond_delete_source" in h]
+    if len(hunks) != 1:
+        raise AssertionError("expected one hunk in %s carrying :cond_delete_source, found %d"
+                             % (os.path.basename(OWNER), len(hunks)))
+    return hunks[0]
 
 
 class MoveSourceAlreadyGone(unittest.TestCase):
