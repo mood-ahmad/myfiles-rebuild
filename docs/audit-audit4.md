@@ -53,6 +53,7 @@ number to re-measure before quoting.
 | F-044 | Two operations on one file can run at the same time, and one's failure path deletes the other's destination. The operation service submits to a shared `ThreadPoolExecutor` built with core 5, max 5 and an unbounded `LinkedBlockingQueue` (`hh/f0.smali:20-30`), and `OperationService.smali:1193` submits to it. Each operation is registered in `qm/k.b` keyed by an `Integer` id (`qm/k.smali:214`, `OperationService.smali:302-308`), and the record itself - `qm/h` - carries no path: its fields are a `String` tag, two interfaces, an int, and so on, and none of them is a source or a destination (`qm/h.smali:7-45`). So there is nothing that could compare a new destination against a running one, and the guard that does exist is about dialogs, not files: `qm/k.a()Z` walks the running operations for `qm/h.u` and its four callers are UI code (`ProgressDialogFragment:1380`, `nl/c:509`, `nl/e:1433`, `j7/g:308`). The write loop then deletes the destination path when its own copy fails (`cg/a.smali:4176-4186`). Two copies to one destination are therefore both allowed, and the one that fails first deletes the file the other is still writing: the survivor keeps writing to a file descriptor for an unlinked inode, finishes, reports success, and the folder has no file in it | `hh/f0.smali:20-30`; `OperationService.smali:1193`, `:302-308`; `qm/k.smali:214`; `qm/h.smali:7-45`; `qm/k.smali:49` (`a()`); `cg/a.smali:4176-4186` | **OPEN** - filed as a lead that reached file:line, not as a proof: no device has run two copies at one destination. What is proved from the tree is that nothing prevents it and that the failure path deletes by path, not by identity. The fix is a per-destination guard or F-022's temporary sibling (which makes the delete target the temporary name, so the other operation's file is untouched); the second is already decided and sequenced | smali qm/, cg/, hh/ |
 | F-045 | A move reported failure when the source disappeared underneath it, although the move succeeded. After a successful copy the move deleted the source and threw if `File.delete()` returned false (`si/b.smali:430`, `ch/g` with `ch/a.K`). A source deleted by anything else while the copy was running - the user, another app, the media scanner - left the copy reading from an open descriptor, so the destination was written in full, and then `delete()` returned false because the file was already gone: the operation reported an error while the file did move | `si/b.smali:427-441`; `patches/smali_classes3_si_b_removed_info.patch` | **FIXED** - the owning patch `patches/smali_classes3_si_b_removed_info.patch` now asks first: if the source does not exist at the point of the delete, the state the move wanted is already true, so it takes the success path. The delete and its throw are untouched (the patch removes no line). Proved: all 88 patches apply at zero offset, the guard is in the tree at `si/b.smali:429-437`, the unknown and vendor gates are unchanged (84 pairs / 455 instructions, 47 operands / 13 classes), and the tree assembles at 58,935,582 bytes. The test `tools/tests/test_move_source_already_gone.py` pins the three outcomes to the instructions that produce them. **Verification-pending**: only a device shows the descriptor behaviour - start a large move and delete the source from another app mid-copy; the move must now report success | smali si/ |
 | F-046 | `settings/general` and `settings/help` do not exist in the shipped app, so the two routes cannot report anything but `missing`. `res/xml/settings_home_page.xml` declares every row the settings screen has - About, Allow mobile data usage, Cloud accounts, Edit home, File management, Advanced, Privacy, Contact us, Customization service, Permissions, Labs, Select text in images, Show cloud files in categories, Show hidden files, Use in-app viewer, Show file summaries, Show on apps screen - and neither General nor Help is among them: not hidden behind `isPreferenceVisible`, absent from the file. `res/values/strings.xml` has no title string for either, only unrelated `smartcard_general_*` and `broker_helper_*` keys | `tree/res/xml/settings_home_page.xml` (the full title and key list); `tree/res/values/strings.xml` | **NOT A DEFECT - never existed.** The two remaining screens of the milestone are rows the shipped app never had, the same shape as Storage and Notifications before his patches added them. What each needs, in the terms the working patches use: a preference in `settings_home_page.xml`, a key and a title string, a route in `tools/ci/routes.tsv`, and whatever page the row opens - all inside `smali_classes3_SettingHome_settings_rows.patch`, which already owns `SettingHome.smali`. Storage and Notifications reached `ok` that way, which is the evidence the shape works | settings, resources |
+| F-047 | Two arms of the walk recorded `ok` without judging anything: the `@scroll` arm and the root arm (`selector` `-`). `settings/bottom` exists to answer whether "About My Files" is below the fold and could report `ok` while the text was absent; the home route could report `ok` on "the process is alive and the dump worked" while standing on another screen | `tools/ci/ui-walk.sh:372`, `tools/ci/ui-walk.sh:388` at `97f29aaf`; `tools/tests/test_walk_verdict.sh` | **FIXED in this branch, verification-pending**: both arms now judge the promise the way the rest of the file does - no expect text records `unverified` with its reason, an absent text records `wrong-screen` naming what was wanted and what was on the screen, only a kept promise records `ok`. Proved by running the test against his file unchanged (`2 ok record(s) with no judge or activity check above them (3 earned)`) and against the fix (`5 earned, 0 bare`). **Verification-pending**: a CI run of the walk, because only a device says what the two arms now record | tools/ci/ |
 | F-024 | The only workflow was manual and needed a keystore, so a push ran nothing | `.github/workflows/` | FIXED `143d53dd` (`checks.yml`, toolchain-free, on push and PR) | CI |
 | F-025 | Which patch owns a file, and in what order the patches apply, was discoverable only by reading `apply.sh` and `ORDER` | `patches/` | FIXED `143d53dd` (`tools/patch_ownership.py` reading `ORDER`, `docs/patch-ownership.md`, 212 files mapped) | docs, tools |
 
@@ -706,6 +707,58 @@ One thing a successor will trip on: `tools/verify.sh` reads its class-ref baseli
 without that file it reports `class refs FAILED` on the five classes the base APK itself is missing
 (`AbsFileRepository`, `RecentFileInfo`, `FileInfo`, `DataLoaderParams`, `EventCallback`) - true of the
 base, not of the port. Copy the record in and the same tree is green.
+
+## The twelfth rebase: `97f29aaf`, and the two arms of his walk that judged nothing
+
+Main moved from `f1838f7c` to `97f29aaf`; the port is 41 commits on it. Three of the forty-three this
+series had at the last tip were dropped rather than carried, all three because his own work now covers
+them:
+
+- The one-line fix to `test_manage_storage_navigation` that made his tree green at `f1838f7c`. He fixed the
+  same assertion himself in `d352e02a`, then re-pointed it in `0225d5f9` and `116b9c29` when the image
+  route moved from `@image-viewer` to `@image-opened`. Carrying mine would have been a second copy of a
+  file he is actively editing.
+- The AGENTS.md state section this branch wrote at `f1838f7c`. His file has been restructured around
+  `tools/pipeline/stamp-agents.sh` and `tools/tests/test_docs_numbers.py`, which now hold the marker and the
+  numbers to the files that own them; a hand-written state block would have fought both.
+- What replaced it: his AGENTS.md wholesale, plus one branch-local correction - the ceilings sentence says
+  **47 class operands across 13 classes**, because this branch's patches add Samsung operands his tree does
+  not carry (his `tools/ratchets.env` says 45). His own number stays true of his tree; the sentence here
+  quotes this tree's file, which is what his test checks.
+
+The three checks that keep breaking, checked first and intact: F-038's instruction unit in
+`tools/guards/check_api_level.py` (1 hit), `${NEW_PKG}.permission.MANAGE_*` in `build.sh` (2), F-045's guard
+in `patches/smali_classes3_si_b_removed_info.patch` (2). `patches/ORDER` still 88.
+
+What his delta settled, from PROBLEMS.md rather than the messages: P-01 and P-02 closed as "cannot
+reproduce as a defect" - General and Help are screens this version never had, which is F-046 in his words;
+P-03 fixed and proven with `@image-opened` (runs 53068273509 / 53068275498), the route now naming the
+activity that actually opened; P-08's cause found in `tl/a0.smali`'s `hasDefaultApp()`, so handing images to
+the device's viewer is the shipped app's behaviour, not the port's; P-09 proven the same way; P-10 closed by
+asserting "Today" on `home/recent`; P-11 closed as designed, the summaries row hidden below Android 15 /
+One UI 7 by a `SDK_INT >= 20261 && SEM_SDK >= 70` test in `com/samsung/android/livetranslation/text/a`;
+P-06 fixed by `setOrder(1)`/`setOrder(2)` so the two port rows sort above the screen's own entries; P-07
+dropped at `2a38f4b7`.
+
+Four screens after this delta, unchanged: storage `ok`, notifications `ok`, general `missing`, help
+`missing`. F-022's trigger has still not fired.
+
+**F-047 is the delta's one defect, and it is in the harness.** His walk records `ok` in five places and
+judges in two: the `@scroll` arm proves the list moved and then records ok without reading the expect
+column, and the root arm (no tap) records ok on "the process is alive and the dump worked". `settings/bottom`
+exists to answer whether "About My Files" is below the fold, and it could answer `ok` while the text was
+absent - the same false green as an `ok` standing on the wrong screen. Both arms now judge, in his shape,
+and `tools/tests/test_walk_verdict.sh` holds every `record ... "ok"` to a judge or the `@image-opened`
+activity check above it: against his file unchanged it reports 2 unearned, against this branch 0.
+
+**Re-measured at `97f29aaf`, on a tree decoded fresh from `base/myfiles-15.6.03.3.apk` and patched by
+`patches/apply.sh`:** 88 patches at zero offset; 55 unknown classes named in 455 resolving instructions with
+the 84-pair baseline unchanged; 47 vendor operands across 13 classes and 13 member sites across 12 members;
+54 of 54 reflective lookups documented; 2,042 = 2,042 resource files in 28 directories; 15 permissions
+dropped with `verify_manifest` exit 0; `tools/verify.sh` green; assembler 58,936,149 bytes
+(`java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33`). 53 bytes above `f1838f7c`'s 58,936,096,
+which is his `SettingHome` patch growing by 18 lines. 75 python tests, 0 failures, 3 skipped; the shell
+tests green, including the walk-verdict test rewritten here for his new arm shape.
 
 ## A surface read of the app's own logic, section 1: the write and read paths
 
