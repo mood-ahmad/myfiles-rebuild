@@ -80,7 +80,7 @@ class ManageStorageNavigationTests(unittest.TestCase):
                       open(os.path.join(ROOT, "patches", "ORDER"), encoding="utf-8").read())
         replay_hunk = "@@ -1956,0 +1965,14 @@"
         self.assertIn(replay_hunk, source)
-        replay = source.split(replay_hunk, 1)[1].split("\\ndiff --git ", 1)[0]
+        replay = source.split(replay_hunk, 1)[1].split("\ndiff --git ", 1)[0]
         self.assertIn('const-string v1, "' + action + '"', replay)
         self.assertIn("ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V", replay)
         self.assertLess(source.index("ActivityHelper;->postInit"),
