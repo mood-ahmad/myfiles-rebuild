@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 261ec058b08c63029e7a6f4a86a5d21a0467f889 -->
+<!-- state_commit: 95ee974e3f4e94d30a57e75754ad162892e2117f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -458,11 +458,13 @@ for a base that is not in the tree. Both were true when written and neither was 
 
 **Patch queue deduplicated:** `patches/ORDER` now applies the `SectionIndexerHandler` `SortedSet.first()` replacement once. Two differently named patch files carried the identical hunk; the second application was rejected as already applied and prevented both API-33 and API-34 smoke builds from reaching compilation.
 
-**AOSP smoke now runs on critical pushes:** changes to the build, patches, decoded tree, base APK, or this workflow trigger the Java-layer emulator judge on API 33 and 34. Push runs default to x86_64 with native libraries stripped; manual dispatch still supports arm64 with native libraries for the full milestone-1 check.
+**AOSP smoke now runs on critical pushes:** changes to the build, patches, decoded tree, base APK, or this workflow trigger the Java-layer emulator judge on API 33 and 34. Push runs default to x86_64 with native libraries stripped. A dispatch runs the row its inputs describe, and the
+unstripped ARM64 APK is reached with `api_level=35` and `strip_native=false`, which puts it on the API-35 image's
+ABI translation - there is no `arch` input to ask for.
 
 **Second patch conflict corrected:** the old `smali_classes2_b1_short_critical_text.patch` added a `NoSuchMethodError` catch around the Samsung notification call, while the later `smali_classes2_b1_g_sem_short_critical.patch` replaced that same call with `HiddenApiCompat.semSetShortCriticalText`. The wrapper already catches the missing Samsung method, so the older patch was redundant and incompatible; it has been removed, retaining the wrapper-based compatibility path.
 
-**TypedValue conversion correction (awaiting the judge):** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch now performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. This remains pending until the API-33 and API-34 CI runs pass.
+**TypedValue conversion correction:** `a0.a(Context)` converts the window height from px to dp. `deriveDimension(1, px, metrics)` is API 34, while `applyDimension(1, value, metrics)` converts dp to px and is not a valid fallback. The patch performs `px / DisplayMetrics.density`, preserving the original direction of conversion on API 33. It was written awaiting the judge and the judge has passed it many times since - it is in `patches/ORDER` and the API-33/34 runs are green.
 
 **Port branch integration status:** the 73-commit `port/aosp` work was integrated into `main` by merge
 commit `8cdc1cf1`, followed by a merge-back commit `b1a935bb` that carried the vendor-ratchet fix into
