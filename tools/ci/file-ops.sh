@@ -410,6 +410,58 @@ op_sort_menu() {
 # screen still says "Sort by", the rows are all still there, and the route is green. This makes the order
 # the assertion. Two files are created whose size order and date order disagree, so one of them has to move
 # when the sort key changes - and if the list comes back in the same order, that is the finding.
+# The other half of the same class: a switch that looks like it worked. "Show hidden system files" is the
+# cheapest one to prove from the outside, because its effect is visible in the list itself: create a dot
+# file, the list must not show it, turn the switch on, the list must show it, turn it off, it must go.
+# A switch that flips its own knob and changes nothing fails here, and nothing else in this harness would
+# have noticed.
+op_toggle_hidden() {
+  local c screen before after
+  adb shell "printf 'hidden' > $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+  open_storage || { record toggle-hidden "wall" "could not reach the file-list screen: $(seen)" "no switch check made"; return; }
+  before=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
+  if [ -n "$before" ]; then
+    adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+    fail toggle-hidden "$(seen)" "the hidden file was listed with the switch off, so this check cannot tell on from off"
+    return
+  fi
+  # Settings -> the switch
+  c=$(find_text "More options") || c=""
+  if [ -z "$c" ]; then
+    fail toggle-hidden "$(seen)" "the file list has no More options control, so Settings could not be opened"
+    adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 1; dump || true
+  c=$(find_text "Settings") || c=""
+  if [ -z "$c" ]; then
+    fail toggle-hidden "$(seen)" "the overflow menu has no Settings entry"
+    back; sleep 1
+    adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 2; dump || true
+  c=$(find_scroll "Show hidden system files") || c=""
+  if [ -z "$c" ]; then
+    fail toggle-hidden "$(seen)" "the settings screen has no Show hidden system files row"
+    back; sleep 1
+    adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 2
+  screen=$(seen)
+  shot toggle-hidden
+  open_storage || { fail toggle-hidden "$screen" "could not return to the file list after flipping the switch"; return; }
+  after=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
+  # Put the switch back before anything else runs, whatever the verdict is.
+  adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+  if [ -z "$after" ]; then
+    fail toggle-hidden "$screen" "the switch was turned on and the hidden file still did not appear in the list"
+  else
+    record toggle-hidden "worked" "$screen" "a dot file was invisible with the switch off and listed after turning it on; see ops-toggle-hidden.png"
+  fi
+}
+
 op_sort_reorder() {
   local before after c screen
   open_storage || { record sort-reorder "wall" "could not reach the file-list screen: $(seen)" "no reorder check made"; return; }
@@ -910,6 +962,7 @@ op_open_after_delete() {
 
 op_sort_menu
 op_sort_reorder
+op_toggle_hidden
 op_create_folder
 op_rename
 op_copy

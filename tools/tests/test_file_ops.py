@@ -26,7 +26,7 @@ class FileOpsNativeTests(unittest.TestCase):
         self.assertIn('for label in Name Date Type Size; do', self.script)
         self.assertNotIn('for label in Name Time Type Size; do', self.script)
         self.assertIn('grep -Fxq "$label"', self.script)
-        self.assertIn('op_sort_menu\nop_sort_reorder\nop_create_folder', self.script)
+        self.assertIn('op_sort_menu\nop_sort_reorder\nop_toggle_hidden\nop_create_folder', self.script)
         self.assertIn('ops-sort-menu.png', self.script)
 
 
@@ -41,6 +41,17 @@ class FileOpsNativeTests(unittest.TestCase):
         self.assertIn('aaa-big.txt', self.script)
         self.assertIn('zzz-small.txt', self.script)
         self.assertIn('touch -t 202001010000', self.script)
+
+
+    def test_a_switch_is_proved_by_its_effect_on_the_list(self):
+        # A switch that flips its own knob and changes nothing is invisible to a text assertion. The hidden
+        # file's appearance in the list is the state that can fail.
+        self.assertIn('op_toggle_hidden() {', self.script)
+        self.assertIn('.hidden-probe', self.script)
+        self.assertIn('the switch was turned on and the hidden file still did not appear in the list',
+                      self.script)
+        # It has to be put back, or every operation after it runs on a list with a stray dot file in it.
+        self.assertIn('rm -f $ROOT/.hidden-probe', self.script)
 
     def test_pdf_checks_the_running_abi_specific_native_viewer(self):
         self.assertIn('adb shell getprop ro.product.cpu.abi', self.script)
