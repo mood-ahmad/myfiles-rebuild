@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 2a38f4b73ee24e134b3b8d714c08c12322ee4df3 -->
+<!-- state_commit: 9e9f735dd96da01d27134f2372e4e78133732328 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -471,6 +471,28 @@ shipped table's own entries for type `string` (packages, type chunks, entry keys
 can carry a name whose entry is absent) and fails the build naming every string the tree declares that is not
 there. It is proved to fail on the flags-off APK from 53053239856 (naming `port_notifications_title`) and to
 pass on the flags-on APK from 53048542430.
+
+### A route can assert a screen it cannot read (`9e9f735d`)
+
+`home/images/first` reported `unverified` in every green report, because an image viewer carries a picture
+and no text and the route had nothing to check. It has something now: the expect column carries a token,
+`@image-viewer`, and the route asserts the resumed activity is `ImageViewerActivity`, the process is alive
+and the screen carries no text. A tap that misses leaves the file list resumed, which is how the route once
+read `ok` on the wrong screen.
+
+A token in the expect column is not text. `judge_expect` compares that column to the screen's texts, and it
+now recognises `@image-viewer` the way it already recognised `@blank-screen` - run 53061260942 failed the
+route with "expected '@image-viewer' on the screen" before that was fixed, which is the cheap version of
+this mistake.
+
+### General and Help are not missing screens (`ff2622f5`)
+
+The base APK's resource table has no "General" and no "Help" string, `res/xml/settings_home_page.xml` has no
+such preference, and `PageType` has no member for either: Samsung My Files 15.6.03.3 never had those rows.
+The two routes stay in `routes.tsv` and keep reporting `missing`, which is the truth about a screen that is
+not there. "Contact us" exists but `SettingHome` makes it visible only when `tl/v.j(context)` says this is a
+Samsung device with a Samsung account, and its target is Samsung's own - hidden on AOSP because there is
+nothing behind it, which is the rule, not a gap.
 
 ### A red walk names its own cause (`3ce0816b`)
 
