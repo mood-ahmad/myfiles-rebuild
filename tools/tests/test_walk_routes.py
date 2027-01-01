@@ -12,6 +12,7 @@ ROUTES = os.path.join(ROOT, "tools", "ci", "routes.tsv")
 EXPECTED = os.path.join(ROOT, "tools", "ci", "routes.expected.tsv")
 WALK = os.path.join(ROOT, "tools", "ci", "ui-walk.sh")
 SMOKE = os.path.join(ROOT, "tools", "ci", "aosp-smoke.sh")
+WORKFLOW = os.path.join(ROOT, ".github", "workflows", "aosp-smoke.yml")
 
 
 def rows(path):
@@ -93,6 +94,48 @@ class WalkRouteTests(unittest.TestCase):
         self.assertLess(push, walk, "the compressed probe is pushed after the walk has already started")
         self.assertIn("adb shell rm -f /sdcard/Download/walk-probe.*", smoke,
                       "stale probes are not cleared, so the zip route can open an older file")
+
+    def test_every_native_only_route_is_a_real_route(self):
+        # A name in the skip list that routes.tsv does not have would silently skip nothing, and the route
+        # it was meant to protect would run on a build that cannot show it.
+        native = os.path.join(ROOT, "tools", "ci", "routes.native.tsv")
+        self.assertTrue(os.path.isfile(native), "the native-only list is gone")
+        routes = set(rows(ROUTES))
+        listed = {}
+        with open(native, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip() or line.lstrip().startswith("#"):
+                    continue
+                parts = line.rstrip("\n").split("\t")
+                self.assertGreaterEqual(len(parts), 2, "a native-only row needs a reason: %r" % line)
+                self.assertTrue(parts[1].strip(), "a native-only row needs a reason: %r" % line)
+                listed[parts[0]] = parts[1]
+        self.assertTrue(listed, "the native-only list names no route")
+        self.assertEqual(sorted(set(listed) - routes), [], "these native-only names are not routes")
+
+    def test_the_walk_skips_native_only_routes_on_a_stripped_build(self):
+        with open(WALK, encoding="utf-8") as fh:
+            walk = fh.read()
+        self.assertIn("WALK_NATIVE", walk, "the walk does not know whether its APK has native libraries")
+        self.assertIn('record "$route" "skipped"', walk,
+                      "the walk has no branch that records a native-only route as skipped")
+        self.assertIn("routes.native.tsv", walk, "the walk does not read the native-only list")
+
+    def test_a_stripped_build_is_judged_against_its_own_expectations(self):
+        # check_walk compares the report with one expected file. If a stripped run reports `skipped` where the
+        # file says `unverified`, the run goes red for being honest, so the script has to hand check_walk the
+        # statuses that match the build it walked.
+        with open(SMOKE, encoding="utf-8") as fh:
+            smoke = fh.read()
+        self.assertIn('EXPECTED="${WALK_OUT:-walk}/routes.expected.tsv"', smoke,
+                      "the smoke script does not build a per-build expected file")
+        self.assertIn('check_walk.py "${WALK_OUT:-walk}/report.txt" "$EXPECTED"', smoke,
+                      "check_walk is still handed the fixed expected file")
+        self.assertIn("SMOKE_STRIP_NATIVE", smoke, "the smoke script does not look at how the APK was built")
+        with open(WORKFLOW, encoding="utf-8") as fh:
+            workflow = fh.read()
+        self.assertIn("WALK_NATIVE=", workflow,
+                      "the workflow never tells the walk which build it is looking at")
 
     def test_download_probe_cleans_stale_files_before_seeding_the_first_row(self):
         with open(SMOKE, encoding="utf-8") as fh:

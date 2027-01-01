@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 319a6d1b27df198abc67736c20a6c38aec34559e -->
+<!-- state_commit: e5793e29d341e0b5592d7fcdad2d93ec2247a789 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -105,6 +105,16 @@ anywhere in the file, and a route count must name its commit or run unless it is
 Proved by planting a bare patch count and an unanchored route count: both fail. The earlier line that said a test
 of the tree was still owed now points at the entry that added it, because that stopped being true an hour
 after it was written.
+
+**A route found a crash that had been invisible for a day (2027-01-01).** `home/docs/pdf` taps the PDF probe
+the smoke script has seeded all along, and on the fast x86_64 APK the app dies: `PdfViewerActivity` cannot
+inflate `SpenPdfViewer`, because the SPen PDF engine ships arm64-v8a libraries and a fast build strips them
+(P-14, run `53096533827`). No route had ever opened a PDF, which is why nothing said so. The fix is not a
+smile and a shrug: `tools/ci/routes.native.tsv` names the routes that need the native APK, the walk records
+them `skipped` with that reason on a stripped build, and the smoke script hands `check_walk` the statuses
+that match the build it walked - so a stripped run is judged on what it could do, and the API-35 native
+judge is where the PDF viewer has to prove itself. Whether the app should also render a PDF without
+Samsung's engine is the owner's call and is with him.
 
 ## Where the work stands (2027-01-01)
 
@@ -1055,8 +1065,10 @@ not, or the screen contradicted it - the status that catches an `ok` standing on
 (the section has no rows, so there was nothing to open), `stuck` (`@scroll` promised movement and two swipes
 left the screen identical), `unverified` (nothing was promised, so nothing was asserted), `slow` (no change
 within the timeout), `missing` (no node matching the selector), `unreachable-parent` (the walk could not get
-back to the parent route), `crash` (a FATAL EXCEPTION in our package), `wrong-app` (the focused window was
-not ours) and `dump-failed` (`uiautomator` could not read the screen twice). The third column says `blank` or
+back to the parent route), `skipped` (the route needs the native APK and this build stripped it - see
+`tools/ci/routes.native.tsv`, so the route is not run rather than run and blamed), `crash` (a FATAL
+EXCEPTION in our package), `wrong-app` (the focused window was not ours) and `dump-failed`
+(`uiautomator` could not read the screen twice). The third column says `blank` or
 `content`. `wrong-app` and `dump-failed` make the walk exit 2, which the smoke script reports as a harness
 failure rather than an app crash.
 

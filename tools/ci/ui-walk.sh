@@ -324,6 +324,18 @@ if ! dump; then
 fi
 SIG[home]=$(sig)
 
+# Routes that need the native APK (see tools/ci/routes.native.tsv). WALK_NATIVE=1 means the APK under test
+# still carries its native libraries; anything else means a stripped fast build, where those routes are
+# recorded `skipped` with their reason rather than run and reported as a crash about the app.
+declare -A NATIVE_ONLY
+NATIVE_ROUTES=${NATIVE_ROUTES:-tools/ci/routes.native.tsv}
+if [ -f "$NATIVE_ROUTES" ]; then
+  while IFS=$'\t' read -r nr nwhy <&4; do
+    case "$nr" in ''|'#'*) continue;; esac
+    NATIVE_ONLY[${nr%%$'\r'}]=${nwhy%%$'\r'}
+  done 4< "$NATIVE_ROUTES"
+fi
+
 declare -A PARENT SELECTOR EXPECT
 while IFS=$'\t' read -r r p sel exp <&3; do
   case "$r" in ''|'#'*) continue;; esac
@@ -336,6 +348,13 @@ done 3< "$ROUTES"
 while IFS=$'\t' read -r route parent selector expect <&3; do
   case "$route" in ''|'#'*) continue;; esac
   parent=${parent%%$'\r'}; selector=${selector%%$'\r'}; expect=${expect%%$'\r'}
+
+  if [ "${WALK_NATIVE:-1}" != "1" ] && [ -n "${NATIVE_ONLY[$route]}" ]; then
+    # Not run, and not called a defect: the APK under test has no native libraries to run this screen.
+    # The reason travels with the row so the report says why rather than leaving a gap.
+    record "$route" "skipped" "-" "needs the native APK: ${NATIVE_ONLY[$route]}"
+    continue
+  fi
 
   if [ "$parent" != "-" ]; then
     if ! restore "$parent"; then

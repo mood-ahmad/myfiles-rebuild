@@ -238,7 +238,9 @@ jobs:
           target: ${{ matrix.target }}
           arch: ${{ matrix.arch }}
           disable-animations: true
-          script: bash tools/ci/aosp-smoke.sh
+          # A native job keeps its libraries; a fast job strips them, and the walk must know which one it
+          # has before it calls a screen the app cannot show a crash (P-14).
+          script: WALK_NATIVE=${{ matrix.strip_native == 'false' && '1' || '0' }} bash tools/ci/aosp-smoke.sh
 
       # P-04: a run that fails before the walk leaves nothing behind, because the emulator is started by
       # the action above and a boot that never completes is not visible from inside our script. Run

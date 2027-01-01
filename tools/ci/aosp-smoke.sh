@@ -199,6 +199,15 @@ ZIP
   adb push /tmp/walk-probe.zip /sdcard/Download/walk-probe.zip </dev/null >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
     -d file:///sdcard/Download/walk-probe.zip </dev/null >/dev/null 2>&1
+  # Which APK is on the device decides whether the native-only routes can be walked at all: a fast build
+  # strips the native libraries the SPen PDF engine needs, so those routes are recorded `skipped` there and
+  # walked for real on the native judge (P-14).
+  if [ "${SMOKE_STRIP_NATIVE:-0}" = "1" ]; then
+    WALK_NATIVE=0
+  else
+    WALK_NATIVE=${WALK_NATIVE:-1}
+  fi
+  export WALK_NATIVE
   PKG="$PKG" ACT="$ACT" bash tools/ci/ui-walk.sh
   WALK_STATUS=$?
   echo "walk exit: $WALK_STATUS"
@@ -243,7 +252,17 @@ ZIP
   # walk exits 0 either way. routes.expected.tsv records the status every route is expected to report, so a
   # regression is a red run instead of a shorter report. The check is proved to fail: mark a route `ok`
   # that reports `missing` and it names the route and exits 1.
-  if ! python3 tools/ci/check_walk.py "${WALK_OUT:-walk}/report.txt" tools/ci/routes.expected.tsv; then
+  # The expected statuses follow the build: a route the native-only list covers is expected `skipped` on a
+  # stripped APK and keeps its own expectation on a native one. A run that skipped a route and a run that
+  # walked it therefore both compare against what they should have done, not against each other.
+  EXPECTED=tools/ci/routes.expected.tsv
+  if [ "${WALK_NATIVE:-1}" != "1" ] && [ -f tools/ci/routes.native.tsv ]; then
+    EXPECTED="${WALK_OUT:-walk}/routes.expected.tsv"
+    awk -F'\t' 'BEGIN{OFS="\t"} FNR==NR { if ($0 !~ /^#/ && NF) skip[$1]=1; next }
+                 { if ($1 in skip) $2="skipped"; print }' \
+      tools/ci/routes.native.tsv tools/ci/routes.expected.tsv > "$EXPECTED"
+  fi
+  if ! python3 tools/ci/check_walk.py "${WALK_OUT:-walk}/report.txt" "$EXPECTED"; then
     echo "::error::the walk did not report the status every route is expected to have; see walk/report.txt and tools/ci/routes.expected.tsv"
     exit 1
   fi
