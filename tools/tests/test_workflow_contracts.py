@@ -22,7 +22,7 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_problem_ledger_keeps_the_full_audit_history(self):
         ledger = (ROOT / "PROBLEMS.md").read_text()
-        self.assertTrue(ledger.startswith("# Problems\\n"))
+        self.assertTrue(ledger.startswith("# Problems\n"))
         for row in ("| P-01 |", "| P-19 |", "| P-20 |", "| P-21 |", "| P-22 |", "| P-23 |"):
             self.assertIn(row, ledger)
         self.assertGreaterEqual(sum(line.startswith("| P-") for line in ledger.splitlines()), 24)
