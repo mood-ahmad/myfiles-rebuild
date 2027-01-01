@@ -90,12 +90,15 @@ class ManageStorageNavigationTests(unittest.TestCase):
             self.assertGreater(len(matches[0]), 3, "%s asserts nothing" % route)
             return matches[0][3].strip()
 
-        # The text viewer shows the file's own content, and the LIST the route starts on carries the file's
-        # name - so a promise that is the name passes without the viewer opening. It has to be the content.
-        downloads = promise("home/downloads/first")
-        self.assertTrue(downloads, "home/downloads/first asserts nothing")
-        self.assertNotIn("walk-probe.txt", downloads,
-                         "the promise is the file's name, which the list already carries: %r" % downloads)
+        # Downloads can sort a competing image probe before the text probe. The selector must therefore
+        # name the exact seeded text file, while the promise must be content shown by its viewer.
+        download_rows = [row.split("\\t") for row in rows
+                         if row.split("\\t")[0] == "home/downloads/first"]
+        self.assertEqual(len(download_rows), 1, "home/downloads/first must be one route row")
+        self.assertEqual(download_rows[0][2], "walk-probe.txt",
+                         "Downloads must target the seeded text probe, not an arbitrary first row")
+        self.assertEqual(download_rows[0][3], "walk probe",
+                         "the post-open promise must be viewer content, not the filename")
 
         # The image viewer's screen carries no text at all, so any text promised here is satisfied by the
         # list. It promises a token, and the token must be one the walk has a branch for. Read from the

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: ccff60ac8f62e0d30cbb0afb652f861c5b56238a -->
+<!-- state_commit: fbfc3253d22c11ab6de1fda1d878f307b2ad9086 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,15 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2027-01-01)
+
+**The Downloads route fix exposed a stale second test (2027-01-01).** Commit `c14b58e1` changed
+`home/downloads/first` from the arbitrary `@first` selector to the exact seeded file
+`walk-probe.txt`, because Downloads can sort another file first. The dedicated walk test already asserts
+that selector and its viewer content, but `test_manage_storage_navigation` still asserted that the promise
+must not contain the filename and therefore failed Python run `53094945498`. Its check now asserts the
+exact selector and the post-open content instead. The AOSP run `53094945483` stopped in preflight because
+`AGENTS.md` was three commits behind; the API-floor and unknown-reference ratchets passed, so they were
+not loosened. Python and AOSP reruns are required before this route is considered verified.
 
 **Three tests in one file named copies of the route table (2027-01-01).** `test_manage_storage_navigation`
 asserted `@blank-screen`, then `@image-viewer`, then `@image-opened` and a `@first` selector, each time by
