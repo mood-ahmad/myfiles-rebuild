@@ -49,8 +49,8 @@ mkdir -p "$OUT"
 record() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$OUT/report.txt"; }
 
 dump() {  # dump <step>
-  adb shell uiautomator dump /sdcard/ui.xml </dev/null >/dev/null 2>&1
-  adb pull /sdcard/ui.xml "$OUT/ui-$1.xml" </dev/null >/dev/null 2>&1
+  adb shell uiautomator dump /data/local/tmp/ui.xml </dev/null >/dev/null 2>&1
+  adb pull /data/local/tmp/ui.xml "$OUT/ui-$1.xml" </dev/null >/dev/null 2>&1
   adb exec-out screencap -p </dev/null > "$OUT/ui-$1.png" 2>/dev/null
 }
 

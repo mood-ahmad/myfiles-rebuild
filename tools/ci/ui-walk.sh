@@ -37,8 +37,8 @@ declare -A SIG
 dump()  {
   local i
   for i in 1 2; do
-    if timeout 12s adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
-      adb pull /sdcard/ui.xml "$OUT/ui.xml" </dev/null >/dev/null 2>&1
+    if timeout 12s adb shell uiautomator dump /data/local/tmp/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
+      adb pull /data/local/tmp/ui.xml "$OUT/ui.xml" </dev/null >/dev/null 2>&1
       [ -s "$OUT/ui.xml" ] && return 0
     fi
     sleep 1

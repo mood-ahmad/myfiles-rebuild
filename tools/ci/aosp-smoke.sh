@@ -80,8 +80,8 @@ if printf '%s' "$focus" | grep -q 'Application Not Responding: com.google.androi
   echo "== Pixel Launcher ANR dialog detected; wait and restore My Files =="
   {
     echo "Detected: Pixel Launcher ANR dialog"
-    adb shell uiautomator dump /sdcard/launcher-anr.xml 2>&1
-    adb pull /sdcard/launcher-anr.xml launcher-anr.xml 2>&1
+    adb shell uiautomator dump /data/local/tmp/launcher-anr.xml 2>&1
+    adb pull /data/local/tmp/launcher-anr.xml launcher-anr.xml 2>&1
   } > launcher-anr-recovery.txt
   wait_coord=$(python tools/ci/uiauto.py find "launcher-anr.xml" text "Wait" 2>/dev/null)
   if [ -z "$wait_coord" ]; then

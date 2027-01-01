@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 2598366b868d195fa11054846354666bfc49802c -->
+<!-- state_commit: 72eb5d212108ca69b819e0fe818232dca382fce6 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -260,6 +260,17 @@ which is one commit too late, again. It uses the pathlib form the file already u
 
 ## Where the work stands (2027-01-01)
 
+**The file-operations gate was red on API 34, and the cause was the harness (2027-01-01).** Run
+`53127260373` at `72eb5d21` passed API 33 and failed API 34 in the file-operations step: `rename` reported
+"no Rename action after long-press and Select fallback" while the screen it kept showed selection mode
+open with a zero count. Two harness defects fed it. Every `uiautomator` dump in `tools/ci` was written to
+`/sdcard/ui.xml`, which is a real file in the folder the pass is listing - the app showed it beside the
+probe files and the rows the pass taps moved underneath it. And `op_rename` read the dump taken
+immediately after the tap that opens the selection toolbar, so a toolbar drawn a moment later read as an
+absent action. All five dump sites now write `/data/local/tmp`, `await_text` re-dumps before an action is
+called missing, and the rename step taps the row once more only when the toolbar is up and still counts
+zero.
+
 **The bar section quoted a figure from a month of commits ago (2027-01-01).** "Remaining work" item 1
 still said 8 ok / 5 crash / 2 missing / 5 unreachable-parent / 1 wrong-app while the artifact at `aaae5eca`
 reads 19 ok / 2 missing / 0 unverified / 0 crash. The figure was true when it was written and nothing ever
@@ -471,8 +482,8 @@ with `versionCode: 0` until a stable release exists. Its archive URL is pinned t
 moving `/latest/` URLs, mismatched tags/assets, invalid digests and enabled prereleases. CI checks the live
 HTTPS manifest and verifies its pinned tag, asset and digest. The emulator's `file://` fixture tests the
 worker's notification behavior only; it is not claimed as an Android TLS test.
-Read the head from git - `git log --oneline -1` - and never from this paragraph. At the time of writing
-it is **`25d7ccb`**.
+Read the head from git - `git log --oneline -1` - and never from this paragraph; a hash written here was
+true for one commit and then became a lie in the file that says so.
 
 **Green at both levels, with every operation proven on the device.** Runs `52988736373` (33) and
 `52988739462` (34) at `b2db70b4` both conclude **success**: 17 routes `ok`, 4 `missing`, 0 crash, and all
@@ -605,21 +616,33 @@ in front of it any more, deliberately.
 
 Verdicts so far, each with the run that proves it:
 
-- **create-folder: works.** Runs `52951587217` (33) and `52951598953` (34) at `bb9b7097`, repeated at
-  `90374541` (`52957116901`, `52957129491`). Device: `ls -d /sdcard/ops-folder exists`. Screen:
-  `ops-folder | New item added | 0 items`. It runs in **Internal storage**, not in Downloads, and that is
-  the finding that unlocked it: the Downloads screen is a *category page*, its overflow is
-  `Select | View | Trash | Settings`, and `res/menu/local_file_list_page_menu.xml` ships
-  `menu_create_folder` with `visible="false"` because a category is a saved query, not a directory.
+- **create-folder: works at both levels.** Runs `52951587217` (33) and `52951598953` (34) at `bb9b7097`,
+  repeated at `90374541` (`52957116901`, `52957129491`) and again at `72eb5d21` (`53127260373`). Device:
+  `ls -d /sdcard/ops-folder exists`. Screen: `ops-folder | New item added | 0 items`. It runs in
+  **Internal storage**, not in Downloads, and that is the finding that unlocked it: the Downloads screen is
+  a *category page*, its overflow is `Select | View | Trash | Settings`, and
+  `res/menu/local_file_list_page_menu.xml` ships `menu_create_folder` with `visible="false"` because a
+  category is a saved query, not a directory.
+- **rename, copy, move, delete: work at both levels.** The api33 and api34 jobs of run `53124492716` at
+  `606debe4` both record `worked` with a device line behind each: `ls -d` shows `ops-renamed` and no
+  `ops-folder`, the copy lands inside it, the move puts the probe file there, and `delete` is a move to the
+  Trash (`/sdcard/ops-renamed is gone`; the free-block delta in that row is noise). The api34 failure in
+  `53127260373` is the harness defect described under "Where the work stands", not the app.
+- **open-text: works.** The viewer opens on the probe file, the dump shows its title plus `walk probe` - the
+  file's own text - and `walk/ops-open-text.png` shows it rendered.
 - **open-image: works.** Both levels: the png opens, the process stays up, the screen is image-only. The
   evidence is the screenshot, and an image viewer has no text to assert on.
-- **rename, copy, move, delete: no verdict.** None of them has ever reached its own action. First the
-  category page hid the menu (run `52949237609`), then the row was below the fold and the scroll did not
-  work (runs `52957116901`, `52957129491`). Do not upgrade these to "works" or to "walls" until a run
-  reaches the action and `fileops.txt` carries the device line.
-- **open-text: unsettled.** The viewer opens on the probe file and the dump shows the title and nothing
-  else. Whether the viewer refuses to render the text or uiautomator simply cannot see it is answered by
-  `walk/ops-open-text.png` - look at the pixels. No run has got that far yet.
+- **open-pdf: skipped, not passed.** The APK carries no `lib/x86_64/libSPenPdfViewer.so`, so the x86_64
+  emulator cannot exercise the native PDF viewer. The row says so instead of counting as a pass.
+- **create-special-name and create-long-name: work.** `ops sp-ace_2` and the 120-character name
+  (`printf 'L%.0s' $(seq 1 120)`) are both on the device after their step, checked with `ls -d` on the
+  exact path.
+- **create-empty-name: refused.** The field is cleared and Create leaves the listing unchanged.
+- **create-quoted-name: cannot-type.** `adb input text` cannot deliver a `"`, so the device holds `opsq`
+  where the step asked for `ops"q`. That is a harness limit, recorded as one, and the folder it made is
+  cleaned up.
+- **open-after-delete: handled.** The probe file is removed with `adb` while its row is on screen and the
+  app stays up.
 
 ### The off-screen swipe, and what it invalidated
 
@@ -1497,6 +1520,14 @@ diffs against it.
 - A tool that silently did only the first of N files (`mkpatch.sh` under `pipefail`).
 - A measurement taken against a stale copy, then reported as a property of HEAD.
 - A number that was true at one commit and quoted after it stopped being true.
+- A harness that writes its own files into the folder it is testing: `uiautomator dump /sdcard/ui.xml` left
+  a 51 KB `ui.xml` in Internal storage, so the app listed it, the probe rows moved under the pass, and run
+  `53127260373` failed the rename step on a screen that had nothing to do with renaming. Dumps go to
+  `/data/local/tmp`, and `test_harness_dump_location` fails any `tools/ci/*.sh` that dumps into shared
+  storage.
+- A dump taken one frame after the tap that opens a toolbar: the screen is drawn, the action is not in it
+  yet, and the step reads "no Rename" on a device that has just selected the row. `file-ops.sh` re-dumps
+  (`await_text`) before it calls an action absent.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
 - A regression test imported a legacy command-line shim as a Python module, causing argparse to exit during test discovery. Import the implementation module under `tools/guards/` instead.
 - An API-ownership heuristic treated any branch using a constant and a label after a call as a valid guard. It did not prove the other operand was `SDK_INT`, did not check branch direction, used the app floor instead of the member's introduction API, and ignored fields and type declarations. The ownership gate now delegates member proofs to `check_guards.py` and includes field/type references.

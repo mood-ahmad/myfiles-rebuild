@@ -59,8 +59,8 @@ declare -A RESULT   # op -> worked|failed|wall|blocked, so a later operation can
 dump() {
   local i
   for i in 1 2; do
-    if timeout 12s adb shell uiautomator dump /sdcard/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
-      adb pull /sdcard/ui.xml "$OUT/ui-ops.xml" </dev/null >/dev/null 2>&1
+    if timeout 12s adb shell uiautomator dump /data/local/tmp/ui.xml </dev/null 2>/dev/null | grep -q 'dumped to'; then
+      adb pull /data/local/tmp/ui.xml "$OUT/ui-ops.xml" </dev/null >/dev/null 2>&1
       [ -s "$OUT/ui-ops.xml" ] && return 0
     fi
     sleep 1
@@ -170,6 +170,22 @@ find_bottom() {
   $PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$1" --last 2>/dev/null
 }
 tap_node() { local c=$1; [ -n "$c" ] || return 1; tap ${c% *} ${c#* }; sleep 1.5; }
+
+# await_text <label> [tries]: dump again until the label is on screen. The selection toolbar is drawn
+# after the tap that opens it, so the dump taken straight after a tap can still show the screen without
+# it. Run 53127260373 read that screen, found no Rename and called rename failed on a device where the
+# folder had been selected - the toolbar it was looking for appeared a moment later.
+await_text() {
+  local want=$1 tries=${2:-3} i=0 c
+  while :; do
+    c=$(find_text "$want")
+    [ -n "$c" ] && { printf '%s\n' "$c"; return 0; }
+    i=$((i + 1))
+    [ "$i" -ge "$tries" ] && return 1
+    sleep 1
+    dump || return 1
+  done
+}
 # swipe_up: scroll the list, computed from the device's own screen size. This emulator reports
 # 320x640, so the hard-coded "540 1600 to 540 800" started and ended off the display and scrolled
 # nothing - which is why every row below the first screenful read as absent.
@@ -365,10 +381,10 @@ op_rename() {
   select_row "$FOLDER"; rc=$?
   [ $rc -eq 2 ] && { capture_crash; fail rename "the process died selecting $FOLDER" ""; return; }
   [ $rc -ne 0 ] && { fail rename "$(row_missing "$FOLDER" 6); screen: $(seen)" ""; return; }
-  c=$(find_text "Rename")
+  c=$(await_text "Rename" 2)
   if [ -z "$c" ]; then
     c=$(find_text "More options") || c=$(find_text "More")
-    [ -n "$c" ] && { tap_node "$c"; dump || true; c=$(find_text "Rename"); }
+    [ -n "$c" ] && { tap_node "$c"; dump || true; c=$(await_text "Rename" 2); }
   fi
   # On API 33 the long-press can leave the row unselected while the overflow remains available.
   # Its explicit Select action is the supported fallback: enter selection mode, tap the folder row,
@@ -379,7 +395,15 @@ op_rename() {
       tap_node "$c"; dump || true
       c=$(find_scroll "$FOLDER" 6) || { fail rename "Select mode opened but $FOLDER could not be reached: $(seen)" ""; return; }
       tap_node "$c"; dump || true
-      c=$(find_text "Rename")
+      c=$(await_text "Rename" 2)
+      if [ -z "$c" ] && find_text "0" >/dev/null; then
+        # The toolbar is up and counts zero, so the tap landed before the list was ready to take a
+        # selection. Tap the row once more; only done when the count is still zero, so a selection
+        # that did register is never toggled back off.
+        c=$(find_scroll "$FOLDER" 3) || { fail rename "Select mode opened but $FOLDER could not be reached: $(seen)" ""; return; }
+        tap_node "$c"; dump || true
+        c=$(await_text "Rename" 2)
+      fi
     fi
   fi
   [ -n "$c" ] || { fail rename "no Rename action after long-press and Select fallback: $(seen)" ""; return; }
