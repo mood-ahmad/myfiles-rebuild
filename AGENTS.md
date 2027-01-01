@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: f6c1e9dd -->
+<!-- state_commit: cd3e6f27 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1566,6 +1566,12 @@ and as the four Actions secrets (`KEYSTORE_B64`, `KEYSTORE_STORE_PASSWORD`, `KEY
 3. **Re-read the whole file after any change to the build or the checks and delete what is no longer true.**
 4. **The measure is the retest**: a fresh agent, no questions, doing one of the real fixes.
 
+**Writes go through one script.** `/workspace/push.sh --base <sha> --message-file <file> --file <repo path>=<local file>`
+is the only path a pass uses to reach the repository: it has no ref option and writes `refs/heads/main` or
+nothing, it refuses to run without the run lock, and it aborts when `main` is no longer the commit the edit was
+built on. It exists because a pass that never read this file pushed to `port/aosp` on the evening of 2027-01-01,
+which this file forbids; a rule only a reader can follow is not a rule.
+
 `tools/check_agents.py` (wired into the build) allows this file to be two commits stale, not five. It also
 requires the `state_commit` marker above to name the commit whose tree this file describes - the commit
 that is HEAD before the one writing it. Forgetting it fails the next CI build, which is the worst place to
@@ -1591,6 +1597,13 @@ command now instead of a count.
   build the section by hand and keep the file's full content in it.
 - **List a patch's files before regenerating it** (`grep '^diff --git' patches/<p>`): a patch holding two
   files, regenerated from one, silently drops the other.
+- **A null guard branches when the register is null.** `if-eqz vX, :label` skips the work when `vX` is
+  null; `if-nez vX, :label` skips it when `vX` is *not* null, which puts the dereference on the path that
+  only runs for a null object. Five guards in `patches/` had it backwards - one in `counters_refresh`, two
+  each in `knox_compat` and `user_id_compat` - so every reflective compatibility shim returned null whenever
+  its receiver existed and would have thrown when it did not, and the counters refresh never ran at all.
+  `tools/check_guard_polarity.py --repo .` reads `patches/` for the shape and `tools/tests/test_guard_polarity.py`
+  runs it; the shape is a two-letter difference in a diff, so it is checked, not read.
 - This smali rejects any register above **v15** whatever `.locals` says - `iget-object` and
   `move-result-object` alike. A fix that needs a temp register has to find one below 16 or move the work
   into a helper.
