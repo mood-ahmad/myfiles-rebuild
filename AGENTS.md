@@ -1299,8 +1299,10 @@ does not declare, and this paragraph used to name an `arch` input that does not 
 or 35; below 33 the APK cannot install), `strip_native` (`true` strips the native libraries for the fast
 judge, and `false` with `api_level=35` is the ARM64-only native APK through ABI translation),
 `resource_rebuild` and `res_from_tree` (both default `1`), `package_suffix` (install beside an earlier
-build), and `verify_run` (a run id whose `native-arm64-apk` artifact is installed unchanged; the shippable
-job does not run without it). A push to `main` runs the whole matrix instead - 33 and 34 stripped, 35 native
+build), `verify_run` (a run id whose `native-arm64-apk` artifact is installed unchanged; the shippable
+job does not run without it), and `first_launch` (`1` reproduces the first launch after a fresh install
+instead of walking: nothing granted, launch, grant while the app is running, and judge the screen that
+follows - P-31). A push to `main` runs the whole matrix instead - 33 and 34 stripped, 35 native
 - and a dispatch runs the one row its inputs describe.
 
 **A run counts only when its `headSha` is the commit being claimed.** The build embeds `build-info.json`

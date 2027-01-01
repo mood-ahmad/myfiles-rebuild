@@ -51,6 +51,10 @@ on:
         description: "Run id whose native-arm64-apk artifact to install UNCHANGED and walk (empty = do not run the shippable job)"
         required: false
         default: ""
+      first_launch:
+        description: "Reproduce the first launch after a fresh install: install with nothing granted, launch, grant while the app is running, and judge the screen that follows (1) instead of walking"
+        required: false
+        default: "0"
 
 jobs:
   # Build once on x86_64: Google's Linux Android SDK native tools (zipalign/aapt2/etc.) are
@@ -244,7 +248,7 @@ jobs:
           disable-animations: true
           # A native job keeps its libraries; a fast job strips them, and the walk must know which one it
           # has before it calls a screen the app cannot show a crash (P-14).
-          script: WALK_NATIVE=${{ matrix.strip_native == 'false' && '1' || '0' }} bash tools/ci/aosp-smoke.sh
+          script: WALK_NATIVE=${{ matrix.strip_native == 'false' && '1' || '0' }} FIRST_LAUNCH=${{ inputs.first_launch == '1' && '1' || '0' }} bash tools/ci/aosp-smoke.sh
 
       # P-04: a run that fails before the walk leaves nothing behind, because the emulator is started by
       # the action above and a boot that never completes is not visible from inside our script. Run
@@ -301,6 +305,7 @@ jobs:
             walk/after-ops-*
             walk/expect-candidates.tsv
             walk/first-*.txt
+            first-launch
           if-no-files-found: warn
 
       # An artifact is only readable by someone holding a token: even on a public repository the download
@@ -320,7 +325,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/reports"
           for f in walk/report.txt walk/crashes.txt walk/fileops.txt walk/fileops-crash.txt \
                    walk/after-walk-* walk/after-ops-* walk/expect-candidates.tsv walk/ui-ops*.xml \
-                   install.log launch.log sdk.txt apk-sha256.txt launcher-anr-recovery.txt launcher-anr.xml; do
+                   install.log launch.log sdk.txt apk-sha256.txt launcher-anr-recovery.txt launcher-anr.xml \
+                   first-launch/*; do
             [ -e "$f" ] && cp "$f" "$RUNNER_TEMP/reports/" 2>/dev/null
           done
           # The run page shows this without anyone holding a token, which is the point: a run nobody can
