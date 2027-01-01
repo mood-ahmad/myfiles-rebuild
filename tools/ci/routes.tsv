@@ -51,9 +51,12 @@ home/videos	home	Videos	Keep track of all the movies and videos on your phone he
 # entry and `home/install` already walks it, so a route for a tile that does not exist only ever
 # reported "no node matching".
 home/install	home	Install files	Installation files
-home/recent	home	Recent files	
-# home/recent has no expect text: its only distinguishing label is the date-group header ("Today"),
-# which is content, not structure, and the screen carries no breadcrumb of its own. Left empty on purpose.
+home/recent	home	Recent files	Today
+# home/recent asserts "Today", the date-group header of the files the harness itself pushed minutes earlier.
+# It is content rather than structure, and that was the reason it used to be left empty - but the screen has
+# no breadcrumb of its own, so the header is the only thing that tells Recents from any other list, and a
+# wrong screen (the home screen, an empty state, another tab) does not carry it. A route green on nothing is
+# the failure this table exists to prevent, so it carries the one assertion that can fail here.
 home/storage	home	Internal storage	Essentials
 home/manage	home	Manage storage	Large files
 home/search	home	Search	Filters
