@@ -1,19 +1,31 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/operation/OperationService.smali b/smali_classes3/com/sec/android/app/myfiles/presenter/operation/OperationService.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/presenter/operation/OperationService.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/presenter/operation/OperationService.smali
-@@ -482,6 +482,48 @@
+@@ -482,6 +482,11 @@
  
      invoke-static {v0, v1}, Leh/a;->q(Ljava/lang/String;Ljava/lang/String;)V
  
-+    # Every teardown of this service used to drop the queue on the floor. onTimeout() logs and calls
-+    # stopSelf() (OperationService.smali:1267-1300) without touching a single registered operation, and this
-+    # method did the same, so at the platform's dataSync deadline the process could go away with operations
-+    # still queued and a destination half written. Cancelling them here goes through the app's own cancel path
-+    # (qm/k.b(I), :142-186, the call the progress dialog's cancel button makes), whose writer notices the flag
-+    # and deletes the partial destination (cg/a.smali:3924-3944). The registry is in-memory only, so an empty
-+    # map is the normal case after a clean finish: OperationFinishReceiver removes each record at :305.
-+    #
-+    # This belongs here and nowhere else: leaving the screen must not cancel a copy. The activity's teardown
-+    # (OperationDelegate.onDestroy) is a bridge to super and stays one.
++    # A teardown must not drop the queue: both teardown paths cancel through cancelAllOperations(), the same
++    # method the dataSync timeout uses. Leaving the screen must not cancel a copy, so the activity's teardown
++    # (OperationDelegate.onDestroy) stays a bridge to super.
++    invoke-direct {p0}, Lcom/sec/android/app/myfiles/presenter/operation/OperationService;->cancelAllOperations()V
++
+     invoke-super {p0}, Landroid/app/Service;->onDestroy()V
+ 
+     return-void
+@@ -1295,3 +1300,60 @@
+ 
+     return-void
+ .end method
++
++.method private final cancelAllOperations()V
++    .locals 2
++
++    # Every registered operation, cancelled through the app's own cancel call (qm/k.b(I), :142-186 - the call
++    # the progress dialog's cancel button makes). The writer notices the flag and deletes the partial
++    # destination (cg/a.smali:3924-3944), which is why this is worth doing: the cancel posts nothing the user
++    # sees and returns void. The registry is in-memory only and OperationFinishReceiver removes each record at
++    # :305, so an empty map is the normal case after a clean finish.
 +    sget-object v0, Lqm/k;->b:Ljava/util/concurrent/ConcurrentHashMap;
 +
 +    invoke-virtual {v0}, Ljava/util/concurrent/ConcurrentHashMap;->keySet()Ljava/util/Set;
@@ -46,6 +58,19 @@
 +    goto :goto_0
 +
 +    :cond_0
-     invoke-super {p0}, Landroid/app/Service;->onDestroy()V
- 
-     return-void
++    return-void
++.end method
++
++.method public final onTimeout(I)V
++    .locals 2
++
++    # The platform calls this one for a foreground service type with a time limit, dataSync among them. The
++    # class only overrode the API-35 onTimeout(II), so at the dataSync deadline the default handler ran: the
++    # service was never stopped and the queued operations died with the process. Cancel first, then let super
++    # do what it does.
++    invoke-direct {p0}, Lcom/sec/android/app/myfiles/presenter/operation/OperationService;->cancelAllOperations()V
++
++    invoke-super {p0, p1}, Landroid/app/Service;->onTimeout(I)V
++
++    return-void
++.end method
