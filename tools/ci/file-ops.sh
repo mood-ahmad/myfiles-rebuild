@@ -28,7 +28,8 @@
 #   create-special-name  create "ops sp-ace_2" - a space in a name, typed the way a person types it
 #   create-long-name     create a 120-character name; refused is an answer, a crash is not
 #   create-empty-name    confirm the dialog with the field empty; the directory says whether anything was made
-#   create-quoted-name   create a name with a double quote in it, typed through the device shell so it arrives
+#   create-quoted-name   create a name with a double quote in it, typed as SHIFT + APOSTROPHE so it arrives
+#   create-name-taken    create a folder where a file already is; the app must refuse and stay up
 #   open-after-delete    remove the file with adb while its row is on screen, then tap the row
 #
 # Output under $OPS_OUT (default "walk"): fileops.txt, one line per operation with both evidences, the
@@ -849,7 +850,8 @@ SPECIAL_NAME="ops sp-ace_2"
 LONG_NAME=$(printf 'L%.0s' $(seq 1 120))
 QUOTED_NAME='ops"q'
 QUOTED=$QUOTED_NAME
-adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" "$ROOT/$SPECIAL_NAME" "$ROOT/$LONG_NAME" "$ROOT/$QUOTED" </dev/null >/dev/null 2>&1
+COLLIDE=${OPS_COLLIDE:-ops-collide}
+adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" "$ROOT/$SPECIAL_NAME" "$ROOT/$LONG_NAME" "$ROOT/$QUOTED" "$ROOT/$COLLIDE" </dev/null >/dev/null 2>&1
 adb shell rm -f "$ROOT/$NAME" "$ROOT/$PNG" "$ROOT/Download/$NAME" "/sdcard/Pictures/$PNG" "$ROOT/$VIDEO" "/sdcard/Movies/$VIDEO" </dev/null >/dev/null 2>&1
 adb shell mkdir -p "$ROOT/Download" </dev/null >/dev/null 2>&1
 printf 'walk probe\n' > /tmp/walk-probe.txt
@@ -980,7 +982,16 @@ op_create_quoted_name() {
   open_create_dialog || { record "$label" "wall" "no create-folder entry; screen: $(seen)" "no directory check made"; return; }
   # A double quote is the character a name field most often trips on. It has to reach the device shell
   # inside single quotes, or adb's own shell eats it and the app is tested with a name nobody typed.
-  adb shell "input text 'ops\"q'" </dev/null >/dev/null 2>&1
+  # `input text 'ops"q'` reaches the device and loses the quote: KeyCharacterMap turns the other characters into
+  # key events and has nothing for a shifted one, so run 53165243009 recorded the device holding `opsq` - a row
+  # about a name nobody asked for. A quote is SHIFT + APOSTROPHE on the layout the emulator ships, and
+  # `input keycombination` (Android 12 and up) sends exactly that. The fallback below still catches a device
+  # that refuses the combination, so a failure here is recorded, never assumed.
+  adb shell "input text 'ops'" </dev/null >/dev/null 2>&1
+  sleep 1
+  adb shell input keycombination KEYCODE_SHIFT_LEFT KEYCODE_APOSTROPHE </dev/null >/dev/null 2>&1
+  sleep 1
+  adb shell "input text 'q'" </dev/null >/dev/null 2>&1
   sleep 1; dump || true
   shot "$label"
   tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
@@ -1008,8 +1019,10 @@ op_create_quoted_name() {
 op_open_after_delete() {
   local label=open-after-delete c screen
   open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
-  c=$(find_text "Download")
-  [ -n "$c" ] || { record "$label" "wall" "no Download folder in the browser: $(seen)" "no device check made"; return; }
+  # find_scroll, not find_text: run 53165243009 recorded this row as a wall with the storage root on screen and
+  # Download simply below the fold, which is a row that never ran dressed up as a row that could not run.
+  c=$(find_scroll "Download")
+  [ -n "$c" ] || { record "$label" "wall" "no Download folder in the browser after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s): $(seen)" "no device check made"; return; }
   tap_node "$c"; sleep 2; dump || true
   # The row has to be on the screen before the file is removed, or this would be a row about a file that was
   # never listed. Then it is deleted underneath the app - the case where a list is stale and a person taps it.
@@ -1103,6 +1116,38 @@ op_create_special_name
 op_create_long_name
 op_create_empty_name
 op_create_quoted_name
+
+# The error path, which nothing else here touched: every other row asks the app to succeed. This one puts a file
+# where the app is about to create a folder, so the create must fail - and what a person is owed is a message and
+# an app that is still up, not a crash and not a folder that pretends to exist. The device decides the verdict:
+# the path must still be a regular file afterwards.
+#
+# A literal permission failure is not reproducible on this image: /sdcard is a FUSE mount every app with
+# all-files access can write to, and revoking that access would break every row after this one. A name the
+# filesystem cannot honour is the same code path - the create fails and the app has to say so.
+op_create_name_taken() {
+  local label=create-name-taken c screen
+  adb shell "printf 'taken' > '$ROOT/$COLLIDE'" </dev/null >/dev/null 2>&1
+  open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
+  open_create_dialog || { record "$label" "wall" "no create-folder entry; screen: $(seen)" "no directory check made"; return; }
+  adb shell "input text '$COLLIDE'" </dev/null >/dev/null 2>&1
+  sleep 1; dump || true
+  tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
+  sleep 2; dump || true
+  shot "$label"
+  screen=$(seen)
+  if ! alive; then capture_crash; fail "$label" "the process died creating a folder where a file already is" ""; return; fi
+  local kind
+  kind=$(adb shell "ls -ld '$ROOT/$COLLIDE'" </dev/null 2>/dev/null | tr -d '\r' | cut -c1)
+  if [ "$kind" = "d" ]; then
+    fail "$label" "$screen" "$ROOT/$COLLIDE is a directory now - the app replaced a file with a folder instead of refusing"
+  else
+    record "$label" "handled" "$screen" "the create failed and the app stayed up; $ROOT/$COLLIDE is still a file"
+  fi
+  adb shell rm -rf "$ROOT/$COLLIDE" </dev/null >/dev/null 2>&1
+  back; sleep 1
+}
+op_create_name_taken
 op_open_after_delete
 
 echo "== operations =="
