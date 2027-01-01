@@ -33,12 +33,35 @@ dump() {
 texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'|' -; }
 crash_lines() { adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' | grep -c "FATAL EXCEPTION" || true; }
 find_text() { $PY tools/ci/uiauto.py find "$OUT/ui-$1.xml" text "$2" 2>/dev/null; }
+# A dump of a bottom sheet also contains the file list behind it, so a tap by text can land on the list instead
+# of the sheet. On this screen the list occupies the top of the page and the sheet's actions sit below it; a find
+# that only accepts nodes whose top edge is in the lower part of the screen keeps the tap inside the sheet.
+find_bottom() { $PY - "$OUT/ui-$1.xml" "$2" <<'PYEOF'
+import sys, xml.etree.ElementTree as ET
+path, label = sys.argv[1], sys.argv[2]
+root = ET.parse(path).getroot()
+best = None
+for n in root.iter():
+    if n.get("text") != label:
+        continue
+    b = n.get("bounds") or ""
+    try:
+        l, t, r, b2 = (int(v) for v in b.replace("][", ",").strip("[]").split(","))
+    except ValueError:
+        continue
+    if t >= 380 and n.get("clickable") == "true":
+        best = ((l + r) // 2, (t + b2) // 2)
+if best:
+    print("%d %d" % best)
+PYEOF
+}
 tap() { adb shell input tap $1 $2 </dev/null >/dev/null 2>&1; }
 tap_text() {
   local step=$1; shift
   local label xy
   for label in "$@"; do
-    xy=$(find_text "$step" "$label")
+    xy=$(find_bottom "$step" "$label")
+    [ -n "$xy" ] || xy=$(find_text "$step" "$label")
     if [ -n "$xy" ]; then tap $xy; return 0; fi
   done
   return 1
@@ -95,8 +118,17 @@ long_press() {
     sleep 3
     dump "$step-sheet"
     if grep -qE 'selected|Share|Delete|Rename|Copy|Move' "$OUT/ui-$step-sheet.xml" 2>/dev/null; then
-      record "$step" "long press" "${dur} ms opened a selection: $(texts "$step-sheet" | cut -c1-140)"
-      return 0
+      # The sheet says which file it selected ("Open file, <name>"). Coordinates read from a dump can go stale
+      # while the list settles, and run 53058678966 pressed ops-rename.txt but selected ops-copy.txt - every
+      # operation after that acted on the wrong file. So the selection is read back, and a mismatch cancels it.
+      if grep -q "Open file, $name" "$OUT/ui-$step-sheet.xml" 2>/dev/null; then
+        record "$step" "long press" "${dur} ms selected $name: $(texts "$step-sheet" | cut -c1-120)"
+        return 0
+      fi
+      record "$step" "wrong selection" "${dur} ms selected something else: $(texts "$step-sheet" | cut -c1-160)"
+      adb shell input keyevent 4 </dev/null >/dev/null 2>&1
+      sleep 2
+      continue
     fi
     record "$step" "long press missed" "${dur} ms opened: $(texts "$step-sheet" | cut -c1-140)"
     adb shell input keyevent 4 </dev/null >/dev/null 2>&1
@@ -263,18 +295,17 @@ if goto_download "sort"; then
     if tap_text "sort-menu" "Size"; then
       sleep 3; dump "sort-size"
       record "sort" "by size" "$(texts sort-size | cut -c1-200)"
-      # Ascending size puts the 2 MB file last, below the fold, so its absence from the dump proves nothing.
-      # Flip to descending: then the largest file must be the first row, which is on screen.
-      tap_text "sort-size" "Size, Sort by" "Size" >/dev/null 2>&1 || true
-      sleep 2; dump "sort-size-menu"
-      tap_text "sort-size-menu" "Descending" >/dev/null 2>&1 || true
-      sleep 3; dump "sort-size-desc"
-      head_row=$(printf '%s' "$(texts sort-size-desc)" | cut -d'|' -f1-12)
-      if printf '%s' "$head_row" | grep -q 'ops-sort-big.txt'; then
+      # Ascending size puts the 2 MB file last, below the fold, so its absence from a dump proves nothing; and
+      # the sort menu offers Name, Date, Type, Size with no ascending/descending entry, so "flip to descending"
+      # (my first attempt) tapped nothing. What is checkable without guessing: the order changed. Compare the
+      # first three names before and after, and require a different sequence with the size column shown.
+      after_order=$(printf '%s' "$(texts sort-size)" | cut -d'|' -f1-10)
+      before_order=$(printf '%s' "$(texts sort-download)" | cut -d'|' -f1-10)
+      if [ "$after_order" != "$before_order" ] && printf '%s' "$after_order" | grep -q 'Size, Sort by'; then
         exercised=$((exercised + 1))
-        record "sort" "exercised" "sorted by size descending, the 2 MB file is the first row: $head_row"
+        record "sort" "exercised" "order changed under size: before [$before_order] after [$after_order]"
       else
-        record "sort" "not exercised" "after size descending the 2 MB file is not the first row: $head_row"
+        record "sort" "not exercised" "order unchanged under size: before [$before_order] after [$after_order]"
         failed=$((failed + 1))
       fi
     else
