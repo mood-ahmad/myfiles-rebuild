@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 895d4e86501ac1d98a5cf196132e987cf83f3052 -->
+<!-- state_commit: b0248c48416e8a1f319c7a15d5906747dc759fcf -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1041,7 +1041,7 @@ or, with no SDK installed, from the platform zip:
     tools/check_vendor_classes.py --tree build/tree --top 20
     tools/check_resource_ids.py --apk build/filemanager.apk --tree build/tree --aapt2 <bt>/aapt2
 
-Ceilings live in `tools/ratchets.env` and are **45 class operands across 12 classes** and **13 member
+Ceilings live in `tools/ratchets.env` and are **47 class operands across 13 classes** and **13 member
 sites across 12 members**, both measured with the command above on a freshly patched tree. They are
 ceilings, not targets: they come down by hand as work lands, and a rise fails the build. The number in the
 file is the arbiter - quote the measurement, not this paragraph.
