@@ -112,6 +112,11 @@ def scan(path, root):
             if t.startswith(('return-object', 'iput-object')) and reg in t.split():
                 verdict = 'escapes'
                 break
+            # Kotlin's use {} compiles to a catchall that closes through sg/z1.e(Closeable, Throwable), so a
+            # site closed that way is closed on the exception path too - the strongest shape, not a leak.
+            if t.startswith('invoke-') and 'Lsg/z1;->e(' in t and re.search(r'\{[^}]*\b%s\b' % re.escape(reg), t):
+                verdict = 'closed'
+                break
             if t.startswith('invoke-') and ('->%s(' % '|->'.join(closes) in t or any('->%s(' % c in t for c in closes)):
                 body = t
                 if re.search(r'\{[^}]*\b%s\b' % re.escape(reg), body):
