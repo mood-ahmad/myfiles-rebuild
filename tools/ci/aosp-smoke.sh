@@ -137,6 +137,17 @@ if [ "${WALK:-1}" = "1" ]; then
     | base64 -d > /tmp/walk-probe.png
   adb shell mkdir -p /sdcard/Pictures </dev/null >/dev/null 2>&1
   adb push /tmp/walk-probe.png /sdcard/Pictures/walk-probe.png </dev/null >/dev/null 2>&1
+
+  # A PDF probe, so the document viewer is exercised on a plain AOSP image: nothing on the device
+  # resolves a PDF, so the app's own PdfViewerActivity is the fallback the hasDefaultApp() logic picks,
+  # and that is the one place Samsung's PDF stack has to work without Samsung's firmware. The file is a
+  # real one-page PDF with a correct xref (checked with pdftotext before it was embedded), not a stub
+  # with a .pdf name.
+  printf '%s' 'JVBERi0xLjQKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbMyAwIFJdL0NvdW50IDE+PgplbmRvYmoKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL01lZGlhQm94WzAgMCAzMDAgMjAwXS9Db250ZW50cyA0IDAgUi9SZXNvdXJjZXM8PC9Gb250PDwvRjEgNSAwIFI+Pj4+Pj4KZW5kb2JqCjQgMCBvYmoKPDwvTGVuZ3RoIDQwPj5zdHJlYW0KQlQgL0YxIDE4IFRmIDMwIDEyMCBUZCAoUERGIHByb2JlKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCjUgMCBvYmoKPDwvVHlwZS9Gb250L1N1YnR5cGUvVHlwZTEvQmFzZUZvbnQvSGVsdmV0aWNhPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU0IDAwMDAwIG4gCjAwMDAwMDAxMDUgMDAwMDAgbiAKMDAwMDAwMDIxNyAwMDAwMCBuIAowMDAwMDAwMzA0IDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA2L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzY3CiUlRU9GCg==' | base64 -d > /tmp/walk-probe.pdf
+  adb shell mkdir -p /sdcard/Documents </dev/null >/dev/null 2>&1
+  adb push /tmp/walk-probe.pdf /sdcard/Documents/walk-probe.pdf </dev/null >/dev/null 2>&1
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
+    -d file:///sdcard/Documents/walk-probe.pdf </dev/null >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
     -d file:///sdcard/Pictures/walk-probe.png </dev/null >/dev/null 2>&1
   PKG="$PKG" ACT="$ACT" bash tools/ci/ui-walk.sh

@@ -20,6 +20,7 @@
 #   move            move the probe file into the folder, check it left the source
 #   open-text       open the probe text file, check the viewer shows its content
 #   open-image      open the probe png, check the viewer shows something and did not crash
+#   open-pdf        open the probe pdf, check a document viewer is in front and did not crash
 #   delete          delete the folder, check it is gone from the filesystem
 #   create-special-name  create "ops sp-ace_2" - a space in a name, typed the way a person types it
 #   create-long-name     create a 120-character name; refused is an answer, a crash is not
@@ -41,6 +42,7 @@ PY=${PYTHON:-python3}
 ROOT=/sdcard
 NAME=${OPS_FILE:-walk-probe.txt}
 PNG=${OPS_PNG:-walk-probe.png}
+PDF=${OPS_PDF:-walk-probe.pdf}
 FOLDER=${OPS_FOLDER:-ops-folder}
 RENAMED=${OPS_RENAMED:-ops-renamed}
 
@@ -486,6 +488,37 @@ op_open_image() {
   back; sleep 2
 }
 
+op_open_pdf() {
+  local c screen front
+  launch_home || { record open-pdf "wall" "could not launch" "no device check made"; return; }
+  c=$(find_scroll "Docs") || { fail open-pdf "no Documents tile: $(seen)" ""; return; }
+  tap_node "$c"; sleep 2; dump || true
+  c=$(find_scroll "$PDF") || { fail open-pdf "$(row_missing "$PDF" 6) in Documents: $(seen)" ""; return; }
+  tap_node "$c"; sleep 6; dump || true
+  if ! alive; then capture_crash; fail open-pdf "the process died opening $PDF" ""; return; fi
+  shot open-pdf
+  screen=$(seen)
+  # A PDF is the one document type nothing on a plain AOSP image resolves, so the app's own
+  # PdfViewerActivity is what hasDefaultApp() falls back to - which makes this the test of whether
+  # Samsung's PDF stack works without Samsung's firmware. The row names the activity that opened and
+  # fails when our own file list is still in front.
+  front=$(resumed)
+  case "$front" in
+    *PdfViewerActivity*|*DocumentViewer*|*document.*Activity*)
+      record open-pdf "worked" "$( [ -n "$screen" ] && printf '%s' "$screen" || printf '(no text nodes)' )" \
+        "the app's own document viewer is in front: $front" ;;
+    *"$PKG"*)
+      fail open-pdf "$( [ -n "$screen" ] && printf '%s' "$screen" || printf '(no text nodes)' )" \
+        "the tap opened nothing: our own screen is still in front: $front" ;;
+    "")
+      fail open-pdf "(no text nodes)" "could not read the resumed activity, so nothing says what opened" ;;
+    *)
+      record open-pdf "worked" "$( [ -n "$screen" ] && printf '%s' "$screen" || printf '(no text nodes)' )" \
+        "the document was handed to another app: $front" ;;
+  esac
+  back; sleep 2
+}
+
 op_delete() {
   local c rc screen before after
   needs rename || { blocked delete "rename did not work, so there is no $RENAMED folder to delete"; return; }
@@ -590,6 +623,7 @@ op_copy
 op_move
 op_open_text
 op_open_image
+op_open_pdf
 op_delete
 op_create_special_name
 op_create_long_name
