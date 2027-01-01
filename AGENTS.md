@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 50f12bcf1909cf52ceebfc9410136c44da66c1b2 -->
+<!-- state_commit: dce0a1dd790092521687b328950634a96653076d -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -264,7 +264,7 @@ which is one commit too late, again. It uses the pathlib form the file already u
 
 ## Where the work stands (2027-01-01)
 
-**P-31 has a cause and a fix (2027-01-01).** Run `53167458926` reproduced the black first launch on the grant path and its log names the defect: `afterAcquirePermissions()` calls `enterPage(false)`, and that path is exactly the one where `onCreate` returned before building a page, so no page is ever entered - `needEnterPage - false` and then no `replaceFragment`, no `HomePage`, while the second launch logs `true` and both. The argument is `true` now, and the pass proves it at both levels: `53169916894` (api34) and `53170923888` (api33) both read the home screen with all eight categories at 15 s, at 30 s and after re-entering, where `53167458926` on the same pass read one label, `My Files`. The shippable artifact is the remaining proof, and the shippable job takes `first_launch=1` with `verify_run`.
+**P-31 has a cause and a fix (2027-01-01).** Run `53167458926` reproduced the black first launch on the grant path and its log names the defect: `afterAcquirePermissions()` calls `enterPage(false)`, and that path is exactly the one where `onCreate` returned before building a page, so no page is ever entered - `needEnterPage - false` and then no `replaceFragment`, no `HomePage`, while the second launch logs `true` and both. The argument is `true` now, and the pass proves it at both levels: `53169916894` (api34) and `53170923888` (api33) both read the home screen with all eight categories at 15 s, at 30 s and after re-entering, where `53167458926` on the same pass read one label, `My Files`. The shippable artifact is proved too: run `53172864814`'s shippable job installed the arm64 APK (`Performing Streamed Install` / `Success`) and its `walk/report.txt` reads `first-launch ok content PASS: the home screen is up: all 8 categories, 21 labels on screen`.
 
 **The PDF refusal is merged, and the first launch after an install is now a measurement (2027-01-01).** The
 owner's PDF-refusal series from `port/aosp` is on `main` as `1607e9ad` with his authorship, under three

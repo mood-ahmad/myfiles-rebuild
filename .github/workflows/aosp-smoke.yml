@@ -455,6 +455,7 @@ jobs:
           name: shippable-api${{ matrix.api_level }}
           path: |
             walk/
+            first-launch
             install.log
             launch.log
           if-no-files-found: warn
