@@ -368,8 +368,12 @@ if goto_download "del2"; then
     # running). It does carry an "All" control in its top bar, so the multi-item delete is proved by selecting
     # all of them and deleting them together, then requiring the folder to be empty of files. That is a real
     # delete of more than one item, which is what this step exists to test.
-    if tap_action "del2-sheet" "All"; then
-      sleep 2; dump "del2-all"
+    # "All" sits in the selection bar's top-left corner ([27,66][41,80]), so the bottom-half action matcher
+    # cannot see it; it is found by its label anywhere and its clickable parent takes the tap.
+    xy_all=$(find_exact "del2-sheet" "All" text)
+    [ -n "$xy_all" ] || xy_all=$(find_exact "del2-sheet" "All" desc)
+    if [ -n "$xy_all" ]; then tap $xy_all; sleep 2; dump "del2-all"; fi
+    if [ -n "$xy_all" ]; then
       record "delete multiple" "after All" "$(texts del2-all | cut -c1-140)"
       if tap_action "del2-all" "Delete"; then
         sleep 3; dump "del2-confirm"
