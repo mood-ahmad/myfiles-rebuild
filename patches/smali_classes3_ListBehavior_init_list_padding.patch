@@ -1,21 +1,16 @@
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali	2027-01-01 08:15:09.915776326 +0200
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali	2027-01-01 08:15:09.921607723 +0200
-@@ -2503,6 +2503,17 @@
-
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali
+@@ -2501,8 +2501,12 @@
+ 
+     move-result-object p2
+ 
      invoke-virtual {p2, p0}, Lcom/sec/android/app/myfiles/ui/manager/ListMarginManager;->addOnMarginChangedListener(Lcom/sec/android/app/myfiles/ui/manager/ListMarginManager$OnMarginChangedListener;)V
-
-+    # The list's padding is not an inset-dependent value: the decoration that reserves the path bar's height
-+    # (path_indicator_height + 8dp) is attached from initRecyclerViewPadding, and that method used to be
-+    # reached only as a side effect of a bottom-inset change. On 14 the window-inset listener on the content
-+    # frame is attached and never called, so nothing ever initialised the padding: the list had no top inset,
-+    # and the first row - the sort bar - was laid out at the list's top edge, under the breadcrumb, where it
-+    # could not be seen or tapped. Initialise it here, where the list is built on every level.
-+    # initRecyclerViewPadding removes the decoration and re-adds it, so the inset path can still call it later.
+ 
++    # The path-bar reservation is constant; do not wait for a window-inset callback to attach it.
 +    const/4 v0, 0x0
 +
 +    invoke-virtual {p0, v0}, Lcom/sec/android/app/myfiles/ui/pages/filelist/ListBehavior;->initRecyclerViewPadding(Ljava/lang/Integer;)V
-+
      iget-object p2, p0, Lcom/sec/android/app/myfiles/ui/pages/filelist/ListBehavior;->listItemHandler:Lmk/l;
-
+ 
      check-cast p2, Lmk/k;
