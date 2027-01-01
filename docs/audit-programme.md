@@ -162,6 +162,15 @@ over the compat classes and the build steps, looking for a second path to the sa
 `FATAL EXCEPTION` in the harness's own instrumentation is a finding even when the run is green - the api34 run
 on 2026-12-31 carried a UiAutomation "Bad file descriptor" that nothing else would have shown.
 
+**Where it stands (2027-01-01).** Run `53111372588` (`dbe21643`), all three levels: `crashes.txt`,
+`walk/crashes.txt`, `after-walk-crash-buffer.txt` and `after-ops-crash-buffer.txt` are empty everywhere, and no
+logcat line contains `FATAL EXCEPTION` or `ANR in`. The app's own exceptions in those logs are two kinds, both
+absence branches doing their job: `PackageCheckUtils` probing `com.samsung.android.scs`, `...samsungapps` and
+`...networkstoragemanager` (none of which exist on AOSP), and a `SecurityException` from `Failed to find
+provider sectrash for user 0` - Samsung's Trash provider. That last one is why the storage screens read `Trash
+0 B`, and it is the reason a `home/trash` route was added: nothing has ever tapped Trash, and a provider that
+is absent is exactly where a fallback is worth proving.
+
 **Done when.** Each judged run has its buffers read and anything unexpected is named in the ledger.
 
 ## 7. File operations under the edge cases
