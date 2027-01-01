@@ -225,12 +225,22 @@ jobs:
           exit 1
 
       - name: Enable KVM
-        if: env.APK != ''
+        if: env.APK != '' && matrix.arch != 'arm64-v8a'
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
             | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+
+      - name: Inspect native ARM64 virtualization
+        if: env.APK != '' && matrix.arch == 'arm64-v8a'
+        run: |
+          uname -m
+          if [ -c /dev/kvm ]; then
+            ls -l /dev/kvm
+          else
+            echo "::warning::/dev/kvm is not exposed; the emulator will attempt its default ARM64 acceleration path"
+          fi
 
       - name: Boot AOSP and install
         if: env.APK != ''
