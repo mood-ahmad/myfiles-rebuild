@@ -43,7 +43,7 @@ check() {  # check <want rc> <route> <screen> <what it proves>
     fail=1
   fi
 }
-check 2 none            "Downloads|Docs"           "no promise is not a verdict"
+check 0 none            "Downloads|Docs"           "no promise is recorded, not judged - the arm that records it decides"
 check 0 probe           "File management|Advanced" "a promise on the screen is kept"
 check 1 probe           "Downloads|Docs"           "a promise that is absent is broken"
 check 0 empty           "No items|Advanced"        "an empty: promise is kept by the empty-state text"
