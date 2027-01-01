@@ -63,8 +63,8 @@ class ManageStorageNavigationTests(unittest.TestCase):
         # This must be a zero-context insertion immediately after the super call. Merely
         # finding setIntent somewhere in the patch would let it land in another method and
         # leave xm.l.y() cloning the stale Activity.getIntent().
-        self.assertIn("@@ -3435,0 +3471,4 @@", source)
-        insertion = source.split("@@ -3435,0 +3471,4 @@", 1)[1].split("\ndiff --git ", 1)[0]
+        self.assertIn("@@ -3435,0 +3460,4 @@", source)
+        insertion = source.split("@@ -3435,0 +3460,4 @@", 1)[1].split("\ndiff --git ", 1)[0]
         self.assertIn("+    invoke-virtual {p0, p1}, Landroid/app/Activity;->setIntent(Landroid/content/Intent;)V",
                       insertion)
         main = os.path.join(ROOT, "tree", "smali_classes3", "com", "sec", "android",
