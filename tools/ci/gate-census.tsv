@@ -59,3 +59,7 @@ ui-walk judge_expect: @blank-screen	ui-walk.sh	the screen carries real text, so 
 ui-walk judge_expect: @image-opened	ui-walk.sh	the arm itself cannot fail - it returns 0 by design and says so; the decision is at ui-walk.sh:548-585, which needs adb to drive [the real check is elsewhere, and untested]	-	not-a-judge
 ui-walk judge_expect: no promise recorded	ui-walk.sh	a route with no promise is not written to expect-candidates.tsv	tests/test_walk_verdict.sh	proved
 ui-walk judge_expect: plain text	ui-walk.sh	the promised text is not on the screen	tests/test_walk_verdict.sh	proved
+# 2027-01-01, after the 44 rows above were measured at a1cb504c: two gates have landed since and both are proved by
+# their own tests. The counts in the header above are the 44 measured then; the live count is 46 gates, 36 proved.
+tools/ci/run_readiness.py	verify.sh	a commit on this branch lands on no failure site in run-readiness.tsv	tests/test_run_readiness.py	proved
+tools/ci/swallowed_catch.py	verify.sh	a catch in the app package is missing from swallowed-catch.tsv, differs from its recorded class, a judgement names a file or method that is gone, or a silent catch has no reading recorded	tests/test_swallowed_catch.py	proved

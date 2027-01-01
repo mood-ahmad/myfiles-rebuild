@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b3df9c32a688e4ed7e04a2221b292a73fd554711 -->
+<!-- state_commit: 655a12c060367804ef5bab45e762864fb012f7c7 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -154,7 +154,7 @@ carrying sixty-four zeroes passed it. The line now says what was checked and whi
 **The operation service cancels its queue when it is torn down (2027-01-01).** `OperationService.onDestroy` used to log and call super with every registered operation still in `qm/k.b`; it now cancels each one through `qm/k.b(I)` before super, so a teardown goes through the app's own cancel path, whose writer deletes the partial destination (`cg/a.smali:3924-3944`). `tools/guards/check_service_teardown.py` runs in `verify.sh` with the tree and fails both when the cancel is removed from the service and when one appears in the activity's teardown - leaving the screen must keep the copy running. The patch is `patches/smali_classes3_OperationService_cancel_on_teardown.patch`, ORDER now names 104, and the fix is **verification-pending**: the assembler gate builds it, no device has run it.
 
 **The patch set applies, and no wrapper is orphaned (2027-01-01).** `patches/apply.sh` on a clean
-decode of the head applies all 87 patches at zero offset, dry-run first, which is the check the build does
+decode of the head applies all 90 patches at zero offset, dry-run first, which is the check the build does
 at step 4 and the one a patch collision fails. Against that patched tree every `ui/compat` wrapper has a
 caller - the three `*Compat` classes with none are library classes (`SeslLinearLayoutCompat`,
 `RemoteActionCompat`) and a manifest-declared provider (`EpisodeCompatProvider`), none of them ours - and no
@@ -930,7 +930,7 @@ for `build/tree` and exits 1 telling you to build first or pass a tree.
 
 The order inside `build.sh` matters and is not the order you would guess: the binary manifest and
 `resources.arsc` are patched in place on the base APK's own files before anything is decoded, then the APK
-is decoded to `build/tree`, then `patches/apply.sh` applies all 87 patches (each dry-run first, at zero
+is decoded to `build/tree`, then `patches/apply.sh` applies all 90 patches (each dry-run first, at zero
 offset, no fuzz), then the smali is compiled to dex, the zip is repacked, aligned and signed, and finally
 `tools/check-release.py` compares the artifact with the commit it names, the certificate with the project
 fingerprint and the tree's cleanliness.
@@ -942,7 +942,10 @@ API floor and guard polarity (`check_api_level.py`, `check_guards.py`), content:
 (`check_resource_ids.py`). `tools/verify.sh` runs the source-tree gates against an existing decode, then runs the API-floor and
 guard-polarity gates when `API_XML` is supplied, and the resource/authority gates when the built APK,
 `AAPT2` and authority map are supplied. It is not a substitute for `build.sh`'s final manifest, archive,
-signing and release-provenance checks.
+signing and release-provenance checks. One of the gates it runs is the app-package catch census,
+`tools/ci/swallowed_catch.py --check`: it fails on a catch in `com/sec/android/app/myfiles` that
+`tools/ci/swallowed-catch.tsv` does not record, and on any handler that does nothing observable and has no
+reading written beside it.
 
 `ALLOW_FOREIGN_CERT=1` relaxes only the certificate comparison, for a local build signed with a throwaway
 key. The workflow never sets it.

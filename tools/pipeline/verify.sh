@@ -116,6 +116,15 @@ if [ $? -eq 0 ]; then say "service teardown" "OK"; else say "service teardown" "
 out=$("$PYTHON" "$ROOT/tools/ci/run_readiness.py" --check 2>&1)
 if [ $? -eq 0 ]; then say "run readiness" "OK"; else say "run readiness" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3f. Every catch in the app package must have a class, and every catch that does nothing observable must have a
+#     reading recorded beside it: that is the defect class a census of catches exists to find, and the one that
+#     arrives silently. tools/ci/swallowed-catch.tsv is generated from the built tree by the same script.
+out=$("$PYTHON" "$ROOT/tools/ci/swallowed_catch.py" --check --require-patched --tree "$TREE" 2>&1)
+rc=$?
+if [ $rc -eq 0 ]; then say "swallowed catches" "OK"
+elif [ $rc -eq 2 ]; then say "swallowed catches" "SKIPPED (this tree is a base decode; the census is measured on the built tree)"
+else say "swallowed catches" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

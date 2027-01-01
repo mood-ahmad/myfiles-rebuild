@@ -62,6 +62,8 @@ number to re-measure before quoting.
 | F-053 | The app tells the user its trash expires and this APK contains nothing that expires it. `local_trash_notify_content_30days_warning` (id `0x7f13035b`) reads "These items will be permanently deleted after 30 days" and is shown by `TrashFileListAdapter.makeNotifyText` (`TrashFileListAdapter.smali:586`). The deletion is not in this APK: the 30-day constant `0x9a7ec800` appears in exactly four classes and all four are recent-files or suggestion queries (`di/b1.m(Lug/i, Lug/g)` is a Room DAO over `from`/`to`; `ji/e` is the suggestion-card provider; `di/w0.call()`; `yk/a0`), no code in the tree deletes an entry under the trash path by age. **Corrected 2027-01-01: there IS a user-initiated empty.** `MenuType.EMPTY_TRASH` (`0xe6`) is wired at `ContextMenuHelper.smali:800` and `MenuOperatorFactory.smali:582`, and `EmptyMenuExecutor` deletes the entries and then their database rows (`removeTrashDbItems`, `EmptyMenuExecutor.smali:218-256`), so the trash can be emptied by hand; what is missing is only the automatic expiry the notice promises. (`menu_trash`, `0x7f1303f0`, is the page title at `TrashFileListPage.smali:210` and `ManageStorageTrashListPolicy.smali:84` - not an action.) The app does declare `com.sec.android.app.myfiles.permission.MANAGE_TRASH`, so the owner of the expiry may be a component outside this APK | `TrashFileListAdapter.smali:586`; `res/values/strings.xml`; `si/b.smali:2306-2783` (the trash layout, which nothing here ages out) | **OPEN, measured, no fix proposed**: the promise is in the UI and the deletion is not in the app. Two readings remain and the APK cannot separate them - a platform component deletes aged items (and the app is right to promise it), or nothing does (and the trash grows without bound against a text the app shows). Settling it needs the device's trash after 30 days, or a Samsung component's behaviour; neither is a read. F-052's earlier guess that `ji/e.f` was a purge candidate was wrong and is corrected there | `smali si/`, `smali ji/`, `smali di/`, `res/values/strings.xml` |
 | F-054 | The progress notification's lifetime hangs on one static counter that three paths decrement. `qm/p.F` is an `AtomicInteger` (`qm/p.smali:56`) incremented in exactly one place - when an operation starts (`OperationService.smali:1153`) - and decremented in three: `qm/p.g()` when the notification is cancelled (`qm/p.smali:1146`), the finish broadcast (`OperationFinishReceiver.smali:125`), and the service's own notification path (`OperationService.smali:723`). Each of the three guards only against going negative (`if-lez` before `decrementAndGet`), so none of them knows whether *this* operation was already counted out: an operation whose cancel path and finish path both run takes the count down twice. The count is what decides whether the service stops its foreground state or detaches it (`OperationService.smali:138-168`: `stopForeground(1)` when the counter reads 0, `stopForeground(2)` otherwise), so a count that is low by one stops the foreground notification while work is still running, and one broadcast sets it to zero outright (`OperationFinishReceiver.smali:108-113`, sentinel id `0x5f5e0ff`) | `qm/p.smali:56`, `:1146`; `OperationFinishReceiver.smali:108-125`; `OperationService.smali:138-168`, `:723`, `:1153`; `qm/n.smali:61-300` (the handler that posts the updates) | **OPEN, measured, no fix proposed**: three decrements against one increment is a shape that cannot be right, but which pairs actually run for a single operation is a runtime fact - it needs either a run with two concurrent operations or a device. The proved part is the arithmetic: the counter is not per-operation, and the branch it feeds decides a foreground state | `smali qm/`, `smali_classes3/.../presenter/` |
 | F-055 | Four questions can only be settled by a run, and three of them now have a row that settles one on the next run. **The trash notice** is pinned by a `trash_notice` row in `tools/ci/file-ops.sh`, added inside `op_restore` because that is the only moment the trash is known to hold something - the notice is drawn by `TrashFileListAdapter.makeNotifyText` (`:586`), an adapter, so it cannot be asserted on a fresh emulator's empty trash, which is why this is not a walk route. **The trash layout** (deleted file appears in the trash, original gone) is covered by `op_delete` + `op_restore`: the delete row proves the source is gone and the restore row proves the entry came back, which together prove the mirror move. **The restore path** is `op_restore` itself - it opens the Trash, finds the entry, restores, and checks with `ls` that it is back at `$ROOT/$RENAMED`. **The notification counter (F-054) is not expressible in this harness**: the walk has no way to start two operations at once, and a row that claims to test concurrency without it would prove nothing | `tools/ci/file-ops.sh` (`trash_notice`, `op_delete`, `op_restore`); `tools/ci/ui-walk.sh` selectors (`@first`, `@back`, `@scroll`, text, `@blank-screen`, `@image-opened`) | **PENDING THE FIRST RUN**: the `trash_notice` row is new and has never run; its verdict is proved to be able to fail (`tools/tests/test_fileops_verdict.py`, a `failed trash_notice` row is red), and the row itself is red on a device whose trash screen has lost the notice. F-054 stays open and is not routable here | `tools/ci/` |
+
+| F-056 | The swallowed failure, censused. Every `catch`/`catchall` in `com/sec/android/app/myfiles` - 912 of them - classified by what its handler does with the exception it caught: **rethrow 287, enum-map 263, logged 215, propagates 55, probe 52, optional 19, stacktrace-only 6, documented-silent 6, reports-user 4, partial-signal 3, diagnostic 2, silent 0**. Two handlers sit on a path a user depends on and tell nobody: `FileListHelper.continueIfServiceRunning` (`:860`, `:1010`) wraps the whole "pick up the operation that was running when you left" path in one `catch(Exception)` that prints a stack trace and returns, so a throw anywhere in it leaves the file list looking idle while a copy is still running; and `ConfirmDeleteDialogFragment.executeFileCheck` (`:649`, `:650`) drops a chunk of the pre-delete counts, so the numbers that decide "moved to Trash" against "deleted permanently" under-report and a permanent delete of cloud/USB items can be confirmed after a dialog that did not warn. Three more return the API's own failure value: `MyFilesClipDataProvider.openFile`/`openAssetFile` (`:521`, `:614`, `:671`) return a null descriptor, which the framework turns into `FileNotFoundException` at the receiving app - the caller is told, the cause is dropped | `tools/ci/swallowed-catch.tsv` (one row per catch: file, line, exception, method, return type, class, reason); generated by `tools/ci/swallowed_catch.py` from the built tree | **CENSUSED, no fix** - the ranking and the method are the deliverable, as asked. Guarded by `tools/ci/swallowed_catch.py --check`, which fails on a catch the table does not record, on a mismatch, on a stale judgement, and on any silent catch nobody has read (`UNJUDGED`); it runs in `verify.sh` (step 3f) and `tools/tests/test_swallowed_catch.py` proves all four refusals at the tool's own exit code. Deliberate silences are recorded as such with their reason, not counted as defects | app code |
 | F-024 | The only workflow was manual and needed a keystore, so a push ran nothing | `.github/workflows/` | FIXED `143d53dd` (`checks.yml`, toolchain-free, on push and PR) | CI |
 | F-025 | Which patch owns a file, and in what order the patches apply, was discoverable only by reading `apply.sh` and `ORDER` | `patches/` | FIXED `143d53dd` (`tools/patch_ownership.py` reading `ORDER`, `docs/patch-ownership.md`, 212 files mapped) | docs, tools |
 
@@ -1291,3 +1293,125 @@ crashes on tap.
 
 
 morning, ahead of F-044.
+
+## The swallowed failure: every catch in the app package, classified
+
+The defect this section is about never throws. A copy reports success, a print job produces a blank page, a
+delete dialog under-counts: in each case the exception happened, was caught, and nothing downstream could
+tell. The gate census found the same shape in the harness - a check that is green on nothing - and this is its
+twin in the app: a handler that is quiet on everything.
+
+`tools/ci/swallowed-catch.tsv` is the census: one row per `catch`/`catchall` in `com/sec/android/app/myfiles`,
+912 of them, with the file, line, exception type, method, return type, class and - where the class needed a
+reading rather than a pattern - the reason in words. It is generated by `tools/ci/swallowed_catch.py` from the
+built tree, so it can be regenerated and audited rather than trusted.
+
+**What each handler was asked.** Four things settle it: does the handler rethrow, does it reach a log at a
+level anyone reads, does it reach the user, and does it hand the failure back to its caller. A handler that
+does none of the four is the shape this pass was looking for.
+
+| class | count | what it means |
+| --- | --- | --- |
+| rethrow | 287 | the handler rethrows, or the finally rethrows after cleanup |
+| enum-map | 263 | Kotlin's generated `$WhenMappings` switch: `NoSuchFieldError` means the constant moved, the next field is tried |
+| logged | 215 | reaches `android.util.Log` at e, w or i, directly or through the app's own logger |
+| propagates | 55 | hands the throwable to a continuation, a `Result`, or a callback that carries it out of the method |
+| probe | 52 | an optional platform/vendor API; the fallback is the documented default or the AOSP equivalent |
+| optional | 19 | best-effort UI (an icon, a thumbnail, a blur, a view preload); failing it leaves the screen plainer and still correct |
+| stacktrace-only | 6 | `printStackTrace` and nothing else: System.err, no level, nothing a user or caller reads |
+| documented-silent | 6 | silence stated in the file, with the reason |
+| reports-user | 4 | reaches a toast, a dialog or a notification |
+| partial-signal | 3 | returns the API's own failure value, so the framework tells the caller, but the cause is dropped |
+| diagnostic | 2 | written into the dumpsys stream the method exists to produce |
+| silent | 0 | nothing observable at all, unjudged |
+
+**One thing had to be read rather than grepped, and it changes the count.** The app logs through `eh/a`:
+`eh/a.d(tag, msg)` is `Log.e` and `eh/a.b(tag, msg)` is `Log.i`, both routed through `eh/a.o(I, String)`
+(`eh/a.smali:915-990` maps 6 to `Log.e`, 5 to `Log.w`, 4 and 3 to `Log.i`). A classifier that only looks at
+the handler body sees silence in front of a log call one level away, and would have reported 199 handlers as
+swallows that are not. The tool follows one call in, which is why `logged` is 215 and not 16.
+
+### The ranking, by what the user loses
+
+1. **`ui/pages/filelist/FileListHelper.smali:860`, `:1010`** - `continueIfServiceRunning` is the whole
+   "the operation you left running is still running" path: it reads the operation id out of the Intent,
+   restores the progress dialog, and rebinds the listener. All of it is inside one `catch(Exception)` that
+   prints a stack trace and returns. A throw anywhere in it leaves the file list looking idle while a copy or
+   a move is still writing, and the user has no way to tell - the failure mode is a person starting the same
+   copy a second time. This is the top of the list because it is a file operation and it is silent.
+2. **`ui/dialog/ConfirmDeleteDialogFragment.smali:649`, `:650`** - `executeFileCheck` splits the pre-delete
+   check across a thread pool and sums each `FileCheckResult` into the dialog's counts: how many go to Trash,
+   how many are cloud or USB and will be deleted permanently. `ExecutionException` and
+   `InterruptedException` are caught per future, printed, and skipped, so a chunk that failed takes its counts
+   with it. The dialog then under-reports what is about to be destroyed, which is the one place in this app
+   where an under-count is data loss.
+3. **`presenter/providers/MyFilesClipDataProvider.smali:521`, `:614`, `:671`** - `openFile` and
+   `openAssetFile` catch `IOException`, print it, and return null. Returning null is the documented failure
+   value: `ContentResolver` turns it into `FileNotFoundException` at the receiving app, so the caller is told
+   and this is not a silent success. What is lost is the cause - which path, which reason - leaving a stack
+   trace in logcat and a bare "file not found" in the other app.
+4. **`presenter/constant/MenuType.smali:359`** - a reflection scan for the menu id, printing and continuing
+   per field; when no field matches, the menu item has no name.
+5. **`external/videostreaming/HttpServerService.smali:163`** - the local streaming server fails to stop; the
+   service is going away and the socket dies with it.
+6. **`ui/viewer/document/pdf/menu/PdfMenuBuilder.smali:384`** - the "Process text" app list cannot be read, so
+   the submenu item is simply not offered.
+7. **`external_cloud/.../ThumbnailInfo.smali:99`** - a malformed OneDrive thumbnail record yields no URL and
+   the row shows its type icon instead.
+
+### The deliberate ones, recorded so they are not counted as defects
+
+- **52 probes.** The compat shims (`HiddenApiCompat` 44, `KnoxCompat`, `UserIdCompat`, `VersionFieldsCompat`,
+  `SemFloatingFeatureCompat`, `SemWindowManagerCompat`) reflect into Samsung APIs that AOSP does not have and
+  fall back to the documented default. `AccessibilityUtils.isScreenReaderEnabled` is the one with an
+  *equivalent* fallback rather than a default: `semIsScreenReaderEnabled` absent falls to
+  `isEnabled() && isTouchExplorationEnabled()`, the AOSP pair the method is built on. The Quick Share bubble
+  tip, the Windows Link provider probe, and the two `Enum.valueOf` fallbacks for a renamed cloud provider are
+  the same shape. Of `HiddenApiCompat`'s handlers, 13 call `fail()`, which is `Log.w`; the rest return their
+  default with no log at all - deliberate, and named here because it is our own code and a reader could
+  reasonably expect the fallback to be logged everywhere.
+- **19 optional.** A missing package icon in manage-storage, an unrounded drag thumbnail, a blur that falls
+  back to no blur, a view preload that stops at one view, a `Dialog.show()` after the state was saved.
+- **6 documented-silent.** `UpdateChannel`/`UpdateWorker` say it in their header - a failed fetch, a malformed
+  body, no connectivity, no notification permission: no dialog, no retry, no toast. `SearchViewManager`'s
+  `handleVoiceBtn` says it at the site: a plain AOSP image has no speech recognizer, and the process died on
+  that once (run 52953931970); the microphone stays and the tap does nothing. That last one is the only
+  deliberate silence in this list a user can see, and it is worth a message one day - it is not a defect now.
+
+### Three negative results, because they are what the pass was looking for
+
+- **The named shape does not occur.** No handler logs an error and then returns success: zero of the 912 log
+  and then return a true constant. Every one that returns a success value either rethrows first or never
+  caught a failure.
+- **The provider's failure is not silent, only its cause.** Returning a null descriptor is the API's own
+  contract, so the three `partial-signal` rows are a smaller finding than they look, and are ranked third for
+  that reason.
+- **`PageFragment.onResume`'s catch cannot fire.** It wraps `Log.i("VerificationLog", ...)` in a
+  `catch(NoSuchMethodError)`. `Log.i` is a platform method present since API 1, so this is a guard that can
+  only ever be green - our own instrumentation, harmless, and recorded as such rather than as a swallow.
+
+### What this census does not cover, said plainly
+
+The app package is the UI layer. The file-operation engine it drives is not in it: the copy, move, delete and
+extract loops live in `si/b`, `cg/a`, `nl/s`, `ok/j`, `vj/g` and the rest of the obfuscated library, and
+**none of those catches were read in this pass**. So this census clears `com/sec/android/app/myfiles` and says
+nothing about the code that actually writes the bytes. If a copy in this app reports success after failing,
+the handler that hides it is most likely one package over - and that is the next surface, named here so it is
+not mistaken for covered.
+
+### The guard
+
+`tools/ci/swallowed_catch.py --check` runs in `verify.sh` (step 3f) against the tree being verified, and fails
+when a catch in the tree is missing from the table, when a class differs, when a judgement names a file or a
+method that is not there any more, and - the point of the whole thing - when a handler does nothing observable
+and nobody has recorded a reading for it (`UNJUDGED`). On a base decode it exits 2 and the step reports
+SKIPPED with the reason, because the census is measured on the tree the patches produce.
+`tools/tests/test_swallowed_catch.py` drives all of that at the tool's own exit code, on throwaway trees: a
+handler that does nothing is refused, a rethrow is not a swallow, the generated enum switch is not a swallow,
+a handler that logs through `eh/a` counts as logged, a print callback counts as reported, a catch missing
+from the table is a mismatch, a judgement for an absent file is stale, and a base decode is skipped rather
+than failed.
+
+Two numbers in this file were stale and are corrected in the same commit: AGENTS.md said `patches/apply.sh`
+applies 87 patches where `patches/ORDER` names 90, and the gate census was measured before `run_readiness.py`
+and `swallowed_catch.py` landed. Both gates are appended to `tools/ci/gate-census.tsv` with their own tests.
