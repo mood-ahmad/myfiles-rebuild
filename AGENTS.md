@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: ffc6242cf77c4caf77e703080c9cf15c01b6183e -->
+<!-- state_commit: 1c13c28989ead002bd5fc661aba60468ba8ed0c2 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -960,7 +960,7 @@ Reverting is one commit and the flag work stays either way.
 This is the only change in the build that can make the app unusable in a way no code fix can rescue, so a
 green pair at the new default is the proof that matters - not a green pair at the old one.
 
-### The resource half of the next settings page, behind a flag that defaults off
+### The resource half of the next settings page (the flag defaulted off at that commit)
 
 Two commits, `c2303d33` and `5a107b83`, add `RES_FROM_TREE` to the repack step. It exists because the
 repack writes the ORIGINAL zip's entries, so nothing under the tree's `res/` ever reached the APK - and a new
@@ -974,10 +974,12 @@ and the app died at launch on `network_security_config` - and writes those entri
 the original of the same name and adding the ones the original does not have. If the flag is on and that APK
 carries no `res/`, the build stops and says so instead of shipping an archive the table cannot address.
 
-**Default off**, so the shipped build is byte-identical and the green head cannot move: on a normal build the
-only new code that runs is one `os.environ` read. Nothing is built with it until the owner says which of the
-three settings pages he wants; when he does, that page is a row in smali, a route, an expect text only that
-screen carries, and a device run to prove it.
+**Default off at that commit**, so the shipped build was byte-identical and the green head could not move: on
+a normal build the only new code that ran was one `os.environ` read. The default is 1 now - the owner's
+decision, `b849b570`, two sections up - so this is the mechanism that made the settings pages buildable, not a
+switch still waiting to be flipped. What is still waiting on him is which of the three pages he wants; when he
+says, that page is a row in smali, a route, an expect text only that screen carries, and a device run to prove
+it.
 
 ### Green at both levels with the new promises (`b508bc64`)
 
