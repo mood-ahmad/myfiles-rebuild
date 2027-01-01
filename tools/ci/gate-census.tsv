@@ -1,0 +1,58 @@
+# Every gate in this repo, and what would have to be wrong for it to fail, and whether anything in the tree
+# makes exactly that thing wrong and watches it fail. Measured 2027-01-01 on a1cb504c by reading each gate's own
+# exit contract and searching tools/tests for a test that drives its failure.
+#
+# verdicts:
+#   proved          a test drives this gate's failure and asserts it, exit code or decision function
+#   function-level  a test covers the decision function the gate is built from, but nothing runs the gate and
+#                   asserts its exit: a regression in the gate's plumbing (argparse, file paths, exit codes) is
+#                   not caught
+#   no-failure-test a test exists or not, but nothing makes this gate fail: it is only ever seen green
+#   unknown         what would have to be wrong for it to fail could not be stated from the file
+#
+# columns: gate, invoked from, fails when, failure test, verdict
+tools/check_agents.py	build.sh, verify.sh	AGENTS.md's state_commit is not the parent of the last commit that changed it, or is not a commit	-	no-failure-test
+tools/check_api_level.py	build.sh, verify.sh	a call site above the floor is neither baselined nor guarded	tests/test_api_level_blind_spots.py	proved
+tools/check_api_ownership.py	build.sh, verify.sh	a non-framework package calls a framework member above the floor with no inherited-site entry	tests/test_check_api_ownership.py	proved
+tools/check_class_refs.py	build.sh (twice), verify.sh	a patched smali file references a class that is not in the tree	-	no-failure-test
+tools/check_classvalue_probe.py	build.sh, verify.sh	a caller of the two ClassValue constructors appears outside the probe that is allowed to build them	-	no-failure-test
+tools/check_content_authorities.py	build.sh	code names a content:// authority the built manifest does not declare	-	no-failure-test
+tools/check_guards.py	build.sh, verify.sh	a guard is inverted (if-lt where if-ge belongs), so an unguarded site passes as guarded	tests/test_check_guards.py	function-level
+tools/check_hidden_api.py	build.sh	a compat wrapper looks up a member the inventory does not name	-	no-failure-test
+tools/check_manifest_refs.py	build.sh	a resource the manifest references is not in the APK's table	-	no-failure-test
+tools/check_platform_surface.py	ci/platform-surface.sh	a platform surface the app relies on differs from the recorded one	-	no-failure-test
+tools/check_resource_files.py	build.sh	a file-backed resource entry has no decoded file, or a decoded file has no entry	tests/test_resource_files.py	proved
+tools/check_resource_ids.py	build.sh, verify.sh	a resource id referenced in smali is not in public.xml, or an id exists only in a config aapt2 drops	-	no-failure-test
+tools/check_sequenced_collections.py	build.sh, verify.sh	code calls a Java 21 SequencedCollection method, or a baseline entry no longer exists	-	no-failure-test
+tools/check_vendor_classes.py	build.sh, verify.sh	a Samsung/vendor class is the operand of an instruction that resolves it, or a vendor field is read unguarded	tests/test_check_vendor_classes.py	proved
+tools/guards/check_floor_classification.py	verify.sh	the classification drifts from the baseline, a guarded verdict's cited line no longer carries a guard, or a caller count disagrees with the tool	tests/test_floor_classification.py, tests/test_floor_callers.py	proved
+tools/guards/check_service_teardown.py	verify.sh	OperationService.onDestroy does not cancel before super, onTimeout(int) is missing or does not cancel, or the activity's teardown cancels	tests/test_service_teardown.py	proved
+tools/guards/check_update_asset.py	build.sh, verify.sh	update/version.json names a build the pipeline does not produce	tests/test_check_update_asset.py	function-level
+tools/guards/check_api_level.py	- (a second, older copy of the same idea; F-041)	as tools/check_api_level.py	tests/test_api_level_blind_spots.py	proved
+tools/guards/check-release.py	- (not invoked by build.sh or verify.sh)	unknown	-	unknown
+tools/guards/floor_callers.py	by hand, and by check_floor_classification.py --tree	a receiver's declared type is not the declaring class, so the frame is not counted	tests/test_floor_callers.py	proved
+tools/guards/floor_callgraph.py	by hand	a guard is not recognised as a guard (bare try_start, for instance)	tests/test_floor_callgraph_guard.py	function-level
+tools/guards/reach.py	by hand	unknown	-	unknown
+tools/ci/check_walk.py	aosp-smoke.sh	the walk's report disagrees with routes.expected.tsv in either direction	-	no-failure-test
+tools/ci/fileops_verdict.py	file-ops.sh	an operation row is neither ok nor a named wall, or FAILED is set with every row wall	tests/test_fileops_verdict.py	proved
+tools/ci/pdf_native_abi.py	file-ops.sh	no device ABI has a bundled PDF renderer	tests/test_file_ops.py	function-level
+tools/ci/uiauto.py	ui-walk.sh, aosp-smoke.sh	`find` returns nothing for the text, `blank` sees real text	tests/test_uiauto_first.py	function-level
+tools/ci/ui-walk.sh	aosp-smoke.sh	a route's promise is not kept, a route records ok with no judge, a bare ok with no activity check	tests/test_walk_verdict.sh	proved
+tools/ci/file-ops.sh	aosp-smoke.sh	an operation fails or the harness cannot reach the folder browser	tests/test_fileops_verdict.py	proved
+tools/ci/aosp-smoke.sh	workflow	a walk route, a file operation, a crash, or the publish step fails	-	no-failure-test
+tools/ci/update-channel.sh	workflow	the update channel answers with the wrong version or asset	tests/test_ci_command_timeouts.py	function-level
+tools/ci/compress-failure.sh	workflow	a compression failure is not surfaced	tests/test_ci_command_timeouts.py	function-level
+tools/ci/emulator-compress-failure.sh	workflow	as compress-failure.sh, on an emulator	-	no-failure-test
+tools/ci/emulator-update-channel.sh	workflow	as update-channel.sh, on an emulator	-	no-failure-test
+tools/ci/platform-surface.sh	workflow	the platform surface differs from the recording	-	no-failure-test
+tools/ci/prune-reports.sh	ci-reports-retention workflow	an evidence branch is pruned past the retention window	tools/ci/test-prune-reports.sh	proved
+tools/ci/publish-reports.sh	aosp-smoke.sh	the report branch is not updated	tools/ci/test-publish-reports.sh	proved
+tools/ci/test-prune-reports.sh	by hand	unknown	-	unknown
+tools/ci/test-publish-reports.sh	by hand	unknown	-	unknown
+tools/ci/test-workflow-publish-step.sh	by hand	unknown	-	unknown
+# ui-walk.sh judge_expect arms (tools/ci/ui-walk.sh:112-135)
+ui-walk judge_expect: empty:<text>	ui-walk.sh	the section does not carry its own empty-state text	tests/test_walk_verdict.sh	proved
+ui-walk judge_expect: @blank-screen	ui-walk.sh	the screen carries real text, so it is not blank	tests/test_walk_routes.py (table property only)	function-level
+ui-walk judge_expect: @image-opened	ui-walk.sh	the resumed activity is not the image viewer	-	no-failure-test
+ui-walk judge_expect: no promise recorded	ui-walk.sh	a route with no promise is not written to expect-candidates.tsv	tests/test_walk_verdict.sh	proved
+ui-walk judge_expect: plain text	ui-walk.sh	the promised text is not on the screen	tests/test_walk_verdict.sh	proved
