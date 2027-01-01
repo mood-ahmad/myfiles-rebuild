@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 05eeb32c620574f0b6c00f4aeb7dc930b876eb6c -->
+<!-- state_commit: 033eb74374e2c3790e626ad78cde9398191caa6f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1866,7 +1866,7 @@ first family answered rather than counted: `process-lifetime`, with the field na
    for: both are leaks (`di/b.smali:370` is F-072, `qh/b.smali:258` is F-073), and building it turned up five more
    cursor rows - F-067 the androidx suggestion cursor, which reading the whole chain withdrew (the cursor is
    handed to the adapter, whose `w1/a.b(Cursor)` closes the one it replaces at `w1/a.smali:105`), F-068 a dead accessor, F-069 a caller
-   too long to clear, F-070 a wrapper with one leaking caller, F-071 eight cursors dropped in one SDK module -
+   too long to clear, F-070 a wrapper whose second caller is a lambda that forwards the handle (revised, its invokers untraced), F-071 eight cursors dropped in one SDK module -
    fixed in one commit by taking the answer into a fresh register and closing it, eight times. F-072 is fixed
    (`patches/cursor_close_smali_classes3_di_b.patch`, closed after the read on both non-null paths) and F-073 is
    fixed too (`cursor_close_smali_classes3_qh_b.patch`), and the census now reads it `closed`: its scan stops at

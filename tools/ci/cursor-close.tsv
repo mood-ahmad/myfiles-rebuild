@@ -198,7 +198,7 @@ smali_classes3/uh/e.smali	337	a(Landroid/database/Cursor;Landroid/database/Curso
 smali_classes3/wl/c.smali	666	d(Landroid/content/Context;Lbh/h;)V	v7	closed	
 smali_classes3/wl/o.smali	260	a(Landroid/content/Context;Ljava/util/List;)V	v3	closed	
 smali_classes3/xm/f.smali	4057	j0(Landroid/content/Context;Landroid/net/Uri;[Ljava/lang/String;Landroid/os/Bundle;Landroid/os/CancellationSignal;)Landroid/database/Cursor;	p0	handed-out	closed by its callers aj/e.smali:766, HomeStatusLogValue.smali:694 and VideoViewerViewModel.smali:159, each through sg/z1;->e
-smali_classes3/xm/f.smali	4131	k0(Landroid/content/Context;Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;	p0	handed-out	closed by CustomizationServiceReceiver.smali:117 at :249, but column/page/a.smali:295 invoke() never closes it - F-070
+smali_classes3/xm/f.smali	4131	k0(Landroid/content/Context;Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;	p0	handed-out	closed by CustomizationServiceReceiver.smali:117 at :249 through sg/z1;->e; the other caller, column/page/a.smali:295, is a synthetic lambda that returns the cursor to whoever invokes it, so the handle passes on rather than being dropped there - F-070 revised, its callers untraced
 smali_classes3/xm/f.smali	4742	n0(Ljava/util/List;Ljava/util/ArrayList;Ljava/util/ArrayList;)V	v12	closed	
 smali_classes3/xm/l.smali	2209	s(Landroid/content/Context;IZ)J	p1	closed	
 smali_classes3/xm/l.smali	2394	t(ILandroid/content/Context;)J	p1	closed	
