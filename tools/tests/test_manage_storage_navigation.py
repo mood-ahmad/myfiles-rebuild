@@ -144,5 +144,26 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertIn("settings/storage\tok", expected_lines)
 
 
+    def test_permission_handoff_runtime_probe_is_wired_and_keeps_evidence(self):
+        probe = os.path.join(ROOT, "tools", "ci", "manage-storage-handoff.sh")
+        smoke = os.path.join(ROOT, "tools", "ci", "aosp-smoke.sh")
+        workflow = os.path.join(ROOT, ".github", "workflows", "aosp-smoke.yml")
+        with open(probe, encoding="utf-8") as fh:
+            probe_source = fh.read()
+        with open(smoke, encoding="utf-8") as fh:
+            smoke_source = fh.read()
+        with open(workflow, encoding="utf-8") as fh:
+            workflow_source = fh.read()
+
+        self.assertIn("MANAGE_EXTERNAL_STORAGE deny", probe_source)
+        self.assertIn("MANAGE_EXTERNAL_STORAGE allow", probe_source)
+        self.assertIn("com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE", probe_source)
+        self.assertIn("--ez com.mhmdahmd.myfiles.extra.SETTINGS_MANAGE_STORAGE true", probe_source)
+        self.assertIn("com.sec.android.app.myfiles.ui.PermissionActivity", probe_source)
+        self.assertIn('text "Large files"', probe_source)
+        self.assertIn('bash tools/ci/manage-storage-handoff.sh "$PKG" "$ACT"', smoke_source)
+        self.assertIn("manage-storage-handoff", workflow_source)
+
+
 if __name__ == "__main__":
     unittest.main()
