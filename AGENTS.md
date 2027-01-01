@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5432adbba05cdf8b11322560d9f6f3d2c5596901 -->
+<!-- state_commit: be0145c8bea3dc1d118c94363dd353c61efea873 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -948,6 +948,14 @@ record, and on any handler that does nothing observable and has no reading writt
 computed from the tree, not listed - the app package, plus the operation engine, derived from `ih/i` (the
 operation interface) as whatever the executors reach in two calls that also touches a file - so the gate's
 scope and its table cannot disagree.
+
+Its sibling is the discarded-value census, `tools/ci/discarded_result.py --check` (step 3i): a failure can vanish
+without a catch, when a call answers false, -1 or a short count and nobody looks, so every such call in the tree
+is recorded in `tools/ci/discarded-result.tsv` with the verdict on its value and a reading beside it - 161 sites,
+67 of them discarded - and the gate refuses a new site, a vanished one, and a discarded value with no reading.
+`write` and `close` on ordinary streams are deliberately not in it: they return void and throw, so they belong to
+the catch census, and only `PrintStream`/`PrintWriter` (which swallow IO errors into `checkError()`) are counted
+there.
 
 `ALLOW_FOREIGN_CERT=1` relaxes only the certificate comparison, for a local build signed with a throwaway
 key. The workflow never sets it.

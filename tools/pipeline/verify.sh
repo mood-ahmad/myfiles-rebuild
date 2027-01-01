@@ -136,6 +136,15 @@ if [ $? -eq 0 ]; then say "collection counter" "OK"; else say "collection counte
 out=$("$PYTHON" "$ROOT/tools/guards/check_low_space_gate.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "low space gate" "OK"; else say "low space gate" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3i. A failure can also vanish without a catch: a call that answers false, -1 or a short count, and nobody
+#     looks. Every such call in the tree is recorded in tools/ci/discarded-result.tsv with a reading beside it, so
+#     a new one cannot arrive unseen - and the census is the sibling of 3f, not a second copy of it.
+out=$("$PYTHON" "$ROOT/tools/ci/discarded_result.py" --check --tree "$TREE" 2>&1)
+rc=$?
+if [ $rc -eq 0 ]; then say "discarded results" "OK"
+elif [ $rc -eq 2 ]; then say "discarded results" "SKIPPED (this tree is a base decode; the census is measured on the built tree)"
+else say "discarded results" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then
