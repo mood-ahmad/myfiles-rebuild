@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 94a01499495ee1fcb3cece2f0182ab5f192aa095 -->
+<!-- state_commit: 79e464335302e6e1afbabee94e23d4c06d557a24 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -146,6 +146,11 @@ engine. The route promises `Annotation`, which both dumps carry and the file lis
 **The test that guards the shell did not import `re` (2027-01-01).** `94a01499` added the array-read guard
 and the suite went red on the first run of it: `NameError: name 're' is not defined`. Caught by running the
 suite before trusting the push, which is the whole reason the suite runs before every push.
+
+**The guard caught the line it was written for (2027-01-01).** The second `${NATIVE_ONLY[$route]}` read sat
+inside the branch that proves the key exists, so it was safe - and the guard failed it anyway. The rule is
+blunt on purpose: a read carries `:-`, or the suite says no. `79e46433`'s suite was red until this one fixed
+the line, which is the guard doing what a guard is for.
 
 ## Where the work stands (2027-01-01)
 
