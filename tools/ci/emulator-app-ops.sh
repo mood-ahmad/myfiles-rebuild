@@ -36,6 +36,7 @@ crash_lines() { adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' | gre
 # "Internal storage 2.2 GB / 8.0 GB" and wrong for an action label: "Rename" matched "ops-rename.txt" and the tap
 # opened the file (run 53060186128). These two require the whole label, and the bottom variant keeps the tap
 # inside a bottom sheet rather than in the list behind it.
+find_text() { $PY tools/ci/uiauto.py find "$OUT/ui-$1.xml" text "$2" 2>/dev/null; }
 find_exact() { $PY - "$OUT/ui-$1.xml" "$2" "$3" <<'PYEOF'
 import sys, xml.etree.ElementTree as ET
 path, needle, where = sys.argv[1], sys.argv[2], sys.argv[3]
