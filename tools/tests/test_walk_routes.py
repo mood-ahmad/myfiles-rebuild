@@ -70,5 +70,17 @@ class WalkRouteTests(unittest.TestCase):
         self.assertIn("@blank-screen)", walk)
 
 
+    def test_external_image_viewer_may_expose_accessibility_text(self):
+        with open(WALK, encoding="utf-8") as fh:
+            walk = fh.read()
+        start = walk.index('if [ "$(expect_of "$route")" = "@image-opened" ]; then')
+        end = walk.index('if [ "$(expect_of "$route")" = "@blank-screen" ]; then', start)
+        image_branch = walk[start:end]
+        self.assertIn('*"$PKG"*)', image_branch)
+        self.assertIn('the image was handed to the device\'s default viewer', image_branch)
+        self.assertIn('screen: $(texts)', image_branch)
+        self.assertNotIn('if [ "$(is_blank && echo blank || echo content)" != "blank" ]; then\n      record "$route" "wrong-screen"', image_branch,
+                         "external viewers can legitimately expose accessibility text")
+
 if __name__ == "__main__":
     unittest.main()

@@ -495,20 +495,23 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
     fi
     RESUMED=$(adb shell dumpsys activity activities </dev/null 2>/dev/null | grep -m1 -E 'mResumedActivity|topResumedActivity' | tr -d '\r')
     [ -n "$RESUMED" ] || RESUMED=$(focus)
-    if [ "$(is_blank && echo blank || echo content)" != "blank" ]; then
-      record "$route" "wrong-screen" "content" "an image viewer carries no text, but the screen does: $(texts)"
-      SIG[$route]=$(sig)
-      continue
-    fi
     case "$RESUMED" in
       *ImageViewerActivity*)
-        record "$route" "ok" "blank" "our own image viewer is resumed - nothing on this device resolves an image, so the app used its fallback: $RESUMED" ;;
+        # Our own viewer has no accessibility text, so a non-blank dump here is a wrong screen.
+        if [ "$(is_blank && echo blank || echo content)" != "blank" ]; then
+          record "$route" "wrong-screen" "content" "our image viewer should be blank, but the screen has text: $(texts)"
+        else
+          record "$route" "ok" "blank" "our own image viewer is resumed - nothing on this device resolves an image, so the app used its fallback: $RESUMED"
+        fi ;;
       *"$PKG"*)
-        record "$route" "wrong-screen" "blank" "the tap opened nothing: our own screen is still resumed: $RESUMED" ;;
+        record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" "the tap opened nothing: our own screen is still resumed: $RESUMED" ;;
       "")
-        record "$route" "wrong-screen" "blank" "could not read the resumed activity, so nothing says what opened" ;;
+        record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" "could not read the resumed activity, so nothing says what opened" ;;
       *)
-        record "$route" "ok" "blank" "the image was handed to the device's default viewer, which is what the app does when one exists: $RESUMED" ;;
+        # A device's default image viewer may expose title, date, actions or other accessibility text.
+        # Text is not evidence that My Files stayed open; the resumed activity is. Accept the external
+        # viewer whether its dump is blank or populated, and retain the text as evidence.
+        record "$route" "ok" "$(is_blank && echo blank || echo content)" "the image was handed to the device's default viewer, which is what the app does when one exists: $RESUMED; screen: $(texts)" ;;
     esac
     SIG[$route]=$(sig)
     continue
