@@ -59,7 +59,9 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('[{"api_level":"{0}","arch":"{1}","strip_native":"{2}"}]', inputs.api_level || '34', inputs.arch || 'x86_64', inputs.strip_native || 'true')) || fromJSON('[{"api_level":"33","arch":"x86_64","strip_native":"true"},{"api_level":"34","arch":"x86_64","strip_native":"true"},{"api_level":"34","arch":"arm64-v8a","strip_native":"false"}]') }}
-    runs-on: ubuntu-latest
+    # The ARM64 system image cannot boot under QEMU2 on an x86_64 host.
+    # Use a native ARM64 GitHub-hosted runner for the native-library judge.
+    runs-on: ${{ matrix.arch == 'arm64-v8a' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 45
     # The report branch is pushed with the job's own token. Without this the token is whatever the
     # repository default is - read-only on a repository this new - and the push would be refused with a
