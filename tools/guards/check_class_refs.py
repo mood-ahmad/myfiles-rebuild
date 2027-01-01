@@ -22,6 +22,18 @@ import sys
 NAMESPACES = ("com/sec/android/app/myfiles/", "com/moodahmad/")
 REF = re.compile(r"L(com/(?:sec/android/app/myfiles|moodahmad)/[A-Za-z0-9_$/]+);")
 
+# Instructions whose operand is data, not a type. A class name inside a string literal cannot fail at
+# load time - it is text that gets logged or parsed - so counting it as a reference made this check report
+# defects that were not there: the audit's P-32, where `AbsFileRepository`, `DataLoaderParams`,
+# `FileInfo`, `RecentFileInfo` and `EventCallback` were all flagged from method signatures inside log
+# messages ("getFileInfoByFileId(...)Lcom/.../FileInfo;"). A check whose findings are all false cannot
+# fail correctly, and this one is load-bearing: it is what the build uses to catch a patch that calls a
+# class another patch was supposed to add.
+STRING_OPCODE = re.compile(r"^\s*const-string(?:/jumbo)?\s")
+# A line that is nothing but a quoted literal belongs to a string table - a multi-line `filled-new-array`
+# of strings, or an `.array-data` block - and names data, not a type.
+STRING_LITERAL_LINE = re.compile(r'^\s*"[^"]*"\s*,?\s*$')
+
 
 def classes_in_tree(tree):
     found = set()
@@ -58,7 +70,17 @@ def main():
                 continue
             scanned += 1
             with open(path, errors="replace") as fh:
+                in_array_data = False
                 for lineno, line in enumerate(fh, 1):
+                    stripped = line.strip()
+                    if stripped.startswith(".array-data"):
+                        in_array_data = True
+                        continue
+                    if stripped.startswith(".end array-data"):
+                        in_array_data = False
+                        continue
+                    if in_array_data or STRING_OPCODE.match(line) or STRING_LITERAL_LINE.match(line):
+                        continue  # the operand is a string literal, not a type reference
                     for ref in REF.findall(line):
                         if ref not in existing:
                             missing.setdefault(ref, []).append((rel, lineno))
