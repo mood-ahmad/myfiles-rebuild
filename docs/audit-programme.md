@@ -100,6 +100,15 @@ spaces, quotes, slashes-like characters and non-ASCII, a permission failure (rea
 an existing file, and delete-then-open. Each is a scripted step in `tools/ci/file-ops.sh` with its own device
 line, so a failure is a row and not a crash.
 
+**Where it stands (2027-01-01).** Covered by a row with device evidence: names with spaces and the length
+limit (`create-special-name`, `create-long-name`). Covered without a row of its own: overwriting an existing
+file - the move step meets the "Skip | Replace | Rename" dialog and answers Replace, and it is judged by the
+device (the file is in the destination and gone from the source). The caveat is worth writing down: both files
+are the same probe copied from the same source, so the check cannot prove the bytes were rewritten - only that
+the move happened rather than being skipped. Still to build: an empty name, quotes and non-ASCII in a name
+(`adb input text` cannot type non-ASCII at all, so that one needs a decision about what it can prove), a
+permission failure in a read-only directory, and delete-then-open.
+
 **Done when.** Each case has a row in `walk/fileops.txt` with the device-side evidence, at both API levels.
 
 ## 8. API floor, vendor ratchet and unknown baseline drift

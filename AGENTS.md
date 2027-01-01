@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 86141a6d50db4d5fc23e0af491b88a9d6f26a8e2 -->
+<!-- state_commit: 704575b46a88f8d90c3c344b0cf909cbf371b66b -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,14 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2026-12-31)
+
+**The patch set applies, and no wrapper is orphaned (2027-01-01).** `patches/apply.sh` on a clean
+decode of the head applies all 87 patches at zero offset, dry-run first, which is the check the build does
+at step 4 and the one a patch collision fails. Against that patched tree every `ui/compat` wrapper has a
+caller - the three `*Compat` classes with none are library classes (`SeslLinearLayoutCompat`,
+`RemoteActionCompat`) and a manifest-declared provider (`EpisodeCompatProvider`), none of them ours - and no
+two wrappers reach the same Samsung class. Audit item 5's static half is clean; what it cannot see is code
+that is reachable but never taken, which needs a run.
 
 **The artifact list is a pointer now, not a copy (2027-01-01).** The paragraph that listed what the
 artifact carries named eight files; the workflow's `Keep the evidence` step uploads eighteen, so a reader
