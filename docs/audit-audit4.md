@@ -51,7 +51,7 @@ number to re-measure before quoting.
 | F-042 | **RETRACTED by its own author, same day.** Filed as "the copy path never checks free space"; it does. `si/b.smali:1040` calls `Lsn/a;->f(Ljava/io/File;)V`, which is the throwing form of the check: it walks to the nearest existing ancestor, asks `sn/a.d(String)` (a `StatFs` read with the 5 percent / 300 MB..1 GB arithmetic), and throws `ch/f` with `ch/a.V` (out of storage) when the volume is short - the same error the extract path throws. What I measured was that `si/b`, `cg/a` and `sk/*` contain no `StatFs` themselves, which is true and beside the point: the check is delegated to the one class that owns it | `sn/a.smali:362` (`f`), `sn/a.smali:291` (`d`), `si/b.smali:1040` | **NOT A DEFECT.** The lesson is worth the row: I grepped for the mechanism instead of following the call, and filed a row that a single read of the callee would have killed. Every row in this file that names a mechanism should name the call that reaches it | smali si/, sn/ |
 | F-043 | A failed cleanup is only logged. On the write loop's failure path the destination is deleted; when `File.delete()` returns false the only record is the log literal "writeFileWithStream() ] Fail to delete dst file which failed to copy." (`Leh/a;->d`), and the method then rethrows. So the operation does report failure - I first wrote that it reported success and that was wrong, the funnel ends in `throw p2` - but nothing tells the user, or the result, that an incomplete file was left in the folder | `cg/a.smali:3479` (the literal), `cg/a.smali:4176-4186` (exists, delete, `if-nez` -> log), `cg/a.smali:4241` (`throw p2`) | **OPEN, and it is not closable on its own.** The failure is already reported, so a louder message would be noise; what is missing is the leftover file, and the only change that removes it is writing to a temporary sibling - which is F-022, decided and sequenced after the four screens. Fold this row into that change rather than fixing it separately | smali cg/ |
 | F-044 | Two operations on one file can run at the same time, and one's failure path deletes the other's destination. The operation service submits to a shared `ThreadPoolExecutor` built with core 5, max 5 and an unbounded `LinkedBlockingQueue` (`hh/f0.smali:20-30`), and `OperationService.smali:1193` submits to it. Each operation is registered in `qm/k.b` keyed by an `Integer` id (`qm/k.smali:214`, `OperationService.smali:302-308`), and the record itself - `qm/h` - carries no path: its fields are a `String` tag, two interfaces, an int, and so on, and none of them is a source or a destination (`qm/h.smali:7-45`). So there is nothing that could compare a new destination against a running one, and the guard that does exist is about dialogs, not files: `qm/k.a()Z` walks the running operations for `qm/h.u` and its four callers are UI code (`ProgressDialogFragment:1380`, `nl/c:509`, `nl/e:1433`, `j7/g:308`). The write loop then deletes the destination path when its own copy fails (`cg/a.smali:4176-4186`). Two copies to one destination are therefore both allowed, and the one that fails first deletes the file the other is still writing: the survivor keeps writing to a file descriptor for an unlinked inode, finishes, reports success, and the folder has no file in it | `hh/f0.smali:20-30`; `OperationService.smali:1193`, `:302-308`; `qm/k.smali:214`; `qm/h.smali:7-45`; `qm/k.smali:49` (`a()`); `cg/a.smali:4176-4186` | **OPEN** - filed as a lead that reached file:line, not as a proof: no device has run two copies at one destination. What is proved from the tree is that nothing prevents it and that the failure path deletes by path, not by identity. The fix is a per-destination guard or F-022's temporary sibling (which makes the delete target the temporary name, so the other operation's file is untouched); the second is already decided and sequenced | smali qm/, cg/, hh/; the extract window is `vj/g.D` (`vj/g.smali:227`, writer at `:394-404`) - measured 2027-01-01, see "The extract window is not in the library" |
-| F-045 | A move reported failure when the source disappeared underneath it, although the move succeeded. After a successful copy the move deleted the source and threw if `File.delete()` returned false (`si/b.smali:430`, `ch/g` with `ch/a.K`). A source deleted by anything else while the copy was running - the user, another app, the media scanner - left the copy reading from an open descriptor, so the destination was written in full, and then `delete()` returned false because the file was already gone: the operation reported an error while the file did move | `si/b.smali:427-441`; `patches/smali_classes3_si_b_removed_info.patch` | **FIXED** - the owning patch `patches/smali_classes3_si_b_removed_info.patch` now asks first: if the source does not exist at the point of the delete, the state the move wanted is already true, so it takes the success path. The delete and its throw are untouched (the patch removes no line). Proved: all 88 patches apply at zero offset, the guard is in the tree at `si/b.smali:429-437`, the unknown and vendor gates are unchanged (84 pairs / 455 instructions, 47 operands / 13 classes), and the tree assembles at 58,935,582 bytes. The test `tools/tests/test_move_source_already_gone.py` pins the three outcomes to the instructions that produce them. **Verification-pending**: only a device shows the descriptor behaviour - start a large move and delete the source from another app mid-copy; the move must now report success | smali si/ |
+| F-045 | A move reported failure when the source disappeared underneath it, although the move succeeded. After a successful copy the move deleted the source and threw if `File.delete()` returned false (`si/b.smali:430`, `ch/g` with `ch/a.K`). A source deleted by anything else while the copy was running - the user, another app, the media scanner - left the copy reading from an open descriptor, so the destination was written in full, and then `delete()` returned false because the file was already gone: the operation reported an error while the file did move | `si/b.smali:427-441`; `patches/smali_classes3_si_b_removed_info.patch` | **FIXED** - the owning patch `patches/smali_classes3_si_b_removed_info.patch` now asks first: if the source does not exist at the point of the delete, the state the move wanted is already true, so it takes the success path. The delete and its throw are untouched (the patch removes no line). Proved: all 88 patches apply at zero offset, the guard is in the tree at `si/b.smali:429-437`, the unknown and vendor gates are unchanged (84 pairs / 455 instructions, 47 operands / 13 classes), and the tree assembles at 58,935,582 bytes (measured at `d64459ce`, the base that fix was proved on; the current tip's number is in the thirteenth-rebase section). The test `tools/tests/test_move_source_already_gone.py` pins the three outcomes to the instructions that produce them. **Verification-pending**: only a device shows the descriptor behaviour - start a large move and delete the source from another app mid-copy; the move must now report success | smali si/ |
 | F-046 | `settings/general` and `settings/help` do not exist in the shipped app, so the two routes cannot report anything but `missing`. `res/xml/settings_home_page.xml` declares every row the settings screen has - About, Allow mobile data usage, Cloud accounts, Edit home, File management, Advanced, Privacy, Contact us, Customization service, Permissions, Labs, Select text in images, Show cloud files in categories, Show hidden files, Use in-app viewer, Show file summaries, Show on apps screen - and neither General nor Help is among them: not hidden behind `isPreferenceVisible`, absent from the file. `res/values/strings.xml` has no title string for either, only unrelated `smartcard_general_*` and `broker_helper_*` keys | `tree/res/xml/settings_home_page.xml` (the full title and key list); `tree/res/values/strings.xml` | **NOT A DEFECT - never existed.** The two remaining screens of the milestone are rows the shipped app never had, the same shape as Storage and Notifications before his patches added them. What each needs, in the terms the working patches use: a preference in `settings_home_page.xml`, a key and a title string, a route in `tools/ci/routes.tsv`, and whatever page the row opens - all inside `smali_classes3_SettingHome_settings_rows.patch`, which already owns `SettingHome.smali`. Storage and Notifications reached `ok` that way, which is the evidence the shape works | settings, resources |
 | F-047 | Two arms of the walk recorded `ok` without judging anything: the `@scroll` arm and the root arm (`selector` `-`). `settings/bottom` exists to answer whether "About My Files" is below the fold and could report `ok` while the text was absent; the home route could report `ok` on "the process is alive and the dump worked" while standing on another screen | `tools/ci/ui-walk.sh:372`, `tools/ci/ui-walk.sh:388` at `97f29aaf`; `tools/tests/test_walk_verdict.sh` | **FIXED in this branch, verification-pending**: both arms now judge the promise the way the rest of the file does - no expect text records `unverified` with its reason, an absent text records `wrong-screen` naming what was wanted and what was on the screen, only a kept promise records `ok`. Proved by running the test against his file unchanged (`2 ok record(s) with no judge or activity check above them (3 earned)`) and against the fix (`5 earned, 0 bare`). **Verification-pending**: a CI run of the walk, because only a device says what the two arms now record | tools/ci/ |
 | F-048 | The file-operations stage reported success with nothing behind it. Its verdict was a `FAILED` flag plus one of two sentences, and `wall` - the status 13 sites record when the harness cannot reach the folder browser - never set the flag, so a run whose every row was `wall` exited 0 and printed "every file operation worked, checked on the device"; a run with no rows printed the same thing. `tools/ci/aosp-smoke.sh` gates on that exit code, so CI went green | `tools/ci/file-ops.sh` (the verdict block before this commit); `tools/ci/aosp-smoke.sh:256-265`; `tools/tests/test_file_ops.py` | **FIXED in this branch, verification-pending**: the verdict is now `tools/ci/fileops_verdict.py`, which reads the rows and requires every one to be `worked`, `skipped` or `refused`, with at least one row. Proved by mutation before the fix - inverting the failure gate and swapping the two summary sentences both left the suite green (7 tests, 0 failures) - and after it by `tools/tests/test_fileops_verdict.py`: an all-wall tsv exits 1 naming each row, an empty tsv exits 1, a missing file exits 1, a skipped run prints the skipped sentence. **Verification-pending**: one CI run of the stage, because the new exit path has not been through the workflow yet | tools/ci/ |
@@ -559,7 +559,7 @@ Re-measured on `54a7a3bd` after the four ported commits, on the tree described a
 | Samsung members on AOSP types | 13 site(s), 12 member(s) | same tool, `VENDOR_MEMBER_MAX` 13 |
 | manifest | 142 uses-permission in the base, 143 with `--add-permission android.permission.PACKAGE_USAGE_STATS`; size field 109,772 = the file length | the build's own `patch_manifest.py` invocation on `base/myfiles-15.6.03.3.apk` |
 | manifest verification | 189 permission/provider attributes checked, green | `tools/verify_manifest.py --exported-allowlist tools/exported-allowlist.txt` |
-| assembler | 58,936,001 bytes | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` on the tree with all 85 patches |
+| assembler | 58,936,001 bytes at `54a7a3bd`, on the tree with all 85 patches | `java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33` |
 | tests | 58 python tests and 1 shell test, all green | `python -m unittest discover -s tools/tests -p "test_*.py"`, then `bash tools/tests/test_*.sh` |
 | compat lookups | 54 in 7 compat classes, 54 documented | `tools/guards/check_hidden_api.py` against `docs/hidden-api-inventory.md` |
 | manifest fixtures | 11 of 11 | `tools/tests/test_verify_manifest.py` |
@@ -637,6 +637,8 @@ has moved and three have not; F-022's trigger has not fired.
 Re-measured at this base, on the tree with all 88 patches: 55 unknown classes / 84 pairs / 455
 instructions, 47 vendor operands / 13 classes, 13 Samsung members, 54 of 54 compat lookups, 2,042 = 2,042
 resource files, 15 permissions dropped with `verify_manifest` green, and the tree assembles at 58,936,001
+(the same byte count as `54a7a3bd`'s 85-patch tree, which is a coincidence and not a copied cell: the two
+trees differ by three patches and their net size came out equal)
 bytes.
 
 ## The tenth rebase: `9307a74b`
@@ -1029,33 +1031,44 @@ deletion). Named tradeoffs, not substitutes: `TextView.setLineHeight(IF)` has no
 and needs his decision; the `p1/c` velocity sites stay parked, because deleting the 34 path would take 45 to 42
 by quietly reducing behaviour, which he refused.
 
-### The ClassValue sites: not provably unreachable, so not the bootstrap shape
+### The ClassValue sites, proved: a runtime capability shim, not a crash and not dead code
 
-The second site in the queue, and the answer is not the one the first site gave. `java/lang/ClassValue` is
-`since=34` in the API table, so `vu/p` (which subclasses it) cannot load on 33, and `sg/r0` and `sg/z` call
-`ClassValue.get`. What the tree says about reachability:
+The second site in the queue, and the trace that started as "a chain, not a proof" now ends in a proof.
 
-- `vu/p` is constructed in `sg/r0.<init>(Lhr/m;)V` (`sg/r0.smali:55-66`) and in `sg/z.<init>(Lhr/j;)V`
-  (`sg/z.smali:148-163`).
-- Those two constructors are called from `ru/j.smali:32` and `:54` (for `sg/z`) and `ru/j.smali:76`, `:98`
-  (for `sg/r0`). `ru/j` is abstract and referenced by `qn/b`, which androidx appcompat, fragment and
-  recyclerview all reference.
-- The `ClassValue.get` calls themselves sit in `sg/r0.a(Lor/d;Ljava/util/ArrayList;)` (`:253-264`) and
-  `sg/z.f(Lor/d;)` (`:353-364`), and neither has a direct caller anywhere in the tree - both are interface
-  implementations (`androidx/preference/p`, `aq/g`, `an/g`, `ks/z`, `jh/h`), so only interface dispatch can
-  reach them.
+`vu/l.smali` computes its one field at class-init by asking the platform:
 
-That is a chain, not a proof. The walk at 33 covers the settings screen, the search screen and a dozen
-recyclerview lists and does not crash, so the path is evidently not taken by anything the walk does - but
-"the walk did not take it" is not "a user cannot", and this file has been burned before by calling a
-reachable thing unreachable. So this site is **not** the bootstrap shape and is not closed.
+    const-string v0, "java.lang.ClassValue"
+    invoke-static {v0}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
-What closing it would take, recorded rather than attempted: give `vu/p` a pre-34 path (a synchronized map
-cache with the same shape) instead of `ClassValue`, and leave the two `get` call sites dispatching through it.
-That is a rewrite of a library-style cache reached through interface dispatch, on a class the app constructs
-from three different constructors - more risk than the remaining sites justify before the ones that are
-provably dead are gone. It stays in the baseline, and the queue moves to media3 and the MSAL FIDO sites,
-where the first question is the one that closed the bootstrap site: would this ever execute.
+in a try/catch, setting `vu/l.a` true on success and false in `:catchall_0` (`vu/l.smali:13-30`). So `a` is
+true exactly where `java.lang.ClassValue` exists - API 34 and up.
+
+`ru/j.<clinit>` (`ru/j.smali:17-110`) then reads it and picks the implementation:
+
+    sget-boolean v1, Lvu/l;->a:Z
+    if-eqz v1, :cond_0
+    new-instance v2, Lsg/z;      # the ClassValue-based cache
+    invoke-direct {v2, v0}, Lsg/z;-><init>(Lhr/j;)V
+    goto :goto_0
+    :cond_0
+    new-instance v2, Lsg/g1;     # the pre-34 cache
+    invoke-direct {v2, v0}, Lsg/g1;-><init>(Lhr/j;)V
+
+and the same pair for `sg/r0` against `sg/n1` at `:74-105`. So on API 33 neither `sg/z` nor `sg/r0` is
+constructed on this path, `vu/p` (the `ClassValue` subclass) never loads from it, and the two `ClassValue.get`
+calls - which only ever run on an instance of those classes - cannot execute on 33 at all.
+
+That settles it in the useful direction: **not a live 33 crash, and not deletable dead code either**, because
+on 34 the ClassValue cache is the implementation that runs. It is a correct runtime capability shim of the
+same shape as `Api34.smali`, with its pre-34 implementation beside it.
+
+**What that means for the shrink, and it is the important part.** `check_api_level.py` counts call sites
+statically, so a guarded site and an unguarded one look identical in the baseline: the 43 is an inventory of
+above-floor calls, not 43 risks. Closing a guarded site can only be done by making it invisible (reflection),
+which is the stub the order forbids. So the next honest step is not another deletion - it is to mark each
+baseline line guarded or unguarded, with the guard named, so the shrink can be aimed at the sites that are
+actually unguarded and the guarded ones can be recognised as finished work. That is a decision for him, and it
+is the one the four readings were pointing at.
 
 ## The next surface, named before it is read
 
