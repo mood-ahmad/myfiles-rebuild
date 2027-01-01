@@ -307,6 +307,7 @@ jobs:
             # these two lines it wrote them and the artifact dropped them, so the evidence existed nowhere a
             # person could look (run 53116735883, home/trash).
             walk/ui-*.xml
+            walk/logcat-*.txt
             walk/tap-*.txt
             walk/ops-*.png
             walk/shots

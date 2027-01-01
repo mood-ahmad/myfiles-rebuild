@@ -104,6 +104,10 @@ record() {
       if [ -f "$OUT/.pretap.xml" ]; then
         cp "$OUT/.pretap.xml" "$OUT/ui-$(printf '%s' "$1" | tr '/' '_')-before.xml" 2>/dev/null
       fi
+      # And the log from the moment it went wrong. A dump says what the screen looks like; only the app's own
+      # log says why, and it is gone by the time the run ends - logcat.txt is captured at launch, so run
+      # 53183861685's failure had a dump with an empty TextView and no way to ask the app what it had done.
+      timeout 20s adb logcat -d -t 400 > "$OUT/logcat-$(printf '%s' "$1" | tr '/' '_').txt" 2>/dev/null
       ;;
   esac
 }
