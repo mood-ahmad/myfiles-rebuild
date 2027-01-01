@@ -105,6 +105,13 @@ if [ $? -eq 0 ]; then say "update asset" "OK"; else say "update asset" "FAILED";
 out=$("$PYTHON" "$ROOT/tools/guards/check_low_space_gate.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "low space gate" "OK"; else say "low space gate" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3i. A channel write must write the whole buffer: the zip entry writer dropped the count at five sites, so a
+#     short write left the archive's own index describing bytes that are not there. Ported from port5's
+#     dc8b001e. The guard reads the applied tree, so an unapplied patch fails it - which is the tie his own
+#     test does not provide, because that test builds both trees itself.
+out=$("$PYTHON" "$ROOT/tools/guards/check_write_all.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "write all" "OK"; else say "write all" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

@@ -104,3 +104,5 @@ res_values_port_strings.patch
 smali_classes3_ListBehavior_init_list_padding.patch
 smali_classes3_video_editor_guard.patch
 smali_classes3_setting_cloud_account_guard.patch
+smali_classes3_ov_y_write_all.patch
+smali_classes3_ov_k_write_all.patch

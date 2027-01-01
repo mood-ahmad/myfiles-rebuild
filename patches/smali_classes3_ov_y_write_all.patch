@@ -1,0 +1,53 @@
+diff --git a/smali_classes3/ov/y.smali b/smali_classes3/ov/y.smali
+--- a/smali_classes3/ov/y.smali
++++ b/smali_classes3/ov/y.smali
+@@ -1829,7 +1829,7 @@
+ 
+     move-result-object v6
+ 
+-    invoke-interface {v2, v6}, Ljava/nio/channels/SeekableByteChannel;->write(Ljava/nio/ByteBuffer;)I
++    invoke-static {v2, v6}, Lov/y;->a(Ljava/nio/channels/SeekableByteChannel;Ljava/nio/ByteBuffer;)V
+ 
+     new-instance v6, Ljava/util/zip/CRC32;
+ 
+@@ -1915,7 +1915,7 @@
+ 
+     invoke-virtual {v8}, Ljava/nio/ByteBuffer;->flip()Ljava/nio/Buffer;
+ 
+-    invoke-interface {v2, v8}, Ljava/nio/channels/SeekableByteChannel;->write(Ljava/nio/ByteBuffer;)I
++    invoke-static {v2, v8}, Lov/y;->a(Ljava/nio/channels/SeekableByteChannel;Ljava/nio/ByteBuffer;)V
+ 
+     return-void
+ 
+@@ -1982,3 +1982,31 @@
+     :cond_1
+     return-object p1
+ .end method
++
++.method public static a(Ljava/nio/channels/SeekableByteChannel;Ljava/nio/ByteBuffer;)V
++    .locals 2
++
++    :cond_0
++    invoke-interface {p0, p1}, Ljava/nio/channels/SeekableByteChannel;->write(Ljava/nio/ByteBuffer;)I
++
++    move-result v0
++
++    if-gtz v0, :cond_1
++
++    invoke-virtual {p1}, Ljava/nio/ByteBuffer;->hasRemaining()Z
++
++    move-result v0
++
++    if-eqz v0, :cond_0
++
++    return-void
++
++    :cond_1
++    new-instance v0, Ljava/io/IOException;
++
++    const-string v1, "The channel accepted no bytes"
++
++    invoke-direct {v0, v1}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
++
++    throw v0
++.end method

@@ -1,0 +1,30 @@
+diff --git a/smali_classes3/ov/k.smali b/smali_classes3/ov/k.smali
+--- a/smali_classes3/ov/k.smali
++++ b/smali_classes3/ov/k.smali
+@@ -161,7 +161,7 @@
+     iget-object v1, p0, Lov/y;->d:Ljava/nio/channels/SeekableByteChannel;
+ 
+     .line 18
+-    invoke-interface {v1, v0}, Ljava/nio/channels/SeekableByteChannel;->write(Ljava/nio/ByteBuffer;)I
++    invoke-static {v1, v0}, Lov/y;->a(Ljava/nio/channels/SeekableByteChannel;Ljava/nio/ByteBuffer;)V
+ 
+     .line 19
+     iget-object v0, p0, Lov/y;->p:Ljava/util/zip/CRC32;
+@@ -258,7 +258,7 @@
+ 
+     move-result-object v1
+ 
+-    invoke-interface {v0, v1}, Ljava/nio/channels/SeekableByteChannel;->write(Ljava/nio/ByteBuffer;)I
++    invoke-static {v0, v1}, Lov/y;->a(Ljava/nio/channels/SeekableByteChannel;Ljava/nio/ByteBuffer;)V
+ 
+     goto :goto_0
+ 
+@@ -277,7 +277,7 @@
+     iget-object v1, p0, Lov/y;->d:Ljava/nio/channels/SeekableByteChannel;
+ 
+     .line 9
+-    invoke-interface {v1, v0}, Ljava/nio/channels/SeekableByteChannel;->write(Ljava/nio/ByteBuffer;)I
++    invoke-static {v1, v0}, Lov/y;->a(Ljava/nio/channels/SeekableByteChannel;Ljava/nio/ByteBuffer;)V
+ 
+     .line 10
+     :goto_0
