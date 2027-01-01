@@ -290,6 +290,22 @@ def main(argv):
                     return 0
         return 1
 
+    if command == "all":
+        # all <dump> <a,b,c>: every listed text has to be on the screen. The sort popup is the reason this
+        # exists - it shows four choices at once, and a route that promised only one of them would pass on a
+        # popup that had lost the other three.
+        if len(argv) < 4:
+            print("all needs a comma-separated list", file=sys.stderr)
+            return 2
+        missing = []
+        for want in [w.strip() for w in argv[3].split(",") if w.strip()]:
+            if not find(root, want):
+                missing.append(want)
+        if missing:
+            print("missing: %s" % ", ".join(missing))
+            return 1
+        return 0
+
     if command == "find":
         if len(argv) < 4:
             print("find needs a value", file=sys.stderr)

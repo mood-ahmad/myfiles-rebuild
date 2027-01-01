@@ -139,6 +139,11 @@ judge_expect() {
     empty:*)
       find_plain "${want#empty:}" >/dev/null && return 0
       return 1 ;;
+    all:*)
+      # Every listed text, not just one: the sort popup is four choices and a single-text promise would
+      # survive a popup that had lost three of them.
+      if $PY tools/ci/uiauto.py all "$OUT/ui.xml" "${want#all:}" >/dev/null 2>&1; then return 0; fi
+      return 1 ;;
     @blank-screen)
       # A screen that carries no text at all. Nothing can be asserted positively on it, so the route
       # reports `unverified` below - never `ok`.
@@ -684,6 +689,14 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
     continue
   fi
   record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
+  # A promise of the form all:... is asserted on a popup, and the popup is still open. Close it here, or the
+  # next route navigates with a menu covering the control it wants to tap.
+  case "$(expect_of "$route")" in
+    all:*)
+      back
+      sleep 1
+      dump || true ;;
+  esac
 done 3< "$ROUTES"
 
 echo "== walk report =="
