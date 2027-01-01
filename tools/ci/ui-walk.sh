@@ -82,6 +82,9 @@ ensure_app() {
 }
 sig()   { $PY tools/ci/uiauto.py sig "$OUT/ui.xml" 2>/dev/null; }
 tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
+# A long press is what the app calls a selection: the same coordinates held for 800ms, the duration
+# file-ops.sh proved on the same list. Chain steps use it to select a row before opening its menu.
+long_press() { adb shell input swipe "$1" "$2" "$1" "$2" 800 </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
 alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]; }
 launch(){ adb shell am start -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1; sleep 3; ensure_app; }
@@ -391,6 +394,94 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
 
   dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice"; continue; }
   local_before=$(sig)
+
+  # @chain:<step>|<step>|... : several taps, because a route's parent is where a person starts, not
+  # where they stop. A screen behind a selection ("select the file, More, Details") was unreachable in
+  # this grammar, which is why Details and Preview compressed had no route at all. Each step is a text
+  # to tap, or @long:<text> to hold, which is how the app enters selection mode. A step that cannot be
+  # found stops the route at that step and names it, so the report says which tap failed rather than
+  # calling the whole screen missing.
+  if [ "${selector#@chain:}" != "$selector" ]; then
+    chain=${selector#@chain:}
+    steps=()
+    IFS='|' read -r -a steps <<< "$chain"
+    stepno=0
+    for step in "${steps[@]}"; do
+      stepno=$((stepno + 1))
+      hold=0
+      case "$step" in
+        @long:*) hold=1; step=${step#@long:} ;;
+      esac
+      dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice before chain step $stepno"; break; }
+      local_before=$(sig)
+      coords=$(find_scrolled "$step")
+      if [ -z "$coords" ]; then
+        shot "$route"
+        if [ -z "$(expect_of "$route")" ]; then
+          # The recording pass: nothing was promised, so a step that is not there is evidence to freeze
+          # the promise from, not a defect claim. Once the route asserts a text, the same missing step is
+          # `missing` and the run is red.
+          record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+            "chain step $stepno: no node matching '$step' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up; screen: $(texts)"
+        else
+          record "$route" "missing" "-" \
+            "chain step $stepno: no node matching '$step' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up"
+        fi
+        break
+      fi
+      if [ "$hold" = 1 ]; then
+        # shellcheck disable=SC2086
+        long_press $coords
+      else
+        # shellcheck disable=SC2086
+        tap $coords
+      fi
+      if ! wait_for_change "$local_before" && [ "$hold" = 0 ]; then
+        # One retry, as for a single tap: the first tap can land while the screen is still settling.
+        # shellcheck disable=SC2086
+        tap $coords
+      fi
+      if ! wait_for_change "$local_before"; then
+        shot "$route"
+        if [ -z "$(expect_of "$route")" ]; then
+          record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+            "chain step $stepno: the screen did not change within $((BOUND / 2))s after tapping '$step'; screen: $(texts)"
+        else
+          record "$route" "slow" "$(is_blank && echo blank || echo content)" \
+            "chain step $stepno: no change within $((BOUND / 2))s after tapping '$step': $(texts)"
+        fi
+        break
+      fi
+      if ! alive; then
+        shot "$route"
+        crash_block
+        record "$route" "crash" "-" "process gone after chain step $stepno ('$step')"
+        launch
+        dump
+        SIG[home]=$(sig)
+        break
+      fi
+      if [ "$stepno" = "${#steps[@]}" ]; then
+        dump || { record "$route" "dump-failed" "-" "uiautomator dump failed twice after the last chain tap"; break; }
+        SIG[$route]=$(sig)
+        shot "$route"
+        if [ -z "$(expect_of "$route")" ]; then
+          # The recording pass: the chain reached somewhere, and what is there is written down so the
+          # promise can be frozen from evidence. Not an `ok`, for the same reason as a single tap.
+          record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+            "no expect text: the chain '$chain' reached this screen and nothing on it was asserted: $(texts)"
+        elif ! judge_expect "$route"; then
+          record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+            "expected '$(expect_of "$route")' after the chain '$chain'; screen: $(texts)"
+        else
+          record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
+        fi
+        break
+      fi
+    done
+    continue
+  fi
+
   if [ "$selector" = "@first" ]; then
     # What the rule picked, and the screen it picked it on, both on the record. A route whose tap
     # leaves the list and a route whose tap lands on the right row look identical in the report

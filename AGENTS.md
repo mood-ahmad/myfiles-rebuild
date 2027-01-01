@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: db4de166e1b284ee17feba7c76070c6fba648602 -->
+<!-- state_commit: db2d5d303fd2aa5c18f4dd267eb6ba8568cda4a2 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -80,6 +80,15 @@ the patches name, fails if patch(1) reports an offset or fuzz, and then reads th
 check the floating decorator is attached there. Proved by planting the broken patch: the test fails on it
 and passes on the regenerated one. The patch-text test that came with it is gone - it read the patch's own
 words, so it passed on the patch that could not apply.
+
+**The route table's grammar grew (2027-01-01).** A route was `(parent, one selector, expect)`, so a
+screen behind a selection - hold the file, `More options`, `Details` - could not be written down at all,
+which is why `DetailsActivity` had no route. `tools/ci/ui-walk.sh` now reads `@chain:a|b|c`: several taps,
+each on the screen the last one left, and `@long:<text>` holds a row to enter selection mode. Its first
+route, `home/downloads/details`, is a recording pass: it reports `unverified` and writes the screen's texts
+down, and the promise is frozen from a run rather than guessed. Tests: every `@chain` route names at least
+two steps, every route has an expected status, and the walk has the branch. Proved by planting a one-step
+chain and by dropping a row from `routes.expected.tsv`; both fail, and both pass restored.
 
 ## Where the work stands (2027-01-01)
 

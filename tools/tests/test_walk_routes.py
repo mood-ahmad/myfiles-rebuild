@@ -48,6 +48,36 @@ class WalkRouteTests(unittest.TestCase):
         self.assertEqual(bare, [], "an ok line has to assert something: %s" % ", ".join(bare))
 
 
+    def test_every_route_has_an_expected_status(self):
+        # check_walk.py only judges what routes.expected.tsv names, so a route added to the table without
+        # an expected status would be walked and never judged - green whatever it reported.
+        routes = set(rows(ROUTES))
+        expected = set(rows(EXPECTED))
+        self.assertEqual(sorted(routes - expected), [],
+                         "these routes are walked but have no expected status")
+
+    def test_every_chain_route_names_at_least_two_steps(self):
+        # One tap is a selector, not a chain; a chain that names one step would read as a chain in the
+        # report while exercising nothing new.
+        for route, parts in rows(ROUTES).items():
+            if len(parts) < 3 or not parts[2].startswith("@chain:"):
+                continue
+            steps = parts[2][len("@chain:"):].split("|")
+            self.assertGreaterEqual(len(steps), 2, "%s is a chain of one step" % route)
+            for step in steps:
+                self.assertTrue(step.replace("@long:", "").strip(),
+                                "%s has an empty chain step: %r" % (route, parts[2]))
+
+    def test_the_walk_can_run_a_chain_and_hold_a_row(self):
+        # The chain grammar is shell, so this asserts the branch exists and reads the token; the run that
+        # proves it is recorded in the ledger. Without the branch a @chain row would be handed to
+        # find_scrolled as a literal string and report `missing`.
+        with open(WALK, encoding="utf-8") as fh:
+            walk = fh.read()
+        self.assertIn('if [ "${selector#@chain:}" != "$selector" ]', walk,
+                      "the walk has no branch that runs a @chain selector")
+        self.assertIn("@long:*", walk, "the walk has no step that holds a row instead of tapping it")
+
     def test_download_probe_cleans_stale_files_before_seeding_the_first_row(self):
         with open(SMOKE, encoding="utf-8") as fh:
             smoke = fh.read()
