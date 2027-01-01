@@ -293,7 +293,13 @@ CASES = [
     ('smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali', 225, 'v2', 'stream', 'closed'),
     ('smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali', 153, 'v2', 'stream', 'closed'),
     ('smali_classes3/com/samsung/android/sdk/scs/ai/language/Suggester.smali', 452, 'v3', 'stream', 'closed'),
-    ('smali_classes3/sg/g1.smali', 334, 'p0', 'db', 'unclosed'),
+    # The control that must read open. It used to be sg/g1.smali:334, and that was wrong: 334 is the
+    # handle from SQLiteOpenHelper->getReadableDatabase(), which the census carries as helper-owned
+    # because the helper owns its cached instance - closing it per call would break every later caller.
+    # The cursor opened later in that method (sg/g1.smali:340) is a different row and closes at :424, so
+    # it cannot serve as the control either. This row is a census-unclosed executor the dataflow also
+    # reads unclosed, so the harness keeps a true positive while the expectation it had is corrected.
+    ('smali_classes2/a9/d.smali', 83, 'p0', 'executor', 'unclosed'),
 ]
 
 if __name__ == '__main__':

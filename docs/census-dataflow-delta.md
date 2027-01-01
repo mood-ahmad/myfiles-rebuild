@@ -35,11 +35,12 @@ What the model reports is a vocabulary gap, not a disagreement: 6 of them (`k6/g
 `:308`, `:392`, `:406`) it calls `escapes`, which is the same finding in weaker words, and 7 it calls
 `unclosed` (`fg/b.smali:151`, `hg/a.smali:576`, `:760`, `sg/g1.smali:100`, `:109`, `:164`, `:334`).
 
-**One consequence to settle before anything is wired in**: the five-row harness requires `sg/g1:334` to read
-`unclosed`, and the census carries it as `helper-owned`. The harness expectation was written from the
-census's unclosed list, and reading the code the census's label is the right one - the row is the
-`getReadableDatabase` handle, not the cursor opened later in the same method. The harness expectation for
-that row needs revisiting rather than the row being moved to satisfy it.
+**The harness control has been corrected, in its own commit with no model change**: `sg/g1:334` is the
+`getReadableDatabase` handle and the census's `helper-owned` is right, so it was never a true positive and
+could not serve as the control. The cursor opened later in the same method (`sg/g1.smali:340`) is a
+different row and closes at `:424`, so it cannot serve either. The control is now `a9/d.smali:83`, a
+census-unclosed executor the dataflow also reads unclosed, and the reading is written next to the
+expectation in `tools/ci/census_dataflow.py`.
 
 ## Open
 
