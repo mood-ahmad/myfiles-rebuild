@@ -1824,3 +1824,44 @@ branch, the merge is real rather than prose: `patches/ORDER`, `patches/smali_cla
 PDF patch family are touched on both sides, and this branch's 100-patch set touches them too. The file list from
 `git diff --name-only HEAD...origin/port/aosp` is the place to start. A force-push of `port/aosp` would delete those
 76 commits; it was offered to the owner and refused, and this branch pushed to `port5` instead.
+
+## The reconciliation that was analysed and dropped: `port/aosp` against this branch, 2027-01-01 21:34
+
+**What was attempted.** For about an hour the plan was to merge `origin/port/aosp` (`d5f1e787`, 76 commits, merge-base
+`e7c51c65`) into this branch, because the owner had said the work should live on `port/aosp`. He then decided the
+branches stay separate - `port5` is ours, `port/aosp` is his, he merges to `main` himself - so the reconciliation is
+dropped and this is the record of it. Nobody should redo the analysis: the mapping is below.
+
+**How each of his patch commits maps.** Method: every line his version of a patch adds, checked for presence in our
+version of the same patch, file by file. YES means none of his added lines is missing.
+
+| his commit | the fix | where it lives here | evidence |
+|---|---|---|---|
+| `a01b7e05` | five inverted guards | `counters_refresh`, `knox_compat`, `user_id_compat` | 0 of his 64 / 506 / 338 added lines missing |
+| `34c4d0dc` | check the S Pen SDK before inflating | `PdfViewerActivity_spen_fallback` | guard present |
+| `6cf13ca9` | the SDK guard's polarity | same | corrected polarity present |
+| `f54f3561` | `getContentView` needs a local register, not `p0` | same | comment and local-register lines present verbatim |
+| `8510e7b5` | list padding at build, not from an inset callback | `ListBehavior_init_list_padding` | ours is the zero-context rewrite of his hunk; his could not apply (`d3e3d869`), main re-anchored it (`44a0ec2a`) |
+| `ac2bd58e`, `00a563a3` | `prevBottomInset` below any real inset, then reverted | - | his own next commit deletes it; the file exists on neither branch's tip |
+| `bfd41682`, `e69e73ac`, `b1cc7287`, `cc9485fc` | the API-34 surface: `systemOverlays`, the sweep, `ACTION_SCROLL_IN_DIRECTION`, `setLineHeight` | **not here** | 129 of his 288 added lines are missing from our 27-line `api34_compat`; taking his version was approved and would move the floor ratchet |
+| `d5f1e787`, `da1e3576`, `b36fc737`, `f96a57d4` | the PDF refusal series | **superseded, and this is the finding** | below |
+
+**The finding worth keeping: his refusal guard is the one a device run proved never fires.** `spenInstance` is
+non-null even when the native library did not load, because `initialize(Context)` returns void and swallows the
+failure - `home/docs/pdf-refusal` recorded `crash` on run `53166306657` with his refusal patch in the tree
+(`AGENTS.md:271`, `PROBLEMS.md` P-14). Our tree carries the replacement, `bf58c2b6`: the inflate is attempted and a
+`catch Ljava/lang/Throwable;` handler builds the refusal view, which is the only shape that fires on a stripped
+build. Taking his four newest commits verbatim would restore a guard the project has already measured as broken, so
+they are recorded here as superseded by measurement, not by preference.
+
+**What the trial proved mechanically, so it is not lost.** With our PDF patch, his `api34_compat`, and ORDER pruned
+to the files that exist, all 100 patches apply at zero offset to a fresh decode of `base/myfiles-15.6.03.3.apk` and
+the tree assembles: **apktool 2.11.1, `--no-res --api-level 33`, 58,937,296 bytes**. That is the assembler gate for
+the 100-patch set this branch carries, measured here, and it is the strongest evidence this box can produce - no
+device has run it.
+
+**What is not done and why.** The ratchet re-derivation his `api34_compat` would force, the three ORDER mappings
+(`SettingHome_sem_is_popover` to our five `*_sem_is_popover` patches, `web_d_api34_guard` to
+`smali_stream_to_list_..._web_d`, `material_appbar_derive_dimension` folded into `api34_compat`) and the censuses on
+a merged tree are all unnecessary now that the branches stay separate. They are recorded so that a future
+reconciliation starts from the table instead of from scratch.
