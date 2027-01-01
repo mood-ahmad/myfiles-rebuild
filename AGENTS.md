@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: f3eadf48bebf3d76754a0c7911c08646bc3a15d5 -->
+<!-- state_commit: 53fc5fba59fecb1a1c770192ac46a1505d632dbe -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1157,9 +1157,11 @@ at a time.
 
 ### Open items, in order
 
-1. **arm64 with native libraries.** Bar: a green run with `arch=arm64-v8a strip_native=false`. Blocked
-   outside this repository: the judge has no arm64 image, so nothing here can start it. This is the first
-   item that is not ours to close.
+1. **arm64 on a real device.** The closest the judge reaches is the API-35 image installing the
+   ARM64-only native APK unchanged and walking it through ABI translation, and that is green: run
+   `53132880228`, api35, 23 ok / 2 missing with the PDF viewer working. What is left is a genuine arm64
+   CPU, and the hosted ARM64 runner ships no emulator package - so this one is blocked outside the
+   repository rather than by anything in it.
 2. **A visible message for the unhandled voice intent, and the same resolve check on every other implicit
    intent on a browsing path.** Bar: a run that taps the voice button and reads a message, not a silent
    no-op.
@@ -1224,21 +1226,27 @@ key. The workflow never sets it.
 
     export GH_TOKEN=<a token with the workflow scope on this repository>
     gh auth status                    # if this fails, the commands below cannot work
-    gh workflow run aosp-smoke -f arch=x86_64 -f strip_native=true -f api_level=34
+    gh workflow run aosp-smoke -f strip_native=true -f api_level=34
     gh run list --workflow=aosp-smoke --limit 1 --json databaseId,headSha,status
     gh run watch <databaseId>
     gh run view <databaseId> --json conclusion,headSha
     gh run download <databaseId> -n aosp-smoke-api34 -D /tmp/art
 
-Inputs: `arch` (`x86_64` fast, `arm64-v8a` real), `strip_native` (`true` strips the native libraries for
-the fast judge), `api_level` (34 normally, **33 when the floor is what you are testing**).
+Inputs, as `.github/workflows/aosp-smoke.yml` declares them - `gh workflow run` refuses an input the file
+does not declare, and this paragraph used to name an `arch` input that does not exist: `api_level` (33, 34
+or 35; below 33 the APK cannot install), `strip_native` (`true` strips the native libraries for the fast
+judge, and `false` with `api_level=35` is the ARM64-only native APK through ABI translation),
+`resource_rebuild` and `res_from_tree` (both default `1`), `package_suffix` (install beside an earlier
+build), and `verify_run` (a run id whose `native-arm64-apk` artifact is installed unchanged; the shippable
+job does not run without it). A push to `main` runs the whole matrix instead - 33 and 34 stripped, 35 native
+- and a dispatch runs the one row its inputs describe.
 
 **A run counts only when its `headSha` is the commit being claimed.** The build embeds `build-info.json`
 naming its commit; a green run from an earlier commit proves nothing about this one.
 
 ### The 33 launch and the walk
 
-    gh workflow run aosp-smoke -f arch=x86_64 -f strip_native=true -f api_level=33
+    gh workflow run aosp-smoke -f strip_native=true -f api_level=33
 
 That is the only run that proves the floor claim, and it is the only place the walk at 33 happens.
 
@@ -1400,7 +1408,10 @@ Each one exists because it failed first.
      that goes to the owner with the tradeoff named, not a fix folded into a shrink.
 4. **Re-run the fast judge at 34 after each of the above.** Bar: still green, so a 33 fix is shown not to
    have broken the level we already had.
-5. **arm64 with native libraries.** Bar: a green run with `arch=arm64-v8a strip_native=false`.
+5. **arm64 with native libraries.** Bar: the native APK installed unchanged and walked on real arm64
+   hardware. Held as far as the judge can hold it by run `53132880228`'s api35 job (23 ok / 2 missing, the
+   native PDF viewer `worked`); the ARM64-only path through ABI translation is what that job runs, and a
+   genuine arm64 emulator is not available to the workflow.
    - **Second piece: `SemFloatingFeature` goes through a compat class.** Five call sites in
      `smali_classes3/af/c.smali` and `smali_classes3/pl/c.smali` read Samsung's floating-feature flags
      directly, and naming that class in an instruction throws `NoClassDefFoundError` on a plain image
