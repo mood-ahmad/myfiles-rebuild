@@ -651,6 +651,62 @@ Re-measured on the 88-patch tree at this base, unchanged from `1fb26f86`: 55 unk
 2,042 = 2,042 resource files, 15 permissions dropped with `verify_manifest` green, assembler 58,936,001
 bytes, 58 python tests and the shell test green.
 
+## The eleventh rebase: `f1838f7c`, and the test his own route change left red
+
+Main moved from `d64459ce` to `f1838f7c`. The port is now 42 commits on that base. One conflict, in
+AGENTS.md's state block, where his block wins as it does every time; the fixes themselves re-applied
+untouched.
+
+What his delta did, read from the patches rather than the messages:
+
+- `ff2622f5` reaches this branch's F-046 conclusion on its own: General and Help are not missing screens,
+  they are screens this version never had. Nothing of ours to carry, and nothing to withdraw - the row
+  now has his work behind it.
+- The walk gained `@image-viewer` and lost `@blank-screen` on `home/images/first`. The token promises the
+  resumed activity, a live process and a screen with no text, which is the longest-standing `unverified`
+  in every green report, closed honestly.
+- `c890f223` grew `patches/smali_classes3_spen_hct_guard.patch` by 302 lines: the API-34 S Pen listener is
+  now loaded reflectively instead of constructed, so an API-33 device never resolves the class. This is
+  his patch, carried verbatim - the branch's diff against `origin/main` under `patches/` is three files,
+  and that is not one of them.
+- The blur compat patch is gone (`2a38f4b7`), replaced by `test_sem_blur_compat.py`; `tools/ci/file-ops.sh`
+  gained rows.
+
+The three things the last delta broke, checked first, all intact: F-038's instruction unit in
+`tools/guards/check_api_level.py` (1 hit for the "instruction(s) now" wording), `${NEW_PKG}.permission.
+MANAGE_*` in `build.sh` (2 hits, no spelled-out package id), and F-045's guard text in
+`patches/smali_classes3_si_b_removed_info.patch` (2 hits).
+
+Four screens after this delta, unchanged from the tenth: storage `ok`, notifications `ok`, general
+`missing`, help `missing`. F-022's trigger has not fired.
+
+**His tree is red at this commit, and the failure is his.** `tools/tests/test_manage_storage_navigation.py`
+still asserts `home/images/first ... @blank-screen` while `tools/ci/routes.tsv` now carries
+`@image-viewer`. Checked in a clean worktree at `origin/main` before touching anything: 4 tests, 1 failure,
+the same line - so the port did not break it. Fixed with one line, the expectation naming the route the
+table carries; the alternative was carrying a divergent copy of his test file, which would have been the
+same defect as a duplicate patch.
+
+`tools/check_agents.py` refused twice on this base, both times because the AGENTS.md marker names a tree
+the file no longer describes: the writing commit is now `58fd061d`, whose parent is `cc02d1c4`, and then
+the marker sat six commits behind the tip. The first was fixed by amending that commit to its own parent,
+the second by moving the state section to the tip with this run's numbers, which is where a successor
+reads it. Both green now: `agents OK ... 0 commit(s) behind HEAD`.
+
+**Re-measured at `f1838f7c`, on a tree decoded fresh from `base/myfiles-15.6.03.3.apk` and patched by
+`patches/apply.sh`:** 88 patches applied at zero offset; 55 unknown classes named in 455 resolving
+instructions with the 84-pair baseline unchanged; 47 vendor operands / 13 classes and 13 Samsung members;
+54 of 54 reflective lookups documented; 2,042 = 2,042 resource files in 28 directories; 15 permissions
+dropped with `verify_manifest` exit 0; `tools/verify.sh` green; assembler 58,936,096 bytes
+(`java -Xmx2g -jar tools/apktool.jar b --no-res --api-level 33`). The 95 bytes above the tenth rebase's
+58,936,001 are his S Pen rewrite; nothing else moved. 69 python tests, 0 failures, 3 skipped.
+
+One thing a successor will trip on: `tools/verify.sh` reads its class-ref baseline from
+`build/known-missing.txt`, the file the full build writes before it patches. Pointed at a tree measured
+without that file it reports `class refs FAILED` on the five classes the base APK itself is missing
+(`AbsFileRepository`, `RecentFileInfo`, `FileInfo`, `DataLoaderParams`, `EventCallback`) - true of the
+base, not of the port. Copy the record in and the same tree is green.
+
 ## A surface read of the app's own logic, section 1: the write and read paths
 
 Started at `9307a74b`, on the 88-patch tree. The first two rows this pass produced were wrong and are
