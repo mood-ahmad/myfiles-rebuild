@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+18b7c969	assembler,build-gates,tests,pipeline,docs	9	revert: the sender check cannot work below API 34, and it would have kept the feature dead (F-082)
 2155d06a	assembler,docs	5	fix: MaintenanceModeReceiver refuses a third-party sender, and says so when it does (F-082)
 8aee9ac8	pipeline,docs	4	fix: both receivers are exported again, because that is what hearing the system requires (F-082)
 5baccb4c	pipeline,docs	4	find: the build's two --unexport lines kill both receivers' features (F-082)
