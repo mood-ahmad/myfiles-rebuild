@@ -145,6 +145,12 @@ if [ $rc -eq 0 ]; then say "discarded results" "OK"
 elif [ $rc -eq 2 ]; then say "discarded results" "SKIPPED (this tree is a base decode; the census is measured on the built tree)"
 else say "discarded results" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3j. The zip entry writer must write the whole buffer: a channel write may take fewer bytes than the buffer
+#     holds, and the answer was dropped at five sites, so a short write produced an archive whose own index
+#     describes bytes that are not there while the compress reported success.
+out=$("$PYTHON" "$ROOT/tools/guards/check_write_all.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "write-all" "OK"; else say "write-all" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

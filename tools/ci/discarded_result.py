@@ -66,11 +66,6 @@ FAMILIES = {
 # or in FILE_NOTES is refused by --check, so a discarded value cannot arrive without someone having looked at
 # it. Ranked rows carry their rank in the words.
 JUDGEMENTS = {
-    ('smali_classes3/ov/k.smali', '164'): 'rank 1: the zip entry writer drops the byte count from SeekableByteChannel.write. A short write leaves the channel short of the buffer while the CRC and the offset bookkeeping advance by the whole buffer, so the archive it produces will not open while the compress reports success',
-    ('smali_classes3/ov/k.smali', '261'): 'rank 1: same write, second site',
-    ('smali_classes3/ov/k.smali', '280'): 'rank 1: same write, third site',
-    ('smali_classes3/ov/y.smali', '1832'): 'rank 1: the same writer in its array form - CRC32.update() is given the whole byte array after a write whose count was dropped',
-    ('smali_classes3/ov/y.smali', '1918'): 'rank 1: same write, second site',
     ('smali_classes3/sk/b.smali', '441'): 'rank 2: the MediaStore row delete on the trash path, count dropped. A delete that matched no row leaves the file gone from the list and its row alive, so the media database and the disk disagree - F-053 territory',
     ('smali_classes3/uh/e.smali', '1638'): 'rank 3: ContentResolver.delete on a MediaStore row, count dropped and the site writes a log line instead - the logged variant: the app knows the row survived, the user does not',
     ('smali_classes3/uh/b.smali', '116'): 'rank 3: same MediaStore delete, same shape',
@@ -91,6 +86,7 @@ JUDGEMENTS = {
 # Sites whose purpose is settled at file granularity: cleanup of the app's own caches, third-party libraries, or
 # diagnostics, where a failed delete leaves a stale file and nothing claims otherwise. The reason is written out.
 FILE_NOTES = {
+    'smali_classes3/ov/y.smali': 'the write-all helper: the only raw channel write left, its count consumed by the hasRemaining() loop and a non-positive count thrown (F-063)',
     'smali_classes2/e7/i.smali': 'mkdir in a file-operation class; the file the operation then creates reports the failure',
     'smali_classes3/im/b.smali': 'mkdirs of a parent directory before a write; the write reports',
     'smali_classes2/a/a.smali': 'a touch: exists() then createNewFile, best-effort; the caller writes and the write reports',
