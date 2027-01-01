@@ -1,10 +1,8 @@
-"""The teardown guard must go red on every wrong shape it claims to catch, not just the one it was written for.
+"""The service teardown guard must model the actual API callback for its manifest type.
 
-A guard that only ever passes is not evidence. This drives the check against a synthetic tree in five states: the
-fix as written - cancel in a shared private method, called from onDestroy and from onTimeout(int) - is green; the
-dataSync callback missing is red; that callback present but not cancelling is red; the service teardown not
-cancelling is red; and the tempting wrong fix, the cancel moved into the activity's teardown, is red because it
-would kill a copy when the user leaves the screen.
+OperationService is declared dataSync. Android 15 delivers that timeout through onTimeout(int, int),
+not the API-34 shortService callback onTimeout(int). The service must cancel its registered operations
+before stopSelf(), and leaving the activity must not cancel a running copy.
 """
 import os
 import subprocess
@@ -36,15 +34,16 @@ SERVICE_OK = """.class public final Lcom/x/OperationService;
     return-void
 .end method
 
-""" + CANCEL_METHOD + """.method public final onTimeout(I)V
+""" + CANCEL_METHOD + """.method public final onTimeout(II)V
     .locals 0
     invoke-direct {p0}, Lcom/x/OperationService;->cancelAllOperations()V
+    invoke-super {p0, p1, p2}, Landroid/app/Service;->onTimeout(II)V
     invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V
     return-void
 .end method
 """
 
-SERVICE_NO_DATASYNC_TIMEOUT = """.class public final Lcom/x/OperationService;
+SERVICE_ONLY_SHORT_SERVICE_CALLBACK = """.class public final Lcom/x/OperationService;
 .super Landroid/app/Service;
 .method public final onDestroy()V
     .locals 0
@@ -53,16 +52,18 @@ SERVICE_NO_DATASYNC_TIMEOUT = """.class public final Lcom/x/OperationService;
     return-void
 .end method
 
-""" + CANCEL_METHOD + """.method public final onTimeout(II)V
+""" + CANCEL_METHOD + """.method public final onTimeout(I)V
     .locals 0
+    invoke-direct {p0}, Lcom/x/OperationService;->cancelAllOperations()V
     invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V
     return-void
 .end method
 """
 
-SERVICE_TIMEOUT_NO_CANCEL = SERVICE_NO_DATASYNC_TIMEOUT.replace(
-    ".method public final onTimeout(II)V", ".method public final onTimeout(I)V").replace(
-    "invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V", "invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V")
+SERVICE_TIMEOUT_NO_CANCEL = SERVICE_OK.replace(
+    "    invoke-direct {p0}, Lcom/x/OperationService;->cancelAllOperations()V\n    invoke-super {p0, p1, p2}",
+    "    invoke-super {p0, p1, p2}"
+)
 
 SERVICE_NO_TEARDOWN_CANCEL = """.class public final Lcom/x/OperationService;
 .super Landroid/app/Service;
@@ -72,13 +73,27 @@ SERVICE_NO_TEARDOWN_CANCEL = """.class public final Lcom/x/OperationService;
     return-void
 .end method
 
-""" + CANCEL_METHOD + """.method public final onTimeout(I)V
+""" + CANCEL_METHOD + """.method public final onTimeout(II)V
     .locals 0
     invoke-direct {p0}, Lcom/x/OperationService;->cancelAllOperations()V
+    invoke-super {p0, p1, p2}, Landroid/app/Service;->onTimeout(II)V
     invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V
     return-void
 .end method
 """
+
+SERVICE_TIMEOUT_NO_STOP = SERVICE_OK.replace(
+    "    invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V\n", ""
+)
+
+SERVICE_TIMEOUT_CANCELS_AFTER_STOP = SERVICE_OK.replace(
+    "    invoke-direct {p0}, Lcom/x/OperationService;->cancelAllOperations()V\n"
+    "    invoke-super {p0, p1, p2}, Landroid/app/Service;->onTimeout(II)V\n"
+    "    invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V",
+    "    invoke-super {p0, p1, p2}, Landroid/app/Service;->onTimeout(II)V\n"
+    "    invoke-virtual {p0}, Landroid/app/Service;->stopSelf()V\n"
+    "    invoke-direct {p0}, Lcom/x/OperationService;->cancelAllOperations()V"
+)
 
 DELEGATE_OK = """.class public Lcom/x/OperationDelegate;
 .super Lcom/x/PageDelegate;
@@ -105,7 +120,8 @@ def run(service, delegate):
     for rel, body in ((SERVICE, service), (DELEGATE, delegate)):
         full = os.path.join(d, rel)
         os.makedirs(os.path.dirname(full), exist_ok=True)
-        open(full, "w").write(body)
+        with open(full, "w", encoding="utf-8") as fh:
+            fh.write(body)
     return subprocess.run([sys.executable, CHECK, "--tree", d], capture_output=True, text=True)
 
 
@@ -114,24 +130,34 @@ class ServiceTeardownTests(unittest.TestCase):
         got = run(SERVICE_OK, DELEGATE_OK)
         self.assertEqual(0, got.returncode, got.stdout + got.stderr)
 
-    def test_a_missing_dataSync_callback_fails(self):
-        got = run(SERVICE_NO_DATASYNC_TIMEOUT, DELEGATE_OK)
-        self.assertEqual(1, got.returncode, "a class that never overrides onTimeout(int) must fail the check")
-        self.assertIn("does not override onTimeout(int)", got.stdout)
+    def test_short_service_onTimeout_int_does_not_satisfy_dataSync(self):
+        got = run(SERVICE_ONLY_SHORT_SERVICE_CALLBACK, DELEGATE_OK)
+        self.assertEqual(1, got.returncode)
+        self.assertIn("onTimeout(int, int)", got.stdout)
 
-    def test_a_dataSync_callback_that_does_not_cancel_fails(self):
+    def test_dataSync_callback_that_does_not_cancel_fails(self):
         got = run(SERVICE_TIMEOUT_NO_CANCEL, DELEGATE_OK)
-        self.assertEqual(1, got.returncode, "a timeout that stops without cancelling must fail the check")
-        self.assertIn("onTimeout(int) does not cancel", got.stdout)
+        self.assertEqual(1, got.returncode)
+        self.assertIn("does not cancel", got.stdout)
 
     def test_a_teardown_that_does_not_cancel_fails(self):
         got = run(SERVICE_NO_TEARDOWN_CANCEL, DELEGATE_OK)
-        self.assertEqual(1, got.returncode, "a teardown that drops the queue must fail the check")
+        self.assertEqual(1, got.returncode)
         self.assertIn("onDestroy does not cancel", got.stdout)
+
+    def test_dataSync_callback_must_stop_the_service(self):
+        got = run(SERVICE_TIMEOUT_NO_STOP, DELEGATE_OK)
+        self.assertEqual(1, got.returncode)
+        self.assertIn("does not stop the timed-out service", got.stdout)
+
+    def test_dataSync_callback_must_cancel_before_stop(self):
+        got = run(SERVICE_TIMEOUT_CANCELS_AFTER_STOP, DELEGATE_OK)
+        self.assertEqual(1, got.returncode)
+        self.assertIn("stops the service before cancelling", got.stdout)
 
     def test_cancelling_in_the_activity_fails(self):
         got = run(SERVICE_OK, DELEGATE_CANCELS)
-        self.assertEqual(1, got.returncode, "the activity's teardown must not cancel a running copy")
+        self.assertEqual(1, got.returncode)
         self.assertIn("leaving the screen would kill a running copy", got.stdout)
 
 
