@@ -14,7 +14,7 @@
 tools/check_agents.py	build.sh, verify.sh	AGENTS.md's state_commit is not the parent of the last commit that changed it, or is not a commit	-	no-failure-test
 tools/check_api_level.py	build.sh, verify.sh	a call site above the floor is neither baselined nor guarded	tests/test_api_level_blind_spots.py	proved
 tools/check_api_ownership.py	build.sh, verify.sh	a non-framework package calls a framework member above the floor with no inherited-site entry	tests/test_check_api_ownership.py	proved
-tools/check_class_refs.py	build.sh (twice), verify.sh	a patched smali file references a class that is not in the tree	-	no-failure-test
+tools/check_class_refs.py	build.sh (twice), verify.sh	a patched smali file references a class that is not in the tree	tests/test_class_refs.py	proved
 tools/check_classvalue_probe.py	build.sh, verify.sh	a caller of the two ClassValue constructors appears outside the probe that is allowed to build them	-	no-failure-test
 tools/check_content_authorities.py	build.sh	code names a content:// authority the built manifest does not declare	-	no-failure-test
 tools/check_guards.py	build.sh, verify.sh	a guard is inverted (if-lt where if-ge belongs), so an unguarded site passes as guarded	tests/test_check_guards.py	function-level
