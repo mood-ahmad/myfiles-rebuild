@@ -60,6 +60,17 @@ EDITS = {
              "initRecyclerViewPadding(Ljava/lang/Integer;)V\n", "call site: category observer"),
         ]),
     ],
+    # The listener itself: does the window-inset callback fire at all on 14, and was it attached.
+    "smali_classes3/com/sec/android/app/myfiles/ui/utils/a.smali": [
+        (".method public final p(", [
+            ("    .locals 8\n", "insets listener fired"),
+        ]),
+    ],
+    "smali_classes3/com/sec/android/app/myfiles/ui/utils/LayoutUtils.smali": [
+        (".method private final initWindowInsetListener(", [
+            ("    .locals 7\n", "initWindowInsetListener"),
+        ]),
+    ],
     PAGE: [
         # The page-level caller: entered at all, and did the guard let it through.
         (".method public applySystemInsetWithFlexibleSpacing(", [

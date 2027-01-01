@@ -67,4 +67,3 @@ only applies after another patch to the same file is rejected: fold the hunks in
 | 59 | `smali_classes2_b1_g_sem_short_critical.patch` | g.smali | Notification: wrap setShortCriticalText, the Samsung method that kills OperationService |
 | 60 | `smali_fileprovider_authority.patch` | b.smali, AudioViewerActivity$onDestroy$1.smali +5 | Audit batch: FileProvider authority, verifier rawValue check, safe signing, honest README |
 | 61 | `smali_classes3_name_check_unknown_is_collision.patch` | f.smali | Compress: never let an unresolved name check authorise the write, and never leave the half-written archive |
-| 63 | `smali_classes3_FileListPage_prev_bottom_inset.patch` | FileListPage.smali | sort row on api34: prevBottomInset started at 1, which is a real inset there, so the list's top-inset decoration was never attached |
