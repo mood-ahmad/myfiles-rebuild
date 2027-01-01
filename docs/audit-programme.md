@@ -20,7 +20,7 @@ parent list also carries. All three happened on 2026-12-31: `home/images/first` 
 Images list itself carries.
 
 **Coverage, measured 2027-01-01.** `tree/AndroidManifest.xml` declares **32** activities under
-`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **25** routes (2027-01-01, and the count is a
+`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **27** routes (2027-01-01, `home/docs/sort` added at `1dcda5a2`, and the count is a
 command rather than a memory: `grep -vc '^#' tools/ci/routes.tsv`). A route exists for a screen one tap
 reaches from its parent, and the grammar now also has a `@chain:` selector that taps several texts in order
 (one step may be `@long:`, a held row, which is how the app enters selection mode), so a screen behind a
