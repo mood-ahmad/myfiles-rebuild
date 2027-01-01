@@ -17,5 +17,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # A test that imports a library the job does not install fails with ModuleNotFoundError, which reads as
+      # "the check is broken" rather than "the check found something": test_workflow_contracts imports yaml to
+      # parse the workflows, and the job went red on every push from the commit that added it until this line.
+      - name: Install what the tests import
+        run: python -m pip install --disable-pip-version-check pyyaml
+
       - name: Run tool regression tests
         run: python -m unittest discover -s tools/tests -p "test_*.py"

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: aa443695a36c8703cfb39b55b1c413a35ffb5101 -->
+<!-- state_commit: b4478e2af2bed95a8d5097913fcb15f4dc34da9b -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -169,6 +169,12 @@ wanted the literal text "Internal storage", which the Essentials header displace
 open, so the guard refused a screen it was looking at. It now also accepts the structural signature - an up
 control and rows counted in items - which a category page and the home screen do not carry. The rows will say
 what they found on the next run, which is the point of them.
+
+**A test imported a library the CI job never installed (2027-01-01).** `test_workflow_contracts` parses the
+workflows with `yaml`, and the Python job installs nothing, so it failed with `ModuleNotFoundError: No module
+named 'yaml'` on every push from `eb081c2c` until this. Local runs were green because this machine happens to
+have PyYAML, which is exactly why a green local suite is not evidence about CI. The job now installs what its
+tests import, and the step says why.
 
 ## Where the work stands (2027-01-01)
 
