@@ -1,0 +1,83 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
+index 86cdcd0e..0ff1dd9d 100644
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
+@@ -2236,6 +2236,63 @@
+ .method public onCreate(Landroid/os/Bundle;)V
+     .locals 4
+ 
++    # The S Pen SDK is a hard dependency of the only PDF view this activity can inflate: the layout's
++    # com.samsung.android.sdk.view.SpenPdfViewer calls SpenResources.setResources from its constructor, which
++    # reaches a native method, so on a device without those libraries setContentView threw InflateException
++    # and the process died - after initSpenSdk had already caught the load failure and logged it. The check
++    # is the same one the SDK init performs and it runs before anything is inflated: when Spen cannot be
++    # initialised, the activity says so in words and closes, instead of inflating a view that needs it.
++    invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initSpenSdk()V
++
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->spenInstance:Lcom/samsung/android/sdk/pen/Spen;
++
++    if-eqz v0, :cond_spen_ok
++
++    const-string v0, "PdfViewerActivity"
++
++    const-string v1, "Spen SDK unavailable: refusing the PDF view instead of inflating SpenPdfViewer"
++
++    invoke-static {v0, v1}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
++
++    new-instance v0, Landroid/widget/TextView;
++
++    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
++
++    const-string v1, "This device cannot open PDF files.\nThe document viewer needs the S Pen library, which is not available here."
++
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++
++    const/high16 v1, 0x41900000
++
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setTextSize(F)V
++
++    const/16 v1, 0x11
++
++    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setGravity(I)V
++
++    const/16 v1, 0x30
++
++    invoke-virtual {v0, v1, v1, v1, v1}, Landroid/widget/TextView;->setPadding(IIII)V
++
++    new-instance v1, Landroid/widget/FrameLayout;
++
++    invoke-direct {v1, p0}, Landroid/widget/FrameLayout;-><init>(Landroid/content/Context;)V
++
++    const/4 v2, -0x1
++
++    new-instance v3, Landroid/widget/FrameLayout$LayoutParams;
++
++    invoke-direct {v3, v2, v2}, Landroid/widget/FrameLayout$LayoutParams;-><init>(II)V
++
++    invoke-virtual {v1, v0, v3}, Landroid/widget/FrameLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++
++    invoke-virtual {p0, v1}, Lh/p;->setContentView(Landroid/view/View;)V
++
++    invoke-virtual {p0}, Landroid/app/Activity;->finish()V
++
++    return-void
++
++    :cond_spen_ok
+     invoke-super {p0, p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->onCreate(Landroid/os/Bundle;)V
+ 
+     invoke-direct {p0, p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initManager(Landroid/os/Bundle;)V
+@@ -2358,8 +2415,14 @@
+     invoke-virtual {v1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;->clear()V
+ 
+     :cond_2
++    iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++
++    if-eqz v1, :cond_rvr
++
+     invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->releasePdfViewResources()V
+ 
++    :cond_rvr
++
+     iput-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->pdfViewerManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;
+ 
+     iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->scrollBarManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/scroll/PdfScrollBarManager;

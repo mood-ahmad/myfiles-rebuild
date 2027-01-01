@@ -68,3 +68,4 @@ only applies after another patch to the same file is rejected: fold the hunks in
 | 60 | `smali_fileprovider_authority.patch` | b.smali, AudioViewerActivity$onDestroy$1.smali +5 | Audit batch: FileProvider authority, verifier rawValue check, safe signing, honest README |
 | 61 | `smali_classes3_name_check_unknown_is_collision.patch` | f.smali | Compress: never let an unresolved name check authorise the write, and never leave the half-written archive |
 | 63 | `smali_classes3_ListBehavior_init_list_padding.patch` | ListBehavior.smali | api34 sort row: the list's top-inset decoration was attached only from the inset callback, which 14 never calls |
+| 62 | `smali_classes3_PdfViewerActivity_spen_fallback.patch` | PdfViewerActivity.smali | PDF viewer: the S Pen view was inflated after the SDK init had already failed, so a device without the libraries died in setContentView |

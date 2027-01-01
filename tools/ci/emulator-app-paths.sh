@@ -161,6 +161,7 @@ adb shell ls -l /sdcard/Download/probe.pdf </dev/null 2>/dev/null | tr -d '\r' >
 adb logcat -c </dev/null >/dev/null 2>&1
 
 exercised=0
+crashed=0
 
 # 1. the text viewer: em/b and the viewer's own toList path.
 start_app
@@ -186,9 +187,21 @@ start_app
 if goto_download "pdf"; then
   xy=$(find_text "pdf-download" "probe.pdf")
   if [ -n "$xy" ]; then
+    c0=$(crash_lines)
     tap $xy; sleep 12; dump "pdf-open"
+    c1=$(crash_lines)
+    alive=$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')
     record "pdf viewer" "after tap" "$(texts pdf-open | cut -c1-180)"
-    exercised=$((exercised + 1))
+    record "pdf viewer" "process alive" "${alive:-no}"
+    # Reaching a screen is not the same as the app surviving it. start_app clears the crash buffer, so a
+    # crash is counted inside the step and remembered for the final result: the first version of this step
+    # recorded "crash count 1" with a launcher screenshot and the run still ended "ok 7 of 7".
+    if [ "$c1" -gt "$c0" ] || [ -z "$alive" ]; then
+      crashed=1
+      record "pdf viewer" "FAIL" "the app did not survive opening the PDF: crash count $c0 -> $c1, pid '${alive}'"
+    else
+      exercised=$((exercised + 1))
+    fi
   else
     record "pdf viewer" "no file" "probe.pdf not listed: $(texts pdf-download | cut -c1-160)"
   fi
@@ -198,7 +211,7 @@ record "pdf viewer" "crash count" "$(crash_lines)"
 # so it arrives as System.err. Recording it is the difference between "the viewer opened" and "the viewer
 # opened after the load failed and was handled".
 adb logcat -d </dev/null 2>/dev/null | tr -d '\r' | grep -iE "UnsatisfiedLink|System.err|SPen|sdk.pen" | tail -20 > "$OUT/pdf-logcat.txt"
-record "pdf viewer" "library load" "$(grep -m2 -iE 'UnsatisfiedLink|System.err' "$OUT/pdf-logcat.txt" | cut -c1-120 | paste -sd' /' -)"
+record "pdf viewer" "library load" "$(grep -m2 -iE 'UnsatisfiedLink|System.err|Spen SDK unavailable' "$OUT/pdf-logcat.txt" | cut -c1-140 | paste -sd' /' -)"
 
 # 2. the context sheet: a long press on the file is what opens a bottom sheet (za/d).
 start_app
@@ -378,6 +391,10 @@ adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' > "$OUT/crash.txt"
 crashes=$(crash_lines)
 if [ "$crashes" != "0" ]; then
   record "result" "FAIL" "$crashes fatal exception(s); first: $(grep -m1 'FATAL EXCEPTION' "$OUT/crash.txt")"
+  exit 1
+fi
+if [ "$crashed" != "0" ]; then
+  record "result" "FAIL" "a step saw the app die; the step above records which and what it printed"
   exit 1
 fi
 if [ "$exercised" = "0" ]; then
