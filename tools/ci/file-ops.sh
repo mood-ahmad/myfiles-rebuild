@@ -416,16 +416,15 @@ op_sort_menu() {
 # A switch that flips its own knob and changes nothing fails here, and nothing else in this harness would
 # have noticed.
 op_toggle_hidden() {
-  local c screen before after
+  local c screen before after restored
   adb shell "printf 'hidden' > $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
-  open_storage || { record toggle-hidden "wall" "could not reach the file-list screen: $(seen)" "no switch check made"; return; }
+  open_storage || { record toggle-hidden "wall" "could not reach the file-list screen: $(seen)" "no switch check made"; adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1; return; }
   before=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
   if [ -n "$before" ]; then
     adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
     fail toggle-hidden "$(seen)" "the hidden file was listed with the switch off, so this check cannot tell on from off"
     return
   fi
-  # Settings -> the switch
   c=$(find_text "More options") || c=""
   if [ -z "$c" ]; then
     fail toggle-hidden "$(seen)" "the file list has no More options control, so Settings could not be opened"
@@ -451,14 +450,36 @@ op_toggle_hidden() {
   tap_node "$c"; sleep 2
   screen=$(seen)
   shot toggle-hidden
-  open_storage || { fail toggle-hidden "$screen" "could not return to the file list after flipping the switch"; return; }
+  open_storage || { fail toggle-hidden "$screen" "could not return to the file list after enabling the switch"; adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1; return; }
   after=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
-  # Put the switch back before anything else runs, whatever the verdict is.
+
+  # Restore the original OFF state before later operations. Otherwise this test contaminates their list.
+  c=$(find_text "More options") || c=""
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 1; dump || true
+    c=$(find_text "Settings") || c=""
+  fi
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 2; dump || true
+    c=$(find_scroll "Show hidden system files") || c=""
+  fi
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 2
+    open_storage || c=""
+    if [ -n "$c" ]; then
+      dump || true
+      restored=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
+    fi
+  fi
   adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
-  if [ -z "$after" ]; then
+  if [ -z "$c" ]; then
+    fail toggle-hidden "$screen" "the hidden-file setting could not be restored to OFF"
+  elif [ -n "$restored" ]; then
+    fail toggle-hidden "$screen" "the hidden file remained visible after attempting to restore the setting to OFF"
+  elif [ -z "$after" ]; then
     fail toggle-hidden "$screen" "the switch was turned on and the hidden file still did not appear in the list"
   else
-    record toggle-hidden "worked" "$screen" "a dot file was invisible with the switch off and listed after turning it on; see ops-toggle-hidden.png"
+    record toggle-hidden "worked" "$screen" "the dot file was hidden with the setting OFF, appeared when ON, and disappeared after restoring OFF; see ops-toggle-hidden.png"
   fi
 }
 
@@ -473,19 +494,35 @@ op_sort_reorder() {
   # and back into Internal storage, which is what a person does.
   open_storage || { fail sort-reorder "could not re-enter the file list after creating the two files" ""; return; }
   dump || { fail sort-reorder "could not read the list after creating the two files" ""; return; }
-  before=$("$PY" tools/ci/uiauto.py order "$OUT/ui-ops.xml" "aaa-big.txt,zzz-small.txt" 2>/dev/null | paste -sd'|' -)
-  if [ -z "$before" ]; then
-    fail sort-reorder "$(seen)" "the two probe files are not on the screen, so no order could be read"
-    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
-    return
-  fi
+  # Internal storage can retain Type from a previous visit. Select Date explicitly so the comparison uses
+  # two known sort keys rather than assuming the initial sort mode.
   c=$(find_text "Sort by") || {
     fail sort-reorder "$(seen)" "the list has no accessible Sort by control"
     adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
     return
   }
-  tap_node "$c"
-  dump || true
+  tap_node "$c"; dump || true
+  c=$(find_text "Date") || c=""
+  if [ -z "$c" ]; then
+    fail sort-reorder "$(seen)" "the sort menu did not offer Date"
+    back; sleep 1
+    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 2
+  dump || { fail sort-reorder "could not read the list after choosing Date" ""; return; }
+  before=$("$PY" tools/ci/uiauto.py order "$OUT/ui-ops.xml" "aaa-big.txt,zzz-small.txt" 2>/dev/null | paste -sd'|' -)
+  if [ -z "$before" ]; then
+    fail sort-reorder "$(seen)" "the two probe files are not on the screen after selecting Date"
+    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  fi
+  c=$(find_text "Sort by") || {
+    fail sort-reorder "$(seen)" "the list lost its accessible Sort by control after selecting Date"
+    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  }
+  tap_node "$c"; dump || true
   c=$(find_text "Size") || c=""
   if [ -z "$c" ]; then
     fail sort-reorder "$(seen)" "the sort menu did not offer Size"
@@ -503,7 +540,7 @@ op_sort_reorder() {
   if [ "$before" = "$after" ]; then
     fail sort-reorder "$screen" "the list did not reorder when the sort key changed to Size: before '$before', after '$after'"
   else
-    record sort-reorder "worked" "$screen" "order by date '$before', order by size '$after'; see ops-sort-reorder.png"
+    record sort-reorder "worked" "$screen" "order by Date '$before', order by Size '$after'; see ops-sort-reorder.png"
   fi
 }
 
