@@ -79,6 +79,46 @@ class ManifestExported(unittest.TestCase):
         self.assertIn('x.S', got.stdout)
         self.assertNotIn('x.R:', got.stdout)
 
+    def test_unexporting_a_receiver_that_waits_for_someone_else_fails(self):
+        # F-082 in its general form: the build's --unexport list is checked against the filter's actions, and
+        # an action this app does not send means the broadcast is lost.
+        d = tempfile.mkdtemp()
+        man = os.path.join(d, 'AndroidManifest.xml')
+        with open(man, 'w') as fh:
+            fh.write(HEAD % ('    <receiver android:name="x.R" android:exported="true">\n'
+                             '      <intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED"/>'
+                             '</intent-filter>\n    </receiver>\n'))
+        build = os.path.join(d, 'build.sh')
+        with open(build, 'w') as fh:
+            fh.write('  --unexport x.R \\\n')
+        al = os.path.join(d, 'allow.txt')
+        open(al, 'w').write('')
+        dec = os.path.join(d, 'dec.txt')
+        open(dec, 'w').write('# none\n')
+        got = subprocess.run([sys.executable, GUARD, '--manifest', man, '--allowlist', al,
+                              '--build-script', build, '--decisions', dec], capture_output=True, text=True)
+        self.assertEqual(1, got.returncode, got.stdout)
+        self.assertIn('the broadcast it waits for is lost', got.stdout)
+
+    def test_an_unexport_with_a_recorded_decision_passes(self):
+        d = tempfile.mkdtemp()
+        man = os.path.join(d, 'AndroidManifest.xml')
+        with open(man, 'w') as fh:
+            fh.write(HEAD % ('    <receiver android:name="x.R" android:exported="true" '
+                             'android:permission="p.P">\n'
+                             '      <intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED"/>'
+                             '</intent-filter>\n    </receiver>\n'))
+        build = os.path.join(d, 'build.sh')
+        with open(build, 'w') as fh:
+            fh.write('  --unexport x.R \\\n')
+        al = os.path.join(d, 'allow.txt')
+        open(al, 'w').write('')
+        dec = os.path.join(d, 'dec.txt')
+        open(dec, 'w').write('x.R|we stopped using the event in 2027-01\n')
+        got = subprocess.run([sys.executable, GUARD, '--manifest', man, '--allowlist', al,
+                              '--build-script', build, '--decisions', dec], capture_output=True, text=True)
+        self.assertEqual(0, got.returncode, got.stdout)
+
     def test_a_manifest_that_is_not_xml_is_a_skip_not_a_pass(self):
         d = tempfile.mkdtemp()
         man = os.path.join(d, 'AndroidManifest.xml')

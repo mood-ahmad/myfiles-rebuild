@@ -1,0 +1,3 @@
+# Components unexported on purpose, each with the reason. An unexport that loses a broadcast this app
+does not send itself belongs here with its reasoning, because android:exported="false" delivers only
+the owning app's broadcasts (F-082).

@@ -197,7 +197,8 @@ if [ ! -f "$MANIFEST_SRC" ]; then
   EXPORTED_MODE="pre-patch manifest, baseline carries what the build already fixes"
 fi
 out=$("$PYTHON" "$ROOT/tools/guards/check_manifest_exported.py" --manifest "$MANIFEST_SRC" \
-      --allowlist "$ROOT/tools/exported-allowlist.txt" $EXPORTED_BASELINE 2>&1)
+      --allowlist "$ROOT/tools/exported-allowlist.txt" --build-script "$ROOT/tools/pipeline/build.sh" \
+      --decisions "$ROOT/tools/unexport-decisions.txt" $EXPORTED_BASELINE 2>&1)
 rc=$?
 if [ $rc -eq 0 ]; then say "manifest exported" "OK ($EXPORTED_MODE; $(printf '%s\n' "$out" | tail -1 | sed 's/^OK[: ]*//'))"
 elif [ $rc -eq 2 ]; then say "manifest exported" "SKIPPED (no manifest at $MANIFEST_SRC)"

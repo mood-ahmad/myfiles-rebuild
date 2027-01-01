@@ -36,6 +36,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--manifest', required=True)
     ap.add_argument('--allowlist', required=True)
+    ap.add_argument('--build-script', default=None,
+                    help='the build script whose --unexport lines name the components the build turns off; '
+                         'each of those is checked against the actions its filter declares')
+    ap.add_argument('--decisions', default=None,
+                    help='components unexported on purpose, one per line with the reason - an unexport that '
+                         'loses a broadcast the app does not send itself is a decision, never a default')
     ap.add_argument('--baseline', default=None,
                     help='components already known to break a rule, one per line, each naming the finding '
                          'that owns it - so the gate is green today and red on the next one')
@@ -63,7 +69,48 @@ def main():
                 known.add(line.split('|')[0].strip())
 
     bad = []
+    hard = []
     counts = {'components': 0, 'exported': 0, 'filtered': 0, 'allowlisted': 0}
+    decisions = set()
+    if a.decisions and os.path.exists(a.decisions):
+        for line in open(a.decisions, encoding='utf-8'):
+            line = line.strip()
+            if line and not line.startswith('#'):
+                decisions.add(line.split('|')[0].strip())
+
+    # An unexported component whose filter names an action this app does not send is a receiver that will
+    # never hear what it waits for: android:exported="false" delivers only the owning app's broadcasts. That
+    # is how two features went dead in this tree (F-082), so the build's own --unexport list is checked
+    # against the manifest's filters, and turning one off without a recorded decision fails.
+    unexported = []
+    if a.build_script and os.path.exists(a.build_script):
+        import re as _re
+        for line in open(a.build_script, encoding='utf-8'):
+            m = _re.search(r'--unexport\s+(\S+)', line)
+            if m:
+                unexported.append(m.group(1).strip('"'))
+    pkg = root.get('package') or ''
+    for name in unexported:
+        actions = []
+        for elem in root.iter():
+            if local(elem.tag) in COMPONENTS and (elem.get(ANDROID + 'name') or '') == name:
+                for child in elem.iter():
+                    if local(child.tag) == 'action':
+                        act = child.get(ANDROID + 'name')
+                        if act:
+                            actions.append(act)
+        foreign = [x for x in actions if not x.startswith(pkg + '.')]
+        if foreign and name not in decisions:
+            # Not filterable by the exported-without-permission baseline: that baseline carries components
+            # that are exported today, and this row is about a component the build turns OFF. Two different
+            # questions, and letting one answer the other is how the unexport went unnoticed (F-082).
+            hard.append('%s: the build unexports it and its filter names %s, which this app does not send - '
+                       'a non-exported receiver hears only its own app, so the broadcast it waits for is '
+                       'lost. Record the decision in the decisions file or leave it exported'
+                       % (name, ', '.join(sorted(foreign)[:3])))
+        elif foreign:
+            counts['unexport_decided'] = counts.get('unexport_decided', 0) + 1
+
     for elem in root.iter():
         kind = local(elem.tag)
         if kind not in COMPONENTS:
@@ -98,10 +145,10 @@ def main():
             counts['known'] = counts.get('known', 0) + 1
             continue
         still_bad.append(line)
-    for line in still_bad:
+    for line in hard + still_bad:
         print(line)
-    if still_bad:
-        print('%d problem(s)' % len(still_bad))
+    if hard or still_bad:
+        print('%d problem(s)' % (len(hard) + len(still_bad)))
         return 1
     if counts.get('known'):
         print('OK with %d known finding(s) carried in the baseline' % counts['known'])
