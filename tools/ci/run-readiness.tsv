@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+9b7d47fa	docs	3	docs: what a third-party maintenance broadcast can do, and the permission search is a clear negative (F-082)
 2d21b0c1	docs	3	docs: MaintenanceModeReceiver reads no extras, so the exposure is a trigger and not a payload (F-082)
 18b7c969	assembler,build-gates,tests,pipeline,docs	9	revert: the sender check cannot work below API 34, and it would have kept the feature dead (F-082)
 2155d06a	assembler,docs	5	fix: MaintenanceModeReceiver refuses a third-party sender, and says so when it does (F-082)
