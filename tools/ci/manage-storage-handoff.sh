@@ -33,7 +33,7 @@ if ! grep -qi 'deny' "$OUT/appops-denied.txt"; then
 fi
 
 adb logcat -c
-adb shell am start -W -a "$ACTION" -n "$ACT" -f 0x20000000 > "$OUT/request.log" 2>&1
+adb shell am start -W -a "$ACTION" -n "$ACT" --ez com.mhmdahmd.myfiles.extra.SETTINGS_MANAGE_STORAGE true -f 0x20000000 > "$OUT/request.log" 2>&1
 cat "$OUT/request.log"
 
 # PermissionActivity starts the system's special-access page for the package. Keep the full stack:
