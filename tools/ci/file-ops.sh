@@ -71,6 +71,16 @@ on_top() {
   return 1
 }
 alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]; }
+# resumed(): the activity on top, as the system reports it. The open-image row needs this: the app hands an
+# image to the device's default viewer when one exists (tl/a0.smali hasDefaultApp), and to its own
+# ImageViewerActivity only when nothing resolves, so "the process is still alive" says nothing about what
+# opened. Without this the row reported our viewer opening gallery3d's screen.
+resumed() {
+  local r
+  r=$(adb shell dumpsys activity activities </dev/null 2>/dev/null | grep -m1 -E 'mResumedActivity|topResumedActivity' | tr -d '\r')
+  [ -n "$r" ] || r=$(focus)
+  printf '%s' "$r"
+}
 tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
 seen()  { $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd'|' - | cut -c1-400; }
@@ -455,13 +465,24 @@ op_open_image() {
   if ! alive; then capture_crash; fail open-image "the process died opening $PNG" ""; return; fi
   shot open-image
   screen=$(seen)
-  # An image viewer has no text to assert on; what it must do is show something and stay up. The
-  # screenshot is the evidence, and a blank dump with the process alive is a pass with a named caveat.
-  if [ -n "$screen" ]; then
-    record open-image "worked" "$screen" "the viewer opened and the process stayed up (content judged from ops-open-image.png)"
-  else
-    record open-image "worked" "(no text nodes)" "the viewer opened, the process stayed up, the screen is image-only (ops-open-image.png)"
-  fi
+  # Which app is in front decides whether this worked. The app delegates an image to the device's default
+  # viewer when one resolves, and opens its own ImageViewerActivity only when nothing does, so both are
+  # correct outcomes - and the row has to say which one happened. It fails when our own file list is still
+  # in front (the tap opened nothing) or when the activity cannot be read at all.
+  front=$(resumed)
+  case "$front" in
+    *ImageViewerActivity*)
+      record open-image "worked" "$( [ -n "$screen" ] && printf '%s' "$screen" || printf '(no text nodes)' )" \
+        "our own image viewer is resumed - nothing on this device resolves an image, so the app used its fallback: $front" ;;
+    *"$PKG"*)
+      fail open-image "$( [ -n "$screen" ] && printf '%s' "$screen" || printf '(no text nodes)' )" \
+        "the tap opened nothing: our own screen is still resumed: $front" ;;
+    "")
+      fail open-image "(no text nodes)" "could not read the resumed activity, so nothing says what opened" ;;
+    *)
+      record open-image "worked" "$( [ -n "$screen" ] && printf '%s' "$screen" || printf '(no text nodes)' )" \
+        "the image was handed to the device's default viewer, which is what the app does when one exists: $front" ;;
+  esac
   back; sleep 2
 }
 

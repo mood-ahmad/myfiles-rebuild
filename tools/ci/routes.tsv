@@ -38,7 +38,7 @@ home/downloads	home	Downloads	File view
 home/downloads/first	home/downloads	@first	walk probe
 home/docs	home	Docs	TXT
 home/images	home	Images	File view
-home/images/first	home/images	@first	@blank-screen
+home/images/first	home/images	@first	@image-opened
 home/audio	home	Audio	Audio files
 home/videos	home	Videos	Keep track of all the movies and videos on your phone here.
 # home/videos has no expect text: the only unique text on that screen is its empty state ("No videos"),

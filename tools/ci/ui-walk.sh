@@ -124,10 +124,10 @@ judge_expect() {
       # reports `unverified` below - never `ok`.
       is_blank && return 0
       return 1 ;;
-    @image-viewer)
+    @image-opened)
       # Not a text promise: the check is which activity is resumed, and it runs where the route is
       # recorded. Here it only has to not fail the text comparison - run 53061260942 failed this route
-      # with "expected '@image-viewer' on the screen" because the token was compared as a literal string.
+      # with "expected '@image-viewer' on the screen" because a token was compared as a literal string.
       return 0 ;;
   esac
   find_plain "$want" >/dev/null
@@ -480,12 +480,12 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
       "no expect text: nothing on this screen was asserted: $(texts)"
     continue
   fi
-  if [ "$(expect_of "$route")" = "@image-viewer" ]; then
-    # An image viewer carries a picture and no text, so there is nothing on the screen to assert - but the
-    # screen it is standing on can be asserted. The resumed activity has to be the app's own
-    # ImageViewerActivity, the process has to be up, and the screen has to carry no text. A tap that
-    # missed leaves the file list resumed, which is exactly how run 53028950813 read this route ok while
-    # standing on the wrong screen.
+  if [ "$(expect_of "$route")" = "@image-opened" ]; then
+    # The image viewer carries a picture and no text, so the screen cannot be asserted - but which activity
+    # is on top can be. The app hands an image to the device's default viewer when one resolves and opens its
+    # own ImageViewerActivity only when nothing does (tl/a0.smali hasDefaultApp), so both outcomes are
+    # correct and the report has to say which happened. It fails when our own screen is still in front: that
+    # is the tap doing nothing, which is how this route once read `ok` on the home screen.
     if ! alive; then
       shot "$route"
       crash_block
@@ -494,19 +494,21 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
       continue
     fi
     RESUMED=$(adb shell dumpsys activity activities </dev/null 2>/dev/null | grep -m1 -E 'mResumedActivity|topResumedActivity' | tr -d '\r')
-    # Some images print the resumed line only under a different dump; the focused window names the same
-    # activity, so it is a fallback and not a weaker check - it still has to name the viewer.
     [ -n "$RESUMED" ] || RESUMED=$(focus)
     if [ "$(is_blank && echo blank || echo content)" != "blank" ]; then
-      record "$route" "wrong-screen" "content" "the image viewer should carry no text, but the screen does: $(texts)"
+      record "$route" "wrong-screen" "content" "an image viewer carries no text, but the screen does: $(texts)"
       SIG[$route]=$(sig)
       continue
     fi
     case "$RESUMED" in
       *ImageViewerActivity*)
-        record "$route" "ok" "blank" "resumed activity is the image viewer and the screen carries no text: $RESUMED" ;;
+        record "$route" "ok" "blank" "our own image viewer is resumed - nothing on this device resolves an image, so the app used its fallback: $RESUMED" ;;
+      *"$PKG"*)
+        record "$route" "wrong-screen" "blank" "the tap opened nothing: our own screen is still resumed: $RESUMED" ;;
+      "")
+        record "$route" "wrong-screen" "blank" "could not read the resumed activity, so nothing says what opened" ;;
       *)
-        record "$route" "wrong-screen" "blank" "the resumed activity is not the image viewer: ${RESUMED:-no resumed activity line}" ;;
+        record "$route" "ok" "blank" "the image was handed to the device's default viewer, which is what the app does when one exists: $RESUMED" ;;
     esac
     SIG[$route]=$(sig)
     continue

@@ -503,6 +503,27 @@ Files opens `com.android.gallery3d/.app.GalleryActivity`, not the app's own `Ima
 something the app does not do. The `@image-viewer` token and its `judge_expect` entry are in the harness,
 unused by any route, ready for the day the viewer question is answered. PROBLEMS.md carries it as P-08.
 
+### The marker is stamped, not typed (`tools/pipeline/stamp-agents.sh`)
+
+The freshness guard wants `state_commit` to name the commit before the one that writes this file. Typing
+that by hand went stale twice in one night and cost four runs, because two runs of the same agent commit
+between the moment the marker is written and the moment it is pushed. Run
+`tools/pipeline/stamp-agents.sh` immediately before the commit that carries an AGENTS.md change: it sets
+the marker to `HEAD`, which is exactly the tree the commit describes.
+
+### An image is handed to the device's default viewer, by design (`b6a51134`)
+
+`tl/a0.smali`, `hasDefaultApp()`: the app asks the PackageManager for the file's intent and, when a real
+default app answers, leaves the action as `android.intent.action.VIEW`, so the device's viewer opens the
+file. Only when nothing resolves does it set its own `ACTION_VIEW_IMAGE`, which only `ImageViewerActivity`
+handles. There is no Samsung branch, so the shipped app delegates too - Samsung Gallery on a Samsung phone,
+gallery3d on AOSP. Making the port prefer its own viewer would be a change away from the original, and it
+is not what this project is for.
+
+What was wrong was the checking: the walk route and `file-ops.sh open-image` both reported success from
+"the process is alive and the screen is image-only", which is true with gallery3d in front. Both read the
+resumed activity now (`@image-opened` in the route, `resumed()` in the operations) and record what opened.
+
 ### A route can assert a screen it cannot read (`9e9f735d`)
 
 `home/images/first` reported `unverified` in every green report, because an image viewer carries a picture
