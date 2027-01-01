@@ -54,6 +54,7 @@ number to re-measure before quoting.
 | F-045 | A move reported failure when the source disappeared underneath it, although the move succeeded. After a successful copy the move deleted the source and threw if `File.delete()` returned false (`si/b.smali:430`, `ch/g` with `ch/a.K`). A source deleted by anything else while the copy was running - the user, another app, the media scanner - left the copy reading from an open descriptor, so the destination was written in full, and then `delete()` returned false because the file was already gone: the operation reported an error while the file did move | `si/b.smali:427-441`; `patches/smali_classes3_si_b_removed_info.patch` | **FIXED** - the owning patch `patches/smali_classes3_si_b_removed_info.patch` now asks first: if the source does not exist at the point of the delete, the state the move wanted is already true, so it takes the success path. The delete and its throw are untouched (the patch removes no line). Proved: all 88 patches apply at zero offset, the guard is in the tree at `si/b.smali:429-437`, the unknown and vendor gates are unchanged (84 pairs / 455 instructions, 47 operands / 13 classes), and the tree assembles at 58,935,582 bytes. The test `tools/tests/test_move_source_already_gone.py` pins the three outcomes to the instructions that produce them. **Verification-pending**: only a device shows the descriptor behaviour - start a large move and delete the source from another app mid-copy; the move must now report success | smali si/ |
 | F-046 | `settings/general` and `settings/help` do not exist in the shipped app, so the two routes cannot report anything but `missing`. `res/xml/settings_home_page.xml` declares every row the settings screen has - About, Allow mobile data usage, Cloud accounts, Edit home, File management, Advanced, Privacy, Contact us, Customization service, Permissions, Labs, Select text in images, Show cloud files in categories, Show hidden files, Use in-app viewer, Show file summaries, Show on apps screen - and neither General nor Help is among them: not hidden behind `isPreferenceVisible`, absent from the file. `res/values/strings.xml` has no title string for either, only unrelated `smartcard_general_*` and `broker_helper_*` keys | `tree/res/xml/settings_home_page.xml` (the full title and key list); `tree/res/values/strings.xml` | **NOT A DEFECT - never existed.** The two remaining screens of the milestone are rows the shipped app never had, the same shape as Storage and Notifications before his patches added them. What each needs, in the terms the working patches use: a preference in `settings_home_page.xml`, a key and a title string, a route in `tools/ci/routes.tsv`, and whatever page the row opens - all inside `smali_classes3_SettingHome_settings_rows.patch`, which already owns `SettingHome.smali`. Storage and Notifications reached `ok` that way, which is the evidence the shape works | settings, resources |
 | F-047 | Two arms of the walk recorded `ok` without judging anything: the `@scroll` arm and the root arm (`selector` `-`). `settings/bottom` exists to answer whether "About My Files" is below the fold and could report `ok` while the text was absent; the home route could report `ok` on "the process is alive and the dump worked" while standing on another screen | `tools/ci/ui-walk.sh:372`, `tools/ci/ui-walk.sh:388` at `97f29aaf`; `tools/tests/test_walk_verdict.sh` | **FIXED in this branch, verification-pending**: both arms now judge the promise the way the rest of the file does - no expect text records `unverified` with its reason, an absent text records `wrong-screen` naming what was wanted and what was on the screen, only a kept promise records `ok`. Proved by running the test against his file unchanged (`2 ok record(s) with no judge or activity check above them (3 earned)`) and against the fix (`5 earned, 0 bare`). **Verification-pending**: a CI run of the walk, because only a device says what the two arms now record | tools/ci/ |
+| F-048 | The file-operations stage reported success with nothing behind it. Its verdict was a `FAILED` flag plus one of two sentences, and `wall` - the status 13 sites record when the harness cannot reach the folder browser - never set the flag, so a run whose every row was `wall` exited 0 and printed "every file operation worked, checked on the device"; a run with no rows printed the same thing. `tools/ci/aosp-smoke.sh` gates on that exit code, so CI went green | `tools/ci/file-ops.sh` (the verdict block before this commit); `tools/ci/aosp-smoke.sh:256-265`; `tools/tests/test_file_ops.py` | **FIXED in this branch, verification-pending**: the verdict is now `tools/ci/fileops_verdict.py`, which reads the rows and requires every one to be `worked`, `skipped` or `refused`, with at least one row. Proved by mutation before the fix - inverting the failure gate and swapping the two summary sentences both left the suite green (7 tests, 0 failures) - and after it by `tools/tests/test_fileops_verdict.py`: an all-wall tsv exits 1 naming each row, an empty tsv exits 1, a missing file exits 1, a skipped run prints the skipped sentence. **Verification-pending**: one CI run of the stage, because the new exit path has not been through the workflow yet | tools/ci/ |
 | F-024 | The only workflow was manual and needed a keystore, so a push ran nothing | `.github/workflows/` | FIXED `143d53dd` (`checks.yml`, toolchain-free, on push and PR) | CI |
 | F-025 | Which patch owns a file, and in what order the patches apply, was discoverable only by reading `apply.sh` and `ORDER` | `patches/` | FIXED `143d53dd` (`tools/patch_ownership.py` reading `ORDER`, `docs/patch-ownership.md`, 212 files mapped) | docs, tools |
 
@@ -879,6 +880,36 @@ values.
 The other half of that question - a failure reported as success - was answered above: the operation
 executor catches `Throwable` and reports it (`k.smali:660-942`), and a move whose source disappears reports
 failure although it succeeded (F-045), which is the opposite error and the one that is real.
+
+## A surface read of the app's own logic, section 2: the operation queue, and the stage that judged nothing
+
+Started at `0058b3d7`, on the 88-patch tree. The register named two things unread here: the operation queue,
+and what happens to work that is queued when nothing is running any more.
+
+**The queue.** `hh/f0.smali:20-30` builds a `ThreadPoolExecutor` with core 5, max 5 and an unbounded
+`LinkedBlockingQueue`; `OperationService.smali:1193` submits to it, and `:302-308` registers each operation in
+`qm/k.b` under an `Integer` id. Five threads and no path comparison is F-044, still open, and this read did
+not change it: nothing in `qm/h` carries a source or a destination, so there is still nothing that could
+compare two operations' paths.
+
+What is new: the service promotes itself to the foreground (`OperationService.smali:1149`), so the work is
+not trivially killable - and `onDestroy` (`:476`) logs `"onDestroy"` and calls `super`, with no
+`shutdown()`, no cancellation and no report. If the service is destroyed while operations are queued, those
+operations end with no user-visible error and nothing in the tree that says so afterwards. That is a **lead,
+not a row**: what the app shows on the next launch depends on the operation record, and that read has not
+been made. The exact next read is the `qm/k` record's persistence and whatever reads it at startup.
+
+**The stage that judged nothing.** The parent's rule for this pass was that a test which would pass with the
+feature removed is the same defect as a walk arm that records ok without judging, and this is where it paid:
+`tools/tests/test_file_ops.py` asserts that `tools/ci/file-ops.sh` contains the right sentences. Two
+mutations - inverting the failure gate so a failed operation exits 0, and swapping the two summary sentences
+so a skipped run claims every operation worked - left the whole suite green, 7 tests and 0 failures. The
+verdict itself had a hole the tests could not see: `wall`, the status 13 sites record when the harness cannot
+reach the folder browser, never set `FAILED`, so a run that reached only walls printed "every file operation
+worked, checked on the device" and exited 0 into a CI gate that trusts that exit code.
+
+F-048 is that hole and its fix: `tools/ci/fileops_verdict.py` reads the rows instead of a flag, and
+`tools/tests/test_fileops_verdict.py` holds eight behaviours, each of which fails if its rule is removed.
 
 ## The next surface, named before it is read
 

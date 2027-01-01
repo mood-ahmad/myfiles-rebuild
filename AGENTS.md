@@ -364,6 +364,13 @@ steps as `walk/ops-open-text.png` and `walk/ops-open-image.png`. Exit 0 all work
 2 the harness could not run. `tools/ci/aosp-smoke.sh` turns 1 or 2 into a red run; there is no `|| true`
 in front of it any more, deliberately.
 
+The verdict itself is `tools/ci/fileops_verdict.py`, a program that reads the rows: every row must be
+`worked`, `skipped` or `refused`, and there must be at least one row. It replaced the shell's own
+`FAILED`-flag test, under which a run whose every row was `wall` - the harness never reached the folder
+browser - exited 0 and printed "every file operation worked", because `wall` never set the flag. Its tests
+are behavioural (`tools/tests/test_fileops_verdict.py`), not sentence-matching: the old ones stayed green
+with the failure gate inverted.
+
 Verdicts so far, each with the run that proves it:
 
 - **create-folder: works.** Runs `52951587217` (33) and `52951598953` (34) at `bb9b7097`, repeated at
