@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 2f771340ebf25bc78fb1c4ad1c15705b7e28abe8 -->
+<!-- state_commit: ffc6242cf77c4caf77e703080c9cf15c01b6183e -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -908,23 +908,25 @@ pass on the flags-on APK from 53048542430.
 
 Making `home/images/first` assert something found a behaviour, not a harness gap: tapping an image in My
 Files opens `com.android.gallery3d/.app.GalleryActivity`, not the app's own `ImageViewerActivity`
-(`topResumedActivity=ActivityRecord{... com.android.gallery3d/.app.GalleryActivity}`). The route is back on
-`@blank-screen` / `unverified` until that is settled - asserting our own viewer would be a green line for
-something the app does not do. The `@image-viewer` token and its `judge_expect` entry are in the harness,
-unused by any route, ready for the day the viewer question is answered. PROBLEMS.md carries it as P-08.
+(`topResumedActivity=ActivityRecord{... com.android.gallery3d/.app.GalleryActivity}`). The route went back to
+`@blank-screen` / `unverified` while that was unsettled - asserting our own viewer would have been a green line
+for something the app does not do. P-08 answered it: the shipped app hands images to the device's default
+viewer too, so both answers are correct and the route promises `@image-opened`.
 
 ### A route can assert a screen it cannot read (`9e9f735d`)
 
 `home/images/first` reported `unverified` in every green report, because an image viewer carries a picture
-and no text and the route had nothing to check. It has something now: the expect column carries a token,
-`@image-viewer`, and the route asserts the resumed activity is `ImageViewerActivity`, the process is alive
-and the screen carries no text. A tap that misses leaves the file list resumed, which is how the route once
-read `ok` on the wrong screen.
+and no text and the route had nothing to check. It has something now: the expect column carries the token
+`@image-opened`, and the route asserts which activity is resumed - the device's default viewer or the app's own
+`ImageViewerActivity`, both correct answers, since P-08 found the shipped app delegating the same way - with the
+app's own screen still in front as the failure, the process alive. A tap that misses leaves the file list
+resumed, which is how the route once read `ok` on the wrong screen.
 
 A token in the expect column is not text. `judge_expect` compares that column to the screen's texts, and it
-now recognises `@image-viewer` the way it already recognised `@blank-screen` - run 53061260942 failed the
-route with "expected '@image-viewer' on the screen" before that was fixed, which is the cheap version of
-this mistake.
+recognises `@image-opened` the way it recognises `@blank-screen` - run 53061260942 failed the route with
+"expected '@image-viewer' on the screen" before that was fixed, which is the cheap version of this mistake.
+`@image-viewer` was the stricter token of the first version, which asserted our own viewer; it is gone from
+the harness because it would have failed the correct behaviour.
 
 ### General and Help are not missing screens (`ff2622f5`)
 
