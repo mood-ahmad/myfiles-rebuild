@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d3e3d8693fe4c0c4c381ee9584529a347e6933de -->
+<!-- state_commit: c0554fcc6b2d9279e1e3f5041a5851d0c74d54bd -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -63,6 +63,14 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 
 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
+
+**A committed patch had never applied (2027-01-01).** `smali_classes3_FileListPage_initial_floating_decorator.patch`
+at `d3e3d869` was written by hand with a guessed hunk header and a context line the tree does not have (a
+blank line between `initViewStub()` and `:cond_0`), so `patches/apply.sh` refused it and both `native-apk`
+and `update-channel` went red on that commit - the apply gate did its job. Regenerated from the tree with
+`tools/mkpatch.sh`: all 88 patches apply at zero offset with no fuzz. The test that came with it reads the
+patch's own text for token order, so it would pass on a patch that cannot apply; the apply gate is what
+caught this, and a test of the tree is still owed.
 
 ## Where the work stands (2027-01-01)
 
