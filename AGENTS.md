@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0f05142b57f2aa8b0e06d8caa773e195dbcb3cf6 -->
+<!-- state_commit: cfb7e75ef54b06bf3a6e05164ccad903e66b38c3 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -256,6 +256,22 @@ works on the device".
 the dumps to a `ci-reports` branch and to the run page summary, using the job's own token
 (`permissions: contents: write`). Verified: `ci-reports` exists with `run-<id>-api<level>/` directories for
 both runs above. An artifact still needs a token; the branch does not.
+
+**Publish evidence by the rules in `tools/ci/publish-reports.sh`, not by a copy of them.** Three rules, and
+they bind every future run:
+
+1. A run directory is published only when it carries `report.txt`. A run with no report is a lost-evidence
+   event: say so on the run page and publish nothing. An empty directory on the branch reads as "nothing to
+   see" when the truth is "the evidence was never written", and that run is the one worth reading.
+2. The small text evidence is always kept. A large log or logcat tail is kept only for a run that did not
+   pass - it is the bulk of the branch and it matters exactly then.
+3. The branch has a retention limit: the newest **120** run directories, squashed to one commit, pruned daily
+   by `.github/workflows/ci-reports-retention.yml`. Do not remove the limit to keep a run; a run whose
+   directory is pruned still has its summary on its own run page.
+
+`tools/ci/test-publish-reports.sh` and `tools/ci/test-prune-reports.sh` prove all three against a bare
+repository with no device and no network. Run them before changing either script, and break the rule on
+purpose once: six of the publisher's eleven checks fail when the two rules are removed.
 
 **Two mechanisms in the walk that did not exist this morning.** `tools/ci/routes.expected.tsv` with
 `tools/ci/check_walk.py` freezes the expected STATUS per route, so a screen that stops opening fails the
