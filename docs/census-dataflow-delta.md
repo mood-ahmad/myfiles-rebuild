@@ -28,6 +28,15 @@ the race shuts it down at `:131`. The model cannot see the store because it happ
 `compareAndSet`, not an `sput-object`, so the row reads as leaked. The census's `closed` is the correct
 verdict; the row stays in the table as an unresolved model gap with the reason named.
 
+**1 row read but not settled: `bw/h.smali:1607`.** The cursor from `rawQuery` is closed on the normal path
+at `:1764` and through the `Lsg/z1;->e` helper at `:1787`, and the exception path that skips both runs
+`catch_0` at `:1772`, logs with `v4` reused as a string at `:1798`, and returns. The model reports the
+handle dying at that reuse. Reading the code, the only exception that reaches `catch_0` with a live cursor
+would have to come from inside `try_start_0` after the cursor exists - the Kotlin null-assert at `:1613`,
+which throws only when the cursor is null and so cannot carry one. The edge that actually delivers the live
+state has not been named yet, and until it is this row stays open rather than classified: naming the path is
+the whole rule.
+
 ## Unclassified
 
 | file:line | now | new | what decided it |
