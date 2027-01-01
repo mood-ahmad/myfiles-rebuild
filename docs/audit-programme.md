@@ -175,6 +175,12 @@ provider sectrash for user 0` - Samsung's Trash provider. That last one is why t
 0 B`, and it is the reason a `home/trash` route was added: nothing has ever tapped Trash, and a provider that
 is absent is exactly where a fallback is worth proving.
 
+**Named from run `53124492716` (`606debe4`).** The api33 job's `after-walk` and `after-ops` crash buffers
+carry one `FATAL EXCEPTION: UiAutomation` / `java.lang.RuntimeException: Bad file descriptor` at 10:22:56, with
+every route `ok` and `crashes.txt` empty. It is the harness's accessibility thread, not the app - and it exists
+in no other file, which is why the buffer is worth reading. The smoke script now prints a line when a buffer
+carries a crash that is not this app's, so the next one is in the run's output instead of only in a buffer.
+
 **Done when.** Each judged run has its buffers read and anything unexpected is named in the ledger.
 
 ## 7. File operations under the edge cases

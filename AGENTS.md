@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7615f0ad50d90c48b54cb0cc8016e0a4830a8f5e -->
+<!-- state_commit: 606debe46e2dbb62e38505721100327d6ea0e0f1 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -246,6 +246,13 @@ will stay in the Trash for 30 days`. Samsung's `sectrash` provider is absent on 
 not need it. The route promises `Any files or folders you delete`, which only that screen carries, and is `ok`
 in `routes.expected.tsv`; `home/search`, which taps a genuinely bottom-anchored Search, stayed `ok` under the
 new scroll-once rule.
+
+**A crash in the buffer that is not ours (2027-01-01).** Run `53124492716` at `606debe4` is green at all
+three levels - api33/34 22 ok, 2 missing, 1 skipped; api35 23 ok, 2 missing; `home/trash` `ok` everywhere - and
+its api33 crash buffer still carries `FATAL EXCEPTION: UiAutomation` / `Bad file descriptor` at 10:22:56. That
+is the harness's accessibility thread, it appears in no other file, and nothing in the run's output mentioned
+it. `dump_crash` now prints a line when a buffer carries a crash that is not this app's: it costs nothing when
+it is noise and it is the first sign of the failure mode where every later dump becomes `dump-failed`.
 
 ## Where the work stands (2027-01-01)
 

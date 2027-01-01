@@ -275,6 +275,15 @@ ZIP
   dump_crash() {
     adb logcat -b crash -d > "${WALK_OUT:-walk}/$1-crash-buffer.txt" 2>/dev/null
     adb logcat -d -t 3000 > "${WALK_OUT:-walk}/$1-logcat-tail.txt" 2>/dev/null
+    # A crash in the buffer that is not this app's still belongs in the run's output. The harness's own
+    # UiAutomation thread dies this way - run 53124492716 (api33) carried "FATAL EXCEPTION: UiAutomation /
+    # Bad file descriptor" at 10:22:56 with every route green - and nothing else in the run said so, because
+    # that crash exists only in this buffer. A dead accessibility connection turns every later dump into
+    # `dump-failed`, so it is worth one line even when it costs nothing this time.
+    if grep -q "FATAL EXCEPTION" "${WALK_OUT:-walk}/$1-crash-buffer.txt" 2>/dev/null \
+       && ! grep -q "Process: $PKG" "${WALK_OUT:-walk}/$1-crash-buffer.txt" 2>/dev/null; then
+      echo "note: the crash buffer carries a crash that is not this app's: $(grep -m1 'FATAL EXCEPTION' "${WALK_OUT:-walk}/$1-crash-buffer.txt" | tr -d '\r')"
+    fi
   }
   dump_crash after-walk
 

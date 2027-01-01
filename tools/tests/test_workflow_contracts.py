@@ -35,6 +35,14 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertEqual(set(ids), {"P-%02d" % n for n in range(1, len(ids) + 1)},
                          "the ledger must use each problem ID from P-01 through P-%02d exactly once" % len(ids))
 
+    def test_a_foreign_crash_in_the_buffer_is_named_in_the_output(self):
+        # The crash buffer holds crashes that never reach logcat - the harness's own UiAutomation thread is the
+        # one that dies this way - and run 53124492716 (api33) had one with every route green and nothing in
+        # the output saying so. A crash in the buffer that is not the app's gets a line.
+        with open(os.path.join(ROOT, "tools", "ci", "aosp-smoke.sh"), encoding="utf-8") as fh:
+            smoke = fh.read()
+        self.assertIn("the crash buffer carries a crash that is not this app's", smoke)
+
     def test_the_artifact_carries_the_evidence_the_walk_keeps(self):
         # The walk writes a dump and a tap log for every route it could not prove, and the upload lists its
         # files one by one. Run 53116735883 wrote them and the artifact dropped them, so the finding had no
