@@ -100,3 +100,4 @@ smali_classes3_spen_hct_guard.patch
 smali_classes3_loudness_api35_guard.patch
 smali_classes3_SettingHome_settings_rows.patch
 smali_classes3_ListBehavior_init_list_padding.patch
+smali_classes3_video_editor_guard.patch

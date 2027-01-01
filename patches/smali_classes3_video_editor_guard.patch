@@ -1,0 +1,38 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/VideoViewerActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/VideoViewerActivity.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/VideoViewerActivity.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/VideoViewerActivity.smali
+@@ -675,6 +675,34 @@
+ 
+     invoke-virtual {v1, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+ 
++    # The editor is Samsung's Video Editor (com.sec.android.app.vepreload), named by package and class, and a
++    # plain AOSP image has no such package. An explicit intent to a missing package throws
++    # ActivityNotFoundException from startActivity and takes the viewer down with it, which is the same failure
++    # the voice button had before 65619751. Resolve it first and say so once; the player path below is a VIEW
++    # intent the system always answers.
++    invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/media/VideoViewerActivity;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v3
++
++    const/4 v2, 0x0
++
++    invoke-virtual {v3, v1, v2}, Landroid/content/pm/PackageManager;->resolveActivity(Landroid/content/Intent;I)Landroid/content/pm/ResolveInfo;
++
++    move-result-object v3
++
++    if-nez v3, :cond_editor_available
++
++    const-string v3, "No video editor on this device"
++
++    invoke-static {p0, v3, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Landroid/widget/Toast;->show()V
++
++    return-void
++
++    :cond_editor_available
+     invoke-virtual {p0, v1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+ 
+     return-void
