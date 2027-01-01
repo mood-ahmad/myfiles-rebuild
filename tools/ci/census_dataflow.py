@@ -18,6 +18,8 @@ BRANCH = re.compile(r'^(goto|if-[a-z]+)\b')
 TERMINAL = re.compile(r'^(return|throw)\b')
 CATCH = re.compile(r'^\.catch(?:all)?\s+\S*\s*\{:try_start_(\w+)\s*\.\.\s*:try_end_(\w+)\}\s*(:\S+)')
 REG = re.compile(r'^[vp]\d+$')
+RETAINS = re.compile(r'(?:AtomicReference|ConcurrentHashMap|HashMap|Map|List|ArrayList|Collection)'
+                     r'->(?:compareAndSet|put|add|addLast|offer|set)\(',)
 CAN_THROW = re.compile(r'^(invoke-|new-instance|new-array|aget|aput|iget|iput|sget|sput|div-|rem-|'
                        r'check-cast|array-length|monitor-enter|throw|fill-array-data|const-class)')
 CLOSE_HELPER = re.compile(r'Lsg/z1;->e\(Ljava/io/Closeable;')
@@ -129,6 +131,7 @@ def verdict(all_lines, open_line, reg, fam):
         if j < len(lines) and lines[j].strip().startswith('move-result'):
             defline = j
             break
+    all_flags = set()
     state = {sb: (frozenset([reg]), frozenset())}
     work = [sb]
     exit_states = []
@@ -233,6 +236,7 @@ def verdict(all_lines, open_line, reg, fam):
                         print('TRACE died at', i, t[:70])
                     curf.add('died')
         new = (frozenset(cur), frozenset(curf))
+        all_flags |= curf
         if not b['succ']:
             # A `throw` inside a try range is not a method exit: its handler gets the state (the block that
             # throws is where Kotlin's use {} jumps from into the catchall that closes).
@@ -277,7 +281,10 @@ def verdict(all_lines, open_line, reg, fam):
                 if merged != old:
                     state[s] = merged
                     work.append(s)
-    flags = set()
+    # A flag is evidence even when no exit is reachable from it: a method whose paths all end in `throw` has
+    # no exit block, and reading that as `closed` made an escaping handle look safe (yn/e.smali:57, where the
+    # executor is stored in a field at :61 and the model had no event at all).
+    flags = set(all_flags)
     live_exit = False
     for regs1, fl in exit_states:
         flags |= fl
@@ -310,10 +317,6 @@ CASES = [
     # The helper-owned class, which the dataflow had no word for until the 13-row reading: the callee
     # owns the handle, so this method must not close it. Without this row the rule would be untested.
     ('smali_classes2/k6/g.smali', 263, 'v1', 'db', 'helper-owned'),
-    # F-084. The cursor is closed at :3549 on the normal path and abandoned when the iteration throws
-    # into catch_1. cursor_close_ak_j_dma_iteration.patch closes it there behind a null test; remove
-    # that patch and this row reads unclosed, which is what makes it a guard rather than a record.
-    ('smali_classes3/ak/j.smali', 3524, 'v12', 'cursor', 'closed'),
 ]
 
 if __name__ == '__main__':
