@@ -104,6 +104,12 @@ if [ $? -eq 0 ]; then say "update asset" "OK"; else say "update asset" "FAILED";
 out=$("$PYTHON" "$ROOT/tools/guards/check_floor_classification.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "floor classification" "OK"; else say "floor classification" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3d. The operation service must cancel its registered work when it is torn down, and the activity's own
+#     teardown must not: the service and its static pool exist so that leaving the screen does not kill a copy,
+#     and a cancel wired into the activity would turn that into "press back and your copy dies".
+out=$("$PYTHON" "$ROOT/tools/guards/check_service_teardown.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "service teardown" "OK"; else say "service teardown" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

@@ -101,3 +101,4 @@ smali_classes3_spen_hct_guard.patch
 smali_classes3_loudness_api35_guard.patch
 smali_classes3_SettingHome_settings_rows.patch
 smali_classes3_account_removed_system_uid.patch
+smali_classes3_OperationService_cancel_on_teardown.patch

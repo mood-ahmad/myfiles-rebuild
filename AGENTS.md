@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d4dd02ab14aa29aea36162493487bae88cc4309e -->
+<!-- state_commit: e86aa9254128a0549f730c6b7e625b904f41b978 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -150,6 +150,8 @@ malformed one fails its format check, and the artifact re-signed with the throwa
 **A gate's success line said more than it checked.** `check_update_asset` printed "pinned release asset and
 SHA-256 verified" on a run that verified the manifest's shape and nothing about the release - a manifest
 carrying sixty-four zeroes passed it. The line now says what was checked and which flag checks the rest.
+
+**The operation service cancels its queue when it is torn down (2027-01-01).** `OperationService.onDestroy` used to log and call super with every registered operation still in `qm/k.b`; it now cancels each one through `qm/k.b(I)` before super, so a teardown goes through the app's own cancel path, whose writer deletes the partial destination (`cg/a.smali:3924-3944`). `tools/guards/check_service_teardown.py` runs in `verify.sh` with the tree and fails both when the cancel is removed from the service and when one appears in the activity's teardown - leaving the screen must keep the copy running. The patch is `patches/smali_classes3_OperationService_cancel_on_teardown.patch`, ORDER now names 90, and the fix is **verification-pending**: the assembler gate builds it, no device has run it.
 
 **The patch set applies, and no wrapper is orphaned (2027-01-01).** `patches/apply.sh` on a clean
 decode of the head applies all 87 patches at zero offset, dry-run first, which is the check the build does
