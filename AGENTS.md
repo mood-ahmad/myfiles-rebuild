@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: a1cb504ced88a9e0c7ab914f8466ebb22ff8f4c1 -->
+<!-- state_commit: d3e3d8693fe4c0c4c381ee9584529a347e6933de -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,12 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2027-01-01)
+
+**The bar section quoted a figure from a month of commits ago (2027-01-01).** "Remaining work" item 1
+still said 8 ok / 5 crash / 2 missing / 5 unreachable-parent / 1 wrong-app while the artifact at `aaae5eca`
+reads 19 ok / 2 missing / 0 unverified / 0 crash. The figure was true when it was written and nothing ever
+looked at it again, which is the failure this file lists - inside the section that sets the bar. It names its
+run now, and the parked velocity note follows the current floor ratchet (44 -> 41, not 45 -> 42).
 
 **The floating top decoration no longer waits for a bottom-inset change (2027-01-01).** P-21's probe
 (`53088024613`) saw `FloatingLayoutItemDecorator.getItemOffsets` run 357 times on API 33 and never on
@@ -1101,7 +1107,13 @@ Each one exists because it failed first.
 ## Remaining work, in order, each with its bar
 
 1. **A green walk at 33.** Bar: every route `ok` or a named reason, no crash in `walk/crashes.txt`, and the
-   run's conclusion `success`. Today: 8 ok, 5 crash, 2 missing, 5 unreachable-parent, 1 wrong-app.
+   run's conclusion `success`. Today, from the artifact of run `53071688114` at `aaae5eca`: **19 ok, 2
+   missing, 0 unverified, 0 crash**, all nine file-operation rows `worked`, and both levels `success`. The two
+   missing are General and Help, which this base version never had (P-01, P-02). This line read "8 ok, 5 crash,
+   2 missing, 5 unreachable-parent, 1 wrong-app" long after those numbers stopped being true - the failure
+   pattern this file lists, sitting in the section that sets the bar. Every figure here names its run from now
+   on, and a figure without one is not a bar.
+
 2. **The next wall the walk finds.** The last one was `Stream.toList()` (13 sites, now one compat call).
    Whatever the next crash names gets a real fix, and `check_guards.py` checks any guard it needs.
 3. **Shrink the API floor baseline, one site per fix, each with its run.** Bar: the count and the ratchet
@@ -1109,7 +1121,7 @@ Each one exists because it failed first.
    pre-34 equivalent, so it needs a decision, not a substitute.
    - **Parked, not pending: the three velocity sites in `p1/c.smali`.** They are guarded and the guard is
      verified (run `52917983181`, `OK 4, INVERTED 0`). They could leave the baseline by deleting the 34
-     path and calling the API-1 overloads always, which would take the count from 45 to 42. That was
+     path and calling the API-1 overloads always, which would take the count from 44 to 41. That was
      offered and refused, and the reason belongs here: on 34 and up the per-device fling values would
      become the default ones, so the number would fall because behaviour was quietly reduced. A baseline
      that records a real guarded site is honest; a smaller one bought that way is worse than the number it
