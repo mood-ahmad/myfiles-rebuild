@@ -1719,13 +1719,24 @@ rather than assumed - 92 patches at zero offset, suite green, `native-apk` succe
 3. **Re-read the whole file after any change to the build or the checks and delete what is no longer true.**
 4. **The measure is the retest**: a fresh agent, no questions, doing one of the real fixes.
 
-**Writes go through one script.** `/workspace/push.sh --base <sha> --message-file <file> --file <repo path>=<local file>`
-is the only path a pass uses to reach the repository: it has no ref option and writes `refs/heads/main` or
-nothing, it refuses to run without the run lock, and it aborts when `main` is no longer the commit the edit was
-built on. It exists because a pass that never read this file pushed to `port/aosp` on the evening of 2027-01-01,
-which this file forbids; a rule only a reader can follow is not a rule.
+**Writes go through one script, and it is in the tree.** `tools/push.sh --base <sha> --note "what this push is"`
+is the only path a pass uses to reach the repository. It takes the run lock and refuses to continue if another run
+holds it; it checks that `--base` is still an ancestor of HEAD; it fetches and rebases onto `main`, so a push is never
+a force and never rewrites another run's commit; it restamps this file's state marker when the push carries this file,
+after the rebase, so the marker names a commit that still exists; it runs `check_agents.py` and `check_open_work.py`;
+and it has no ref option - it writes `refs/heads/main` or nothing.
 
-`tools/check_agents.py` (wired into the build) allows this file to be two commits stale, not five. It also
+It lives here rather than in a run's own directory because a path that exists in one run's environment is gone the
+moment that run ends, and then the rule is fiction again: that is what happened on 2027-01-01, when the script this
+paragraph used to name did not exist for either run and both pushed with plain `git push`, which cost four red runs
+on two files. A rule only a reader can follow is not a rule, so the script is in the tree where it can be read, run
+and tested.
+
+`tools/check_agents.py` (wired into the build) allows this file to be two **behaviour** commits stale, not five.
+It counts the commits since the file changed that touched `patches/`, `tools/` or `.github/` - the ones that can make
+the state section wrong - and ignores commits that only touch this file, `docs/` or a ledger, because those describe
+the state rather than change it. The measure was every commit until 2027-01-01, which with two runs committing in the
+same hour refused heads for commits that could not have staled anything. It also
 requires the `state_commit` marker above to name the commit whose tree this file describes - the commit
 that is HEAD before the one writing it. Forgetting it fails the next CI build, which is the worst place to
 find out.
