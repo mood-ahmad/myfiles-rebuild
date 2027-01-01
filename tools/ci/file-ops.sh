@@ -170,6 +170,19 @@ freeblocks() { adb shell df -k /sdcard </dev/null 2>/dev/null | awk 'NR==2{print
 
 # A node by its text: exact first, then case-insensitive, because this build's menus are not consistent
 # about capitalisation. The centre is printed as "x y".
+field_text() {  # the text currently in the focused EditText, read from the last dump
+  "$PY" - "$OUT/ui-ops.xml" <<'PYEOF'
+import re, sys
+try:
+    x = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+except OSError:
+    print("")
+    raise SystemExit
+m = re.search(r'text="([^"]*)"[^>]*class="android\.widget\.EditText"', x)
+print(m.group(1) if m else "")
+PYEOF
+}
+
 find_text() {
   local want=$1 coords
   coords=$($PY tools/ci/uiauto.py find "$OUT/ui-ops.xml" text "$want" 2>/dev/null)
@@ -990,12 +1003,30 @@ op_create_quoted_name() {
   # about a name nobody asked for. A quote is SHIFT + APOSTROPHE on the layout the emulator ships, and
   # `input keycombination` (Android 12 and up) sends exactly that. The fallback below still catches a device
   # that refuses the combination, so a failure here is recorded, never assumed.
-  adb shell "input text 'ops'" </dev/null >/dev/null 2>&1
-  sleep 1
-  adb shell input keycombination KEYCODE_SHIFT_LEFT KEYCODE_APOSTROPHE </dev/null >/dev/null 2>&1
-  sleep 1
-  adb shell "input text 'q'" </dev/null >/dev/null 2>&1
-  sleep 1; dump || true
+  # Three ways to get the quote in, tried in order and each one checked against the field itself rather than
+  # assumed. Run 53195804712 showed the first is not enough on its own: the row recorded cannot-type, which says
+  # the quote never arrived but not which attempt failed or what the field held.
+  local want='ops"q' got="" how=""
+  for how in keycombination text; do
+    adb shell "input text 'ops'" </dev/null >/dev/null 2>&1
+    sleep 1
+    if [ "$how" = keycombination ]; then
+      adb shell input keycombination KEYCODE_SHIFT_LEFT KEYCODE_APOSTROPHE </dev/null >/dev/null 2>&1
+    else
+      # Device-side single quotes: the quote reaches `input` intact, and if KeyCharacterMap has no event for it
+      # the field is left with what it had, which the check below sees.
+      adb shell "input text '\"'" </dev/null >/dev/null 2>&1
+    fi
+    sleep 1
+    adb shell "input text 'q'" </dev/null >/dev/null 2>&1
+    sleep 1; dump || true
+    got=$(field_text)
+    [ "$got" = "$want" ] && break
+    # Clear the field for the next attempt: select-all then delete.
+    adb shell input keyevent KEYCODE_MOVE_END </dev/null >/dev/null 2>&1
+    for c in 1 2 3 4 5; do adb shell input keyevent KEYCODE_DEL </dev/null >/dev/null 2>&1; done
+    sleep 1; dump || true
+  done
   shot "$label"
   tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
   wait_exists "$ROOT/$QUOTED" 10 || true
@@ -1011,7 +1042,7 @@ op_create_quoted_name() {
     newname=$(listing_lines "$ROOT" | grep -vxF -- "$(printf '%s' "$before")" | head -1)
     if [ -n "$newname" ]; then
       record "$label" "cannot-type" "$screen" \
-        "asked for 'ops\"q' and the device holds '$newname': adb cannot deliver the quote, so this case needs a different harness (cleaned up)"
+        "asked for '$want', the last attempt was '$how' and the field held '$got', and the device holds '$newname': adb cannot deliver the quote on this image (cleaned up)"
       adb shell rm -rf "$ROOT/$newname" </dev/null >/dev/null 2>&1
     else
       record "$label" "refused" "$screen" "no '$ROOT/$QUOTED' and nothing new appeared; ls $ROOT: $(listing "$ROOT" | cut -c1-200)"
