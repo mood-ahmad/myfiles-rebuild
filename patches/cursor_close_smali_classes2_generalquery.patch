@@ -1,0 +1,163 @@
+diff --git a/smali_classes2/com/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery.smali b/smali_classes2/com/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery.smali
+--- a/smali_classes2/com/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery.smali
++++ b/smali_classes2/com/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery.smali
+@@ -219,7 +219,7 @@
+ .end method
+ 
+ .method public static readLastRecord$default(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/samsung/android/rubin/sdk/common/result/ApiResult;
+-    .locals 6
++    .locals 7
+ 
+     and-int/lit8 p5, p4, 0x2
+ 
+@@ -285,6 +285,10 @@
+ 
+     invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+ 
++    move-result-object v6
++
++    invoke-interface {v6}, Landroid/database/Cursor;->close()V
++
+     invoke-static {p0}, Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;->access$getLogger(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;)Lkotlin/jvm/functions/Function0;
+ 
+     move-result-object p0
+@@ -309,7 +313,7 @@
+ .end method
+ 
+ .method public static readRecordsBySelection$default(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/samsung/android/rubin/sdk/common/result/ApiResult;
+-    .locals 6
++    .locals 7
+ 
+     and-int/lit8 p7, p6, 0x8
+ 
+@@ -379,6 +383,10 @@
+ 
+     invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+ 
++    move-result-object v6
++
++    invoke-interface {v6}, Landroid/database/Cursor;->close()V
++
+     invoke-static {p0}, Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;->access$getLogger(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;)Lkotlin/jvm/functions/Function0;
+ 
+     move-result-object p0
+@@ -403,7 +411,7 @@
+ .end method
+ 
+ .method public static readSingleRecordBySelection$default(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/samsung/android/rubin/sdk/common/result/ApiResult;
+-    .locals 6
++    .locals 7
+ 
+     and-int/lit8 p7, p6, 0x8
+ 
+@@ -473,6 +481,10 @@
+ 
+     invoke-virtual/range {v0 .. v5}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+ 
++    move-result-object v6
++
++    invoke-interface {v6}, Landroid/database/Cursor;->close()V
++
+     invoke-static {p0}, Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;->access$getLogger(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;)Lkotlin/jvm/functions/Function0;
+ 
+     move-result-object p0
+@@ -499,7 +511,7 @@
+ 
+ # virtual methods
+ .method public final readLastRecord(Landroid/net/Uri;Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/rubin/sdk/common/result/ApiResult;
+-    .locals 7
++    .locals 8
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+             "<T:",
+@@ -566,6 +578,10 @@
+ 
+     invoke-virtual/range {v1 .. v6}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+ 
++    move-result-object v7
++
++    invoke-interface {v7}, Landroid/database/Cursor;->close()V
++
+     invoke-static {p0}, Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;->access$getLogger(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;)Lkotlin/jvm/functions/Function0;
+ 
+     move-result-object p0
+@@ -590,7 +606,7 @@
+ .end method
+ 
+ .method public final readRecords(Landroid/net/Uri;)Lcom/samsung/android/rubin/sdk/common/result/ApiResult;
+-    .locals 7
++    .locals 8
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+             "<T:",
+@@ -630,6 +646,10 @@
+ 
+     invoke-virtual/range {v1 .. v6}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+ 
++    move-result-object v7
++
++    invoke-interface {v7}, Landroid/database/Cursor;->close()V
++
+     invoke-static {p0}, Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;->access$getLogger(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;)Lkotlin/jvm/functions/Function0;
+ 
+     move-result-object p0
+@@ -654,7 +674,7 @@
+ .end method
+ 
+ .method public final readRecordsBySelection(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/rubin/sdk/common/result/ApiResult;
+-    .locals 7
++    .locals 8
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+             "<T:",
+@@ -729,6 +749,10 @@
+ 
+     invoke-virtual/range {v1 .. v6}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+ 
++    move-result-object v7
++
++    invoke-interface {v7}, Landroid/database/Cursor;->close()V
++
+     invoke-static {p0}, Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;->access$getLogger(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;)Lkotlin/jvm/functions/Function0;
+ 
+     move-result-object p0
+@@ -753,7 +777,7 @@
+ .end method
+ 
+ .method public final readSingleRecord(Landroid/net/Uri;)Lcom/samsung/android/rubin/sdk/common/result/ApiResult;
+-    .locals 7
++    .locals 8
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+             "<T:",
+@@ -792,6 +816,10 @@
+ 
+     invoke-virtual/range {v1 .. v6}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+ 
++    move-result-object v7
++
++    invoke-interface {v7}, Landroid/database/Cursor;->close()V
++
+     invoke-static {p0}, Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;->access$getLogger(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;)Lkotlin/jvm/functions/Function0;
+ 
+     move-result-object p0
+@@ -816,7 +844,7 @@
+ .end method
+ 
+ .method public final readSingleRecordBySelection(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/samsung/android/rubin/sdk/common/result/ApiResult;
+-    .locals 7
++    .locals 8
+     .annotation system Ldalvik/annotation/Signature;
+         value = {
+             "<T:",
+@@ -890,6 +918,10 @@
+ 
+     invoke-virtual/range {v1 .. v6}, Landroid/content/ContentResolver;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;
+ 
++    move-result-object v7
++
++    invoke-interface {v7}, Landroid/database/Cursor;->close()V
++
+     invoke-static {p0}, Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;->access$getLogger(Lcom/samsung/android/rubin/sdk/module/inferenceengine/common/GeneralQuery;)Lkotlin/jvm/functions/Function0;
+ 
+     move-result-object p0

@@ -114,3 +114,4 @@ smali_classes3_video_editor_guard.patch
 smali_classes3_setting_cloud_account_guard.patch
 cursor_close_smali_classes3_di_b.patch
 cursor_close_smali_classes3_qh_b.patch
+cursor_close_smali_classes2_generalquery.patch

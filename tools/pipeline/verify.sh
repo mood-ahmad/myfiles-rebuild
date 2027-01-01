@@ -176,7 +176,7 @@ else say "resource census" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
 #     `use {}` compiles to a catchall calling it, so three files the census ranked as leaking had closed all
 #     along. The gate does not claim the tree has no leaks; it claims the table is the whole truth about them,
 #     which is the part that drifted twice today with nothing watching.
-out=$("$PYTHON" "$ROOT/tools/guards/check_cursor_close.py" --check --require-patched --expect-open 13 --tree "$TREE" 2>&1)
+out=$("$PYTHON" "$ROOT/tools/guards/check_cursor_close.py" --check --require-patched --expect-open 5 --tree "$TREE" 2>&1)
 rc=$?
 if [ $rc -eq 0 ]; then say "cursor close" "OK ($(printf '%s\n' "$out" | tail -1 | sed 's/^OK: //'))"
 elif [ $rc -eq 2 ]; then say "cursor close" "SKIPPED (this tree is a base decode; the table is measured on the built tree)"

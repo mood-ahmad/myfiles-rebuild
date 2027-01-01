@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+e71387a2	docs	4	docs: F-067 is a hand-off the adapter answers, not a leak - withdrawn with the frame that answers it
 4b40ee02	tests,docs	6	tools: the census follows a handle past a catch handler instead of stopping at it (F-075)
 1cca3b23	assembler,pipeline,docs	8	fix: the static ManageStorage size helper closes its cursor on both paths (F-073)
 b93860bb	assembler,pipeline,docs	9	fix: the ManageStorage size query closes its cursor on both paths (F-072)
