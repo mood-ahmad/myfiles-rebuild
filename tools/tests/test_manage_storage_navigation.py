@@ -80,13 +80,13 @@ class ManageStorageNavigationTests(unittest.TestCase):
                       open(os.path.join(ROOT, "patches", "ORDER"), encoding="utf-8").read())
         replay_hunk = "@@ -1956,0 +1961,8 @@"
         self.assertIn(replay_hunk, source)
-        replay = source.split(replay_hunk, 1)[1].split("\\ndiff --git ", 1)[0]
+        replay = source.split(replay_hunk, 1)[1].split("\ndiff --git ", 1)[0]
         action = "com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE"
         self.assertIn('const-string p0, "' + action + '"', replay)
         self.assertIn("ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V", replay)
         save_hunk = "@@ -1937,6 +1937,11 @@"
         self.assertIn(save_hunk, source)
-        saved = source.split(save_hunk, 1)[1].split("\\ndiff --git ", 1)[0]
+        saved = source.split(save_hunk, 1)[1].split("\ndiff --git ", 1)[0]
         self.assertIn("getActivityHandler()", saved)
         self.assertIn("getIntent()Landroid/content/Intent;", saved)
         self.assertIn("move-result-object v1", saved)
