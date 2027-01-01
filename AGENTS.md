@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 3723893f407ecb4c3d1590621920365133f82772 -->
+<!-- state_commit: 7615f0ad50d90c48b54cb0cc8016e0a4830a8f5e -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -238,6 +238,14 @@ carry both rules, and a test holds each to the other's guard. They stay two func
 own dump (`ui.xml`, `ui-ops.xml`) and records into its own file, and merging them means threading both through
 every call site - a change to the harness with no evidence behind it, on the night the harness is what has been
 wrong. Item 5's bar allows a duplicate that is explained; this is that, with the guards fixed.
+
+**Trash opens on AOSP, and the tap needed to be above the search bar (2027-01-01).** Run `53121995181` at
+`3723893f`: the walk scrolled once, tapped Trash at y=537 instead of 601, and the app opened its Trash screen -
+title `Trash`, breadcrumb `home > Trash`, empty state `No files or folders` / `Any files or folders you delete
+will stay in the Trash for 30 days`. Samsung's `sectrash` provider is absent on this image and the screen does
+not need it. The route promises `Any files or folders you delete`, which only that screen carries, and is `ok`
+in `routes.expected.tsv`; `home/search`, which taps a genuinely bottom-anchored Search, stayed `ok` under the
+new scroll-once rule.
 
 ## Where the work stands (2027-01-01)
 

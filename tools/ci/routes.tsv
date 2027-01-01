@@ -93,4 +93,4 @@ settings/bottom	settings	@scroll	About My Files
 home/downloads/details	home/downloads	@chain:@long:walk-probe.txt|More options|Details	Source app
 home/docs/pdf	home/docs	walk-probe.pdf	Annotation
 home/downloads/zip	home/downloads	walk-probe.zip	Extract
-home/trash	home	Trash	
+home/trash	home	Trash	Any files or folders you delete

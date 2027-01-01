@@ -25,9 +25,10 @@ command rather than a memory: `grep -vc '^#' tools/ci/routes.tsv`). A route exis
 reaches from its parent, and the grammar now also has a `@chain:` selector that taps several texts in order
 (one step may be `@long:`, a held row, which is how the app enters selection mode), so a screen behind a
 selection can be written down. `home/downloads/details` uses it - hold `walk-probe.txt`, tap `More options`,
-tap `Details`. `home/trash` taps Trash, which is backed by Samsung's `sectrash`
-provider - absent on AOSP, so what that route records is the app's behaviour when the provider behind the screen
-is not there. The two viewer routes that were also missing need no chain, only a file to open, and both
+tap `Details`. `home/trash` taps Trash. Samsung's `sectrash` provider is absent on AOSP, and run
+`53121995181` shows the app does not need it: the screen opens with its own title, breadcrumb and empty
+state (`No files or folders`), so the route promises `Any files or folders you delete` - text that only
+Trash carries - and is `ok` in `routes.expected.tsv`. The two viewer routes that were also missing need no chain, only a file to open, and both
 probes now exist: `home/docs/pdf` opens the seeded PDF, `home/downloads/zip` opens a real deflated zip so
 `PreviewCompressedActivity` has a central directory to read. All three are recording passes until a run
 shows what those screens carry. The screens with no route at all are:
