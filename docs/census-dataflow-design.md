@@ -151,3 +151,22 @@ fix was path-incomplete, and the row moves for a reason that can be demonstrated
 `closed -> unclosed`, 13 `helper-owned`, 3 `unclosed -> escapes` and 1 `unclosed -> closed`. That is still
 not acceptable, and the 45 need classifying one at a time into "the census is wrong" and "the model is
 still losing a close" before anything is wired in.
+
+## Third pass: the close-helper edge, and the 21 rows it was inventing
+
+The five-row harness was green and the table still moved 66 rows. The first classification pass found the
+cause in one shape: **an exception thrown by a closing call does not leave a live handle.** The prototype
+gave a close instruction's exception edge the state *before* the close, so the handler that catches a throw
+from `close()` - or from the `Lsg/z1;->e(Closeable, Throwable)` helper, which is how Kotlin's `use {}` closes
+on the exception path - received a live handle, and its `move-exception` then counted as abandoning one.
+`q4/d.smali:71` is the clearest case: the normal path closes at `:147`, the helper closes at `:174`, and the
+handlers at `:155` and `:160` are `move-exception p0` - three closes and the model still read a leak.
+
+The edge now carries the post-close state, and 21 of the 66 rows stopped moving. The five-row harness stayed
+5/5 across that change, which is what distinguishes a bug fix from a weakening: a change that silenced rows
+by making the model less strict would have moved one of the five.
+
+The remaining 45 are listed in `docs/census-dataflow-delta.md` with the instruction that decided each. The
+largest single shape is a `return` reached with the handle still live - 14 of them in the SCS analyzer
+family - and the question for each is whether that return is reachable with the handle open on some path,
+which is answered by naming the path or leaving the row open.

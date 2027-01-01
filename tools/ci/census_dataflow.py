@@ -129,7 +129,20 @@ def verdict(all_lines, open_line, reg, fam):
             # Labels and directives are not instructions and cannot throw, so they carry no exception edge.
             # An edge from the `:try_end_0` label after the move-result handed the handler a live handle the
             # query had never returned (q4/d.smali:74 -> catch_0 -> move-exception p0).
-            for hb in (instr_handler.get(i, ()) if not lines[i].strip().startswith((':', '.')) else ()):
+            # A closing call's exception edge carries the state AFTER the close: if the close throws, the
+            # handle is released anyway, and a handler that catches it is not holding a live handle
+            # (q4/d.smali: the sg/z1->e helper sits inside a try whose handler does `move-exception p0`,
+            # which the pre-close state turned into a leak on a path where the close had already run).
+            _t = lines[i].strip()
+            _closing = False
+            if _t.startswith('invoke-'):
+                _m = re.search(r'\{([^}]*)\}', _t)
+                _named = [x.strip() for x in _m.group(1).split(',')] if _m else []
+                _closing = bool([r for r in _named if r in cur]) and (
+                    any('->%s(' % c in _t for c in closes) or CLOSE_HELPER.search(_t))
+            for hb in (() if _closing else (instr_handler.get(i, ()) if not _t.startswith((':', '.')) else ())):
+                if os.environ.get('CD_TRACE') and cur:
+                    print('TRACE edge', i, repr(lines[i].strip()[:40]), '->', hb, sorted(cur))
                 cand = (frozenset(cur), frozenset(curf))
                 old = state.get(hb)
                 if old is None:
@@ -200,10 +213,17 @@ def verdict(all_lines, open_line, reg, fam):
         if not b['succ']:
             # A `throw` inside a try range is not a method exit: its handler gets the state (the block that
             # throws is where Kotlin's use {} jumps from into the catchall that closes).
-            thrown = lines[b['e'] - 1].strip().startswith('throw') if b['e'] > b['s'] else False
-            if thrown and instr_handler.get(b['e'] - 1):
+            last_t = lines[b['e'] - 1].strip() if b['e'] > b['s'] else ''
+            # Only a normal return is an exit for this census. A `throw` that leaves the frame unwinds
+            # through it: the caller gets the exception, not a handle it could close, and counting those
+            # paths marks almost every resource in the tree as leaked (Suggester:452, whose only gap is
+            # the RemoteException path out of the service call). A throw that a handler covers is not an
+            # exit at all - it continues in the handler.
+            if last_t.startswith('throw'):
                 continue
             exit_states.append(new)
+            if os.environ.get('CD_TRACE'):
+                print('TRACE exit block at line', b['e'] - 1, repr(lines[b['e'] - 1].strip()[:50]))
             continue
         # A null test on the handle register splits the handle out of the null side. Dalvik's if-nez jumps
         # when the value is NOT zero, so the fall-through is the null side; if-eqz is the other way round.
@@ -220,7 +240,11 @@ def verdict(all_lines, open_line, reg, fam):
             if null_side is not None:
                 is_target = s in b.get('targets', ())
                 if (null_side == 'target') == is_target:
-                    cand = (new[0] - {mm.group(2)}, new[1])
+                    # The registers in `cur` are aliases of one handle, so a null test on any one of them
+                    # is a null test on the handle: the null side holds no handle at all. Dropping only
+                    # the tested register left its aliases live and made Extractor's guarded join read as
+                    # a leak on the branch the guard exists for.
+                    cand = (frozenset(), new[1])
             old = state.get(s)
             if old is None:
                 state[s] = cand
