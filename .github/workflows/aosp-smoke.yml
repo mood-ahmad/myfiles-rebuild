@@ -275,6 +275,8 @@ jobs:
             crash-buffer.txt
             apk-sha256.txt
             screen.png
+            launcher-anr-recovery.txt
+            launcher-anr.xml
             build/filemanager.apk
             walk/report.txt
             walk/crashes.txt

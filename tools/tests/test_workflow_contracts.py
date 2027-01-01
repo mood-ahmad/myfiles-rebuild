@@ -16,7 +16,7 @@ class WorkflowContractTests(unittest.TestCase):
     def test_launcher_anr_recovery_only_handles_the_identified_system_dialog(self):
         smoke = (ROOT / "tools" / "ci" / "aosp-smoke.sh").read_text()
         self.assertIn("Application Not Responding: com.google.android.apps.nexuslauncher", smoke)
-        self.assertIn('uiauto.py find "$RUNNER_TEMP/launcher-anr.xml" text "Wait"', smoke)
+        self.assertIn('uiauto.py find "launcher-anr.xml" text "Wait"', smoke)
         self.assertIn('am start -W -n "$ACT"', smoke)
         self.assertIn('mCurrentFocus.*$PKG', smoke)
 
