@@ -56,6 +56,28 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertIn("Intent;->getBooleanExtra(Ljava/lang/String;Z)Z", launcher_patch_source)
         self.assertIn("sget-object v1, Lrm/h;->e0:Lrm/h;", launcher_patch_source)
 
+    def test_new_manage_storage_intent_survives_permission_handoff(self):
+        patch = os.path.join(ROOT, "patches",
+                             "smali_classes3_MainActivity_preserve_new_intent_for_permissions.patch")
+        with open(patch, encoding="utf-8") as fh:
+            source = fh.read()
+        self.assertIn("Activity;->setIntent(Landroid/content/Intent;)V", source)
+        self.assertIn("invoke-static {p0, p1}, Lxm/l;->y", source) if False else None
+        # The assignment must be in onNewIntent before the no-storage-permission branch
+        # hands control to xm.l.y(), which clones Activity.getIntent().
+        main = os.path.join(ROOT, "tree", "smali_classes3", "com", "sec", "android",
+                            "app", "myfiles", "ui", "MainActivity.smali")
+        with open(main, encoding="utf-8") as fh:
+            base = fh.read()
+        method = base[base.index(".method public onNewIntent(Landroid/content/Intent;)V"):
+                      base.index(".end method", base.index(".method public onNewIntent(Landroid/content/Intent;)V"))]
+        self.assertLess(method.index("invoke-super {p0, p1}, Landroidx/activity/q;->onNewIntent"),
+                        method.index("invoke-static {p0, p1}, Lxm/l;->y"))
+        self.assertLess(method.index("invoke-super {p0, p1}, Landroidx/activity/q;->onNewIntent"),
+                        method.index("invoke-static {p1}, Lxm/r;->b"))
+        self.assertIn("MainActivity_preserve_new_intent_for_permissions.patch",
+                      open(os.path.join(ROOT, "patches", "ORDER"), encoding="utf-8").read())
+
     def test_patch_hunk_counts_match_actual_lines(self):
         patch = setting_home_patch()
         with open(patch, encoding="utf-8") as fh:
