@@ -59,6 +59,12 @@ Divergence base `e7c51c65` (12-31 19:17). Last pass: 2027-01-01 05:09, 44 commit
 | `3782a3e3` | 01-01 04:59 | Rotate with a file that is on screen, and fill to 120 MB rather than 30 | pending |  |
 | `a34d9af0` | 01-01 05:00 | Distinguish "the sort popup did not open" from "uiautomator did not capture it" | pending |  |
 
+## Branches that are not his work (checked once, so the loop does not re-litigate them)
+
+| branch | what it is | verdict |
+| --- | --- | --- |
+| `ci-reports` | The evidence sink of main's own `aosp-smoke` workflow (the step landed on main as `c9c2c485`). One commit per run, one directory per run named `run-<id>-api<NN>`, holding `run.txt` plus whatever the run put in its reports dir: `report.txt`, `fileops.txt`, `after-walk-logcat-tail.txt`, `crashes.txt`, `expect-candidates.tsv`, `apk-sha256.txt`. `index.tsv` at the root lists every run as `run / api / sha8 / at`. 350 commits, 3665 files, 155 MB as of 2027-01-01 05:42, publishing live (newest entry 05:41 EET). | Nothing to merge: the writer is on main and the branch is data, not code. Two things to decide rather than take: it grows about 13 MB an hour with no retention, and a run that publishes only `run.txt` leaves the one copy of its evidence on the run page. |
+
 ## What this pass did
 
 * `3bc8f62d` ported onto main as `--list-sites` (see above).
