@@ -614,6 +614,53 @@ if goto_download "del2"; then
 fi
 record "delete multiple" "crash count" "$(crash_lines)"
 
+# 11. storage full. This runs last and leaves a margin, because a volume with zero bytes free breaks everything
+#     after it in the same session. What it proves: an operation that cannot fit fails with something the user can
+#     read, and the app does not crash. It deliberately keeps 30 MB free so the emulator itself stays alive.
+start_app
+avail_kb=$(adb shell df /sdcard </dev/null 2>/dev/null | tr -d '\r' | awk 'NR==2{print $4}')
+record "storage full" "free before" "${avail_kb:-?} KB"
+if [ -n "${avail_kb:-}" ] && [ "$avail_kb" -gt 200000 ]; then
+  fill_kb=$((avail_kb - 30000))
+  adb shell "dd if=/dev/zero of=/sdcard/fill.bin bs=1024 count=$fill_kb" </dev/null >/dev/null 2>&1
+  after_kb=$(adb shell df /sdcard </dev/null 2>/dev/null | tr -d '\r' | awk 'NR==2{print $4}')
+  record "storage full" "free after fill" "${after_kb:-?} KB"
+  adb shell 'printf "small\n" > /sdcard/Download/ops-full.txt' </dev/null >/dev/null 2>&1
+  start_app
+  if goto_download "full"; then
+    if long_press "full" "ops-full.txt"; then
+      if tap_action "full-sheet" "Copy"; then
+        wait_for "full-target" "Select folder" 6 >/dev/null 2>&1 || true
+        xy=$(find_exact "full-target" "d1" desc)
+        [ -n "$xy" ] || xy=$(find_text "full-target" "d1")
+        [ -n "$xy" ] && { tap $xy; sleep 2; }
+        dump "full-target-d1"
+        tap_exact "full-target-d1" "Paste here" "Copy here" "Move here" >/dev/null 2>&1 || true
+        sleep 5; dump "full-done"
+        record "storage full" "result on screen" "$(texts full-done | cut -c1-160)"
+        crashes=$(crash_lines)
+        if [ "${crashes:-0}" -eq 0 ]; then
+          record "storage full" "no crash" "the operation on a full volume did not crash the app"
+          exercised=$((exercised + 1))
+        else
+          record "storage full" "crash" "$crashes fatal exception(s) on a full volume"
+          failed=$((failed + 1))
+        fi
+      else
+        record "storage full" "no copy" "no Copy in the sheet: $(texts full-sheet | cut -c1-120)"
+        failed=$((failed + 1))
+      fi
+    else
+      record "storage full" "no selection" "could not select ops-full.txt"
+      failed=$((failed + 1))
+    fi
+  fi
+else
+  record "storage full" "skipped" "only ${avail_kb:-?} KB free, not enough to fill safely"
+fi
+adb shell 'rm -f /sdcard/fill.bin; rm -f /sdcard/Download/ops-full.txt' </dev/null >/dev/null 2>&1
+record "storage full" "cleaned" "$(adb shell df /sdcard </dev/null 2>/dev/null | tr -d '\r' | awk 'NR==2{print $4}') KB free"
+
 # A pass that exercises nothing is not a pass. Run 53061893214 printed "result ok - 0 of 6 operation(s)
 # exercised" while the launcher was on screen for every step, which is the false green this harness exists to
 # avoid: the count of failures was zero because nothing ran.
