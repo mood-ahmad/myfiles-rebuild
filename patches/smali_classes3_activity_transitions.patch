@@ -20,7 +20,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
 @@ -1952,3 +1961,4 @@
 +    move-object v1, p0
      invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/MainActivity;->getController()Ljk/o;
-
+ 
      move-result-object p0
 
 @@ -1956,0 +1966,14 @@
