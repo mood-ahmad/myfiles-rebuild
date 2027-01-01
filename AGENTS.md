@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 9e9f735dd96da01d27134f2372e4e78133732328 -->
+<!-- state_commit: 0225d5f97a6c1979b961148a47e480ac0b5295b4 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,18 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2026-12-31)
+
+**The suite went red twice for a table it was checking (2027-01-01).** `routes.tsv` moved
+`home/images/first` to `@image-viewer` and back to `@blank-screen` inside one hour, and the test that
+checks the table's promises named the token both times - so every push from `9e9f735d` to `116b9c29`
+failed `Python regression tests` (53062511612, 53062749558, 53063999917) and took the aosp-smoke jobs
+at those commits with it. The test reads the token out of the table now and requires `ui-walk.sh` to
+have a branch that judges it, so the pair cannot drift in either direction; it is proved to fail by
+giving the table a token the walk does not know. Green again at `0225d5f9` (53064184290).
+
+**Two records corrected in the same pass.** This file said the patch set was 69 while it was 87, and
+`PROBLEMS.md` still described the dialog-blur patch as added and awaiting CI after it had been dropped
+for a base that is not in the tree. Both were true when written and neither was checked again.
 
 **`port/aosp` merged into `main` (5767c486).** The owner had been committing to `port/aosp` himself, 73 commits of Java-21/API-34 compat, Knox and UserId guard repairs, the app icon, an app-side update check and a tools split into identity/guards/pipeline with a shim at every old path. Six files conflicted; every one kept both sides: the branch keeps the pipeline structure and its newer gates (ownership-split API floor, SequencedCollection, ClassValue probe), `main` keeps the guard-polarity check and the unknown-class baseline, both now called from `tools/pipeline/build.sh` step 9b. `tools/check_api_level.py` stays the importable full version because `tools/check_guards.py` imports it; the branch copy under `tools/guards/` is the pre-baseline scanner that `check_api_ownership.py` loads by path.
 
@@ -1040,8 +1052,11 @@ find out.
 
 ## How patches are authored and verified
 
-Patches are unified diffs against `tree/`, applied with `patch -p1 -F0`. There are 69, listed in
-`patches/ORDER`.
+Patches are unified diffs against `tree/`, applied with `patch -p1 -F0`. The set is whatever
+`patches/ORDER` names, and its size is a command, not a sentence: `ls patches/*.patch | wc -l`
+answers it (87 at the time of writing). This paragraph said 69 while the set was 87, which is the
+third time a number in this file was true when written and false when read - so it names the
+command now instead of a count.
 
 - **Author them with `tools/mkpatch.sh <pristine-tree> <edited-tree> <rel-paths...>`.** It writes the real
   filename on both the `---` and `+++` line; a bare `+++ b/` is accepted by `patch(1)` but refused by
