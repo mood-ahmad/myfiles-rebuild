@@ -1,0 +1,45 @@
+name: ci-reports retention
+
+# The evidence branch is data, not code: one commit per run, ~440 KB per run, and it reached 155 MB in
+# under twelve hours. Nothing reads its history, so the history is squashed and only the newest runs are
+# kept. Retention is by run count rather than age because runs arrive in bursts - a busy hour must not be
+# able to push out the evidence for the head that matters.
+#
+# 120 runs is about 60 heads at the two API levels the judge always runs, which at a normal push rate is
+# more than a day of history and at tonight's burst rate several hours; the run page keeps a summary of
+# every run regardless, so a pruned directory is never the only record of anything. With logcat tails
+# published only for failing runs, what is left is a few MB instead of 155.
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: "How many of the newest run directories to keep"
+        required: false
+        default: "120"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ci-reports-retention
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/ci
+          sparse-checkout-cone-mode: false
+      - name: Prune the evidence branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEEP: ${{ inputs.keep || '120' }}
+        run: |
+          set -euo pipefail
+          URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          bash tools/ci/prune-reports.sh --remote "$URL" --keep "$KEEP"
