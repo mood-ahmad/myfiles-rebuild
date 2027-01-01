@@ -186,7 +186,7 @@ jobs:
         api: [33, 34]
     name: verify-shippable api${{ matrix.api }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
@@ -220,10 +220,11 @@ jobs:
           target: default
           arch: arm64-v8a
           disable-animations: true
-          # Run 53104164201 died at "Timeout waiting for emulator to boot" on the action's default 600 s:
-          # an arm64 image on an x86 runner is emulated instruction by instruction. 40 minutes is not
-          # generosity, it is the boot time this image actually needs, and the job's own timeout is above it.
-          emulator-boot-timeout: 2400
+          # An arm64 image on an x86 runner is emulated instruction by instruction. Run 53104164201 died at the
+          # action's 600 s default and run 53106129918 at 2400 s, both with "Timeout waiting for emulator to
+          # boot", so the window is 90 minutes and the job's own timeout is above that. If this one times out
+          # too, the conclusion is that the shipped bytes cannot be executed in this CI and the evidence says so.
+          emulator-boot-timeout: 5400
           emulator-options: -no-snapshot -no-boot-anim -no-window -gpu swiftshader_indirect -camera-back none
           script: APK=candidate/filemanager.apk bash tools/ci/emulator-shippable.sh
 
