@@ -60,19 +60,22 @@ class ManageStorageNavigationTests(unittest.TestCase):
         patch = os.path.join(ROOT, "patches", "smali_classes3_activity_transitions.patch")
         with open(patch, encoding="utf-8") as fh:
             source = fh.read()
-        self.assertIn("Activity;->setIntent(Landroid/content/Intent;)V", source)
-        # The assignment must be in onNewIntent before the no-storage-permission branch
-        # hands control to xm.l.y(), which clones Activity.getIntent().
+        # This must be a zero-context insertion immediately after the super call. Merely
+        # finding setIntent somewhere in the patch would let it land in another method and
+        # leave xm.l.y() cloning the stale Activity.getIntent().
+        self.assertIn("@@ -3435,0 +3456,4 @@", source)
+        insertion = source.split("@@ -3435,0 +3456,4 @@", 1)[1].split("\\ndiff --git ", 1)[0]
+        self.assertIn("+    invoke-virtual {p0, p1}, Landroid/app/Activity;->setIntent(Landroid/content/Intent;)V",
+                      insertion)
         main = os.path.join(ROOT, "tree", "smali_classes3", "com", "sec", "android",
                             "app", "myfiles", "ui", "MainActivity.smali")
         with open(main, encoding="utf-8") as fh:
             base = fh.read()
         method = base[base.index(".method public onNewIntent(Landroid/content/Intent;)V"):
                       base.index(".end method", base.index(".method public onNewIntent(Landroid/content/Intent;)V"))]
-        self.assertLess(method.index("invoke-super {p0, p1}, Landroidx/activity/q;->onNewIntent"),
-                        method.index("invoke-static {p0, p1}, Lxm/l;->y"))
-        self.assertLess(method.index("invoke-super {p0, p1}, Landroidx/activity/q;->onNewIntent"),
-                        method.index("invoke-static {p1}, Lxm/r;->b"))
+        super_call = "invoke-super {p0, p1}, Landroidx/activity/q;->onNewIntent"
+        self.assertLess(method.index(super_call), method.index("invoke-static {p1}, Lxm/r;->b"))
+        self.assertLess(method.index(super_call), method.index("invoke-static {p0, p1}, Lxm/l;->y"))
         self.assertIn("smali_classes3_activity_transitions.patch",
                       open(os.path.join(ROOT, "patches", "ORDER"), encoding="utf-8").read())
 
