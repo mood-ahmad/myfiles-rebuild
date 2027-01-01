@@ -220,6 +220,9 @@ def main(argv=None):
     ap.add_argument("--print-baseline", action="store_true",
                     help="print the app-code sites in baseline form and exit")
     ap.add_argument("--top", type=int, default=8)
+    # The counts say how much library debt exists; naming the sites is what makes it actionable ("guard this
+    # call, or drop the feature"), and it is the list the report needs for the paths no harness can reach.
+    ap.add_argument("--list-sites", action="store_true", help="print every library and unattributed site")
     args = ap.parse_args(argv)
 
     if not os.path.isfile(args.xml):
@@ -284,6 +287,10 @@ def main(argv=None):
 
     print("              %d more app-code site(s) are guarded by an SDK_INT check in their own method"
           % len(guarded))
+    if args.list_sites:
+        for bucket, owner, rel, line, cls, meth, since in sorted(lib + un):
+            print("SITE  %-10s %-8s %s:%s  %s.%s  (since %s)"
+                  % (bucket, owner, rel, line, cls, meth, since))
     by_owner = collections.Counter(r[1] for r in lib)
     print("LIBRARY       %d site(s), %d owner(s)   informational, exempt by the rule in LIBRARIES"
           % (len(lib), len(by_owner)))
