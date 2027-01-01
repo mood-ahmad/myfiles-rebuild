@@ -29,6 +29,10 @@ on:
         description: "Also install the apk-full build as it is on both levels and drive the passes against it"
         required: false
         default: "false"
+      shippable_run:
+        description: "Run id whose apk-full artifact is the candidate (empty = this run). Use it to verify a build from an earlier commit."
+        required: false
+        default: ""
 
 jobs:
   # The APK the user can install: a clean build with the project certificate, no diagnostic patch and no
@@ -186,11 +190,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Empty input means the artifact this run just built. A run id means a build from an earlier commit,
+      # which is how the binary that is actually a candidate gets verified rather than one rebuilt to look
+      # like it.
       - name: Fetch the candidate
         uses: actions/download-artifact@v4
         with:
           name: apk-full
           path: candidate
+          run-id: ${{ inputs.shippable_run || github.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Enable KVM
         run: |
