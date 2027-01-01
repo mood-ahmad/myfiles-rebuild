@@ -24,6 +24,11 @@ on:
       - .github/workflows/update-channel.yml
       - AGENTS.md
   workflow_dispatch:
+    inputs:
+      probe_sort_inset:
+        description: "Diagnostic: build with the sort-inset probe (Log.d lines from the list's top-inset decoration). Never for a build anyone installs."
+        required: false
+        default: "false"
 
 jobs:
   # The APK the user can install: a clean build with the project certificate, no diagnostic patch and no
@@ -116,7 +121,10 @@ jobs:
           # published file. Run 53036556119 tried forcing VERSION_CODE = published - 1 and the release gate
           # refused it, correctly: "the APK was built from a commit with 281 commits, not 292". The expectation
           # is computed from the live file instead, in emulator-update-channel.sh.
-          EXTRA_PATCHES="$PWD/tools/ci/update-log.patch" SMOKE_STRIP_NATIVE=1 ./tools/build.sh
+          # Diagnostic build only: PROBE_SORT_INSET adds three Log.d lines that say whether the list's
+          # top-inset decoration is attached and whether its 50 px branch ran. Empty unless the dispatch asks.
+          PROBE_SORT_INSET=${{ inputs.probe_sort_inset == 'true' && '1' || '' }} \
+            EXTRA_PATCHES="$PWD/tools/ci/update-log.patch" SMOKE_STRIP_NATIVE=1 ./tools/build.sh
           cp build/filemanager.apk "$RUNNER_TEMP/apk-reachable.apk"
           echo "APK=$RUNNER_TEMP/apk-reachable.apk" >> "$GITHUB_ENV"
 
