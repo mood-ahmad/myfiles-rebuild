@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: cd0aa1098deb86f1a3446f19349ab172431d07e5 -->
+<!-- state_commit: 8043d2b53c7cc329abc836b314267655004bebcf -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1613,6 +1613,37 @@ the old build. The keystore lives twice: on the build machine at
 `/workspace/myfiles-keystore/filemanager-release.keystore` with its password in a mode-600 file beside it,
 and as the four Actions secrets (`KEYSTORE_B64`, `KEYSTORE_STORE_PASSWORD`, `KEYSTORE_KEY_ALIAS`,
 `KEYSTORE_KEY_PASSWORD`).
+
+## What came in from the other branches, and what did not
+
+This section is the decision record for the owner's work on `port5` and `port/aosp`: one line per commit,
+taken or rejected, with the reason and the evidence. A line goes in when the commit is actually merged or
+actually rejected, in that same commit - never from memory, never in advance. Detail stays in `REVIEW.md`
+(one row per commit) and in `PROBLEMS.md` (the defect ledger); this file keeps only what a stranger needs
+to know the branch was read.
+
+**Taken.** Each arrived as fix, guard and test, wired into `tools/pipeline/verify.sh`, and each guard was
+shown to fail on the tree without it before it was merged:
+
+| from | as | what | proof |
+| --- | --- | --- | --- |
+| `6d8a170f` | `20e0c8e8` | A `StatFs` read that throws is unknown space, and unknown space is refused, not treated as free. | `tools/tests/test_low_space_gate_patch.py` reads the patch `main` ships: it fails on the unfixed patch and on a `return v0`, passes on the fix. |
+| `dc8b001e` | `20d95e34` | The zip writer writes the whole buffer, and fails instead of spinning on a zero-byte write. | The guard exits 1 on the pristine tree naming all five raw writes and "0 call sites go through the helper, expected 5"; 0 on the patched tree; 94 patches at zero offset. |
+
+**Rejected, and why.**
+
+| what | why |
+| --- | --- |
+| The defect register, 40 rows, `F-045` through `F-065` | `main`'s ledger is `PROBLEMS.md`, and one file cannot be both. The rows worth having are the ones with a guard behind them, and those are the code fixes above. |
+| The CI vocabulary: gate census, discarded-result, one-judge-per-branch | `main` runs one matrix. A second vocabulary for the same facts is a second truth, and the two would drift. |
+| `docs/audit-audit4.md` | `main`'s audit trail is `REVIEW.md` plus `PROBLEMS.md`. A second audit document is a third place to keep current. |
+| Branch-local documentation, e.g. `e336fa90` | It describes a branch `main` does not carry. |
+| The 23 guards as a block | Not one decision. Each guard is taken with the fix it guards, in severity order, because a guard with no fix behind it is a red line nobody can clear. |
+
+**Reverted, then re-landed.** `913ea3e0` reached `main` from a run other than the one holding the lock, with
+a hand-edited hunk header that did not match the pristine tree. `710d3d60` reverted it forward so trunk was
+not red; the same run then landed the fix again as `6a204d5a` and `cd0aa109`, and that head was verified
+rather than assumed - 92 patches at zero offset, suite green, `native-apk` success on `53187901345`.
 
 ## The commit routine (this file is alive)
 
