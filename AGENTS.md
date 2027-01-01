@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 04739e637b3e7487214ff93441fc12b79827bc2a -->
+<!-- state_commit: ab1b64ea -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1382,7 +1382,7 @@ file is the arbiter - quote the measurement, not this paragraph.
 
 ### Other documents, and what each is for
 
-`ls docs/` answers how many documents there are (eight at the time of writing), and none of them overrides
+`ls docs/` answers how many documents there are (nine at the time of writing), and none of them overrides
 this one:
 
 - `docs/README.md` - the index of the rest.
@@ -1390,6 +1390,8 @@ this one:
   paragraph below; if they disagree, `tools/check-env.sh` is the arbiter.
 - `docs/port-milestone1.md` - the milestone definition and its measured cost.
 - `docs/port-milestone2.md` - the services that are still Samsung's and the screens that are not here.
+- `docs/port-analyzer.md` - what Samsung's on-device analyzer is, what breaks without it, and what replacing it
+  would take.
 - `docs/hidden-api-inventory.md` - the hidden framework members and their wrappers.
 - `docs/device-check-list.md` - what to check by hand on a real device.
 - `docs/audit-programme.md` - the owner's standing instruction to keep auditing, and the programme it sets.
