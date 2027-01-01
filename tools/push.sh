@@ -47,7 +47,6 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-[ -n "$BASE" ] || { echo "push.sh: --base <sha> is required: the commit this work was built on" >&2; exit 2; }
 [ -n "$NOTE" ] || NOTE="push from $(git rev-parse --short HEAD)"
 
 die() { echo "push.sh: $*" >&2; exit 1; }
@@ -61,6 +60,11 @@ if [ $rc -eq 75 ]; then
 fi
 [ $rc -eq 0 ] || die "could not take the run lock (exit $rc)"
 trap 'bash "$ROOT/tools/pipeline/run-lock.sh" release --id "$LOCK_ID" >/dev/null 2>&1' EXIT
+
+# The lock comes before every other check, including the argument check: a run that defers must defer without
+# validating anything, or a held lock and a missing --base report the missing --base and the run retries into a
+# second collision. This file's own header lists the lock as step 1 for that reason.
+[ -n "$BASE" ] || { echo "push.sh: --base <sha> is required: the commit this work was built on" >&2; exit 2; }
 
 # 2. the base: the work must sit on a commit that is still in this history
 git rev-parse --verify --quiet "$BASE^{commit}" >/dev/null || die "--base $BASE is not a commit in this repository"
