@@ -1,0 +1,83 @@
+"""The numbers in AGENTS.md, checked against the files that own them.
+
+A number in prose is not a gate: it is true when written and nobody notices when it stops being true. This
+file has already said the patch set was 69 while it was 87, and it has quoted a baseline count after the
+baseline moved. The ratchets themselves are held by the build; what nothing held was the sentence in
+AGENTS.md that repeats them, so the two could disagree in silence.
+
+This test reads the numbers out of `tools/ratchets.env` and the two baseline headers and requires AGENTS.md
+to state those same numbers. A reworded sentence fails here rather than drifting, which is the point: the
+author updates both, or the number stops being quoted.
+"""
+import os
+import re
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+AGENTS = os.path.join(ROOT, "AGENTS.md")
+RATCHETS = os.path.join(ROOT, "tools", "ratchets.env")
+FLOOR = os.path.join(ROOT, "tools", "api-floor-baseline.tsv")
+UNKNOWN = os.path.join(ROOT, "tools", "api-unknown-baseline.tsv")
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def prose(path):
+    """The file with its line breaks collapsed, so a sentence that wraps still matches."""
+    return re.sub(r"\s+", " ", read(path))
+
+
+def ratchet(path):
+    m = re.search(r"^#\s*ratchet:\s*(\d+)\s*$", read(path), re.M)
+    if not m:
+        raise AssertionError("%s has no `# ratchet: N` header" % path)
+    return int(m.group(1))
+
+
+def entries(path):
+    return [line for line in read(path).splitlines() if line.strip() and not line.startswith("#")]
+
+
+def vendor_ceiling(name):
+    m = re.search(r'^\s*:\s*"\$\{%s:=(\d+)\}"' % name, read(RATCHETS), re.M)
+    if not m:
+        raise AssertionError("%s does not set %s" % (RATCHETS, name))
+    return int(m.group(1))
+
+
+class DocsNumberTests(unittest.TestCase):
+    def test_the_floor_baseline_is_its_own_ratchet(self):
+        self.assertEqual(len(entries(FLOOR)), ratchet(FLOOR),
+                         "tools/api-floor-baseline.tsv holds more entries than its ratchet allows")
+
+    def test_the_unknown_baseline_is_its_own_ratchet(self):
+        self.assertEqual(len(entries(UNKNOWN)), ratchet(UNKNOWN),
+                         "tools/api-unknown-baseline.tsv holds more entries than its ratchet allows")
+
+    def test_agents_md_quotes_the_floor_ratchet_it_owns(self):
+        want = "`# ratchet: %d`" % ratchet(FLOOR)
+        self.assertTrue(want in prose(AGENTS),
+                        "AGENTS.md no longer quotes %s, or the baseline moved and the sentence did not" % want)
+
+    def test_agents_md_quotes_the_vendor_ceilings_it_owns(self):
+        agents = prose(AGENTS)
+        sites = vendor_ceiling("VENDOR_MAX")
+        members = vendor_ceiling("VENDOR_MEMBER_MAX")
+        self.assertTrue("**%d class operands across" % sites in agents,
+                        "AGENTS.md does not quote VENDOR_MAX=%d from tools/ratchets.env" % sites)
+        self.assertTrue("**%d member sites across" % members in agents,
+                        "AGENTS.md does not quote VENDOR_MEMBER_MAX=%d from tools/ratchets.env" % members)
+
+    def test_agents_md_quotes_the_unknown_baseline_it_owns(self):
+        rows = entries(UNKNOWN)
+        classes = len({row.split("\t")[0] for row in rows})
+        want = "%d classes over %d sites" % (classes, len(rows))
+        self.assertTrue(want in prose(AGENTS),
+                        "AGENTS.md does not quote the unknown baseline as %r" % want)
+
+
+if __name__ == "__main__":
+    unittest.main()

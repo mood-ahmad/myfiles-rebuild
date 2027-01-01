@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: dc87d36f9c5cbf3b29b03b012a986345997909f6 -->
+<!-- state_commit: 6f34773a8ead11d8d54a108a33b4d3850c0d2af4 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,14 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2026-12-31)
+
+**The numbers in this file are a test now (2027-01-01).** `tools/tests/test_docs_numbers.py` reads the
+floor ratchet out of `tools/api-floor-baseline.tsv`, the two vendor ceilings out of `tools/ratchets.env` and
+the unknown baseline's own header, and requires this file to quote those same numbers - so a ratchet that
+moves without the sentence moving fails the suite, and a reworded sentence fails it too rather than drifting
+in silence. It also holds each baseline to its own header, which is what the tools already do at build time.
+Proved to fail twice: a floor header raised to 46 over a file of 44 entries, and `45 class operands` changed
+to `44` in this file while `ratchets.env` still said 45.
 
 **An image opens in the device's viewer, and that is the app working as designed (2027-01-01).**
 `tl/a0.smali`'s `hasDefaultApp()` resolves the file's intent through the PackageManager: when a real default
@@ -502,27 +510,6 @@ Files opens `com.android.gallery3d/.app.GalleryActivity`, not the app's own `Ima
 `@blank-screen` / `unverified` until that is settled - asserting our own viewer would be a green line for
 something the app does not do. The `@image-viewer` token and its `judge_expect` entry are in the harness,
 unused by any route, ready for the day the viewer question is answered. PROBLEMS.md carries it as P-08.
-
-### The marker is stamped, not typed (`tools/pipeline/stamp-agents.sh`)
-
-The freshness guard wants `state_commit` to name the commit before the one that writes this file. Typing
-that by hand went stale twice in one night and cost four runs, because two runs of the same agent commit
-between the moment the marker is written and the moment it is pushed. Run
-`tools/pipeline/stamp-agents.sh` immediately before the commit that carries an AGENTS.md change: it sets
-the marker to `HEAD`, which is exactly the tree the commit describes.
-
-### An image is handed to the device's default viewer, by design (`b6a51134`)
-
-`tl/a0.smali`, `hasDefaultApp()`: the app asks the PackageManager for the file's intent and, when a real
-default app answers, leaves the action as `android.intent.action.VIEW`, so the device's viewer opens the
-file. Only when nothing resolves does it set its own `ACTION_VIEW_IMAGE`, which only `ImageViewerActivity`
-handles. There is no Samsung branch, so the shipped app delegates too - Samsung Gallery on a Samsung phone,
-gallery3d on AOSP. Making the port prefer its own viewer would be a change away from the original, and it
-is not what this project is for.
-
-What was wrong was the checking: the walk route and `file-ops.sh open-image` both reported success from
-"the process is alive and the screen is image-only", which is true with gallery3d in front. Both read the
-resumed activity now (`@image-opened` in the route, `resumed()` in the operations) and record what opened.
 
 ### A route can assert a screen it cannot read (`9e9f735d`)
 
