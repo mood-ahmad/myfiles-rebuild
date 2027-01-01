@@ -1,5 +1,5 @@
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
-index 86cdcd0e..17598d78 100644
+index 86cdcd0e..5d2f9815 100644
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity.smali
 @@ -208,6 +208,8 @@
@@ -11,30 +11,54 @@ index 86cdcd0e..17598d78 100644
  
  # direct methods
  .method static constructor <clinit>()V
-@@ -1817,7 +1819,7 @@
+@@ -1813,26 +1815,36 @@
+ .end method
  
-     iget-object p0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
+ .method public getContentView()Landroid/view/View;
+-    .locals 0
++    .locals 1
+ 
+-    iget-object p0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++    # A local register, not p0: the verifier tracks p0 as PdfViewerBinding after the first iget-object and
++    # then rejects the read of fallbackView from it ("cannot access instance field ... from object of type
++    # PdfViewerBinding"), which is a VerifyError at class load and kills the process before onCreate.
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
  
 -    if-eqz p0, :cond_0
-+    if-eqz p0, :cond_fb
++    if-eqz v0, :cond_fb
  
-     invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getRoot()Landroid/view/View;
+-    invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getRoot()Landroid/view/View;
++    invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getRoot()Landroid/view/View;
  
-@@ -1825,6 +1827,13 @@
+-    move-result-object p0
++    move-result-object v0
  
-     return-object p0
- 
+-    return-object p0
++    return-object v0
++
 +    :cond_fb
-+    iget-object p0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
 +
-+    if-eqz p0, :cond_0
++    if-eqz v0, :cond_0
 +
-+    return-object p0
-+
-     :cond_0
-     const-string p0, "binding"
++    return-object v0
  
-@@ -2238,8 +2247,14 @@
+     :cond_0
+-    const-string p0, "binding"
++    const-string v0, "binding"
+ 
+-    invoke-static {p0}, Lkotlin/jvm/internal/j;->l(Ljava/lang/String;)V
++    invoke-static {v0}, Lkotlin/jvm/internal/j;->l(Ljava/lang/String;)V
+ 
+-    const/4 p0, 0x0
++    const/4 v0, 0x0
+ 
+-    throw p0
++    throw v0
+ .end method
+ 
+ .method public getFloatingPaneLayout()Lah/o1;
+@@ -2238,8 +2250,14 @@
  
      invoke-super {p0, p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->onCreate(Landroid/os/Bundle;)V
  
@@ -49,7 +73,7 @@ index 86cdcd0e..17598d78 100644
      const/4 v0, 0x0
  
      if-eqz p1, :cond_0
-@@ -2305,18 +2320,77 @@
+@@ -2305,18 +2323,77 @@
      invoke-virtual {p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/page/PdfPageLayoutController;->applyInitialPageLayout()V
  
      :cond_3
@@ -128,7 +152,7 @@ index 86cdcd0e..17598d78 100644
      invoke-direct {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->initBinding()V
  
      return-void
-@@ -2358,8 +2432,14 @@
+@@ -2358,8 +2435,14 @@
      invoke-virtual {v1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;->clear()V
  
      :cond_2
