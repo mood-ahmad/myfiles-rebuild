@@ -1,0 +1,24 @@
+diff --git a/smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali b/smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali
+--- a/smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali
++++ b/smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali
+@@ -342,6 +342,8 @@
+ 
+     invoke-virtual/range {v0 .. v7}, Lcom/samsung/android/sivs/ai/sdkcommon/language/n;->i(Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/os/ParcelFileDescriptor;Lcom/samsung/android/sdk/scs/ai/language/service/LlmServiceObserver2;Ljava/util/Map;)V
+ 
++    invoke-virtual {v5}, Landroid/os/ParcelFileDescriptor;->close()V
++
+     goto :goto_4
+ 
+     :cond_1
+diff --git a/smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali b/smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali
+--- a/smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali
++++ b/smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali
+@@ -286,6 +286,8 @@
+ 
+     invoke-virtual/range {v0 .. v9}, Lcom/samsung/android/sivs/ai/sdkcommon/language/l1;->j(Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Landroid/os/ParcelFileDescriptor;Ljava/lang/String;Ljava/lang/String;ILcom/samsung/android/sdk/scs/ai/language/service/LlmServiceObserver2;Ljava/util/Map;)V
+ 
++    invoke-virtual {v4}, Landroid/os/ParcelFileDescriptor;->close()V
++
+     goto :goto_4
+ 
+     :cond_1
