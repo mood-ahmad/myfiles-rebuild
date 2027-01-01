@@ -47,7 +47,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
  
 @@ -3435,3 +3456,7 @@
      invoke-super {p0, p1}, Landroidx/activity/q;->onNewIntent(Landroid/content/Intent;)V
-     
+ 
 +    # Keep the latest launch request. The permission hand-off clones Activity.getIntent(),
 +    # so without this assignment it replays the previous launch instead of this new one.
 +    invoke-virtual {p0, p1}, Landroid/app/Activity;->setIntent(Landroid/content/Intent;)V
