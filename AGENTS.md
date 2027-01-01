@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 2d17d26f873f8e0f28b7c18d80722d6fbf9f6c9b -->
+<!-- state_commit: a90e1ac9756300418a15b17e4154803dc46072ba -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1876,6 +1876,39 @@ created in a constructor with the field elsewhere, ten method-local and never sh
 observer/receiver registrations have no unregister in their class. Do not rank them without reading them; that rule
 exists because this table produced two corrections in one afternoon. The 20 executors in a static field are the
 first family answered rather than counted: `process-lifetime`, with the field named in the row.
+
+**The resource family, closed - what the dataflow answered and what it cost.** The census's open detection
+was replaced by a per-method control-flow dataflow (`tools/ci/census_dataflow.py`, design in
+`docs/census-dataflow-design.md`, every moved row in `docs/census-dataflow-delta.md`). It was wrong five times
+before it was useful, and every one of those was an instruction or edge the model mishandled rather than a leak
+in the code: a closing call's exception edge carrying the pre-close state (exposed by `q4/d.smali:71`, 21 rows);
+an unconditional `goto` given a fall-through, so `goto :goto_1` ran on past the `shutdownNow` (exposed by
+`BasicNlpAnalyzer:969`, 15 rows); `check-cast` treated as a write, dropping a handle one instruction after it was
+created (exposed by `ConfirmDeleteDialogFragment:500`, 2 rows); exception edges given to instructions that cannot
+throw (exposed by `bw/h.smali:1607`, 4 rows); and no `helper-owned` class at all (exposed by the 13-row helper
+reading, where the census was right and the model had no word for the answer). Three of the five were found by
+classifying a row, not by reading the model - that is the transferable lesson: **when the dataflow disagrees with
+the census, suspect the model first and prove which by naming the path.**
+
+The split, which is the honest measure of whether it earned its keep: the census was **right** on the 13
+helper-owned rows (all one callee, `SQLiteOpenHelper` through `Lig/a`), **wrong on four** rows our own patches had
+already fixed (`V15UserProfileModule:866`, `Extractor:225`, `Suggester:452`, `WritingComposer:153` - the census
+still carried them `unclosed` after the closes landed), and **undecided on the rest**. One real leak came out of
+it: `ak/j.smali:3524`, F-084 - a cursor closed only on the normal path, abandoned when the iteration throws into
+`catch_1` at `:3555`, with the register then reused as a log tag. Its cost to a user is a mechanism, not an
+observed failure: an abandoned cursor holds its file descriptor, and a file manager iterating large directories
+on a long session is where that ends in `too many open files`. Fixed in `patches/cursor_close_ak_j_dma_iteration.patch`
+and guarded by a harness row that reads `closed` only with the patch applied.
+
+**What a next reader should do with this table.** Trust the number, re-derive the verdicts. The count - 381 opens,
+22 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
+are the product of a model that has been wrong five times, so treat any row you are about to act on as unread
+until you have named its path. The rows that matter are the ones the dataflow and the census now agree on
+(`closed`, `helper-owned`, `process-lifetime`) and the ones it flags as still moving in
+`docs/census-dataflow-delta.md` - those are the only rows where either answer is worth a second look, and each of
+them already carries the instruction that decided it. Re-derive with the harness before changing the model: it
+holds seven rows, one of which guards a patch, and a model change that moves one of them is a loosening, not a
+fix.
 
 **The next three things, in this order.**
 1. The cursor guard is built (F-065's shape, verify.sh step 3n) and it answered the two candidates it was built

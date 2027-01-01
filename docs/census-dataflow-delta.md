@@ -25,8 +25,14 @@ demonstrably wrong; the last column carries the instruction the dataflow used to
   happens through a method call. The census is right; the row stays open with that reason.
 * **`V15UserProfileModule:866`, `Extractor:225`, `Suggester:452`, `WritingComposer:153`** - unclosed ->
   closed, demonstrated: the `use {}` close and the three descriptor closes at their joins.
-* **`mq/e.smali:66`, `mq/j.smali:22`** - unclosed -> escapes; **`yn/e.smali:57`** - escapes -> closed. Not
-  yet read.
+* **`mq/j.smali:22`** - unclosed -> escapes, and the model is right: the executor is put into the static
+  `Lmq/m;->c` map at `:36` and stored in the object's field at `:39`, so it outlives the constructor by
+  design. The census's `unclosed` is the weaker verdict; the row is a candidate for `process-lifetime`.
+* **`mq/e.smali:66`** - unclosed -> escapes. Not read: the scheduler is created and handed to `schedule(...)`
+  as the receiver, and which register carries it afterwards has not been traced. Open.
+* **`yn/e.smali:57`** - escapes -> closed, and the model is wrong here: the executor is stored in the
+  object's field at `:61`, so it leaves the constructor. The model is finding a `shutdown` somewhere on the
+  same method; the census's `escapes` stands. Open as a model gap.
 
 | file:line | now | new | what decided it |
 |---|---|---|---|
