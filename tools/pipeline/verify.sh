@@ -156,6 +156,11 @@ if [ $? -eq 0 ]; then say "write-all" "OK"; else say "write-all" "FAILED"; print
 out=$("$PYTHON" "$ROOT/tools/guards/check_destination_folder.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "destination folder" "OK"; else say "destination folder" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3l. A descriptor opened to measure the log archive must be closed on both paths: the one that measured it and
+#     the one where measuring threw, because a close at the end of the body leaks on the exception path.
+out=$("$PYTHON" "$ROOT/tools/guards/check_pfd_close.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "log zip close" "OK"; else say "log zip close" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

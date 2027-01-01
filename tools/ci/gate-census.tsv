@@ -60,9 +60,10 @@ ui-walk judge_expect: @image-opened	ui-walk.sh	the arm itself cannot fail - it r
 ui-walk judge_expect: no promise recorded	ui-walk.sh	a route with no promise is not written to expect-candidates.tsv	tests/test_walk_verdict.sh	proved
 ui-walk judge_expect: plain text	ui-walk.sh	the promised text is not on the screen	tests/test_walk_verdict.sh	proved
 # 2027-01-01, after the 44 rows above were measured at a1cb504c: two gates have landed since and both are proved by
-# their own tests. The counts in the header above are the 44 measured then; the live count is 49 gates, 39 proved.
+# their own tests. The counts in the header above are the 44 measured then; the live count is 50 gates, 40 proved.
 tools/ci/run_readiness.py	verify.sh	a commit on this branch lands on no failure site in run-readiness.tsv	tests/test_run_readiness.py	proved
 tools/ci/swallowed_catch.py	verify.sh	a catch in the app package is missing from swallowed-catch.tsv, differs from its recorded class, a judgement names a file or method that is gone, or a silent catch has no reading recorded	tests/test_swallowed_catch.py	proved
 tools/ci/discarded_result.py	verify.sh	a call whose return value is a failure signal is missing from discarded-result.tsv, differs from its recorded verdict, or has no reading recorded (UNJUDGED), or a reading names a site that is gone	tests/test_discarded_result.py	proved
 tools/guards/check_write_all.py	verify.sh	a channel write outside the write-all helper, a helper that cannot throw on a non-positive count, a helper that does not loop on hasRemaining(), or a call-site count other than five	tests/test_write_all.py	proved
 tools/guards/check_destination_folder.py	verify.sh	a mkdir in si/b whose result is dropped, or no site that turns a false into a throw on the engine channel	tests/test_destination_folder.py	proved
+tools/guards/check_pfd_close.py	verify.sh	a ParcelFileDescriptor open in the log-zip path with no close, or a close that skips the catch handler	tests/test_pfd_close.py	proved

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 1787ecb7444724ad1c8108298c4fabdac056e6cf -->
+<!-- state_commit: 5bfe30c13e45fab34de1f38240b5c43deba4b78d -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -154,7 +154,7 @@ carrying sixty-four zeroes passed it. The line now says what was checked and whi
 **The operation service cancels its queue when it is torn down (2027-01-01).** `OperationService.onDestroy` used to log and call super with every registered operation still in `qm/k.b`; it now cancels each one through `qm/k.b(I)` before super, so a teardown goes through the app's own cancel path, whose writer deletes the partial destination (`cg/a.smali:3924-3944`). `tools/guards/check_service_teardown.py` runs in `verify.sh` with the tree and fails both when the cancel is removed from the service and when one appears in the activity's teardown - leaving the screen must keep the copy running. The patch is `patches/smali_classes3_OperationService_cancel_on_teardown.patch`, ORDER now names 104, and the fix is **verification-pending**: the assembler gate builds it, no device has run it.
 
 **The patch set applies, and no wrapper is orphaned (2027-01-01).** `patches/apply.sh` on a clean
-decode of the head applies all 94 patches at zero offset, dry-run first, which is the check the build does
+decode of the head applies all 95 patches at zero offset, dry-run first, which is the check the build does
 at step 4 and the one a patch collision fails. Against that patched tree every `ui/compat` wrapper has a
 caller - the three `*Compat` classes with none are library classes (`SeslLinearLayoutCompat`,
 `RemoteActionCompat`) and a manifest-declared provider (`EpisodeCompatProvider`), none of them ours - and no
@@ -930,7 +930,7 @@ for `build/tree` and exits 1 telling you to build first or pass a tree.
 
 The order inside `build.sh` matters and is not the order you would guess: the binary manifest and
 `resources.arsc` are patched in place on the base APK's own files before anything is decoded, then the APK
-is decoded to `build/tree`, then `patches/apply.sh` applies all 94 patches (each dry-run first, at zero
+is decoded to `build/tree`, then `patches/apply.sh` applies all 95 patches (each dry-run first, at zero
 offset, no fuzz), then the smali is compiled to dex, the zip is repacked, aligned and signed, and finally
 `tools/check-release.py` compares the artifact with the commit it names, the certificate with the project
 fingerprint and the tree's cleanliness.
@@ -1314,3 +1314,43 @@ diffs against it.
   read inside a try/catch and the counter still saw them, because the call site is the defect.
 - **A fallback that is worse than the crash it replaces**: an accessibility wrapper answered with an empty
   action list, so TalkBack silently stopped describing the list instead of failing loudly.
+
+## Starting cold: the state a fresh agent needs
+
+**The branch.** `port5`, tip as of this section `5bfe30c1` (95 patches after the log-zip fix). `main` is the port
+and is ours; `port/aosp` is the owner's and is never touched. Nothing is pushed - this box has no credentials, and
+the delivery is a bundle written to `/workspace/port5-a1cb504c-*.bundle` and handed to the owner.
+
+**The numbers, and where each lives.** 95 patches, all applying at zero offset under `patches/apply.sh` (dry-run
+first, `-F0`, an offset is a failure). 50 gates in `tools/ci/gate-census.tsv`, 40 proved to fail. 58 register rows
+in `docs/audit-audit4.md`. Assembler gate 58,936,044 bytes (apktool 2.11.1, `--no-res --api-level 33`); resources,
+signing, dex verification and runtime are not verified and no device has run any of it.
+
+**Fixed and guarded** (each with a guard proved red first, wired into `tools/pipeline/verify.sh`): the collection
+counter hang, the short file list, the low-space gate, the zip short write, the destination folder, the log-zip
+descriptor. **Written up and not fixed**: F-061, a failed operation tells the user nothing - the proposal with the
+strings is `docs/proposal-failure-visibility.md`, and it waits on the owner's words.
+
+**Open with the owner**: push (himself or a write-scoped token in the vault); F-061's channel and strings;
+`setLineHeight` guard or baseline; the four-screen milestone; and the behaviour-under-failure rows listed at the end
+of the register.
+
+**Unread and deliberately so**: 129 rows in `tools/ci/unclosed-resource.tsv` carry a verdict but no reading -
+executors with no shutdown, receivers with no unregister in their class, databases, streams. Do not rank them
+without reading them; that rule exists because this table produced two corrections in one afternoon.
+
+**The lesson worth carrying.** Kotlin's `use {}` compiles to a catchall calling `sg/z1.e(Closeable, Throwable)`. A
+search for `Cursor;->close` cannot see it, so three sites were ranked as leaking cursors that were closed all
+along. When a census says "this file contains no close", the next question is what form the close takes in this
+language, not whether the file leaks.
+
+**The next three things, in this order.**
+1. Teach `tools/ci/unclosed_resource.py` to mark an executor held in a `static` field or fetched from a singleton
+   as `process-lifetime` rather than `unclosed` - it turns 44 rows from a number into an answer, and it is the same
+   correction the `use` pattern forced, applied before the reading rather than after it.
+2. The cursor guard F-065 describes: every `ContentResolver.query`, `SQLiteDatabase.query` and `rawQuery` in a
+   class must have a close in that class, `sg/z1.e` counted as a close, an ownership transfer allowed only by
+   naming the method that closes it. Build the guard first and watch it fail on the two unread candidates
+   (`di/b.smali:370`, `qh/b.smali:258`) before deciding whether either is a leak.
+3. Then the five behaviour-under-failure rows, in whatever order the owner picks - and only after he has answered,
+   because each one is a choice between retry, report and accept.

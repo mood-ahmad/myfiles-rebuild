@@ -25,8 +25,8 @@ smali_classes2/com/samsung/android/livetranslation/common/Dump.smali	941	Lcom/sa
 smali_classes2/e2/a0.smali	1782	Le2/a0;	j	Ljava/io/File;->mkdirs()Z	false: the directory was not created	discarded	create	the .tmp download area: mkdirs for its own directory and the delete of a temp file
 smali_classes2/e2/a0.smali	1869	Le2/a0;	j	Ljava/io/File;->renameTo(Ljava/io/File;)Z	false: the file was not moved or renamed	used	rename	
 smali_classes2/e2/a0.smali	1940	Le2/a0;	j	Ljava/io/File;->delete()Z	false: the file is still there	discarded	delete	the .tmp download area: mkdirs for its own directory and the delete of a temp file
-smali_classes2/e7/i.smali	484	Le7/i;	g	Ljava/io/File;->mkdir()Z	false: the directory was not created	discarded	create	mkdir in a file-operation class; the file the operation then creates reports the failure
-smali_classes2/e7/i.smali	580	Le7/i;	m	Ljava/io/File;->delete()Z	false: the file is still there	used	delete	
+smali_classes2/e7/i.smali	494	Le7/i;	g	Ljava/io/File;->mkdir()Z	false: the directory was not created	discarded	create	mkdir in a file-operation class; the file the operation then creates reports the failure
+smali_classes2/e7/i.smali	590	Le7/i;	m	Ljava/io/File;->delete()Z	false: the file is still there	used	delete	
 smali_classes2/e7/l.smali	1046	Le7/l;	j	Ljava/io/File;->mkdirs()Z	false: the directory was not created	discarded	create	rank 9: mkdirs in CreateFileOperator - the operation then creates the file, so a failure surfaces at the create
 smali_classes2/e7/l.smali	1062	Le7/l;	j	Ljava/io/File;->mkdirs()Z	false: the directory was not created	discarded	create	rank 9: same operator, second site
 smali_classes2/e7/l.smali	2042	Le7/l;	h	Ljava/io/File;->mkdirs()Z	false: the directory was not created	discarded	create	rank 9: same operator, third site
