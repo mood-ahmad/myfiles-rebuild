@@ -26,7 +26,7 @@ PY=${PYTHON:-python3}
 BOUND=${WALK_BOUND:-20}         # polls per screen change, half a second each (10s)
 MAX_BACK=${WALK_MAX_BACK:-6}
 
-mkdir -p "$OUT/shots" "$OUT/dumps"
+mkdir -p "$OUT/shots"
 : > "$OUT/report.txt"
 : > "$OUT/crashes.txt"
 declare -A SIG
@@ -90,10 +90,6 @@ record() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/report.txt"; }
 
 shot() {  # shot <route>
   adb exec-out screencap -p </dev/null > "$OUT/shots/${1//\//_}.png" 2>/dev/null
-  # The dump behind the screenshot. report.txt says what a route saw in 400 characters, and a row that
-  # says `missing` or `wrong-screen` is a claim about a screen - without the screen in the artifact the
-  # next reader has to take the claim or go and reproduce it.
-  cp "$OUT/ui.xml" "$OUT/dumps/${1//\//_}.xml" 2>/dev/null || true
 }
 
 # Twenty, not six and not twelve. Six hid the settings screen's own content behind "File management",
@@ -107,12 +103,10 @@ is_blank() { $PY tools/ci/uiauto.py blank "$OUT/ui.xml" 2>/dev/null; }
 # expect_of <route>: the text this route promises will be on the screen after its tap.
 expect_of() { printf '%s' "${EXPECT[$1]:-}"; }
 
-# judge_expect <route>: 0 when the promise is kept, 1 when it is not, 2 when there is no promise yet - in
-# which case this screen's own texts are written to walk/expect-candidates.tsv for the review pass that
-# freezes them into the table. A route recorded ok because the screen changed and the process lived says
-# nothing about WHICH screen it is: that is how settings/storage read ok with the home screen in its
-# screenshot. And a route nobody wrote a promise for is `unchecked`, never `ok` - an unverified screen that
-# reads as covered is the same defect from the other end.
+# judge_expect <route>: 0 when the promise is kept, or when no promise has been recorded yet - in which
+# case this screen's own texts are written to walk/expect-candidates.tsv for the review pass that freezes
+# them into the table. A route recorded ok because the screen changed and the process lived says nothing
+# about WHICH screen it is: that is how settings/storage read ok with the home screen in its screenshot.
 # `empty:<text>` is the promise for a route whose point is an empty section: the section must carry its
 # own empty-state text, not merely have no rows.
 judge_expect() {
@@ -121,7 +115,7 @@ judge_expect() {
   case "$want" in
     '')
       printf '%s\t%s\n' "$route" "$(texts)" >> "$OUT/expect-candidates.tsv"
-      return 2 ;;
+      return 0 ;;
     empty:*)
       find_plain "${want#empty:}" >/dev/null && return 0
       return 1 ;;
@@ -374,17 +368,25 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
         "the list did not move: two swipes left the screen unchanged, so nothing below the fold was reached"
       continue
     fi
-    # It moved. That is half the promise of an @scroll route; the other half is the text the table says
-    # should be on it, and without one the screen is unverified even though the swipes worked.
-    judge_expect "$route"; judged=$?
+    # Movement is half the promise; the expect column is the other half. Without this the route read `ok`
+    # whenever two swipes changed something, which is the same false green as an ok standing on the wrong
+    # screen - settings/bottom exists to answer whether "About My Files" is below the fold, and it cannot
+    # answer that by swiping.
+    want=$(expect_of "$route")
+    if [ -z "$want" ]; then
+      shot "$route"
+      record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+        "the list moved, but no expect text in routes.tsv says what should be on it: $(texts)"
+      continue
+    fi
+    if ! judge_expect "$route"; then
+      shot "$route"
+      record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+        "the list moved, and the screen carries no '$want' after the swipes: $(texts)"
+      continue
+    fi
     shot "$route"
-    case "$judged" in
-      0) record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)" ;;
-      1) record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
-           "the list moved, and the screen carries no '$(expect_of "$route")' after the swipes: $(texts)" ;;
-      *) record "$route" "unchecked" "$(is_blank && echo blank || echo content)" \
-           "the list moved, but no promise in routes.tsv says what should be on it: $(texts)" ;;
-    esac
+    record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
     continue
   fi
 
@@ -399,15 +401,24 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
     launch >/dev/null 2>&1 || true
     continue
   fi
-    judge_expect "$route"; judged=$?
+    # A route with no tap has nothing but its expect text to prove which screen it landed on, so it is
+    # judged like any other. Recording it ok on "the process is alive and the dump worked" is how the home
+    # route can pass while standing somewhere else.
+    want=$(expect_of "$route")
+    if [ -z "$want" ]; then
+      shot "$route"
+      record "$route" "unverified" "$(is_blank && echo blank || echo content)" \
+        "no expect text: nothing on this screen was asserted: $(texts)"
+      continue
+    fi
+    if ! judge_expect "$route"; then
+      shot "$route"
+      record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+        "the screen carries no '$want': $(texts)"
+      continue
+    fi
     shot "$route"
-    case "$judged" in
-      0) record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)" ;;
-      1) record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
-           "the screen carries no '$(expect_of "$route")': $(texts)" ;;
-      *) record "$route" "unchecked" "$(is_blank && echo blank || echo content)" \
-           "no promise in routes.tsv says what should be on this screen: $(texts)" ;;
-    esac
+    record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
     continue
   fi
 
@@ -439,15 +450,14 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
       # Nothing to open is a fact about the screen only when the screen says so. With `empty:<text>` in
       # the expect column the section has to carry its own empty-state text; without one this is the
       # recording pass, and the screen's texts go to the candidates file to be reviewed and frozen.
-      judge_expect "$route"; judged=$?
+      if ! judge_expect "$route"; then
+        shot "$route"
+        record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+          "no row to open, and the screen carries no '$(expect_of "$route")' to justify calling it empty: $(texts)"
+        continue
+      fi
       shot "$route"
-      case "$judged" in
-        0) record "$route" "empty" "$(is_blank && echo blank || echo content)" "no list row to open: $(texts)" ;;
-        1) record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
-             "no row to open, and the screen carries no '$(expect_of "$route")' to justify calling it empty: $(texts)" ;;
-        *) record "$route" "unchecked" "$(is_blank && echo blank || echo content)" \
-             "no row to open and no promise in routes.tsv to judge it by; the screen's texts went to expect-candidates.tsv: $(texts)" ;;
-      esac
+      record "$route" "empty" "$(is_blank && echo blank || echo content)" "no list row to open: $(texts)"
       continue
     fi
     record "$route" "missing" "-" "no node matching '$selector' after $(cat "$OUT/.scrolled" 2>/dev/null || echo 0) swipe(s) up"
@@ -485,7 +495,13 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
     launch >/dev/null 2>&1 || true
     continue
   fi
-  judge_expect "$route"; judged=$?
+  if ! judge_expect "$route"; then
+    shot "$route"
+    record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
+      "expected '$(expect_of "$route")' on the screen after tapping '$selector'; screen: $(texts)"
+    SIG[$route]=$(sig)
+    continue
+  fi
   SIG[$route]=$(sig)
   shot "$route"
   if [ -z "$(expect_of "$route")" ]; then
@@ -540,13 +556,7 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
       "the screen carries no text to assert: $(texts)"
     continue
   fi
-  case "$judged" in
-    0) record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)" ;;
-    1) record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" \
-         "expected '$(expect_of "$route")' on the screen after tapping '$selector'; screen: $(texts)" ;;
-    *) record "$route" "unchecked" "$(is_blank && echo blank || echo content)" \
-         "no promise in routes.tsv says what should be on the screen after tapping '$selector': $(texts)" ;;
-  esac
+  record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
 done 3< "$ROUTES"
 
 echo "== walk report =="

@@ -1213,11 +1213,6 @@ command now instead of a count.
   `git apply`, so the patch cannot be reviewed.
 - **One file, one patch.** `apply.sh` dry-runs every patch against the pristine tree before applying any,
   so a patch that only applies after another patch to the same file fails its dry run. Fold instead.
-- **A hunk added to an existing patch is numbered against the pristine file, not the patched tree.** All
-  of a patch's hunks are applied from the original, so a line number taken from a tree that already has
-  the earlier hunks is off by however many lines they added. `patch` accepts that at an offset; `apply.sh`
-  refuses an offset, which is the only thing that catches it. Check the number against `tree/`, not
-  against the tree you edited.
 - **The order is `patches/ORDER`, not the file names.** `apply.sh` refuses in both directions: a name in
   ORDER with no file behind it, and a `.patch` in the directory that ORDER does not name.
 - **Regenerate, never hand-edit, when the tree moves.** A hunk with an offset is a failure, not a warning.

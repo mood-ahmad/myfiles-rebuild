@@ -56,13 +56,26 @@ else
   fail=1
 fi
 
-judged=$(grep -c 'judge_expect "\$route"; judged=\$?' "$src")
-oks=$(grep -c 'record "\$route" "ok"' "$src")
-okarms=$(grep -c '0) record "\$route" "ok"' "$src")
-if [ "$judged" -ge "$oks" ] && [ "$oks" = "$okarms" ]; then
-  echo "ok    $oks ok record(s), each on a judged arm of $judged judge site(s)"
+# Each `record ... "ok"` must be earned within the arm that records it: either a judge_expect call in the
+# forty lines above it, or the @image-opened check, which reads the resumed activity by name instead of a
+# text. The count alone is not enough - on 97f29aaf two arms recorded ok with no judge above them (the
+# @scroll arm and the root arm), and a count would have passed while both stayed green on nothing.
+earned=$(awk '
+  /record "\$route" "ok"/ { print NR }
+' "$src" | while read -r n; do
+  from=$((n-40)); [ "$from" -lt 1 ] && from=1
+  if sed -n "${from},${n}p" "$src" | grep -qE 'judge_expect "\$route"|RESUMED'; then
+    echo yes
+  else
+    echo "no:$n"
+  fi
+done)
+bare=$(printf '%s\n' "$earned" | grep -c '^no:' || true)
+oks=$(printf '%s\n' "$earned" | grep -c '^yes$' || true)
+if [ "$oks" -gt 0 ] && [ "$bare" -eq 0 ]; then
+  echo "ok    $oks ok record(s), each earned by a judge or the activity check"
 else
-  echo "FAIL  $oks ok record(s) but $okarms on a judged arm, from $judged judge site(s)"
+  echo "FAIL  $bare ok record(s) with no judge or activity check above them ($oks earned)"
   fail=1
 fi
 
