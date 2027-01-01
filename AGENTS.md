@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: e5793e29d341e0b5592d7fcdad2d93ec2247a789 -->
+<!-- state_commit: 4cbe97a8e85943e2d81f57cf62de762840aabda0 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -115,6 +115,14 @@ them `skipped` with that reason on a stripped build, and the smoke script hands 
 that match the build it walked - so a stripped run is judged on what it could do, and the API-35 native
 judge is where the PDF viewer has to prove itself. Whether the app should also render a PDF without
 Samsung's engine is the owner's call and is with him.
+
+**Two recording passes froze their promises (2027-01-01).** Run `53096533827` (api34) recorded what the
+chain and the compressed preview actually show, so both routes assert it now instead of reporting
+`unverified`: `home/downloads/details` promises `Source app` (the dialog lists Size, Last modified, Path and
+Source app for `/Internal storage/Download/walk-probe.txt`) and `home/downloads/zip` promises `Extract` (the
+preview lists the zip's one entry and offers Cancel and Extract). Both are `ok` in `routes.expected.tsv`, so
+a screen that stops opening is a red run rather than a shorter report. `home/docs/pdf` stays a recording pass
+because the fast build cannot show it - the native judge is where its promise comes from.
 
 ## Where the work stands (2027-01-01)
 
