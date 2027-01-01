@@ -1,0 +1,41 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/external/maintenancemode/MaintenanceModeReceiver.smali b/smali_classes3/com/sec/android/app/myfiles/external/maintenancemode/MaintenanceModeReceiver.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/external/maintenancemode/MaintenanceModeReceiver.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/external/maintenancemode/MaintenanceModeReceiver.smali
+@@ -27,7 +27,7 @@
+ 
+ # direct methods
+ .method public constructor <init>()V
+-    .locals 0
++    .locals 1
+ 
+     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
+ 
+@@ -47,6 +47,28 @@
+ 
+     invoke-static {p2, p0}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
+ 
++    # Only the platform or a privileged system app may hand this receiver a broadcast. Third-party
++    # apps get a uid from 10000 up (AID_APP_START); anything below that is the system or a system app,
++    # which is who sends PROVIDER_CHANGED and Samsung's maintenance-mode actions. Fail closed, and log
++    # the drop so a silently dropped event is never mistaken for a delivered one (F-082).
++    invoke-static {}, Landroid/os/Binder;->getCallingUid()I
++
++    move-result v7
++
++    const/16 v0, 0x2710
++
++    if-ge v7, v0, :caller_ok
++
++    const-string v0, "MaintenanceModeReceiver"
++
++    const-string v1, "dropped a broadcast from a non-system uid"
++
++    invoke-static {v0, v1}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
++
++    return-void
++
++    :caller_ok
++
+     invoke-virtual {p2}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+ 
+     move-result-object p0
