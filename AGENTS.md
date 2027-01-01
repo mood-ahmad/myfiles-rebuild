@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c0554fcc6b2d9279e1e3f5041a5851d0c74d54bd -->
+<!-- state_commit: db4de166e1b284ee17feba7c76070c6fba648602 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -71,6 +71,15 @@ and `update-channel` went red on that commit - the apply gate did its job. Regen
 `tools/mkpatch.sh`: all 88 patches apply at zero offset with no fuzz. The test that came with it reads the
 patch's own text for token order, so it would pass on a patch that cannot apply; the apply gate is what
 caught this, and a test of the tree is still owed.
+
+**A green Python job proved nothing about the build (2027-01-01).** The job runs unittest over
+`tools/tests`, and no test there ever applied a patch to `tree/`, so `d3e3d869` shipped a patch that could
+not apply and the Python check stayed green on it; only the smoke preflight said so, at the price of an
+emulator run. `tools/tests/test_patches_apply_to_tree.py` now applies the whole set to a copy of every file
+the patches name, fails if patch(1) reports an offset or fuzz, and then reads the patched `initLayout()` to
+check the floating decorator is attached there. Proved by planting the broken patch: the test fails on it
+and passes on the regenerated one. The patch-text test that came with it is gone - it read the patch's own
+words, so it passed on the patch that could not apply.
 
 ## Where the work stands (2027-01-01)
 
