@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 46e9ff774fd4f80adbb126384b768ff8103461f9 -->
+<!-- state_commit: ccff60ac8f62e0d30cbb0afb652f861c5b56238a -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,15 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2027-01-01)
+
+**Three tests in one file named copies of the route table (2027-01-01).** `test_manage_storage_navigation`
+asserted `@blank-screen`, then `@image-viewer`, then `@image-opened` and a `@first` selector, each time by
+copying the literal out of `tools/ci/routes.tsv` - so the suite went red whenever the table moved and checked
+nothing about it while it was green. Both file routes are read from the table now and judged on the property
+that matters: the text-viewer promise may not be the file's own name, and the image promise must be a token
+`ui-walk.sh` has a branch for. The ledger guard in `test_workflow_contracts` had the same shape twice - an
+escaped `\n` it could never match, then a fixed `P-01..P-24` that failed the moment the list grew; it now
+wants unique ids contiguous from P-01 to the row count. 79 tests green at `ccff60ac`.
 
 **The newcomer's first command told the truth about two things it could not check (2027-01-01).**
 `tools/verify.sh` on a clean decode reported `class refs FAILED` and `agents STALE`, and neither was a
