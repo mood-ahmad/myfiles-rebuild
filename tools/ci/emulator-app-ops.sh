@@ -651,52 +651,10 @@ fi
 record "permission denied" "crash count" "$(crash_lines)"
 adb shell 'rm -rf /sdcard/Android/data/com.example.notmyfiles' </dev/null >/dev/null 2>&1
 
-# 10. delete several at once - last, because it empties the folder: both must go, and the file next to them must stay.
-start_app
-if goto_download "del2"; then
-  if long_press "del2" "ops-delta.txt"; then
-    # The sheet is modal over the list: tapping a second row opens that file instead of adding it (four runs
-    # running). It does carry an "All" control in its top bar, so the multi-item delete is proved by selecting
-    # all of them and deleting them together, then requiring the folder to be empty of files. That is a real
-    # delete of more than one item, which is what this step exists to test.
-    # "All" sits in the selection bar's top-left corner ([27,66][41,80]), so the bottom-half action matcher
-    # cannot see it; it is found by its label anywhere and its clickable parent takes the tap.
-    xy_all=$(find_exact "del2-sheet" "All" text)
-    [ -n "$xy_all" ] || xy_all=$(find_exact "del2-sheet" "All" desc)
-    if [ -n "$xy_all" ]; then tap $xy_all; sleep 2; dump "del2-all"; fi
-    if [ -n "$xy_all" ]; then
-      record "delete multiple" "after All" "$(texts del2-all | cut -c1-140)"
-      # With more than one item selected the bar renames the button: it reads "Delete all", not "Delete"
-      # (8 selected in run 53071192320). The exact matcher looked for "Delete" and found nothing.
-      if tap_action "del2-all" "Delete all" "Delete"; then
-        sleep 3; dump "del2-confirm"
-        tap_exact "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
-        sleep 4; dump "del2-done"
-        after=$(ls_download)
-        remaining=$(printf '%s' "$after" | tr ',' '\n' | grep -v '^d1$' | grep -c . || true)
-        if [ "${remaining:-0}" -eq 0 ]; then
-          record "delete multiple" "all gone" "the folder holds no files after deleting the selection: $after"
-          exercised=$((exercised + 1))
-        else
-          record "delete multiple" "files left" "list after: $after | screen: $(texts del2-done)"
-          failed=$((failed + 1))
-        fi
-      else
-        record "delete multiple" "no delete" "no Delete in the selection bar: $(texts del2-all | cut -c1-160)"
-        failed=$((failed + 1))
-      fi
-    else
-      record "delete multiple" "no All" "the selection bar has no All control: $(texts del2-sheet | cut -c1-160)"
-      failed=$((failed + 1))
-    fi
-  else
-    record "delete multiple" "no file" "ops-delta.txt not listed: $(texts del2-download)"
-    failed=$((failed + 1))
-  fi
-fi
-record "delete multiple" "crash count" "$(crash_lines)"
-
-# 11. storage full. This runs last and leaves a margin, because a volume with zero bytes free breaks everything
+# 10. storage full. Runs before the delete step, which selects "All" and empties the folder: the 600 MB file
+#     this step copies has to still be in it. Run 53104485547 recorded "the folder holds no files after deleting
+#     the selection" and the storage step then had nothing to select, which is the ordering bug this fixes.
+#     It fills to a 400 MB margin rather than to zero, because a volume with no bytes free breaks everything
 #     after it in the same session. A full disk is a normal situation for a file manager, not an edge case, so
 #     the question is not only "did it crash": it is whether the app starts at all, whether the copy that cannot
 #     fit says something a person can read, and whether the destination folder is left exactly as it was. A
@@ -767,6 +725,51 @@ else
 fi
 adb shell 'rm -f /sdcard/fill.bin; rm -f /sdcard/Download/ops-hotel-big.bin' </dev/null >/dev/null 2>&1
 record "storage full" "cleaned" "$(adb shell df /sdcard </dev/null 2>/dev/null | tr -d '\r' | awk 'NR==2{print $4}') KB free"
+
+# 11. delete several at once - last, because it empties the folder: both must go, and the file next to them must stay.
+start_app
+if goto_download "del2"; then
+  if long_press "del2" "ops-delta.txt"; then
+    # The sheet is modal over the list: tapping a second row opens that file instead of adding it (four runs
+    # running). It does carry an "All" control in its top bar, so the multi-item delete is proved by selecting
+    # all of them and deleting them together, then requiring the folder to be empty of files. That is a real
+    # delete of more than one item, which is what this step exists to test.
+    # "All" sits in the selection bar's top-left corner ([27,66][41,80]), so the bottom-half action matcher
+    # cannot see it; it is found by its label anywhere and its clickable parent takes the tap.
+    xy_all=$(find_exact "del2-sheet" "All" text)
+    [ -n "$xy_all" ] || xy_all=$(find_exact "del2-sheet" "All" desc)
+    if [ -n "$xy_all" ]; then tap $xy_all; sleep 2; dump "del2-all"; fi
+    if [ -n "$xy_all" ]; then
+      record "delete multiple" "after All" "$(texts del2-all | cut -c1-140)"
+      # With more than one item selected the bar renames the button: it reads "Delete all", not "Delete"
+      # (8 selected in run 53071192320). The exact matcher looked for "Delete" and found nothing.
+      if tap_action "del2-all" "Delete all" "Delete"; then
+        sleep 3; dump "del2-confirm"
+        tap_exact "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
+        sleep 4; dump "del2-done"
+        after=$(ls_download)
+        remaining=$(printf '%s' "$after" | tr ',' '\n' | grep -v '^d1$' | grep -c . || true)
+        if [ "${remaining:-0}" -eq 0 ]; then
+          record "delete multiple" "all gone" "the folder holds no files after deleting the selection: $after"
+          exercised=$((exercised + 1))
+        else
+          record "delete multiple" "files left" "list after: $after | screen: $(texts del2-done)"
+          failed=$((failed + 1))
+        fi
+      else
+        record "delete multiple" "no delete" "no Delete in the selection bar: $(texts del2-all | cut -c1-160)"
+        failed=$((failed + 1))
+      fi
+    else
+      record "delete multiple" "no All" "the selection bar has no All control: $(texts del2-sheet | cut -c1-160)"
+      failed=$((failed + 1))
+    fi
+  else
+    record "delete multiple" "no file" "ops-delta.txt not listed: $(texts del2-download)"
+    failed=$((failed + 1))
+  fi
+fi
+record "delete multiple" "crash count" "$(crash_lines)"
 
 # A pass that exercises nothing is not a pass. Run 53061893214 printed "result ok - 0 of 6 operation(s)
 # exercised" while the launcher was on screen for every step, which is the false green this harness exists to
