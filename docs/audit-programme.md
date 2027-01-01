@@ -68,9 +68,30 @@ guess. Proven so far: the patch-set invariants (three faults planted, three name
 (a route removed from the table), the unknown-class gate (its line deleted), the API-35 guard check, the
 hunk-count check.
 
-**Not yet proved.** `check_resource_ids`, `check_content_authorities`, `check_manifest_refs`,
-`check_sequenced_collections`, `check_classvalue_probe`, `check_class_refs`, `check_update_asset`,
-`check-release`, and `check_agents` (which has failed in the wild four times, so it is proved by history).
+**The five that read a built APK, proved against the real artifact (2027-01-01).** The APK was the
+`aosp-smoke-api34` artifact of run `53071688114` at `aaae5eca`, and each fault was planted in a copy of the
+tree or of the APK, never in the tree itself:
+
+- `check_resource_ids` - a `const v0, 0x7f13ffff` in `SFinderExecutionActivity.smali` (a type the table has,
+  an entry it does not): `MISSING: 1 id(s) the code uses are not in this table`, naming the file and line.
+  Worth knowing: `0x7f1fffff` passes, because a literal whose type byte the table does not define is not a
+  resource id at all - that is the `Float.MAX_VALUE` exclusion working, not a hole.
+- `check_manifest_refs` - the same planted id: `FAIL: 1 resource id(s) the code loads are in a type the table
+  defines but name no entry in it`. Its manifest half needs a table fault rather than a code fault and is
+  still unproven.
+- `check_content_authorities` - a literal changed to `content://com.mhmdahmd.myfiles.PROVIDER/probe`: `FAIL:
+  ... (declared as 'com.mhmdahmd.myfiles.provider' - the case differs)`.
+- `check_update_asset` - a malformed digest fails on format; a well-formed but wrong digest fails only under
+  `--check-remote`, which is where it compares against the release asset: `FAIL: release asset digest
+  mismatch: expected sha256:0000..., got sha256:ab0b3f1a...`. The local success line used to say "SHA-256
+  verified" while nothing had been verified but its shape - fixed in the same pass, because a gate that
+  overstates what it checked is the same failure as a gate that cannot fail.
+- `check-release` - the artifact re-signed with the throwaway key: `REFUSE: this APK is signed by
+  31a5cf30..., not by the project certificate ef5061bb...`.
+
+**Still not proved.** `check_manifest_refs`' manifest half (needs a planted `resources.arsc` fault),
+`check_sequenced_collections`, `check_classvalue_probe`, `check_class_refs`, and `check_agents` (which has
+failed in the wild four times, so it is proved by history).
 
 **Done when.** Every gate in `build.sh` has been seen to fail for its own reason at least once, with the
 evidence recorded here.

@@ -108,10 +108,18 @@ def main():
         if error:
             print("FAIL: %s" % error)
             return 1
+    # Say what was actually checked. Without --check-remote this run verifies the manifest's shape - an
+    # explicit /releases/download/<tag>/<asset> URL, a tag that matches it, a 64-hex digest and an asset
+    # name the pipeline really builds - and nothing about the release itself. The digest is compared with
+    # the asset GitHub publishes only under --check-remote, which is what the update-channel workflow runs.
+    # The old wording said "SHA-256 verified" here, which was false: a manifest carrying 64 zeroes passed.
+    checked = ("the release and its asset digest were checked against GitHub" if args.check_remote
+               else "the release itself is checked with --check-remote")
     if data["versionCode"] == 0:
-        print("OK: update notices are disabled; pinned release asset and SHA-256 verified")
+        print("OK: update notices are disabled; the manifest is pinned to a release asset and its digest is "
+              "well-formed (%s)" % checked)
     else:
-        print("OK: update manifest points to a pinned stable release asset")
+        print("OK: update manifest is pinned to a release tag with a well-formed digest (%s)" % checked)
     return 0
 
 

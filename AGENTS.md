@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 704575b46a88f8d90c3c344b0cf909cbf371b66b -->
+<!-- state_commit: aaae5eca622873e86cbad422c7dd28faeb1e5f6f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,17 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2026-12-31)
+
+**The five APK-reading gates are proved to fail (2027-01-01).** Against the `aosp-smoke-api34`
+artifact of run `53071688114` at `aaae5eca`, each fault planted in a copy: a `const 0x7f13ffff` fails
+`check_resource_ids` and `check_manifest_refs` by name and line, a case-flipped authority fails
+`check_content_authorities`, a wrong digest fails `check_update_asset` under `--check-remote` and a
+malformed one fails its format check, and the artifact re-signed with the throwaway key is refused by
+`check-release`. `docs/audit-programme.md` item 4 carries the exact fault and message for each.
+
+**A gate's success line said more than it checked.** `check_update_asset` printed "pinned release asset and
+SHA-256 verified" on a run that verified the manifest's shape and nothing about the release - a manifest
+carrying sixty-four zeroes passed it. The line now says what was checked and which flag checks the rest.
 
 **The patch set applies, and no wrapper is orphaned (2027-01-01).** `patches/apply.sh` on a clean
 decode of the head applies all 87 patches at zero offset, dry-run first, which is the check the build does
