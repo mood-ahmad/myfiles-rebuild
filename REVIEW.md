@@ -114,6 +114,142 @@ register and the guards behind it.
 | CI and run-readiness | 24 `ci:` commits, including `655a12c0` (a run-readiness table generated from the commits) | kept out: main's CI is the matrix it has, and a second CI vocabulary is what the one-harness rule exists to prevent. |
 | Two merges of `main` into the branch | `0324c03a` (main at `8f3e5c57`, four conflicts by hand), `9eb21677` (main at `2374288d`, three prose conflicts) | noted, not merged back: they carry main into his branch, so nothing of main's is lost and nothing of his arrives here through them. |
 
+## `port5`, one row per commit (2027-01-01 21:45)
+
+Every commit on `origin/port5` that `main` does not have, one row each. The verdicts for the register, CI,
+docs and harness groups are assigned by group and say so; the eight code fixes were read individually, two
+are merged with their own proofs, and none of the rest is a merge candidate as a branch.
+
+| commit | when | what it does | verdict | why |
+| --- | --- | --- | --- | --- |
+| `e336fa90` | 01-01 21:32 | docs: the owner works on main, so this branch owns port5 and main merges at one agreed point | kept out | branch-local documentation for work main does not carry |
+| `9eb21677` | 01-01 21:30 | merge: main at 2374288d - 55 commits of the owner's own work, three prose conflicts, and the censuses re-measu | noted | main merged INTO his branch; nothing of main is lost and nothing arrives here through it |
+| `dd80e808` | 01-01 17:47 | verify: the resource census gets the gate it never had, and the gate table gets one that holds it true | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `74c1db11` | 01-01 17:43 | census: an executor held in a static field is process-lifetime, and a stored handle is not unclosed | pending | read at group level; needs its own pass before a verdict |
+| `05200d40` | 01-01 16:02 | register: the gate that was narrower than its name - verify.sh against the workflow's own command | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `0324c03a` | 01-01 15:55 | merge: main at 8f3e5c57 - its route, walk and file-ops work, with four conflicts resolved by hand | noted | main merged INTO his branch; nothing of main is lost and nothing arrives here through it |
+| `c3dcd2d6` | 01-01 15:53 | verify: the regression tests run here, with the command the workflow runs, and a test holds the two files toge | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `401ccc11` | 01-01 15:52 | tests: the manifest-refs guard is loaded by path, so the suite no longer depends on import order | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `d77e7720` | 01-01 15:52 | tests: the F-045 guard finds its hunk by content, not by a comment that moved | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `8b553ba5` | 01-01 15:45 | fix: the log zip closes its descriptor on both paths, and the handover a fresh agent starts from | pending | real defect, next in the severity order: the log zip descriptor. Needs applying to main's tree and its test shown to fail without the fix |
+| `5bfe30c1` | 01-01 15:43 | census: correct F-065 - three of the five ranked leaks are closed by Kotlin's use {} | pending | read at group level; needs its own pass before a verdict |
+| `1787ecb7` | 01-01 15:42 | census: resources opened and never closed - 381 opens, the trash path's cursors among them | pending | read at group level; needs its own pass before a verdict |
+| `11375b13` | 01-01 14:29 | docs: one-page brief for the owner - numbers, the five fixes in his terms, the five decisions, what a device r | kept out | branch-local documentation for work main does not carry |
+| `8e606952` | 01-01 14:27 | fix: a destination folder that cannot be created fails the copy before the bytes | pending | real defect, next in the severity order: a destination folder that cannot be created fails the copy after the bytes. Needs applying to main's tree and its test shown to fail without the fix |
+| `dc8b001e` | 01-01 14:23 | fix: the zip writer writes the whole buffer, and fails instead of spinning on a channel that takes nothing | merged | merged as `20d95e34` - his fix, his guard, both-ways proof in that commit |
+| `c4380690` | 01-01 14:19 | census: the failure nobody looks at - 161 calls whose return value is the failure signal, 67 discarded | pending | read at group level; needs its own pass before a verdict |
+| `be0145c8` | 01-01 13:16 | docs: proposal for F-061 - the strings, the lines, and the guard, for his one-word answer | kept out | branch-local documentation for work main does not carry |
+| `5432adbb` | 01-01 13:14 | register: F-061 - a failed operation builds no notification, says nothing in the dialog, and leaves the partia | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `6d8a170f` | 01-01 13:12 | operation engine: a StatFs read that throws means low space, not free space | merged | merged as `20e0c8e8` - his fix, his guard, both-ways proof in that commit |
+| `359bd9ad` | 01-01 13:10 | operation engine: a folder that could not be read fails the operation instead of shrinking it | pending | real defect, next in the severity order: a folder that could not be read shrank the operation instead of failing it. Needs applying to main's tree and its test shown to fail without the fix |
+| `6a359bfb` | 01-01 13:09 | operation engine: the collection counter comes down when a folder fails | pending | real defect, next in the severity order: the collection counter did not come down when a folder failed. Needs applying to main's tree and its test shown to fail without the fix |
+| `d09e1d05` | 01-01 13:06 | app code: the operation engine censused, and two ways an operation lies about its file list | pending | read at group level; needs its own pass before a verdict |
+| `87cca109` | 01-01 13:00 | app code: 912 catches classified, so a silent failure is a row and not a suspicion | pending | read at group level; needs its own pass before a verdict |
+| `655a12c0` | 01-01 12:52 | ci: a run-readiness table, generated from the commits, so a red run costs one look | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `b3df9c32` | 01-01 12:49 | file-ops: pin the 30-day notice to the Trash screen, and fix the locators in op_restore's comment | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `526b985f` | 01-01 12:47 | register: F-054 - the notification counter is incremented once and decremented three times | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `2b97cdb9` | 01-01 12:47 | register: the restore destination is computed from the layout, and four candidates ruled out | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `efeb7ab7` | 01-01 12:45 | register: F-053 corrected - there is a user-initiated empty, the automatic expiry is what is missing | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `66ba99c9` | 01-01 12:44 | register: F-053 - the trash promises 30 days and this APK never deletes anything | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `a77f655d` | 01-01 12:43 | register: the trash's 30-day promise, and the four places the constant lives | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `88795630` | 01-01 12:42 | register: F-052, the delete-to-trash move located, and the trash is a path mirror | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `e973344f` | 01-01 11:04 | register: F-049's trash locators were filters, not the move | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `02d01297` | 01-01 11:04 | docs: the gate that could only ever be green, written up as the example | kept out | branch-local documentation for work main does not carry |
+| `06a35f88` | 01-01 11:02 | ci: the census, final for this pass - 34 proved, no row left with no failure test | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `10922cc2` | 01-01 11:02 | ci: the platform-surface check can fail now, instead of a grep deciding | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `f7a189dd` | 01-01 11:00 | ci: the forced-compress-failure verdict becomes a program, so it can fail in a test | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `6d4aeb8d` | 01-01 10:58 | release: a file that is not an APK is refused with a sentence, not a traceback | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `94ca63aa` | 01-01 10:57 | ci: the census row says 32, which is what the table counts | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `42372df9` | 01-01 10:57 | ci: the census after the eight - 31 proved, two device scripts left | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `6e9e5ad6` | 01-01 10:56 | ci: floor_callgraph.py gets its verdicts tested through the CLI | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `fa02b849` | 01-01 10:56 | ci: check_guards.py gets its exit codes tested | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `276f6269` | 01-01 10:55 | ci: check_update_asset.py gets its exit codes tested | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `a83b4cea` | 01-01 10:55 | ci: pdf_native_abi.py gets its exit codes tested | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `a8f7d29e` | 01-01 10:55 | ci: the @blank-screen arm is driven from the shipped text of the walk | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `943273ff` | 01-01 10:55 | ci: uiauto.py gets its exit codes tested, not just its judgements | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `1fb5a8f0` | 01-01 10:54 | release: the check that was invoked by nothing now has an invocation | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `7b967f2f` | 01-01 10:52 | ci: the census, final - 25 proved, and the gates that cannot be driven here | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `34ed9ee0` | 01-01 10:51 | ci: check_agents.py gets a failure test at its entry point | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `9bfea64d` | 01-01 10:50 | ci: check_content_authorities.py gets a failure test at its entry point | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `e2886723` | 01-01 10:50 | ci: check_resource_ids.py gets a failure test at its entry point | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `8d3c99fa` | 01-01 10:50 | ci: check_manifest_refs.py gets a failure test at its entry point | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `596c9d71` | 01-01 10:48 | ci: check_hidden_api.py gets a failure test at its entry point | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `1cf66b5e` | 01-01 10:48 | ci: check_sequenced_collections.py gets a failure test at its entry point | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `00d9536b` | 01-01 10:48 | ci: check_classvalue_probe.py gets a failure test at its entry point | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `9f3958fe` | 01-01 10:47 | ci: check_class_refs.py gets a failure test at its entry point | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `971a5043` | 01-01 10:46 | ci: record that check_walk.py's row is now proved | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `083ca1c7` | 01-01 10:46 | ci: check_walk.py gets the failure test it never had | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `897d1beb` | 01-01 10:45 | ci: a census of every gate, and whether anything can make it fail | kept out | a second CI vocabulary; main runs one matrix and one harness |
+| `9169f320` | 01-01 10:45 | operation service: the dataSync timeout cancels too, through the same path | pending | real defect, next in the severity order: the dataSync timeout did not cancel. Needs applying to main's tree and its test shown to fail without the fix |
+| `2fab10b9` | 01-01 10:42 | operation service: cancel the registered operations when the service is torn down | pending | real defect, next in the severity order: registered operations were not cancelled on service teardown. Needs applying to main's tree and its test shown to fail without the fix |
+| `e86aa925` | 01-01 08:43 | routes: say why settings/general and settings/help are missing, next to them | pending | read at group level; needs its own pass before a verdict |
+| `472bfbc7` | 01-01 08:43 | floor: the caller count becomes a column that something reads back | pending | his floor and call-graph instruments differ from main's; read before either is trusted |
+| `b559883e` | 01-01 08:41 | floor: a type-resolved caller count, because the name-based one was noise | pending | his floor and call-graph instruments differ from main's; read before either is trusted |
+| `d4dd02ab` | 01-01 08:02 | walk: the @back arm is shown to fail, without a device | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `80bdd35f` | 01-01 08:02 | walk: the back button becomes a step, so the predictive-back path is exercised or ruled out | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `ce348c25` | 01-01 07:59 | floor: the 32 walked - 31 cannot-tell, 1 unguarded app-code caller | pending | his floor and call-graph instruments differ from main's; read before either is trusted |
+| `f21a10f2` | 01-01 07:58 | floor: the call-graph tool runs in 4s, and it corrects the ClassValue answer by refusing | pending | his floor and call-graph instruments differ from main's; read before either is trusted |
+| `225f5748` | 01-01 07:50 | audit: the scanner's remaining blind spot, measured | pending | read at group level; needs its own pass before a verdict |
+| `a2436c2b` | 01-01 07:50 | floor: classify all 43 baseline sites, and keep the classification true | pending | his floor and call-graph instruments differ from main's; read before either is trusted |
+| `5c1be399` | 01-01 07:49 | register: the ClassValue sites are proved guarded, and three cells get their base | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `1701ba5f` | 01-01 07:48 | register: the ClassValue sites are a chain, not a proof - not closed | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `39e3aca4` | 01-01 07:47 | register: the floor shrink 44 -> 43, the run it owes, and the queue behind it | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `d925917c` | 01-01 07:47 | floor: 44 -> 43, the androidx.test helper's API-34 setter goes | pending | his floor and call-graph instruments differ from main's; read before either is trusted |
+| `808030ce` | 01-01 07:45 | register: the last green walk at 33, read from its own report, and the five promises a static audit flags | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `5637e795` | 01-01 07:45 | agents: the extract window is app code, not a library, and the reason it is not taken is sequencing | pending | read at group level; needs its own pass before a verdict |
+| `4e361faf` | 01-01 07:45 | register: F-049 fixed in the branch, and the extract window measured | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `c96d7874` | 01-01 07:44 | F-049: the Trash gets a route and a restore row, so a delete has to be reversible | pending | read at group level; needs its own pass before a verdict |
+| `a410104f` | 01-01 07:43 | register: the operation record, the trash, and the notification - three reads settled | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `d7fa1b0e` | 01-01 07:43 | agents: this branch's ceilings sentence and the marker, re-applied after the rebase | pending | read at group level; needs its own pass before a verdict |
+| `b0248c48` | 01-01 06:42 | file-ops: the verdict is called with $PY, like every other python call in the script | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `fa7d3e3e` | 01-01 06:42 | register: the operation queue, and F-048 - the file-ops verdict that judged nothing | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `d788daac` | 01-01 06:42 | file-ops: the verdict reads the rows, so a run that reached only walls is red | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `f3e8bded` | 01-01 06:41 | register: the thirteenth rebase, 0058b3d7 | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `93298c3f` | 01-01 06:40 | tests: three reds at 0058b3d7, two of them his and one of mine | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `0ccbe8c8` | 01-01 04:43 | register: the twelfth rebase, 97f29aaf, and F-047 | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `465cc84b` | 01-01 04:42 | walk: two arms recorded ok without judging anything | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `b2ab99fd` | 01-01 02:48 | register: the eleventh rebase, f1838f7c | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `5817757d` | 01-01 01:43 | register: the settings-intent alarm is a false alarm, and the measurement that settles it | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `9923f3bc` | 01-01 01:42 | register: cancellation is clean; the settings intents are a loud lead that one read settles | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `8867e69e` | 01-01 01:42 | register: the notification service, read and clean | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `4d6e6c51` | 01-01 01:42 | register: the settings rows are settled - two mechanisms, no dead rows, and the shape of General and Help | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `16e2cf50` | 01-01 01:41 | register: where the settings-row scan stops, and why it stops there | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `2cd02a5d` | 01-01 01:41 | register: F-046 - General and Help never existed; AGENTS.md gains the hunk-numbering trap | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `4a4ee8f9` | 01-01 01:41 | register: the two missing settings rows never existed in the shipped app | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `063ef6d9` | 01-01 01:41 | register: the scan method as a sentence, and the next surface named before it is read | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `b8b40f58` | 01-01 01:41 | test: point the F-045 test at the patch that owns the file | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `b67425ec` | 01-01 01:40 | move: a source that is already gone is the state the move wanted (F-045) | pending | real defect, next in the severity order: a move whose source is already gone. Needs applying to main's tree and its test shown to fail without the fix |
+| `0c91bad0` | 01-01 01:38 | register: the error-path scan, and the three discarded results in the whole app | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `3c3f2ce5` | 01-01 01:38 | register: F-045, a move that reports failure after it succeeded; and the catchall non-row | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `e3b84e7b` | 01-01 01:37 | register: the exception question closes - the exception cannot escape | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `538dcc2c` | 01-01 01:37 | register: the exception question, recorded as an open read rather than a row | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `a1c2eae1` | 01-01 01:37 | register: F-044, two operations on one file, with the line where the guard is not | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `9ab29c1c` | 01-01 01:36 | register: retract F-042, correct F-043, and say how the false row got filed | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `f5cab20d` | 01-01 01:35 | register: surface read of the write path, two rows and what was found fine | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `fb785baf` | 01-01 01:35 | register: 9307a74b, and his test fix replaces ours | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `5d02ef9b` | 01-01 00:39 | rebase onto 1fb26f86, and the three tests his patch rename left pointing at the old name | pending | read at group level; needs its own pass before a verdict |
+| `04246a6c` | 12-31 22:39 | rebase onto 81054a77: the unit his regeneration removed, and the package rename | pending | read at group level; needs its own pass before a verdict |
+| `28cc1315` | 12-31 20:41 | test: the fixture records the .super pair his gate now counts | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `b108b27b` | 12-31 20:40 | rebase onto 5ac2ce4e: re-apply the instruction unit, and record F-022's decision | pending | read at group level; needs its own pass before a verdict |
+| `b6ca5472` | 12-31 20:39 | proposals: say which of them were applied | kept out | branch-local documentation for work main does not carry |
+| `06142046` | 12-31 20:39 | register: restore the nine rows the port dropped, F-022 among them | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `23bb6b65` | 12-31 20:39 | check_api_level: one copy, in guards/, and a shim that can be imported | pending | read at group level; needs its own pass before a verdict |
+| `b1fbac2b` | 12-31 20:38 | patch_manifest: drop the 15 permissions the app never uses, in the build | pending | read at group level; needs its own pass before a verdict |
+| `dfc536a8` | 12-31 20:36 | register: no cell quotes d78e7a88 any more, and the three lost guards are named | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `17417e03` | 12-31 20:36 | proposals: the 15 dead permissions and F-041, written to be decided rather than shipped | kept out | branch-local documentation for work main does not carry |
+| `e4bb5515` | 12-31 20:33 | check_hidden_api: restore the guard that every compat lookup is written down | pending | read at group level; needs its own pass before a verdict |
+| `af5d2f74` | 12-31 20:33 | verify_manifest: read android:exported's type, not just its value | pending | read at group level; needs its own pass before a verdict |
+| `9a0b97f9` | 12-31 20:22 | check_resource_files: the table and the decoded tree must name the same files | pending | read at group level; needs its own pass before a verdict |
+| `97737821` | 12-31 20:22 | register: re-measure the numbers on 54a7a3bd, and say which are still d78e7a88's | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `48b99379` | 12-31 20:22 | ui-walk: a route with no promise is unchecked, not ok | pending | read at group level; needs its own pass before a verdict |
+| `b7274f95` | 12-31 20:21 | patch_manifest: declare a permission the base APK does not carry, and wire it in | pending | read at group level; needs its own pass before a verdict |
+| `4a333f0e` | 12-31 20:21 | check_vendor_classes: see a Sem class in an android/ subpackage | pending | read at group level; needs its own pass before a verdict |
+| `8756d245` | 12-31 20:19 | register: F-041 says what happens the day someone follows the shim convention | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `6ba1e330` | 12-31 20:19 | test: the unknown-class baseline counts instructions, four outcomes | pending | harness work; main ports lessons one at a time rather than running a second harness |
+| `b2ae5395` | 12-31 20:19 | register: port the audit to the 54a7a3bd layout, record the duplicate check_api_level.py (F-041) | kept out | a defect-register row; main's ledger is PROBLEMS.md, and one file cannot be both |
+| `16aff793` | 12-31 20:19 | ACCOUNT_REMOVED: act only on the system uid's broadcast | pending | read at group level; needs its own pass before a verdict |
+| `09231448` | 12-31 20:18 | check_api_level: count the instruction, not the pair, and make the baseline say how many | pending | read at group level; needs its own pass before a verdict |
+
 ## What this pass did
 
 * The PDF-refusal series is on main as `1607e9ad`, his authorship, with the three conditions as `f3f4b760`.
