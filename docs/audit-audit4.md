@@ -1123,6 +1123,42 @@ it to be rediscovered.
 stands at 9 guarded, 32 with no guard in the enclosing method, 2 unknown, and the next pass's first job is the
 callers, app-code first.
 
+## The gate that could only ever be green, and why it is the example
+
+`tools/guards/check_platform_surface.py` exists for one reason, and it is the best reason any gate in this repo has:
+`Notification.Builder.setShortCriticalText` survived every audit, every build and every wrapper list, then killed
+`OperationService` the first time a compress actually ran on a device. It is the check that asks the platform instead
+of asking a list a person wrote down.
+
+And it could not fail. The tool printed its findings and returned 0 in every case: a missing method, an unpublished
+class, nothing at all - exit 0. The verdict lived one file away, in `tools/ci/platform-surface.sh`, which grepped the
+report for the line `0 distinct methods missing` and decided from that. Three things follow, and each of them is the
+defect class this audit has spent the day on:
+
+- **Nothing could test it.** A test can assert an exit code; it cannot assert a grep in a shell script that needs a
+  device. That is why the gate sat in the `no-failure-test` column through every earlier pass: not because nobody
+  looked, but because the thing that decides was not reachable from a test.
+- **Its verdict was a string.** Reword the count line - "0 distinct methods missing" to "no methods missing" - and the
+  grep stops matching: every run red from then on, for a reason nobody would connect to the rewording. Change it the
+  other way and the gate is green on anything.
+- **The report was the interface.** The tool's own output was the contract, so its exit code carried only "the jar was
+  too small" and "everything else".
+
+The fix is the shape every gate in this repo should have: the tool returns 1 when a method is missing from a class the
+platform publishes and 2 when the jar is not a platform, and `platform-surface.sh` reads the exit code - 0 pass, 2 did
+not run, anything else the failure. `tools/tests/test_platform_surface.py` drives it with class files built in the test,
+so a call the platform has passes, a method it does not have fails and is named, and a call into a class the jar does
+not publish is reported without failing (that is `check_vendor_classes.py`'s question, and @hide classes are
+legitimately absent from a public jar).
+
+**Where a gate's failure is a grep, the gate has no failure.** That sentence is the whole finding, and it is worth more
+than the twelve gates this pass gave tests.
+
+**Nothing on this branch has run on a device.** The commits from the floor shrink onward - around twenty of them - are
+proved by the harness, the assembler and the gates in this file, and by nothing else: no walk, no file operation, no
+compress, no install has executed any of it. Twenty green local gates are twenty green local gates, not twenty verified
+commits.
+
 ## The next surface, named before it is read
 
 `settings/general` and `settings/help` are the two rows of the four-screen milestone that have not moved,
