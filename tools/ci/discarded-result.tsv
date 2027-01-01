@@ -117,13 +117,13 @@ smali_classes3/si/b.smali	142	Lsi/b;	A	Lzm/c;->renameTo(Ljava/io/File;)Z	false: 
 smali_classes3/si/b.smali	442	Lsi/b;	C	Ljava/io/File;->delete()Z	false: the file is still there	used	delete	
 smali_classes3/si/b.smali	502	Lsi/b;	a	Lzm/c;->renameTo(Ljava/io/File;)Z	false: the file was not moved or renamed	used	rename	
 smali_classes3/si/b.smali	833	Lsi/b;	d	Lzm/c;->mkdirs()Z	false: the directory was not created	used	create	
-smali_classes3/si/b.smali	1060	Lsi/b;	f	Ljava/io/File;->mkdirs()Z	false: the directory was not created	discarded	create	rank 5: mkdirs for the destination folder of a copy, value dropped; same shape as 2481
-smali_classes3/si/b.smali	1082	Lsi/b;	f	Ljava/io/File;->mkdirs()Z	false: the directory was not created	used	create	
-smali_classes3/si/b.smali	1854	Lsi/b;	m	Ljava/io/File;->createNewFile()Z	false: the file was not created (it exists, or it could not be)	used	create	
-smali_classes3/si/b.smali	2412	Lsi/b;	q	Lzm/c;->mkdirs()Z	false: the directory was not created	used	create	
-smali_classes3/si/b.smali	2481	Lsi/b;	q	Ljava/io/File;->createNewFile()Z	false: the file was not created (it exists, or it could not be)	discarded	create	rank 4: createNewFile for the copy destination, value dropped. If it fails the write fails later and is caught, so the failure is late rather than silent, but the reason is lost
-smali_classes3/si/b.smali	2604	Lsi/b;	q	Lzm/c;->mkdirs()Z	false: the directory was not created	used	create	
-smali_classes3/si/b.smali	2797	Lsi/b;	t	Ljava/io/File;->setLastModified(J)Z	false: the timestamp was not set	discarded	perm	rank 8: setLastModified on the copy destination, dropped - the timestamp silently is not preserved, so the file metadata is a small lie
+smali_classes3/si/b.smali	1060	Lsi/b;	f	Ljava/io/File;->mkdirs()Z	false: the directory was not created	used	create	
+smali_classes3/si/b.smali	1094	Lsi/b;	f	Ljava/io/File;->mkdirs()Z	false: the directory was not created	used	create	
+smali_classes3/si/b.smali	1866	Lsi/b;	m	Ljava/io/File;->createNewFile()Z	false: the file was not created (it exists, or it could not be)	used	create	
+smali_classes3/si/b.smali	2424	Lsi/b;	q	Lzm/c;->mkdirs()Z	false: the directory was not created	used	create	
+smali_classes3/si/b.smali	2493	Lsi/b;	q	Ljava/io/File;->createNewFile()Z	false: the file was not created (it exists, or it could not be)	discarded	create	the .nomedia file in the trash folder, inside a try/catch IOException that logs - a deliberate best-effort write, not a copy destination (corrected on reading: the first pass ranked it as the destination and it is not)
+smali_classes3/si/b.smali	2616	Lsi/b;	q	Lzm/c;->mkdirs()Z	false: the directory was not created	used	create	
+smali_classes3/si/b.smali	2809	Lsi/b;	t	Ljava/io/File;->setLastModified(J)Z	false: the timestamp was not set	discarded	perm	rank 8: setLastModified on the copy destination, dropped - the timestamp silently is not preserved, so the file metadata is a small lie
 smali_classes3/sk/b.smali	441	Lsk/b;	r	Landroid/content/ContentResolver;->delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I	the row count: fewer than expected means rows were not deleted	discarded	delete	rank 2: the MediaStore row delete on the trash path, count dropped. A delete that matched no row leaves the file gone from the list and its row alive, so the media database and the disk disagree - F-053 territory
 smali_classes3/uh/b.smali	116	Luh/b;	b	Landroid/content/ContentResolver;->delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I	the row count: fewer than expected means rows were not deleted	discarded	delete	rank 3: same MediaStore delete, same shape
 smali_classes3/uh/b.smali	140	Luh/b;	c	Landroid/content/ContentResolver;->delete(Landroid/net/Uri;Ljava/lang/String;[Ljava/lang/String;)I	the row count: fewer than expected means rows were not deleted	used	delete	

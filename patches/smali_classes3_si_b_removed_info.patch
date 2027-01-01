@@ -6,6 +6,9 @@
 diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
 --- a/smali_classes3/si/b.smali
 +++ b/smali_classes3/si/b.smali
+diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
+--- a/smali_classes3/si/b.smali
++++ b/smali_classes3/si/b.smali
 @@ -6,6 +6,8 @@
  # instance fields
  .field public final e:Landroid/content/Context;
@@ -15,14 +18,7 @@ diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
  .field public final k:Lhh/r;
  
  .field public n:Lih/a;
-#
-# A move whose source is already gone has succeeded, not failed (F-045). After the copy this method
-# deletes the source and throws ch/g (ch/a.K) when File.delete() returns false; a source deleted by the
-# user, another app or the media scanner while the copy held an open descriptor makes that delete fail
-# although the move did everything it was asked. The second hunk asks first: if the source is already
-# gone, the state the move wanted is true, so it takes the success path. The delete and its throw are
-# untouched, which is why this is one added condition and not a rewrite.
-@@ -425,6 +425,18 @@
+@@ -425,6 +427,18 @@
  
      if-eqz v0, :cond_4
  
@@ -41,7 +37,7 @@ diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
      invoke-virtual {v1}, Ljava/io/File;->delete()Z
  
      move-result v1
-@@ -445,6 +447,7 @@
+@@ -445,6 +459,7 @@
      throw p0
  
      :cond_4
@@ -49,7 +45,7 @@ diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
      :goto_2
      iget-object p0, p0, Lsi/b;->k:Lhh/r;
  
-@@ -1020,6 +1023,36 @@
+@@ -1020,6 +1035,48 @@
  
      iget-object v13, v5, Lih/h;->c:Ljava/lang/String;
  
@@ -76,6 +72,18 @@ diff --git a/smali_classes3/si/b.smali b/smali_classes3/si/b.smali
 +    if-nez v10, :cond_space_flag
 +
 +    invoke-virtual {v9}, Ljava/io/File;->mkdirs()Z
++
++    move-result v10
++
++    if-nez v10, :cond_space_flag
++
++    new-instance v10, Lch/g;
++
++    const-string v11, "The destination folder could not be created"
++
++    invoke-direct {v10, v11}, Lch/g;-><init>(Ljava/lang/String;)V
++
++    throw v10
 +
 +    :cond_space_flag
 +    const/4 v8, 0x1

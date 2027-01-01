@@ -151,6 +151,11 @@ else say "discarded results" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 out=$("$PYTHON" "$ROOT/tools/guards/check_write_all.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "write-all" "OK"; else say "write-all" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3k. A destination folder that cannot be created must fail the copy before the bytes: si/b created it, dropped
+#     the answer, and let the write fail half an operation later with its reason lost.
+out=$("$PYTHON" "$ROOT/tools/guards/check_destination_folder.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "destination folder" "OK"; else say "destination folder" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then
