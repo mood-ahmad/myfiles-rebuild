@@ -47,6 +47,10 @@ on:
         description: "Append this to the package id, e.g. .port, so a test build installs beside an earlier one"
         required: false
         default: ""
+      verify_run:
+        description: "Run id whose native-arm64-apk artifact to install UNCHANGED and walk (empty = do not run the shippable job)"
+        required: false
+        default: ""
 
 jobs:
   # Build once on x86_64: Google's Linux Android SDK native tools (zipalign/aapt2/etc.) are
@@ -357,3 +361,76 @@ jobs:
             echo "::warning::could not publish the evidence to the ci-reports branch; the run page summary above is the only copy"
           fi
           exit 0
+
+  # P-22: the artifact a device runs has never been the artifact a person installs. Every emulator job
+  # here builds with SMOKE_STRIP_NATIVE=1, because an x86_64 emulator cannot load the arm64 libraries, and
+  # the update jobs rewrite the update URL. This job builds nothing: it downloads the artifact a named run
+  # produced, checks it is the binary that ships, installs it unchanged and walks it on both levels. A
+  # rebuild here would be a different binary with a different versionCode wearing the same name.
+  shippable:
+    if: github.event_name == 'workflow_dispatch' && inputs.verify_run != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        api_level: ["33", "34"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download the candidate APK from run ${{ inputs.verify_run }}
+        uses: actions/download-artifact@v4
+        with:
+          name: native-arm64-apk
+          path: candidate
+          run-id: ${{ inputs.verify_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check the candidate is the binary that ships
+        run: |
+          set -euo pipefail
+          {
+            echo "### shippable api${{ matrix.api_level }} from run ${{ inputs.verify_run }}"
+            echo '```'
+            bash tools/ci/verify-candidate-apk.sh \
+              --apk candidate/filemanager.apk \
+              --package-id-file candidate/package-id.txt \
+              --expect-package com.mhmdahmd.myfiles
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install the candidate unchanged and walk it
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api_level }}
+          target: default
+          arch: x86_64
+          disable-animations: true
+          script: |
+            APK=$PWD/candidate/filemanager.apk \
+            PKG=$(cat candidate/package-id.txt) \
+            SMOKE_STRIP_NATIVE=0 WALK_NATIVE=1 \
+            bash tools/ci/aosp-smoke.sh
+
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shippable-api${{ matrix.api_level }}
+          path: |
+            walk/
+            install.log
+            launch.log
+          if-no-files-found: warn
