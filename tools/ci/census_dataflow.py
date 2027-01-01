@@ -229,7 +229,14 @@ def verdict(all_lines, open_line, reg, fam):
                 cur = set()
                 break
             if t.startswith('sput-object') and live_reads:
-                curf.add('process-lifetime' if fam == 'executor' else 'escapes')
+                # A pool in a static field is the normal shape of a shared executor and has no path that
+                # should shut it down. A cursor, a stream or a database in a static field is the opposite: a
+                # static field is exactly where that leak lives, because nothing in the class will ever close
+                # it, so it is a death rather than a hand-off. The unit suite's probe for this rule is
+                # `test_a_cursor_in_a_static_field_is_not_process_lifetime`, and the wiring is what made the
+                # model answer it: before, the model called every static store an escape and the probe's row
+                # moved from unclosed to escapes for no reason a reader could act on.
+                curf.add('process-lifetime' if fam == 'executor' else 'died')
                 cur = set()
                 break
             if t.startswith('move-object') and len(rs) >= 2:

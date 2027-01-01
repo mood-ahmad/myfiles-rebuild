@@ -220,3 +220,22 @@ says `helper-owned` and agrees with the census on all 13.
 This is the only family in this census where the census was right and the dataflow was not merely imprecise
 but had no word for the answer, and it is the reason the vocabulary is part of the model rather than a
 presentation detail.
+
+## A fact about the SCS SDK the rows forced, for the next reader
+
+The two `ParcelFileDescriptor` rows that F-078 left unresolved - `Extractor.smali:485` and
+`WritingComposer.smali:438` - are `escapes`, and the reason is worth recording because it took a reading of the
+service stub to settle and would otherwise be re-derived from scratch.
+
+Both stubs are final classes in this tree, not bare AIDL interfaces: `com/samsung/android/sivs/ai/sdkcommon/language/n`
+declares `i(Map, String, String, ParcelFileDescriptor, ...)`, `j(Map, String, String, List, ArrayList, ...)` and
+`k(Map, String, String, ParcelFileDescriptor, ...)`, and `.../language/l1` declares `f`, `i` and `j` with the same
+shapes. Each one writes the descriptor into the binder Parcel - the list overload loops `ArrayList->get` and calls
+`or/h0->q0(Parcel, Parcelable)`, which is `writeParcelable` - and then transacts. **None of the six overloads closes
+a descriptor**, and none writes one through `Parcel->writeFileDescriptor` followed by a close.
+
+So the hand-off is uniform across the single-descriptor, list, and descriptor-plus-extras shapes. That uniformity is
+the evidence: it is the SDK's ownership convention (the service takes the descriptor) rather than a leak on the list
+path. What this tree cannot show is the service's own close, because the implementation runs in Samsung's process,
+outside this APK. The verdict word stays `escapes` so the column stays comparable, and the row's note carries the
+qualifier.

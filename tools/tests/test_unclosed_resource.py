@@ -157,7 +157,11 @@ class UnclosedResourceTests(unittest.TestCase):
 
     def test_a_close_in_the_handler_alone_still_counts_the_open(self):
         # The other side of the same change: skipping the handler entry must not turn a handler-only close
-        # into a method-wide one by accident - the register is still the cursor here.
+        # into a method-wide one by accident - the register is still the cursor here. The expectation is
+        # `unclosed`, and the reading is the dataflow's: the close sits on the catch path, the normal path
+        # runs `goto :done` and returns without closing anything, so the cursor is leaked on the path that
+        # succeeds. The linear scan read `closed` because it saw a close instruction somewhere in the method,
+        # which is the limitation the dataflow was built to remove.
         body = method(OPEN_CURSOR + """
     :try_start
     invoke-interface {v0}, Landroid/database/Cursor;->moveToFirst()Z
@@ -172,7 +176,7 @@ class UnclosedResourceTests(unittest.TestCase):
     return-void""")
         got, rows = run(tree(body))
         self.assertEqual(0, got.returncode, got.stdout + got.stderr)
-        self.assertEqual([("cursor", "closed", "")], verdict_of(rows))
+        self.assertEqual([("cursor", "unclosed", "")], verdict_of(rows))
 
     def test_a_helper_database_is_owned_by_the_helper(self):
         # Nine rows read `unclosed` for calling getWritableDatabase and walking away. The helper caches that

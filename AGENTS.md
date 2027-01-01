@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: cc8fa4190a0a9e55c1cde865327cd6b4963f1d0d -->
+<!-- state_commit: 2296b1d281ff9c0219c5d96517bf5ef2b2da7d5b -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1805,10 +1805,11 @@ itself may be what threw. `tools/guards/check_pfd_close.py` (step 3l) asserts th
 catch whose range brackets the open: red on the pre-fix tree naming `:401`, green after.
 
 **Resources opened and never closed: a census, and the lesson it cost (2027-01-01).** `tools/ci/unclosed_resource.py`
-writes `tools/ci/unclosed-resource.tsv`: 381 opens that carry a handle, with what happens to each. Cursors 204 (182
-closed in the same method, 9 unclosed, 8 result dropped, 5 handed out), streams 27, databases 13, executors 65 -
-20 shut down in the method, **20 held in a static field for the life of the process** (`process-lifetime`), 11
-stored in a field whose owner is elsewhere (`escapes`), 14 with neither - observers 10 and receivers 62, judged at
+writes `tools/ci/unclosed-resource.tsv`: 381 opens that carry a handle, with what happens to each. Cursors 204 (199
+closed in the same method, 5 handed out, none unclosed), streams 27 (14 closed, 11 handed out, 2 unclosed),
+databases 13 (all helper-owned), executors 65 - 19 shut down in the method, **22 held in a static field or a field
+of a long-lived object** (`process-lifetime`), 13 stored in a field whose owner is elsewhere (`escapes`), 11 with
+neither - observers 10 and receivers 62, judged at
 class level because the undo lives in another method. The executor split is the classification this census was
 missing: a shared pool in `sBackgroundExecutor` is not a leak to be closed, and calling it `unclosed` made 44 rows
 read as a number instead of an answer. **The lesson**: Kotlin's `use {}` compiles to a catchall
@@ -1870,24 +1871,29 @@ unexport `MaintenanceModeReceiver` and `CustomizationServiceReceiver`; `exported
 broadcasts are delivered, and both of those receivers wait for broadcasts sent by someone else (the system, and
 Samsung's maintenance service). That is F-082 and it is the port's own regression, introduced in `5785e0c1`.
 
-**Unread and deliberately so**: 22 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 1
-cursor (F-076, where the guard and the census disagree and the guard is right), 14 executors read into three shapes (F-079): two held by the instance, two
-created in a constructor with the field elsewhere, ten method-local and never shut down, 7 streams (read: one census misread, one hand-off to `Archive.close()`, five leaks in the SCS SDK settled by the binder-dup rule - F-078) - and 43
-observer/receiver registrations have no unregister in their class. Do not rank them without reading them; that rule
-exists because this table produced two corrections in one afternoon. The 20 executors in a static field are the
-first family answered rather than counted: `process-lifetime`, with the field named in the row.
+**Unread and deliberately so**: 13 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 11
+executors and 2 streams. Fourteen rows left this list in one commit, and each left because a reading named its
+path, not because a model stopped saying `unclosed`: the four stale closes (F-076, F-083), the two SCS
+hand-offs, `mq/e:66`, `mq/j:22` and `mq/o:78` (executors stored in a field the class owns), `mq/m:102`, and
+`vj/b:1721`, which stays `unclosed` with the reading that proves it. Do not rank the remaining 13 without
+reading them; that rule exists because this table produced two corrections in one afternoon. The 22 executors
+answered `process-lifetime` are the first family answered rather than counted, with the field named in the row.
 
 **The resource family, closed - what the dataflow answered and what it cost.** The census's open detection
 was replaced by a per-method control-flow dataflow (`tools/ci/census_dataflow.py`, design in
-`docs/census-dataflow-design.md`, every moved row in `docs/census-dataflow-delta.md`). It was wrong five times
+`docs/census-dataflow-design.md`, every moved row in `docs/census-dataflow-delta.md`). It was wrong seven times
 before it was useful, and every one of those was an instruction or edge the model mishandled rather than a leak
 in the code: a closing call's exception edge carrying the pre-close state (exposed by `q4/d.smali:71`, 21 rows);
 an unconditional `goto` given a fall-through, so `goto :goto_1` ran on past the `shutdownNow` (exposed by
 `BasicNlpAnalyzer:969`, 15 rows); `check-cast` treated as a write, dropping a handle one instruction after it was
 created (exposed by `ConfirmDeleteDialogFragment:500`, 2 rows); exception edges given to instructions that cannot
 throw (exposed by `bw/h.smali:1607`, 4 rows); and no `helper-owned` class at all (exposed by the 13-row helper
-reading, where the census was right and the model had no word for the answer). Three of the five were found by
-classifying a row, not by reading the model - that is the transferable lesson: **when the dataflow disagrees with
+reading, where the census was right and the model had no word for the answer); flags read only from exit blocks,
+so a method whose paths all end in `throw` lost the escape it had recorded and fell through to `closed` (exposed by
+`yn/e.smali:57`); and a write test that listed the dash forms of the mnemonics but not the slash forms, so
+`const/4 v7, 0x0` did not clear `v7` and a reused register kept a thread pool that had since been replaced by a
+HashSet (exposed by `vj/b.smali:1721`, which read `process-lifetime` for a pool nothing shuts down). Five of the
+seven were found by classifying a row, not by reading the model - that is the transferable lesson: **when the dataflow disagrees with
 the census, suspect the model first and prove which by naming the path.**
 
 The split, which is the honest measure of whether it earned its keep: the census was **right** on the 13
@@ -1900,9 +1906,26 @@ observed failure: an abandoned cursor holds its file descriptor, and a file mana
 on a long session is where that ends in `too many open files`. Fixed in `patches/cursor_close_ak_j_dma_iteration.patch`
 and guarded by a harness row that reads `closed` only with the patch applied.
 
+**The wiring, and what it cost.** `tools/ci/unclosed_resource.py` now asks `census_dataflow.py` for the verdict on
+the four modelled families (309 rows) and keeps the linear scan for the observer/receiver rows (72), printing the
+split on every run: `engines: dataflow 309 rows, scan 72 rows, moved 10 rows`. Every moved row carries its reading
+in the row's note, and a dataflow verdict that disagrees with the census and has no reading in `READINGS` stops the
+run with the row named - proved by deleting `mq/o.smali:78`'s reading, which produced "a row moves when a reading
+says so" and no table. The verdict column keeps one word per answer: a hand-off is `escapes` even when the note has
+to qualify it, because a column that fragments for one convention stops being comparable across rows.
+
+**The SCS hand-off is a fact about the SDK, not about one row.** The two `ParcelFileDescriptor` rows F-078 left
+unresolved (`Extractor:485`, `WritingComposer:438`) read `escapes`, and the reading is the stub's own side: both
+stubs are final classes in this tree - `com/samsung/android/sivs/ai/sdkcommon/language/n` with `i`, `j`, `k`, and
+`.../language/l1` with `f`, `i`, `j` - and each writes the descriptor into the binder Parcel (`n->j` loops the list
+through `or/h0->q0`, a `writeParcelable`) and transacts, and **none of the six overloads closes a descriptor**. That
+uniformity is what makes it the SDK's ownership convention rather than a property of the list path. What the tree
+does not show is the service's own close: it runs in Samsung's process, outside this APK, and the row's note says
+exactly that rather than claiming a leak.
+
 **What a next reader should do with this table.** Trust the number, re-derive the verdicts. The count - 381 opens,
-22 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
-are the product of a model that has been wrong five times, so treat any row you are about to act on as unread
+13 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
+are the product of a model that has been wrong seven times, so treat any row you are about to act on as unread
 until you have named its path. The rows that matter are the ones the dataflow and the census now agree on
 (`closed`, `helper-owned`, `process-lifetime`) and the ones it flags as still moving in
 `docs/census-dataflow-delta.md` - those are the only rows where either answer is worth a second look, and each of
