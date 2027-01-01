@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 48e627813800f27df7dc010032931836d0a74bd4 -->
+<!-- state_commit: 11511976bed8862688d05f0b6a0cd6d85166f90f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -65,6 +65,14 @@ Both are fixed as of 2026-12-31 and neither changes again for a test build or a 
 **Package-id output path fix:** the package-id refactor made the workflow read `build/package-id.txt`, but a clean runner has no `build/` directory yet. The build now creates `$WORK` before writing that file, and a regression test asserts the ordering. This was a CI build blocker, not a Smali/runtime defect.
 
 ## Where the work stands (2026-12-31)
+
+**The loudness check refused a correct tree, and the fault was its own (2027-01-01).** The API-35
+loudness gate sliced the exception path with `cleanup_method.find(":goto_1")`, and `goto :goto_1` names
+that label before it is defined - so the region began at the branch instruction, swallowed the guarded
+normal path, and found its reference before the guard. Both builds refused at `48e62781` for that reason
+alone. It anchors on the label line now. Proved both ways: the patched tree passes (`guarded API-35
+LoudnessCodecController: lifecycle and codec configuration`), and removing the exception path's own guard
+still refuses.
 
 **Item 4 is closed, and two documents agreed again (2027-01-01).** The three source-only gates were
 re-proved in copies of the patched tree - a `List.getFirst()` call, `SettingHome.smali` deleted, and the

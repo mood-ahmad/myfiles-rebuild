@@ -202,7 +202,11 @@ def loudness_api35_guard_is_safe(tree):
     cleanup_normal_safe = _api35_guard_precedes_refs(
         cleanup_method, "v3", "v4", "cond_1", codec_refs
     )
-    exception_start = cleanup_method.find(":goto_1")
+    # The label, not the first mention of it: `goto :goto_1` names it before the label is defined, so a
+    # plain find() starts the exception region at the branch instruction and swallows the guarded normal
+    # path, whose own reference then looks unguarded. This is what refused the tree at 48e62781.
+    label = re.search(r"(?m)^\s*:goto_1\s*$", cleanup_method)
+    exception_start = label.start() if label else -1
     cleanup_exception = cleanup_method[exception_start:] if exception_start >= 0 else ""
     cleanup_exception_safe = _api35_guard_precedes_refs(
         cleanup_exception, "v0", "v4", "cond_3", codec_refs
