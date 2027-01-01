@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 136cef2f02891e50f496c39a8586d5b08a5b31a9 -->
+<!-- state_commit: 0e41fc11545a8baac851160baaadd623fefd3741 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1839,7 +1839,7 @@ records how each was resolved.
 
 **The numbers, and where each lives.** 103 patches, all applying at zero offset under `patches/apply.sh` (dry-run
 first, `-F0`, an offset is a failure). 52 gates in `tools/ci/gate-census.tsv`, 42 of them proved to fail by
-breaking the thing they guard. 73 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
+breaking the thing they guard. 74 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
 --api-level 33`), and for this branch's 103 patches it is **58,937,031 bytes**, measured 2027-01-01 on a fresh decode
@@ -1857,7 +1857,7 @@ of the register. None of them is an agent's to decide.
 
 **Unread and deliberately so**: 22 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 1
 cursor (F-076, where the guard and the census disagree and the guard is right), 14 executors with neither a
-shutdown nor a field holding them, 7 streams - and 43
+shutdown nor a field holding them, 7 streams (read: six leaks, one census misread - F-078) - and 43
 observer/receiver registrations have no unregister in their class. Do not rank them without reading them; that rule
 exists because this table produced two corrections in one afternoon. The 20 executors in a static field are the
 first family answered rather than counted: `process-lifetime`, with the field named in the row.
