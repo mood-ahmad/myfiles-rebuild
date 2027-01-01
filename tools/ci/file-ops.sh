@@ -406,6 +406,55 @@ op_sort_menu() {
   fi
 }
 
+# A sort control that opens its menu and changes nothing is the defect a text assertion cannot see: the
+# screen still says "Sort by", the rows are all still there, and the route is green. This makes the order
+# the assertion. Two files are created whose size order and date order disagree, so one of them has to move
+# when the sort key changes - and if the list comes back in the same order, that is the finding.
+op_sort_reorder() {
+  local before after c screen
+  open_storage || { record sort-reorder "wall" "could not reach the file-list screen: $(seen)" "no reorder check made"; return; }
+  adb shell "dd if=/dev/zero of=$ROOT/aaa-big.txt bs=1024 count=4 2>/dev/null" </dev/null >/dev/null 2>&1
+  adb shell "printf 'small' > $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+  adb shell "touch -t 202001010000 $ROOT/aaa-big.txt" </dev/null >/dev/null 2>&1
+  adb shell "touch $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+  # The app does not watch the filesystem, so the two files only appear after the list is rebuilt: go home
+  # and back into Internal storage, which is what a person does.
+  open_storage || { fail sort-reorder "could not re-enter the file list after creating the two files" ""; return; }
+  dump || { fail sort-reorder "could not read the list after creating the two files" ""; return; }
+  before=$("$PY" tools/ci/uiauto.py order "$OUT/ui-ops.xml" "aaa-big.txt,zzz-small.txt" 2>/dev/null | paste -sd'|' -)
+  if [ -z "$before" ]; then
+    fail sort-reorder "$(seen)" "the two probe files are not on the screen, so no order could be read"
+    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  fi
+  c=$(find_text "Sort by") || {
+    fail sort-reorder "$(seen)" "the list has no accessible Sort by control"
+    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  }
+  tap_node "$c"
+  dump || true
+  c=$(find_text "Size") || c=""
+  if [ -z "$c" ]; then
+    fail sort-reorder "$(seen)" "the sort menu did not offer Size"
+    back; sleep 1
+    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"
+  sleep 2
+  dump || { fail sort-reorder "could not read the list after choosing Size" ""; return; }
+  after=$("$PY" tools/ci/uiauto.py order "$OUT/ui-ops.xml" "aaa-big.txt,zzz-small.txt" 2>/dev/null | paste -sd'|' -)
+  shot sort-reorder
+  screen=$(seen)
+  adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+  if [ "$before" = "$after" ]; then
+    fail sort-reorder "$screen" "the list did not reorder when the sort key changed to Size: before '$before', after '$after'"
+  else
+    record sort-reorder "worked" "$screen" "order by date '$before', order by size '$after'; see ops-sort-reorder.png"
+  fi
+}
+
 op_create_folder() {
   local c screen
   open_storage || { record create-folder "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
@@ -860,6 +909,7 @@ op_open_after_delete() {
 }
 
 op_sort_menu
+op_sort_reorder
 op_create_folder
 op_rename
 op_copy

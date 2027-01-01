@@ -290,6 +290,29 @@ def main(argv):
                     return 0
         return 1
 
+    if command == "order":
+        # order <dump> <a,b,c>: print the listed labels in the order they appear on the screen, top to
+        # bottom. A sort that does not reorder leaves the text identical, so text alone cannot tell a
+        # working sort from a dead control; the order can.
+        if len(argv) < 4:
+            print("order needs a comma-separated list", file=sys.stderr)
+            return 2
+        wanted = [w.strip().lower() for w in argv[3].split(",") if w.strip()]
+        found = []
+        for node in nodes(root):
+            label_text = label(node).lower()
+            for w in wanted:
+                if w and w in label_text:
+                    b = bounds(node)
+                    if b:
+                        found.append((b[1], label(node)))
+                    break
+        if not found:
+            return 1
+        for _, text in sorted(found):
+            print(text)
+        return 0
+
     if command == "all":
         # all <dump> <a,b,c>: every listed text has to be on the screen. The sort popup is the reason this
         # exists - it shows four choices at once, and a route that promised only one of them would pass on a

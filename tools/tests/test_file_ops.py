@@ -26,8 +26,21 @@ class FileOpsNativeTests(unittest.TestCase):
         self.assertIn('for label in Name Date Type Size; do', self.script)
         self.assertNotIn('for label in Name Time Type Size; do', self.script)
         self.assertIn('grep -Fxq "$label"', self.script)
-        self.assertIn('op_sort_menu\nop_create_folder', self.script)
+        self.assertIn('op_sort_menu\nop_sort_reorder\nop_create_folder', self.script)
         self.assertIn('ops-sort-menu.png', self.script)
+
+
+    def test_the_sort_is_asserted_by_the_order_it_produces(self):
+        # A sort control that opens its menu and changes nothing is invisible to a text assertion: the chip
+        # still says "Sort by" and every row is still on the screen. The order is the state that can fail.
+        self.assertIn('op_sort_reorder() {', self.script)
+        self.assertIn('uiauto.py order', self.script)
+        self.assertIn("if [ \"$before\" = \"$after\" ]; then", self.script)
+        self.assertIn('the list did not reorder when the sort key changed to Size', self.script)
+        # Two files whose size order and date order disagree, or one of them could stay put by luck.
+        self.assertIn('aaa-big.txt', self.script)
+        self.assertIn('zzz-small.txt', self.script)
+        self.assertIn('touch -t 202001010000', self.script)
 
     def test_pdf_checks_the_running_abi_specific_native_viewer(self):
         self.assertIn('adb shell getprop ro.product.cpu.abi', self.script)
