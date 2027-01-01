@@ -1804,3 +1804,23 @@ the process lived" under a name that said "the route works". Both are the same d
 not "write more gates". It is that when a gate's scope is a subset of what its name claims, the name has to say
 so, and something else has to compare the subset with the whole. `verify.sh` now says which commands it runs, and a
 test holds those commands to the workflow's.
+
+## The rule changed: the owner works on `main`, 2027-01-01 21:29
+
+**What the rule was.** This file and `AGENTS.md` said `main` was ours and `port/aosp` was the owner's, so every time
+`main` moved this branch merged it - twice today, 67 commits at 15:50 and 55 more at 21:29, each a session of
+conflict resolution over prose and patch lists.
+
+**What changed it.** He said he is working on `main` himself. That makes every commit on `main` his, not an unknown
+party's, and it makes continuous merging pointless: this branch is 248 commits of audit machinery that has never
+been on `main`, and merging his in-flight work into it repeatedly buys nothing until a run happens.
+
+**The rule now.** He works on `main`. This branch owns `port5`. `main` is merged into `port5` at a single agreed
+point before a run, and not otherwise. `port/aosp` is his older scratch branch: 76 commits of PDF-refusal work, the
+inverted-guard sweep, the S Pen inflation guard and device-workflow changes, none of which this branch has seen.
+
+**A collision waiting, so nobody meets it at merge time.** If those 76 commits are to be reconciled with this
+branch, the merge is real rather than prose: `patches/ORDER`, `patches/smali_classes3_api34_compat.patch` and the
+PDF patch family are touched on both sides, and this branch's 100-patch set touches them too. The file list from
+`git diff --name-only HEAD...origin/port/aosp` is the place to start. A force-push of `port/aosp` would delete those
+76 commits; it was offered to the owner and refused, and this branch pushed to `port5` instead.

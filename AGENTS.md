@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 74c1db11a09547f6d5c68efe4d7a14c7ffb7c952 -->
+<!-- state_commit: 9eb21677d43f7c14a07f776402a6b58758c00917 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1825,9 +1825,14 @@ run behind any of them; when the first run goes red, this is the difference betw
 
 ## Starting cold: the state a fresh agent needs
 
-**The branch.** `port5`, tip as of this section `MERGE_TIP` (100 patches). `main` is the port and is ours;
-`port/aosp` is the owner's and is never touched. Nothing is pushed - this box has no credentials, and the delivery
-is a bundle written to `/workspace/port5-a1cb504c-*.bundle` and handed to the owner. The branch was merged with
+**The branch.** `port5`, tip as of this section `9eb21677` (100 patches). **Who owns what, as of 2027-01-01 21:29:**
+the owner works on `main` himself - he said so in as many words after this branch had merged main twice in a day -
+and this branch owns `port5`. `port/aosp` is his older scratch branch and is never committed to, force-pushed or
+deleted from here; it holds 76 commits of PDF-refusal, S Pen and device-workflow work that predates this branch.
+`main` is merged into `port5` at a single agreed point before a run, not continuously: merging his in-flight work
+into 192 commits of audit machinery cost a session each time and gained nothing until a run happened. `port5` is
+pushed to `origin/port5` as of `9eb21677`; before that the only copies outside this box were the bundles in
+`/downloads/port5-a1cb504c-*.bundle`. The branch was merged with
 `main` at `8f3e5c57` on 2027-01-01: 67 commits of main's route, walk and file-operations work came in, four files
 conflicted (this one, `patches/ORDER`, `tools/ci/file-ops.sh`, `tools/tests/test_file_ops.py`), and the merge commit
 records how each was resolved.

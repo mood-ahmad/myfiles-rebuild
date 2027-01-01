@@ -1,5 +1,6 @@
 commit	site(s)	files	subject
-fad3fec2	assembler,walk,file-ops,build-gates,tests,pipeline,docs	38	merge: main at 2374288d - 55 commits of the owner's own work, three prose conflicts, and the censuses re-measured
+ba932cda	docs	2	docs: the owner works on main, so this branch owns port5 and main merges at one agreed point
+9eb21677	assembler,walk,file-ops,build-gates,tests,pipeline,docs	39	merge: main at 2374288d - 55 commits of the owner's own work, three prose conflicts, and the censuses re-measured
 2374288d	pipeline,docs	2	run lock: one lock for the repository, not one per checkout
 cd0aa109	assembler	1	Correct PDF toolbar patch hunk counts
 6a204d5a	assembler	1	Skip PDF action bar when refusal view is active
