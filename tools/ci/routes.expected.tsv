@@ -17,6 +17,15 @@ home/overflow	ok
 settings	ok
 settings/storage	ok
 settings/notifications	ok
+# settings/general and settings/help are `missing` and the screen is not the reason. Run 53092989411 (api 33,
+# 17369b9c) reached Settings - the `settings` row reports its text as "Navigate up|My Files settings|Storage|
+# Notifications|Cloud accounts|OneDrive|Google Drive|File management|..." - and `settings/bottom` reports the
+# list after three swipes ("Allow mobile data usage|Show hidden system files|Show cloud files in categories|
+# Edit home|Advanced|Use in-app viewer for supported files|..."). The whole screen is captured at both scroll
+# positions and neither dump carries a General or a Help row. The build has no such string either: no 'General'
+# and no 'Help' in res/values*/strings.xml or in any const-string. So the walk is not failing to find a row that
+# exists - this version never had one. These two lines stay `missing` until that changes by decision (build the
+# screens) or the milestone is restated at 2 of 4 with this note as its reason.
 settings/general	missing
 settings/help	missing
 settings/about	ok
