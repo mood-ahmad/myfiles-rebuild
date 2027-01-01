@@ -38,7 +38,7 @@ tools/guards/floor_callgraph.py	by hand	a guard is not recognised as a guard (ba
 tools/guards/reach.py	by hand	unknown - it prints the files a method reaches and is a measuring tool, not a pass/fail gate [measuring tool]	-	not-a-gate
 tools/ci/check_walk.py	aosp-smoke.sh	the walk's report disagrees with routes.expected.tsv in either direction	tests/test_check_walk.py	proved
 tools/ci/fileops_verdict.py	file-ops.sh	an operation row is neither ok nor a named wall, or FAILED is set with every row wall	tests/test_fileops_verdict.py	proved
-tools/ci/pdf_native_abi.py	file-ops.sh	no device ABI has a bundled PDF renderer	tests/test_file_ops.py	function-level
+tools/ci/pdf_native_abi.py	file-ops.sh	the ABI it picks has no bundled PDF renderer in the APK	tests/test_file_ops.py, tests/test_pdf_native_abi_cli.py	proved
 tools/ci/uiauto.py	ui-walk.sh, aosp-smoke.sh	`find` returns nothing for the text, `blank` sees real text	tests/test_uiauto_first.py, tests/test_uiauto_cli.py	proved
 tools/ci/ui-walk.sh	aosp-smoke.sh	a route's promise is not kept, a route records ok with no judge, a bare ok with no activity check	tests/test_walk_verdict.sh	proved
 tools/ci/file-ops.sh	aosp-smoke.sh	an operation fails or the harness cannot reach the folder browser	tests/test_fileops_verdict.py	proved
