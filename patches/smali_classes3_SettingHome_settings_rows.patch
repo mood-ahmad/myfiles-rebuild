@@ -10,7 +10,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/Set
  
      invoke-super {p0, p1, p2}, Lcom/sec/android/app/myfiles/ui/settings/fragment/SettingPreferenceFragment;->onCreatePreferences(Landroid/os/Bundle;Ljava/lang/String;)V
  
-@@ -4490,6 +4490,138 @@
+@@ -4490,6 +4490,152 @@
  
      invoke-virtual {p0, p1}, Landroidx/preference/c0;->addPreferencesFromResource(I)V
  
@@ -58,6 +58,13 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/Set
 +    const-string v3, "port_pref_storage"
 +
 +    invoke-virtual {v0, v3}, Landroidx/preference/Preference;->setKey(Ljava/lang/String;)V
++
++    # Order 1 puts the Storage row above the screen's own entries, which carry DEFAULT_ORDER
++    # (0x7fffffff). It is added after the inflated screen but shown first: the adapter sorts by order,
++    # not by the position it was added at.
++    const/4 v3, 0x1
++
++    invoke-virtual {v0, v3}, Landroidx/preference/Preference;->setOrder(I)V
 +
 +    const v3, 0x7f13046f
 +
@@ -132,6 +139,13 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/Set
 +
 +    invoke-virtual {v0, v3}, Landroidx/preference/Preference;->setKey(Ljava/lang/String;)V
 +
++    # Order 2 puts the Notifications row above the screen's own entries, which carry DEFAULT_ORDER
++    # (0x7fffffff). It is added after the inflated screen but shown first: the adapter sorts by order,
++    # not by the position it was added at.
++    const/4 v3, 0x2
++
++    invoke-virtual {v0, v3}, Landroidx/preference/Preference;->setOrder(I)V
++
 +    invoke-virtual {v0, v4}, Landroidx/preference/Preference;->setTitle(I)V
 +
 +    invoke-virtual {v0, v1}, Landroidx/preference/Preference;->setIntent(Landroid/content/Intent;)V
@@ -149,7 +163,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/Set
      invoke-virtual {p0}, Landroidx/fragment/app/l0;->getContext()Landroid/content/Context;
  
      move-result-object p1
-@@ -4557,7 +4689,7 @@
+@@ -4557,7 +4703,7 @@
  
      move-result-object p2
  
