@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c505db3a3ee0dab5cef4c43996f61d95c4c44074 -->
+<!-- state_commit: 4e55cd6db83f5eeeb88687f736c4826a6ec94357 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1547,12 +1547,12 @@ because anyone copies it:
   *Closes when* `docs/port-content-search.md` (written, in this repo) is followed by a walk route that types a query, reads a hit from
   a `.txt` and from a PDF, reads the named failure for a file it cannot read, and a frame-timing check shows no
   main-thread stall while it searches.
-- **4. The `port5` fixes.** [rows: none yet - the record is the decision table above] **Closed 2027-01-01.** All seven are merged, each with a guard or a tie test that fails without it:
-  `6d8a170f`, `dc8b001e`, `2fab10b9` + `9169f320` (one cancel path, both teardowns), `6a359bfb`/`359bd9ad`,
-  `b67425ec` and `8b553ba5`. Each has its decision row in "What came in from the other branches".
-  *Closes when* each is merged with its guard failing on the tree without it and passing with it, its decision
-  row in "What came in from the other branches" written in the same commit, and the suite green on a fresh
-  decode.
+- **4. The `port5` fixes.** [rows: P-36] Six of seven are merged, each with a guard or a tie test that fails without
+  it: `6d8a170f`, `dc8b001e`, `2fab10b9` + `9169f320`, `6a359bfb`/`359bd9ad` and `b67425ec`. `8b553ba5` (the log zip
+  descriptor) is reverted: its port crashed the app on launch with a `VerifyError` in `e7/i.c` (run `53204668822`,
+  row `P-36`).
+  *Closes when* `8b553ba5` is re-landed as a method that verifies - one type on every path - with a check that can
+  catch a verifier failure, and the walk launches the app on all three images.
 - **5. OneDrive sign-in, built as a feature.** [rows: D-01] Row `D-01`, three layers, the first already fixed. Needs an app
   registration under the owner's Microsoft account and a redirect hash computed from our own signing
   certificate at build time.
@@ -1698,7 +1698,7 @@ shown to fail on the tree without it before it was merged:
 | `6a359bfb` / `359bd9ad` | this commit | An operation's file collection no longer waits on a counter a failed folder never decrements. `vj/b` submits one callable per folder, each incrementing an `AtomicInteger`, and the consumer loops while it is above zero; an `ExecutionException` (a folder walk that threw anything but the app's own `ch/c`) was printed and sent back to the loop head without the decrement, so `take()` blocked and a compress or extract hung instead of failing. An `InterruptedException` took the same path. The fix decrements before returning to the loop and makes an interrupt leave the loop with the flag restored. | The guard fails on the tree without the patch, naming all three problems (no decrement, the interrupt returning to `:goto_5`, no `Thread.interrupt()`), and passes with it; a fresh decode takes the then-current 97-patch set at zero offset and `verify.sh` reads `verify: OK`. |
 | `9169f320` | this commit | The manifest declares `OperationService` as `dataSync`. The earlier change mistakenly treated API-34 `onTimeout(int)` (the `shortService` callback) as the dataSync timeout callback. That overload has been removed; the existing API-35 `onTimeout(int, int)` now cancels registered operations through `cancelAllOperations()` before the service stops. | `check_service_teardown.py` and `test_service_teardown.py` now reject an `onTimeout(int)`-only implementation, a dataSync callback that does not cancel, a callback that stops before cancelling, and a callback that never stops. Current patch-apply and preflight runs are the proof still owed. |
 | `b67425ec` | this commit | A move whose source is already gone has succeeded, not failed (F-045). After the copy, `si/b.C()` deletes the source and throws `ch/g` with `ch/a.K` when `File.delete()` returns false - which it does when the user, another app or the media scanner removed the source while the copy held an open descriptor, although the move did everything it was asked. One condition now asks first: if the source is not there, the success path is taken. The delete and its throw are untouched, and the patch removes no line. | His test is the instrument and it is a tie: it reads the patch main actually ships, so it fails when the condition is absent or inverted. One change to his version: it expected `if-eqz v2, :cond_delete_source`, which would have jumped to the delete when the file was gone - the branch is `if-eqz v2, :cond_source_gone`, and the test now pins that, with a label so the skip cannot fall through into the throw. The then-current 97-patch set applies at zero offset on a fresh decode and `verify.sh` reads `verify: OK`. |
-| `8b553ba5` | this commit | `e7/i.c(Bundle, String)` returns its opened `ParcelFileDescriptor` through `Bundle.putParcelable`; closing it on success invalidates the descriptor the caller is meant to consume. The success path now transfers the live descriptor to `p1`, while the exception path closes the local descriptor and stores null. | `check_pfd_close.py` and four regression cases in `test_pfd_close.py` check ownership transfer on success and cleanup on failure. The API-35 run after the fix launched without the earlier VerifyError; the full runtime consumer path is still tracked in `PROBLEMS.md`. |
+| `8b553ba5` | reverted | The log-zip helper `e7/i.c(Bundle, String)` opened a `ParcelFileDescriptor` and closed it on one path only. Ported as a patch it failed the verifier: `VerifyError ... e7.i.c ... register v6 has type Imprecise Constant ... but expected Reference: android.os.Parcelable` - with `.locals 5` the parameters move to v5/v6 and the catch path still uses `p1` as a `ParcelFileDescriptor` after the success path wrote one there, so the app crashed on launch in run `53204668822`. Reverted the same night. The guard that shipped with it read the instructions it expected and never asked whether the method verifies, which is the lesson. | Reverted, not merged. Re-landing needs the method regenerated with one type on every path, and a check that can see a verifier failure |
 | --- | --- |
 | The defect register, 40 rows, `F-045` through `F-065` | `main`'s ledger is `PROBLEMS.md`, and one file cannot be both. The rows worth having are the ones with a guard behind them, and those are the code fixes above. |
 | The CI vocabulary: gate census, discarded-result, one-judge-per-branch | `main` runs one matrix. A second vocabulary for the same facts is a second truth, and the two would drift. |
