@@ -250,7 +250,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
 +
 +    invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 +
-+    if-nez v1, :cond_no_text
++    if-eqz v1, :cond_no_text
 +
 +    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getText(I)Ljava/lang/CharSequence;
 +
