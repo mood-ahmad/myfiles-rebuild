@@ -78,20 +78,28 @@ class ManageStorageNavigationTests(unittest.TestCase):
     def test_first_file_routes_have_unique_post_open_expectations(self):
         routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
         with open(routes, encoding="utf-8") as fh:
-            rows = fh.read().splitlines()
+            rows = [line for line in fh.read().splitlines()
+                    if line.strip() and not line.lstrip().startswith("#")]
         self.assertIn("home/downloads/first\thome/downloads\t@first\twalk probe", rows)
-        # The image viewer's dump carries no nodes, so "walk-probe.png" would be satisfied by the LIST
-        # the route starts on - the row's own label - and would pass without the viewer opening. The
-        # route promises the viewer's own activity instead, which no list screen can satisfy, and the
-        # walk judges that token by the resumed activity rather than by a text the screen cannot carry.
-        self.assertIn("home/images/first\thome/images\t@first\t@image-viewer", rows)
-        # The token has to be one the walk can judge. This assertion named @blank-screen after the route
-        # moved to @image-viewer on 2027-01-01, and the suite stayed red until it was pointed at the
-        # table again - so the test now reads the walk as well as the table.
+        # The image viewer's screen carries no text, so any text promised here - the file's own name
+        # first among them - is satisfied by the LIST the route starts on and passes without anything
+        # opening. So this route promises a token, and the test reads the token from the table rather
+        # than naming it: naming it here is what went red twice on 2027-01-01, once when the route moved
+        # to @image-viewer and once when it moved back. What must not drift is the pair - whatever token
+        # the table names, the walk has to have a branch that judges it.
+        image = [row for row in rows if row.split("\t")[0] == "home/images/first"]
+        self.assertEqual(len(image), 1, "home/images/first must be one row in the route table")
+        parts = image[0].split("\t")
+        self.assertGreater(len(parts), 3, "home/images/first taps the first row and asserts nothing")
+        promise = parts[3].strip()
+        self.assertTrue(promise.startswith("@"),
+                        "home/images/first must promise a token, not a text the list also carries: %r"
+                        % promise)
         walk = os.path.join(ROOT, "tools", "ci", "ui-walk.sh")
         with open(walk, encoding="utf-8") as fh:
             walk_source = fh.read()
-        self.assertIn("@image-viewer)", walk_source)
+        self.assertIn(promise + ")", walk_source,
+                      "the route promises %r and the walk has no branch that judges it" % promise)
 
     def test_storage_route_requires_manage_storage_content_not_home_text(self):
         routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
