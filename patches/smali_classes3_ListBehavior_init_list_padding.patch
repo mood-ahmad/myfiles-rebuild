@@ -1,8 +1,7 @@
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali b/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali
-@@ -2504,1 +2504,5 @@
-     invoke-virtual {p2, p0}, Lcom/sec/android/app/myfiles/ui/manager/ListMarginManager;->addOnMarginChangedListener(Lcom/sec/android/app/myfiles/ui/manager/ListMarginManager$OnMarginChangedListener;)V
+@@ -2504,0 +2505,4 @@
 +    # The path-bar reservation is constant; do not wait for a window-inset callback to attach it.
 +    const/4 v0, 0x0
 +
