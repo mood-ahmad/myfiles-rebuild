@@ -81,6 +81,7 @@ class ManageStorageNavigationTests(unittest.TestCase):
         replay_hunk = "@@ -1956,0 +1965,14 @@"
         self.assertIn(replay_hunk, source)
         replay = source.split(replay_hunk, 1)[1].split("\ndiff --git ", 1)[0]
+        action = "com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE"
         self.assertIn('const-string v1, "' + action + '"', replay)
         self.assertIn("ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V", replay)
         self.assertLess(source.index("ActivityHelper;->postInit"),
