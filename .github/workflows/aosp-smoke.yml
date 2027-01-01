@@ -329,6 +329,9 @@ jobs:
           # report.txt is refused rather than committed as an empty directory, and a logcat tail is
           # published only when the run did not pass. tools/ci/test-publish-reports.sh shows both outcomes
           # against a bare repository, including the refusal.
+          # The token goes in the URL rather than the argument list: it is a masked secret, and a failed
+          # command line cannot leak it into the log this way.
+          URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           set +e
           bash tools/ci/publish-reports.sh \
             --reports "$RUNNER_TEMP/reports" \
