@@ -264,6 +264,18 @@ which is one commit too late, again. It uses the pathlib form the file already u
 
 ## Where the work stands (2027-01-01)
 
+**P-12 SCS fallback trace (2027-01-01).** The apparent call-site count was inflated by synthetic callback
+classes: the `com.samsung.android.sdk.scs.ai.language.b` and `ai.asr.tasks.a` instances used by
+`ui/pages/c`, `ui/pages/n`, `MyFilesProvider`, `AddSmbServerDialogFragment`, and `DataHistoryPage`
+are `Consumer` adapters, not service binds. The reachable BNLP path in `PickerResultSender` reaches
+`BasicNlpAnalyzer`: it checks `FEATURE_TEXT_GET_BNLP` before calling the service and returns an empty list
+when unsupported; timeout and exception paths return null, which `analyzeCore` converts to an empty list.
+The Short Summary setting is gated by the offline language-model package and is turned off when that package
+is absent. The LongTextSummarizer path checks failed Tasks and reports them through its callback; the SCS
+ConnectionManager notifies the listener when binding returns false. These are now covered by static
+regression tests. Samsung-device runtime proof is still needed; no claim is made that AOSP can execute the
+Samsung service itself.
+
 **The registers now say what the runs proved (2027-01-01).** Run `53132880228` at `63ef2aa6` settled five
 entries in `PROBLEMS.md` that still read "CI pending" (P-10, P-15, P-22, P-25, P-14), and `docs/audit-programme.md`
 item 7 now says where its edge cases stand and that the three typing and permission decisions are the owner's.
