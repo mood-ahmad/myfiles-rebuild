@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 55918b2c75e5b6aa817ee61c69cc545c35683e53 -->
+<!-- state_commit: d910e2434d5157d5d6bcb4dd30dee825da5fed55 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1041,11 +1041,13 @@ no text to assert, report the route `unverified` rather than `ok`. Never let a r
 
 - `home/downloads/first` now promises `walk probe`, the text viewer's own content - not the file's name,
   which the list also carries.
-- `home/images/first` promises `@blank-screen`: the image viewer's dump has no nodes at all (screenshot
-  `ops-open-image.png` is a fullscreen image on black, no chrome). The walk judges that promise by the screen
-  going blank while the process stays up and then records **`unverified`**, with a note saying the screen
-  carried no text to assert. `routes.expected.tsv` expects `unverified`, so the run is honest rather than
-  green-on-nothing.
+- `home/images/first` promises `@image-opened`. It cannot promise text - the screen is a picture - so the
+  walk asserts the one thing that is checkable there: which activity is resumed. Both outcomes are correct
+  and the report says which happened, because the app hands an image to the device's default viewer when one
+  resolves (P-08) and opens its own viewer only when nothing does; the route fails when our own screen is
+  still in front, which is a tap that did nothing. `routes.expected.tsv` expects `ok`. `@blank-screen` still
+  exists for a screen that carries no text and no activity to name, and such a route is recorded
+  **`unverified`** and may never be expected `ok`.
 - `tools/tests/test_walk_routes.py` holds the rule: every `@first` route must carry an expect text, and no
   route promising `@blank-screen` may be expected `ok`.
 
@@ -1063,9 +1065,9 @@ above y=100, and both of these sit at y=111 and y=112.
 `ImageButton`/`Button` classes - a row in this app is a TextView or a layout. `tools/tests/test_uiauto_first.py`
 holds both dumps from that run's first-logs and asserts the row below the chrome.
 
-The `ok` on the home screen is the part that matters beyond this fix: `home/images/first` has no frozen
-expect text, so a route that opens the wrong screen still reports success. The `@first` routes need expect
-texts before they can be trusted.
+The `ok` on the home screen was the part that mattered beyond that fix: `home/images/first` had no frozen
+expect text then, so a route that opened the wrong screen still reported success. That gap is closed - every
+`@first` route in `routes.tsv` carries an expect text now, and the section below says how each one is judged.
 
 ### A hunk count that says 60 for a 61-line hunk
 
