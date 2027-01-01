@@ -197,6 +197,7 @@ new-instance p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
     %s v3, v4, :cond_1
     check-cast v1, Landroid/media/LoudnessCodecController;
     :cond_1
+    goto :goto_1
     :goto_1
     if-eqz v4, :cond_3
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
@@ -212,6 +213,7 @@ new-instance p0, Lcom/sec/android/app/myfiles/ui/view/airview/AirViewImp;
 
     def test_loudness_api35_references_are_guarded_in_both_paths(self):
         files = self.loudness_guard_files()
+        self.assertIn("goto :goto_1", files["smali_classes3/lj/f.smali"])
         with tempfile.TemporaryDirectory() as root:
             for rel, content in files.items():
                 path = os.path.join(root, rel)
