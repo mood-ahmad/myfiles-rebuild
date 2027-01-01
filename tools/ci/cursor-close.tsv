@@ -1,6 +1,6 @@
 file	line	method	register	outcome	note
 smali_classes2/androidx/appcompat/widget/j3.smali	2539	h()Z	p0	closed	
-smali_classes2/androidx/appcompat/widget/t4.smali	1778	g(Landroid/app/SearchableInfo;Ljava/lang/String;)Landroid/database/Cursor;	p0	handed-out	handed out to w1/b.smali:68 performFiltering, which never closes it - F-067
+smali_classes2/androidx/appcompat/widget/t4.smali	1778	g(Landroid/app/SearchableInfo;Ljava/lang/String;)Landroid/database/Cursor;	p0	handed-out	owned onward, not leaked: performFiltering stores it in FilterResults.values (w1/b.smali:110), publishResults hands it to t4.b(Cursor) (w1/b.smali:137), and w1/a.b(Cursor) - the adapter changeCursor it calls - closes the cursor it replaces at :105 - F-067 withdrawn
 smali_classes2/com/google/android/gms/internal/auth/l.smali	242	a()Ljava/lang/Object;	v1	closed	
 smali_classes2/com/google/android/gms/internal/auth/m.smali	145	J(Landroid/content/Context;J)Z	p0	closed	
 smali_classes2/com/google/android/gms/internal/auth/m.smali	1012	U(Landroid/content/Context;Ljava/lang/String;)Laj/f;	p0	closed	
