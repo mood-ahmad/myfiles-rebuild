@@ -1,16 +1,37 @@
 diff --git a/smali_classes3/vj/b.smali b/smali_classes3/vj/b.smali
 --- a/smali_classes3/vj/b.smali
 +++ b/smali_classes3/vj/b.smali
-@@ -1880,6 +1880,8 @@
+@@ -1880,14 +1880,41 @@
      goto :goto_7
  
      :goto_6
+-    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
 +    invoke-virtual {v13}, Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I
 +
-     invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
++    invoke-virtual {v0}, Ljava/util/concurrent/ExecutionException;->getCause()Ljava/lang/Throwable;
++
++    move-result-object v1
++
++    instance-of v2, v1, Lch/c;
++
++    if-eqz v2, :cond_wrap
++
++    check-cast v1, Lch/c;
++
++    throw v1
  
-     goto :goto_5
-@@ -1887,7 +1889,13 @@
+-    goto :goto_5
++    :cond_wrap
++    new-instance v1, Lch/f;
++
++    sget-object v2, Lch/a;->n:Lch/a;
++
++    const-string v3, "The file list could not be built: a folder could not be read"
++
++    invoke-direct {v1, v2, v3}, Lch/c;-><init>(Lch/a;Ljava/lang/String;)V
++
++    throw v1
+ 
      :goto_7
      invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
  

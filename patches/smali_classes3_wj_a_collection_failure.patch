@@ -1,0 +1,29 @@
+diff --git a/smali_classes3/wj/a.smali b/smali_classes3/wj/a.smali
+--- a/smali_classes3/wj/a.smali
++++ b/smali_classes3/wj/a.smali
+@@ -126,9 +126,7 @@
+     :catch_0
+     move-exception v0
+ 
+-    move-object p0, v0
+-
+-    goto :goto_1
++    throw v0
+ 
+     :cond_0
+     invoke-virtual {v7, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+@@ -153,14 +151,4 @@
+ 
+     return-object v7
+ 
+-    :goto_1
+-    iget-object p0, p0, Lch/c;->k:Ljava/lang/String;
+-
+-    const-string v0, "call() ] e : "
+-
+-    const-string v1, "CompressorHelper"
+-
+-    invoke-static {v0, p0, v1}, Lcom/sec/android/app/myfiles/ui/menu/operator/a;->p(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+-
+-    return-object v7
+ .end method

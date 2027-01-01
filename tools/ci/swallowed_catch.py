@@ -201,15 +201,6 @@ JUDGEMENTS = [
      'the "Process text" app list could not be read, so that submenu item is not offered'),
 
     # ---- the operation engine, derived from ih/i rather than listed
-    ('smali_classes3/vj/b.smali', 'v', 'silent',
-     'THE FINDING. v(ih/b, hh/p, SparseArray) is the step that expands a selection into the list of files an '
-     'operation will act on. Each folder is walked by a Callable that increments an AtomicInteger at '
-     'construction (wj/a.<init>) and is decremented here after a successful Future.get(); this handler takes '
-     'an ExecutionException - a walk task that threw something other than the app\'s own ch/c - prints it and '
-     'loops without decrementing, so once the other futures are consumed take() blocks on a counter that will '
-     'never reach zero and the operation hangs. And a task that throws ch/c inside wj/a.call() logs "call() ] '
-     'e : " and returns its partial list, so the operation then works on fewer files than the user selected '
-     'and reports success'),
     ('smali_classes3/sn/a.smali', 'd', 'silent',
      'THE SECOND FINDING, and the same shape as the gate that could only be green. d(path) answers "is free '
      'space below the reserve" - true means low - and the catch returns its zero, so a StatFs read that '

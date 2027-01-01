@@ -68,6 +68,8 @@ number to re-measure before quoting.
 | F-057 | The operation engine, censused on the narrow question: can an operation report success after a failure, and can it report failure after a success. Scope derived, not listed - the roots are every class that references `ih/i` (the operation interface) plus `OperationService`, and the engine is what those reach in two calls that also touches a file - giving **75 classes and 909 catches**: rethrow 567, logged 251, optional 41, partial-signal 21, propagates 13, cleanup 8, probe 5, silent 3. **Finding 1**: `vj/b.v` (`:1376-1900`), the step that expands a selection into the file list an operation acts on, walks folders in parallel and pairs an `AtomicInteger` increment (`wj/a.smali:49`) with a decrement after a successful `get()` (`vj/b.smali:1842-1852`); an `ExecutionException` (`:1868`) prints and loops without decrementing, so the counter never reaches zero and `take()` blocks - **the operation hangs** - while `wj/a.call()` catching `ch/c` itself (`wj/a.smali:155-170`) returns a **partial list**, so the operation then works on fewer files than the user selected and reports success. **Finding 2**: `sn/a.d(String)` (`:291-355`) answers "is free space below the reserve" and its catch returns zero, so a `StatFs` read that throws is read as "space is fine" and `sn/a.f(File)` never throws `ch/f` (`ch/a.V`) - the free-space gate F-042 proved real **passes on a volume it could not measure**, moving the failure from before the write to the middle of it | `tools/ci/swallowed-catch.tsv` (both scopes, with a `scope` column); `vj/b.smali:1376-1900`, `wj/a.smali:49`, `:155-170`; `sn/a.smali:291-355`, `:362-...`, `ch/a.V` | **CENSUSED, no fix** - the ranking is the deliverable again. The narrow answers: the byte loops are clean (`cg/a` 33 of 34 catches rethrow, `si/b` 19 of 27, the rest logged or optional), so a copy does not lie about its bytes; F-045's sibling hunt found no second case (three `File.delete()` sites in the write loop log and continue, `cg/a.smali:3937`, `:4028`, `:4178`; the source delete asks first, `si/b.smali:442-450`; the same-volume rename reports failure only when the rename did not happen, `si/b.A:115-175`). Eight `cleanup` handlers (addSuppressed, the half-written archive delete, the interrupted `Future.get`) are recorded and kept out of the ranking. The gate now computes both scopes and covers all 1821 catches | app code |
 
 | F-058 | **The hang.** `vj/b.v` expands a selection into the file list an operation acts on: one `wj/a` callable per folder, an `AtomicInteger` incremented at construction (`wj/a.smali:49`) and decremented only after a successful `Future.get()` (`vj/b.smali:1842-1852`), and a loop that runs while it is above zero. The `ExecutionException` handler (`:1868`) printed and jumped back to the loop head **without the decrement**, so a folder that threw anything other than `ch/c` left the counter permanently above zero and `take()` blocked on it: a compress or extract **hung instead of failing**, with no dialog, no progress change and no way to cancel out of it. The `InterruptedException` handler took the same path, which spins or blocks on an interrupted thread - an interrupt is a cancellation and must leave the loop | `vj/b.smali:1867-1900`; `wj/a.smali:49`; `wj/a.smali:155-170` | **FIXED in this branch, verification-pending**: `patches/smali_classes3_vj_b_collection_counter.patch` decrements the counter at the top of the `ExecutionException` handler, before it returns to the loop, and replaces the `InterruptedException` handler's jump back with a restored interrupt flag and a jump out of the loop (`goto :cond_c`). Proved by `tools/guards/check_collection_counter.py` (in `verify.sh` step 3g), which reads the tree and fails when either handler is wrong - **red on the tree before this patch with all three problems named**, green on it after - and by `tools/tests/test_collection_counter.py`, which drives that exit code on four trees including the shipped handler. Assembler gate: the 91-patch tree builds (apktool 2.11.1, `--no-res --api-level 33`, 58,935,819 bytes); resources, signing, dex verification and runtime not verified. **What this does not fix**: the short list (F-059) - a folder that fails now still leaves the operation working on fewer files | `smali vj/`, `smali wj/` |
+
+| F-059 | **The short list.** A folder the collection step could not read contributed nothing to the file list and the operation went on to compress, extract or delete a shorter list than the user selected, then **reported success**. Two places made that possible: `wj/a.call()` catches the app's own `ch/c` (`wj/a.smali:155-170`), logged `"call() ] e : "` and **returned the partial list it had built**, so the future succeeded; and `vj/b.v`'s `ExecutionException` handler printed the trace and returned to the loop, so a future that did fail was dropped as well. A person who selected a folder and got an archive without its contents had no way to tell that from a folder that was empty | `wj/a.smali:120-170`; `vj/b.smali:1867-1900` | **FIXED in this branch, verification-pending**: `patches/smali_classes3_wj_a_collection_failure.patch` rethrows the `ch/c` from `call()` instead of returning the partial list, and `patches/smali_classes3_vj_b_collection_counter.patch` (extended) makes the `ExecutionException` handler unwrap the cause - rethrowing a `ch/c`, wrapping anything else in `ch/f` with `ch/a.n` (ERROR_UNKNOWN) - so the failure travels the engine's own error channel to the executor that catches `ch/c` around the operation body and sets the result's failure flag. Proved by `tools/guards/check_collection_counter.py`, which now also fails when the handler does not report the failure and when `call()` returns a partial list: **red on the counter-only tree naming both**, green on this one. Assembler gate: the 92-patch tree builds (58,935,829 bytes). **What remains**: the partial-success UI - a message that says "these files could not be read" - is a feature and is the owner's to choose; this fix makes the operation fail instead, which is the smaller promise. **Verification-pending, and this is the part a run must confirm**: the throw relies on the executor's `catch Lch/c` (hh/u:81, hh/t:198, hh/y:847, hh/k:151, hh/c:494 and the rest) wrapping every path that reaches `v()`; a path that does not would surface as an uncaught exception in the pool thread rather than a failed operation | `smali vj/`, `smali wj/`, `smali hh/` |
 | F-024 | The only workflow was manual and needed a keystore, so a push ran nothing | `.github/workflows/` | FIXED `143d53dd` (`checks.yml`, toolchain-free, on push and PR) | CI |
 | F-025 | Which patch owns a file, and in what order the patches apply, was discoverable only by reading `apply.sh` and `ORDER` | `patches/` | FIXED `143d53dd` (`tools/patch_ownership.py` reading `ORDER`, `docs/patch-ownership.md`, 212 files mapped) | docs, tools |
 
@@ -1556,3 +1558,55 @@ fewer files than the user selected and still reports success. That is F-059, the
 
 Assembler gate on the 91-patch tree: builds to an APK, 58,935,819 bytes (apktool 2.11.1, `--no-res
 --api-level 33`); resources, signing, dex verification and runtime not verified. No device has run this.
+
+## The short list: a folder that could not be read is not a folder with nothing in it
+
+The second engine finding, fixed. Once the hang was gone (F-058) the other half of the same handler pair was
+still there, and it is the one a user meets more often because it needs no exception at all:
+
+- `wj/a.call()` walks one folder. When the app's own `ch/c` came out of that walk it logged `"call() ] e : "` and
+  **returned the list it had built so far** - so the future completed normally with fewer files than the folder
+  holds.
+- `vj/b.v`'s `ExecutionException` handler printed and returned to the loop, so a future that *did* fail was
+  dropped instead of counted.
+
+Either way the operation then compressed, extracted or deleted a shorter list than the person selected, and
+reported success. An archive missing a folder's contents looked exactly like an archive of a folder that was
+empty.
+
+**The fix**, two patches:
+
+- `patches/smali_classes3_wj_a_collection_failure.patch` - `call()` rethrows the `ch/c` instead of returning the
+  partial list. The failure now belongs to the future, which is where a caller can see it.
+- `patches/smali_classes3_vj_b_collection_counter.patch` (extended) - the `ExecutionException` handler unwraps
+  the cause after it decrements: a `ch/c` is rethrown as it is, anything else is wrapped in a `ch/f` with
+  `ch/a.n` (ERROR_UNKNOWN) and the message "The file list could not be built: a folder could not be read". The
+  engine's own error type is the channel every executor already catches around the operation body, and that
+  catch is what sets the result's failure flag (`hh/c.smali:1038` and the same shape in every sibling).
+
+**What it does not do, on purpose.** It does not build a partial-success message. The better answer for a person
+is "these three folders could not be read, the rest are in the archive" - that is a feature, it needs his choice
+about the words and the screen, and the register records it as the option left on the table. This fix makes the
+operation fail, which is the smaller promise and the one that is safe to make without a design decision.
+
+**The guard** grew two checks in the same file, because it is the same surface: the `ExecutionException` handler
+must report the failure rather than return to the loop, and `wj/a.call()`'s `ch/c` catch must rethrow rather than
+return a list. It is green on the fixed tree, red on the counter-only tree with both problems named, and red on
+the pre-fix tree with all five. `tools/tests/test_collection_counter.py` drives six cases at the guard's exit
+code, including the shipped handler and a callable that returns its partial list.
+
+**The one thing a run has to confirm.** The throw relies on the executor's `catch Lch/c` wrapping every path that
+reaches `v()`. Every executor's `execute` is wrapped that way - `hh/u:81`, `hh/t:198`, `hh/y:847`, `hh/k:151`,
+`hh/c:494` and the rest - and the call sites of `s()` are inside those bodies, but this box cannot run it. If one
+path reaches the collection step outside such a catch, the failure would surface as an uncaught exception in the
+pool thread instead of a failed operation: worse in a different way, and the reason this stays verification-
+pending rather than claimed.
+
+**The census moved with the fix.** In `tools/ci/swallowed-catch.tsv` the two `vj/b.v` rows were `silent` (3 in
+the engine); after this patch they are `rethrow`, and the engine's silent count is 1 - `sn/a.d`, which is the
+next commit. The judgement entry that described them was removed rather than left to match nothing, and the table
+was regenerated from the fixed tree in the same commit, because a census that outlives the code it measured is
+worse than no census.
+
+Assembler gate on the 92-patch tree: builds to an APK, 58,935,829 bytes (apktool 2.11.1, `--no-res
+--api-level 33`); resources, signing, dex verification and runtime not verified.

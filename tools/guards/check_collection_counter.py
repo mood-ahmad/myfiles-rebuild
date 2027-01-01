@@ -9,7 +9,11 @@ so the counter could never reach zero and `take()` blocked on it: the compress o
 failing. An `InterruptedException` took the same path, which also spins or blocks on an interrupted thread.
 
 This check reads the tree and fails when:
-  - the ExecutionException handler does not decrement the counter before it returns to the loop head;
+  - the ExecutionException handler does not decrement the counter;
+  - that handler does not report the failure, so the operation goes on to compress, extract or delete a list
+    that is missing the folder it could not read, and reports success;
+  - `wj/a.call()` returns the partial list it built instead of rethrowing the app's own `ch/c`, which is what
+    puts the folder's failure into the future in the first place;
   - the InterruptedException handler returns to the loop head at all, or does not restore the interrupt flag -
     an interrupt is a cancellation and must leave the loop, not wait for the remaining futures.
 
@@ -23,10 +27,13 @@ import re
 import sys
 
 TARGET = "smali_classes3/vj/b.smali"
+CALLABLE = "smali_classes3/wj/a.smali"
+CALL = "call()Ljava/lang/Object;"
 METHOD = "v(Lih/b;Lhh/p;Landroid/util/SparseArray;)Lih/k;"
 COUNTER = "Ljava/util/concurrent/atomic/AtomicInteger;->decrementAndGet()I"
 COUNTER_GET = "Ljava/util/concurrent/atomic/AtomicInteger;->get()I"
 INTERRUPT = "Ljava/lang/Thread;->interrupt()V"
+CATCH_ANY = re.compile(r"\.catch Lch/c; \{[^}]*\} :(\S+)")
 EXEC_CATCH = re.compile(r"\.catch Ljava/util/concurrent/ExecutionException; \{[^}]*\} :(\S+)")
 INT_CATCH = re.compile(r"\.catch Ljava/lang/InterruptedException; \{[^}]*\} :(\S+)")
 GOTO = re.compile(r"^goto(?:/16|/32)? :(\S+)$")
@@ -127,11 +134,12 @@ def main(argv=None):
     bad = []
     lines, end = follow(table, ":" + exec_handler, stop=loop_head)
     if not any(COUNTER in line for line in lines):
-        bad.append("the ExecutionException handler does not decrement the counter (%s) before it returns to the "
-                   "loop, so a failed folder leaves the counter above zero and take() waits on it forever" % COUNTER)
-    if end != loop_head:
-        bad.append("the ExecutionException handler does not return to the loop head (%s) - read it: it now ends "
-                   "at %s, and this check no longer knows what that path does" % (loop_head, end))
+        bad.append("the ExecutionException handler does not decrement the counter (%s), so a failed folder leaves "
+                   "the counter above zero and take() waits on it forever" % COUNTER)
+    if not any(line.startswith("throw") for line in lines):
+        bad.append("the ExecutionException handler does not report the failure - it returns to the loop (%s) and "
+                   "the operation goes on to act on a list that is missing the folder it could not read, then "
+                   "reports success" % end)
 
     lines, end = follow(table, ":" + int_handler, stop=loop_head)
     if end == loop_head:
@@ -140,12 +148,37 @@ def main(argv=None):
     if not any(INTERRUPT in line for line in lines):
         bad.append("the InterruptedException handler does not restore the interrupt flag (%s)" % INTERRUPT)
 
+    # The folder's own failure has to reach the future: wj/a.call() catches the app's ch/c and must rethrow it.
+    try:
+        with open(os.path.join(args.tree, CALLABLE), encoding="utf-8", errors="replace") as fh:
+            callable_text = fh.read()
+    except OSError as exc:
+        print("FAIL: %s" % exc, file=sys.stderr)
+        return 2
+    call_body = method_body(callable_text, CALL)
+    if call_body is None:
+        print("FAIL: %s has no %s - this check cannot say the folder's failure reaches the future" % (CALLABLE, CALL),
+              file=sys.stderr)
+        return 2
+    call_catch = next((m.group(1) for line in call_body for m in [CATCH_ANY.search(line)] if m), None)
+    if not call_catch:
+        print("FAIL: %s no longer catches anything in call() - this check cannot say what happens to a folder that "
+              "fails" % CALLABLE, file=sys.stderr)
+        return 2
+    lines, end = follow(blocks(call_body), ":" + call_catch)
+    if not any(line.startswith("throw") for line in lines):
+        bad.append("%s catches the app's own ch/c in call() and returns the partial list instead of rethrowing it, "
+                   "so the folder's failure never reaches the future and the operation compresses, extracts or "
+                   "deletes a shorter list than the user selected" % CALLABLE)
+
     if bad:
-        print("FAIL: the operation's file collection can still wait on a failed folder (%d problem(s))" % len(bad))
+        print("FAIL: the operation's file collection can still wait on or hide a failed folder (%d problem(s))"
+              % len(bad))
         for b in bad:
             print("             %s" % b)
         return 1
-    print("OK: a failed folder decrements the counter before the loop continues, and an interrupt leaves the loop")
+    print("OK: a failed folder decrements the counter, reports the failure and is rethrown by its callable; an "
+          "interrupt leaves the loop")
     return 0
 
 
