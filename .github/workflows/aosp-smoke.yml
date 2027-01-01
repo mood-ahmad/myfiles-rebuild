@@ -331,7 +331,9 @@ jobs:
           # against a bare repository, including the refusal.
           # The token goes in the URL rather than the argument list: it is a masked secret, and a failed
           # command line cannot leak it into the log this way.
-          URL="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # REPORTS_REMOTE exists so the step can be run end to end outside CI, against a local repository:
+          # tools/ci/test-workflow-publish-step.sh executes this body and would otherwise need the network.
+          URL="${REPORTS_REMOTE:-https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git}"
           set +e
           bash tools/ci/publish-reports.sh \
             --reports "$RUNNER_TEMP/reports" \
