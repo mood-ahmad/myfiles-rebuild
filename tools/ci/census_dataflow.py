@@ -45,7 +45,12 @@ DST_FIRST = tuple(p + '-' for p in (
 
 
 def is_dst(op):
-    return op in DST_FIRST or op.startswith(DST_FIRST)
+    # `const/4`, `const/16` and `const-wide/16` are the slash forms of writes the dash list already carries as
+    # `const-`, so a `const/4 v7, 0x0` did not clear v7: the pool created at vj/b.smali:1721 stayed in the
+    # register after it was reused for a HashSet, and the HashSet->add at :1788 read as a retain of the pool,
+    # so the row said process-lifetime for a pool nothing shuts down. `instance-of` writes its first operand
+    # the same way and was missing from the list entirely.
+    return op in DST_FIRST or op.startswith(DST_FIRST) or op.startswith(('const/', 'instance-of'))
 
 
 def regs(t):
@@ -329,6 +334,12 @@ CASES = [
     # The helper-owned class, which the dataflow had no word for until the 13-row reading: the callee
     # owns the handle, so this method must not close it. Without this row the rule would be untested.
     ('smali_classes2/k6/g.smali', 263, 'v1', 'db', 'helper-owned'),
+    # A reused register. The pool created at vj/b.smali:1721 is overwritten at :1729 by `const/4 v7, 0x0`
+    # and at :1733 by a HashSet, and the model kept the pool in v7 across both writes, so the HashSet->add
+    # at :1788 looked like a retain and the row read process-lifetime. The pool is local to the method, is
+    # handed to an ExecutorCompletionService at :1727, and nothing in the class shuts it down: unclosed is
+    # the reading, and this row is what proves a write clears the register.
+    ('smali_classes3/vj/b.smali', 1721, 'v7', 'executor', 'unclosed'),
 ]
 
 if __name__ == '__main__':
