@@ -196,3 +196,15 @@ The one row where reading the code settled it the other way - `mq/m.smali:102`, 
 `ScheduledThreadPoolExecutor` is stored through `compareAndSet` into an `AtomicReference` and deliberately
 outlives the method - is recorded as an unresolved model gap rather than moved, because the census's
 verdict is right and the model has no rule for a store that happens through a method call.
+
+## Fifth pass: only an instruction that can throw has an exception edge
+
+Four rows - `bw/h.smali:1607`, `e1/f.smali:378`, `z5/u.smali:420`, `fp/l.smali:703` - decided on a live
+handle arriving in a handler from a `const-string` or a move sitting between the resource's creation and
+its close. Those instructions cannot throw, so the edge does not exist. Restricting exception edges to
+instructions that can throw (`invoke-*`, `new-*`, field and array access, division, casts, monitors,
+`throw`) moved all four back to `closed`.
+
+A companion rule was written at the same time and moved nothing on its own: Kotlin's null-assert intrinsics
+(`Lkotlin/jvm/internal/j;->c/d/e`) throw only when their argument is null, so the handler that catches one
+holds no handle. It is kept because it is true, and it is recorded here as not having been the cause.

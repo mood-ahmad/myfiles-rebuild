@@ -18,6 +18,8 @@ BRANCH = re.compile(r'^(goto|if-[a-z]+)\b')
 TERMINAL = re.compile(r'^(return|throw)\b')
 CATCH = re.compile(r'^\.catch(?:all)?\s+\S*\s*\{:try_start_(\w+)\s*\.\.\s*:try_end_(\w+)\}\s*(:\S+)')
 REG = re.compile(r'^[vp]\d+$')
+CAN_THROW = re.compile(r'^(invoke-|new-instance|new-array|aget|aput|iget|iput|sget|sput|div-|rem-|'
+                       r'check-cast|array-length|monitor-enter|throw|fill-array-data|const-class)')
 CLOSE_HELPER = re.compile(r'Lsg/z1;->e\(Ljava/io/Closeable;')
 CLOSES = {'cursor': ('close',), 'stream': ('close',), 'db': ('close',), 'executor': ('shutdown', 'shutdownNow')}
 
@@ -144,10 +146,15 @@ def verdict(all_lines, open_line, reg, fam):
                 _named = [x.strip() for x in _m.group(1).split(',')] if _m else []
                 _closing = bool([r for r in _named if r in cur]) and (
                     any('->%s(' % c in _t for c in closes) or CLOSE_HELPER.search(_t))
-            for hb in (() if _closing else (instr_handler.get(i, ()) if not _t.startswith((':', '.')) else ())):
+            _null_assert = bool(re.search(r'Lkotlin/jvm/internal/j;->[cde]\(', _t)) and bool(cur)
+            # Only an instruction that can throw has an exception edge. `const-string`, moves, branches and
+            # returns cannot, and giving them edges put a live cursor into catch_0 from the const-string
+            # between the rawQuery and its null check (bw/h.smali:1611), a path that cannot be taken.
+            _throws = bool(CAN_THROW.match(_t))
+            for hb in (() if (_closing or not _throws) else (instr_handler.get(i, ()) if not _t.startswith((':', '.')) else ())):
                 if os.environ.get('CD_TRACE') and cur:
                     print('TRACE edge', i, repr(lines[i].strip()[:40]), '->', hb, sorted(cur))
-                cand = (frozenset(cur), frozenset(curf))
+                cand = (frozenset(), frozenset(curf)) if _null_assert else (frozenset(cur), frozenset(curf))
                 old = state.get(hb)
                 if old is None:
                     state[hb] = cand
