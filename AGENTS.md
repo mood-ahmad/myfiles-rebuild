@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b1980b2f -->
+<!-- state_commit: 96e0a24a -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1217,9 +1217,12 @@ same patch. The rules are mechanical now:
    `53132880228`, api35, 23 ok / 2 missing with the PDF viewer working. What is left is a genuine arm64
    CPU, and the hosted ARM64 runner ships no emulator package - so this one is blocked outside the
    repository rather than by anything in it.
-2. **A visible message for the unhandled voice intent, and the same resolve check on every other implicit
-   intent on a browsing path.** Bar: a run that taps the voice button and reads a message, not a silent
-   no-op.
+2. **The same resolve check on every other implicit intent on a browsing path.** The voice button's half is
+   done: `patches/smali_classes3_voice_search_no_recognizer.patch` resolves both speech actions before opening
+   the search page and shows "Voice search is not available on this device" when neither does, so the button is
+   no longer a silent no-op. What is left is the audit - every other implicit intent the app launches from a
+   browsing path, each one either resolved first or shown to be safe when nothing answers. Bar: a list with one
+   line per intent and a run behind the ones that changed.
 3. **The PDF question for the owner.** The APK carries no `lib/x86_64/libSPenPdfViewer.so`, so on the
    x86_64 judge the native viewer cannot render a PDF at all and the row says `skipped` rather than
    pretending. What the owner has to decide is whether "this build cannot display PDFs" is acceptable on a
