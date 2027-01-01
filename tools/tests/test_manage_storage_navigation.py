@@ -110,6 +110,19 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertTrue((images + ")") in walk_source,
                         "the route promises %r and the walk has no branch that judges it" % images)
 
+    def test_initial_layout_attaches_floating_decorator_without_waiting_for_inset_change(self):
+        patch_path = os.path.join(ROOT, "patches",
+                                 "smali_classes3_FileListPage_initial_floating_decorator.patch")
+        with open(patch_path, encoding="utf-8") as fh:
+            patch = fh.read()
+        stub = patch.index("->initViewStub()V")
+        inset = patch.index("->getPrevBottomInset()I", stub)
+        padding = patch.index("Ljk/j;->initRecyclerViewPadding(Ljava/lang/Integer;)V", inset)
+        self.assertLess(stub, inset)
+        self.assertLess(inset, padding,
+                        "the floating top decoration must attach after RecyclerView initialization, "
+                        "not depend on a later bottom-inset change")
+
     def test_storage_route_requires_manage_storage_content_not_home_text(self):
         routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
         expected = os.path.join(ROOT, "tools", "ci", "routes.expected.tsv")
