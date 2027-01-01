@@ -51,23 +51,26 @@ class PfdOwnershipTests(unittest.TestCase):
         self.assertEqual(0, got.returncode, got.stdout + got.stderr)
 
     def test_success_must_transfer_descriptor_to_bundle(self):
-        got = run(BASE.replace("    move-object p1, v4\n", ""))
-        self.assertEqual(1, got.returncode)
-        self.assertIn("does not transfer", got.stderr)
+        broken = BASE.replace("    move-object p1, v4\n", "")
+        self.assertNotEqual(BASE, broken)
+        got = run(broken)
+        self.assertEqual(1, got.returncode, got.stdout + got.stderr)
+        self.assertIn("does not transfer", got.stdout)
 
     def test_success_must_not_close_descriptor_before_transfer(self):
         broken = BASE.replace(
             "    move-object p1, v4\n",
             "    invoke-virtual {v4}, Landroid/os/ParcelFileDescriptor;->close()V\n"
             "    move-object p1, v4\n")
+        self.assertNotEqual(BASE, broken)
         got = run(broken)
-        self.assertEqual(1, got.returncode)
-        self.assertIn("closes", got.stderr)
+        self.assertEqual(1, got.returncode, got.stdout + got.stderr)
+        self.assertIn("closes", got.stdout)
 
     def test_failure_path_must_close_descriptor(self):
         got = run(BASE.replace(
             "    invoke-virtual {v4}, Landroid/os/ParcelFileDescriptor;->close()V\n", ""))
-        self.assertEqual(1, got.returncode)
+        self.assertEqual(1, got.returncode, got.stdout + got.stderr)
         self.assertIn("does not close", got.stdout)
 
 
