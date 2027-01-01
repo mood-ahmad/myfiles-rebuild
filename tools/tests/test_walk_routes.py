@@ -58,6 +58,14 @@ class WalkRouteTests(unittest.TestCase):
         self.assertNotIn("adb push /tmp/walk-probe.png /sdcard/Download/", smoke,
                          "the first-row route must not be given a competing image probe")
 
+
+    def test_download_first_route_targets_the_text_probe_not_an_arbitrary_row(self):
+        routes = rows(ROUTES)
+        route = routes["home/downloads/first"]
+        self.assertEqual(route[2], "walk-probe.txt",
+                         "Downloads can sort image probes before the text probe")
+        self.assertEqual(route[3], "walk probe")
+
     def test_the_walk_reports_unverified_when_nothing_was_promised(self):
         with open(WALK, encoding="utf-8") as fh:
             walk = fh.read()

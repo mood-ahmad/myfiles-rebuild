@@ -35,7 +35,7 @@
 
 home	-	-	Utilities
 home/downloads	home	Downloads	File view
-home/downloads/first	home/downloads	@first	walk probe
+home/downloads/first	home/downloads	walk-probe.txt	walk probe
 home/docs	home	Docs	TXT
 home/images	home	Images	File view
 home/images/first	home/images	@first	@image-opened
