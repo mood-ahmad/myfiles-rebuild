@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7f1d9cc54fdeb18d0b93751cd675b2decc001f91 -->
+<!-- state_commit: da40f91190b00db35ad80333607dce015a00372a -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -85,8 +85,8 @@ words, so it passed on the patch that could not apply.
 screen behind a selection - hold the file, `More options`, `Details` - could not be written down at all,
 which is why `DetailsActivity` had no route. `tools/ci/ui-walk.sh` now reads `@chain:a|b|c`: several taps,
 each on the screen the last one left, and `@long:<text>` holds a row to enter selection mode. Its first
-route, `home/downloads/details`, is a recording pass: it reports `unverified` and writes the screen's texts
-down, and the promise is frozen from a run rather than guessed. Tests: every `@chain` route names at least
+route, `home/downloads/details`, went in as a recording pass: it reported `unverified` and wrote the screen's
+texts down, and the promise was frozen from a run rather than guessed - it asserts `Source app` now. Tests: every `@chain` route names at least
 two steps, every route has an expected status, and the walk has the branch. Proved by planting a one-step
 chain and by dropping a row from `routes.expected.tsv`; both fail, and both pass restored.
 
@@ -94,7 +94,7 @@ chain and by dropping a row from `routes.expected.tsv`; both fail, and both pass
 since the PDF viewer was fixed, and no route ever opened it; `PreviewCompressedActivity` had neither a
 probe nor a route. `home/docs/pdf` opens the seeded PDF and `home/downloads/zip` opens a real deflated zip
 (built with `zipfile`, not a text file renamed), so the compressed preview reads a central directory. Both
-are recording passes until a run says what those screens carry. A test holds the probe to the device: it
+went in as recording passes until a run said what those screens carry. A test holds the probe to the device: it
 fails when the zip is built and never pushed, which is what the first version of it did not catch.
 
 **The spec quoted two counts that had moved (2027-01-01).** Five sentences said the patch set applied in
@@ -121,8 +121,9 @@ chain and the compressed preview actually show, so both routes assert it now ins
 `unverified`: `home/downloads/details` promises `Source app` (the dialog lists Size, Last modified, Path and
 Source app for `/Internal storage/Download/walk-probe.txt`) and `home/downloads/zip` promises `Extract` (the
 preview lists the zip's one entry and offers Cancel and Extract). Both are `ok` in `routes.expected.tsv`, so
-a screen that stops opening is a red run rather than a shorter report. `home/docs/pdf` stays a recording pass
-because the fast build cannot show it - the native judge is where its promise comes from.
+a screen that stops opening is a red run rather than a shorter report. `home/docs/pdf` promises `Annotation`,
+which came from the native judge - the only build that can show that screen - and the stripped builds report it
+`skipped` with the reason instead.
 
 **The route table had a duplicate row (2027-01-01).** `home/docs/pdf` went in twice - once when the viewer
 routes landed, once while the native-APK work restored it - so the walk would have walked it twice and the
@@ -197,8 +198,9 @@ clean in every buffer - no `FATAL EXCEPTION`, no `ANR in`, all four crash buffer
 and the app's own exceptions are absence branches: `PackageCheckUtils` probing Samsung packages that do not
 exist on AOSP, and `SecurityException: Failed to find provider sectrash`. That provider is Samsung's Trash, so
 the storage screens read `Trash 0 B` because it is missing, and nothing had ever tapped Trash to see what the
-app does about it. `home/trash` is a route now, a recording pass, because an absent provider is exactly where
-a fallback is worth proving.
+app does about it. `home/trash` is a route now - it began as a recording pass and is frozen to `ok` on
+`Any files or folders you delete`, because an absent provider is exactly where a fallback is worth proving
+(run `53132880228`).
 
 **A route tapped something and the artifact could not say what (2027-01-01).** `home/trash` recorded
 `Navigate up|Filters, Collapsed|Filters|Search|More options` and its screenshot is the app's search screen with
