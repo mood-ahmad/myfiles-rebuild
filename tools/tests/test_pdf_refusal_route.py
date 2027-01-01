@@ -60,6 +60,10 @@ class PdfRefusalRouteTests(unittest.TestCase):
         # A build with RESOURCE_REBUILD=0 has no port strings at all, so the fallback is a string the base
         # table has always carried rather than a crash on getText(0).
         self.assertIn('const-string v1, "pdf_file_open_error"', patch)
+        # A zero resource id means neither the port string nor its base-table fallback exists.
+        # Skip getText(0) only in that case; the non-zero path must load the sentence.
+        self.assertIn("if-eqz v1, :cond_no_text", patch)
+        self.assertNotIn("if-nez v1, :cond_no_text", patch)
 
     def test_the_base_skips_its_action_bar_when_a_viewer_has_no_toolbar(self):
         # Settled by measurement, not by argument. Run 53175607003 tapped a PDF on a stripped build and the
