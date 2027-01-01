@@ -349,7 +349,7 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
   case "$route" in ''|'#'*) continue;; esac
   parent=${parent%%$'\r'}; selector=${selector%%$'\r'}; expect=${expect%%$'\r'}
 
-  if [ "${WALK_NATIVE:-1}" != "1" ] && [ -n "${NATIVE_ONLY[$route]}" ]; then
+  if [ "${WALK_NATIVE:-1}" != "1" ] && [ -n "${NATIVE_ONLY[$route]:-}" ]; then
     # Not run, and not called a defect: the APK under test has no native libraries to run this screen.
     # The reason travels with the row so the report says why rather than leaving a gap.
     record "$route" "skipped" "-" "needs the native APK: ${NATIVE_ONLY[$route]}"

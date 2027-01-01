@@ -123,6 +123,17 @@ class WalkRouteTests(unittest.TestCase):
         self.assertTrue(listed, "the native-only list names no route")
         self.assertEqual(sorted(set(listed) - routes), [], "these native-only names are not routes")
 
+    def test_the_walk_reads_its_own_arrays_without_dying_on_an_unset_key(self):
+        # The walk runs under `set -u`. `${NATIVE_ONLY[$route]}` on a route that is not in the list is an
+        # unbound variable, so the walk died on its first route - after the emulator had booted, which is the
+        # most expensive place to find a missing `:-`. Every associative read has to carry a default.
+        with open(WALK, encoding="utf-8") as fh:
+            walk = fh.read()
+        unsafe = [m.group(0) for m in re.finditer(r"\$\{[A-Z_]+\[[^]]+\]\}", walk)]
+        self.assertEqual([], unsafe,
+                         "these array reads have no default and the walk runs under `set -u`: %s"
+                         % ", ".join(unsafe))
+
     def test_the_walk_skips_native_only_routes_on_a_stripped_build(self):
         with open(WALK, encoding="utf-8") as fh:
             walk = fh.read()

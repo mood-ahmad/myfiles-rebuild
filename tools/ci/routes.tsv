@@ -91,5 +91,5 @@ settings/about	settings	About My Files	App info
 # like whether "About My Files" sits below the fold of the settings screen or is absent from the build.
 settings/bottom	settings	@scroll	About My Files
 home/downloads/details	home/downloads	@chain:@long:walk-probe.txt|More options|Details	Source app
-home/docs/pdf	home/docs	walk-probe.pdf	
+home/docs/pdf	home/docs	walk-probe.pdf	Annotation
 home/downloads/zip	home/downloads	walk-probe.zip	Extract

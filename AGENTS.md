@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: d97a201c4609d954f51be886b2916f61317d0833 -->
+<!-- state_commit: f2bc4c22b1157b18133ec98a81956e273a6eb4fa -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -129,6 +129,19 @@ routes landed, once while the native-APK work restored it - so the walk would ha
 table read as one route too many. `rows()` collapses a repeated id, so nothing else could see it. The row is
 gone and `test_no_route_is_listed_twice` now fails on any repeat, because a table whose ids are meant to be
 unique needs a check that says so.
+
+**A shell guard died on its first route (2027-01-01).** `${NATIVE_ONLY[$route]}` on a route that is not in
+the native-only list is an unbound variable, and the walk runs under `set -u`: the first route killed the
+walk, after the emulator had booted. Runs `53101262012` and `53101221037` show it (`ui-walk.sh: line 352:
+NATIVE_ONLY[$route]: unbound variable`). Every associative read in the walk now carries `:-`, and a test
+refuses any `${NAME[...]}` without one - the class, not the instance, because this is the second time a
+shell branch was proved by reading it instead of running it.
+
+**The PDF viewer works where it can (2027-01-01).** The API-35 native job of run `53101262012` walked
+`home/docs/pdf` for real and the viewer opened: `PDF probe|Back|walk-probe.pdf|Find|More options|Annotation`,
+then `page 1|...` once it finished loading. That is P-14 answered on the device that can run Samsung's
+engine. The route promises `Annotation`, which both dumps carry and the file list does not, and it is `ok` in
+`routes.expected.tsv`; the stripped builds keep reporting it `skipped`.
 
 ## Where the work stands (2027-01-01)
 
