@@ -296,14 +296,15 @@ reads 19 ok / 2 missing / 0 unverified / 0 crash. The figure was true when it wa
 looked at it again, which is the failure this file lists - inside the section that sets the bar. It names its
 run now, and the parked velocity note follows the current floor ratchet (44 -> 41, not 45 -> 42).
 
-**The floating top decoration no longer waits for a bottom-inset change (2027-01-01).** P-21's probe
-(`53088024613`) saw `FloatingLayoutItemDecorator.getItemOffsets` run 357 times on API 33 and never on
-API 34. The code path explains the gap: `FileListPage.initLayout()` creates the RecyclerView, but the
-decoration is only added by `ListBehavior.initRecyclerViewPadding()`, normally reached from the window
-inset callback when the bottom inset differs from `prevBottomInset` (initially 1). If no changed inset is
-dispatched, the list never receives its top offset. `initLayout()` now explicitly reinitializes the
-decorations after `initViewStub()`, passing the current inset sentinel; a regression test holds the order.
-This is a source-level fix, not yet runtime proof of the sort row's geometry on API 33/34.
+**P-21's initial-decoration call is now at the list's construction boundary (2027-01-01).** The
+API-34 probe (`53088024613`) saw `FloatingLayoutItemDecorator.getItemOffsets` run 357 times on API 33
+and never on API 34. The missing call is now placed in `ListBehavior.initRecyclerView()`, after the
+RecyclerView and its margin listener are initialized, passing null because the path-bar top reservation is
+constant and not an inset value. This is the exact call site exercised by every file-list construction,
+and it leaves the later inset callback free to update bottom padding. The prior `FileListPage.initLayout()`
+patch was removed: it was a less direct caller and passed a stale bottom-inset sentinel. The clean-tree
+patch test now asserts the call in the patched `ListBehavior` method. Runtime proof on API 33/34 is still
+required; source-level correctness is not a substitute for the sort popup opening on-device.
 
 **The first follow-up test correction had an escaping error (2027-01-01).** Run `53095668187` caught
 that the new route-table lookup split on the two literal characters `\\t` rather than a tab, so it found

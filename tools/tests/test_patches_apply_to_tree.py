@@ -69,19 +69,20 @@ class ThePatchSetAppliesToTheTree(unittest.TestCase):
                          % (self.result.stdout[-4000:], self.result.stderr[-4000:]))
         self.assertIn("applied %d patches" % len(ps.patch_names()), self.result.stdout)
 
-    def test_the_initial_layout_attaches_the_floating_decorator(self):
-        rel = "smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/FileListPage.smali"
+    def test_list_initialization_attaches_the_floating_decorator(self):
+        rel = "smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/ListBehavior.smali"
         with open(os.path.join(self.work, rel), encoding="utf-8") as fh:
             text = fh.read()
-        start = text.index(".method public initLayout()V")
+        start = text.index(".method public initRecyclerView(Landroidx/recyclerview/widget/RecyclerView;")
         body = text[start:text.index(".end method", start)]
-        stub = body.index("->initViewStub()V")
-        inset = body.index("->getPrevBottomInset()I", stub)
-        padding = body.index("Ljk/j;->initRecyclerViewPadding(Ljava/lang/Integer;)V", inset)
-        self.assertLess(stub, inset)
-        self.assertLess(inset, padding,
-                        "the floating top decoration must attach during initial setup, not wait for a "
-                        "later bottom-inset change")
+        margin_listener = body.index("->addOnMarginChangedListener(")
+        padding = body.index(
+            "ListBehavior;->initRecyclerViewPadding(Ljava/lang/Integer;)V", margin_listener)
+        lifecycle_observer = body.index("->e(Landroidx/lifecycle/a0;", padding)
+        self.assertLess(margin_listener, padding)
+        self.assertLess(padding, lifecycle_observer)
+        self.assertIn("const/4 v0, 0x0", body[margin_listener:padding],
+                      "initialise with a null inset; the path-bar reservation is not inset-dependent")
 
 
 if __name__ == "__main__":
