@@ -193,7 +193,7 @@ smali_classes3/tl/a0.smali	2043	h(Landroid/content/Context;Landroid/content/Inte
 smali_classes3/tl/w0.smali	361	b(Landroid/content/Context;Lbh/h;)V	v9	closed	
 smali_classes3/tl/w1.smali	783	c(Ljava/util/List;)Ljava/util/ArrayList;	v3	closed	
 smali_classes3/tl/w1.smali	1050	d([Landroid/net/Uri;Landroid/net/Uri;Ljava/util/List;)V	p2	closed	
-smali_classes3/uh/a.smali	1042	n(Landroid/os/Bundle;Lug/g;Landroid/os/CancellationSignal;)Landroid/database/Cursor;	v0	handed-out	handed out to gg/b.smali:1236 j(), which shows no close within 400 lines of the call - F-069
+smali_classes3/uh/a.smali	1042	n(Landroid/os/Bundle;Lug/g;Landroid/os/CancellationSignal;)Landroid/database/Cursor;	v0	handed-out	leak: gg/b.smali:1236 j() reads it (:1242, :1327, :1333) and then reassigns v14 to the list at :1441, returning it at :1589 and :1680 - no close anywhere in the 606-line method - F-069
 smali_classes3/uh/e.smali	337	a(Landroid/database/Cursor;Landroid/database/Cursor;Lug/f;)Lrg/c;	v1	closed	
 smali_classes3/wl/c.smali	666	d(Landroid/content/Context;Lbh/h;)V	v7	closed	
 smali_classes3/wl/o.smali	260	a(Landroid/content/Context;Ljava/util/List;)V	v3	closed	
