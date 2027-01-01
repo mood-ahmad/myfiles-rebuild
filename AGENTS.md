@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c96d7874116479157c46877f594123b2750c875e -->
+<!-- state_commit: 4e361fafd81f0a27cd97de17ec432ca179582e3d -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -43,7 +43,7 @@ answer with a command, never by trusting this paragraph:
     git fetch origin && git merge-base --is-ancestor origin/port/aosp origin/main && echo merged || echo NOT MERGED
     git log --oneline origin/main..origin/port/aosp | wc -l     # commits on port/aosp that main does not have
 
-- **A copy killed mid-write can leave a truncated file under the destination name.** A process kill runs no cleanup handler, so the partial file stays; the same-storage move path is atomic (a rename) and is not affected. The fix would be temp-file-then-rename in every writer, and extract runs through zip4j's own task classes, so it is at least two changes and one of them is inside a library that is re-patched on upgrade. Deliberately not taken: this is a known limitation, not a bug waiting to be found.
+- **A copy killed mid-write can leave a truncated file under the destination name.** A process kill runs no cleanup handler, so the partial file stays; the same-storage move path is atomic (a rename) and is not affected. The fix is temp-file-then-rename in the writers, and there are two of them, both app code: the copy path writes through `cg/a` and the extract path through `vj/g.D` (`vj/g.smali:227`), which opens `new FileOutputStream` on the destination itself at `:394-404` after creating the parent directories (`sn/a.f`, `:390`) - no temporary name, and `renameTo` appears zero times in every class under `vj/`. Extract does **not** go through zip4j's task classes: nothing outside the bundled library references `ExtractAllFilesTask`, `ExtractFileTask` or `UnzipUtil`, and the app's own zip tasks (`vj/b`, `vj/g`, `vj/d`, `vj/f`, instantiated at `sk/i.smali:353-370`) use zip4j only for `ZipFile`, `ZipInputStream` and the model types. So this is one change of the approved shape in each writer, not a change inside a library. Deliberately not taken **yet**, because it is decided and sequenced after the four screens - not because it is a library problem.
 
 ## The package id and the signing key are final
 
