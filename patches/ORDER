@@ -110,3 +110,4 @@ smali_classes3_OperationService_cancel_on_teardown.patch
 smali_classes3_vj_b_collection_counter.patch
 identity_resources.patch
 smali_classes3_UiUtils_analytics_ready_guard.patch
+smali_classes3_maintenance_receiver_apply.patch

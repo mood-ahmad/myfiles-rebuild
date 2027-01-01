@@ -134,6 +134,10 @@ if [ $? -eq 0 ]; then say "open work" "OK"; else say "open work" "FAILED"; print
 out=$("$PYTHON" "$ROOT/tools/guards/check_collection_counter.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "collection counter" "OK"; else say "collection counter" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3o. A broadcast receiver must not commit SharedPreferences on the main thread (D-03).
+out=$("$PYTHON" "$ROOT/tools/guards/check_main_thread_commit.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "main-thread commit" "OK"; else say "main-thread commit" "FAILED"; printf '%s\n' "$add"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

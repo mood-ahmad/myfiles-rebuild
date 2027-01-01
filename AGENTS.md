@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 535df31d44b64a485e0fdb1ed007a22b4e5c3b82 -->
+<!-- state_commit: 942b93a6bac5141b436c28a714d02f014021872f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1531,7 +1531,7 @@ because anyone copies it:
 * Each item says what closes it. "Done" means that evidence exists and is named here - a run id, a guard shown
   failing without the fix, a device log - not that someone worked on it.
 
-- **1. The audit's remaining defects.** [rows: D-03 D-04 D-05 D-06] Rows `D-03`, `D-04`, `D-05` and `D-06` in
+- **1. The audit's remaining defects.** [rows: D-04 D-05 D-06] Rows `D-03`, `D-04`, `D-05` and `D-06` in
   `PROBLEMS.md`. Closed already: `D-02`, `D-07`, `D-08`, `D-09` and `P-34` (the checker that counted strings as
   usage); `D-01` left this list when the owner decided to build OneDrive as a feature - it is item 5.
   *Closes when* every named row reads closed with its own evidence: a guard that fails without the fix and
