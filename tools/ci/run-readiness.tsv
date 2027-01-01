@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+d279e87a	build-gates,tests,pipeline,docs	8	guards: the exported surface is checked by something that runs here (F-080, F-081)
 196f2bb5	docs	3	docs: the exported surface is gated by a check verify.sh never runs (F-080)
 19aaab3f	assembler,docs	5	fix: the Suggester descriptor closes too, and the overwrite that hid it was the catchall (F-078)
 ebcc688d	docs	3	docs: the second census register-tracking attempt failed too, and the number says how badly (F-076)
