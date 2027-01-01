@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0e5d56b48a01f9375a93c6aa9af85b2bab865f04 -->
+<!-- state_commit: 02a78d9f59982e52e1fbe819b54d5223cfb5f855 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -310,10 +310,14 @@ run now, and the parked velocity note follows the current floor ratchet (44 -> 4
 
 **P-21 now has a behavioural check in the file-operations pass (2027-01-01).** Before the create/rename
 sequence, `op_sort_menu` opens Internal storage, taps the accessible `Sort by` spinner, and requires the
-actual popup to expose all four choices from `sort_by_type_menu.xml`: Name, Time, Type and Size. It captures
-`ops-sort-menu.png` and closes the popup without changing the selected sort. This tests the thing the
-geometry dump cannot establish: that the sort control is visible and tappable. The check is source-committed;
-the API 33/34 runtime verdict is pending.
+actual popup to expose all four choices from `res/menu/sort_by_type_menu.xml`: Name, Date, Type and Size. It
+captures `ops-sort-menu.png` and closes the popup without changing the selected sort. This tests the thing the
+geometry dump cannot establish: that the sort control is visible and tappable.
+
+The first version of it asserted "Time", because that is the menu item's resource (`@string/time`), and run
+`53147429585` failed a correct app on API 33 whose popup read `Name|Date|Type|Size`: `@string/time` is the
+string "Date" in this build. A check on a menu has to name the text the screen shows, not the resource behind
+it - the same mistake as a route promising a resource name.
 
 **P-21's initial-decoration call is now at the list's construction boundary (2027-01-01).** The
 API-34 probe (`53088024613`) saw `FloatingLayoutItemDecorator.getItemOffsets` run 357 times on API 33

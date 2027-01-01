@@ -385,7 +385,11 @@ op_sort_menu() {
     return
   fi
   labels=$("$PY" tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null)
-  for label in Name Time Type Size; do
+  # The menu is res/menu/sort_by_type_menu.xml: Name, @string/time, Type, Size - and `@string/time` is "Date"
+  # in this build (tree/res/values/strings.xml), so the row has to require the text a person sees, not the
+  # resource name. Run 53147429585 asserted "Time" and failed a correct app on API 33 with
+  # "Name|Date|Type|Size" on the screen.
+  for label in Name Date Type Size; do
     if ! printf '%s\n' "$labels" | grep -Fxq "$label"; then
       missing="${missing}${missing:+, }$label"
     fi
@@ -396,7 +400,7 @@ op_sort_menu() {
   sleep 1
   dump || true
   if [ -z "$missing" ]; then
-    record sort-menu "worked" "$screen" "Sort by popup opened with Name, Time, Type and Size; see ops-sort-menu.png"
+    record sort-menu "worked" "$screen" "Sort by popup opened with Name, Date, Type and Size; see ops-sort-menu.png"
   else
     fail sort-menu "$screen" "Sort by popup is missing menu choices: $missing; see ops-sort-menu.png"
   fi

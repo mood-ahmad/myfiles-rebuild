@@ -20,7 +20,11 @@ class FileOpsNativeTests(unittest.TestCase):
     def test_sort_menu_is_opened_and_all_four_choices_are_verified(self):
         self.assertIn('op_sort_menu() {', self.script)
         self.assertIn('c=$(find_text "Sort by")', self.script)
-        self.assertIn('for label in Name Time Type Size; do', self.script)
+        # The four menu items are Name, @string/time, Type, Size - and @string/time is the string "Date" in
+        # this build, which is what the popup shows. Asserting "Time" failed a correct app on API 33 in run
+        # 53147429585, so the check names the text on the screen.
+        self.assertIn('for label in Name Date Type Size; do', self.script)
+        self.assertNotIn('for label in Name Time Type Size; do', self.script)
         self.assertIn('grep -Fxq "$label"', self.script)
         self.assertIn('op_sort_menu\nop_create_folder', self.script)
         self.assertIn('ops-sort-menu.png', self.script)
