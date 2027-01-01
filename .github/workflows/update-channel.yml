@@ -133,7 +133,11 @@ jobs:
         run: |
           # Same host, same TLS, a path that does not exist: the second pass needs a URL that refuses, and
           # "the network is off" is a weaker test than "the server answered 404".
-          EXTRA_PATCHES="$PWD/tools/ci/update-404.patch $PWD/tools/ci/update-log.patch" SMOKE_STRIP_NATIVE=1 ./tools/build.sh
+          # The 404 build is the one installed when the app-paths and app-ops passes run (it is installed
+          # after the reachable one), so a probe that has to reach the operations pass has to be here, not
+          # only on the build above.
+          PROBE_SORT_INSET=${{ inputs.probe_sort_inset == 'true' && '1' || '' }} \
+            EXTRA_PATCHES="$PWD/tools/ci/update-404.patch $PWD/tools/ci/update-log.patch" SMOKE_STRIP_NATIVE=1 ./tools/build.sh
           cp build/filemanager.apk "$RUNNER_TEMP/apk-404.apk"
           echo "APK_404=$RUNNER_TEMP/apk-404.apk" >> "$GITHUB_ENV"
 
