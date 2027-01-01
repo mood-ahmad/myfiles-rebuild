@@ -255,6 +255,8 @@ prep() {
   adb shell "rm -rf $D/ops-*; mkdir -p $D/d1/d2/d3/d4/d5" </dev/null >/dev/null 2>&1
   adb shell "printf 'rotate\n' > $D/ops-rotate.txt; printf 'backop\n' > $D/ops-backop.txt; printf 'one\n' > $D/ops-alpha.txt; printf 'two\n' > $D/ops-bravo.txt; printf 'three\n' > $D/ops-charlie.txt; printf 'four\n' > $D/ops-delta.txt; printf 'five\n' > $D/ops-echo.txt; printf 'six\n' > $D/ops-foxtrot-big.txt; printf 'deep line\n' > $D/d1/d2/d3/d4/d5/deep.txt" </dev/null >/dev/null 2>&1
   adb shell "head -c 2000000 /dev/zero | tr '\\0' 'x' > $D/ops-foxtrot-big.txt" </dev/null >/dev/null 2>&1
+  # A file big enough that it cannot fit in the space left on a full volume: 200 MB against a 120 MB margin.
+  adb shell "dd if=/dev/zero of=$D/ops-hotel-big.bin bs=1048576 count=200" </dev/null >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$D/ops-alpha.txt </dev/null >/dev/null 2>&1
   record "prep" "files" "$(ls_download)"
 }
@@ -469,16 +471,28 @@ if goto_download "rot"; then
   # Run 53071280379/53072591858 both said "could not select ops-rotate.txt": the file was written to the volume
   # but the app's list had not picked it up when the step dumped. Give it a scan and a second look before
   # deciding the selection cannot be made.
-  if [ -z "$(find_text rot-download "ops-rotate.txt")" ]; then
-    # The sort step may have left the list ordered by size, which puts a 7-byte file below the fold. Put the order
-    # back to Name and look again before concluding the file is not there.
-    if tap_right_edge "rot-download" "Size, Sort by" || tap_right_edge "rot-download" "Name, Sort by"; then
-      sleep 2; dump "rot-sort"
-      tap_exact "rot-sort" "Name" >/dev/null 2>&1 || true
-      sleep 3; dump "rot-download"
+  # The list shows six rows and ops-rotate.txt is ninth by name, so it is below the fold. Scroll, then look; if it
+  # is still not on screen, rotate with the first row instead - this check is about the app surviving a rotation
+  # with a selection open, not about one particular file.
+  rot_name=ops-rotate.txt
+  if [ -z "$(find_text rot-download "$rot_name")" ]; then
+    adb shell input swipe 160 500 160 200 400 </dev/null >/dev/null 2>&1
+    sleep 2; dump "rot-scrolled"
+    if [ -z "$(find_text rot-scrolled "$rot_name")" ]; then
+      rot_name=$($PY - "$OUT/ui-rot-scrolled.xml" <<'PYEOF'
+import sys, xml.etree.ElementTree as ET
+root = ET.parse(sys.argv[1]).getroot()
+for n in root.iter():
+    d = (n.get("content-desc") or "")
+    if d.startswith("Open file, "):
+        print(d[len("Open file, "):])
+        break
+PYEOF
+)
+      record "rotation" "first visible file" "${rot_name:-none}"
     fi
   fi
-  if long_press "rot" "ops-rotate.txt"; then
+  if [ -n "${rot_name:-}" ] && long_press "rot" "$rot_name"; then
     record "rotation" "before" "$(texts rot-sheet | cut -c1-100)"
     adb shell settings put system accelerometer_rotation 0 </dev/null >/dev/null 2>&1
     adb shell settings put system user_rotation 1 </dev/null >/dev/null 2>&1
@@ -493,7 +507,7 @@ if goto_download "rot"; then
       failed=$((failed + 1))
     fi
   else
-    record "rotation" "no selection" "could not select ops-rotate.txt to rotate with"
+    record "rotation" "no selection" "could not select a file to rotate with: $(texts rot-download | cut -c1-120)"
     failed=$((failed + 1))
   fi
 fi
@@ -620,14 +634,14 @@ start_app
 avail_kb=$(adb shell df /sdcard </dev/null 2>/dev/null | tr -d '\r' | awk 'NR==2{print $4}')
 record "storage full" "free before" "${avail_kb:-?} KB"
 if [ -n "${avail_kb:-}" ] && [ "$avail_kb" -gt 200000 ]; then
-  fill_kb=$((avail_kb - 30000))
+  fill_kb=$((avail_kb - 120000))
   adb shell "dd if=/dev/zero of=/sdcard/fill.bin bs=1024 count=$fill_kb" </dev/null >/dev/null 2>&1
   after_kb=$(adb shell df /sdcard </dev/null 2>/dev/null | tr -d '\r' | awk 'NR==2{print $4}')
   record "storage full" "free after fill" "${after_kb:-?} KB"
-  adb shell 'printf "small\n" > /sdcard/Download/ops-full.txt' </dev/null >/dev/null 2>&1
+
   start_app
   if goto_download "full"; then
-    if long_press "full" "ops-full.txt"; then
+    if long_press "full" "ops-hotel-big.bin"; then
       if tap_action "full-sheet" "Copy"; then
         wait_for "full-target" "Select folder" 6 >/dev/null 2>&1 || true
         xy=$(find_exact "full-target" "d1" desc)
@@ -650,14 +664,14 @@ if [ -n "${avail_kb:-}" ] && [ "$avail_kb" -gt 200000 ]; then
         failed=$((failed + 1))
       fi
     else
-      record "storage full" "no selection" "could not select ops-full.txt"
+      record "storage full" "no selection" "could not select ops-hotel-big.bin: $(texts full-download | cut -c1-140)"
       failed=$((failed + 1))
     fi
   fi
 else
   record "storage full" "skipped" "only ${avail_kb:-?} KB free, not enough to fill safely"
 fi
-adb shell 'rm -f /sdcard/fill.bin; rm -f /sdcard/Download/ops-full.txt' </dev/null >/dev/null 2>&1
+adb shell 'rm -f /sdcard/fill.bin; rm -f /sdcard/Download/ops-hotel-big.bin' </dev/null >/dev/null 2>&1
 record "storage full" "cleaned" "$(adb shell df /sdcard </dev/null 2>/dev/null | tr -d '\r' | awk 'NR==2{print $4}') KB free"
 
 # A pass that exercises nothing is not a pass. Run 53061893214 printed "result ok - 0 of 6 operation(s)
