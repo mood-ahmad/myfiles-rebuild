@@ -312,6 +312,9 @@ def main(argv=None):
     p.add_argument("--min-sdk", type=int, default=None,
                    help="write this minSdkVersion into the manifest's uses-sdk element; the base APK "
                         "declares 36, which no non-Samsung device in the field runs")
+    p.add_argument("--remove-provider", action="append", default=None,
+                   help="remove a <provider> element entirely, by class name (the two Samsung search "
+                        "test providers are test artifacts that shipped in a release build - D-08)")
     p.add_argument("--remove-activity", action="append", default=None,
                    metavar="CLASS",
                    help="remove this activity element entirely (repeatable)")
@@ -473,6 +476,9 @@ def main(argv=None):
     for off_new, value in int_patches:
         struct.pack_into("<I", out, off_new + delta, value)
 
+    if args.remove_provider:
+        out, dropped_providers = remove_elements(bytes(out), set(args.remove_provider), element="provider")
+        print("removed provider(s): %s" % (dropped_providers,))
     out, removed = remove_elements(bytes(out), set(remove))
     for start, end in removed:
         print("removed element at %d (%d bytes)" % (start, end - start))
