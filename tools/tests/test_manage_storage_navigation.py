@@ -80,26 +80,32 @@ class ManageStorageNavigationTests(unittest.TestCase):
         with open(routes, encoding="utf-8") as fh:
             rows = [line for line in fh.read().splitlines()
                     if line.strip() and not line.lstrip().startswith("#")]
-        self.assertIn("home/downloads/first\thome/downloads\t@first\twalk probe", rows)
-        # The image viewer's screen carries no text, so any text promised here - the file's own name
-        # first among them - is satisfied by the LIST the route starts on and passes without anything
-        # opening. So this route promises a token, and the test reads the token from the table rather
-        # than naming it: naming it here is what went red twice on 2027-01-01, once when the route moved
-        # to @image-viewer and once when it moved back. What must not drift is the pair - whatever token
-        # the table names, the walk has to have a branch that judges it.
-        image = [row for row in rows if row.split("\t")[0] == "home/images/first"]
-        self.assertEqual(len(image), 1, "home/images/first must be one row in the route table")
-        parts = image[0].split("\t")
-        self.assertGreater(len(parts), 3, "home/images/first taps the first row and asserts nothing")
-        promise = parts[3].strip()
-        self.assertTrue(promise.startswith("@"),
-                        "home/images/first must promise a token, not a text the list also carries: %r"
-                        % promise)
         walk = os.path.join(ROOT, "tools", "ci", "ui-walk.sh")
         with open(walk, encoding="utf-8") as fh:
             walk_source = fh.read()
-        self.assertIn(promise + ")", walk_source,
-                      "the route promises %r and the walk has no branch that judges it" % promise)
+
+        def promise(route):
+            matches = [row.split("\t") for row in rows if row.split("\t")[0] == route]
+            self.assertEqual(len(matches), 1, "%s must be one row in the route table" % route)
+            self.assertGreater(len(matches[0]), 3, "%s asserts nothing" % route)
+            return matches[0][3].strip()
+
+        # The text viewer shows the file's own content, and the LIST the route starts on carries the file's
+        # name - so a promise that is the name passes without the viewer opening. It has to be the content.
+        downloads = promise("home/downloads/first")
+        self.assertTrue(downloads, "home/downloads/first asserts nothing")
+        self.assertNotIn("walk-probe.txt", downloads,
+                         "the promise is the file's name, which the list already carries: %r" % downloads)
+
+        # The image viewer's screen carries no text at all, so any text promised here is satisfied by the
+        # list. It promises a token, and the token must be one the walk has a branch for. Read from the
+        # table rather than named here: naming it went red twice on 2027-01-01, once when the route moved
+        # to @image-viewer and once when it moved on to @image-opened.
+        images = promise("home/images/first")
+        self.assertTrue(images.startswith("@"),
+                        "home/images/first must promise a token, not a text the list also carries: %r" % images)
+        self.assertTrue((images + ")") in walk_source,
+                        "the route promises %r and the walk has no branch that judges it" % images)
 
     def test_storage_route_requires_manage_storage_content_not_home_text(self):
         routes = os.path.join(ROOT, "tools", "ci", "routes.tsv")
