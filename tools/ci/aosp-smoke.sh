@@ -162,13 +162,20 @@ echo "launched with no crash"
 
 # P-29: exercise onNewIntent while all-files access is denied. The probe restores the grant
 # before the ordinary route walk, and keeps its own stack, UI, screenshot and logcat evidence.
+HANDOFF_FAILED=0
 if [ "${MANAGE_STORAGE_HANDOFF:-1}" = "1" ]; then
   echo "== Manage Storage permission hand-off =="
   bash tools/ci/manage-storage-handoff.sh "$PKG" "$ACT"
   HANDOFF=$?
   if [ "$HANDOFF" -ne 0 ]; then
-    echo "::error::Manage Storage permission hand-off failed"
-    exit "$HANDOFF"
+    # One probe does not get to erase the rest of the run's evidence. Runs 53210367273 and the two before it
+    # failed here on every level and exited before the walk, so the walk and the file operations - the two things
+    # that prove the app - produced nothing at all, and every row below this line went unmeasured for an hour.
+    # The probe's own verdict is kept and the job still fails, at the end, with everything else measured.
+    echo "::warning::Manage Storage permission hand-off failed ($HANDOFF); the walk continues and the job fails at the end"
+    echo "   the probe may have left the all-files grant denied; a walk that stops at permission screens is that,"
+    echo "   not a route defect - see manage-storage-handoff/ in the artifact"
+    HANDOFF_FAILED=1
   fi
 fi
 
@@ -343,4 +350,9 @@ ZIP
   else
     echo "::warning::the file operation produced no rows"
   fi
+fi
+
+if [ "$HANDOFF_FAILED" -ne 0 ]; then
+  echo "::error::Manage Storage permission hand-off failed; the walk and the file operations above still ran and their rows are the evidence for everything else"
+  exit 1
 fi
