@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 19b2e155339d1561e9158c97e0f5d45efc8c00ce -->
+<!-- state_commit: d38505f5ac9cd8bba77e283515c189b329c75ace -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -263,6 +263,23 @@ in a module that imports only `pathlib`, and the suite caught it before the push
 which is one commit too late, again. It uses the pathlib form the file already uses.
 
 ## Where the work stands (2027-01-01)
+
+**The PDF refusal is merged, and the first launch after an install is now a measurement (2027-01-01).** The
+owner's PDF-refusal series from `port/aosp` is on `main` as `1607e9ad` with his authorship, under three
+conditions that are `f3f4b760`: the refusal sentence is the string resource `port_pdf_unavailable` resolved by
+name (fallback `pdf_file_open_error`, because `RESOURCE_REBUILD=0` ships no port strings), the route
+`home/docs/pdf-refusal` proves the refusal draws on a build whose native libraries are stripped - it is
+recorded `skipped` on the native build through `tools/ci/routes.stripped.tsv`, the mirror of
+`routes.native.tsv` - and `getToolbar` returns a real Toolbar in the refusal path because AppCompat's
+`setSupportActionBar(null)` reverts to a window decor action bar this theme does not provide. `apply.sh`
+dry-runs every patch against the pristine tree, so no two patches may touch the same region of a file: the
+port strings live in `res_values_port_strings.patch`, and the Settings patch no longer carries a
+`strings.xml` hunk. `FIRST_LAUNCH=1` on the smoke workflow runs the sequence no walk has ever run - fresh
+install, nothing granted, launch, tap the dialog, grant all-files, come back - and judges the screen at 5,
+15 and 30 seconds against the home screen's eight categories, then leaves and re-enters as the control.
+Run `53166095609` reproduced an activity in front with one label on it, `My Files`, and no content
+(`PROBLEMS.md` P-31); it reached that through a refused notification permission because the pass tapped the
+dialog's message instead of its button, which `uiauto.py exact` and a grant assertion now prevent.
 
 **P-12 SCS fallback trace (2027-01-01).** The apparent call-site count was inflated by synthetic callback
 classes: the `com.samsung.android.sdk.scs.ai.language.b` and `ai.asr.tasks.a` instances used by
