@@ -1860,6 +1860,14 @@ the tree assembles: **apktool 2.11.1, `--no-res --api-level 33`, 58,937,296 byte
 the 100-patch set this branch carries, measured here, and it is the strongest evidence this box can produce - no
 device has run it.
 
+**What it would cost to pick up later.** Three of his patch files exist here under other names - his
+`SettingHome_sem_is_popover` is our five `*_sem_is_popover` patches, his `web_d_api34_guard` is our
+`smali_stream_to_list_..._web_d`, his `material_appbar_derive_dimension` is folded into our `api34_compat` - so the
+ORDER has to be reconciled by content, not by name. And four of his commits live only in `api34_compat`
+(`bfd41682`, `e69e73ac`, `b1cc7287`, `cc9485fc`): taking his 288-line version restores them and moves the floor
+ratchet off 43, which is a baseline re-derivation, not a merge. Assembled, the difference between his patch set and
+ours is 355 bytes (58,937,296 against this branch's 58,936,941), which is what those four commits weigh.
+
 **What is not done and why.** The ratchet re-derivation his `api34_compat` would force, the three ORDER mappings
 (`SettingHome_sem_is_popover` to our five `*_sem_is_popover` patches, `web_d_api34_guard` to
 `smali_stream_to_list_..._web_d`, `material_appbar_derive_dimension` folded into `api34_compat`) and the censuses on
