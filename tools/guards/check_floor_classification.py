@@ -8,7 +8,9 @@ work, an unguarded one is a crash waiting for its path - and a static count cann
 
   - one classification line per baseline line, same signature and same file, in the same order: nothing added,
     nothing dropped, nothing silently re-ordered when a site is closed;
-  - the verdict is one of guarded-in-method, guarded-at-caller, no-guard-in-method, unknown;
+  - the verdict is one of the fixed set: guarded-in-method, guarded-at-caller, guarded-by-construction,
+    no-guard-in-method, no-guard-in-callers, unguarded-app-caller, cannot-tell, unknown. `unknown` is the
+    tree not answering; `cannot-tell` is the walk not resolving, and the two are kept apart on purpose;
   - a guarded verdict names its evidence as <path>:<line> or <path>:<start>-<end>, and with --tree that path
     and line are read back: the file must exist and the cited line must carry the mechanism (SDK_INT,
     sget-boolean, Class.forName, or a branch), so a guard that moves or disappears fails here instead of
@@ -25,7 +27,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-VERDICTS = ("guarded-in-method", "guarded-at-caller", "no-guard-in-method", "unknown")
+VERDICTS = ("guarded-in-method", "guarded-at-caller", "guarded-by-construction", "no-guard-in-method",
+            "no-guard-in-callers", "unguarded-app-caller", "cannot-tell", "unknown")
 MECHANISM = re.compile(r"SDK_INT|sget-boolean|Class;->forName|if-eqz|if-nez|try_start|catch")
 
 
