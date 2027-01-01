@@ -170,6 +170,21 @@ the 18 is named in any smali string, so that hole does not change this list.
 **Done when.** Every duplicate found is either removed or explained in AGENTS.md as the one that stayed, and the
 unused list is either empty or explained.
 
+**The duplicate half, measured (2027-01-01, patched tree at `b1980b2f`).** Three questions, each mechanical:
+
+- **Does a patch and a script edit the same file?** `tools/patch_api34_calls.py` names one file, `za/e.smali`, and
+  no patch in `patches/ORDER` touches it. The other four `patch_*.py` scripts edit the manifest, `resources.arsc`
+  and the decoded tree's strings, which no patch writes. `build.sh` runs two of them twice - once to apply, once
+  with `--check` - which is one mechanism in two modes, not two mechanisms.
+- **Does more than one compat class reach the same Samsung class?** Seven app compat classes exist in the patched
+  tree (`HiddenApiCompat`, `KnoxCompat`, `SemFloatingFeatureCompat`, `SemWindowManagerCompat`, `StreamCompat`,
+  `UserIdCompat`, `VersionFieldsCompat`), and no Samsung or framework class is named by more than one of them.
+- **Do two gates judge the same thing?** `check_api_ownership.py` imports `check_guards`, so the guard-polarity
+  judgement is one implementation used twice rather than two that can disagree.
+
+What this cannot see is a second path that is neither a file nor a class - two build steps that both claim to
+prove the same property. That stays a reading pass.
+
 ## 6. The full walk's logcat and crash buffers, not just the summary
 
 **Check.** Read `walk/crashes.txt`, `walk/after-walk-crash-buffer.txt`, `walk/after-ops-crash-buffer.txt` and

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 96a5a825714e52ae3c58be42cd9e4e2da174b1b8 -->
+<!-- state_commit: b1980b2f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -275,6 +275,12 @@ is absent. The LongTextSummarizer path checks failed Tasks and reports them thro
 ConnectionManager notifies the listener when binding returns false. These are now covered by static
 regression tests. Samsung-device runtime proof is still needed; no claim is made that AOSP can execute the
 Samsung service itself.
+
+**Item 5's two halves are measured now (2027-01-01).** The unused half: 18 resources on the tree at
+`ecd36bbb` - 15 drawables and 3 strings, all Samsung's, nothing the port draws or reads. The duplicate half, on
+the patched tree at `b1980b2f`: no patch and no `patch_*.py` script edit the same file, no Samsung class is
+reached from two compat classes, and the ownership gate imports the guard judge instead of reimplementing it.
+`docs/audit-programme.md` item 5 carries the method and the counts.
 
 **The registers now say what the runs proved (2027-01-01).** Run `53132880228` at `63ef2aa6` settled five
 entries in `PROBLEMS.md` that still read "CI pending" (P-10, P-15, P-22, P-25, P-14), and `docs/audit-programme.md`
