@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0b9d4f617c6aec2fde54342093b76fac2ae35ff6 -->
+<!-- state_commit: e64b38a3cfd205dba9fa62d949ede04f67180d9a -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -78,14 +78,14 @@ at `9927fb6c` (run `53083579924`). The source preflight passed on both API 33 an
 `53080327234`; full git history is fetched before it runs (`fetch-depth: 0`). The API-33 fast emulator
 walk on `5b209e8e` reached 19 routes without a crash, but the file-operations probe exposed a native
 PDF-viewer dependency: `SpenPdfViewer` calls `SpenResources.Native_ClearResources()`, and the x86_64
-fast APK has no matching native libraries because they are intentionally stripped. The ARM64 runner
-can boot the native emulator, but the official Android SDK's Linux native build tools are x86_64-only;
-attempting to install/use them on ARM64 stops before APK build. The workflow now builds one unstripped APK
-on x86_64 and transfers it as an artifact to the native ARM64 runtime job. The unstripped APK build and artifact upload succeeded in run `53083752791`. The ARM64 job downloaded the
-APK successfully but stopped in `Enable KVM`: `udevadm trigger --name-match=kvm` returned
-`Failed to open the device 'kvm': Invalid argument`. That udev setup is now limited to x86_64; the ARM64
-job records whether `/dev/kvm` is exposed and lets the emulator action use its default native path.
-The API-34 ARM64 emulator test has not yet reached installation. Native PDF runtime verification remains pending.
+fast APK has no matching native libraries because they are intentionally stripped. The unstripped APK
+is built on x86_64 and uploaded as an artifact. A native Ubuntu ARM64 runner is not a usable emulator host
+here: `sdkmanager` reports `Failed to find package 'emulator'`, after which the action tries
+`undefined/platform-tools/adb`. The workflow now runs the unstripped ARM64 APK on an x86_64 API-35
+Google APIs emulator, using the reported ARM ABI translation path (ReactiveCircus/android-emulator-runner
+issue 458). API 33/34 remain the stripped Java-layer checks. This is a test-infrastructure change, not
+proof of native PDF/S Pen compatibility; the API-35 run must install, launch and exercise the PDF route
+before that is marked verified.
 
 **The fast preflight executes the actual source gates (2027-01-01).** It applies the ordered patches in a
 temporary copy, runs the build's API-34 compatibility patch, compares class references against the
