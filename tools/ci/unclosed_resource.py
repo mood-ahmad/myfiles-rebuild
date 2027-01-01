@@ -104,14 +104,29 @@ def scan(path, root):
             reg = nxt.split()[-1].rstrip(',')
             opened_at = j
         # what happens to the register afterwards, until it is overwritten or the method ends
-        verdict = 'unclosed'
+        verdict, note = 'unclosed', ''
         for k in range(opened_at + 1, len(lines)):
             t = lines[k].strip()
             if t.startswith('.end method') or t.startswith('.method'):
                 break
-            if t.startswith(('return-object', 'iput-object')) and reg in t.split():
+            # `'v0' in ['v0,', 'p0,']` is False: the store tests compared a bare register name against tokens
+            # that carry their trailing comma, so every handle stored in a field was reported unclosed - 12 of
+            # the executor rows were escapes that read as leaks.
+            toks = [x.rstrip(',') for x in t.split()]
+            if t.startswith(('return-object', 'iput-object')) and reg in toks:
                 verdict = 'escapes'
                 break
+            if t.startswith('sput-object') and reg in toks:
+                # A handle in a static field belongs to the class loader's lifetime, not to the method. For an
+                # executor that is the normal shape of a shared pool - `Executors.newCachedThreadPool()` into
+                # `sBackgroundExecutor` in <clinit> - and there is no path that should shut it down: shutting it
+                # down would break every later caller. That is `process-lifetime`, an answer, not `unclosed`.
+                # It is not an answer for a cursor, a stream or a database: those have no process lifetime, so a
+                # static field is where the leak lives and the family check below is what keeps them apart.
+                if fam == 'executor':
+                    verdict = 'process-lifetime'
+                    note = 'held in the static field %s for the life of the process' % toks[-1]
+                    break
             # Kotlin's use {} compiles to a catchall that closes through sg/z1.e(Closeable, Throwable), so a
             # site closed that way is closed on the exception path too - the strongest shape, not a leak.
             if t.startswith('invoke-') and 'Lsg/z1;->e(' in t and re.search(r'\{[^}]*\b%s\b' % re.escape(reg), t):
@@ -126,7 +141,7 @@ def scan(path, root):
                 break
             if re.match(r'move\S*\s', t) and t.split()[-1].rstrip(',') == reg and t.split()[0].startswith('move'):
                 break
-        out.append((os.path.relpath(path, root), i + 1, cur, fam, sig, reg, verdict, ''))
+        out.append((os.path.relpath(path, root), i + 1, cur, fam, sig, reg, verdict, note))
     return out
 
 

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c3dcd2d6a668abd4552adca616616ce41d26255a -->
+<!-- state_commit: 05200d4089e9a18b02b24b074ad05f70360ee176 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1694,13 +1694,18 @@ catch whose range brackets the open: red on the pre-fix tree naming `:401`, gree
 
 **Resources opened and never closed: a census, and the lesson it cost (2027-01-01).** `tools/ci/unclosed_resource.py`
 writes `tools/ci/unclosed-resource.tsv`: 381 opens that carry a handle, with what happens to each. Cursors 204 (182
-closed in the same method, 9 unclosed, 8 result dropped, 5 handed out), streams 27, databases 13, executors 65 (20
-shut down, 44 with no shutdown in the method), observers 10 and receivers 62 - observers and receivers judged at
-class level, because the undo lives in another method. **The lesson**: Kotlin's `use {}` compiles to a catchall
+closed in the same method, 9 unclosed, 8 result dropped, 5 handed out), streams 27, databases 13, executors 65 -
+20 shut down in the method, **20 held in a static field for the life of the process** (`process-lifetime`), 11
+stored in a field whose owner is elsewhere (`escapes`), 14 with neither - observers 10 and receivers 62, judged at
+class level because the undo lives in another method. The executor split is the classification this census was
+missing: a shared pool in `sBackgroundExecutor` is not a leak to be closed, and calling it `unclosed` made 44 rows
+read as a number instead of an answer. **The lesson**: Kotlin's `use {}` compiles to a catchall
 calling `sg/z1.e(Closeable, Throwable)`. A search for `Cursor;->close` cannot see it, so three sites were ranked as
 leaking cursors that had been closed all along; "this file contains no close" was true and the conclusion drawn from
 it was false. When a census says a file contains no close, the next question is what form the close takes in this
-language. 129 rows carry a verdict and no reading, deliberately: do not rank what has not been read.
+language. 33 rows carry the verdict `unclosed` (3 cursors, 9 databases, 14 executors, 7 streams) and 43
+observer/receiver registrations have no unregister anywhere in their class; none of them has been read line by
+line, deliberately: do not rank what has not been read.
 
 **The run-readiness table (2027-01-01).** `tools/ci/run_readiness.py` generates `tools/ci/run-readiness.tsv` from
 `git log` and the file lists: one line per commit, mapping it to the failure sites it could plausibly cause
@@ -1734,14 +1739,16 @@ nothing - the proposal with the strings is `docs/proposal-failure-visibility.md`
 `setLineHeight` guard or baseline; the four-screen milestone; and the behaviour-under-failure rows listed at the end
 of the register. None of them is an agent's to decide.
 
-**Unread and deliberately so**: 129 rows in `tools/ci/unclosed-resource.tsv` carry a verdict but no reading -
-executors with no shutdown, receivers with no unregister in their class, databases, streams. Do not rank them
-without reading them; that rule exists because this table produced two corrections in one afternoon.
+**Unread and deliberately so**: 33 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 3
+cursors, 9 databases, 14 executors with neither a shutdown nor a field holding them, 7 streams - and 43
+observer/receiver registrations have no unregister in their class. Do not rank them without reading them; that rule
+exists because this table produced two corrections in one afternoon. The 20 executors in a static field are the
+first family answered rather than counted: `process-lifetime`, with the field named in the row.
 
 **The next three things, in this order.**
-1. Teach `tools/ci/unclosed_resource.py` to mark an executor held in a `static` field or fetched from a singleton
-   as `process-lifetime` rather than `unclosed` - it turns 44 rows from a number into an answer, and it is the same
-   correction the `use` pattern forced, applied before the reading rather than after it.
+1. Wire `tools/ci/unclosed_resource.py --check` into `verify.sh` (it is the one census with a table and no gate
+   running it), then read the 33 `unclosed` rows, cursors first: a cursor left open on a large folder is the family
+   with a measured leak already confirmed in it.
 2. The cursor guard F-065 describes: every `ContentResolver.query`, `SQLiteDatabase.query` and `rawQuery` in a
    class must have a close in that class, `sg/z1.e` counted as a close, an ownership transfer allowed only by
    naming the method that closes it. Build the guard first and watch it fail on the two unread candidates

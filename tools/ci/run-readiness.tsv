@@ -1,4 +1,6 @@
 commit	site(s)	files	subject
+59e3ca24	tests,docs	4	census: an executor held in a static field is process-lifetime, and a stored handle is not unclosed
+05200d40	docs	2	register: the gate that was narrower than its name - verify.sh against the workflow's own command
 0324c03a	assembler,walk,file-ops,tests,pipeline,docs	36	merge: main at 8f3e5c57 - its route, walk and file-ops work, with four conflicts resolved by hand
 c3dcd2d6	tests,pipeline	3	verify: the regression tests run here, with the command the workflow runs, and a test holds the two files together
 401ccc11	tests	2	tests: the manifest-refs guard is loaded by path, so the suite no longer depends on import order
