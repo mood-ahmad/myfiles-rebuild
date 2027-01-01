@@ -1,42 +1,75 @@
 #!/usr/bin/env python3
-"""The operation service must cancel its registered work when it is torn down - and the activity must not.
+"""The operation service must cancel its registered work on every teardown path - and the activity must not.
 
-The defect this holds shut: onTimeout() logs and calls stopSelf() without touching the registry, and onDestroy()
-did the same, so at the platform's dataSync deadline the process could go away with operations still queued and
-a destination half written. The fix is a cancel-all in OperationService.onDestroy that goes through the app's own
-cancel path (qm/k.b(I), the call the progress dialog's cancel button makes), whose writer notices the flag and
-deletes the partial destination.
+Two defects this holds shut. `OperationService.onDestroy` logged and called super with every running operation
+still registered, so a teardown dropped the queue. And the class overrode only the API-35 `onTimeout(int, int)`
+shortService callback, never `onTimeout(int)`, which is the one the platform calls for a foreground service type
+with a time limit (`dataSync` among them) - so at the dataSync deadline the default handler ran, the app never
+stopped the service, and the queued operations died with the process.
 
-The same check holds the other direction, because the obvious wrong fix is the dangerous one: cancelling in the
-activity's teardown would turn "leaving the screen does not kill your copy" into "press back and your copy is
-cancelled". OperationDelegate.onDestroy is a bridge to super and must stay one.
+The fix is one cancel path - `cancelAllOperations()`, which cancels each registered operation through the app's
+own `qm/k.b(I)`, the call the progress dialog's cancel button makes, whose writer deletes the partial destination
+(`cg/a.smali:3924-3944`). This check reads the tree, follows a one-level call into a private method of the same
+class, and fails when:
+  - OperationService.onDestroy does not cancel before super;
+  - OperationService.onTimeout(int) is missing, or does not cancel;
+  - a cancel appears in the activity's teardown, OperationDelegate.onDestroy - leaving the screen must keep the
+    copy running, and that would turn "keeps going" into "press back and your copy dies".
 
   tools/guards/check_service_teardown.py --tree build/tree
 
-Exit 0 when both hold, 1 when they do not, 2 when a file is missing - a check that cannot run is not a pass.
+Exit 0 when all three hold, 1 when one does not, 2 when a file is missing.
 """
 import argparse
 import os
+import re
 import sys
 
 SERVICE = "smali_classes3/com/sec/android/app/myfiles/presenter/operation/OperationService.smali"
 DELEGATE = "smali_classes3/com/sec/android/app/myfiles/ui/pages/filelist/delegate/OperationDelegate.smali"
 CANCEL = "Lqm/k;->b(I)V"
 SUPER_DESTROY = "Landroid/app/Service;->onDestroy()V"
+CALL = re.compile(r"invoke-\S+ \{([^}]*)\}, L[\w/$]+;->([\w$]+)\(")
 
 
-def method_body(text, name):
-    """The lines of the first `.method ... <name>(...)` block, or None."""
-    out, depth = None, 0
+SIG = re.compile(r"\.method[^\n]*?([\w$<>]+)\(([^)]*)\)(\S+)")
+
+
+def methods(text):
+    """{name(params): body} plus {name: [bodies]}, so an overload is not mistaken for the method next to it."""
+    out, by_name, cur, body = {}, {}, None, []
     for line in text.splitlines():
-        if out is None:
-            if line.startswith(".method") and name + "(" in line:
-                out = []
+        if cur is None:
+            if line.startswith(".method"):
+                m = SIG.search(line)
+                cur, body = (m.group(1) + "(" + m.group(2) + ")" if m else None), []
             continue
         if line.startswith(".end method"):
-            return out
-        out.append(line)
-    return None
+            if cur:
+                out[cur] = "\n".join(body)
+                by_name.setdefault(cur.split("(")[0], []).append(out[cur])
+            cur = None
+            continue
+        body.append(line)
+    return out, by_name
+
+
+def cancels(body, table):
+    """Does this body cancel - directly, or through a call into a method of the same class that does?"""
+    if CANCEL in body:
+        return True
+    for line in body.splitlines():
+        m = CALL.search(line)
+        if m and m.group(2) in table:
+            for callee in table[m.group(2)]:
+                if CANCEL in callee:
+                    return True
+    return False
+
+
+def load(tree, rel):
+    with open(os.path.join(tree, rel), encoding="utf-8", errors="replace") as fh:
+        return methods(fh.read())
 
 
 def main(argv=None):
@@ -44,40 +77,43 @@ def main(argv=None):
     ap.add_argument("--tree", required=True)
     args = ap.parse_args(argv)
 
-    bodies = {}
-    for label, rel in (("service", SERVICE), ("delegate", DELEGATE)):
-        path = os.path.join(args.tree, rel)
-        try:
-            with open(path, encoding="utf-8", errors="replace") as fh:
-                text = fh.read()
-        except OSError as exc:
-            print("FAIL: %s" % exc, file=sys.stderr)
-            return 2
-        body = method_body(text, "onDestroy")
-        if body is None:
-            print("FAIL: %s has no onDestroy()" % rel)
-            return 1
-        bodies[label] = body
+    try:
+        service, service_by_name = load(args.tree, SERVICE)
+        delegate, delegate_by_name = load(args.tree, DELEGATE)
+    except OSError as exc:
+        print("FAIL: %s" % exc, file=sys.stderr)
+        return 2
 
     bad = []
-    service = bodies["service"]
-    if CANCEL not in "\n".join(service):
-        bad.append("OperationService.onDestroy does not cancel the registered operations (%s) - a teardown at the "
-                   "dataSync timeout drops the queue and leaves the destination half written" % CANCEL)
-    elif SUPER_DESTROY in "\n".join(service):
-        if "\n".join(service).index(CANCEL) > "\n".join(service).index(SUPER_DESTROY):
+    if "onDestroy()" not in service:
+        bad.append("OperationService has no onDestroy()")
+    elif not cancels(service["onDestroy()"], service_by_name):
+        bad.append("OperationService.onDestroy does not cancel the registered operations (%s) - a teardown drops "
+                   "the queue and leaves the destination half written" % CANCEL)
+    elif SUPER_DESTROY in service["onDestroy()"]:
+        body = service["onDestroy()"]
+        if body.index("cancel") > body.index(SUPER_DESTROY):
             bad.append("OperationService.onDestroy cancels only after super.onDestroy() - the service is already "
                        "torn down at that point")
-    delegate = "\n".join(bodies["delegate"])
-    if CANCEL in delegate:
+
+    if "onTimeout(I)" not in service:
+        bad.append("OperationService does not override onTimeout(int) - the dataSync deadline callback - so the "
+                   "default handler runs, the app never stops the service, and the queued operations die with the "
+                   "process")
+    elif not cancels(service["onTimeout(I)"], service_by_name):
+        bad.append("OperationService.onTimeout(int) does not cancel the registered operations (%s) before it stops"
+                   % CANCEL)
+
+    if "onDestroy()" in delegate and cancels(delegate["onDestroy()"], delegate_by_name):
         bad.append("OperationDelegate.onDestroy cancels the operations - leaving the screen would kill a running "
                    "copy, which is the defect this check exists to prevent")
+
     if bad:
         print("FAIL: the operation teardown does not hold (%d problem(s))" % len(bad))
         for b in bad:
             print("             %s" % b)
         return 1
-    print("OK: OperationService.onDestroy cancels the registered operations; the activity's teardown does not")
+    print("OK: onDestroy and onTimeout(int) both cancel the registered operations; the activity's teardown does not")
     return 0
 
 
