@@ -72,6 +72,8 @@ number to re-measure before quoting.
 | F-059 | **The short list.** A folder the collection step could not read contributed nothing to the file list and the operation went on to compress, extract or delete a shorter list than the user selected, then **reported success**. Two places made that possible: `wj/a.call()` catches the app's own `ch/c` (`wj/a.smali:155-170`), logged `"call() ] e : "` and **returned the partial list it had built**, so the future succeeded; and `vj/b.v`'s `ExecutionException` handler printed the trace and returned to the loop, so a future that did fail was dropped as well. A person who selected a folder and got an archive without its contents had no way to tell that from a folder that was empty | `wj/a.smali:120-170`; `vj/b.smali:1867-1900` | **FIXED in this branch, verification-pending**: `patches/smali_classes3_wj_a_collection_failure.patch` rethrows the `ch/c` from `call()` instead of returning the partial list, and `patches/smali_classes3_vj_b_collection_counter.patch` (extended) makes the `ExecutionException` handler unwrap the cause - rethrowing a `ch/c`, wrapping anything else in `ch/f` with `ch/a.n` (ERROR_UNKNOWN) - so the failure travels the engine's own error channel to the executor that catches `ch/c` around the operation body and sets the result's failure flag. Proved by `tools/guards/check_collection_counter.py`, which now also fails when the handler does not report the failure and when `call()` returns a partial list: **red on the counter-only tree naming both**, green on this one. Assembler gate: the 92-patch tree builds (58,935,829 bytes). **What remains**: the partial-success UI - a message that says "these files could not be read" - is a feature and is the owner's to choose; this fix makes the operation fail instead, which is the smaller promise. **Verification-pending, and this is the part a run must confirm**: the throw relies on the executor's `catch Lch/c` (hh/u:81, hh/t:198, hh/y:847, hh/k:151, hh/c:494 and the rest) wrapping every path that reaches `v()`; a path that does not would surface as an uncaught exception in the pool thread rather than a failed operation | `smali vj/`, `smali wj/`, `smali hh/` |
 
 | F-060 | **The gate that passed on nothing, in the engine.** `sn/a.d(String)` answers "is free space below the reserve" - it reads `StatFs`, takes 5% of the total clamped to 300 MB..1 GB, and returns true when free space is under that - and `sn/a.f(File)` throws `ch/f` with `ch/a.V` when it says yes, which is the free-space check that stops a copy before it starts. The catch at `sn/a.smali:352` returned `v0`, which is zero at that point, so **a `StatFs` read that threw was read as "space is fine"**: `f` did not throw, the copy started, and it failed later, mid-write, with a different error, on a volume nothing had measured. The failure mode of a check must not be "pass" - the same defect class as `check_platform_surface.py`, one layer down in the app | `sn/a.smali:291-355` (the check), `:352` (the catch), `:362-...` (`f`, which throws `ch/a.V`) | **FIXED in this branch, verification-pending**: `patches/smali_classes3_storage_space_destination.patch` (the patch that owns `sn/a.smali`) now answers low space from the exception path - `const/4 v1, 0x1; return v1` - so a volume it cannot measure is refused before anything is written. Proved by `tools/guards/check_low_space_gate.py` (in `verify.sh` step 3h), which reads the handler and fails when it does not answer "low space": **red on the tree before this patch**, green after; `tools/tests/test_low_space_gate.py` drives three cases at its exit code. Assembler gate: the 92-patch tree builds (58,935,822 bytes). **What remains**: the message the user sees is the existing out-of-storage error (`ch/a.V`), which now appears where before there was a mid-write failure - whether it should name the volume is a wording question, not a defect | `smali sn/` |
+
+| F-061 | **A failed operation is invisible.** Traced end to end after F-059: the executor's catch sets `jh/c.b = true` and `jh/c.f = <ch/c>` (`hh/c.smali:1030-1050`); `qm/g.c(jh/c)` reads both - and uses them **only for a log line**, `"onFileOperationFinished - <bool> : <ERROR_NAME>"` (`qm/g.smali:29-56`); `qm/p.c(jh/c)`, the method that builds the finish notification, **returns early when the operation failed or was canceled** (`qm/p.smali:413-417` - `if-nez` on the canceled flag and on `result.b` both jump to `:cond_5` at `:569`), and `:cond_5` only broadcasts `OPERATION_FINISHED`; `OperationFinishReceiver` handles that broadcast by logging and removing the operation data (`:200-300`) and builds no notification; and `ProgressDialogFragment.onFinishProgress()` logs, clears its callbacks and dismisses (`:2202-2260`) whether the operation failed or not. So the answer to all three questions is the same: **a failed operation produces no finish notification, no dialog message, and no toast** - the only trace is a log line with the error enum's name, which no user reads. The reason never reaches the user in words: `jh/c.f`'s `ch/a` code is mapped to a `qm/u` status by `qm/p.d(ch/a)` (`:591-696`), but that mapping is only reachable from the branch that failure skips, and the `ch/c`'s own message (`k`) is read by nobody on this path | `qm/g.smali:29-56`; `qm/p.smali:366-590`, `:413-417`, `:569-583`, `:591-696`; `OperationFinishReceiver.smali:200-300`; `ProgressDialogFragment.smali:2202-2260`; `hh/c.smali:1030-1050` | **OPEN, measured, no fix** - reads only, as asked. **The file list is the third answer and the worst**: a failed copy leaves the bytes it had written at the destination (F-043), the dialog closes and the bottom menu refreshes regardless, and the list then shows that partial file as an ordinary file - nothing in the tree marks it incomplete, because the temporary-sibling fix is F-022, decided and sequenced. So the user's next action is based on a lie: a half-written file that looks finished. Two candidate fixes, both small and both needing his choice: build the failure notification `qm/p` already has the pieces for (the `d(ch/a)` mapping and `qm/k.e` are the text path, `:591-696`), or tell the user in the dialog before it dismisses. The partial-file half is F-022's | `smali qm/`, `smali hh/`, app `ui/dialog/` |
 | F-024 | The only workflow was manual and needed a keystore, so a push ran nothing | `.github/workflows/` | FIXED `143d53dd` (`checks.yml`, toolchain-free, on push and PR) | CI |
 | F-025 | Which patch owns a file, and in what order the patches apply, was discoverable only by reading `apply.sh` and `ORDER` | `patches/` | FIXED `143d53dd` (`tools/patch_ownership.py` reading `ORDER`, `docs/patch-ownership.md`, 212 files mapped) | docs, tools |
 
@@ -1640,3 +1642,44 @@ green after; `tools/tests/test_low_space_gate.py` drives three cases at its exit
 
 Assembler gate on the 92-patch tree: builds to an APK, 58,935,822 bytes (apktool 2.11.1, `--no-res
 --api-level 33`); resources, signing, dex verification and runtime not verified.
+
+## After the fix: who reads the failure flag, and what the user sees
+
+F-059 made a failed collection set the result's failure flag instead of returning a short list. The question that
+follows is whether that flag reaches a person. Traced end to end, it does not.
+
+**The chain, with lines.** The executor's catch sets `jh/c.b = true` and `jh/c.f = <ch/c>` (`hh/c.smali:1030-1050`).
+The operation-finish callback `qm/g.c(jh/c)` reads both and uses them **for one log line** -
+`"onFileOperationFinished - <bool> : <ERROR_NAME>"` (`qm/g.smali:29-56`) - and then builds a message from the
+operation type, never from the failure. `qm/p.c(jh/c)` is the method that builds the finish notification, and it
+**returns early when the operation failed or was canceled**: `if-nez` on the canceled flag and on `result.b` both
+jump to `:cond_5` (`qm/p.smali:413-417`), and `:cond_5` (`:569-583`) sends `OPERATION_FINISHED` and returns.
+`OperationFinishReceiver` handles that broadcast by logging, maybe nudging a media scan, and removing the operation
+data (`:200-300`) - it builds no notification either. `ProgressDialogFragment.onFinishProgress()` logs, clears its
+callbacks and dismisses (`:2202-2260`), which it does whether the operation failed or not.
+
+**The three answers.**
+
+- *What the notification says for a failed operation versus a successful one*: for a successful one, a finish
+  notification with a title from `qm/k.e(id, context, qm/u.k, -1)` and a text from the same call with the status
+  `qm/p.d(errorCode)` (`qm/p.smali:427-478`). For a failed one, **nothing** - the notification is never built, and
+  what the user sees is the progress notification going away.
+- *Whether the reason reaches the user in words*: no. `jh/c.f` carries the `ch/a` code and the `ch/c`'s message
+  (`k`); the code is mapped to a `qm/u` status only by `qm/p.d(ch/a)` (`:591-696`), which lives in the branch the
+  failure skips, and the message is read by nobody on this path. The one place the reason appears is the log, as
+  the enum's name.
+- *What the file list shows for files already written*: the partial file, as an ordinary file. A failed copy leaves
+  what it wrote at the destination (F-043), the dialog closes and the bottom menu refreshes regardless
+  (`ProgressDialogFragment.onFinishProgress`, `:2245-2260`), and nothing in the tree marks the file as incomplete -
+  the temporary-sibling fix that would is F-022, decided and sequenced after the four screens. The user's next
+  action is based on a lie, and this is the half that matters most.
+
+**Why this is the finding and not the fix.** The flag is set, the code is carried, the text path exists
+(`qm/p.d(ch/a)` plus `qm/k.e`); what is missing is one branch that builds the notification when `result.b` is true,
+and one line in the dialog before it dismisses. Both are small. Both also choose words a user will read, and that
+is the owner's call, not mine - the same reason F-059 left the partial-success message on the table. So this row
+records the defect, the evidence and the two candidate shapes, and no code moves until he picks one.
+
+**What the next guard would be**, if he picks the notification: `qm/p.c` must build a notification on the failure
+branch, and the guard would read that branch the way `check_collection_counter.py` reads its handler - a tree
+where the failure branch broadcasts and returns would be red. That is the work, not the fix.
