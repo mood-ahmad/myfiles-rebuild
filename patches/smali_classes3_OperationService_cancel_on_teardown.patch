@@ -13,7 +13,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/operation/Oper
      invoke-super {p0}, Landroid/app/Service;->onDestroy()V
  
      return-void
-@@ -1295,3 +1300,68 @@
+@@ -1295,3 +1300,70 @@
  
      return-void
  .end method
