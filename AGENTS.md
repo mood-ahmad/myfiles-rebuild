@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: a5219f882b2dd3a232a43237933164e6d61c4f88 -->
+<!-- state_commit: 5de1688178aa1d55da8c080bba52c1853bb7aa43 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1545,9 +1545,10 @@ because anyone copies it:
   *Closes when* `docs/port-content-search.md` is merged first, then a walk route types a query, reads a hit from
   a `.txt` and from a PDF, reads the named failure for a file it cannot read, and a frame-timing check shows no
   main-thread stall while it searches.
-- **4. The four remaining `port5` fixes.** [rows: none yet - each gets its row when it lands] `6a359bfb`/`359bd9ad` (collection counter), `9169f320` (dataSync
-  timeout), `b67425ec` (a move whose source is already gone), `8b553ba5` (the log zip closes its descriptor),
-  in that order, each one commit.
+- **4. The `port5` fixes still to come.** [rows: none yet - each gets its row when it lands] Landed so far:
+  `6d8a170f`, `dc8b001e`, `2fab10b9` and `6a359bfb`/`359bd9ad`, each with a guard that fails without it. Still
+  open: `9169f320` (the dataSync timeout cancels too), `b67425ec` (a move whose source is already gone), and
+  `8b553ba5` (the log zip closes its descriptor on both paths), in that order, each one commit.
   *Closes when* each is merged with its guard failing on the tree without it and passing with it, its decision
   row in "What came in from the other branches" written in the same commit, and the suite green on a fresh
   decode.
