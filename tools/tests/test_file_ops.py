@@ -49,6 +49,12 @@ class FileOpsNativeTests(unittest.TestCase):
         entries = {"lib/arm64-v8a/libSPenPdfViewer.so"}
         self.assertEqual("arm64-v8a", select_pdf_abi("arm64-v8a", "arm64-v8a,armeabi-v7a", entries))
 
+    def test_rename_falls_back_to_explicit_select_mode_when_long_press_does_not_select(self):
+        self.assertIn('c=$(find_text "Select")', self.script)
+        self.assertIn('tap_node "$c"; dump || true', self.script)
+        self.assertIn('c=$(find_scroll "$FOLDER" 6)', self.script)
+        self.assertIn('no Rename action after long-press and Select fallback', self.script)
+
     def test_summary_does_not_claim_skipped_operations_were_run(self):
         self.assertIn('all runnable file operations worked', self.script)
         self.assertIn('native-only operations were skipped', self.script)

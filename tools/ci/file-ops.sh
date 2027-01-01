@@ -350,7 +350,19 @@ op_rename() {
     c=$(find_text "More options") || c=$(find_text "More")
     [ -n "$c" ] && { tap_node "$c"; dump || true; c=$(find_text "Rename"); }
   fi
-  [ -n "$c" ] || { fail rename "no Rename action on the selection or in the overflow: $(seen)" ""; return; }
+  # On API 33 the long-press can leave the row unselected while the overflow remains available.
+  # Its explicit Select action is the supported fallback: enter selection mode, tap the folder row,
+  # then look for the selection toolbar's Rename action. API 34 already reaches Rename directly.
+  if [ -z "$c" ]; then
+    c=$(find_text "Select")
+    if [ -n "$c" ]; then
+      tap_node "$c"; dump || true
+      c=$(find_scroll "$FOLDER" 6) || { fail rename "Select mode opened but $FOLDER could not be reached: $(seen)" ""; return; }
+      tap_node "$c"; dump || true
+      c=$(find_text "Rename")
+    fi
+  fi
+  [ -n "$c" ] || { fail rename "no Rename action after long-press and Select fallback: $(seen)" ""; return; }
   tap_node "$c"; sleep 1; dump || true
   # clear the field without assuming what it pre-fills
   local dels; dels=$(printf 'KEYCODE_DEL %.0s' $(seq 1 40))

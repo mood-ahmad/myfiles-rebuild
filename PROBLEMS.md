@@ -4,7 +4,7 @@
 
 
 
-Last updated: 2027-01-01, after `f0da0c01`; P-19 dispatch matrix fixed, P-20 opened for evidence-publisher URL.
+Last updated: 2027-01-01, after `95fe422a`; P-20 URL fix committed, P-21 API33 rename selection fallback added.
 
 
 
@@ -19,14 +19,15 @@ Last updated: 2027-01-01, after `f0da0c01`; P-19 dispatch matrix fixed, P-20 ope
 
 
 
-| P-19 | Dispatched aosp-smoke runs never start the smoke job | The `format()` JSON brace bug introduced in `0fcc8d25` was corrected in `4359d6fe` by doubling literal braces. The dispatch `53087081608` on `4359d6fe` created the smoke matrix job without a strategy-evaluation error. Its runtime result is tracked separately from the dispatch contract. | fixed - smoke job creation proven; runtime still pending |
 
 
 
 
-| P-19 | Dispatched aosp-smoke runs never start the smoke job | The `format()` JSON brace bug introduced in `0fcc8d25` was corrected in `4359d6fe` by doubling literal braces. The dispatch `53087081608` on `4359d6fe` created the smoke matrix job without a strategy-evaluation error. Its runtime result is tracked separately from the dispatch contract. | fixed - smoke job creation proven; runtime still pending |
 
 
 
 
-| P-20 | CI evidence publisher remote URL | API 34 run `53085525313` completed the app walk and file operations (`walk exit: 0`, `file operations exit: 0`) but the final `Publish the evidence` step failed with `URL: unbound variable`. The step passed `--remote "$URL"` without defining `URL`, even though it had `GITHUB_TOKEN` and `GITHUB_REPOSITORY`. Define an authenticated HTTPS remote from those existing values before invoking `publish-reports.sh`, and add a static workflow contract test. | cause found; fix and CI proof pending |
+
+
+| P-20 | CI evidence publisher remote URL | API 34 run `53085525313` completed the app walk and file operations (`walk exit: 0`, `file operations exit: 0`) but the final `Publish the evidence` step failed with `URL: unbound variable`. Commit `95fe422a` defines the authenticated HTTPS remote from the job's `GITHUB_TOKEN` and `GITHUB_REPOSITORY` before invoking `publish-reports.sh`; a static workflow contract test covers it. | fix committed; CI proof pending |
+| P-21 | API 33 file-operation rename harness | API 33 run `53085525313` created `/sdcard/ops-folder`, but the long-press did not expose the row selection toolbar. The harness then opened the generic overflow (`Select`, `View`, `Create folder`, `Trash`, `Settings`) and incorrectly failed rename, blocking copy/move/open-text/delete. API 34 on the same APK completed rename, copy, move, open-text and delete. Add a fallback that enters the app's explicit `Select` mode, taps the folder row, and then invokes `Rename`; this changes the test interaction, not shipped app code. | harness fix committed; API 33 proof pending |
