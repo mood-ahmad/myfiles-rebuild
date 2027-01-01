@@ -49,6 +49,16 @@ class WalkRouteTests(unittest.TestCase):
         self.assertEqual(bare, [], "an ok line has to assert something: %s" % ", ".join(bare))
 
 
+    def test_no_route_is_listed_twice(self):
+        # rows() collapses a repeated id, so a duplicate route in the table walks twice and reads as one
+        # route everywhere else. It happened: `home/docs/pdf` went in twice while a route was being restored,
+        # and nothing noticed until the count came out one higher than the expectations.
+        with open(ROUTES, encoding="utf-8") as fh:
+            ids = [line.split("\t")[0] for line in fh
+                   if line.strip() and not line.lstrip().startswith("#")]
+        dupes = sorted({i for i in ids if ids.count(i) > 1})
+        self.assertEqual(dupes, [], "these routes are listed more than once: %s" % ", ".join(dupes))
+
     def test_every_route_has_an_expected_status(self):
         # check_walk.py only judges what routes.expected.tsv names, so a route added to the table without
         # an expected status would be walked and never judged - green whatever it reported.

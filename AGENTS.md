@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 4cbe97a8e85943e2d81f57cf62de762840aabda0 -->
+<!-- state_commit: d97a201c4609d954f51be886b2916f61317d0833 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -123,6 +123,12 @@ Source app for `/Internal storage/Download/walk-probe.txt`) and `home/downloads/
 preview lists the zip's one entry and offers Cancel and Extract). Both are `ok` in `routes.expected.tsv`, so
 a screen that stops opening is a red run rather than a shorter report. `home/docs/pdf` stays a recording pass
 because the fast build cannot show it - the native judge is where its promise comes from.
+
+**The route table had a duplicate row (2027-01-01).** `home/docs/pdf` went in twice - once when the viewer
+routes landed, once while the native-APK work restored it - so the walk would have walked it twice and the
+table read as one route too many. `rows()` collapses a repeated id, so nothing else could see it. The row is
+gone and `test_no_route_is_listed_twice` now fails on any repeat, because a table whose ids are meant to be
+unique needs a check that says so.
 
 ## Where the work stands (2027-01-01)
 
