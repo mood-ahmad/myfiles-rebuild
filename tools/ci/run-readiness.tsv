@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+ebcc688d	docs	3	docs: the second census register-tracking attempt failed too, and the number says how badly (F-076)
 6c65462f	assembler,docs	5	fix: two of the five SCS descriptors are closed where the register traced (F-078)
 99ebc884	docs	4	docs: mq/e's pool is process-lifetime by ownership chain, not a leak (F-079)
 6f49cd76	docs	3	docs: the five SCS descriptor rows are leaks, settled outside the tree (F-078)
