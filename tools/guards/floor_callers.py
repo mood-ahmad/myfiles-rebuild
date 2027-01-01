@@ -11,7 +11,7 @@ name match. A column that is mostly unknown is a true column.
 
   tools/guards/floor_callers.py --tree build/tree --site 'Landroid/widget/TextView;->setLineHeight(IF)V'
 """
-import argparse, collections, glob, os, re
+import argparse, collections, glob, os, re, sys
 
 INV = re.compile(r'invoke-\S+ \{([^}]*)\}, (L[\w/$]+;)->([\w$<>]+)\(')
 CAST = re.compile(r'check-cast [vp](\d+), (L[\w/$]+;)')
@@ -69,33 +69,89 @@ def load(tree):
     return frames, sup, impl
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--tree", required=True)
-    ap.add_argument("--site", action="append", required=True)
-    args = ap.parse_args()
-    frames, sup, impl = load(args.tree)
+def norm_site(site):
+    """Accept both smali form (Landroid/widget/TextView;->setLineHeight(IF)V) and the baseline's
+    (android/widget/TextView->setLineHeight(IF)V, no L...; wrapper and no return type)."""
+    cls, meth = site.split("->", 1)
+    if not cls.startswith("L"):
+        cls = "L" + cls.replace(".", "/") + ";"
+    return cls, meth.split("(")[0]
+
+
+def count(frames, sup, impl, site):
+    """(resolved, unknown) for one site. `resolved` counts a frame only when the receiver's declared type is the
+    declaring class or a subclass/implementor of it. `unknown` counts a same-named invoke whose receiver type is
+    not declared near it - reported as unknown, never folded into either side."""
+    cls, name = norm_site(site)
 
     def is_a(t, want):
         seen = set()
         while t and t not in seen:
-            if t == want: return True
+            if t == want:
+                return True
             seen.add(t)
             t = sup.get(t)
         return False
 
-    for site in args.site:
-        cls, meth = site.split("->")
-        name = meth.split("(")[0]
-        real = unknown = 0
-        for key, (f, line, invokes) in frames.items():
-            for c, n, rtype in invokes:
-                if n != name: continue
-                if rtype is None:
-                    if c == cls: unknown += 1
-                elif is_a(rtype, cls):
-                    real += 1
-        print("%s\t%d\t%d" % (site, real, unknown))
+    real = unknown = 0
+    for key, (f, line, invokes) in frames.items():
+        for c, n, rtype in invokes:
+            if n != name:
+                continue
+            if rtype is None:
+                if c == cls:
+                    unknown += 1
+            elif is_a(rtype, cls):
+                real += 1
+    return real, unknown
+
+
+def tsv_sites(path):
+    out = []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip() or line.startswith("#"):
+                continue
+            out.append(line.split("\t")[0])
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--site", action="append", default=[])
+    ap.add_argument("--tsv", help="read the sites from column 1 of a classification tsv instead of --site")
+    ap.add_argument("--write", metavar="PATH",
+                    help="rewrite PATH with two appended columns: callers_resolved, callers_unknown")
+    args = ap.parse_args()
+    frames, sup, impl = load(args.tree)
+
+    sites = list(args.site)
+    if args.tsv:
+        sites += tsv_sites(args.tsv)
+    if not sites:
+        ap.error("no sites: pass --site or --tsv")
+
+    results = [(s,) + count(frames, sup, impl, s) for s in sites]
+    for s, real, unknown in results:
+        print("%s\t%d\t%d" % (s, real, unknown))
+
+    if args.write:
+        by_site = {s: (r, u) for s, r, u in results}
+        out = []
+        with open(args.write, encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip() or line.startswith("#"):
+                    out.append(line.rstrip("\n"))
+                    continue
+                cols = line.rstrip("\n").split("\t")
+                while len(cols) > 5:
+                    cols.pop()
+                r, u = by_site.get(cols[0], ("", ""))
+                out.append("\t".join(cols + [str(r), str(u)]))
+        with open(args.write, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(out) + "\n")
+        print("wrote %d columns into %s" % (2, args.write), file=sys.stderr)
 
 
 if __name__ == "__main__":

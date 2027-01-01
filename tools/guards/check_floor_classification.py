@@ -14,7 +14,11 @@ work, an unguarded one is a crash waiting for its path - and a static count cann
   - a guarded verdict names its evidence as <path>:<line> or <path>:<start>-<end>, and with --tree that path
     and line are read back: the file must exist and the cited line must carry the mechanism (SDK_INT,
     sget-boolean, Class.forName, or a branch), so a guard that moves or disappears fails here instead of
-    leaving a classification describing code that is no longer there.
+    leaving a classification describing code that is no longer there;
+  - every row carries its caller counts as two columns, callers_resolved and callers_unknown, and with --tree
+    those two numbers are recomputed by tools/guards/floor_callers.py and compared: a count that no longer
+    matches what the tree says fails here. The column exists because a site with no caller is finished work and
+    a site with a caller is a crash on that path, and a number typed into the file cannot tell you which.
 
 Exit 0 when it all agrees, 1 when it does not, 2 when a file is missing.
 
@@ -68,6 +72,10 @@ def main(argv=None):
     if len(baseline) != len(guards):
         bad.append("the baseline has %d line(s) and the classification has %d" % (len(baseline), len(guards)))
     for (bn, brow), (gn, grow) in zip(baseline, guards):
+        if len(grow) < 7:
+            bad.append("line %d: no caller columns (want sig, file, verdict, mechanism, evidence, "
+                       "callers_resolved, callers_unknown)" % gn)
+            continue
         if len(grow) < 3:
             bad.append("line %d of the classification is not sig<TAB>file<TAB>verdict" % gn)
             continue
@@ -75,6 +83,9 @@ def main(argv=None):
             bad.append("line %d: baseline %r in %r, classified %r in %r" % (gn, brow[0], brow[1], grow[0], grow[1]))
         if grow[2] not in VERDICTS:
             bad.append("line %d: %r is not one of %s" % (gn, grow[2], ", ".join(VERDICTS)))
+        for idx, label in ((5, "callers_resolved"), (6, "callers_unknown")):
+            if not re.match(r"^\d+$", grow[idx].strip()):
+                bad.append("line %d: %s is %r, not a count" % (gn, label, grow[idx]))
         if grow[2].startswith("guarded"):
             evidence = grow[4] if len(grow) > 4 else ""
             parsed = parse_evidence(evidence)
@@ -93,6 +104,15 @@ def main(argv=None):
                         bad.append("line %d: %s:%d is past the end of the file (%d lines)" % (gn, path, start, len(lines)))
                     elif not MECHANISM.search("".join(lines[start - 1:end])):
                         bad.append("line %d: %s:%d no longer carries a guard mechanism" % (gn, path, start))
+    if args.tree and not bad:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import floor_callers
+        frames, sup, impl = floor_callers.load(args.tree)
+        for gn, grow in guards:
+            real, unknown = floor_callers.count(frames, sup, impl, grow[0])
+            if (str(real), str(unknown)) != (grow[5].strip(), grow[6].strip()):
+                bad.append("line %d: the file says %s resolved / %s unknown caller(s) for %s, the tool resolves "
+                           "%d / %d" % (gn, grow[5].strip(), grow[6].strip(), grow[0], real, unknown))
     if bad:
         print("FAIL: the floor classification does not describe the baseline (%d problem(s))" % len(bad))
         for b in bad:

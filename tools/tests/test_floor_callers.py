@@ -14,6 +14,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TOOL = os.path.join(ROOT, "tools", "guards", "floor_callers.py")
+CHECK = os.path.join(ROOT, "tools", "guards", "check_floor_classification.py")
 
 TREE = {
     "smali/p/Foo.smali": ".class public Lp/Foo;\n.super Ljava/lang/Object;\n.method public bar()V\n    .locals 0\n    return-void\n.end method\n",
@@ -48,6 +49,43 @@ class TypeResolvedCallerTests(unittest.TestCase):
         site, real, unknown = got.stdout.strip().split("\t")
         self.assertEqual("1", real, "the check-cast caller is the only real one")
         self.assertEqual("0", unknown, "the decoy must not count, and nothing here is unknown")
+
+    def test_the_tsv_column_is_read_back_and_a_wrong_count_fails(self):
+        """The column is worth having only if something recomputes it. Build the two files from the tree, let the
+        check pass, then change one number the way a stale edit would and require the check to name it."""
+        with tempfile.TemporaryDirectory() as d:
+            for path, body in TREE.items():
+                full = os.path.join(d, path)
+                os.makedirs(os.path.dirname(full), exist_ok=True)
+                open(full, "w").write(body)
+            baseline = os.path.join(d, "baseline.tsv")
+            guards = os.path.join(d, "guards.tsv")
+            open(baseline, "w").write("p/Foo->bar()V\tsmali/p/Caller.smali\n")
+            open(guards, "w").write("p/Foo->bar()V\tsmali/p/Caller.smali\tunguarded-app-caller\t-\t-\t0\t0\n")
+            wrote = subprocess.run([sys.executable, TOOL, "--tree", d, "--tsv", guards, "--write", guards],
+                                   capture_output=True, text=True)
+            self.assertEqual(0, wrote.returncode, wrote.stderr)
+            good = open(guards).read().strip().split("\t")
+            self.assertEqual(["p/Foo->bar()V", "smali/p/Caller.smali", "unguarded-app-caller", "-", "-", "1", "0"], good,
+                             "the writer must put the tool's own numbers in the last two columns")
+
+            ok = subprocess.run([sys.executable, CHECK, "--baseline", baseline, "--guards", guards, "--tree", d],
+                                capture_output=True, text=True)
+            self.assertEqual(0, ok.returncode, ok.stdout + ok.stderr)
+
+            tampered = os.path.join(d, "tampered.tsv")
+            open(tampered, "w").write(open(guards).read().replace("\t1\t0", "\t2\t0"))
+            bad = subprocess.run([sys.executable, CHECK, "--baseline", baseline, "--guards", tampered, "--tree", d],
+                                 capture_output=True, text=True)
+            self.assertEqual(1, bad.returncode, "a count that disagrees with the tree must fail the check")
+            self.assertIn("the tool resolves 1 / 0", bad.stdout)
+
+            dropped = os.path.join(d, "dropped.tsv")
+            open(dropped, "w").write("p/Foo->bar()V\tsmali/p/Caller.smali\tunguarded-app-caller\t-\t-\n")
+            gone = subprocess.run([sys.executable, CHECK, "--baseline", baseline, "--guards", dropped],
+                                  capture_output=True, text=True)
+            self.assertEqual(1, gone.returncode, "a row with no caller columns must fail the check")
+            self.assertIn("no caller columns", gone.stdout)
 
 
 if __name__ == "__main__":

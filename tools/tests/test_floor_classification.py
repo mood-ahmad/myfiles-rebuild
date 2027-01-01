@@ -41,16 +41,16 @@ class FloorClassificationTests(unittest.TestCase):
         self.assertIn("the baseline has 1 line(s) and the classification has 0", got.stdout)
 
     def test_a_reordered_or_different_site_fails(self):
-        got = run([BASE], ["android/x/Y->other()V\tsmali_classes2/a/b.smali\tunknown\t\t-"])
+        got = run([BASE], ["android/x/Y->other()V\tsmali_classes2/a/b.smali\tunknown\t\t-\t0\t0"])
         self.assertEqual(1, got.returncode)
 
     def test_a_verdict_outside_the_set_fails(self):
-        got = run([BASE], [BASE + "\tprobably-fine\t\t-"])
+        got = run([BASE], [BASE + "\tprobably-fine\t\t-\t0\t0"])
         self.assertEqual(1, got.returncode)
         self.assertIn("is not one of", got.stdout)
 
     def test_a_guarded_verdict_without_evidence_fails(self):
-        got = run([BASE], [BASE + "\tguarded-in-method\tSDK_INT branch\t-"])
+        got = run([BASE], [BASE + "\tguarded-in-method\tSDK_INT branch\t-\t0\t0"])
         self.assertEqual(1, got.returncode)
         self.assertIn("must name its evidence", got.stdout)
 
@@ -59,7 +59,7 @@ class FloorClassificationTests(unittest.TestCase):
             os.makedirs(os.path.join(tree, "smali_classes2", "a"))
             open(os.path.join(tree, "smali_classes2", "a", "b.smali"), "w").write(
                 ".method public z()V\n    nop\n.end method\n")
-            got = run([BASE], [BASE + "\tguarded-in-method\tSDK_INT branch\tsmali_classes2/a/b.smali:2"], tree=tree)
+            got = run([BASE], [BASE + "\tguarded-in-method\tSDK_INT branch\tsmali_classes2/a/b.smali:2\t0\t0"], tree=tree)
             self.assertEqual(1, got.returncode)
             self.assertIn("no longer carries a guard mechanism", got.stdout)
 
