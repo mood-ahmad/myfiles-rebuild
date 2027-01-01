@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: da40f91190b00db35ad80333607dce015a00372a -->
+<!-- state_commit: 2f771340ebf25bc78fb1c4ad1c15705b7e28abe8 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -788,8 +788,8 @@ against a working copy that had an earlier version of the same change in it, so 
 any offset - the gate said so before the build reached step 4.
 
 **Dropped, not guessed at.** Rebuilding it would mean inventing the code it was diffed against, so the patch
-and its ORDER line are gone (`patches/ORDER` is one shorter), and `tools/tests/test_sem_blur_compat.py` skips itself with the
-reason instead of failing on a missing file. If the blur compat is wanted, it needs regenerating with
+and its ORDER line are gone (`patches/ORDER` is one shorter). `tools/tests/test_sem_blur_compat.py` checks the
+compat where it now lives - inside the two patches that own those files - instead of failing on a missing one. If the blur compat is wanted, it needs regenerating with
 `tools/mkpatch.sh` from a clean decode, into the patch that already owns each file.
 
 ### The first edge case found a harness defect, not an app one
@@ -827,18 +827,6 @@ so nothing in the tree moved:
 
 The five that read a built APK - `check_resource_ids`, `check_content_authorities`, `check_manifest_refs`,
 `check_update_asset`, `check-release` - need a build with the fault planted, which is the next pass.
-
-### Four more gates proved to fail
-
-Plant the fault, watch the gate refuse, revert - in copies of a fresh decode, so the tree did not move:
-
-- `check_sequenced_collections.py`: a planted `List.getFirst()` - names the site and the Android-era equivalent.
-- `check_classvalue_probe.py`: the `vu/l;->a:Z` probe renamed - "constructs a cache with no branch on the vu/l probe flag", three sites.
-- `check_class_refs.py`: `EventCallback.smali` deleted - names the class and the five sites that still point at it.
-- `check_walk.py`: a route removed from the table - "expected X, the walk never reported it".
-
-The five that read a built APK - `check_resource_ids`, `check_content_authorities`, `check_manifest_refs`,
-`check_update_asset`, `check-release` - need a build with the fault planted, which is the next pass.
 `docs/audit-programme.md` carries the table with the exact fault and the exact message for each.
 
 ### The audit programme, and the first route it caught
@@ -851,8 +839,8 @@ duplicated mechanisms, the full logcat and crash buffers, file operations under 
 Its first item found four routes that were expected `ok` with nothing asserted: `home`, `home/videos`,
 `home/recent` and `settings/bottom`. Three now promise a text only their screen carries - `Utilities`, the
 Videos empty-state sentence, and `About My Files` (which sits below the fold, so it also proves the scroll).
-`home/recent` has no such text - its only distinguishing label is the date header, which is content - so it
-reports `unverified`.
+`home/recent` had no such text at that point - its only distinguishing label is the date header, which is
+content - and it reports `unverified` no longer: it promises `Today` now (P-10, run `53132880228`).
 
 And the walk itself now refuses to call that `ok`: an empty expect column records `unverified` with "no expect
 text: nothing on this screen was asserted", the same shape as `@blank-screen`. `tools/tests/test_walk_routes.py`
