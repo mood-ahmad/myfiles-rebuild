@@ -15,3 +15,5 @@ keystore/
 !tree/unknown/META-INF/com/android/build/
 !tree/unknown/META-INF/com/android/build/gradle/
 !tree/unknown/META-INF/com/android/build/gradle/app-metadata.properties
+.run-lock
+.run-lock.breaks

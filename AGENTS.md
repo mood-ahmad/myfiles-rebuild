@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b27321e951af1a81a9323540d88aedb70ce25f8a -->
+<!-- state_commit: a79f6228d1fe9dcea95223e53a291fca5393fa26 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -367,6 +367,25 @@ commit a new hash, so a marker written from the pre-amend HEAD names a commit th
 this repository", and the run dies in preflight before the APK. That happened twice tonight, at `0b9d4f61`
 and at `f195bd6f`. `tools/pipeline/stamp-agents.sh --amend` now derives the marker from `HEAD^` and refuses
 if the named commit is not an ancestor of the amended HEAD.
+
+**One run at a time, and the lock is not optional.** `tools/pipeline/run-lock.sh acquire --note "..."` at the
+top of a run, `release --id` at the end of it. A run that finds a fresh lock prints `DEFER` and exits without
+touching anything; a lock older than 45 minutes is stale, is broken, and the break is appended to
+`.run-lock.breaks` with the id that held it, so a lock that keeps going stale is visible. This exists because
+two runs in one tree cost the same thing four times tonight - the AGENTS marker written from a HEAD another
+run then amended, P-21 rewritten under a row being edited, and a push claiming a change its commit did not
+carry. `tools/pipeline/test-run-lock.sh` proves all of it, including that a deferral changes nothing.
+
+**Read before you write, and read the file back after.** Any file another run may have touched in the last
+hour - `AGENTS.md`, `PROBLEMS.md`, `REVIEW.md`, a workflow, a guard - is read immediately before the edit, and
+the edit is confirmed by reading the file after it. The one failure that matters is a claim the tree does not
+support, and a commit message that describes work its commit does not carry is exactly that. It happened at
+`b27321e9`: the message said P-21 carried a measurement, another run had rewritten the row in the same
+minutes, and the edit silently did not apply.
+
+**The review of the other branch runs at the end of a normal run, not as its own wake.** Doing it from a
+separate wake is what put two runs in the same files. The hourly wake is a fallback for a quiet hour: when it
+fires and the lock is held, it defers.
 
 **This commit exists because the build refused the four before it.** They built, assembled, signed and were
 refused by the AGENTS.md freshness gate: "AGENTS.md was last changed at b2db70b4 and HEAD is 4 commits past
