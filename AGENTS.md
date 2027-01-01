@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b87d9f8ee628d421c842c1541b78cfdad459bf0b -->
+<!-- state_commit: 7c9f24af2e37fd6a2b4b77b776f44ae7f98a98fb -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1854,6 +1854,14 @@ nothing - the proposal with the strings is `docs/proposal-failure-visibility.md`
 **Open with the owner**: push (himself or a write-scoped token in the vault); F-061's channel and strings;
 `setLineHeight` guard or baseline; the four-screen milestone; and the behaviour-under-failure rows listed at the end
 of the register. None of them is an agent's to decide.
+
+**The exported surface, and the correction it needed.** `verify.sh` step 3o checks the decoded manifest's
+exported components. Its first run named five that are exported without a permission - and all five are
+already handled by the build: `tools/identity/patch_manifest.py` removes the three androidx.test activities
+outright (`DEFAULT_REMOVE`) and `build.sh:254`-`:255` unexports both receivers. The guard was reading the
+pre-patch manifest because this box has no built manifest to read. That is the finding: a gate pointed at the
+wrong artifact is worth less than no gate, because it reads either way. The five lines in
+`tools/manifest-exported-baseline.txt` are an artifact of the input and the file says so.
 
 **Unread and deliberately so**: 22 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 1
 cursor (F-076, where the guard and the census disagree and the guard is right), 14 executors read into three shapes (F-079): two held by the instance, two
