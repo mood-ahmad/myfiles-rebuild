@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0dd17385efcd934e3f2f1d1657a14e07224bc684 -->
+<!-- state_commit: 0adb85e7879bfdb8ba87e1aa480933533ad4ff61 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -175,6 +175,15 @@ workflows with `yaml`, and the Python job installs nothing, so it failed with `M
 named 'yaml'` on every push from `eb081c2c` until this. Local runs were green because this machine happens to
 have PyYAML, which is exactly why a green local suite is not evidence about CI. The job now installs what its
 tests import, and the step says why.
+
+**Two edge-case rows said something they had not proved (2027-01-01).** Run `53108735315` recorded
+`create-empty-name` as `refused` while the screen still said `Create folder|Folder 1|Cancel|Create`: the dialog
+pre-fills the name, so nothing was ever confirmed empty. The row clears the field first now, and a name that
+appears after an empty confirm fails it. `create-quoted-name` recorded `refused` while the screen said `New
+item added` and the directory held `opsq` - the quote never reached the app, so the row was calling a name it
+never asked for a refusal. It compares the directory now and reports `cannot-type` with the name the app
+actually received. `open-after-delete` was honest: the app refreshed the list and stayed up. The summary line
+no longer says "every file operation worked" while a row was skipped or could not be typed.
 
 ## Where the work stands (2027-01-01)
 

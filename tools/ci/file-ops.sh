@@ -150,6 +150,7 @@ row_missing() {  # row_missing <name> <max swipes>: why a row was not reached, w
   fi
 }
 listing() { adb shell ls -1 "$1" </dev/null 2>/dev/null | tr -d '\r' | paste -sd' ' -; }
+listing_lines() { adb shell ls -1 "$1" </dev/null 2>/dev/null | tr -d '\r'; }
 freeblocks() { adb shell df -k /sdcard </dev/null 2>/dev/null | awk 'NR==2{print $4}' | tr -d '\r'; }
 
 # A node by its text: exact first, then case-insensitive, because this build's menus are not consistent
@@ -678,25 +679,36 @@ op_create_empty_name() {
   open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
   before=$(listing "$ROOT")
   open_create_dialog || { record "$label" "wall" "no create-folder entry; screen: $(seen)" "no directory check made"; return; }
-  # Nothing is typed: the row is what happens when a person opens the dialog and confirms it with the field
-  # empty. Either the button refuses to fire or the app creates something - both are answers, and the
-  # directory says which. A crash is the only failure that needs no interpretation.
-  tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button with the field empty: $(seen)" "no directory check made"; return; }
+  # The field is not empty when the dialog opens - it pre-fills "Folder 1" - so "confirm it empty" has to
+  # clear it first, or the row would be about the default name. Run 53108735315 showed exactly that: the
+  # screen was still `Create folder|Folder 1|Cancel|Create`, and the row called the default name an empty one.
+  local dels; dels=$(printf 'KEYCODE_DEL %.0s' $(seq 1 40))
+  adb shell input keyevent KEYCODE_MOVE_END $dels </dev/null >/dev/null 2>&1
+  sleep 1; dump || true
+  if seen | grep -qF "Folder 1"; then
+    record "$label" "wall" "the name field still carries its default: $(seen)" "no directory check made"
+    back; sleep 1; dump || true
+    return
+  fi
+  tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button with the field cleared: $(seen)" "no directory check made"; return; }
   sleep 2; dump || true
   screen=$(seen)
   if ! alive; then capture_crash; fail "$label" "the process died on an empty name" ""; return; fi
   after=$(listing "$ROOT")
   if [ "$before" = "$after" ]; then
-    record "$label" "refused" "$screen" "the listing is unchanged after confirming an empty name: $(printf '%s' "$after" | cut -c1-200)"
+    record "$label" "refused" "$screen" "the field was cleared and the listing is unchanged: $(printf '%s' "$after" | cut -c1-200)"
   else
+    # A new entry after an empty confirm is a finding, whichever way it got there: either the app made a
+    # folder nobody named, or the clear did not land and this row tested something else. The name says which.
     fail "$label" "$screen" "the directory changed: before '$before' after '$after'"
   fi
   back; sleep 1; dump || true
 }
 
 op_create_quoted_name() {
-  local label=create-quoted-name c screen
+  local label=create-quoted-name c screen before
   open_storage || { record "$label" "wall" "could not reach the folder browser; screen: $(seen)" "no directory check made"; return; }
+  before=$(listing_lines "$ROOT")
   open_create_dialog || { record "$label" "wall" "no create-folder entry; screen: $(seen)" "no directory check made"; return; }
   # A double quote is the character a name field most often trips on. It has to reach the device shell
   # inside single quotes, or adb's own shell eats it and the app is tested with a name nobody typed.
@@ -710,7 +722,17 @@ op_create_quoted_name() {
   if exists "$ROOT/$QUOTED"; then
     record "$label" "worked" "$screen" "ls -d '$ROOT/$QUOTED' exists after ${WAITED}s"
   else
-    record "$label" "refused" "$screen" "no '$ROOT/$QUOTED'; ls $ROOT: $(listing "$ROOT" | cut -c1-200)"
+    # Run 53108735315 recorded `refused` while the screen said `New item added` and the directory held
+    # `opsq`: the quote never arrived, so the app was asked for a different name and the row called that a
+    # refusal. A name that appears and was not asked for is the one outcome this may not record as quiet.
+    newname=$(listing_lines "$ROOT" | grep -vxF -- "$(printf '%s' "$before")" | head -1)
+    if [ -n "$newname" ]; then
+      record "$label" "cannot-type" "$screen" \
+        "asked for 'ops\"q' and the device holds '$newname': adb cannot deliver the quote, so this case needs a different harness (cleaned up)"
+      adb shell rm -rf "$ROOT/$newname" </dev/null >/dev/null 2>&1
+    else
+      record "$label" "refused" "$screen" "no '$ROOT/$QUOTED' and nothing new appeared; ls $ROOT: $(listing "$ROOT" | cut -c1-200)"
+    fi
   fi
 }
 
@@ -765,8 +787,10 @@ if [ "$FAILED" -ne 0 ]; then
   echo "::error::a file operation did not work; see $OUT/fileops.txt for the screen and the device evidence"
   exit 1
 fi
-if awk -F'\t' '$2=="skipped"{found=1} END{exit !found}' "$OUT/fileops.txt"; then
-  echo "all runnable file operations worked; native-only operations were skipped when the matching ABI library was absent"
+# The summary has to say what was not run, or "every file operation worked" covers rows that never happened.
+notrun=$(awk -F'\t' '$2=="skipped"||$2=="cannot-type"{printf "%s (%s), ", $1, $2}' "$OUT/fileops.txt" | sed 's/, $//')
+if [ -n "$notrun" ]; then
+  echo "all runnable file operations worked; not run or not typable: $notrun"
 else
   echo "every file operation worked, checked on the device"
 fi

@@ -69,9 +69,11 @@ class FileOpsNativeTests(unittest.TestCase):
         self.assertIn('c=$(find_scroll "$FOLDER" 6)', self.script)
         self.assertIn('no Rename action after long-press and Select fallback', self.script)
 
-    def test_summary_does_not_claim_skipped_operations_were_run(self):
+    def test_summary_does_not_claim_skipped_or_untyped_operations_were_run(self):
+        # "every file operation worked" may not cover a row that was skipped, or one the harness could not
+        # type: run 53108735315 recorded a name the app never received, and the row called it a refusal.
         self.assertIn('all runnable file operations worked', self.script)
-        self.assertIn('native-only operations were skipped', self.script)
+        self.assertIn('$2=="skipped"||$2=="cannot-type"', self.script)
 
 
 if __name__ == "__main__":

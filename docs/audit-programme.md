@@ -176,16 +176,18 @@ limit (`create-special-name`, `create-long-name`). Covered without a row of its 
 file - the move step meets the "Skip | Replace | Rename" dialog and answers Replace, and it is judged by the
 device (the file is in the destination and gone from the source). The caveat is worth writing down: both files
 are the same probe copied from the same source, so the check cannot prove the bytes were rewritten - only that
-the move happened rather than being skipped. Rows added 2027-01-01: an empty name (`create-empty-name` - the dialog is
-confirmed with the field empty and the directory listing decides whether anything was made), a name with a
-double quote in it (`create-quoted-name` - typed through the device shell, because adb's own shell eats an
-unquoted quote and the app would be tested with a name nobody typed), and delete-then-open
-(`open-after-delete` - the row is on screen, `adb shell rm` removes the file underneath it, and the tap has
-to leave the app alive and say something). Two cases are not rows, and this is why rather than an omission:
-non-ASCII cannot be typed by `adb input text` at all, so a row would test the harness rather than the app;
-and a permission failure needs a directory the app cannot write, which the emulator's shared storage does not
-provide - `chmod` on `/sdcard` is a no-op there, so any row would be theatre. If either is wanted, it needs a
-device or a mount where the condition can actually be created, and that is a decision, not a script change.
+the move happened rather than being skipped. Rows added 2027-01-01, and what the device said about them (run `53108735315`):
+an empty name (`create-empty-name`) - the dialog opens with `Folder 1` already in the field, so the row clears
+it first and only then confirms; the listing decides, and a name appearing after an empty confirm fails the
+row. Delete-then-open (`open-after-delete`) - the row is on screen, `adb shell rm` removes the file underneath
+it, the tap has to leave the app alive, and the app refreshed the list. A name with a double quote
+(`create-quoted-name`) - the first version asked for `ops"q`, the app created `opsq`, and the row called that
+a refusal; a name that appears and was not asked for may not be recorded as quiet, so the row now compares the
+directory and reports `cannot-type` with the name the app actually received. That is the same finding as
+non-ASCII: `adb input text` cannot deliver these characters, so both need a different harness (an IME, or a
+file pushed with the name already on it) rather than a script tweak. A permission failure is not a row either:
+it needs a directory the app cannot write, and `chmod` on the emulator's `/sdcard` is a no-op, so the row would
+be theatre. Those three are decisions for the owner, not gaps in the script.
 
 **Done when.** Each case has a row in `walk/fileops.txt` with the device-side evidence, at both API levels.
 
