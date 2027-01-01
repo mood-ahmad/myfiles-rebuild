@@ -126,6 +126,9 @@ if [ "${WALK:-1}" = "1" ]; then
   # path are never exercised. One small file in Download is enough to give the list a row; it is named
   # so it is obvious in a screenshot that the walk put it there.
   adb shell mkdir -p /sdcard/Download </dev/null >/dev/null 2>&1
+  # The emulator can retain a probe from an earlier walk. Clear it before seeding this run, or @first
+  # can open a stale PNG instead of the text file whose content this route asserts.
+  adb shell rm -f /sdcard/Download/walk-probe.* </dev/null >/dev/null 2>&1
   printf 'walk probe\n' > /tmp/walk-probe.txt
   adb push /tmp/walk-probe.txt /sdcard/Download/walk-probe.txt </dev/null >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \

@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 ROUTES = os.path.join(ROOT, "tools", "ci", "routes.tsv")
 EXPECTED = os.path.join(ROOT, "tools", "ci", "routes.expected.tsv")
 WALK = os.path.join(ROOT, "tools", "ci", "ui-walk.sh")
+SMOKE = os.path.join(ROOT, "tools", "ci", "aosp-smoke.sh")
 
 
 def rows(path):
@@ -45,6 +46,17 @@ class WalkRouteTests(unittest.TestCase):
                 if len(want) > 1 and want[1] == "ok"
                 and not (len(routes.get(route, [])) > 3 and routes[route][3].strip())]
         self.assertEqual(bare, [], "an ok line has to assert something: %s" % ", ".join(bare))
+
+
+    def test_download_probe_cleans_stale_files_before_seeding_the_first_row(self):
+        with open(SMOKE, encoding="utf-8") as fh:
+            smoke = fh.read()
+        cleanup = smoke.find("adb shell rm -f /sdcard/Download/walk-probe.*")
+        seed = smoke.find("adb push /tmp/walk-probe.txt /sdcard/Download/walk-probe.txt")
+        self.assertGreaterEqual(cleanup, 0, "stale Download probes must be removed before the walk")
+        self.assertGreater(seed, cleanup, "the text probe must be seeded after cleanup")
+        self.assertNotIn("adb push /tmp/walk-probe.png /sdcard/Download/", smoke,
+                         "the first-row route must not be given a competing image probe")
 
     def test_the_walk_reports_unverified_when_nothing_was_promised(self):
         with open(WALK, encoding="utf-8") as fh:
