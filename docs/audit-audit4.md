@@ -1029,6 +1029,34 @@ deletion). Named tradeoffs, not substitutes: `TextView.setLineHeight(IF)` has no
 and needs his decision; the `p1/c` velocity sites stay parked, because deleting the 34 path would take 45 to 42
 by quietly reducing behaviour, which he refused.
 
+### The ClassValue sites: not provably unreachable, so not the bootstrap shape
+
+The second site in the queue, and the answer is not the one the first site gave. `java/lang/ClassValue` is
+`since=34` in the API table, so `vu/p` (which subclasses it) cannot load on 33, and `sg/r0` and `sg/z` call
+`ClassValue.get`. What the tree says about reachability:
+
+- `vu/p` is constructed in `sg/r0.<init>(Lhr/m;)V` (`sg/r0.smali:55-66`) and in `sg/z.<init>(Lhr/j;)V`
+  (`sg/z.smali:148-163`).
+- Those two constructors are called from `ru/j.smali:32` and `:54` (for `sg/z`) and `ru/j.smali:76`, `:98`
+  (for `sg/r0`). `ru/j` is abstract and referenced by `qn/b`, which androidx appcompat, fragment and
+  recyclerview all reference.
+- The `ClassValue.get` calls themselves sit in `sg/r0.a(Lor/d;Ljava/util/ArrayList;)` (`:253-264`) and
+  `sg/z.f(Lor/d;)` (`:353-364`), and neither has a direct caller anywhere in the tree - both are interface
+  implementations (`androidx/preference/p`, `aq/g`, `an/g`, `ks/z`, `jh/h`), so only interface dispatch can
+  reach them.
+
+That is a chain, not a proof. The walk at 33 covers the settings screen, the search screen and a dozen
+recyclerview lists and does not crash, so the path is evidently not taken by anything the walk does - but
+"the walk did not take it" is not "a user cannot", and this file has been burned before by calling a
+reachable thing unreachable. So this site is **not** the bootstrap shape and is not closed.
+
+What closing it would take, recorded rather than attempted: give `vu/p` a pre-34 path (a synchronized map
+cache with the same shape) instead of `ClassValue`, and leave the two `get` call sites dispatching through it.
+That is a rewrite of a library-style cache reached through interface dispatch, on a class the app constructs
+from three different constructors - more risk than the remaining sites justify before the ones that are
+provably dead are gone. It stays in the baseline, and the queue moves to media3 and the MSAL FIDO sites,
+where the first question is the one that closed the bootstrap site: would this ever execute.
+
 ## The next surface, named before it is read
 
 `settings/general` and `settings/help` are the two rows of the four-screen milestone that have not moved,
