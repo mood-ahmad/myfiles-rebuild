@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 52a5622a404fc63941a81d6ef9a4a7ecb2967c3f -->
+<!-- state_commit: f3eadf48bebf3d76754a0c7911c08646bc3a15d5 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -237,7 +237,9 @@ that moved nothing; the walk did not, so it could answer `missing` from a list i
 carry both rules, and a test holds each to the other's guard. They stay two functions because each reads its
 own dump (`ui.xml`, `ui-ops.xml`) and records into its own file, and merging them means threading both through
 every call site - a change to the harness with no evidence behind it, on the night the harness is what has been
-wrong. Item 5's bar allows a duplicate that is explained; this is that, with the guards fixed.
+wrong. Item 5's bar allows a duplicate that is explained; this is that, with the guards fixed. The strip rule
+has one exception since `63ef2aa6`: when the list cannot move at all, the row cannot be scrolled out of the
+strip, and file-ops taps it anyway and says in the screen column that it did - see the failure patterns.
 
 **Trash opens on AOSP, and the tap needed to be above the search bar (2027-01-01).** Run `53121995181` at
 `3723893f`: the walk scrolled once, tapped Trash at y=537 instead of 601, and the app opened its Trash screen -
