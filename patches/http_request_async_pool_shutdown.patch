@@ -1,0 +1,16 @@
+diff --git a/smali_classes2/com/google/api/client/http/HttpRequest.smali b/smali_classes2/com/google/api/client/http/HttpRequest.smali
+--- a/smali_classes2/com/google/api/client/http/HttpRequest.smali
++++ b/smali_classes2/com/google/api/client/http/HttpRequest.smali
+@@ -1298,6 +1298,12 @@
+ 
+     move-result-object p0
+ 
++    # The no-argument executeAsync() creates a single-thread pool per call and hands it to the overload
++    # below, which submits one task and returns; nothing shuts the pool down, so every call leaves a
++    # non-daemon thread behind for the life of the process (F-085). shutdown() after the submit lets the
++    # task run to completion and refuses only work that has not been queued yet.
++    invoke-virtual {v0}, Ljava/util/concurrent/ExecutorService;->shutdown()V
++
+     return-object p0
+ .end method
+ 

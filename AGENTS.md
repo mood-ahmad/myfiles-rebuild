@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: f598fb413e6f798c018916b442381b7b06d88ad6 -->
+<!-- state_commit: 863fdc3e0e716247c61ba56efffc7e7214dce329 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1807,8 +1807,8 @@ catch whose range brackets the open: red on the pre-fix tree naming `:401`, gree
 **Resources opened and never closed: a census, and the lesson it cost (2027-01-01).** `tools/ci/unclosed_resource.py`
 writes `tools/ci/unclosed-resource.tsv`: 381 opens that carry a handle, with what happens to each. Cursors 204 (199
 closed in the same method, 5 handed out, none unclosed), streams 27 (14 closed, 11 handed out, 2 unclosed),
-databases 13 (all helper-owned), executors 65 - 19 shut down in the method, **24 held in a static field or a field
-of a long-lived object** (`process-lifetime`), 13 stored in a field whose owner is elsewhere (`escapes`), 9 with
+databases 13 (all helper-owned), executors 65 - 20 shut down in the method, **24 held in a static field or a field
+of a long-lived object** (`process-lifetime`), 13 stored in a field whose owner is elsewhere (`escapes`), 8 with
 neither - observers 10 and receivers 62, judged at
 class level because the undo lives in another method. The executor split is the classification this census was
 missing: a shared pool in `sBackgroundExecutor` is not a leak to be closed, and calling it `unclosed` made 44 rows
@@ -1840,13 +1840,14 @@ pushed to `origin/port5` as of `9eb21677`; before that the only copies outside t
 conflicted (this one, `patches/ORDER`, `tools/ci/file-ops.sh`, `tools/tests/test_file_ops.py`), and the merge commit
 records how each was resolved.
 
-**The numbers, and where each lives.** 106 patches, all applying at zero offset under `patches/apply.sh` (dry-run
+**The numbers, and where each lives.** 107 patches, all applying at zero offset under `patches/apply.sh` (dry-run
 first, `-F0`, an offset is a failure). 53 gates in `tools/ci/gate-census.tsv`, 43 of them proved to fail by
-breaking the thing they guard. 78 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
+breaking the thing they guard. 80 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
---api-level 33`), and for this branch's 106 patches it is **58,937,021 bytes**, measured 2027-01-01 on a fresh decode
-with all 106 patches applied; resources, signing, dex verification and runtime are not verified and **no device
+--api-level 33`), and for the 106 patches at `df358187` it is **58,937,021 bytes**, measured 2027-01-01 on a fresh decode
+with all 106 applied - the 107th, `http_request_async_pool_shutdown.patch`, adds four instructions and that figure
+has not been re-measured; resources, signing, dex verification and runtime are not verified and **no device
 has run any of it**.
 
 **Fixed and guarded** (each with a guard proved red first, wired into `tools/pipeline/verify.sh`): the collection
@@ -1871,13 +1872,14 @@ unexport `MaintenanceModeReceiver` and `CustomizationServiceReceiver`; `exported
 broadcasts are delivered, and both of those receivers wait for broadcasts sent by someone else (the system, and
 Samsung's maintenance service). That is F-082 and it is the port's own regression, introduced in `5785e0c1`.
 
-**Unread and deliberately so**: 11 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 9
+**Unread and deliberately so**: 10 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 8
 executors and 2 streams, and the number moves only when a reading moves it (22 at the start of the day, 13 after
-the wiring, 11 after the reflection rule). Three of the 11 are read: `a9/d.smali:83` (a single-thread pool in a
+the wiring, 11 after the reflection rule, 10 after F-085). Four of the 10 are read: `a9/d.smali:83` (a single-thread pool in a
 constructor, nothing in the class shuts it down - the harness control), `vj/b.smali:1721` (a pool handed to a
 local `ExecutorCompletionService`, never shut down) and `qh/v.smali:652` (the same shape, traced to the same
-`ExecutorCompletionService` but not yet to a shutdown). The other eight are unread: `HttpRequest.smali:1292` (a
-pool passed to the same class's `executeAsync(Executor)` - a hand-off until the callee is read), `an/f.smali:189`
+`ExecutorCompletionService` but not yet to a shutdown) and `HttpRequest.smali:1292`, which was read, found to be a
+real leak - the callee submits one task and returns, and the class shuts nothing down - and fixed as F-085, so it
+left the list. The other six are unread: `an/f.smali:189`
 (`newCachedThreadPool` then `submit`, no shutdown in the class), `lj/c.smali:1140`, `nl/i.smali:135`,
 `nl/m.smali:317`, `t3/r0.smali:203`, and the two streams `com/google/android/gms/internal/auth/m.smali:366` and
 `eg/b.smali:3484`. Do not rank them without reading them; that rule exists because this table produced two
@@ -1932,7 +1934,7 @@ does not show is the service's own close: it runs in Samsung's process, outside 
 exactly that rather than claiming a leak.
 
 **What a next reader should do with this table.** Trust the number, re-derive the verdicts. The count - 381 opens,
-11 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
+10 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
 are the product of a model that has been wrong eight times, so treat any row you are about to act on as unread
 until you have named its path. The rows that matter are the ones the dataflow and the census now agree on
 (`closed`, `helper-owned`, `process-lifetime`) and the ones it flags as still moving in
