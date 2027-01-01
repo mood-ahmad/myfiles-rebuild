@@ -32,7 +32,67 @@ dump() {
 }
 texts() { $PY tools/ci/uiauto.py texts "$OUT/ui-$1.xml" 2>/dev/null | paste -sd'|' -; }
 crash_lines() { adb logcat -d -b crash </dev/null 2>/dev/null | tr -d '\r' | grep -c "FATAL EXCEPTION" || true; }
-find_text() { $PY tools/ci/uiauto.py find "$OUT/ui-$1.xml" text "$2" 2>/dev/null; }
+# Exact matchers. uiauto.py's find is a case-insensitive substring match, which is right for long labels like
+# "Internal storage 2.2 GB / 8.0 GB" and wrong for an action label: "Rename" matched "ops-rename.txt" and the tap
+# opened the file (run 53060186128). These two require the whole label, and the bottom variant keeps the tap
+# inside a bottom sheet rather than in the list behind it.
+find_exact() { $PY - "$OUT/ui-$1.xml" "$2" "$3" <<'PYEOF'
+import sys, xml.etree.ElementTree as ET
+path, needle, where = sys.argv[1], sys.argv[2], sys.argv[3]
+root = ET.parse(path).getroot()
+for n in root.iter():
+    if where == "desc":
+        if (n.get("content-desc") or "").strip() != needle:
+            continue
+    else:
+        if (n.get("text") or "").strip() != needle:
+            continue
+    b = n.get("bounds") or ""
+    try:
+        l, t, r, b2 = (int(v) for v in b.replace("][", ",").strip("[]").split(","))
+    except ValueError:
+        continue
+    print("%d %d" % ((l + r) // 2, (t + b2) // 2))
+    break
+PYEOF
+}
+find_action() { $PY - "$OUT/ui-$1.xml" "$2" <<'PYEOF'
+import sys, xml.etree.ElementTree as ET
+path, needle = sys.argv[1], sys.argv[2]
+root = ET.parse(path).getroot()
+for n in root.iter():
+    if (n.get("text") or "").strip() != needle and (n.get("content-desc") or "").strip() != needle:
+        continue
+    if n.get("clickable") != "true":
+        continue
+    b = n.get("bounds") or ""
+    try:
+        l, t, r, b2 = (int(v) for v in b.replace("][", ",").strip("[]").split(","))
+    except ValueError:
+        continue
+    if t >= 380:
+        print("%d %d" % ((l + r) // 2, (t + b2) // 2))
+        break
+PYEOF
+}
+tap_exact() {
+  local step=$1; shift
+  local label xy
+  for label in "$@"; do
+    xy=$(find_exact "$step" "$label" text)
+    if [ -n "$xy" ]; then tap $xy; return 0; fi
+  done
+  return 1
+}
+tap_action() {
+  local step=$1; shift
+  local label xy
+  for label in "$@"; do
+    xy=$(find_action "$step" "$label")
+    if [ -n "$xy" ]; then tap $xy; return 0; fi
+  done
+  return 1
+}
 # A dump of a bottom sheet also contains the file list behind it, so a tap by text can land on the list instead
 # of the sheet. On this screen the list occupies the top of the page and the sheet's actions sit below it; a find
 # that only accepts nodes whose top edge is in the lower part of the screen keeps the tap inside the sheet.
@@ -119,7 +179,7 @@ long_press() {
     dump "$step-sheet"
     if grep -qE 'selected|Share|Delete|Rename|Copy|Move' "$OUT/ui-$step-sheet.xml" 2>/dev/null; then
       # The sheet says which file it selected ("Open file, <name>"). Coordinates read from a dump can go stale
-      # while the list settles, and run 53058678966 pressed ops-rename.txt but selected ops-copy.txt - every
+      # while the list settles, and run 53058678966 pressed ops-alpha.txt but selected ops-bravo.txt - every
       # operation after that acted on the wrong file. So the selection is read back, and a mismatch cancels it.
       if grep -q "Open file, $name" "$OUT/ui-$step-sheet.xml" 2>/dev/null; then
         record "$step" "long press" "${dur} ms selected $name: $(texts "$step-sheet" | cut -c1-120)"
@@ -143,9 +203,9 @@ failed=0
 # A clean set of files of our own, named so a leftover from another step cannot be mistaken for a result.
 prep() {
   adb shell "rm -rf $D/ops-*; mkdir -p $D/d1/d2/d3/d4/d5" </dev/null >/dev/null 2>&1
-  adb shell "printf 'one\n' > $D/ops-rename.txt; printf 'two\n' > $D/ops-copy.txt; printf 'three\n' > $D/ops-move.txt; printf 'four\n' > $D/ops-del1.txt; printf 'five\n' > $D/ops-del2.txt; printf 'six\n' > $D/ops-sort-big.txt; printf 'deep line\n' > $D/d1/d2/d3/d4/d5/deep.txt" </dev/null >/dev/null 2>&1
-  adb shell "head -c 2000000 /dev/zero | tr '\\0' 'x' > $D/ops-sort-big.txt" </dev/null >/dev/null 2>&1
-  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$D/ops-rename.txt </dev/null >/dev/null 2>&1
+  adb shell "printf 'one\n' > $D/ops-alpha.txt; printf 'two\n' > $D/ops-bravo.txt; printf 'three\n' > $D/ops-charlie.txt; printf 'four\n' > $D/ops-delta.txt; printf 'five\n' > $D/ops-echo.txt; printf 'six\n' > $D/ops-foxtrot-big.txt; printf 'deep line\n' > $D/d1/d2/d3/d4/d5/deep.txt" </dev/null >/dev/null 2>&1
+  adb shell "head -c 2000000 /dev/zero | tr '\\0' 'x' > $D/ops-foxtrot-big.txt" </dev/null >/dev/null 2>&1
+  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$D/ops-alpha.txt </dev/null >/dev/null 2>&1
   record "prep" "files" "$(ls_download)"
 }
 prep
@@ -154,34 +214,41 @@ adb logcat -c </dev/null >/dev/null 2>&1
 # 1. rename: the file must change name on the device, and the old name must be gone.
 start_app
 if goto_download "rename"; then
-  if long_press "rename" "ops-rename.txt"; then
-    if tap_text "rename-sheet" "Rename"; then
-      sleep 2; dump "rename-dialog"
-      # put the cursor at the end and delete what is there, then type the new name
-      adb shell input keyevent KEYCODE_MOVE_END </dev/null >/dev/null 2>&1
-      for i in $(seq 1 24); do adb shell input keyevent KEYCODE_DEL </dev/null >/dev/null 2>&1; done
-      adb shell input text "ops-renamed.txt" </dev/null >/dev/null 2>&1
-      sleep 1; dump "rename-typed"
-      if tap_text "rename-typed" "Rename" "OK" "Save" "Done"; then
-        sleep 3; dump "rename-done"
-        after=$(ls_download)
-        if printf '%s' "$after" | grep -q 'ops-renamed.txt' && ! printf '%s' "$after" | grep -q 'ops-rename\.txt'; then
-          record "rename" "renamed" "ops-rename.txt -> ops-renamed.txt; list now: $after"
-          exercised=$((exercised + 1))
+  if long_press "rename" "ops-alpha.txt"; then
+    # The action bar holds Move, Copy, Share, Delete and More - there is no Rename in it (the sheet dump in
+    # run 53060186128 shows exactly those five), so Rename is one level down under More.
+    if tap_action "rename-sheet" "More" "More options"; then
+      sleep 2; dump "rename-more"
+      if tap_exact "rename-more" "Rename"; then
+        sleep 2; dump "rename-dialog"
+        adb shell input keyevent KEYCODE_MOVE_END </dev/null >/dev/null 2>&1
+        for i in $(seq 1 24); do adb shell input keyevent KEYCODE_DEL </dev/null >/dev/null 2>&1; done
+        adb shell input text "ops-alphabet.txt" </dev/null >/dev/null 2>&1
+        sleep 1; dump "rename-typed"
+        if tap_exact "rename-typed" "Rename" "OK" "Save" "Done"; then
+          sleep 3; dump "rename-done"
+          after=$(ls_download)
+          if printf '%s' "$after" | grep -q 'ops-alphabet\.txt' && ! printf '%s' "$after" | grep -q 'ops-alpha\.txt'; then
+            record "rename" "renamed" "ops-alpha.txt -> ops-alphabet.txt; list now: $after"
+            exercised=$((exercised + 1))
+          else
+            record "rename" "not renamed" "list after: $after | screen: $(texts rename-done)"
+            failed=$((failed + 1))
+          fi
         else
-          record "rename" "not renamed" "list after: $after | screen: $(texts rename-done)"
+          record "rename" "no confirm" "no Rename/OK in the dialog: $(texts rename-typed)"
           failed=$((failed + 1))
         fi
       else
-        record "rename" "no confirm" "no Rename/OK button: $(texts rename-typed)"
+        record "rename" "no Rename" "no Rename under More: $(texts rename-more)"
         failed=$((failed + 1))
       fi
     else
-      record "rename" "no menu item" "no Rename in the sheet: $(texts rename-sheet)"
+      record "rename" "no More" "no More in the action bar: $(texts rename-sheet)"
       failed=$((failed + 1))
     fi
   else
-    record "rename" "no file" "ops-rename.txt not listed: $(texts rename-download)"
+    record "rename" "no file" "ops-alpha.txt not listed: $(texts rename-download)"
     failed=$((failed + 1))
   fi
 fi
@@ -190,16 +257,16 @@ record "rename" "crash count" "$(crash_lines)"
 # 2. copy: after a copy the folder must hold the original and a second file, and the original must be untouched.
 start_app
 if goto_download "copy"; then
-  if long_press "copy" "ops-copy.txt"; then
-    if tap_text "copy-sheet" "Copy"; then
+  if long_press "copy" "ops-bravo.txt"; then
+    if tap_action "copy-sheet" "Copy"; then
       sleep 3; dump "copy-target"
       # the copy flow asks where to put it: accept the folder it offers
-      tap_text "copy-target" "Paste" "Paste here" "Done" "Copy here" "COPY" >/dev/null 2>&1 || true
+      tap_action "copy-target" "Paste" "Paste here" "Done" "Copy here" >/dev/null 2>&1 || tap_exact "copy-target" "Paste" "Done" >/dev/null 2>&1 || true
       sleep 3; dump "copy-done"
       after=$(ls_download)
-      n=$(printf '%s' "$after" | tr ',' '\n' | grep -c 'ops-copy')
-      if [ "${n:-0}" -ge 2 ] && printf '%s' "$after" | grep -q 'ops-copy\.txt'; then
-        record "copy" "copied" "$n entries matching ops-copy; list: $after"
+      n=$(printf '%s' "$after" | tr ',' '\n' | grep -c 'ops-bravo')
+      if [ "${n:-0}" -ge 2 ] && printf '%s' "$after" | grep -q 'ops-bravo\.txt'; then
+        record "copy" "copied" "$n entries matching ops-bravo; list: $after"
         exercised=$((exercised + 1))
       else
         record "copy" "not copied" "list after: $after | screen: $(texts copy-done)"
@@ -210,7 +277,7 @@ if goto_download "copy"; then
       failed=$((failed + 1))
     fi
   else
-    record "copy" "no file" "ops-copy.txt not listed: $(texts copy-download)"
+    record "copy" "no file" "ops-bravo.txt not listed: $(texts copy-download)"
     failed=$((failed + 1))
   fi
 fi
@@ -219,17 +286,17 @@ record "copy" "crash count" "$(crash_lines)"
 # 3. move: the file must leave Download and arrive somewhere, and Download must no longer list it.
 start_app
 if goto_download "move"; then
-  if long_press "move" "ops-move.txt"; then
-    if tap_text "move-sheet" "Move"; then
+  if long_press "move" "ops-charlie.txt"; then
+    if tap_action "move-sheet" "Move"; then
       sleep 3; dump "move-target"
-      tap_text "move-target" "Paste" "Move here" "Done" "MOVE" >/dev/null 2>&1 || true
+      tap_action "move-target" "Paste" "Paste here" "Done" "Move here" >/dev/null 2>&1 || tap_exact "move-target" "Paste" "Done" >/dev/null 2>&1 || true
       sleep 3; dump "move-done"
       after=$(ls_download)
-      if printf '%s' "$after" | grep -q 'ops-move\.txt'; then
+      if printf '%s' "$after" | grep -q 'ops-charlie\.txt'; then
         record "move" "still in download" "list after: $after | screen: $(texts move-done)"
         failed=$((failed + 1))
       else
-        found=$(adb shell find /storage/emulated/0 -name 'ops-move.txt' </dev/null 2>/dev/null | tr -d '\r' | head -2 | paste -sd'|' -)
+        found=$(adb shell find /storage/emulated/0 -name 'ops-charlie.txt' </dev/null 2>/dev/null | tr -d '\r' | head -2 | paste -sd'|' -)
         if [ -n "$found" ]; then
           record "move" "moved" "left Download, now at: $found"
           exercised=$((exercised + 1))
@@ -243,7 +310,7 @@ if goto_download "move"; then
       failed=$((failed + 1))
     fi
   else
-    record "move" "no file" "ops-move.txt not listed: $(texts move-download)"
+    record "move" "no file" "ops-charlie.txt not listed: $(texts move-download)"
     failed=$((failed + 1))
   fi
 fi
@@ -252,20 +319,22 @@ record "move" "crash count" "$(crash_lines)"
 # 4. delete two at once: both must go, and the file next to them must stay.
 start_app
 if goto_download "del2"; then
-  if long_press "del2" "ops-del1.txt"; then
+  if long_press "del2" "ops-delta.txt"; then
     sleep 2; dump "del2-first"
-    xy=$(find_text "del2-first" "ops-del2.txt")
+    # Tap the row's own button by description ("Open file, <name>"): the text node sits inside the row, and a tap
+    # on it opened the file instead of adding it to the selection in run 53060186128.
+    xy=$(find_exact "del2-first" "Open file, ops-echo.txt" desc)
     if [ -n "$xy" ]; then tap $xy; sleep 2; fi
     dump "del2-selected"
-    if tap_text "del2-selected" "Delete"; then
+    if tap_action "del2-selected" "Delete"; then
       sleep 3; dump "del2-confirm"
-      tap_text "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
+      tap_exact "del2-confirm" "Move to Trash" "Delete" "OK" >/dev/null 2>&1 || true
       sleep 4; dump "del2-done"
       after=$(ls_download)
-      if printf '%s' "$after" | grep -q 'ops-del1\.txt' || printf '%s' "$after" | grep -q 'ops-del2\.txt'; then
+      if printf '%s' "$after" | grep -q 'ops-delta\.txt' || printf '%s' "$after" | grep -q 'ops-echo\.txt'; then
         record "delete multiple" "one left" "list after: $after | screen: $(texts del2-done)"
         failed=$((failed + 1))
-      elif ! printf '%s' "$after" | grep -q 'ops-rename\|ops-copy\|ops-sort-big'; then
+      elif ! printf '%s' "$after" | grep -q 'ops-alphabet\|ops-bravo\|ops-foxtrot-big'; then
         record "delete multiple" "deleted too much" "list after: $after"
         failed=$((failed + 1))
       else
@@ -277,14 +346,14 @@ if goto_download "del2"; then
       failed=$((failed + 1))
     fi
   else
-    record "delete multiple" "no file" "ops-del1.txt not listed: $(texts del2-download)"
+    record "delete multiple" "no file" "ops-delta.txt not listed: $(texts del2-download)"
     failed=$((failed + 1))
   fi
 fi
 record "delete multiple" "crash count" "$(crash_lines)"
 
-# 5. sort: the order must change when the column changes. ops-sort-big.txt is 2 MB and sorts last by size and
-#    after ops-copy by name, so the two orders cannot agree by accident.
+# 5. sort: the order must change when the column changes. ops-foxtrot-big.txt is 2 MB and sorts last by size and
+#    after ops-bravo by name, so the two orders cannot agree by accident.
 start_app
 if goto_download "sort"; then
   first_by_name=$(printf '%s' "$(texts sort-download)" | cut -d'|' -f1)
