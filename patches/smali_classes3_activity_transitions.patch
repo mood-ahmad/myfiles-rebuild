@@ -39,7 +39,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
 +    invoke-virtual {v0, v1}, Lcom/sec/android/app/myfiles/ui/ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V
 +    :cond_1
 
-@@ -2572,7 +2581,7 @@
+@@ -2572,7 +2596,7 @@
  .end method
  
  .method public onCreate(Landroid/os/Bundle;)V
@@ -48,7 +48,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
  
      sget-object v0, Ljq/b;->k:Ljq/b;
  
-@@ -2601,6 +2610,18 @@
+@@ -2601,6 +2625,18 @@
      if-nez v0, :cond_1
  
      invoke-super {p0, p1}, Landroidx/fragment/app/q0;->onCreate(Landroid/os/Bundle;)V
@@ -67,7 +67,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/MainActivity.smali b/
  
      iget-object p1, p0, Lcom/sec/android/app/myfiles/ui/MainActivity;->logTag:Ljava/lang/String;
  
-@@ -3435,0 +3456,4 @@
+@@ -3435,0 +3471,4 @@
 +    # Keep the latest launch request. The permission hand-off clones Activity.getIntent(),
 +    # so without this assignment it replays the previous launch instead of this new one.
 +    invoke-virtual {p0, p1}, Landroid/app/Activity;->setIntent(Landroid/content/Intent;)V
