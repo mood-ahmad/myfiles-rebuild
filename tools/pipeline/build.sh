@@ -240,6 +240,15 @@ echo "== 4/7 apply the smali patches =="
 # count per file, so a tree change stops the build instead of silently dropping a guard.
 "$PYTHON" "$ROOT/tools/patch_api34_calls.py" --tree "$TREE"
 
+# A branch that sends the tested value to the wrong side compiles, passes every other check and reads fine in
+# isolation: three of them shipped that way (UpdateWorker.post's icon lookup, the Api 34 guards, the PDF
+# viewer's S Pen check) and two more were found by this check in the Knox and UserId reflection wrappers.
+# It reads the branch's two sides in the patched tree and fails when the side that uses the tested register
+# is the one reached under the null condition, or when an SDK_INT guard puts the call that needs the floor
+# on the wrong side of it.
+echo "== 4b/7 check the direction of every branch the patches add =="
+"$PYTHON" "$ROOT/tools/check_branch_direction.py" "$TREE" "$PATCHES"
+
 # Diagnostic patches, applied after the set and never part of it: a CI run that needs to see inside a
 # method it cannot explain passes a patch here. Empty by default, so a normal build is byte-for-byte what
 # it was; a run that uses it says so in its own log, and the patch it points at is never in ORDER.

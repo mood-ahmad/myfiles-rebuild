@@ -174,6 +174,7 @@ command is given so the next person can repeat it instead of trusting the senten
 | the reference manifest is the original one | `md5sum resources/AndroidManifest.xml` | `561a59429c6b2bfaae6d4e3096f18e28` |
 | apktool version | `java -jar tools/apktool.jar --version` | `2.11.1` |
 | every patch applies | `patches/apply.sh build/tree` (the build runs it; a failure stops the build) | exit 0 |
+| branch direction | `tools/check_branch_direction.py build/tree patches` (the build runs it) | exit 0, and the count of guards it could read printed |
 | the manifest patcher rewrites 32 attributes | `python3 tools/patch_manifest.py --src base/myfiles-15.6.03.3.apk --out /tmp/m.xml` | `patches: 32 ... new strings: 20` |
 | ... and its two output md5s | `md5sum /tmp/m.xml`, with and without `--version-code 1560303002` | `c7c21d9b...` / `19bfcce3...` |
 | thirteen provider authorities are renamed | `patch_manifest.py --authority-map` | 13 entries |

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 34c4d0dcdeaaf9eb883eecceaffe452bdfb5f40c -->
+<!-- state_commit: 6cf13ca9c11e9d44a80f507a7fbf766ff0e5ae94 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -208,6 +208,7 @@ hard way:
 | tool | guards | why it exists |
 | --- | --- | --- |
 | `patches/apply.sh` | every patch applies at zero offset, no fuzz, no bare `+++` header, no offset in the output; the patch list and its order come from `patches/ORDER`, checked in both directions | a patch that landed 142 lines off used to print "ok"; the build was green and wrong. The order used to be name order, so renaming a patch moved it in the sequence silently |
+| `tools/check_branch_direction.py` | every branch a patch adds sends the tested value to the side its code needs: the block reached under the null condition must not be the block that uses the register, and an `SDK_INT` guard must put the call that needs the floor on the side reached at or above it | five inverted guards shipped green - `UpdateWorker.post`'s icon lookup, the Api 34 guards, the PDF viewer's S Pen check, and both reflection helpers in `KnoxCompat`/`UserIdCompat` - because a branch that is backwards compiles, passes every other check and reads fine in isolation |
 | `tools/check-release.py` | v3 block present, signing certificate matches the project fingerprint, `build-info.json` provenance matches the commit, tree was clean at build time; **run by `build.sh` itself** | an APK that is not the commit it names, or cannot install over the last one, must never ship. It existed for releases and nothing called it, so a wrong keystore secret could sign an APK the judge would install on a fresh emulator and call healthy |
 | `tools/check_resource_ids.py` | every resource id the code uses resolves in the table it ships with; no locale key without a default in `values/` | aapt2 silently drops a defaultless locale key; the ids that move on a rebuild are drawables |
 | `tools/check_api_level.py` | counts, per candidate floor, the call sites that need a newer API, with file:line | turns "which minSdk" into a number instead of an opinion |
