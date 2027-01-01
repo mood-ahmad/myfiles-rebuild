@@ -4,7 +4,7 @@
 
 
 
-Last updated: 2027-01-01, after `d65bf21c`; API 35 launcher ANR recovery added; CI validation pending.
+Last updated: 2027-01-01, after `9bdc623a`; P-20 publisher URL, P-21 API33 rename fallback, and P-22 launcher ANR recovery are committed; CI proof pending.
 
 
 
@@ -31,3 +31,4 @@ Last updated: 2027-01-01, after `d65bf21c`; API 35 launcher ANR recovery added; 
 
 
 
+| P-22 | API 35 emulator - Pixel Launcher ANR dialog | API 35 run `53085525313` installed and launched My Files (`install exit: 0`, `LaunchState: COLD`, `launched with no crash`), but the screenshot shows My Files already drawn behind a system dialog reading `Pixel Launcher isn't responding`. The walk then aborted because the launcher dialog owned `mCurrentFocus`, not because My Files crashed. Add a narrowly gated recovery that detects only this exact launcher ANR, taps its accessible `Wait` action, relaunches My Files, and verifies focus before the walk; preserve the dialog XML as evidence. | harness recovery committed; runtime proof pending |
