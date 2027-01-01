@@ -254,6 +254,13 @@ browser_on_screen() {
   t=$(seen)
   case "$t" in *"Recent files"*|*"Install files"*) return 1 ;; esac
   case "$t" in *"Internal storage"*) return 0 ;; esac
+  # The browser's title can leave the accessibility tree - the Essentials header takes its place - while the
+  # screen is still the folder list, and then every row below reported a wall it never hit (run 53106045877,
+  # the three edge-case rows). A folder list still says what it is structurally: an up control, and rows
+  # counted in items rather than sized in bytes.
+  case "$t" in
+    *"Navigate up"*) case "$t" in *" items"*|*" item"*) return 0 ;; esac ;;
+  esac
   return 1
 }
 find_scroll() {  # find_scroll <label> [max swipes]: look, then scroll until the row is on screen

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: eb081c2c8d8d8edf05149cb236126da1c1dca288 -->
+<!-- state_commit: aa443695a36c8703cfb39b55b1c413a35ffb5101 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -161,6 +161,14 @@ cannot be typed by `adb input text` at all, and a permission failure needs a dir
 which the emulator's shared storage does not provide - `chmod` on `/sdcard` is a no-op there. Both are
 written down as decisions in `docs/audit-programme.md` item 7 rather than left as gaps. A test now refuses
 an `op_*` function that nothing calls: a row defined and never run is a row that cannot fail.
+
+**Three file-ops rows hit a wall that was not there (2027-01-01).** `create-empty-name`, `create-quoted-name`
+and `open-after-delete` all reported `wall` in run `53106045877`, and the screen in the evidence is the folder
+browser: `Navigate up|...|Essentials|Essentials|Type, Sort by|...|Download|2 items`. `browser_on_screen`
+wanted the literal text "Internal storage", which the Essentials header displaces once the browser is already
+open, so the guard refused a screen it was looking at. It now also accepts the structural signature - an up
+control and rows counted in items - which a category page and the home screen do not carry. The rows will say
+what they found on the next run, which is the point of them.
 
 ## Where the work stands (2027-01-01)
 
