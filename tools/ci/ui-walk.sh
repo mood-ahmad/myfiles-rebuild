@@ -124,6 +124,11 @@ judge_expect() {
       # reports `unverified` below - never `ok`.
       is_blank && return 0
       return 1 ;;
+    @image-viewer)
+      # Not a text promise: the check is which activity is resumed, and it runs where the route is
+      # recorded. Here it only has to not fail the text comparison - run 53061260942 failed this route
+      # with "expected '@image-viewer' on the screen" because the token was compared as a literal string.
+      return 0 ;;
   esac
   find_plain "$want" >/dev/null
 }
