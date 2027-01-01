@@ -13,8 +13,17 @@ run-name: >-
   ${{ github.event_name == 'push' && 'fast+arm-translation' || (inputs.strip_native == 'false' && 'real (native libs present)' || 'fast (java layer only)') }}
   ${{ inputs.resource_rebuild == '1' && 'resource-rebuild' || '' }}
 
+# One judge per branch at a time. On the evening of 2027-01-01 six aosp-smoke runs were live at once, each
+# booting up to three emulators, and every run from about 17:30 failed in "Boot AOSP and install" with the
+# device going offline after a successful install and launch - the contention P-04 predicted. A push now
+# cancels the run for the commit it supersedes, which is the same tree proved with less hardware, while a
+# dispatch keeps its own group so a targeted single-level run is never cancelled by a push.
+concurrency:
+  group: aosp-smoke-${{ github.ref }}${{ github.event_name == 'push' && '' || '-dispatch' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
+
 on:
-  # Run the fast Java-layer judge and the native ARM64 PDF judge on critical paths. Manual dispatch
+  # Run the fast Java-layer judge and the native ARM64 PDF judge on critical paths. Manual dispatch and the native ARM64 PDF judge on critical paths. Manual dispatch
   # still supports one chosen API/architecture and native-library mode.
   push:
     branches: [main]
@@ -51,6 +60,10 @@ on:
         description: "Run id whose native-arm64-apk artifact to install UNCHANGED and walk (empty = do not run the shippable job)"
         required: false
         default: ""
+      first_launch:
+        description: "Reproduce the first launch after a fresh install: install with nothing granted, launch, grant while the app is running, and judge the screen that follows (1) instead of walking"
+        required: false
+        default: "0"
 
 jobs:
   # Build once on x86_64: Google's Linux Android SDK native tools (zipalign/aapt2/etc.) are
@@ -244,7 +257,7 @@ jobs:
           disable-animations: true
           # A native job keeps its libraries; a fast job strips them, and the walk must know which one it
           # has before it calls a screen the app cannot show a crash (P-14).
-          script: WALK_NATIVE=${{ matrix.strip_native == 'false' && '1' || '0' }} bash tools/ci/aosp-smoke.sh
+          script: WALK_NATIVE=${{ matrix.strip_native == 'false' && '1' || '0' }} FIRST_LAUNCH=${{ inputs.first_launch == '1' && '1' || '0' }} bash tools/ci/aosp-smoke.sh
 
       # P-04: a run that fails before the walk leaves nothing behind, because the emulator is started by
       # the action above and a boot that never completes is not visible from inside our script. Run
@@ -294,6 +307,7 @@ jobs:
             # these two lines it wrote them and the artifact dropped them, so the evidence existed nowhere a
             # person could look (run 53116735883, home/trash).
             walk/ui-*.xml
+            walk/logcat-*.txt
             walk/tap-*.txt
             walk/ops-*.png
             walk/shots
@@ -302,6 +316,7 @@ jobs:
             walk/after-ops-*
             walk/expect-candidates.tsv
             walk/first-*.txt
+            first-launch
           if-no-files-found: warn
 
       # An artifact is only readable by someone holding a token: even on a public repository the download
@@ -321,7 +336,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/reports"
           for f in walk/report.txt walk/crashes.txt walk/fileops.txt walk/fileops-crash.txt \
                    walk/after-walk-* walk/after-ops-* walk/expect-candidates.tsv walk/ui-ops*.xml \
-                   install.log launch.log sdk.txt apk-sha256.txt launcher-anr-recovery.txt launcher-anr.xml; do
+                   install.log launch.log sdk.txt apk-sha256.txt launcher-anr-recovery.txt launcher-anr.xml \
+                   first-launch/*; do
             [ -e "$f" ] && cp "$f" "$RUNNER_TEMP/reports/" 2>/dev/null
           done
           # The run page shows this without anyone holding a token, which is the point: a run nobody can
@@ -432,7 +448,7 @@ jobs:
           # One line on purpose: the emulator action hands the script to sh -c, and a backslash
           # continuation arrives as a literal "\" that sh runs as a command (exit 127, "\: not found").
           # Run 53104296674 died that way on both levels, after the candidate check had passed.
-          script: APK=$PWD/candidate/filemanager.apk PKG=$(cat candidate/package-id.txt) SMOKE_STRIP_NATIVE=0 WALK_NATIVE=1 bash tools/ci/aosp-smoke.sh
+          script: APK=$PWD/candidate/filemanager.apk PKG=$(cat candidate/package-id.txt) SMOKE_STRIP_NATIVE=0 WALK_NATIVE=1 FIRST_LAUNCH=${{ inputs.first_launch == '1' && '1' || '0' }} bash tools/ci/aosp-smoke.sh
 
       - name: Keep the evidence
         if: always()
@@ -441,6 +457,7 @@ jobs:
           name: shippable-api${{ matrix.api_level }}
           path: |
             walk/
+            first-launch
             install.log
             launch.log
           if-no-files-found: warn

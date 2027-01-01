@@ -46,6 +46,15 @@ if [ "$INSTALL" -ne 0 ]; then
   exit 1
 fi
 
+# The first launch after a fresh install, with the permissions granted the way a person grants them. Every
+# walk below grants them up front, and the one place it meets the permission dialog it force-stops the app and
+# relaunches - which is his workaround for the black screen, not a measurement of it. This mode is the
+# measurement, and it is the only path in this repo where the screen that follows a grant is looked at.
+if [ "${FIRST_LAUNCH:-0}" = "1" ]; then
+  bash tools/ci/first-launch.sh "$APK" "$PKG"
+  exit $?
+fi
+
 # A smoke run measures the app, not the permission wizard. Grant what the app asks for up front, in the
 # two ways Android needs it: runtime permissions by name, and "all files access" through appops. Without
 # this the first screen is the system's permission UI, and every later screen is untested.
@@ -261,6 +270,14 @@ ZIP
     awk -F'\t' 'BEGIN{OFS="\t"} FNR==NR { if ($0 !~ /^#/ && NF) skip[$1]=1; next }
                  { if ($1 in skip) $2="skipped"; print }' \
       tools/ci/routes.native.tsv tools/ci/routes.expected.tsv > "$EXPECTED"
+  fi
+  # And the other direction: a route that only means anything without the native libraries is expected
+  # `skipped` on the native build, where the screen it asserts cannot be on show.
+  if [ "${WALK_NATIVE:-1}" = "1" ] && [ -f tools/ci/routes.stripped.tsv ]; then
+    EXPECTED="${WALK_OUT:-walk}/routes.expected.tsv"
+    awk -F'\t' 'BEGIN{OFS="\t"} FNR==NR { if ($0 !~ /^#/ && NF) skip[$1]=1; next }
+                 { if ($1 in skip) $2="skipped"; print }' \
+      tools/ci/routes.stripped.tsv tools/ci/routes.expected.tsv > "$EXPECTED"
   fi
   if ! python3 tools/ci/check_walk.py "${WALK_OUT:-walk}/report.txt" "$EXPECTED"; then
     echo "::error::the walk did not report the status every route is expected to have; see walk/report.txt and tools/ci/routes.expected.tsv"

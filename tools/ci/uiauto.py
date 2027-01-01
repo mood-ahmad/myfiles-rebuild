@@ -9,6 +9,7 @@ those answers so the shell script stays a shell script.
   uiauto.py texts  ui.xml            every visible text and content-desc, one per line
   uiauto.py sig    ui.xml            a short signature of the screen (stable across re-dumps)
   uiauto.py find   ui.xml text "Images"   "x y" centre of the first matching node, exit 1 if none
+  uiauto.py exact  ui.xml text "ALLOW"    "x y" centre of the node whose label IS that text
   uiauto.py blank  ui.xml            exit 0 when the screen carries no real text (status bar ignored)
 
 A node matches on text first, then content-desc, both case-insensitively and by substring, because the
@@ -195,6 +196,27 @@ def main(argv):
         # toolbar, and a working screen always carries more than that.
         return 0 if len(visible_labels(root)) < 2 else 1
 
+    if command == "exact":
+        # `find` matches by substring, which is what the walk wants for long labels and exactly wrong for a
+        # button on a dialog: "Allow My Files to send you notifications?" contains "Allow", so a substring
+        # search for the Allow button returns the sentence above it. Run 53166095609 tapped that sentence at
+        # 160 280, the dialog stayed up, and the permission was never granted - the first-launch run then
+        # measured the state after a denial while saying it had granted. Exact match, on text or description.
+        value = argv[4] if len(argv) > 4 else ""
+        want = value.strip().lower()
+        for node in nodes(root):
+            if node.get("package") in IGNORE_PACKAGES:
+                continue
+            for field in ("text", "content-desc"):
+                if (node.get(field) or "").strip().lower() != want:
+                    continue
+                centre = bounds_centre(node)
+                if centre:
+                    print("%d %d" % centre)
+                    return 0
+        sys.stderr.write("exact: no node labelled %r\n" % value)
+        return 1
+
     if command == "first":
         # The first real list row: clickable, carrying a label, and INSIDE the list that scrolls.
         # The old rule was "the topmost clickable labelled node below y=150", and on the Images and
@@ -289,6 +311,45 @@ def main(argv):
                     print("%d %d" % centre)
                     return 0
         return 1
+
+    if command == "order":
+        # order <dump> <a,b,c>: print the listed labels in the order they appear on the screen, top to
+        # bottom. A sort that does not reorder leaves the text identical, so text alone cannot tell a
+        # working sort from a dead control; the order can.
+        if len(argv) < 4:
+            print("order needs a comma-separated list", file=sys.stderr)
+            return 2
+        wanted = [w.strip().lower() for w in argv[3].split(",") if w.strip()]
+        found = []
+        for node in nodes(root):
+            label_text = label(node).lower()
+            for w in wanted:
+                if w and w in label_text:
+                    b = bounds(node)
+                    if b:
+                        found.append((b[1], label(node)))
+                    break
+        if not found:
+            return 1
+        for _, text in sorted(found):
+            print(text)
+        return 0
+
+    if command == "all":
+        # all <dump> <a,b,c>: every listed text has to be on the screen. The sort popup is the reason this
+        # exists - it shows four choices at once, and a route that promised only one of them would pass on a
+        # popup that had lost the other three.
+        if len(argv) < 4:
+            print("all needs a comma-separated list", file=sys.stderr)
+            return 2
+        missing = []
+        for want in [w.strip() for w in argv[3].split(",") if w.strip()]:
+            if not find(root, want):
+                missing.append(want)
+        if missing:
+            print("missing: %s" % ", ".join(missing))
+            return 1
+        return 0
 
     if command == "find":
         if len(argv) < 4:

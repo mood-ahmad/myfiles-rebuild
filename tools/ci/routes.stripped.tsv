@@ -1,0 +1,8 @@
+# Routes that only mean anything on the APK whose native libraries have been stripped.
+#
+# route	why it needs the stripped build
+#
+# The other direction from routes.native.tsv. With the S Pen libraries present the PDF really opens, so the
+# refusal sentence cannot be on the screen and this route would be a wrong-screen row about a build behaving
+# correctly. The walk records it `skipped` there, with the reason, and the stripped build runs it for real.
+home/docs/pdf-refusal	the S Pen libraries are present on this build, so the PDF opens for real and the refusal cannot be on the screen

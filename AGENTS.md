@@ -264,6 +264,31 @@ which is one commit too late, again. It uses the pathlib form the file already u
 
 ## Where the work stands (2027-01-01)
 
+**The run lock was per checkout, which is why it never held (2027-01-01).** `run-lock.sh` wrote `$ROOT/.run-lock`, and two runs of the agent work from two checkouts of the same repository, so each had its own lock and neither saw the other - an overlapping run pushed commits while this one held the lock and believed the tree was its own. The lock now lives at `${MYFILES_LOCK_DIR:-/tmp}/myfiles-run-lock`, outside every checkout, and a lock written by an older checkout is moved into that path rather than ignored. Every run, including one started by a wake, acquires it before touching the tree.
+
+**Trunk first (2027-01-01).** `913ea3e0` hand-edited the PDF patch and left a hunk whose header and body disagreed, so the patch would not apply and `test_every_hunk_matches_its_header` failed on the head - every run refused at preflight. It is reverted forward rather than repaired in place: the body does not match the pristine tree at hunk 3, so no header fix makes it apply, and a red trunk blocks every proof. A patch is regenerated with `tools/pipeline/mkpatch.sh` from an applied tree, never edited by hand.
+
+**The PDF refusal is decided by the failure, not by a proxy (2027-01-01).** `spenInstance` is non-null even when the native library did not load, because `initialize(Context)` returns void and swallows it - measured by `home/docs/pdf-refusal` recording `crash` on `53166306657`. `onCreateBeforeViewCreation` now attempts `initBinding()` inside a `catch Throwable` (an `UnsatisfiedLinkError` is an Error) and builds the refusal view from the handler.
+
+**P-31 has a cause and a fix (2027-01-01).** Run `53167458926` reproduced the black first launch on the grant path and its log names the defect: `afterAcquirePermissions()` calls `enterPage(false)`, and that path is exactly the one where `onCreate` returned before building a page, so no page is ever entered - `needEnterPage - false` and then no `replaceFragment`, no `HomePage`, while the second launch logs `true` and both. The argument is `true` now, and the pass proves it at both levels: `53169916894` (api34) and `53170923888` (api33) both read the home screen with all eight categories at 15 s, at 30 s and after re-entering, where `53167458926` on the same pass read one label, `My Files`. The shippable artifact is proved too: run `53172864814`'s shippable job installed the arm64 APK (`Performing Streamed Install` / `Success`) and its `walk/report.txt` reads `first-launch ok content PASS: the home screen is up: all 8 categories, 21 labels on screen`.
+
+**The PDF refusal is merged, and the first launch after an install is now a measurement (2027-01-01).** The
+owner's PDF-refusal series from `port/aosp` is on `main` as `1607e9ad` with his authorship, under three
+conditions that are `f3f4b760`: the refusal sentence is the string resource `port_pdf_unavailable` resolved by
+name (fallback `pdf_file_open_error`, because `RESOURCE_REBUILD=0` ships no port strings), the route
+`home/docs/pdf-refusal` proves the refusal draws on a build whose native libraries are stripped - it is
+recorded `skipped` on the native build through `tools/ci/routes.stripped.tsv`, the mirror of
+`routes.native.tsv` - and `getToolbar` returns a real Toolbar in the refusal path because AppCompat's
+`setSupportActionBar(null)` reverts to a window decor action bar this theme does not provide. `apply.sh`
+dry-runs every patch against the pristine tree, so no two patches may touch the same region of a file: the
+port strings live in `res_values_port_strings.patch`, and the Settings patch no longer carries a
+`strings.xml` hunk. `FIRST_LAUNCH=1` on the smoke workflow runs the sequence no walk has ever run - fresh
+install, nothing granted, launch, tap the dialog, grant all-files, come back - and judges the screen at 5,
+15 and 30 seconds against the home screen's eight categories, then leaves and re-enters as the control.
+Run `53166095609` reproduced an activity in front with one label on it, `My Files`, and no content
+(`PROBLEMS.md` P-31); it reached that through a refused notification permission because the pass tapped the
+dialog's message instead of its button, which `uiauto.py exact` and a grant assertion now prevent.
+
 **P-12 SCS fallback trace (2027-01-01).** The apparent call-site count was inflated by synthetic callback
 classes: the `com.samsung.android.sdk.scs.ai.language.b` and `ai.asr.tasks.a` instances used by
 `ui/pages/c`, `ui/pages/n`, `MyFilesProvider`, `AddSmbServerDialogFragment`, and `DataHistoryPage`
@@ -275,6 +300,14 @@ is absent. The LongTextSummarizer path checks failed Tasks and reports them thro
 ConnectionManager notifies the listener when binding returns false. These are now covered by static
 regression tests. Samsung-device runtime proof is still needed; no claim is made that AOSP can execute the
 Samsung service itself.
+
+**P-04 has its first real occurrence with evidence (2027-01-01).** Run `53158214577` at `96e0a24a`, a docs-only commit, failed `Boot AOSP and install` on api34 and api35: the captured state shows `emulator-5554 offline` after `install.log` said `Success` and `launch.log` said `Status: ok` - the device dropped off adb rather than never booting, which is the shape P-04's note predicted. The failed jobs were re-run; PROBLEMS.md carries the evidence.
+
+**Item 5's two halves are measured now (2027-01-01).** The unused half: 18 resources on the tree at
+`ecd36bbb` - 15 drawables and 3 strings, all Samsung's, nothing the port draws or reads. The duplicate half, on
+the patched tree at `b1980b2f`: no patch and no `patch_*.py` script edit the same file, no Samsung class is
+reached from two compat classes, and the ownership gate imports the guard judge instead of reimplementing it.
+`docs/audit-programme.md` item 5 carries the method and the counts.
 
 **The registers now say what the runs proved (2027-01-01).** Run `53132880228` at `63ef2aa6` settled five
 entries in `PROBLEMS.md` that still read "CI pending" (P-10, P-15, P-22, P-25, P-14), and `docs/audit-programme.md`
@@ -310,10 +343,14 @@ run now, and the parked velocity note follows the current floor ratchet (44 -> 4
 
 **P-21 now has a behavioural check in the file-operations pass (2027-01-01).** Before the create/rename
 sequence, `op_sort_menu` opens Internal storage, taps the accessible `Sort by` spinner, and requires the
-actual popup to expose all four choices from `sort_by_type_menu.xml`: Name, Time, Type and Size. It captures
-`ops-sort-menu.png` and closes the popup without changing the selected sort. This tests the thing the
-geometry dump cannot establish: that the sort control is visible and tappable. The check is source-committed;
-the API 33/34 runtime verdict is pending.
+actual popup to expose all four choices from `res/menu/sort_by_type_menu.xml`: Name, Date, Type and Size. It
+captures `ops-sort-menu.png` and closes the popup without changing the selected sort. This tests the thing the
+geometry dump cannot establish: that the sort control is visible and tappable.
+
+The first version of it asserted "Time", because that is the menu item's resource (`@string/time`), and run
+`53147429585` failed a correct app on API 33 whose popup read `Name|Date|Type|Size`: `@string/time` is the
+string "Date" in this build. A check on a menu has to name the text the screen shows, not the resource behind
+it - the same mistake as a route promising a resource name.
 
 **P-21's initial-decoration call is now at the list's construction boundary (2027-01-01).** The
 API-34 probe (`53088024613`) saw `FloatingLayoutItemDecorator.getItemOffsets` run 357 times on API 33
@@ -648,9 +685,13 @@ now backs out and relaunches once before it reports a wall. The copy is now
 
 ### The file-operations gate
 
-`tools/ci/file-ops.sh` drives seven operations through the app's own menus and judges each one **on the
+`tools/ci/file-ops.sh` drives eight operations through the app's own menus and judges each one **on the
 device** (`adb shell ls`, `df`), never by what the screen claims: create-folder, rename, copy, move,
-open-text, open-image, delete. Six more rows are named cases rather than operations - a special-character
+open-text, open-image, open-video, delete. `open-video` exists because the video viewer had no operation at
+all: it seeds a one-second 64x64 MP4, opens it, and taps the two menu rows whose intents name Samsung
+packages - Edit and Open in video player - then judges the one thing those guards promise, that the viewer is
+still up. A missing row is `skipped`, a row that kills the process is `failed` with the crash buffer, and a
+player outside this app is `handled` with the screen that shows it (P-27, P-32). Six more rows are named cases rather than operations - a special-character
 name, a 120-character name, an empty name, a quoted name, the PDF viewer, and a file deleted underneath its
 own row - and `wc -l walk/fileops.txt` answers how many rows the file carries today (thirteen at the time
 of writing, at run `53132880228`). It writes `walk/fileops.txt` - one line per row, `op<TAB>result<TAB>
@@ -1184,6 +1225,22 @@ one of them had to throw its work away. Before any push: `git fetch origin && gi
 origin/main`. If origin already carries the fix, reset onto it instead of merging a duplicate. One commit
 at a time.
 
+**Two rules, because the paragraph above was advice and advice lost twice more (2027-01-01).** On this
+evening one pass reverted two of another pass's edits to this file, and both passes spent a red run on the
+same patch. The rules are mechanical now:
+
+- **A pass takes the lock before it touches anything.** `/workspace/run-lock.sh acquire --note "what this
+  pass is for"`; exit 75 means another pass holds it and is younger than 35 minutes, and the pass ends
+  quietly without reading or writing anything. A lock older than that belongs to a pass that has ended:
+  `acquire` takes it over and appends the takeover to the ledger, so a crash cannot wedge the work.
+  `release` at the end, `status` to see who holds it. The lock lives in the workspace every pass shares,
+  not in the repository - a lock committed here would be a commit of its own and would race the thing it
+  exists to prevent.
+- **A push whose base moved is redone, not retried.** After building an edit, re-read `origin/main`. If it
+  is not the commit the file was read from, the edit is rebuilt from the new tip - re-read the exact file,
+  redo the change - rather than pushed onto the old base or dropped. A push script that aborts on a moved
+  head is half of this; the other half is that the pass redoes the edit instead of ending with nothing.
+
 ### Open items, in order
 
 1. **arm64 on a real device.** The closest the judge reaches is the API-35 image installing the
@@ -1191,9 +1248,32 @@ at a time.
    `53132880228`, api35, 23 ok / 2 missing with the PDF viewer working. What is left is a genuine arm64
    CPU, and the hosted ARM64 runner ships no emulator package - so this one is blocked outside the
    repository rather than by anything in it.
-2. **A visible message for the unhandled voice intent, and the same resolve check on every other implicit
-   intent on a browsing path.** Bar: a run that taps the voice button and reads a message, not a silent
-   no-op.
+2. **The same resolve check on every other implicit intent on a browsing path.** The voice button's half is
+   done: `patches/smali_classes3_voice_search_no_recognizer.patch` resolves both speech actions before opening
+   the search page and shows "Voice search is not available on this device" when neither does. The audit has
+   started and found its first defect: `VideoViewerActivity.openVideoEditor()` launches Samsung's Video Editor
+   by package with no resolve check and no catch, which is an `ActivityNotFoundException` on any image without
+   that package; `patches/smali_classes3_video_editor_guard.patch` resolves it first and says so (P-27). What is
+   left is the rest of the list, one line per intent. The two the list named next were checked on 2027-01-01 and
+   neither is a defect: `ActivityHandler` calls `startActivity` zero times - its `android.intent.action.VIEW`
+   strings are incoming actions it compares against in `needStartNewIntent` and `handleNewIntent` - and
+   `PdfLinkUtils.openWebLink` resolves the intent through `PackageManager` and only starts it when the resolve
+   is non-null, inside `catch Exception`. The real remainder is bigger than the list implied: 46 files call
+   `Context;->startActivity(Landroid/content/Intent;)V` (`grep -rl ... tree | wc -l`), and most have no resolve
+   check in the file at all, so the audit has to go site by site and separate the ones that launch this app's
+   own activities from the ones that name a package AOSP may not have. The site-by-site pass found the second
+   defect of the same class in the same file: `openVideoPlayer()` names `com.samsung.android.video` and its
+   player class explicitly and started it with no resolve and no catch, so the menu row next to the editor took
+   the viewer down the same way (P-32). `patches/smali_classes3_video_editor_guard.patch` now guards both, since
+   one file has one patch. What the same pass cleared: every `samsungapps://ProductDetail/` launch in the app
+   (`InstallSLCDialogFragment`, `InstallBaiduNetdiskDialogFragment`, `DownloadGear360ViewerDialogFragment`,
+   `PdfEditorManager.installNotes`, `tl/v1`) sits inside a `catch`, so a missing Galaxy Store logs a failure
+   instead of crashing - the class of defect is the launch that has neither a resolve nor a catch. A third one
+   turned up under the same rule: `SettingCloudAccount`'s "More Microsoft apps" button started OneDrive's own
+   action with no resolve and no catch, so tapping it on an image without OneDrive took the settings screen down
+   (P-33, `patches/smali_classes3_setting_cloud_account_guard.patch`). Standard system actions were cleared the
+   same way: `SearchUtils` and `SettingsActivity` send `package:` and `android.settings.APPLICATION_SETTINGS`,
+   which AOSP Settings always answers.
 3. **The PDF question for the owner.** The APK carries no `lib/x86_64/libSPenPdfViewer.so`, so on the
    x86_64 judge the native viewer cannot render a PDF at all and the row says `skipped` rather than
    pretending. What the owner has to decide is whether "this build cannot display PDFs" is acceptable on a
@@ -1266,9 +1346,18 @@ does not declare, and this paragraph used to name an `arch` input that does not 
 or 35; below 33 the APK cannot install), `strip_native` (`true` strips the native libraries for the fast
 judge, and `false` with `api_level=35` is the ARM64-only native APK through ABI translation),
 `resource_rebuild` and `res_from_tree` (both default `1`), `package_suffix` (install beside an earlier
-build), and `verify_run` (a run id whose `native-arm64-apk` artifact is installed unchanged; the shippable
-job does not run without it). A push to `main` runs the whole matrix instead - 33 and 34 stripped, 35 native
+build), `verify_run` (a run id whose `native-arm64-apk` artifact is installed unchanged; the shippable
+job does not run without it), and `first_launch` (`1` reproduces the first launch after a fresh install
+instead of walking: nothing granted, launch, grant while the app is running, and judge the screen that
+follows - P-31). A push to `main` runs the whole matrix instead - 33 and 34 stripped, 35 native
 - and a dispatch runs the one row its inputs describe.
+
+**One judge per branch at a time (2027-01-01).** Six `aosp-smoke` runs were live at once that evening - two
+passes pushing, plus single-level dispatches - and every run from about 17:30 failed in "Boot AOSP and install"
+with the device going offline after a successful install and launch, on docs-only commits as well. That is the
+contention P-04 predicted, not a regression in the tree. `aosp-smoke.yml` now has a `concurrency` group: a push
+cancels the run for the commit it supersedes (same tree, less hardware), and a dispatch keeps its own group so a
+targeted single-level run is never cancelled by a push.
 
 **A run counts only when its `headSha` is the commit being claimed.** The build embeds `build-info.json`
 naming its commit; a green run from an earlier commit proves nothing about this one.
@@ -1367,7 +1456,7 @@ file is the arbiter - quote the measurement, not this paragraph.
 
 ### Other documents, and what each is for
 
-`ls docs/` answers how many documents there are (eight at the time of writing), and none of them overrides
+`ls docs/` answers how many documents there are (nine at the time of writing), and none of them overrides
 this one:
 
 - `docs/README.md` - the index of the rest.
@@ -1375,6 +1464,8 @@ this one:
   paragraph below; if they disagree, `tools/check-env.sh` is the arbiter.
 - `docs/port-milestone1.md` - the milestone definition and its measured cost.
 - `docs/port-milestone2.md` - the services that are still Samsung's and the screens that are not here.
+- `docs/port-analyzer.md` - what Samsung's on-device analyzer is, what breaks without it, and what replacing it
+  would take.
 - `docs/hidden-api-inventory.md` - the hidden framework members and their wrappers.
 - `docs/device-check-list.md` - what to check by hand on a real device.
 - `docs/audit-programme.md` - the owner's standing instruction to keep auditing, and the programme it sets.
@@ -1542,6 +1633,12 @@ and as the four Actions secrets (`KEYSTORE_B64`, `KEYSTORE_STORE_PASSWORD`, `KEY
 3. **Re-read the whole file after any change to the build or the checks and delete what is no longer true.**
 4. **The measure is the retest**: a fresh agent, no questions, doing one of the real fixes.
 
+**Writes go through one script.** `/workspace/push.sh --base <sha> --message-file <file> --file <repo path>=<local file>`
+is the only path a pass uses to reach the repository: it has no ref option and writes `refs/heads/main` or
+nothing, it refuses to run without the run lock, and it aborts when `main` is no longer the commit the edit was
+built on. It exists because a pass that never read this file pushed to `port/aosp` on the evening of 2027-01-01,
+which this file forbids; a rule only a reader can follow is not a rule.
+
 `tools/check_agents.py` (wired into the build) allows this file to be two commits stale, not five. It also
 requires the `state_commit` marker above to name the commit whose tree this file describes - the commit
 that is HEAD before the one writing it. Forgetting it fails the next CI build, which is the worst place to
@@ -1567,6 +1664,19 @@ command now instead of a count.
   build the section by hand and keep the file's full content in it.
 - **List a patch's files before regenerating it** (`grep '^diff --git' patches/<p>`): a patch holding two
   files, regenerated from one, silently drops the other.
+- **A null guard branches when the register is null.** `if-eqz vX, :label` skips the work when `vX` is
+  null; `if-nez vX, :label` skips it when `vX` is *not* null, which puts the dereference on the path that
+  only runs for a null object. Five guards in `patches/` had it backwards - one in `counters_refresh`, two
+  each in `knox_compat` and `user_id_compat` - so every reflective compatibility shim returned null whenever
+  its receiver existed and would have thrown when it did not, and the counters refresh never ran at all.
+  Two gates read `patches/` for the shape, because a two-letter difference in a diff is not something a reader
+  catches: `tools/guards/check_guard_polarity.py` looks at what the fall-through does with the register, and
+  `tools/guards/check_branch_direction.py` compares both sides of the branch (its other rule decides SDK guards
+  from `api-versions.xml`). Both run in `tools/pipeline/preflight.sh --guards`, and each has a test that
+  pins the shape in both directions. The second one came from `port/aosp` and was judged by running it against
+  this patch set before and after the fix: it named the same five guards on the old tree and nothing on the
+  new one. Point either gate at a tree without the patch set applied and its answers are meaningless - the
+  line numbers belong to the patched file.
 - This smali rejects any register above **v15** whatever `.locals` says - `iget-object` and
   `move-result-object` alike. A fix that needs a temp register has to find one below 16 or move the work
   into a helper.
@@ -1715,14 +1825,14 @@ run behind any of them; when the first run goes red, this is the difference betw
 
 ## Starting cold: the state a fresh agent needs
 
-**The branch.** `port5`, tip as of this section `MERGE_TIP` (96 patches). `main` is the port and is ours;
+**The branch.** `port5`, tip as of this section `MERGE_TIP` (100 patches). `main` is the port and is ours;
 `port/aosp` is the owner's and is never touched. Nothing is pushed - this box has no credentials, and the delivery
 is a bundle written to `/workspace/port5-a1cb504c-*.bundle` and handed to the owner. The branch was merged with
 `main` at `8f3e5c57` on 2027-01-01: 67 commits of main's route, walk and file-operations work came in, four files
 conflicted (this one, `patches/ORDER`, `tools/ci/file-ops.sh`, `tools/tests/test_file_ops.py`), and the merge commit
 records how each was resolved.
 
-**The numbers, and where each lives.** 96 patches, all applying at zero offset under `patches/apply.sh` (dry-run
+**The numbers, and where each lives.** 100 patches, all applying at zero offset under `patches/apply.sh` (dry-run
 first, `-F0`, an offset is a failure). 51 gates in `tools/ci/gate-census.tsv`, 41 of them proved to fail by
 breaking the thing they guard. 61 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to

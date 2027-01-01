@@ -38,7 +38,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/presenter/receiver/Opera
 +
 +    move-result-object v0
 +
-+    if-nez v0, :cond_9
++    if-eqz v0, :cond_9
 +
 +    iget-object v0, v0, Lih/b;->f:Ljava/util/List;
 +

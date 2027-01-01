@@ -1,11 +1,67 @@
 commit	site(s)	files	subject
-34b63049	tests,pipeline,docs	5	verify: the resource census gets the gate it never had, and the gate table gets one that holds it true
+fad3fec2	assembler,walk,file-ops,build-gates,tests,pipeline,docs	38	merge: main at 2374288d - 55 commits of the owner's own work, three prose conflicts, and the censuses re-measured
+2374288d	pipeline,docs	2	run lock: one lock for the repository, not one per checkout
+cd0aa109	assembler	1	Correct PDF toolbar patch hunk counts
+6a204d5a	assembler	1	Skip PDF action bar when refusal view is active
+710d3d60	assembler,docs	2	Revert "Fix PDF refusal toolbar selection after partial binding"
+913ea3e0	assembler	1	Fix PDF refusal toolbar selection after partial binding
+f0363a17	walk,pipeline	2	walk: keep the log of the route that failed, not only its screen
+b2081e26	assembler	1	PDF refusal: ask for the refusal view first, because initBinding can leave a binding behind
+0f096f81	file-ops,docs	3	harness: the video viewer's two guarded rows now have an operation that taps them
+e6725045	assembler,tests	2	PDF refusal: the screen is the sentence, with no Toolbar to measure
+1066296c	assembler,tests	2	PDF refusal: the base stops configuring an action bar the refusal screen does not have
+bf58c2b6	assembler,docs	3	PDF refusal: decide it by the failure, not by the instance
+7689fd45	assembler,docs	4	audit: a third unguarded launch, on the settings screen this time
+44b2f5cf	assembler,docs	3	audit: the player row beside the editor takes the viewer down the same way
+6e33f42c	pipeline,docs	3	problems: P-31 is fixed and proven on the artifact a person installs
+dce0a1dd	docs	2	problems: P-31 is proven at both levels
+50f12bcf	docs	1	problems: P-31 fixed and proven on api34, by the check that failed before it
+180b4b58	docs	1	AGENTS.md: the marker names the commit this one is built on
+8d5997c6	pipeline	1	shippable: the first-launch pass runs on the artifact a person installs
+7616e023	assembler,docs	3	P-31: afterAcquirePermissions enters the page it never built
+532c7920	docs	2	audit: the two intents the list named next are not defects, and the list was too short
+ed3c40c3	docs	2	review/problema: the refusal route caught the guard on the wrong signal
+fdc0e262	pipeline,docs	2	ci: one judge per branch at a time
+6ced33c6	build-gates,tests,pipeline,docs	7	port/aosp: the branch-direction gate, and the polarity checker moves next to the other guards
+852c4adf	docs	1	AGENTS.md: where the work stands after the PDF merge and the first-launch measurement
+d38505f5	docs	1	problems: P-31 measured through the refusal path, with what the run did not measure
+30971ea8	walk,file-ops,tests	3	first launch: tap the dialog's button, not the sentence above it
+78a68e2d	file-ops	1	hunt instruments: both new rows failed on the harness, not on the app
+f3f4b760	assembler,walk,tests	10	PDF refusal: a resource for the sentence, a real toolbar, and a route that proves it draws
+1607e9ad	assembler	2	PDF viewer: refuse the view instead of the activity when the S Pen SDK is absent
+dbfa24ab	docs	1	AGENTS.md: stamp the state_commit the freshness gate asks for
+19b2e155	tests,pipeline,docs	7	first launch: reproduce the screen that follows a permission grant, and judge it
+7beb9c22	docs	1	review: his PDF-refusal series and the inverted-guard fix, one line each
+9784b6d6	docs	2	problems: his two launch defects have one cause, and our harness hides it
+c17c6b69	assembler,build-gates,tests,docs	7	patches: five null guards branched the wrong way
+cd3e6f27	assembler,docs	4	video viewer: the Edit button asks for a package that AOSP does not have
+f6c1e9dd	docs	2	P-04: the first real occurrence, and the captured state names it
+dd80e808	tests,pipeline,docs	6	verify: the resource census gets the gate it never had, and the gate table gets one that holds it true
 74c1db11	tests,docs	5	census: an executor held in a static field is process-lifetime, and a stored handle is not unclosed
+82eb2a5f	docs	2	problems: P-21 is closed on its own run
+d82c7430	docs	1	AGENTS.md: the voice button's message exists, so open item 2 is the audit half only
+96e0a24a	docs	2	audit-programme item 5: the duplicate half is measured too, and the item is closed
+b1980b2f	tests	1	test: guard sort-key setup and hidden-setting restoration
+cbfcbfaf	file-ops	1	test: restore hidden-file setting and select sort keys explicitly
+c3c66303	file-ops,tests,docs	3	ops: prove a switch by its effect, not by its knob
+96a5a825	walk,file-ops,tests,docs	4	ops: a sort is asserted by the order it produces, not by the menu it opens
+aef78d18	docs	1	audit-programme item 5: the unused resources are counted, and the answer is 18
+ecd36bbb	docs	2	docs: the route count follows the table, and names the commit that moved it
+1dcda5a2	walk,file-ops,tests,docs	7	walk: assert the sort popup, with the text the build actually shows
+6db6c106	docs	2	problems: P-04 has no reproduction, and the one candidate was a different defect
+8e6a6ec6	docs	3	analyzer: advanced search is the same answer through a different door
+06df1f17	docs	2	problems: P-21's assertion is not yet possible, and the probes say exactly why
+0baa1af0	docs	1	docs: list port-analyzer.md, which the docs test refuses without
+ab1b64ea	docs	3	analyzer: what it is, what breaks without it, and what it would take
+04739e63	docs	1	AGENTS.md: the one-run-at-a-time paragraph is two mechanical rules now
+9d40f33e	file-ops,tests,docs	3	file-ops: the sort menu's time option is labelled Date on the screen
 05200d40	docs	2	register: the gate that was narrower than its name - verify.sh against the workflow's own command
 0324c03a	assembler,walk,file-ops,tests,pipeline,docs	36	merge: main at 8f3e5c57 - its route, walk and file-ops work, with four conflicts resolved by hand
 c3dcd2d6	tests,pipeline	3	verify: the regression tests run here, with the command the workflow runs, and a test holds the two files together
 401ccc11	tests	2	tests: the manifest-refs guard is loaded by path, so the suite no longer depends on import order
 d77e7720	tests	2	tests: the F-045 guard finds its hunk by content, not by a comment that moved
+02a78d9f	docs	1	docs: align AGENTS marker to its immediate parent
+0e5d56b4	docs	1	docs: align AGENTS marker with current state parent
 8f3e5c57	docs	1	docs: refresh AGENTS state marker
 8b553ba5	assembler,build-gates,tests,pipeline,docs	9	fix: the log zip closes its descriptor on both paths, and the handover a fresh agent starts from
 1c353e8c	tests,docs	3	test: verify Samsung SCS absence fallbacks

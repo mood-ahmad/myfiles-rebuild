@@ -20,8 +20,7 @@ parent list also carries. All three happened on 2026-12-31: `home/images/first` 
 Images list itself carries.
 
 **Coverage, measured 2027-01-01.** `tree/AndroidManifest.xml` declares **32** activities under
-`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **27** routes (2027-01-01, after the merge with main brought its four and this branch
-added its two, and the count is a
+`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **29** routes (2027-01-01, `home/docs/sort` added at `1dcda5a2` and two more with the second main merge, and the count is a
 command rather than a memory: `grep -vc '^#' tools/ci/routes.tsv`). A route exists for a screen one tap
 reaches from its parent, and the grammar now also has a `@chain:` selector that taps several texts in order
 (one step may be `@long:`, a held row, which is how the app enters selection mode), so a screen behind a
@@ -158,7 +157,33 @@ evidence recorded here.
 patches. The mechanical part is the patch set (`tools/tests/test_patch_set.py`); the rest is a reading pass
 over the compat classes and the build steps, looking for a second path to the same edit.
 
-**Done when.** Every duplicate found is either removed or explained in AGENTS.md as the one that stayed.
+**The unused half, measured (2027-01-01).** A resource is unused when nothing names it: `public.xml` gives every
+resource an id, so a resource is referenced if its id appears as a constant anywhere under `tree/smali*`, or its
+`@type/name` appears in any XML in the tree (manifest included), or its name appears as a string constant in
+smali for a `getIdentifier` lookup. Names that aapt generated are excluded (`root_alias_NNN` for a repeated
+layout, `$foo__N` inside an animated vector). On the tree at `ecd36bbb` that leaves **18**: 15 drawables and 3
+strings, every one of them Samsung's - the four AirView pointer shapes, the S Pen pointer/resize art,
+`my_files_flat_icon`, `change_style_arrow`, and the three `customization_service_*` strings. Nothing the port
+draws or reads is in the list. What this cannot see is a resource whose name is assembled at runtime; none of
+the 18 is named in any smali string, so that hole does not change this list.
+
+**Done when.** Every duplicate found is either removed or explained in AGENTS.md as the one that stayed, and the
+unused list is either empty or explained.
+
+**The duplicate half, measured (2027-01-01, patched tree at `b1980b2f`).** Three questions, each mechanical:
+
+- **Does a patch and a script edit the same file?** `tools/patch_api34_calls.py` names one file, `za/e.smali`, and
+  no patch in `patches/ORDER` touches it. The other four `patch_*.py` scripts edit the manifest, `resources.arsc`
+  and the decoded tree's strings, which no patch writes. `build.sh` runs two of them twice - once to apply, once
+  with `--check` - which is one mechanism in two modes, not two mechanisms.
+- **Does more than one compat class reach the same Samsung class?** Seven app compat classes exist in the patched
+  tree (`HiddenApiCompat`, `KnoxCompat`, `SemFloatingFeatureCompat`, `SemWindowManagerCompat`, `StreamCompat`,
+  `UserIdCompat`, `VersionFieldsCompat`), and no Samsung or framework class is named by more than one of them.
+- **Do two gates judge the same thing?** `check_api_ownership.py` imports `check_guards`, so the guard-polarity
+  judgement is one implementation used twice rather than two that can disagree.
+
+What this cannot see is a second path that is neither a file nor a class - two build steps that both claim to
+prove the same property. That stays a reading pass.
 
 ## 6. The full walk's logcat and crash buffers, not just the summary
 

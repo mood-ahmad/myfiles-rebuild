@@ -38,6 +38,14 @@ fi
 
 if [ "${1:-}" = "--guards" ]; then
   if [ "$apply_ok" = "1" ]; then
+    echo "== null guard polarity =="
+    "$PY" tools/guards/check_guard_polarity.py --repo . || fail=1
+
+    # Rule B needs no platform data; rule A (SDK guards) runs only when API_XML reaches the script.
+    echo "== branch direction =="
+    API_XML="${API_XML:-}" "$PY" tools/guards/check_branch_direction.py \
+      --tree "$work/tree" --patches patches || fail=1
+
     echo "== build-time API-34 compatibility patch =="
     "$PY" tools/patch_api34_calls.py --tree "$work/tree" || fail=1
 

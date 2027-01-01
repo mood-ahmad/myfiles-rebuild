@@ -104,6 +104,10 @@ record() {
       if [ -f "$OUT/.pretap.xml" ]; then
         cp "$OUT/.pretap.xml" "$OUT/ui-$(printf '%s' "$1" | tr '/' '_')-before.xml" 2>/dev/null
       fi
+      # And the log from the moment it went wrong. A dump says what the screen looks like; only the app's own
+      # log says why, and it is gone by the time the run ends - logcat.txt is captured at launch, so run
+      # 53183861685's failure had a dump with an empty TextView and no way to ask the app what it had done.
+      timeout 20s adb logcat -d -t 400 > "$OUT/logcat-$(printf '%s' "$1" | tr '/' '_').txt" 2>/dev/null
       ;;
   esac
 }
@@ -138,6 +142,11 @@ judge_expect() {
       return 0 ;;
     empty:*)
       find_plain "${want#empty:}" >/dev/null && return 0
+      return 1 ;;
+    all:*)
+      # Every listed text, not just one: the sort popup is four choices and a single-text promise would
+      # survive a popup that had lost three of them.
+      if $PY tools/ci/uiauto.py all "$OUT/ui.xml" "${want#all:}" >/dev/null 2>&1; then return 0; fi
       return 1 ;;
     @blank-screen)
       # A screen that carries no text at all. Nothing can be asserted positively on it, so the route
@@ -375,6 +384,18 @@ if [ -f "$NATIVE_ROUTES" ]; then
   done 4< "$NATIVE_ROUTES"
 fi
 
+# The other direction (tools/ci/routes.stripped.tsv): routes that only mean anything on the APK WITHOUT its
+# native libraries. On the native build the PDF really opens, so a route asserting the refusal sentence
+# would be a wrong-screen row about a build behaving correctly - it is recorded `skipped` there instead.
+declare -A STRIPPED_ONLY
+STRIPPED_ROUTES=${STRIPPED_ROUTES:-tools/ci/routes.stripped.tsv}
+if [ -f "$STRIPPED_ROUTES" ]; then
+  while IFS=$'\t' read -r sr swhy <&5; do
+    case "$sr" in ''|'#'*) continue;; esac
+    STRIPPED_ONLY[${sr%%$'\r'}]=${swhy%%$'\r'}
+  done 5< "$STRIPPED_ROUTES"
+fi
+
 declare -A PARENT SELECTOR EXPECT
 while IFS=$'\t' read -r r p sel exp <&3; do
   case "$r" in ''|'#'*) continue;; esac
@@ -392,6 +413,13 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
     # Not run, and not called a defect: the APK under test has no native libraries to run this screen.
     # The reason travels with the row so the report says why rather than leaving a gap.
     record "$route" "skipped" "-" "needs the native APK: ${NATIVE_ONLY[$route]:-}"
+    continue
+  fi
+
+  if [ "${WALK_NATIVE:-1}" = "1" ] && [ -n "${STRIPPED_ONLY[$route]:-}" ]; then
+    # Not run, and not called a defect: this APK still carries the libraries, so the screen this route
+    # asserts cannot be the one it gets.
+    record "$route" "skipped" "-" "needs the APK without native libraries: ${STRIPPED_ONLY[$route]:-}"
     continue
   fi
 
@@ -749,6 +777,14 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
     continue
   fi
   record "$route" "ok" "$(is_blank && echo blank || echo content)" "$(texts)"
+  # A promise of the form all:... is asserted on a popup, and the popup is still open. Close it here, or the
+  # next route navigates with a menu covering the control it wants to tap.
+  case "$(expect_of "$route")" in
+    all:*)
+      back
+      sleep 1
+      dump || true ;;
+  esac
 done 3< "$ROUTES"
 
 echo "== walk report =="

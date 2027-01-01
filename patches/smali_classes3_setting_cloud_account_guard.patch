@@ -1,0 +1,34 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingCloudAccount.smali b/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingCloudAccount.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingCloudAccount.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/settings/fragment/SettingCloudAccount.smali
+@@ -626,6 +626,30 @@
+ 
+     invoke-virtual {p1, v0, v1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+ 
++    # An implicit intent for OneDrive's own action: on an image without the OneDrive package nothing answers it
++    # and startActivity throws ActivityNotFoundException out of a click handler, which takes the settings screen
++    # down - the class of defect P-27 and P-32 record, on a third button. Resolve it first and say so once.
++    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v0
++
++    invoke-virtual {v0, p1, v2}, Landroid/content/pm/PackageManager;->resolveActivity(Landroid/content/Intent;I)Landroid/content/pm/ResolveInfo;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_onedrive_installed
++
++    const-string v0, "OneDrive is not installed"
++
++    invoke-static {p0, v0, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
++
++    move-result-object v0
++
++    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
++
++    return-void
++
++    :cond_onedrive_installed
+     invoke-virtual {p0, p1}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+ 
+     return-void

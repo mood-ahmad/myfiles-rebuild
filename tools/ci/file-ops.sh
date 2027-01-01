@@ -21,6 +21,8 @@
 #   move            move the probe file into the folder, check it left the source
 #   open-text       open the probe text file, check the viewer shows its content
 #   open-image      open the probe png, check the viewer shows something and did not crash
+#   open-video      open the probe mp4 and tap Edit and Open in video player - the two rows whose intents
+#                   name Samsung packages - and check the viewer is still up afterwards (P-27, P-32)
 #   open-pdf        open the probe pdf, check a document viewer is in front and did not crash
 #   delete          delete the folder, check it is gone from the filesystem
 #   restore         bring the deleted folder back out of the Trash, check it is at its old path again
@@ -49,6 +51,7 @@ ROOT=/sdcard
 NAME=${OPS_FILE:-walk-probe.txt}
 PNG=${OPS_PNG:-walk-probe.png}
 PDF=${OPS_PDF:-walk-probe.pdf}
+VIDEO=${OPS_VIDEO:-walk-probe.mp4}
 FOLDER=${OPS_FOLDER:-ops-folder}
 RENAMED=${OPS_RENAMED:-ops-renamed}
 
@@ -282,6 +285,11 @@ browser_on_screen() {
   local t
   t=$(seen)
   case "$t" in *"Recent files"*|*"Install files"*) return 1 ;; esac
+  # Settings carries "Internal storage" too - it is the title of the Storage row - so the rule below read the
+  # settings screen as the folder browser. Run 53157470932's toggle-hidden row is the evidence: it turned the
+  # switch on, called open_storage, was told it was back on the list, and then judged the list while the
+  # settings screen was still in front.
+  case "$t" in *"My Files settings"*) return 1 ;; esac
   case "$t" in *"Internal storage"*) return 0 ;; esac
   # The browser's title can leave the accessibility tree - the Essentials header takes its place - while the
   # screen is still the folder list, and then every row below reported a wall it never hit (run 53106045877,
@@ -386,7 +394,11 @@ op_sort_menu() {
     return
   fi
   labels=$("$PY" tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null)
-  for label in Name Time Type Size; do
+  # The menu is res/menu/sort_by_type_menu.xml: Name, @string/time, Type, Size - and `@string/time` is "Date"
+  # in this build (tree/res/values/strings.xml), so the row has to require the text a person sees, not the
+  # resource name. Run 53147429585 asserted "Time" and failed a correct app on API 33 with
+  # "Name|Date|Type|Size" on the screen.
+  for label in Name Date Type Size; do
     if ! printf '%s\n' "$labels" | grep -Fxq "$label"; then
       missing="${missing}${missing:+, }$label"
     fi
@@ -397,9 +409,162 @@ op_sort_menu() {
   sleep 1
   dump || true
   if [ -z "$missing" ]; then
-    record sort-menu "worked" "$screen" "Sort by popup opened with Name, Time, Type and Size; see ops-sort-menu.png"
+    record sort-menu "worked" "$screen" "Sort by popup opened with Name, Date, Type and Size; see ops-sort-menu.png"
   else
     fail sort-menu "$screen" "Sort by popup is missing menu choices: $missing; see ops-sort-menu.png"
+  fi
+}
+
+# A sort control that opens its menu and changes nothing is the defect a text assertion cannot see: the
+# screen still says "Sort by", the rows are all still there, and the route is green. This makes the order
+# the assertion. Two files are created whose size order and date order disagree, so one of them has to move
+# when the sort key changes - and if the list comes back in the same order, that is the finding.
+# The other half of the same class: a switch that looks like it worked. "Show hidden system files" is the
+# cheapest one to prove from the outside, because its effect is visible in the list itself: create a dot
+# file, the list must not show it, turn the switch on, the list must show it, turn it off, it must go.
+# A switch that flips its own knob and changes nothing fails here, and nothing else in this harness would
+# have noticed.
+op_toggle_hidden() {
+  local c screen before after restored
+  adb shell "printf 'hidden' > $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+  open_storage || { record toggle-hidden "wall" "could not reach the file-list screen: $(seen)" "no switch check made"; adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1; return; }
+  before=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
+  if [ -n "$before" ]; then
+    adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+    fail toggle-hidden "$(seen)" "the hidden file was listed with the switch off, so this check cannot tell on from off"
+    return
+  fi
+  c=$(find_text "More options") || c=""
+  if [ -z "$c" ]; then
+    fail toggle-hidden "$(seen)" "the file list has no More options control, so Settings could not be opened"
+    adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 1; dump || true
+  c=$(find_text "Settings") || c=""
+  if [ -z "$c" ]; then
+    fail toggle-hidden "$(seen)" "the overflow menu has no Settings entry"
+    back; sleep 1
+    adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 2; dump || true
+  c=$(find_scroll "Show hidden system files") || c=""
+  if [ -z "$c" ]; then
+    fail toggle-hidden "$(seen)" "the settings screen has no Show hidden system files row"
+    back; sleep 1
+    adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 2
+  screen=$(seen)
+  shot toggle-hidden
+  open_storage || { fail toggle-hidden "$screen" "could not return to the file list after enabling the switch"; adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1; return; }
+  after=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
+
+  # Restore the original OFF state before later operations. Otherwise this test contaminates their list.
+  c=$(find_text "More options") || c=""
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 1; dump || true
+    c=$(find_text "Settings") || c=""
+  fi
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 2; dump || true
+    c=$(find_scroll "Show hidden system files") || c=""
+  fi
+  if [ -n "$c" ]; then
+    tap_node "$c"; sleep 2
+    open_storage || c=""
+    if [ -n "$c" ]; then
+      dump || true
+      restored=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
+    fi
+  fi
+  adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+  if [ -z "$c" ]; then
+    fail toggle-hidden "$screen" "the hidden-file setting could not be restored to OFF"
+  elif [ -n "$restored" ]; then
+    fail toggle-hidden "$screen" "the hidden file remained visible after attempting to restore the setting to OFF"
+  elif [ -z "$after" ]; then
+    fail toggle-hidden "$screen" "the switch was turned on and the hidden file still did not appear in the list"
+  else
+    record toggle-hidden "worked" "$screen" "the dot file was hidden with the setting OFF, appeared when ON, and disappeared after restoring OFF; see ops-toggle-hidden.png"
+  fi
+}
+
+op_sort_reorder() {
+  local before after c screen DOCS=/sdcard/Documents
+  # The sort control lives on a category screen: Downloads has none (P-21's probes measured that) and the
+  # storage root's folder list is long enough that two new files land below the fold, which is how this row
+  # failed in run 53157470932 - it was on Internal storage reading Date ascending and the files it had just
+  # created were off the bottom of the dump, so the check called them absent. Documents holds the walk's own
+  # probes plus these two, so the whole list is on one screen.
+  launch_home || { record sort-reorder "wall" "could not reach the home screen" "no reorder check made"; return; }
+  c=$(find_text "Docs") || { record sort-reorder "wall" "$(seen)" "the home screen has no Docs category"; return; }
+  tap_node "$c"; sleep 2
+  dump || { record sort-reorder "wall" "could not read the Documents list" "no reorder check made"; return; }
+  adb shell "dd if=/dev/zero of=$DOCS/aaa-big.txt bs=1024 count=4 2>/dev/null" </dev/null >/dev/null 2>&1
+  adb shell "printf 'small' > $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+  adb shell "touch -t 202001010000 $DOCS/aaa-big.txt" </dev/null >/dev/null 2>&1
+  adb shell "touch $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+  # The app does not watch the filesystem, so the two files only appear after the list is rebuilt: go home
+  # and back into Documents, which is what a person does.
+  launch_home || { fail sort-reorder "$(seen)" "could not return home to rebuild the list"; return; }
+  c=$(find_text "Docs") || c=""
+  if [ -z "$c" ]; then
+    fail sort-reorder "$(seen)" "could not re-enter Documents after creating the two files"
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 2
+  dump || { fail sort-reorder "could not read the Documents list after creating the two files" ""; return; }
+  # Documents can retain a previous sort. Select Date explicitly so the comparison uses two known sort keys
+  # rather than assuming the initial sort mode.
+  c=$(find_text "Sort by") || {
+    fail sort-reorder "$(seen)" "the Documents list has no accessible Sort by control"
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  }
+  tap_node "$c"; dump || true
+  c=$(find_text "Date") || c=""
+  if [ -z "$c" ]; then
+    fail sort-reorder "$(seen)" "the sort menu did not offer Date"
+    back; sleep 1
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 2
+  dump || { fail sort-reorder "could not read the list after choosing Date" ""; return; }
+  before=$("$PY" tools/ci/uiauto.py order "$OUT/ui-ops.xml" "aaa-big.txt,zzz-small.txt" 2>/dev/null | paste -sd'|' -)
+  if [ -z "$before" ]; then
+    fail sort-reorder "$(seen)" "the two probe files are not on the screen after selecting Date"
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  fi
+  c=$(find_text "Sort by") || {
+    fail sort-reorder "$(seen)" "the list lost its accessible Sort by control after selecting Date"
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  }
+  tap_node "$c"; dump || true
+  c=$(find_text "Size") || c=""
+  if [ -z "$c" ]; then
+    fail sort-reorder "$(seen)" "the sort menu did not offer Size"
+    back; sleep 1
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"
+  sleep 2
+  dump || { fail sort-reorder "could not read the list after choosing Size" ""; return; }
+  after=$("$PY" tools/ci/uiauto.py order "$OUT/ui-ops.xml" "aaa-big.txt,zzz-small.txt" 2>/dev/null | paste -sd'|' -)
+  shot sort-reorder
+  screen=$(seen)
+  adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+  if [ "$before" = "$after" ]; then
+    fail sort-reorder "$screen" "the list did not reorder when the sort key changed to Size: before '$before', after '$after'"
+  else
+    record sort-reorder "worked" "$screen" "order by Date '$before', order by Size '$after'; see ops-sort-reorder.png"
   fi
 }
 
@@ -730,7 +895,7 @@ LONG_NAME=$(printf 'L%.0s' $(seq 1 120))
 QUOTED_NAME='ops"q'
 QUOTED=$QUOTED_NAME
 adb shell rm -rf "$ROOT/$FOLDER" "$ROOT/$RENAMED" "$ROOT/$SPECIAL_NAME" "$ROOT/$LONG_NAME" "$ROOT/$QUOTED" </dev/null >/dev/null 2>&1
-adb shell rm -f "$ROOT/$NAME" "$ROOT/$PNG" "$ROOT/Download/$NAME" "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
+adb shell rm -f "$ROOT/$NAME" "$ROOT/$PNG" "$ROOT/Download/$NAME" "/sdcard/Pictures/$PNG" "$ROOT/$VIDEO" "/sdcard/Movies/$VIDEO" </dev/null >/dev/null 2>&1
 adb shell mkdir -p "$ROOT/Download" </dev/null >/dev/null 2>&1
 printf 'walk probe\n' > /tmp/walk-probe.txt
 adb push /tmp/walk-probe.txt "$ROOT/$NAME" </dev/null >/dev/null 2>&1
@@ -742,10 +907,19 @@ adb push /tmp/walk-probe.txt "$ROOT/Download/$NAME" </dev/null >/dev/null 2>&1
 # contradict it.
 printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAU0lEQVR42u3PMREAAAgDsfpXhivQwNAtf28g2aR6pjwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwPs2oR0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAwLsDdIcNWtPJNHMAAAAASUVORK5CYII=' \
   | base64 -d > /tmp/walk-probe.png
+# A one-second 64x64 black MP4, 1835 bytes, made with ffmpeg. The video viewer had no route and no operation
+# at all, so the two menu rows P-27 and P-32 guard (Samsung's Video Editor and Samsung's video player) were
+# proven to assemble and never to run: nothing in the harness opened a video, which is why the walk reports
+# "No videos" and why a tap on those rows was never exercised.
+printf '%s' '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' \
+  | base64 -d > /tmp/walk-probe.mp4
+adb shell mkdir -p /sdcard/Movies </dev/null >/dev/null 2>&1
+adb push /tmp/walk-probe.mp4 "$ROOT/$VIDEO" </dev/null >/dev/null 2>&1
+adb push /tmp/walk-probe.mp4 "/sdcard/Movies/$VIDEO" </dev/null >/dev/null 2>&1
 adb shell mkdir -p /sdcard/Pictures </dev/null >/dev/null 2>&1
 adb push /tmp/walk-probe.png "$ROOT/$PNG" </dev/null >/dev/null 2>&1
 adb push /tmp/walk-probe.png "/sdcard/Pictures/$PNG" </dev/null >/dev/null 2>&1
-for p in "$ROOT/$NAME" "$ROOT/Download/$NAME" "$ROOT/$PNG" "/sdcard/Pictures/$PNG"; do
+for p in "$ROOT/$NAME" "$ROOT/Download/$NAME" "$ROOT/$PNG" "/sdcard/Pictures/$PNG" "$ROOT/$VIDEO" "/sdcard/Movies/$VIDEO"; do
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$p" </dev/null >/dev/null 2>&1
 done
 
@@ -901,12 +1075,73 @@ op_open_after_delete() {
 }
 
 op_sort_menu
+op_sort_reorder
+op_toggle_hidden
 op_create_folder
 op_rename
 op_copy
 op_move
 op_open_text
 op_open_image
+
+# The video viewer is the one screen with two guarded menu rows and no way to reach them, which is why P-27 and
+# P-32 are assemble-only. This opens the probe video and taps Edit and Open in video player - the two rows whose
+# intents name Samsung packages - and judges the one thing the guard promises: the viewer is still there
+# afterwards. Without the guard the handler throws ActivityNotFoundException and the process dies, which is what
+# `alive` catches; with it the viewer stays and says so in a toast. The toast is not asserted, because a
+# transient one is not reliably in a dump - the survival is.
+op_open_video() {
+  local c screen i row ok=0 absent=""
+  open_storage || { record open-video "wall" "could not reach the folder browser; screen: $(seen)" "no device check made"; return; }
+  c=$(find_scroll "$VIDEO") || { record open-video "wall" "$(row_missing "$VIDEO" 6): $(seen)" "no device check made"; return; }
+  tap_node "$c"; sleep 4; dump || true
+  if ! alive; then capture_crash; fail open-video "the process died opening $VIDEO" ""; return; fi
+  screen=$(seen)
+  # Either this app's viewer or the device's own player may answer. Which one is the app's shipped behaviour and
+  # is recorded, but only this app's viewer has the two rows this operation exists for.
+  if ! printf '%s' "$screen" | grep -qiE 'Edit|More options'; then
+    shot open-video
+    record open-video "handled" "$screen" "$VIDEO opened outside this app's viewer, so its Edit and player rows were not exercised"
+    return
+  fi
+  for row in "Edit" "Open in video player"; do
+    dump || true
+    c=$(find_text "More options") || c=$(find_text "More")
+    if [ -z "${c:-}" ]; then
+      record open-video "wall" "$(seen)" "the video viewer has no More options control, so '$row' could not be reached"
+      return
+    fi
+    tap_node "$c"; sleep 1; dump || true
+    c=$(find_text "$row") || c=""
+    if [ -z "$c" ]; then
+      # Not every build offers both rows: a missing row is collected and reported once at the end, not failed,
+      # and the other row still runs. One line per operation keeps the counts readable.
+      back; sleep 1
+      absent="${absent}${absent:+, }$row"
+      continue
+    fi
+    tap_node "$c"; sleep 3; dump || true
+    if ! alive; then
+      capture_crash
+      fail open-video "the process died tapping '$row' - the guard on that intent did not run" ""
+      return
+    fi
+    ok=1
+  done
+  shot open-video
+  screen=$(seen)
+  for i in 1 2 3; do
+    [ -n "$screen" ] && break
+    sleep 2; dump || true; screen=$(seen)
+  done
+  if [ "$ok" = 1 ]; then
+    record open-video "worked" "$screen" "the video viewer stayed up through its Edit and player rows; see ops-open-video.png${absent:+ (no $absent row on this build)}"
+  else
+    record open-video "skipped" "$screen" "the overflow offers neither Edit nor Open in video player on this build"
+  fi
+  back; sleep 1; back; sleep 1
+}
+op_open_video
 op_open_pdf
 op_delete
 op_restore

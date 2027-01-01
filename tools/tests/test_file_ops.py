@@ -20,10 +20,42 @@ class FileOpsNativeTests(unittest.TestCase):
     def test_sort_menu_is_opened_and_all_four_choices_are_verified(self):
         self.assertIn('op_sort_menu() {', self.script)
         self.assertIn('c=$(find_text "Sort by")', self.script)
-        self.assertIn('for label in Name Time Type Size; do', self.script)
+        # The four menu items are Name, @string/time, Type, Size - and @string/time is the string "Date" in
+        # this build, which is what the popup shows. Asserting "Time" failed a correct app on API 33 in run
+        # 53147429585, so the check names the text on the screen.
+        self.assertIn('for label in Name Date Type Size; do', self.script)
+        self.assertNotIn('for label in Name Time Type Size; do', self.script)
         self.assertIn('grep -Fxq "$label"', self.script)
-        self.assertIn('op_sort_menu\nop_create_folder', self.script)
+        self.assertIn('op_sort_menu\nop_sort_reorder\nop_toggle_hidden\nop_create_folder', self.script)
         self.assertIn('ops-sort-menu.png', self.script)
+
+
+    def test_the_sort_is_asserted_by_the_order_it_produces(self):
+        # A sort control that opens its menu and changes nothing is invisible to a text assertion: the chip
+        # still says "Sort by" and every row is still on the screen. The order is the state that can fail.
+        self.assertIn('op_sort_reorder() {', self.script)
+        self.assertIn('uiauto.py order', self.script)
+        self.assertIn("if [ \"$before\" = \"$after\" ]; then", self.script)
+        self.assertIn('the list did not reorder when the sort key changed to Size', self.script)
+        # Two files whose size order and date order disagree, or one of them could stay put by luck.
+        self.assertIn('aaa-big.txt', self.script)
+        self.assertIn('zzz-small.txt', self.script)
+        self.assertIn('touch -t 202001010000', self.script)
+        self.assertIn('find_text "Date"', self.script)
+        self.assertIn('order by Date', self.script)
+
+
+    def test_a_switch_is_proved_by_its_effect_on_the_list(self):
+        # A switch that flips its own knob and changes nothing is invisible to a text assertion. The hidden
+        # file's appearance in the list is the state that can fail.
+        self.assertIn('op_toggle_hidden() {', self.script)
+        self.assertIn('.hidden-probe', self.script)
+        self.assertIn('the switch was turned on and the hidden file still did not appear in the list',
+                      self.script)
+        # It has to be put back, or every operation after it runs on a list with a stray dot file in it.
+        self.assertIn('rm -f $ROOT/.hidden-probe', self.script)
+        self.assertIn('the hidden-file setting could not be restored to OFF', self.script)
+        self.assertIn('restoring OFF', self.script)
 
     def test_pdf_checks_the_running_abi_specific_native_viewer(self):
         self.assertIn('adb shell getprop ro.product.cpu.abi', self.script)
