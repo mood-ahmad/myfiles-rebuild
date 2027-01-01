@@ -10,7 +10,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  
  # direct methods
  .method static constructor <clinit>()V
-@@ -1813,26 +1815,36 @@
+@@ -1813,26 +1815,41 @@
  .end method
  
  .method public getContentView()Landroid/view/View;
@@ -21,26 +21,31 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
 +    # A local register, not p0: the verifier tracks p0 as PdfViewerBinding after the first iget-object and
 +    # then rejects the read of fallbackView from it ("cannot access instance field ... from object of type
 +    # PdfViewerBinding"), which is a VerifyError at class load and kills the process before onCreate.
-+    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
++    # The refusal view wins, and it has to be asked first. Run 53181937254 showed why: initBinding threw
++    # part-way through, so the binding field was already set when the handler built the refusal view, and this
++    # method returned the half-inflated layout instead - a screen with an empty TextView and no sentence on
++    # it. Asking for fallbackView first makes the refusal deterministic whatever state initBinding left.
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
  
 -    if-eqz p0, :cond_0
 +    if-eqz v0, :cond_fb
  
 -    invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getRoot()Landroid/view/View;
-+    invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getRoot()Landroid/view/View;
++    return-object v0
  
 -    move-result-object p0
-+    move-result-object v0
- 
--    return-object p0
-+    return-object v0
-+
 +    :cond_fb
-+    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->fallbackView:Landroid/view/View;
++    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
 +
 +    if-eqz v0, :cond_0
 +
++    invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getRoot()Landroid/view/View;
++
++    move-result-object v0
++
 +    return-object v0
+ 
+-    return-object p0
  
      :cond_0
 -    const-string p0, "binding"
@@ -57,7 +62,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  .end method
  
  .method public getFloatingPaneLayout()Lah/o1;
-@@ -1867,17 +1879,29 @@
+@@ -1867,17 +1884,29 @@
  .end method
  
  .method public getToolbar()Landroidx/appcompat/widget/Toolbar;
@@ -93,7 +98,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  
      :cond_0
      const-string p0, "binding"
-@@ -1892,6 +1916,17 @@
+@@ -1892,6 +1921,17 @@
  .method public handleMenuItemClick(Landroid/view/MenuItem;)Z
      .locals 10
  
@@ -111,7 +116,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      const-string v0, "menuItem"
  
      invoke-static {p1, v0}, Lkotlin/jvm/internal/j;->e(Ljava/lang/Object;Ljava/lang/String;)V
-@@ -2064,6 +2099,15 @@
+@@ -2064,6 +2104,15 @@
  .method public initDocumentView()V
      .locals 9
  
@@ -127,7 +132,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      new-instance v0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;
  
      invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->getInstanceId()I
-@@ -2238,8 +2282,14 @@
+@@ -2238,8 +2287,14 @@
  
      invoke-super {p0, p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/AbsDocumentViewerActivity;->onCreate(Landroid/os/Bundle;)V
  
@@ -142,7 +147,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      const/4 v0, 0x0
  
      if-eqz p1, :cond_0
-@@ -2305,21 +2355,145 @@
+@@ -2305,21 +2360,145 @@
      invoke-virtual {p1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/page/PdfPageLayoutController;->applyInitialPageLayout()V
  
      :cond_3
@@ -289,7 +294,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
  .end method
  
  .method public onDestroy()V
-@@ -2358,8 +2532,14 @@
+@@ -2358,8 +2537,14 @@
      invoke-virtual {v1}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;->clear()V
  
      :cond_2
@@ -304,7 +309,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      iput-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->pdfViewerManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerManager;
  
      iget-object v1, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->scrollBarManager:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/scroll/PdfScrollBarManager;
-@@ -2880,6 +3060,14 @@
+@@ -2880,6 +3065,14 @@
  
      iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->binding:Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;
  
@@ -319,7 +324,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/document/pdf/P
      if-eqz v0, :cond_3
  
      invoke-virtual {v0}, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerBinding;->getPdfView()Lcom/samsung/android/sdk/view/SpenPdfViewer;
-@@ -3012,6 +3200,13 @@
+@@ -3012,6 +3205,13 @@
  .method public showPageViewPopupWindow()V
      .locals 5
  
