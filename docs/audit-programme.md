@@ -208,7 +208,15 @@ file pushed with the name already on it) rather than a script tweak. A permissio
 it needs a directory the app cannot write, and `chmod` on the emulator's `/sdcard` is a no-op, so the row would
 be theatre. Those three are decisions for the owner, not gaps in the script.
 
-**Done when.** Each case has a row in `walk/fileops.txt` with the device-side evidence, at both API levels.
+**Where it stands now (run `53132880228` at `63ef2aa6`).** Every row in this section is on every level the
+judge runs: `create-special-name` and `create-long-name` `worked`, `create-empty-name` `refused`,
+`create-quoted-name` `cannot-type`, `open-after-delete` `handled`, and the overwrite dialog is answered by the
+move row, which the device line judges. The three decisions above - a quote and a non-ASCII name need a typing
+harness this script does not have, a permission failure needs a directory the app cannot write - are with the
+owner, not with the script.
+
+**Done when.** Each case has a row in `walk/fileops.txt` with the device-side evidence, at every API level the
+judge runs.
 
 ## 8. API floor, vendor ratchet and unknown baseline drift
 

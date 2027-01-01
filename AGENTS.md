@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 4bed61b9a52b5e1b7faed7658bd09538a58f89f6 -->
+<!-- state_commit: 7f1d9cc54fdeb18d0b93751cd675b2decc001f91 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -261,6 +261,16 @@ in a module that imports only `pathlib`, and the suite caught it before the push
 which is one commit too late, again. It uses the pathlib form the file already uses.
 
 ## Where the work stands (2027-01-01)
+
+**The registers now say what the runs proved (2027-01-01).** Run `53132880228` at `63ef2aa6` settled five
+entries in `PROBLEMS.md` that still read "CI pending" (P-10, P-15, P-22, P-25, P-14), and `docs/audit-programme.md`
+item 7 now says where its edge cases stand and that the three typing and permission decisions are the owner's.
+The sweep that produced both also corrected claims in this file that had been true at one commit and were read
+later: the file-operations section counted seven rows where the log carries thirteen, the walk section placed
+the Settings entries behind a `settings/filemanagement` route that exists in no table, the `@first` lesson said
+the routes still had no expect text, the image route's promise was given as `@blank-screen` when it is
+`@image-opened`, `docs/` was said to hold five files when it holds eight, the fast-judge commands named an
+`arch` input the workflow does not declare, and the arm64 bar was written in that same invented vocabulary.
 
 **The file-operations gate was red on API 34, and the cause was the harness (2027-01-01).** Run
 `53127260373` at `72eb5d21` passed API 33 and failed API 34 in the file-operations step: `rename` reported
