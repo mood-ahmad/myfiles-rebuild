@@ -1471,6 +1471,7 @@ this one:
 - `docs/audit-programme.md` - the owner's standing instruction to keep auditing, and the programme it sets.
 - `docs/audit-cycle1.md` - the first audit's findings, kept as history.
 - `docs/audit-audit4.md` - the fourth audit's register: one row per finding and per area swept, 61 rows,
+- `docs/census-dataflow-design.md` - the resource census rewrite: the graph and the transfer function it is built from, the six prototype bugs the five-row harness found, and the acceptance test as a number. Read it before touching the census.
   and the coverage claim the rest of this work is measured against.
 - `docs/brief-2027-01-01.md` - the one-page state of the branch: what is built, what is proved, what is
   open, and the five decisions that are the owner's.
@@ -1842,7 +1843,7 @@ first, `-F0`, an offset is a failure). 53 gates in `tools/ci/gate-census.tsv`, 4
 breaking the thing they guard. 78 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
---api-level 33`), and for this branch's 105 patches it is **58,937,090 bytes**, measured 2027-01-01 on a fresh decode
+--api-level 33`), and for this branch's 105 patches it is **58,937,122 bytes**, measured 2027-01-01 on a fresh decode
 with all 105 patches applied; resources, signing, dex verification and runtime are not verified and **no device
 has run any of it**.
 

@@ -1,24 +1,32 @@
 diff --git a/smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali b/smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali
 --- a/smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali
 +++ b/smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali
-@@ -342,6 +342,8 @@
+@@ -384,10 +384,15 @@
+     check-cast v0, Lcom/samsung/android/sivs/ai/sdkcommon/language/n;
  
-     invoke-virtual/range {v0 .. v7}, Lcom/samsung/android/sivs/ai/sdkcommon/language/n;->i(Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/os/ParcelFileDescriptor;Lcom/samsung/android/sdk/scs/ai/language/service/LlmServiceObserver2;Ljava/util/Map;)V
- 
-+    invoke-virtual {v5}, Landroid/os/ParcelFileDescriptor;->close()V
+     invoke-virtual/range {v0 .. v6}, Lcom/samsung/android/sivs/ai/sdkcommon/language/n;->k(Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Landroid/os/ParcelFileDescriptor;Lcom/samsung/android/sdk/scs/ai/language/service/LlmServiceObserver2;Ljava/util/Map;)V
 +
-     goto :goto_4
++    move-object v5, v4
+     :try_end_6
+     .catch Landroid/os/RemoteException; {:try_start_6 .. :try_end_6} :catch_1
  
-     :cond_1
+     :goto_4
++    if-eqz v5, :cond_9
++    invoke-virtual {v5}, Landroid/os/ParcelFileDescriptor;->close()V
++    :cond_9
+     return-void
+ 
+     :catch_1
 diff --git a/smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali b/smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali
 --- a/smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali
 +++ b/smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali
-@@ -286,6 +286,8 @@
+@@ -348,6 +348,9 @@
+     .catch Landroid/os/RemoteException; {:try_start_6 .. :try_end_6} :catch_1
  
-     invoke-virtual/range {v0 .. v9}, Lcom/samsung/android/sivs/ai/sdkcommon/language/l1;->j(Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;Landroid/os/ParcelFileDescriptor;Ljava/lang/String;Ljava/lang/String;ILcom/samsung/android/sdk/scs/ai/language/service/LlmServiceObserver2;Ljava/util/Map;)V
- 
+     :goto_4
++    if-eqz v4, :cond_9
 +    invoke-virtual {v4}, Landroid/os/ParcelFileDescriptor;->close()V
-+
-     goto :goto_4
++    :cond_9
+     return-void
  
-     :cond_1
+     :catch_1

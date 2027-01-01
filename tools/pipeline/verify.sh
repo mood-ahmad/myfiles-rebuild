@@ -204,6 +204,15 @@ if [ $rc -eq 0 ]; then say "manifest exported" "OK ($EXPORTED_MODE; $(printf '%s
 elif [ $rc -eq 2 ]; then say "manifest exported" "SKIPPED (no manifest at $MANIFEST_SRC)"
 else say "manifest exported" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
 
+# 3p. Every ParcelFileDescriptor close a patch adds must sit behind a null test on its own register.
+#     F-083: the F-078 fix added a close for a descriptor that is zero on the path that skips the file, so
+#     the fix that stopped a leak could have replaced it with a NullPointerException. The guard reads the
+#     patches, not a list of sites, so a future patch that adds a close is covered without a baseline edit.
+out=$("$PYTHON" "$ROOT/tools/guards/check_close_null_guard.py" --tree "$TREE" --patches "$ROOT/patches" 2>&1)
+rc=$?
+if [ $rc -eq 0 ]; then say "close null guard" "OK ($(printf '%s\n' "$out" | tail -1))"
+else say "close null guard" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then
