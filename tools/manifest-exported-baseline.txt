@@ -1,0 +1,8 @@
+# Components that break one of the exported rules today, each naming the finding that owns it.
+# A baseline is a decision log with a deadline, not an answer: verify fails on the next component that
+# breaks a rule, and every line here is a row in docs/audit-audit4.md that someone still has to decide.
+com.sec.android.app.myfiles.presenter.receiver.CustomizationServiceReceiver|F-081|exported without a permission
+com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeReceiver|F-081|exported without a permission
+androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity|F-081|test helper shipped exported
+androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity|F-081|test helper shipped exported
+androidx.test.core.app.InstrumentationActivityInvoker$EmptyFloatingActivity|F-081|test helper shipped exported
