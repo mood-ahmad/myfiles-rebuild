@@ -489,16 +489,20 @@ op_open_image() {
 }
 
 op_open_pdf() {
-  local c screen front abi
-  # The fast x86_64 APK deliberately strips native libraries. SpenPdfViewer is a native widget,
-  # so opening it in that build deterministically crashes with UnsatisfiedLinkError. Skip only when
-  # this APK has no PDF-viewer library for the running device ABI; the arm64 native job still exercises it.
+  local c screen front abi abi_list pdf_abi
+  # The fast x86_64 APK deliberately strips native libraries. On an x86_64 API-35 emulator, ARM64
+  # translation is usable only when arm64-v8a is advertised in ro.product.cpu.abilist. Resolve that
+  # effective ABI before deciding to skip; otherwise the native PDF test can silently become a false green.
   if [ -n "${APK:-}" ] && [ -f "$APK" ]; then
     abi=$(adb shell getprop ro.product.cpu.abi </dev/null 2>/dev/null | tr -d '\r')
-    if [ -n "$abi" ] && ! unzip -Z1 "$APK" 2>/dev/null | grep -Fx "lib/$abi/libSPenPdfViewer.so" >/dev/null; then
-      record open-pdf "skipped" "native PDF engine unavailable for $abi" \
-        "APK has no lib/$abi/libSPenPdfViewer.so; this build cannot exercise the native PDF viewer"
-      return
+    if [ -n "$abi" ]; then
+      abi_list=$(adb shell getprop ro.product.cpu.abilist </dev/null 2>/dev/null | tr -d '\r')
+      pdf_abi=$("$PY" tools/ci/pdf_native_abi.py "$APK" "$abi" "$abi_list" 2>/dev/null) || pdf_abi="$abi"
+      if [ -n "$pdf_abi" ] && ! unzip -Z1 "$APK" 2>/dev/null | grep -Fx "lib/$pdf_abi/libSPenPdfViewer.so" >/dev/null; then
+        record open-pdf "skipped" "native PDF engine unavailable for $pdf_abi" \
+          "APK has no lib/$pdf_abi/libSPenPdfViewer.so; this build cannot exercise the native PDF viewer"
+        return
+      fi
     fi
   fi
   launch_home || { record open-pdf "wall" "could not launch" "no device check made"; return; }
