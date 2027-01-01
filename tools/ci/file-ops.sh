@@ -89,11 +89,20 @@ resumed() {
 }
 tap()   { adb shell input tap "$1" "$2" </dev/null >/dev/null 2>&1; }
 back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
-seen()  { $PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd'|' - | cut -c1-400; }
+# BOTTOM_NOTE says why a row was tapped inside the strip the safe tap normally refuses. It rides with the
+# screen column so the evidence explains the tap instead of leaving it to look like an ordinary one.
+BOTTOM_NOTE=""
+seen()  {
+  local t
+  t=$($PY tools/ci/uiauto.py texts "$OUT/ui-ops.xml" 2>/dev/null | paste -sd'|' - | cut -c1-400)
+  [ -n "$BOTTOM_NOTE" ] && t="$t [$BOTTOM_NOTE]"
+  printf '%s' "$t"
+}
 shot()  { adb exec-out screencap -p </dev/null > "$OUT/ops-$1.png" 2>/dev/null; }
 record(){  # record <op> <result> <screen> <device>
   printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/fileops.txt"
   RESULT[$1]=$2
+  BOTTOM_NOTE=""  # one row's note must not colour the next row's screen
   [ -s "$OUT/ui-ops.xml" ] && cp "$OUT/ui-ops.xml" "$OUT/ui-ops-$1.xml"
 }
 fail()  { record "$1" "failed" "$2" "$3"; FAILED=1; }
@@ -313,9 +322,24 @@ find_scroll() {  # find_scroll <label> [max swipes]: look, then scroll until the
     i=$((i + 1))
   done
 }
+find_any() {  # find_any <label>: the row is on screen but inside the bottom strip find_scroll refuses
+  local c
+  c=$(find_text "$1") || return 1
+  printf '%s\n' "$c"
+}
 select_row() {  # select_row <name>
   local c
-  c=$(find_scroll "$1") || return 1
+  BOTTOM_NOTE=""
+  if ! c=$(find_scroll "$1"); then
+    # The row is on screen but its centre sits in the bottom strip the safe tap refuses, and the list is
+    # already at its end so no swipe can bring it up. Run 53130324093 lost copy and move that way: the
+    # listing fitted on one screen once the harness stopped writing ui.xml into it, walk-probe.txt sat at
+    # y=596 with nothing drawn below it, and the step reported "the list did not move" about a row it was
+    # looking at. Tap it, and let the caller's own check - an action on the selection toolbar - say whether
+    # the tap landed on the row or on chrome.
+    c=$(find_any "$1") || return 1
+    BOTTOM_NOTE="the row was tapped at y=${c##* } in the bottom strip because the list could not scroll"
+  fi
   long_press_node "$c"
   dump || return 1
   alive || return 2

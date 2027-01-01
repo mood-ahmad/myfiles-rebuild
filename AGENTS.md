@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 72eb5d212108ca69b819e0fe818232dca382fce6 -->
+<!-- state_commit: 462accc9a0bc858072aeff2d8e771ded9f848160 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -269,7 +269,12 @@ probe files and the rows the pass taps moved underneath it. And `op_rename` read
 immediately after the tap that opens the selection toolbar, so a toolbar drawn a moment later read as an
 absent action. All five dump sites now write `/data/local/tmp`, `await_text` re-dumps before an action is
 called missing, and the rename step taps the row once more only when the toolbar is up and still counts
-zero.
+zero. That fix passed the walk and exposed the next harness defect in the same place: with no `ui.xml` in
+Internal storage the listing fits on one screen, `walk-probe.txt` sat at y=596 with nothing drawn below it,
+and `find_scroll` refused the tap because the safe-tap guard puts everything below y=560 off limits (on the
+home screen that strip is the search bar). Copy and move reported "the list did not move" about a row they
+were looking at (`53130324093`, api33 walk still 22 ok). `select_row` now taps the row when the list cannot
+move, and the screen column carries a note saying the tap was made in the strip and why.
 
 **The bar section quoted a figure from a month of commits ago (2027-01-01).** "Remaining work" item 1
 still said 8 ok / 5 crash / 2 missing / 5 unreachable-parent / 1 wrong-app while the artifact at `aaae5eca`
@@ -1145,15 +1150,24 @@ at a time.
 
 ### Open items, in order
 
-1. Get one run that drives the six remaining operations to a verdict, with `fileops.txt` lines behind
-   each. `launch_home` polling is in; the next run is the test.
-2. Settle `open-text` from `walk/ops-open-text.png`.
-3. Fix `restore()` after a scrolled settings screen, so the four `unreachable-parent` rows stop masking
-   whether General, Help and About exist.
-4. Re-apply the floating-feature compat with a version parse that tolerates a missing value.
-5. A visible message for the unhandled voice intent, plus the same resolve check on the other implicit
-   intents.
-6. Everything else in "Remaining work, in order" below, which is unchanged.
+1. **arm64 with native libraries.** Bar: a green run with `arch=arm64-v8a strip_native=false`. Blocked
+   outside this repository: the judge has no arm64 image, so nothing here can start it. This is the first
+   item that is not ours to close.
+2. **A visible message for the unhandled voice intent, and the same resolve check on every other implicit
+   intent on a browsing path.** Bar: a run that taps the voice button and reads a message, not a silent
+   no-op.
+3. **The PDF question for the owner.** The APK carries no `lib/x86_64/libSPenPdfViewer.so`, so on the
+   x86_64 judge the native viewer cannot render a PDF at all and the row says `skipped` rather than
+   pretending. What the owner has to decide is whether "this build cannot display PDFs" is acceptable on a
+   device whose ABI cannot run Samsung's engine, or whether the port needs a viewer of its own. Nothing in
+   this repository can answer that.
+4. **Milestone 2**, then milestone 3: the Samsung services listed under "Remaining work, in order" below.
+
+Items that were open this morning and are closed, so nobody reopens them: the six remaining file
+operations each reach their action and are judged on the device (`53124492716`, both levels); `open-text`
+is settled by `walk/ops-open-text.png`, where the viewer shows the file's own text; `restore()` now
+requires a "Navigate up" before it treats the app as home, so no route reads `unreachable-parent` any
+more; and the floating-feature compat is back in with the null answer handled at `pl/c.b`.
 
 ## The route: build, judge, walk
 
@@ -1528,6 +1542,11 @@ diffs against it.
 - A dump taken one frame after the tap that opens a toolbar: the screen is drawn, the action is not in it
   yet, and the step reads "no Rename" on a device that has just selected the row. `file-ops.sh` re-dumps
   (`await_text`) before it calls an action absent.
+- A safe-tap guard that outlived the screen it was written for: `find_scroll` refuses every row whose centre
+  is below y=560, because on the home screen that strip is the search bar. A listing that fits on one screen
+  cannot scroll its bottom row out of the strip, so a visible row became "the list did not move" and copy
+  and move never ran (`53130324093`). When the list cannot move, the row is tapped and the evidence says
+  the tap was made in the strip.
 - A defensive `instance-of` written around a Samsung class that throws before any branch is taken.
 - A regression test imported a legacy command-line shim as a Python module, causing argparse to exit during test discovery. Import the implementation module under `tools/guards/` instead.
 - An API-ownership heuristic treated any branch using a constant and a label after a call as a valid guard. It did not prove the other operand was `SDK_INT`, did not check branch direction, used the app floor instead of the member's introduction API, and ignored fields and type declarations. The ownership gate now delegates member proofs to `check_guards.py` and includes field/type references.
