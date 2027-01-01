@@ -29,7 +29,8 @@
 #   open-after-delete    remove the file with adb while its row is on screen, then tap the row
 #
 # Output under $OPS_OUT (default "walk"): fileops.txt, one line per operation with both evidences, the
-# ui.xml each operation read (ui-ops-<op>.xml), and a screenshot of each viewer step (ops-<op>.png).
+# ui.xml each operation read (ui-ops-<op>.xml), and a screenshot of each viewer step and each edge-case row
+# (ops-<op>.png), so a person can look at what the row saw.
 # Exit status: 0 when every operation worked, 1 when one did not, 2 when the harness could not read the
 # screen or the app was not in front.
 set -uo pipefail
@@ -685,6 +686,7 @@ op_create_empty_name() {
   local dels; dels=$(printf 'KEYCODE_DEL %.0s' $(seq 1 40))
   adb shell input keyevent KEYCODE_MOVE_END $dels </dev/null >/dev/null 2>&1
   sleep 1; dump || true
+  shot "$label"
   if seen | grep -qF "Folder 1"; then
     record "$label" "wall" "the name field still carries its default: $(seen)" "no directory check made"
     back; sleep 1; dump || true
@@ -714,6 +716,7 @@ op_create_quoted_name() {
   # inside single quotes, or adb's own shell eats it and the app is tested with a name nobody typed.
   adb shell "input text 'ops\"q'" </dev/null >/dev/null 2>&1
   sleep 1; dump || true
+  shot "$label"
   tap_confirm "Create" "OK" "Done" "Save" || { record "$label" "wall" "no confirm button after typing: $(seen)" "no directory check made"; return; }
   wait_exists "$ROOT/$QUOTED" 10 || true
   dump || true
@@ -748,6 +751,7 @@ op_open_after_delete() {
   [ -n "$c" ] || { record "$label" "wall" "$NAME is not listed in Download: $(seen)" "no device check made"; return; }
   adb shell rm -f "$ROOT/Download/$NAME" </dev/null >/dev/null 2>&1
   tap_node "$c"; sleep 3; dump || true
+  shot "$label"
   screen=$(seen)
   if ! alive; then capture_crash; fail "$label" "the process died opening a file deleted underneath it" ""; return; fi
   if exists "$ROOT/Download/$NAME"; then

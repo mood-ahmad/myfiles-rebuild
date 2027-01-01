@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0adb85e7879bfdb8ba87e1aa480933533ad4ff61 -->
+<!-- state_commit: dbe216435653015ffc7d3b58f5d90ae073c54d7d -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -184,6 +184,13 @@ item added` and the directory held `opsq` - the quote never reached the app, so 
 never asked for a refusal. It compares the directory now and reports `cannot-type` with the name the app
 actually received. `open-after-delete` was honest: the app refreshed the list and stayed up. The summary line
 no longer says "every file operation worked" while a row was skipped or could not be typed.
+
+**The three edge-case rows are honest now (2027-01-01).** Run `53111372588` at `dbe21643`, all three
+levels green: `create-empty-name` clears the field and its screen reads `Create folder|Cancel|Create` with the
+listing unchanged, so `refused` means what it says; `create-quoted-name` reports `cannot-type` and names the
+entry the app actually received (`opsq`), then removes it; `open-after-delete` stays `handled`. Each row now
+writes a screenshot as well as the dump, so the evidence for a refusal is a picture of the dialog with an
+empty field rather than a sentence about it.
 
 ## Where the work stands (2027-01-01)
 
