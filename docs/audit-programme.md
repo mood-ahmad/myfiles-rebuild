@@ -19,6 +19,21 @@ parent list also carries. All three happened on 2026-12-31: `home/images/first` 
 `settings/storage` read ok on the home screen, and `home/images/first` was set to `walk-probe.png`, which the
 Images list itself carries.
 
+**Coverage, measured 2027-01-01.** `tree/AndroidManifest.xml` declares **32** activities under
+`com.sec.android.app.myfiles`; `tools/ci/routes.tsv` has **21** routes. Every route asserts something, but a
+route only exists for a screen one tap reaches from its parent, so these app-owned screens have none:
+`ui.DetailsActivity`, `ui.PreviewCompressedActivity`, `ui.labs.LabsActivity`, `ui.settings.OpenSourceActivity`,
+`ui.settings.SearchSettingsActivity`, `ui.settings.AllowMobileDataActivity`, `ui.settings.EditHomeActivity`,
+`ui.settings.LargeFileSizeActivity`, `ui.settings.PermissionNoticeActivity`, `ui.NetworkStorageManageActivity`,
+`ui.PickerActivity`, `ui.CopyMovePathPickerActivity`, `ui.viewer.document.pdf.PdfViewerActivity`,
+`ui.viewer.audio.AudioViewerActivity`, `ui.viewer.media.VideoViewerActivity`, `ui.SFinderExecutionActivity`.
+That is not a defect in the app: it is the route table's grammar. A route is `(parent, one selector, expect)`,
+and a screen behind a selection ("select the file, More, Details"), a sub-page, or an intent cannot be written
+in it. `CopyMovePathPickerActivity` is driven by `file-ops.sh` rather than the walk, which is why it is the one
+of the sixteen with device evidence. **Done for coverage means the grammar grows** - a `chain` column naming
+several taps, or a per-screen driver like `file-ops.sh` - and then Details and Preview compressed are the two
+worth having first, because they are what a person opens on a file they already found.
+
 **Done when.** Every route expected `ok` names a text that appears only after that route's tap, and the run
 that proves it is recorded in the ledger.
 
