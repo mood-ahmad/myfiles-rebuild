@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 317e6cf3bed7e3f0907228fd7a6cae8f6cf022ca -->
+<!-- state_commit: c505db3a3ee0dab5cef4c43996f61d95c4c44074 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1560,7 +1560,7 @@ because anyone copies it:
   real sign-in on a phone returns to the app and lists the account's files - a device result, not a code
   reading.
 
-- **6. Manage Storage permission hand-off.** [rows: P-29] `MainActivity.onNewIntent()` stores the incoming intent before `xm/l.y()` clones `Activity.getIntent()`. After `PermissionActivity` returns, `afterAcquirePermissions()` now preserves the Activity in `v1` before `getController()` overwrites `p0`, then checks the saved Manage Storage action and replays it through the initialized `ActivityHandler` after `ActivityHelper.postInit()`. The AOSP probe denies All-files access, requires `PermissionActivity`, grants access, returns, and requires the exact `Large files` page; evidence is retained. *Closes when* API 33, 34 and 35 smoke runs pass the complete denied → grant → route flow.
+- **6. Manage Storage permission hand-off.** [rows: P-29] `MainActivity.onNewIntent()` stores the incoming intent before `xm/l.y()` clones `Activity.getIntent()`. In `afterAcquirePermissions()`, the initialized `ActivityHandler` is snapshotted in `v1` and the incoming Intent in `v2` immediately after `initActivity()` and before `enterPage(true)` calls `handleStart` with a fresh Intent. After `ActivityHelper.postInit()`, the saved action is checked and the saved Intent is replayed through the saved handler. The AOSP probe denies All-files access, requires `PermissionActivity`, grants access, returns, and requires the exact `Large files` page; evidence is retained. *Closes when* API 33, 34 and 35 smoke runs pass the complete denied → grant → route flow.
 - **7. OperationService dataSync timeout.** [rows: P-36] The manifest declares `dataSync`; the relevant timeout callback is API-35 `onTimeout(int, int)`, not API-34 `onTimeout(int)` for `shortService`. The patch now cancels the operation registry before the existing callback stops the service. *Closes when* the full Python regression suite, zero-offset patch application and guarded AOSP preflight pass on the same head; the checker must reject the wrong overload and cancellation after `stopSelf()`.
 
 ## Remaining work, in order, each with its bar
@@ -1826,6 +1826,7 @@ diffs against it.
 - Android foreground-service timeout overloads are not interchangeable: `onTimeout(int)` is the API-34 `shortService` callback, while a `dataSync` service uses API-35 `onTimeout(int, int)`. A method-presence check that accepts the wrong overload can pass while the platform never calls it; read the manifest's `foregroundServiceType` and the platform source before choosing the callback.
 - Samsung Analytics configuration is asynchronous in `MyFilesApplication`: `Llh/a` runs on a thread pool and sets `sl/g.c` before calling `sl/g.d()`. First-entry UI code must not call `sl.g.e()` while that application/configuration field is unset; the SDK throws on non-user AOSP builds instead of safely waiting.
 - In smali instance methods, `p0` is only a register alias for `this`, not a protected reference: `move-result-object p0` overwrites it. Preserve the Activity in a local register before such a call if later instructions still need the Activity; a source-level-looking `p0` invoke can otherwise assemble and fail with a runtime `VerifyError`.
+- `MainActivity.enterPage(true)` can call `ActivityHandler.handleStart` with a fresh Intent and replace the Activity's current Intent. Any external request that must be replayed after permission acquisition must be snapshotted before `enterPage`, not read back from `Activity.getIntent()` afterward.
 - A compat method that never reached the real method and looked fine (`semGetMyUserId`).
 - A Samsung member on an AOSP type reached from the first gesture (`semGetVibrationIndex` on the drag).
 - A member called done at the call sites that were found, not across the tree (the hover-popup sweep).
