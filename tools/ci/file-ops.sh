@@ -281,6 +281,11 @@ browser_on_screen() {
   local t
   t=$(seen)
   case "$t" in *"Recent files"*|*"Install files"*) return 1 ;; esac
+  # Settings carries "Internal storage" too - it is the title of the Storage row - so the rule below read the
+  # settings screen as the folder browser. Run 53157470932's toggle-hidden row is the evidence: it turned the
+  # switch on, called open_storage, was told it was back on the list, and then judged the list while the
+  # settings screen was still in front.
+  case "$t" in *"My Files settings"*) return 1 ;; esac
   case "$t" in *"Internal storage"*) return 0 ;; esac
   # The browser's title can leave the accessibility tree - the Essentials header takes its place - while the
   # screen is still the folder list, and then every row below reported a wall it never hit (run 53106045877,
@@ -484,21 +489,36 @@ op_toggle_hidden() {
 }
 
 op_sort_reorder() {
-  local before after c screen
-  open_storage || { record sort-reorder "wall" "could not reach the file-list screen: $(seen)" "no reorder check made"; return; }
-  adb shell "dd if=/dev/zero of=$ROOT/aaa-big.txt bs=1024 count=4 2>/dev/null" </dev/null >/dev/null 2>&1
-  adb shell "printf 'small' > $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
-  adb shell "touch -t 202001010000 $ROOT/aaa-big.txt" </dev/null >/dev/null 2>&1
-  adb shell "touch $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+  local before after c screen DOCS=/sdcard/Documents
+  # The sort control lives on a category screen: Downloads has none (P-21's probes measured that) and the
+  # storage root's folder list is long enough that two new files land below the fold, which is how this row
+  # failed in run 53157470932 - it was on Internal storage reading Date ascending and the files it had just
+  # created were off the bottom of the dump, so the check called them absent. Documents holds the walk's own
+  # probes plus these two, so the whole list is on one screen.
+  launch_home || { record sort-reorder "wall" "could not reach the home screen" "no reorder check made"; return; }
+  c=$(find_text "Docs") || { record sort-reorder "wall" "$(seen)" "the home screen has no Docs category"; return; }
+  tap_node "$c"; sleep 2
+  dump || { record sort-reorder "wall" "could not read the Documents list" "no reorder check made"; return; }
+  adb shell "dd if=/dev/zero of=$DOCS/aaa-big.txt bs=1024 count=4 2>/dev/null" </dev/null >/dev/null 2>&1
+  adb shell "printf 'small' > $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+  adb shell "touch -t 202001010000 $DOCS/aaa-big.txt" </dev/null >/dev/null 2>&1
+  adb shell "touch $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
   # The app does not watch the filesystem, so the two files only appear after the list is rebuilt: go home
-  # and back into Internal storage, which is what a person does.
-  open_storage || { fail sort-reorder "could not re-enter the file list after creating the two files" ""; return; }
-  dump || { fail sort-reorder "could not read the list after creating the two files" ""; return; }
-  # Internal storage can retain Type from a previous visit. Select Date explicitly so the comparison uses
-  # two known sort keys rather than assuming the initial sort mode.
+  # and back into Documents, which is what a person does.
+  launch_home || { fail sort-reorder "$(seen)" "could not return home to rebuild the list"; return; }
+  c=$(find_text "Docs") || c=""
+  if [ -z "$c" ]; then
+    fail sort-reorder "$(seen)" "could not re-enter Documents after creating the two files"
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
+    return
+  fi
+  tap_node "$c"; sleep 2
+  dump || { fail sort-reorder "could not read the Documents list after creating the two files" ""; return; }
+  # Documents can retain a previous sort. Select Date explicitly so the comparison uses two known sort keys
+  # rather than assuming the initial sort mode.
   c=$(find_text "Sort by") || {
-    fail sort-reorder "$(seen)" "the list has no accessible Sort by control"
-    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    fail sort-reorder "$(seen)" "the Documents list has no accessible Sort by control"
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
     return
   }
   tap_node "$c"; dump || true
@@ -506,7 +526,7 @@ op_sort_reorder() {
   if [ -z "$c" ]; then
     fail sort-reorder "$(seen)" "the sort menu did not offer Date"
     back; sleep 1
-    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
     return
   fi
   tap_node "$c"; sleep 2
@@ -514,12 +534,12 @@ op_sort_reorder() {
   before=$("$PY" tools/ci/uiauto.py order "$OUT/ui-ops.xml" "aaa-big.txt,zzz-small.txt" 2>/dev/null | paste -sd'|' -)
   if [ -z "$before" ]; then
     fail sort-reorder "$(seen)" "the two probe files are not on the screen after selecting Date"
-    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
     return
   fi
   c=$(find_text "Sort by") || {
     fail sort-reorder "$(seen)" "the list lost its accessible Sort by control after selecting Date"
-    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
     return
   }
   tap_node "$c"; dump || true
@@ -527,7 +547,7 @@ op_sort_reorder() {
   if [ -z "$c" ]; then
     fail sort-reorder "$(seen)" "the sort menu did not offer Size"
     back; sleep 1
-    adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+    adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
     return
   fi
   tap_node "$c"
@@ -536,7 +556,7 @@ op_sort_reorder() {
   after=$("$PY" tools/ci/uiauto.py order "$OUT/ui-ops.xml" "aaa-big.txt,zzz-small.txt" 2>/dev/null | paste -sd'|' -)
   shot sort-reorder
   screen=$(seen)
-  adb shell "rm -f $ROOT/aaa-big.txt $ROOT/zzz-small.txt" </dev/null >/dev/null 2>&1
+  adb shell "rm -f $DOCS/aaa-big.txt $DOCS/zzz-small.txt" </dev/null >/dev/null 2>&1
   if [ "$before" = "$after" ]; then
     fail sort-reorder "$screen" "the list did not reorder when the sort key changed to Size: before '$before', after '$after'"
   else
