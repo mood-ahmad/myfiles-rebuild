@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+12517041	docs	3	docs: the 14 unclosed executors read into three shapes (F-079)
 80d38d37	docs	3	docs: F-078 corrected - the junrar descriptor is handed to Archive, and the five SDK rows are unresolved
 138fcbc9	docs	4	docs: the seven stream rows read to their method ends - six leaks, one census misread (F-078)
 0e41fc11	docs	4	docs: F-069 is a hand-off into rg/c, which closes its cursors - third over-read of the same kind
