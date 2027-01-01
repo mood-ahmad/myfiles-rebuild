@@ -162,6 +162,24 @@ jobs:
           disable-animations: true
           script: bash tools/ci/aosp-smoke.sh
 
+      # P-04: a run that fails before the walk leaves nothing behind, because the emulator is started by
+      # the action above and a boot that never completes is not visible from inside our script. Run
+      # 53055231110 failed at this step with an empty evidence directory, and nobody could tell a slow
+      # boot from a dead emulator. This captures what the machine looked like at that moment, so the next
+      # one names its own cause instead of being inferred.
+      - name: Emulator state when the boot or the walk failed
+        if: failure()
+        run: |
+          {
+            echo "== adb devices =="; adb devices -l || true
+            echo "== boot_completed =="; timeout 20s adb shell getprop sys.boot_completed || true
+            echo "== sdk =="; timeout 20s adb shell getprop ro.build.version.sdk || true
+            echo "== emulator processes =="; ps -ef | grep -i '[q]emu' | head -5 || true
+            echo "== avd directory =="; ls -la "$HOME/.android/avd" 2>/dev/null | head -20 || true
+          } > emulator-state.txt 2>&1 || true
+          timeout 30s adb logcat -d -t 300 > emulator-logcat.txt 2>&1 || true
+          cat emulator-state.txt
+
       - name: Keep the evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -173,6 +191,8 @@ jobs:
             sdk.txt
             pid.txt
             crashes.txt
+            emulator-state.txt
+            emulator-logcat.txt
             logcat.txt
             crash-buffer.txt
             apk-sha256.txt
