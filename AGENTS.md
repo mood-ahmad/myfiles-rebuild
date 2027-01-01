@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5bc5268edd6aad27519f0f9289dcd023348494e7 -->
+<!-- state_commit: 8115ecb1c89481c6ee13223b7461031c4fc15fbc -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1631,6 +1631,12 @@ taken or rejected, with the reason and the evidence. A line goes in when the com
 actually rejected, in that same commit - never from memory, never in advance. Detail stays in `REVIEW.md`
 (one row per commit) and in `PROBLEMS.md` (the defect ledger); this file keeps only what a stranger needs
 to know the branch was read.
+
+**His commits are reviewed like anyone else's.** A commit on `main` gets read whether it came from this pass
+or from him. When one of his is wrong, fix it forward: a new commit on top that says what was wrong and why.
+Never rewrite his history, never force-push, never revert his work wholesale - and never merge something
+because it is his. Anything you fix in his work goes back to him in the report, with the commit and one line
+on what was actually wrong, so he hears it from us rather than finding it.
 
 **Taken.** Each arrived as fix, guard and test, wired into `tools/pipeline/verify.sh`, and each guard was
 shown to fail on the tree without it before it was merged:
