@@ -251,8 +251,10 @@ APP_ICON_ARG=""
   --drop-permission com.samsung.contacts.permission.TRASH_BIN \
   --drop-permission com.samsung.knox.securefolder.REMOTE_CONTENT_PROVIDER \
   --drop-permission com.samsung.android.spay.permission.READ_SPAY_SHARE \
-  --unexport com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeReceiver \
-  --unexport com.sec.android.app.myfiles.presenter.receiver.CustomizationServiceReceiver \
+  # NOT unexported: a receiver with android:exported="false" is delivered only its own app's broadcasts, and
+  # both of these wait for someone else's - the system sends PROVIDER_CHANGED, Samsung's maintenance service
+  # sends NOTIFY_*_MAINTENANCE_MODE. 5785e0c1 unexported both to close "exported receivers that answered
+  # strangers" and by doing so turned the features off (F-082). The defence belongs in the handlers.
   | tee "$WORK/patch-manifest.log"
 "$PYTHON" "$ROOT/tools/verify_manifest.py" --src "$WORK/AndroidManifest.xml" --old "$OLD_PKG" \
   --new "$NEW_PKG" --authority-map "$WORK/authority-map.json" \
