@@ -54,7 +54,53 @@ on:
         default: ""
 
 jobs:
+  # Build once on x86_64: Google's Linux Android SDK native tools (zipalign/aapt2/etc.) are
+  # published for x86_64, while the native ARM64 runner is only the runtime judge. The APK itself
+  # carries the ARM64 libraries from the original package and is transferred as an artifact.
+  native-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      KS_B64: ${{ secrets.KEYSTORE_B64 }}
+      KS_PASS: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEYSTORE_KEY_ALIAS }}
+      KEY_PASS: ${{ secrets.KEYSTORE_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Require release signing material
+        if: env.KS_B64 == ''
+        run: |
+          echo "::error::KEYSTORE_B64 is not set; the native APK cannot be built."
+          exit 1
+      - name: Signing material
+        run: |
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/keystore.jks"
+          echo "KEYSTORE=$RUNNER_TEMP/keystore.jks" >> "$GITHUB_ENV"
+      - name: Preflight
+        run: bash tools/pipeline/preflight.sh --guards
+      - name: Build native APK on x86_64
+        run: |
+          chmod +x tools/build.sh
+          SMOKE_STRIP_NATIVE=0 RESOURCE_REBUILD=1 RES_FROM_TREE=1 ./tools/build.sh
+      - name: Upload native APK for ARM64 runtime test
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-arm64-apk
+          path: |
+            build/filemanager.apk
+            build/package-id.txt
+          if-no-files-found: error
+
   smoke:
+    needs: native-apk
     strategy:
       fail-fast: false
       matrix:
@@ -94,7 +140,7 @@ jobs:
       # newest platform makes that file present and current; the gate fails the build when it is missing
       # rather than skipping itself, so this step is what keeps the gate a gate.
       - name: Platform table for the API floor gate
-        if: env.KS_B64 != ''
+        if: env.KS_B64 != '' && matrix.arch != 'arm64-v8a'
         run: |
           SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           # The ARM64 hosted image may have no Android SDK and /usr/local is not writable.
@@ -136,10 +182,11 @@ jobs:
           echo "API_XML=$SDK/platforms/android-34/data/api-versions.xml" >> "$GITHUB_ENV"
 
       - name: Fast preflight before APK build
+        if: matrix.arch != 'arm64-v8a'
         run: bash tools/pipeline/preflight.sh --guards
 
       - name: Build the APK
-        if: env.KS_B64 != ''
+        if: env.KS_B64 != '' && matrix.arch != 'arm64-v8a'
         run: |
           chmod +x tools/build.sh
           SMOKE_STRIP_NATIVE=${{ matrix.strip_native == 'true' && '1' || '0' }} \
@@ -150,6 +197,21 @@ jobs:
           # The device steps look the app up by package id, so a suffixed build has to tell them the id
           # it actually has - otherwise the install succeeds and every later step looks for a package
           # that is not there.
+          echo "PKG=$(cat build/package-id.txt)" >> "$GITHUB_ENV"
+
+      - name: Download native APK built on x86_64
+        if: matrix.arch == 'arm64-v8a'
+        uses: actions/download-artifact@v4
+        with:
+          name: native-arm64-apk
+          path: build
+
+      - name: Select the downloaded native APK
+        if: matrix.arch == 'arm64-v8a'
+        run: |
+          test -s build/filemanager.apk
+          test -s build/package-id.txt
+          echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
           echo "PKG=$(cat build/package-id.txt)" >> "$GITHUB_ENV"
 
       # A judge that can be green without having tested anything is worse than no judge, because we
