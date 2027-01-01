@@ -19,7 +19,7 @@ tools/check_classvalue_probe.py	build.sh, verify.sh	a caller of the two ClassVal
 tools/check_content_authorities.py	build.sh	code names a content:// authority the built manifest does not declare	-	no-failure-test
 tools/check_guards.py	build.sh, verify.sh	a guard is inverted (if-lt where if-ge belongs), so an unguarded site passes as guarded	tests/test_check_guards.py	function-level
 tools/check_hidden_api.py	build.sh	a compat wrapper looks up a member the inventory does not name	tests/test_hidden_api.py	proved
-tools/check_manifest_refs.py	build.sh	a resource the manifest references is not in the APK's table	-	no-failure-test
+tools/check_manifest_refs.py	build.sh	a resource the manifest references is not in the APK's table, or the manifest references none at all	tests/test_manifest_refs.py	proved
 tools/check_platform_surface.py	ci/platform-surface.sh	a platform surface the app relies on differs from the recorded one	-	no-failure-test
 tools/check_resource_files.py	build.sh	a file-backed resource entry has no decoded file, or a decoded file has no entry	tests/test_resource_files.py	proved
 tools/check_resource_ids.py	build.sh, verify.sh	a resource id referenced in smali is not in public.xml, or an id exists only in a config aapt2 drops	-	no-failure-test
