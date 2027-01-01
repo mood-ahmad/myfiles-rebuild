@@ -16,7 +16,7 @@ index 86cdcd0e..0ff1dd9d 100644
 +
 +    iget-object v0, p0, Lcom/sec/android/app/myfiles/ui/viewer/document/pdf/PdfViewerActivity;->spenInstance:Lcom/samsung/android/sdk/pen/Spen;
 +
-+    if-eqz v0, :cond_spen_ok
++    if-nez v0, :cond_spen_ok
 +
 +    const-string v0, "PdfViewerActivity"
 +
