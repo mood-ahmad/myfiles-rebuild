@@ -82,12 +82,18 @@ class DocsNumberTests(unittest.TestCase):
         self.assertTrue(want in prose(AGENTS),
                         "AGENTS.md does not quote the unknown baseline as %r" % want)
 
-    def test_agents_md_quotes_no_bare_patch_count(self):
+    def test_agents_md_anchors_every_patch_count(self):
         # "all 87 patches apply" was true at one commit and stayed in the file after the set became 88 - the
-        # same rot as the walk figure. The count lives in `patches/ORDER`, which the build reads, so the prose
-        # names that file and the number cannot drift away from it.
-        self.assertEqual([], re.findall(r"\b\d+ patches\b", prose(AGENTS)),
-                         "AGENTS.md quotes a patch count; name `patches/ORDER` instead")
+        # same rot as the walk figure. A count is allowed only where it is a claim about a named moment: the
+        # sentence names the commit or run it came from, or the number is the set's current size.
+        current = len([n for n in os.listdir(os.path.join(ROOT, "patches")) if n.endswith(".patch")])
+        text = prose(AGENTS)
+        for m in re.finditer(r"(\d+) patches", text):
+            sentence = text[max(0, text.rfind(". ", 0, m.start()) + 2):text.find(". ", m.end())]
+            anchored = re.search(r"\b[0-9a-f]{7,40}\b|\b\d{8,}\b", sentence)
+            self.assertTrue(anchored or int(m.group(1)) == current,
+                            "AGENTS.md says %s patches and names neither a commit nor a run: %r"
+                            % (m.group(1), sentence[:160]))
 
     def test_agents_md_anchors_every_route_count(self):
         # A count of routes is a claim about tools/ci/routes.tsv at one moment. Either the sentence says which

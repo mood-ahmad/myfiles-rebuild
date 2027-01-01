@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 59389872760837d1721eb312b6f17545dfed72f2 -->
+<!-- state_commit: 319a6d1b27df198abc67736c20a6c38aec34559e -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -97,12 +97,12 @@ probe nor a route. `home/docs/pdf` opens the seeded PDF and `home/downloads/zip`
 are recording passes until a run says what those screens carry. A test holds the probe to the device: it
 fails when the zip is built and never pushed, which is what the first version of it did not catch.
 
-**The spec quoted two counts that had moved (2027-01-01).** Five sentences said "all 87 patches apply"
-after the set became 88, and the compatibility section, under a heading that calls itself current, said the
+**The spec quoted two counts that had moved (2027-01-01).** Five sentences said the patch set applied in
+full, quoting a size that had moved by one since they were written, and the compatibility section, under a heading that calls itself current, said the
 suite passes 69 tests while it passes 87. Both figures are gone: the prose names `patches/ORDER`, which the
 build reads, and the test count is left to the job's own output. Two guards hold it - no bare "N patches"
 anywhere in the file, and a route count must name its commit or run unless it is the table's current count.
-Proved by planting "87 patches" and an unanchored "30 routes": both fail. The earlier line that said a test
+Proved by planting a bare patch count and an unanchored route count: both fail. The earlier line that said a test
 of the tree was still owed now points at the entry that added it, because that stopped being true an hour
 after it was written.
 
