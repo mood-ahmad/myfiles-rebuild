@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 0fcc8d252883cb95839098e4a31138c798a13a91 -->
+<!-- state_commit: e98d0098d4df8203085ccff803ba83c22b72606b -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -284,6 +284,12 @@ opens the wrong screen fails too. An empty `expect` still means RECORD rather th
 route may be empty any more: `tools/tests/test_walk_routes.py` requires a promise on each of them, and a
 screen with no text to assert (the image viewer) promises `@blank-screen` and reports `unverified`, never
 `ok`.
+
+**Stamp this file last, and never amend again after stamping.** `tools/pipeline/stamp-agents.sh` writes the
+commit that `state_commit` names, so re-running `git commit --amend` after it leaves the file pointing at a hash
+that no longer exists; `check_agents.py` then refuses the build with "names state_commit ..., which is not a
+commit in this repository" and every run on that head dies in preflight before the APK. That happened to
+`0b9d4f61` tonight: the gate was right and the order was wrong.
 
 **This commit exists because the build refused the four before it.** They built, assembled, signed and were
 refused by the AGENTS.md freshness gate: "AGENTS.md was last changed at b2db70b4 and HEAD is 4 commits past
