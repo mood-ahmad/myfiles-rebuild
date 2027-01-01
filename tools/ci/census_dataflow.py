@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Dataflow census prototype, rebuilt against the five named rows (docs/census-dataflow-design.md).
+
+The prototype that failed moved 287 of 309 rows. Its bugs, in the order they were found by the five-row
+harness, all of them in the instruction model rather than the graph:
+  1. liveness at exit was read from every visited block instead of only the blocks with no successor;
+  2. the exception edge carried the block-end state, so a try body that overwrites the handle's register
+     handed the handler a dead handle and lost Kotlin's use {} close;
+  3. the move-result after the open call was treated as an overwrite of the handle instead of its
+     definition, killing the handle one instruction after it was created;
+  4. every instruction was treated as writing its first operand, so `if-nez p1, :cond_0` counted as an
+     overwrite of p1. Registers are only written by opcodes that take a destination first.
+"""
+import os, re, sys
+
+LABEL = re.compile(r'^(:[A-Za-z0-9_]+)')
+BRANCH = re.compile(r'^(goto|if-[a-z]+)\b')
+TERMINAL = re.compile(r'^(return|throw)\b')
+CATCH = re.compile(r'^\.catch(?:all)?\s+\S*\s*\{:try_start_(\w+)\s*\.\.\s*:try_end_(\w+)\}\s*(:\S+)')
+REG = re.compile(r'^[vp]\d+$')
+CLOSE_HELPER = re.compile(r'Lsg/z1;->e\(Ljava/io/Closeable;')
+CLOSES = {'cursor': ('close',), 'stream': ('close',), 'db': ('close',), 'executor': ('shutdown', 'shutdownNow')}
+
+# Opcodes whose first operand is a destination. Everything else writes nothing; treating an if-test's
+# operand as a destination is bug 4 above.
+DST_FIRST = tuple(p + '-' for p in (
+    'move', 'move-result', 'move-exception', 'move-wide', 'move-object',
+    'const', 'const-wide', 'const-string', 'const-class', 'const-method-handle', 'const-method-type',
+    'new-instance', 'new-array',
+    'aget', 'aput', 'iget', 'iput', 'sget', 'sput',
+    'cmpl', 'cmpg', 'cmp', 'neg', 'not', 'int-to', 'long-to', 'float-to', 'double-to', 'byte-to',
+    'char-to', 'short-to', 'add', 'sub', 'mul', 'div', 'rem', 'and', 'or', 'xor', 'shl', 'shr',
+    'ushr', 'rsub', 'instance-of', 'array-length', 'check-cast',
+)) + ('move', 'move-object', 'move-wide', 'move-result', 'move-result-object', 'move-result-wide',
+      'move-exception', 'check-cast', 'instance-of', 'array-length')
+
+
+def is_dst(op):
+    return op in DST_FIRST or op.startswith(DST_FIRST)
+
+
+def regs(t):
+    toks = [x.rstrip(',') for x in t.split()]
+    if not toks:
+        return '', []
+    return toks[0], [x for x in toks[1:] if REG.match(x)]
+
+
+def blocks_of(lines):
+    starts = {0}
+    for i, line in enumerate(lines):
+        t = line.strip()
+        if LABEL.match(t) or TERMINAL.match(t) or BRANCH.match(t):
+            if LABEL.match(t):
+                starts.add(i)
+            if TERMINAL.match(t) or BRANCH.match(t):
+                starts.add(i + 1)
+    starts = sorted(s for s in starts if s < len(lines))
+    blocks = []
+    for bi, s in enumerate(starts):
+        e = starts[bi + 1] if bi + 1 < len(starts) else len(lines)
+        blocks.append({'s': s, 'e': e, 'succ': set()})
+    label_block, line_block = {}, {}
+    for bi, b in enumerate(blocks):
+        m = LABEL.match(lines[b['s']].strip())
+        if m:
+            label_block[m.group(1)] = bi
+        for i in range(b['s'], b['e']):
+            line_block[i] = bi
+    for bi, b in enumerate(blocks):
+        last = lines[b['e'] - 1].strip() if b['e'] > b['s'] else ''
+        if not TERMINAL.match(last) and bi + 1 < len(blocks):
+            b['succ'].add(bi + 1)
+        b['targets'] = set()
+        if BRANCH.match(last):
+            tgt = last.split()[-1]
+            if tgt in label_block:
+                b['succ'].add(label_block[tgt])
+                b['targets'].add(label_block[tgt])
+    # Exception edges are per instruction: any instruction inside a try range may throw into its handler
+    # and the handler sees the state at that instruction (bug 2).
+    instr_handler = {}
+    for line in lines:
+        m = CATCH.match(line.strip())
+        if not m:
+            continue
+        # The labels are :try_start_<n> / :try_end_<n>; the group holds only <n>.
+        ts, te, handler = ':try_start_' + m.group(1), ':try_end_' + m.group(2), m.group(3)
+        hb = label_block.get(handler)
+        if hb is None:
+            continue
+        inside = False
+        for i in range(len(lines)):
+            t = lines[i].strip()
+            if t == ts:
+                inside = True
+            if inside:
+                instr_handler.setdefault(i, set()).add(hb)
+            if t == te:
+                inside = False
+    return blocks, line_block, instr_handler
+
+
+def verdict(all_lines, open_line, reg, fam):
+    closes = CLOSES[fam]
+    start = max(i for i in range(open_line + 1) if all_lines[i].lstrip().startswith('.method'))
+    end = next((i for i in range(open_line, len(all_lines)) if all_lines[i].lstrip().startswith('.end method')), len(all_lines))
+    lines = all_lines[start:end]
+    open_line -= start
+    blocks, line_block, instr_handler = blocks_of(lines)
+    sb = line_block[open_line]
+    # The census names the instruction that opens the resource. The handle lands in `reg` at the move-result
+    # that follows, so that move-result defines the handle instead of overwriting it (bug 3).
+    defline = None
+    for j in (open_line + 1, open_line + 2, open_line + 3):
+        if j < len(lines) and lines[j].strip().startswith('move-result'):
+            defline = j
+            break
+    state = {sb: (frozenset([reg]), frozenset())}
+    work = [sb]
+    exit_states = []
+    while work:
+        bi = work.pop()
+        regs0, flags = state[bi]
+        b = blocks[bi]
+        cur, curf = set(regs0), set(flags)
+        first = (defline + 1) if bi == sb and defline is not None else (open_line + 2 if bi == sb else b['s'])
+        for i in range(max(b['s'], first), b['e']):
+            # Labels and directives are not instructions and cannot throw, so they carry no exception edge.
+            # An edge from the `:try_end_0` label after the move-result handed the handler a live handle the
+            # query had never returned (q4/d.smali:74 -> catch_0 -> move-exception p0).
+            for hb in (instr_handler.get(i, ()) if not lines[i].strip().startswith((':', '.')) else ()):
+                cand = (frozenset(cur), frozenset(curf))
+                old = state.get(hb)
+                if old is None:
+                    state[hb] = cand
+                    work.append(hb)
+                else:
+                    merged = (old[0] | cand[0], old[1] | cand[1])
+                    if merged != old:
+                        state[hb] = merged
+                        work.append(hb)
+            t = lines[i].strip()
+            if i == defline:
+                continue
+            op, rs = regs(t)
+            live_reads = [r for r in rs if r in cur]
+            if t.startswith('invoke-'):
+                # Registers are passed in braces: `invoke-interface {p1}, ...`. Splitting the line on spaces
+                # never yields a bare register, so a brace-blind close test finds no close at all (bug 5).
+                m = re.search(r'\{([^}]*)\}', t)
+                named = [x.strip() for x in m.group(1).split(',')] if m else []
+                live_reads = [r for r in named if r in cur]
+                if live_reads and (any('->%s(' % c in t for c in closes) or CLOSE_HELPER.search(t)):
+                    if os.environ.get('CD_TRACE'):
+                        print('TRACE close at', i, lines[i].strip()[:70], sorted(cur))
+                    cur = set()
+                    # A close that throws still released the handle: the handler that catches it must not be
+                    # handed a live handle, or the `move-exception` that overwrites the register counts as a
+                    # leak on a path where the resource was closed (q4/d.smali:147 -> catch_0).
+                    for hb in instr_handler.get(i, ()):
+                        cand = (frozenset(cur), frozenset(curf))
+                        old = state.get(hb)
+                        if old is None:
+                            state[hb] = cand
+                            work.append(hb)
+                        else:
+                            merged = (old[0] | cand[0], old[1] | cand[1])
+                            if merged != old:
+                                state[hb] = merged
+                                work.append(hb)
+                    break
+                continue
+            if not rs:
+                continue
+            if t.startswith(('return-object', 'iput-object')) and live_reads:
+                curf.add('escapes')
+                cur = set()
+                break
+            if t.startswith('sput-object') and live_reads:
+                curf.add('process-lifetime' if fam == 'executor' else 'escapes')
+                cur = set()
+                break
+            if t.startswith('move-object') and len(rs) >= 2:
+                d, s = rs[0], rs[1]
+                if s in cur:
+                    cur.add(d)
+                else:
+                    cur.discard(d)
+                continue
+            if is_dst(op) and rs and rs[0] in cur:
+                # The handle is owned while ANY register still holds it. An alias that is overwritten while
+                # another register keeps the same handle has not lost it (v2 -> v4 -> v5 in Extractor:225).
+                cur.discard(rs[0])
+                if not cur:
+                    if os.environ.get('CD_TRACE'):
+                        print('TRACE died at', i, t[:70])
+                    curf.add('died')
+        new = (frozenset(cur), frozenset(curf))
+        if not b['succ']:
+            # A `throw` inside a try range is not a method exit: its handler gets the state (the block that
+            # throws is where Kotlin's use {} jumps from into the catchall that closes).
+            thrown = lines[b['e'] - 1].strip().startswith('throw') if b['e'] > b['s'] else False
+            if thrown and instr_handler.get(b['e'] - 1):
+                continue
+            exit_states.append(new)
+            continue
+        # A null test on the handle register splits the handle out of the null side. Dalvik's if-nez jumps
+        # when the value is NOT zero, so the fall-through is the null side; if-eqz is the other way round.
+        # Without this the error path that returns before using the cursor counts as overwriting a live
+        # handle (the `if-nez p1` at V15UserProfileModule:870).
+        null_side = None
+        if b['e'] - 1 >= b['s']:
+            last = lines[b['e'] - 1].strip()
+            mm = re.match(r'^(if-nez|if-eqz)\s+([vp]\d+)', last)
+            if mm and mm.group(2) in cur:
+                null_side = 'target' if mm.group(1) == 'if-eqz' else 'fallthrough'
+        for s in b['succ']:
+            cand = new
+            if null_side is not None:
+                is_target = s in b.get('targets', ())
+                if (null_side == 'target') == is_target:
+                    cand = (new[0] - {mm.group(2)}, new[1])
+            old = state.get(s)
+            if old is None:
+                state[s] = cand
+                work.append(s)
+            else:
+                merged = (old[0] | cand[0], old[1] | cand[1])
+                if merged != old:
+                    state[s] = merged
+                    work.append(s)
+    flags = set()
+    live_exit = False
+    for regs1, fl in exit_states:
+        flags |= fl
+        if regs1:
+            live_exit = True
+    if os.environ.get('CD_TRACE'):
+        print('TRACE exit_states', [(sorted(r), sorted(f)) for r, f in exit_states])
+        print('TRACE flags', flags, 'live_exit', live_exit)
+    if 'escapes' in flags:
+        return 'escapes'
+    if fam == 'executor' and 'process-lifetime' in flags:
+        return 'process-lifetime'
+    if live_exit or 'died' in flags:
+        return 'unclosed'
+    return 'closed'
+
+
+CASES = [
+    ('smali_classes2/com/samsung/android/rubin/sdk/module/inferenceengine/userprofile/internal/V15UserProfileModule.smali', 866, 'p1', 'cursor', 'closed'),
+    ('smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali', 225, 'v2', 'stream', 'closed'),
+    ('smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali', 153, 'v2', 'stream', 'closed'),
+    ('smali_classes3/com/samsung/android/sdk/scs/ai/language/Suggester.smali', 452, 'v3', 'stream', 'closed'),
+    ('smali_classes3/sg/g1.smali', 334, 'p0', 'db', 'unclosed'),
+]
+
+if __name__ == '__main__':
+    root = sys.argv[1] if len(sys.argv) > 1 else '/tmp/pt16'
+    ok = 0
+    for path, line, reg, fam, want in CASES:
+        got = verdict(open(root + '/' + path).read().splitlines(), line - 1, reg, fam)
+        ok += got == want
+        print('%-6s %s:%s want %s got %s' % ('OK' if got == want else 'WRONG', path.split('/')[-1], line, want, got))
+    print('%d/%d' % (ok, len(CASES)))

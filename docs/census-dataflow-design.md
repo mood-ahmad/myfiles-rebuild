@@ -108,3 +108,46 @@ What the next attempt should do differently: run it against **five rows first** 
 `Extractor:225`, `WritingComposer:153`, `Suggester:452` (all must read `closed`) and `sg/g1:334` (must
 stay `unclosed`) - and get those five right before touching the table. The full-table delta is the
 acceptance test, not the development loop.
+
+## Second implementation attempt: the five-row harness, and what it found
+
+The rule that made this attempt different, and that belongs here permanently: **the acceptance test is not
+the development loop.** The first attempt used the full table as its debugger, so every bug in the
+prototype looked like a verdict on the model, and three separate attempts each died on one bug. This
+attempt ran five rows - `V15UserProfileModule:866`, `Extractor:225`, `WritingComposer:153`,
+`Suggester:452` (must read `closed`) and `sg/g1:334` (must stay `unclosed`) - and fixed the prototype
+against those before touching the table.
+
+Six bugs in the prototype, all of them in the instruction or edge model rather than the domain:
+
+1. Liveness at exit was read from every visited block instead of only the blocks with no successor.
+2. The exception edge carried the block-end state, so a `try` body that overwrites the handle's register
+   handed the handler a dead handle and lost the `use {}` close.
+3. The `move-result` after the open call was treated as an overwrite of the handle rather than its
+   definition, killing every handle one instruction after it was created.
+4. Every instruction was treated as writing its first operand, so `if-nez p1, :cond_0` counted as an
+   overwrite of `p1`.
+5. Registers are passed in braces (`invoke-interface {p1}, ...`), so a brace-blind close test finds no
+   close at all.
+6. `:try_start_<n>` labels: the regex group holds only `<n>`, so the ranges were looked up as `:0` and
+   every exception edge silently vanished.
+
+Plus three refinements the five rows forced: a null test on the handle register splits the handle out of
+the null side (Dalvik's `if-nez` jumps when the value is **not** zero, so the fall-through is the null
+side); an overwrite only counts as a loss when no alias still holds the handle (`v2 -> v4 -> v5` in
+`Extractor`); and a close that throws still released the handle, so the handler that catches it is not
+handed a live handle.
+
+**Result of the harness: 2 of 5.** `V15UserProfileModule:866` now reads `closed` (it is the F-076
+disagreement row, and this is the first model that gets it right) and `sg/g1:334` stays `unclosed`. The
+three SCS rows read `unclosed`, and the reason is not the model: **our own F-078 patch closes the
+descriptor on one branch only** (register row F-083). `Extractor` adds the close between the cloud-path
+service call at `:343` and `goto :goto_4`; the `:cond_1` branch calls `n;->k(...)` at `:388` with `v4`
+still holding the descriptor and returns void at `:393` with no close. `WritingComposer` has the same
+shape at `:289` and `:293`-`:353`. So the census's `closed` verdict for those rows is wrong because the
+fix was path-incomplete, and the row moves for a reason that can be demonstrated in the bytecode.
+
+**Full-table delta, for the record: 62 of 309 rows moved** (down from 287), of which 45 are
+`closed -> unclosed`, 13 `helper-owned`, 3 `unclosed -> escapes` and 1 `unclosed -> closed`. That is still
+not acceptable, and the 45 need classifying one at a time into "the census is wrong" and "the model is
+still losing a close" before anything is wired in.
