@@ -118,6 +118,12 @@ if [ $? -eq 0 ]; then say "write all" "OK"; else say "write all" "FAILED"; print
 out=$("$PYTHON" "$ROOT/tools/guards/check_service_teardown.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "service teardown" "OK"; else say "service teardown" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3k. The identity inside resources. The build renames the package and the provider authorities and carries
+#     the rename into the manifest and the smali; res/ is where it was forgotten, and both sites are features
+#     that cannot work (D-01 the MSAL redirect, D-07 the searchable suggest authority).
+out=$("$PYTHON" "$ROOT/tools/identity/patch_identity_resources.py" --tree "$TREE" --check 2>&1)
+if [ $? -eq 0 ]; then say "identity in resources" "OK"; else say "identity in resources" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

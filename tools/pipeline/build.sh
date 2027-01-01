@@ -331,6 +331,14 @@ echo "   pointing the app's package references at the new package"
 "$PYTHON" "$ROOT/tools/patch_package_refs.py" --tree "$TREE" --rewrite \
   --old "$OLD_PKG" --new "$NEW_PKG"
 
+# And the resources that carry the identity: the searchable suggest authority and the MSAL redirect. The
+# manifest and the smali moved with the rename; these did not, and each one is a feature that cannot work -
+# the system asks an authority nothing answers (D-07) and the browser returns to a package that is not
+# installed (D-01). The rename table is the one patch_manifest.py wrote, not a second copy.
+echo "   carrying the identity into the resources"
+"$PYTHON" "$ROOT/tools/identity/patch_identity_resources.py" --tree "$TREE" \
+  --authority-map "$WORK/authority-map.json" --old-pkg "$OLD_PKG" --new-pkg "$NEW_PKG" --rewrite
+
 # ------------------------------------------------------------- 5. dex
 echo "== 5/7 rebuild the dex =="
 rm -rf "$TREE/build"
