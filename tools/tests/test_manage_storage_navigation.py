@@ -57,8 +57,7 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertIn("sget-object v1, Lrm/h;->e0:Lrm/h;", launcher_patch_source)
 
     def test_new_manage_storage_intent_survives_permission_handoff(self):
-        patch = os.path.join(ROOT, "patches",
-                             "smali_classes3_MainActivity_preserve_new_intent_for_permissions.patch")
+        patch = os.path.join(ROOT, "patches", "smali_classes3_activity_transitions.patch")
         with open(patch, encoding="utf-8") as fh:
             source = fh.read()
         self.assertIn("Activity;->setIntent(Landroid/content/Intent;)V", source)
@@ -74,7 +73,7 @@ class ManageStorageNavigationTests(unittest.TestCase):
                         method.index("invoke-static {p0, p1}, Lxm/l;->y"))
         self.assertLess(method.index("invoke-super {p0, p1}, Landroidx/activity/q;->onNewIntent"),
                         method.index("invoke-static {p1}, Lxm/r;->b"))
-        self.assertIn("MainActivity_preserve_new_intent_for_permissions.patch",
+        self.assertIn("smali_classes3_activity_transitions.patch",
                       open(os.path.join(ROOT, "patches", "ORDER"), encoding="utf-8").read())
 
     def test_patch_hunk_counts_match_actual_lines(self):
