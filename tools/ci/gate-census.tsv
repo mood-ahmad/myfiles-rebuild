@@ -9,6 +9,9 @@
 #                   not caught
 #   no-failure-test a test exists or not, but nothing makes this gate fail: it is only ever seen green
 #   unknown         what would have to be wrong for it to fail could not be stated from the file
+#   not-a-gate      the file is a test or a measuring tool, not a pass/fail gate
+#   cannot-be-driven-here  the gate is real but its plumbing needs a device, an emulator or adb, which this
+#                   harness does not have: its failure has never been seen here and cannot be by a test here
 #
 # columns: gate, invoked from, fails when, failure test, verdict
 tools/check_agents.py	build.sh, verify.sh	AGENTS.md's state_commit is not the parent of the last commit that changed it, is not a commit, or the file is more than two commits behind HEAD	tests/test_check_agents.py	proved
@@ -29,30 +32,30 @@ tools/guards/check_floor_classification.py	verify.sh	the classification drifts f
 tools/guards/check_service_teardown.py	verify.sh	OperationService.onDestroy does not cancel before super, onTimeout(int) is missing or does not cancel, or the activity's teardown cancels	tests/test_service_teardown.py	proved
 tools/guards/check_update_asset.py	build.sh, verify.sh	update/version.json names a build the pipeline does not produce	tests/test_check_update_asset.py	function-level
 tools/guards/check_api_level.py	- (a second, older copy of the same idea; F-041)	as tools/check_api_level.py	tests/test_api_level_blind_spots.py	proved
-tools/guards/check-release.py	- (not invoked by build.sh or verify.sh)	unknown	-	unknown
+tools/guards/check-release.py	nothing in the tree invokes it	it refuses an APK not built from the commit it is tagged at - a real check, wired to nothing [deletion question]	-	not-a-gate-in-the-pipeline
 tools/guards/floor_callers.py	by hand, and by check_floor_classification.py --tree	a receiver's declared type is not the declaring class, so the frame is not counted	tests/test_floor_callers.py	proved
 tools/guards/floor_callgraph.py	by hand	a guard is not recognised as a guard (bare try_start, for instance)	tests/test_floor_callgraph_guard.py	function-level
-tools/guards/reach.py	by hand	unknown	-	unknown
+tools/guards/reach.py	by hand	unknown - it prints the files a method reaches and is a measuring tool, not a pass/fail gate [measuring tool]	-	not-a-gate
 tools/ci/check_walk.py	aosp-smoke.sh	the walk's report disagrees with routes.expected.tsv in either direction	tests/test_check_walk.py	proved
 tools/ci/fileops_verdict.py	file-ops.sh	an operation row is neither ok nor a named wall, or FAILED is set with every row wall	tests/test_fileops_verdict.py	proved
 tools/ci/pdf_native_abi.py	file-ops.sh	no device ABI has a bundled PDF renderer	tests/test_file_ops.py	function-level
 tools/ci/uiauto.py	ui-walk.sh, aosp-smoke.sh	`find` returns nothing for the text, `blank` sees real text	tests/test_uiauto_first.py	function-level
 tools/ci/ui-walk.sh	aosp-smoke.sh	a route's promise is not kept, a route records ok with no judge, a bare ok with no activity check	tests/test_walk_verdict.sh	proved
 tools/ci/file-ops.sh	aosp-smoke.sh	an operation fails or the harness cannot reach the folder browser	tests/test_fileops_verdict.py	proved
-tools/ci/aosp-smoke.sh	workflow	a walk route, a file operation, a crash, or the publish step fails	-	no-failure-test
+tools/ci/aosp-smoke.sh	workflow	a walk route, a file operation, a crash, or the publish step fails [needs adb and an emulator; the harness has neither]	-	cannot-be-driven-here
 tools/ci/update-channel.sh	workflow	the update channel answers with the wrong version or asset	tests/test_ci_command_timeouts.py	function-level
 tools/ci/compress-failure.sh	workflow	a compression failure is not surfaced	tests/test_ci_command_timeouts.py	function-level
-tools/ci/emulator-compress-failure.sh	workflow	as compress-failure.sh, on an emulator	-	no-failure-test
-tools/ci/emulator-update-channel.sh	workflow	as update-channel.sh, on an emulator	-	no-failure-test
-tools/ci/platform-surface.sh	workflow	the platform surface differs from the recording	-	no-failure-test
+tools/ci/emulator-compress-failure.sh	workflow	as compress-failure.sh, on an emulator [needs an emulator]	-	cannot-be-driven-here
+tools/ci/emulator-update-channel.sh	workflow	as update-channel.sh, on an emulator [needs an emulator]	-	cannot-be-driven-here
+tools/ci/platform-surface.sh	workflow	the platform surface differs from the recording [needs a device to record the surface]	-	cannot-be-driven-here
 tools/ci/prune-reports.sh	ci-reports-retention workflow	an evidence branch is pruned past the retention window	tools/ci/test-prune-reports.sh	proved
 tools/ci/publish-reports.sh	aosp-smoke.sh	the report branch is not updated	tools/ci/test-publish-reports.sh	proved
-tools/ci/test-prune-reports.sh	by hand	unknown	-	unknown
-tools/ci/test-publish-reports.sh	by hand	unknown	-	unknown
-tools/ci/test-workflow-publish-step.sh	by hand	unknown	-	unknown
+tools/ci/test-prune-reports.sh	by hand	n/a - this is the test of prune-reports.sh, not a gate [it is a test]	n/a	not-a-gate
+tools/ci/test-publish-reports.sh	by hand	n/a - this is the test of publish-reports.sh, not a gate [it is a test]	n/a	not-a-gate
+tools/ci/test-workflow-publish-step.sh	by hand	n/a - this is the test of the workflow's publish step, not a gate [it is a test]	n/a	not-a-gate
 # ui-walk.sh judge_expect arms (tools/ci/ui-walk.sh:112-135)
 ui-walk judge_expect: empty:<text>	ui-walk.sh	the section does not carry its own empty-state text	tests/test_walk_verdict.sh	proved
 ui-walk judge_expect: @blank-screen	ui-walk.sh	the screen carries real text, so it is not blank	tests/test_walk_routes.py (table property only)	function-level
-ui-walk judge_expect: @image-opened	ui-walk.sh	the resumed activity is not the image viewer	-	no-failure-test
+ui-walk judge_expect: @image-opened	ui-walk.sh	the arm itself cannot fail - it returns 0 by design and says so; the decision is at ui-walk.sh:548-585, which needs adb to drive [the real check is elsewhere, and untested]	-	not-a-judge
 ui-walk judge_expect: no promise recorded	ui-walk.sh	a route with no promise is not written to expect-candidates.tsv	tests/test_walk_verdict.sh	proved
 ui-walk judge_expect: plain text	ui-walk.sh	the promised text is not on the screen	tests/test_walk_verdict.sh	proved
