@@ -112,6 +112,13 @@ def scan(path, root):
             # `'v0' in ['v0,', 'p0,']` is False: the store tests compared a bare register name against tokens
             # that carry their trailing comma, so every handle stored in a field was reported unclosed - 12 of
             # the executor rows were escapes that read as leaks.
+            # A handler entry is not the end of the value's life: `move-exception v0` puts the throwable in
+            # the register on the catch path, and the two paths meet again at a label a few lines later, where
+            # the handle is what the code sees. Breaking here made qh/b.smali:258 read `unclosed` after it was
+            # closed on both non-null paths (F-075) - a false positive that made the table wrong about a fixed
+            # leak, which is the same rot as a false negative in a table people read instead of the code.
+            if t.startswith('move-exception'):
+                continue
             toks = [x.rstrip(',') for x in t.split()]
             if t.startswith(('return-object', 'iput-object')) and reg in toks:
                 verdict = 'escapes'

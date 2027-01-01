@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c8dc01880266a83ab8a33c25a9a3d3c8940677f6 -->
+<!-- state_commit: 1cca3b23eb3c0c0596c690009a57e6d1735b799f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1855,8 +1855,8 @@ nothing - the proposal with the strings is `docs/proposal-failure-visibility.md`
 `setLineHeight` guard or baseline; the four-screen milestone; and the behaviour-under-failure rows listed at the end
 of the register. None of them is an agent's to decide.
 
-**Unread and deliberately so**: 32 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 2
-cursors, 9 databases, 14 executors with neither a shutdown nor a field holding them, 7 streams - and 43
+**Unread and deliberately so**: 31 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 1
+cursor, 9 databases, 14 executors with neither a shutdown nor a field holding them, 7 streams - and 43
 observer/receiver registrations have no unregister in their class. Do not rank them without reading them; that rule
 exists because this table produced two corrections in one afternoon. The 20 executors in a static field are the
 first family answered rather than counted: `process-lifetime`, with the field named in the row.
@@ -1867,9 +1867,9 @@ first family answered rather than counted: `process-lifetime`, with the field na
    cursor rows - F-067 the androidx suggestion cursor, F-068 a dead accessor, F-069 a caller too long to clear,
    F-070 a wrapper with one leaking caller, F-071 eight cursors dropped in one SDK module. F-072 is fixed
    (`patches/cursor_close_smali_classes3_di_b.patch`, closed after the read on both non-null paths) and F-073 is
-   fixed too (`cursor_close_smali_classes3_qh_b.patch`), though the census still reads it `unclosed` because its
-   scan stops at a catch handler's `move-exception` - F-075, and teaching the census to follow the merge is the
-   next tools piece. The rest are one per commit. The gate holds the debt to a number, not a list: `--expect-open
+   fixed too (`cursor_close_smali_classes3_qh_b.patch`), and the census now reads it `closed`: its scan stops at
+   a catch handler's `move-exception` no longer, which is F-075 fixed with two tests (a close after the merge is
+   seen; a handler-only close still counts). The rest are one per commit. The gate holds the debt to a number, not a list: `--expect-open
    13` in step 3n fails when the open rows are not exactly 13, so closing one has to lower the number in the same
    commit and a new leak fails before it can hide in a list.
 2. Read the remaining `unclosed` rows the census lists - 9 databases, 14 executors with neither a shutdown nor a

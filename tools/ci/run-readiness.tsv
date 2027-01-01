@@ -1,4 +1,5 @@
 commit	site(s)	files	subject
+1cca3b23	assembler,pipeline,docs	8	fix: the static ManageStorage size helper closes its cursor on both paths (F-073)
 b93860bb	assembler,pipeline,docs	9	fix: the ManageStorage size query closes its cursor on both paths (F-072)
 c8dc0188	build-gates,tests,pipeline,docs	8	guards: every cursor a query opens is closed by its class, or its row names who closes it
 dce66352	docs	3	docs: the assembler number is this branch's own, the API gate is exercised, and the reconciliation's cost is recorded

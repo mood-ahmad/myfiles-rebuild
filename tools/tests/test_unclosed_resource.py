@@ -136,6 +136,44 @@ class UnclosedResourceTests(unittest.TestCase):
         self.assertEqual(1, got.returncode, got.stdout)
         self.assertIn("UNRECORDED", got.stdout + got.stderr)
 
+    def test_a_close_after_a_catch_handler_is_seen(self):
+        # F-075: the register holds the cursor on the try path and the throwable on the catch path, and the
+        # two meet again at a label. Stopping at the handler's `move-exception` read a fixed leak as unclosed.
+        body = method(OPEN_CURSOR + """
+    goto :merge
+
+    :catch
+    move-exception v0
+    move-object v0, v1
+
+    :merge
+    if-eqz v0, :done
+    invoke-interface {v0}, Landroid/database/Cursor;->close()V
+    :done
+    return-void""")
+        got, rows = run(tree(body))
+        self.assertEqual(0, got.returncode, got.stdout + got.stderr)
+        self.assertEqual([("cursor", "closed", "")], verdict_of(rows))
+
+    def test_a_close_in_the_handler_alone_still_counts_the_open(self):
+        # The other side of the same change: skipping the handler entry must not turn a handler-only close
+        # into a method-wide one by accident - the register is still the cursor here.
+        body = method(OPEN_CURSOR + """
+    :try_start
+    invoke-interface {v0}, Landroid/database/Cursor;->moveToFirst()Z
+    :try_end
+    goto :done
+
+    :catch
+    move-exception v1
+    invoke-interface {v0}, Landroid/database/Cursor;->close()V
+
+    :done
+    return-void""")
+        got, rows = run(tree(body))
+        self.assertEqual(0, got.returncode, got.stdout + got.stderr)
+        self.assertEqual([("cursor", "closed", "")], verdict_of(rows))
+
 
 if __name__ == "__main__":
     unittest.main()
