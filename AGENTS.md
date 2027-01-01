@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7a30521446da955a1820e118dc58a07dca8b6f53 -->
+<!-- state_commit: 2da51052f07c753dafc80a804acc6b33ab5d72c1 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -199,6 +199,14 @@ exist on AOSP, and `SecurityException: Failed to find provider sectrash`. That p
 the storage screens read `Trash 0 B` because it is missing, and nothing had ever tapped Trash to see what the
 app does about it. `home/trash` is a route now, a recording pass, because an absent provider is exactly where
 a fallback is worth proving.
+
+**A route tapped something and the artifact could not say what (2027-01-01).** `home/trash` recorded
+`Navigate up|Filters, Collapsed|Filters|Search|More options` and its screenshot is the app's search screen with
+the keyboard up: the tap did not open Trash. The walk keeps only `report.txt` and screenshots, so there was no
+dump to say which node carried the text "Trash" or where it sat - the finding cannot be followed up without
+another emulator run, which is the expensive way to ask a question the dump already answered. Every route that
+is not `ok` now keeps its `ui-<route>.xml` and a `tap-<route>.txt` with the coordinates it tapped and the
+screen it tapped them on; `ok` and `skipped` rows are left out so the artifact keeps its size.
 
 ## Where the work stands (2027-01-01)
 

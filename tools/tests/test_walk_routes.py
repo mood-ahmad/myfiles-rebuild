@@ -80,6 +80,16 @@ class WalkRouteTests(unittest.TestCase):
                 self.assertTrue(step.replace("@long:", "").strip(),
                                 "%s has an empty chain step: %r" % (route, parts[2]))
 
+    def test_the_walk_keeps_the_screen_it_could_not_prove(self):
+        # home/trash tapped something and the app opened its search field; the artifact had no dump to say which
+        # node was tapped, so the finding could not be followed up without another emulator run. A route that is
+        # not ok keeps its dump and the coordinates it tapped.
+        with open(WALK, encoding="utf-8") as fh:
+            walk = fh.read()
+        self.assertIn('cp "$OUT/ui.xml" "$OUT/ui-$(printf', walk,
+                      "the walk does not keep the dump for a route it could not prove")
+        self.assertIn('tap-$(printf', walk, "the walk does not record what it tapped")
+
     def test_the_walk_can_run_a_chain_and_hold_a_row(self):
         # The chain grammar is shell, so this asserts the branch exists and reads the token; the run that
         # proves it is recorded in the ledger. Without the branch a @chain row would be handed to

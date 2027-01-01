@@ -89,7 +89,17 @@ back()  { adb shell input keyevent KEYCODE_BACK </dev/null >/dev/null 2>&1; }
 alive() { [ -n "$(adb shell pidof "$PKG" </dev/null 2>/dev/null | tr -d '\r')" ]; }
 launch(){ adb shell am start -n "$ACT" </dev/null >> "$OUT/launch-walk.log" 2>&1; sleep 3; ensure_app; }
 
-record() { printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/report.txt"; }
+record() {
+  printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >> "$OUT/report.txt"
+  # Keep the screen a route could not prove. Without it a wrong screen is a sentence about a screen nobody can
+  # look at: `home/trash` tapped something and the app opened its search field, and the artifact held no dump to
+  # say which node had been tapped or where it sat. `ok` and `skipped` rows stay out of it, so the artifact
+  # keeps its size.
+  case "$2" in
+    ok|skipped) ;;
+    *) [ -f "$OUT/ui.xml" ] && cp "$OUT/ui.xml" "$OUT/ui-$(printf '%s' "$1" | tr '/' '_').xml" 2>/dev/null ;;
+  esac
+}
 
 shot() {  # shot <route>
   adb exec-out screencap -p </dev/null > "$OUT/shots/${1//\//_}.png" 2>/dev/null
@@ -541,6 +551,8 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
     continue
   fi
 
+  printf 'tapped %s at %s; screen before: %s\n' "$selector" "$coords" "$(texts)" \
+    > "$OUT/tap-$(printf '%s' "$route" | tr '/' '_').txt"
   # shellcheck disable=SC2086
   tap $coords
   if ! wait_for_change "$local_before"; then
