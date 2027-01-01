@@ -255,8 +255,10 @@ prep() {
   adb shell "rm -rf $D/ops-*; mkdir -p $D/d1/d2/d3/d4/d5" </dev/null >/dev/null 2>&1
   adb shell "printf 'rotate\n' > $D/ops-rotate.txt; printf 'backop\n' > $D/ops-backop.txt; printf 'one\n' > $D/ops-alpha.txt; printf 'two\n' > $D/ops-bravo.txt; printf 'three\n' > $D/ops-charlie.txt; printf 'four\n' > $D/ops-delta.txt; printf 'five\n' > $D/ops-echo.txt; printf 'six\n' > $D/ops-foxtrot-big.txt; printf 'deep line\n' > $D/d1/d2/d3/d4/d5/deep.txt" </dev/null >/dev/null 2>&1
   adb shell "head -c 2000000 /dev/zero | tr '\\0' 'x' > $D/ops-foxtrot-big.txt" </dev/null >/dev/null 2>&1
-  # A file big enough that it cannot fit in the space left on a full volume: 200 MB against a 120 MB margin.
-  adb shell "dd if=/dev/zero of=$D/ops-hotel-big.bin bs=1048576 count=200" </dev/null >/dev/null 2>&1
+  # A file that cannot fit in the space left on a full volume: 600 MB against the 400 MB margin kept free
+  # below. The first version used 200 MB against a 120 MB margin, which also cannot fit, but the volume was
+  # filled so far that the app would not start at all and the step proved nothing either way.
+  adb shell "dd if=/dev/zero of=$D/ops-hotel-big.bin bs=1048576 count=600" </dev/null >/dev/null 2>&1
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file://$D/ops-alpha.txt </dev/null >/dev/null 2>&1
   record "prep" "files" "$(ls_download)"
 }
@@ -695,19 +697,31 @@ fi
 record "delete multiple" "crash count" "$(crash_lines)"
 
 # 11. storage full. This runs last and leaves a margin, because a volume with zero bytes free breaks everything
-#     after it in the same session. What it proves: an operation that cannot fit fails with something the user can
-#     read, and the app does not crash. It deliberately keeps 30 MB free so the emulator itself stays alive.
+#     after it in the same session. A full disk is a normal situation for a file manager, not an edge case, so
+#     the question is not only "did it crash": it is whether the app starts at all, whether the copy that cannot
+#     fit says something a person can read, and whether the destination folder is left exactly as it was. A
+#     half-written file and a silent failure are both worse than a refusal, and neither shows up in a crash
+#     counter. The margin is 400 MB, which is enough for the system to keep running and small enough that the
+#     600 MB file cannot fit.
 start_app
 avail_kb=$(adb shell df /sdcard </dev/null 2>/dev/null | tr -d '\r' | awk 'NR==2{print $4}')
 record "storage full" "free before" "${avail_kb:-?} KB"
-if [ -n "${avail_kb:-}" ] && [ "$avail_kb" -gt 200000 ]; then
-  fill_kb=$((avail_kb - 120000))
+if [ -n "${avail_kb:-}" ] && [ "$avail_kb" -gt 500000 ]; then
+  fill_kb=$((avail_kb - 400000))
   adb shell "dd if=/dev/zero of=/sdcard/fill.bin bs=1024 count=$fill_kb" </dev/null >/dev/null 2>&1
   after_kb=$(adb shell df /sdcard </dev/null 2>/dev/null | tr -d '\r' | awk 'NR==2{print $4}')
   record "storage full" "free after fill" "${after_kb:-?} KB"
 
-  start_app
+  # Does the app come up at all with 400 MB left? That was the unanswered half of the earlier run.
+  if start_app; then
+    record "storage full" "app starts" "the app came up with ${after_kb:-?} KB free"
+  else
+    record "storage full" "app did not start" "the launcher was still on screen with ${after_kb:-?} KB free"
+    failed=$((failed + 1))
+  fi
+
   if goto_download "full"; then
+    before_d1=$(adb shell "ls -1 /sdcard/Download/d1 2>/dev/null" </dev/null 2>/dev/null | tr -d '\r' | sort | paste -sd, -)
     if long_press "full" "ops-hotel-big.bin"; then
       if tap_action "full-sheet" "Copy"; then
         wait_for "full-target" "Select folder" 6 >/dev/null 2>&1 || true
@@ -716,14 +730,27 @@ if [ -n "${avail_kb:-}" ] && [ "$avail_kb" -gt 200000 ]; then
         [ -n "$xy" ] && { tap $xy; sleep 2; }
         dump "full-target-d1"
         tap_exact "full-target-d1" "Paste here" "Copy here" "Move here" >/dev/null 2>&1 || true
-        sleep 5; dump "full-done"
-        record "storage full" "result on screen" "$(texts full-done | cut -c1-160)"
+        sleep 8; dump "full-done"
+        screen=$(texts full-done | cut -c1-200)
+        record "storage full" "result on screen" "$screen"
+        after_d1=$(adb shell "ls -1 /sdcard/Download/d1 2>/dev/null" </dev/null 2>/dev/null | tr -d '\r' | sort | paste -sd, -)
+        record "storage full" "destination folder" "before [$before_d1] after [$after_d1]"
         crashes=$(crash_lines)
-        if [ "${crashes:-0}" -eq 0 ]; then
-          record "storage full" "no crash" "the operation on a full volume did not crash the app"
+        # A partial copy is the failure that matters: the file is there, opens, and is not the file.
+        if printf '%s' "$after_d1" | grep -q 'ops-hotel-big'; then
+          size=$(adb shell "stat -c %s /sdcard/Download/d1/ops-hotel-big.bin 2>/dev/null" </dev/null 2>/dev/null | tr -d '\r')
+          record "storage full" "half-written" "the destination holds ops-hotel-big.bin at ${size:-?} bytes, which is not the 629145600 it should be"
+          failed=$((failed + 1))
+        elif [ "${crashes:-0}" -ne 0 ]; then
+          record "storage full" "crash" "$crashes fatal exception(s) on a full volume"
+          failed=$((failed + 1))
+        elif [ "$after_d1" = "$before_d1" ]; then
+          # The folder is untouched. Whether the user was told is the screen text above; a refusal with a
+          # message and a refusal with nothing are both recorded, and the text says which happened.
+          record "storage full" "refused, folder untouched" "no file in the destination and no crash; screen: $screen"
           exercised=$((exercised + 1))
         else
-          record "storage full" "crash" "$crashes fatal exception(s) on a full volume"
+          record "storage full" "destination changed" "before [$before_d1] after [$after_d1] with no ops-hotel-big.bin in it"
           failed=$((failed + 1))
         fi
       else
