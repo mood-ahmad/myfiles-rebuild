@@ -1,0 +1,75 @@
+# REVIEW.md - his commits, one line each
+
+He works on the repo in parallel with us, on `port/aosp`, and asked for his work to be checked and decided rather than
+left to accumulate. This file is the answer to "what went in and what did not", one line per commit, so the answer does not
+need 44 commits re-read each time and a later run does not redo the review.
+
+Rules that do not change: never push to `port/aosp`, never delete it, never merge something because it is his - the same
+bar as main (build, guard, and the 33/34 walk with a verdict that can fail).
+
+Status vocabulary: `merged` (on main, with the run that proves it), `ported` (the lesson is on main, adapted to the
+harness main runs), `kept out` (with the reason), `pending` (read next pass).
+
+Divergence base `e7c51c65` (12-31 19:17). Last pass: 2027-01-01 05:09, 44 commits.
+
+| commit | when | what it does | verdict | why |
+| --- | --- | --- | --- | --- |
+| `bfd41682` | 12-31 19:19 | The next API-34 call on the launch path: WindowInsets.Type.systemOverlays | pending |  |
+| `e69e73ac` | 12-31 19:21 | Sweep the API-34 surface the app still reaches on 33, each with the fallback the platform itself uses | pending |  |
+| `b1cc7287` | 12-31 19:35 | A field above the floor was invisible to every check we had: ACTION_SCROLL_IN_DIRECTION | pending |  |
+| `e81896ec` | 12-31 19:45 | Prove the guards where they live: the viewer, a bottom sheet, a drag, on the low side of the floor | pending |  |
+| `17151f61` | 12-31 19:51 | Reachability: tell a site on the launch path from a site nothing calls | pending |  |
+| `8350339a` | 12-31 19:52 | The paths pass reported ok while exercising nothing; make it navigate, and fail when it does not | pending |  |
+| `67af5c73` | 12-31 20:04 | The viewer opened on both api levels; teach the pass to get back home for the sheet and the drag | pending |  |
+| `12099dec` | 12-31 20:06 | Account for the ten unattributed sites instead of counting them | pending |  |
+| `26cc8742` | 12-31 20:23 | A drag kills the app on 34 as well as 33: ScrollFeedbackProvider is API 35 | pending |  |
+| `691ea349` | 12-31 20:38 | Drive the paths nobody has driven, and ship the APK in the artifact | pending |  |
+| `9ad4bea5` | 12-31 20:54 | Ship the APK the user can install, not the emulator's build of it | pending |  |
+| `dbe504bb` | 12-31 21:21 | Identify the trash instead of assuming it, and prove the share intent rather than the chooser's wording | pending |  |
+| `a857da45` | 12-31 21:37 | Prove the update transport over the real https URL, not a file:// stand-in | pending |  |
+| `c3725b69` | 12-31 21:47 | Identify the trash by what is in it, because its dump is the search screen's dump | pending |  |
+| `523d091a` | 12-31 22:15 | Two harness bugs kept the trash unproved, both in the taps rather than the app | pending |  |
+| `f8aea297` | 12-31 22:24 | Tap the trash row where the search bar does not cover it, and give the share step its own file | pending |  |
+| `8807eb01` | 12-31 22:32 | The trash screen is reached now, and the file that was moved to it is not there - record where it went | pending |  |
+| `fe8d8db7` | 12-31 22:41 | The trash page reads a Samsung provider this image does not have; find where the file actually went | pending |  |
+| `d6a6c68d` | 12-31 22:43 | Check out the full history so the AGENTS.md gate can see the commit it names | pending | his CI fix: full history so the AGENTS gate sees the commit it names. Main's `aosp-smoke` sets no `fetch-depth`, so main has the same defect. |
+| `06bcbe32` | 12-31 22:52 | Give the update-channel job the full history too | pending | same fix for the update-channel job. |
+| `13e5bc38` | 12-31 22:52 | Actually give the emulator job the full history, and correct what 06bcbe32 claims | pending | corrects what 06bcbe32 claims - read it before taking either. |
+| `c1912a36` | 12-31 22:54 | Assert what the published file says instead of forcing the installed build to be older | pending |  |
+| `566cb468` | 12-31 23:04 | The volume search was handed a symlink, so it proved nothing - search the real path | pending |  |
+| `80bf2438` | 12-31 23:12 | The trash is not a permanent delete: the file is in the app's own trash folder | pending |  |
+| `f99e7608` | 01-01 01:44 | Drive the operation paths: rename, copy, move, delete two, sort, a five-deep folder | pending |  |
+| `9d9ba578` | 01-01 01:57 | The long press opened the file, not a selection sheet - press until a selection is what appears | pending |  |
+| `18a1b7fa` | 01-01 02:10 | Read back which file a selection holds, and tap inside the sheet rather than behind it | pending |  |
+| `f0475b96` | 01-01 02:25 | "Rename" matched "ops-rename.txt": the tap found my own test file, not the menu item | pending |  |
+| `2e4ab4b3` | 01-01 02:35 | "0 of 6 exercised" is not a pass: start the app again instead of pressing Back out of it | pending |  |
+| `297952b4` | 01-01 02:48 | find_text had been deleted by my own patch, so every step looked at a screen it could not read | pending |  |
+| `8cd6ca20` | 01-01 03:03 | Rename and the deep folder are proved; the picker, the name collision and the selection model are next | pending |  |
+| `cc9485fc` | 01-01 03:10 | setLineHeight below 34 does the job instead of nothing, and containerTitle stays null on purpose | kept out | main's Api34 class carries only the one method that has a caller (`overrideTransition`); the 16 methods this patch adds have no caller on his branch either - the sweep dropped its call sites later - so merging it re-adds the second mechanism main removed on purpose. Open question kept: he says `WindowInsets.Type.systemOverlays` is on the launch path; if a call site comes back, the guard comes with it. |
+| `91c87183` | 01-01 03:16 | Copy is proved; the move goes to a different folder, and the home check stops accepting a folder picker | pending |  |
+| `f83207c9` | 01-01 03:29 | Five of six operations are proved on a device; the multi-delete uses the selection bar's own All control | pending |  |
+| `5e0d2de4` | 01-01 03:45 | "All" is in the top-left corner, so the bottom-half action matcher could not see it | pending |  |
+| `5532fccb` | 01-01 03:46 | Rotation during an operation, Back during an operation, and the permission-denied vehicle | pending |  |
+| `f43da7dd` | 01-01 03:58 | With more than one item selected the button reads "Delete all" | pending |  |
+| `d2246322` | 01-01 04:13 | The multi-delete is proved; the rotation step was looking for a file the list had not picked up | pending |  |
+| `3bc8f62d` | 01-01 04:17 | Name the library sites, not just count them | ported | `--list-sites` added to `tools/guards/check_api_ownership.py`, unchanged otherwise. Not yet exercised: the guard needs the platform `api-versions.xml`, which this box does not have, so every run here reports zero sites. |
+| `9318313f` | 01-01 04:28 | Tap the sort arrow, put the order back before rotating, and record /Android as not listed | pending |  |
+| `09f2b0ed` | 01-01 04:29 | Fill the volume, then try to copy: the last item on the list | pending |  |
+| `7d72f6fa` | 01-01 04:43 | Create the rotation files before the app first starts, or its list never knows them | pending |  |
+| `3782a3e3` | 01-01 04:59 | Rotate with a file that is on screen, and fill to 120 MB rather than 30 | pending |  |
+| `a34d9af0` | 01-01 05:00 | Distinguish "the sort popup did not open" from "uiautomator did not capture it" | pending |  |
+
+## What this pass did
+
+* `3bc8f62d` ported onto main as `--list-sites` (see above).
+
+* `cc9485fc` kept out; the reasoning is in the row and in PROBLEMS.md P-13.
+
+* Nothing else merged yet: the other 42 are harness and CI work, and the harness main runs is `tools/ci/file-ops.sh`.
+
+  His `tools/ci/emulator-app-ops.sh` is not merged as a second harness - two harnesses make a green run mean two
+
+  different things. His lessons (rotation during an operation, multi-delete through the selection bar's All control,
+
+  the sort-arrow step, fill-the-volume, popup-versus-capture) are ported into `file-ops.sh` one at a time instead.
+
