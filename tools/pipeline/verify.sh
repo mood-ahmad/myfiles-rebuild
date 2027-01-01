@@ -125,6 +125,12 @@ if [ $rc -eq 0 ]; then say "swallowed catches" "OK"
 elif [ $rc -eq 2 ]; then say "swallowed catches" "SKIPPED (this tree is a base decode; the census is measured on the built tree)"
 else say "swallowed catches" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3g. The operation's file collection must not wait on a counter that a failed folder never decrements: an
+#     ExecutionException used to return to the loop without the decrement, so take() blocked on a counter that
+#     could never reach zero and a compress hung instead of failing.
+out=$("$PYTHON" "$ROOT/tools/guards/check_collection_counter.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "collection counter" "OK"; else say "collection counter" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then
