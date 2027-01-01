@@ -99,7 +99,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('[{"api_level":"{0}","arch":"x86_64","strip_native":"{1}","native_arm64":"false","target":"{2}"}]', inputs.api_level || '34', inputs.strip_native || 'true', (inputs.api_level == '35' && inputs.strip_native == 'false') && 'google_apis' || 'default')) || fromJSON('[{"api_level":"33","arch":"x86_64","strip_native":"true","native_arm64":"false","target":"default"},{"api_level":"34","arch":"x86_64","strip_native":"true","native_arm64":"false","target":"default"},{"api_level":"35","arch":"x86_64","strip_native":"false","native_arm64":"true","target":"google_apis"}]') }}
+        # format() reads every brace as a placeholder, so the JSON's own braces are doubled here. With single
+        # braces GitHub fails to evaluate the matrix, the smoke job is never created, and the run ends red with
+        # one green job and no failing step - a dispatch that tested nothing and said nothing about it.
+        include: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('[{{"api_level":"{0}","arch":"x86_64","strip_native":"{1}","native_arm64":"false","target":"{2}"}}]', inputs.api_level || '34', inputs.strip_native || 'true', (inputs.api_level == '35' && inputs.strip_native == 'false') && 'google_apis' || 'default')) || fromJSON('[{"api_level":"33","arch":"x86_64","strip_native":"true","native_arm64":"false","target":"default"},{"api_level":"34","arch":"x86_64","strip_native":"true","native_arm64":"false","target":"default"},{"api_level":"35","arch":"x86_64","strip_native":"false","native_arm64":"true","target":"google_apis"}]') }}
     # GitHub's hosted Linux ARM64 runner has no Android Emulator package. Use the x86_64 API-35
     # Google APIs image's ARM ABI translation path to exercise the ARM64-only APK.
     runs-on: ubuntu-latest
