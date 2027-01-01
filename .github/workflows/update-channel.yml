@@ -186,7 +186,7 @@ jobs:
         api: [33, 34]
     name: verify-shippable api${{ matrix.api }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -208,12 +208,17 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # arm64-v8a, not x86_64: the candidate carries arm64 libraries and an x86_64 emulator refuses to
+      # install it at all ("INSTALL_FAILED_NO_MATCHING_ABIS, failed to extract native libraries"). That
+      # refusal is exactly why every other device job runs the stripped build, and it also means the shipped
+      # binary's native half has never been loaded by a device in any run before this one. An arm64 image is
+      # emulated without acceleration, so this job is slow and gets a longer timeout.
       - name: Install the candidate as it is and drive the passes
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
           target: default
-          arch: x86_64
+          arch: arm64-v8a
           disable-animations: true
           script: APK=candidate/filemanager.apk bash tools/ci/emulator-shippable.sh
 
