@@ -81,6 +81,29 @@ class MkpatchReplace(unittest.TestCase):
         self.assertIn('two changed', self.read_out())
         self.assertNotIn('line three', self.read_out())
 
+    def test_a_patch_cannot_be_written_without_out(self):
+        # The blind form: the caller redirected stdout into patches/, and the redirect truncated the file
+        # before the script ran, so nothing could compare what landed with what was there. That form is gone.
+        got = subprocess.run(['bash', MK, self.pristine, self.edited, REL], capture_output=True, text=True)
+        self.assertEqual(2, got.returncode, got.stdout + got.stderr)
+        self.assertIn('--out', got.stderr)
+
+    def test_a_stale_base_cannot_pass_silently(self):
+        # The failure this exists for: a pass regenerates a patch from a tree that is behind main, so the
+        # regeneration would delete the hunks another pass added. Here the on-disk patch carries a hunk the
+        # stale base knows nothing about; regenerating from that base must refuse and leave the file alone.
+        self.assertEqual(0, self.run_mk().returncode)
+        with open(self.out, encoding='utf-8') as f:
+            good = f.read()
+        with open(self.out, 'w', encoding='utf-8') as f:
+            f.write(good + 'diff --git a/other b/other\n--- a/other\n+++ b/other\n@@ -1 +1 @@\n-x\n+y\n')
+        before = self.read_out()
+        got = self.run_mk()
+        self.assertEqual(1, got.returncode, got.stdout + got.stderr)
+        self.assertIn('differs', got.stdout)
+        self.assertIn('-diff --git a/other', got.stdout)   # the hunk a stale base would have dropped
+        self.assertEqual(before, self.read_out())
+
 
 if __name__ == '__main__':
     unittest.main()

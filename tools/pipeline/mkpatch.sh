@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Emit a patch file whose headers both patch(1) and git apply(1) accept - and never overwrite one silently.
 #
-#   tools/mkpatch.sh <pristine-tree> <edited-tree> <relative-path>...
 #   tools/mkpatch.sh --out patches/foo.patch <pristine-tree> <edited-tree> <relative-path>...
 #   tools/mkpatch.sh --out patches/foo.patch --replace <pristine-tree> <edited-tree> <relative-path>...
 #
@@ -20,8 +19,9 @@
 #     between the old file and the new one is printed so a dropped hunk is visible in the output;
 #   * with --replace the difference is printed too, then the file is written.
 #
-# Writing to stdout still works for a one-off look at a patch, but nothing that lands in patches/ should
-# be produced that way.
+# There is no stdout form any more. It was the way a patch got written blind: the caller redirected into
+# patches/, the redirect truncated the file before this script ran, and nothing compared what landed with
+# what was there. A one-off look at a patch writes to a temporary file with --out instead.
 set -euo pipefail
 
 OUT=""
@@ -37,7 +37,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-[ $# -ge 3 ] || { echo "usage: mkpatch.sh [--out FILE] [--replace] <pristine-tree> <edited-tree> <relative-path>..." >&2; exit 2; }
+[ $# -ge 3 ] || { echo "usage: mkpatch.sh --out FILE [--replace] <pristine-tree> <edited-tree> <relative-path>..." >&2; exit 2; }
 TREE=$1; NEW=$2; shift 2
 
 render() {
@@ -69,10 +69,12 @@ render() {
   done
 }
 
-if [ -z "$OUT" ]; then
-  render "$@"
-  exit 0
-fi
+[ -n "$OUT" ] || {
+  echo "mkpatch.sh: --out <patch-file> is required: a patch is written to the file it names and compared with" >&2
+  echo "mkpatch.sh: what is already there. Redirecting the output into patches/ is how a stale regeneration" >&2
+  echo "mkpatch.sh: removed another run's hunks without anyone seeing it." >&2
+  exit 2
+}
 
 TMP=$(mktemp)
 trap 'rm -f "$TMP"' EXIT

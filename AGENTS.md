@@ -1817,9 +1817,17 @@ answers it (87 at the time of writing). This paragraph said 69 while the set was
 third time a number in this file was true when written and false when read - so it names the
 command now instead of a count.
 
-- **Author them with `tools/mkpatch.sh <pristine-tree> <edited-tree> <rel-paths...>`.** It writes the real
-  filename on both the `---` and `+++` line; a bare `+++ b/` is accepted by `patch(1)` but refused by
-  `git apply`, so the patch cannot be reviewed.
+- **Author them with `tools/pipeline/mkpatch.sh --out patches/<name>.patch <pristine-tree> <edited-tree>
+  <rel-paths...>`, and pull first.** `--out` is not optional: there is no stdout form any more, because the
+  stdout form was the blind one - the caller redirected into `patches/`, the redirect truncated the file before
+  the script ran, and nothing compared what landed with what was there. Six times on 2027-01-02 a patch was
+  regenerated from a tree that was behind `main` and the regeneration quietly removed another pass's hunks.
+  With `--out`, a regeneration that would differ from the file on disk is refused and the difference is printed,
+  so a stale base shows up as a refusal with the dropped hunks in front of you instead of as a red run an hour
+  later; `--replace` writes it after printing the same difference. `tools/tests/test_mkpatch_replace.py` proves
+  both directions, including a stale base whose regeneration would drop another pass's hunk.
+  It also writes the real filename on both the `---` and `+++` line; a bare `+++ b/` is accepted by `patch(1)`
+  but refused by `git apply`, so the patch cannot be reviewed.
 - **One file, one patch.** `apply.sh` dry-runs every patch against the pristine tree before applying any,
   so a patch that only applies after another patch to the same file fails its dry run. Fold instead.
 - **The order is `patches/ORDER`, not the file names.** `apply.sh` refuses in both directions: a name in
