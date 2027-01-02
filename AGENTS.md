@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: fe9d44e38189301ed0c884f5957c2d83e10bc5cd -->
+<!-- state_commit: 5bd8f8b3e8bfd5ffcf57eb70bab189c0b5e56249 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1907,14 +1907,15 @@ diffs against it.
 - **A fallback that is worse than the crash it replaces**: an accessibility wrapper answered with an empty
   action list, so TalkBack silently stopped describing the list instead of failing loudly.
 
-State, 2027-01-02 06:05. `P-29` closed and proven (run `53238913318`: api33 logs `P-29 PASS`, and the
-handoff return screen on api34/35 shows the Manage storage page). `P-40` proven in the build. Guards added
-today, all wired into `build.sh`: `check_patches_land.py`, `check_stale_identity.py`,
-`check_added_hunk_types.py`, `check_update_url.py`, `check_static_context.py`. CI now starts with a
-`launch-gate` job that only boots, installs and launches; the walk matrix waits on it. Still open and known:
-`D-05` (needs a run with the appops grant removed), `D-10` (the abandoned-drag residue), `P-41` (no dex
-verifier - the added-hunk check is a net, not a verifier), `P-08` and the PDF refusal route (his), and the
-walk's own reds: `home/downloads/first` slow and the pdf routes skipped or slow on api34.
+State, 2027-01-02 07:52. `P-29` closed and proven (run `53238913318`: api33 logs `P-29 PASS`; the handoff return
+screen on api34/35 shows the Manage storage page). `P-40` proven in the build. The launch gate works - run
+`53249791393` is the first with it in front, and the walk started only after it passed. Guards in `build.sh`:
+`check_patches_land.py`, `check_stale_identity.py`, `check_added_hunk_types.py`, `check_update_url.py`,
+`check_static_context.py`; `push.sh` re-verifies the patches after its rebase when `MYFILES_PRISTINE` is set.
+Still open: `D-05` (needs a run with the appops grant removed), `D-10` (the abandoned-drag residue), `P-41` (no
+dex verifier; the added-hunk check is a net), `P-08` and the PDF refusal route (his). Walk rows fixed today that
+were the harness being wrong about the app: `home/images/first` (our viewer's toolbar, and now the rendered
+picture is measured), `home/recent` (a fresh emulator's empty state), the viewer routes' wait.
 
 ## Local first; CI is the device proof
 

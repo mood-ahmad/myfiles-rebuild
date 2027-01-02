@@ -148,6 +148,16 @@ judge_expect() {
       # survive a popup that had lost three of them.
       if $PY tools/ci/uiauto.py all "$OUT/ui.xml" "${want#all:}" >/dev/null 2>&1; then return 0; fi
       return 1 ;;
+    oneof:*)
+      # Any one of the listed texts. A section can legitimately be full or empty - Recent files on a
+      # fresh emulator has nothing in it and says so - and a single literal made the honest empty state
+      # read as a wrong screen (run 53249791393, api34: "No recent files" against an expected "Today").
+      local alt
+      local IFS='|'
+      for alt in ${want#oneof:}; do
+        find_plain "$alt" >/dev/null && return 0
+      done
+      return 1 ;;
     @blank-screen)
       # A screen that carries no text at all. Nothing can be asserted positively on it, so the route
       # reports `unverified` below - never `ok`.
@@ -253,9 +263,10 @@ crash_block() {
   adb logcat -d -t 400 </dev/null 2>/dev/null | grep -A6 "FATAL EXCEPTION" | grep -B1 -A5 "Process: $PKG" >> "$OUT/crashes.txt"
 }
 
-wait_for_change() {  # wait_for_change <previous sig>; 0 when the screen changed, 1 when it did not
+wait_for_change() {  # wait_for_change <previous sig> [polls]; 0 when the screen changed, 1 when it did not
   local before=$1 i
-  for i in $(seq 1 "$BOUND"); do
+  local bound=${2:-$BOUND}
+  for i in $(seq 1 "$bound"); do
     sleep 0.5
     dump
     [ "$(sig)" != "$before" ] && return 0
@@ -620,15 +631,23 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
   # carried "Trash" or where it sat.
   cp "$OUT/ui.xml" "$OUT/.pretap.xml" 2>/dev/null || true
   # shellcheck disable=SC2086
+  # Opening a viewer is the first use of a class in this process: inflate, verify, decode the file. On the
+  # slower images that takes longer than the default bound, and api34/35 read `slow` for
+  # home/downloads/first and home/images/first while api33 opened the same viewer inside it. Those routes
+  # get a longer window - the verdict is still "nothing appeared", only the time allowed to appear is real.
+  local bound=$BOUND
+  case "$route" in
+    home/downloads/first|home/images/first|home/docs/pdf) bound=$((BOUND * 3)) ;;
+  esac
   tap $coords
-  if ! wait_for_change "$local_before"; then
+  if ! wait_for_change "$local_before" "$bound"; then
     # One retry: the first tap can land while the screen is still settling, and that is the walk's
     # problem to absorb, not a finding about the app.
     tap $coords
   fi
-  if ! wait_for_change "$local_before"; then
+  if ! wait_for_change "$local_before" "$bound"; then
     shot "$route"
-    record "$route" "slow" "$(is_blank && echo blank || echo content)" "no change within $((BOUND / 2))s: $(texts)"
+    record "$route" "slow" "$(is_blank && echo blank || echo content)" "no change within $((bound / 2))s: $(texts)"
     continue
   fi
 
