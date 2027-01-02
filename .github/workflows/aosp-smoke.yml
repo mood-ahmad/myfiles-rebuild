@@ -116,8 +116,64 @@ jobs:
             build/package-id.txt
           if-no-files-found: error
 
-  smoke:
+  # The first contact with a device, and nothing else: boot, install, launch, and stop. A build that
+  # cannot open - a VerifyError, a missing class, a crash on the first screen - fails here in minutes on
+  # one image, and the matrix below never starts. P-41: three verification failures on 2027-01-02 were
+  # each found by a walk that had already booted three images and walked a screen.
+  launch-gate:
     needs: native-apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Download native APK built on x86_64
+        uses: actions/download-artifact@v4
+        with:
+          name: native-arm64-apk
+      - name: Put the APK where the harness reads it
+        run: |
+          mkdir -p build
+          [ -f build/filemanager.apk ] || mv filemanager.apk build/filemanager.apk
+          [ -f build/package-id.txt ] || mv package-id.txt build/package-id.txt
+          test -s build/filemanager.apk
+          test -s build/package-id.txt
+          echo "APK=$PWD/build/filemanager.apk" >> "$GITHUB_ENV"
+          echo "PKG=$(cat build/package-id.txt)" >> "$GITHUB_ENV"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Boot, install, launch - and stop at the first failure
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: default
+          arch: x86_64
+          disable-animations: true
+          script: LAUNCH_ONLY=1 bash tools/ci/aosp-smoke.sh
+      - name: Keep the launch evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: launch-gate
+          path: |
+            install.log
+            launch.log
+            crashes.txt
+            verify-error.txt
+            logcat.txt
+            pid.txt
+          if-no-files-found: ignore
+
+  smoke:
+    needs: [native-apk, launch-gate]
     strategy:
       fail-fast: false
       matrix:

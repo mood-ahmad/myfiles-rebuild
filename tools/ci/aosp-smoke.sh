@@ -158,7 +158,27 @@ fi
 if adb shell dumpsys window 2>/dev/null | grep -q 'mCurrentFocus.*GrantPermissionsActivity'; then
   echo "::warning::still on the permission dialog after granting; the app is installed and started but not on screen"
 fi
+# A dex verification failure is a crash with a name, and the name is the only thing that says which
+# class to look at. It is grepped out separately because the FATAL block above is about the launch
+# screen: this one fires wherever the class was first touched, and P-41 exists because three of them
+# were found by a walk rather than by a build.
+if grep -q "VerifyError" logcat.txt 2>/dev/null; then
+  grep -A3 "VerifyError" logcat.txt | head -20 > verify-error.txt
+  echo "== dex verification failure =="
+  cat verify-error.txt
+  echo "::error::$PKG failed dex verification; see verify-error.txt"
+  exit 1
+fi
+
 echo "launched with no crash"
+
+# The launch gate: the same boot, install and launch, stopping before the walk. It runs as its own CI
+# job on one image so that a build that cannot open fails in minutes instead of after three images
+# walked a screen; the walk only starts when this has passed.
+if [ "${LAUNCH_ONLY:-0}" = "1" ]; then
+  echo "launch gate passed: the app is up and nothing failed verification"
+  exit 0
+fi
 
 # P-29: exercise onNewIntent while all-files access is denied. The probe restores the grant
 # before the ordinary route walk, and keeps its own stack, UI, screenshot and logcat evidence.
