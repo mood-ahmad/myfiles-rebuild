@@ -1,0 +1,43 @@
+# NOT APPLIED and not in patches/ORDER. This is the F-094 guard for o3/z->a, kept here so it survives a context
+# compaction: it is proved in the tree (all three sites OK, app-code count 5 -> 2, assembler builds at 58,936,836)
+# but it cannot land until two line-keyed tables are regenerated in the same commit - tools/api-floor-guards.tsv
+# (the cited guard line for createDeviceContext moves) and tools/ci/unclosed-resource.tsv (:969 -> :986,
+# :994 -> :1011). Landing steps: apply this file to the patched tree, run
+# `tools/ci/unclosed_resource.py --tree <tree> --tsv tools/ci/unclosed-resource.tsv`, set the floor row for
+# createDeviceContext to guarded-in-method citing smali_classes2/o3/z.smali:110, delete the three baseline entries,
+# then append the filename to patches/ORDER and regenerate the numbers in AGENTS.md.
+#
+diff --git a/smali_classes2/o3/z.smali b/smali_classes2/o3/z.smali
+--- a/smali_classes2/o3/z.smali
++++ b/smali_classes2/o3/z.smali
+@@ -100,6 +100,15 @@
+     if-eqz v2, :cond_2
+ 
+     :try_start_1
++    # The device-id pair below is API 34 and this port's floor is 33. Below the floor the app takes the same path it
++    # takes when the platform reports no device id - the :cond_2 arm, which leaves the session id at 0 and the device
++    # context null - so the audio path still builds an AudioTrack, just without a per-device context (F-094).
++    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v4, 0x22
++
++    if-lt v3, v4, :cond_2
++
+     iget-object v0, p0, Lo3/z;->j:Landroid/content/Context;
+ 
+     if-eqz v0, :cond_0
+@@ -232,6 +241,14 @@
+ 
+     if-eqz v1, :cond_4
+ 
++    # Same floor, same reason: a device context cannot exist below 34, and this call would throw. The null test above
++    # already skips it on that path; this makes the skip explicit for the checker and for a reader (F-094).
++    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v3, 0x22
++
++    if-lt v2, v3, :cond_4
++
+     invoke-virtual {v0, v1}, Landroid/media/AudioTrack$Builder;->setContext(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;
+ 
+     :cond_4
