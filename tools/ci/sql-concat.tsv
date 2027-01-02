@@ -27,11 +27,11 @@ smali_classes3/hj/k.smali	.method public n(ILjava/lang/String;)Ljava/lang/String
 smali_classes3/hv/c.smali	.method public static A(Ljava/lang/String;)Ljava/lang/String;	_data LIKE \'	escaped	user
 smali_classes3/ji/e.smali	.method public final f(Ljava/util/ArrayList;)Ljava/lang/String;	((media_type=1) AND (_data LIKE \'	escaped	user-settings
 smali_classes3/ji/e.smali	.method public final f(Ljava/util/ArrayList;)Ljava/lang/String;	AND _data NOT LIKE \'	escaped	user-settings
-smali_classes3/oj/g.smali	.method public final o(Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;	 AND name LIKE \'	raw	user
+smali_classes3/oj/g.smali	.method public final o(Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;	 AND name LIKE \'	escaped	user
 smali_classes3/pg/b.smali	.method static constructor <clinit>()V	_data NOT LIKE \'	raw	internal
 smali_classes3/qh/c.smali	.method public n(ILjava/lang/String;)Ljava/lang/String;	_data LIKE \'	raw	model
-smali_classes3/qh/h.smali	.method public static c(Lxm/h;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	 AND (_data LIKE \'	raw	user
-smali_classes3/qh/h.smali	.method public static c(Lxm/h;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	) LIKE \'%.	raw	model
+smali_classes3/qh/h.smali	.method public static c(Lxm/h;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	 AND (_data LIKE \'	escaped	user
+smali_classes3/qh/h.smali	.method public static c(Lxm/h;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	) LIKE \'%.	escaped	model
 smali_classes3/qh/i.smali	.method public c(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	 LIKE \'	escaped	user
 smali_classes3/qh/i.smali	.method public e(I)[Ljava/lang/Long;	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	raw	constant
 smali_classes3/qh/i.smali	.method public g()V	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	raw	constant

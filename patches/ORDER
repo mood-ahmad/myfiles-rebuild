@@ -130,3 +130,4 @@ an_f_cached_pool_shutdown.patch
 smali_classes3_home_status_log_value_sql_escape.patch
 smali_classes3_di_k0_sql_escape.patch
 smali_classes3_ji_e_settings_dir_sql_escape.patch
+smali_classes3_search_terms_sql_escape.patch
