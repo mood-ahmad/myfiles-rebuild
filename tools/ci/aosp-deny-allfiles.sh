@@ -91,25 +91,48 @@ fi
 # The gate: MainActivity must hand over to this app's PermissionActivity, which asks the system for
 # all-files access. What sits on top afterwards is the system's answer - our own screen, or
 # com.android.settings' all-files page - and the browser is never what the user gets with no access.
+# What the gate has to produce, in the order the facts can be seen reliably 15 seconds after the launch:
+#   - MainActivity must not be the top activity - that would be the browser with no access at all;
+#   - the launch must have asked the system for all-files access for THIS package: our PermissionActivity in
+#     the stack, or the MANAGE_APP_ALL_FILES_ACCESS_PERMISSION intent in it;
+#   - whether PermissionActivity is still in the stack at 15 seconds is timing, not a verdict. It hands over
+#     to the system screen and can finish first: run 53275580339 failed only on that, on the second launch,
+#     after the first launch had satisfied it.
+# The deciding lines go out as ::notice annotations, which - unlike the job log and the artifacts - can be
+# read without a token.
 gate_check() {
   _stack=$1
-  if ! grep -q "$PERM_ACT" "$_stack"; then
-    echo "::error::the app never reached its own PermissionActivity with all files access denied ($_stack)"
-    return 1
-  fi
+  _label=$2
+  _top=$(grep -m1 -oE 'topResumedActivity=ActivityRecord\{[^}]*\}' "$_stack")
+  echo "::notice title=launch $_label top::${_top:-<not reported>}"
   if grep -E 'topResumedActivity=.*myfiles.*MainActivity' "$_stack" >/dev/null; then
     echo "::error::MainActivity is on top with all files access denied - the gate did not fire ($_stack)"
     return 1
   fi
-  echo "OK: gate fired - PermissionActivity is in the stack, top is: $(grep -m1 -oE 'topResumedActivity=ActivityRecord\{[^}]*\}' "$_stack")"
+  _asked=0
+  grep -q "$PERM_ACT" "$_stack" && _asked=1
+  grep -q 'MANAGE_APP_ALL_FILES_ACCESS_PERMISSION' "$_stack" && _asked=1
+  echo "::notice title=launch $_label asked::permission request in the stack: $_asked"
+  if [ "$_asked" -ne 1 ]; then
+    echo "::error::nothing in the stack asks for all files access with it denied ($_stack)"
+    return 1
+  fi
+  echo "OK: gate fired on launch $_label - not on MainActivity, and the request is in the stack"
   return 0
 }
-gate_check activities-1.txt || FAIL=1
+gate_check activities-1.txt 1 || FAIL=1
+
+if grep -h 'MANAGE_APP_ALL_FILES_ACCESS_PERMISSION' activities-1.txt activities-2.txt | grep -q "$PKG"; then
+  echo "OK: the all-files request names this package"
+else
+  echo "::error::the all-files request in the stack does not name $PKG"
+  FAIL=1
+fi
 
 echo "== second launch, still denied =="
 launch 2 > resumed-2.txt 2>&1
 cat resumed-2.txt
-gate_check activities-2.txt || FAIL=1
+gate_check activities-2.txt 2 || FAIL=1
 adb logcat -d -b crash > crash-buffer-2.txt 2>&1
 if grep -q 'FATAL EXCEPTION' crash-buffer-2.txt; then
   echo "::error::FATAL EXCEPTION on the second entry into the denied state"
@@ -126,10 +149,10 @@ summary() {
     echo
     echo '```'
     echo "appops:      $(tr '\n' ' ' < appops.txt)"
-    echo "launch 1:     $(grep -m1 -oE 'topResumedActivity=ActivityRecord\{[^}]*\}' activities-1.txt)"
-    echo "launch 1 gate: $(grep -c 'myfiles.ui.PermissionActivity' activities-1.txt) line(s) name PermissionActivity"
-    echo "launch 2:     $(grep -m1 -oE 'topResumedActivity=ActivityRecord\{[^}]*\}' activities-2.txt)"
-    echo "launch 2 gate: $(grep -c 'myfiles.ui.PermissionActivity' activities-2.txt) line(s) name PermissionActivity"
+    echo "launch 1 top: $(grep -m1 -oE 'topResumedActivity=ActivityRecord\{[^}]*\}' activities-1.txt)"
+    echo "launch 1 asked: $(grep -cE 'myfiles.ui.PermissionActivity|MANAGE_APP_ALL_FILES_ACCESS_PERMISSION' activities-1.txt) line(s)"
+    echo "launch 2 top: $(grep -m1 -oE 'topResumedActivity=ActivityRecord\{[^}]*\}' activities-2.txt)"
+    echo "launch 2 asked: $(grep -cE 'myfiles.ui.PermissionActivity|MANAGE_APP_ALL_FILES_ACCESS_PERMISSION' activities-2.txt) line(s)"
     echo "pid:         $(cat pid.txt 2>/dev/null)"
     echo "fatal lines: $(cat crashes.txt 2>/dev/null)"
     echo '```'
