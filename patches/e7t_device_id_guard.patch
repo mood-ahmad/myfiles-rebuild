@@ -1,0 +1,39 @@
+diff --git a/smali_classes2/e7/t.smali b/smali_classes2/e7/t.smali
+--- a/smali_classes2/e7/t.smali
++++ b/smali_classes2/e7/t.smali
+@@ -426,7 +426,7 @@
+ .end method
+ 
+ .method public constructor <init>(Lm3/a0;Landroid/content/Context;)V
+-    .locals 2
++    .locals 3
+ 
+     const/16 v0, 0xa
+ 
+@@ -465,6 +465,18 @@
+     move-result-object p0
+ 
+     .line 117
++    # The device-id registration below is an API-34 member and this port's floor is 33, so on a device at the floor
++    # it threw NoSuchMethodError out of every construction of this helper - thirty-one call sites, none of which
++    # could do anything about it (F-094). The guard belongs here, in the method, so the callers stay as they are:
++    # below 34 the registration is skipped and the rest of the constructor's work stands. What is lost is the
++    # device-id change notification, which is the thing the platform cannot do at the floor - the method has a safe
++    # path to take, so this is a guard and not a silent return.
++    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-lt v2, v1, :cond_skip_device_id
++
+     new-instance p1, Lio/opentelemetry/context/a;
+ 
+     const/4 v1, 0x1
+@@ -473,6 +485,7 @@
+ 
+     invoke-virtual {p2, p1, v0}, Landroid/content/Context;->registerDeviceIdChangeListener(Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V
+ 
++    :cond_skip_device_id
+     return-void
+ .end method
+ 

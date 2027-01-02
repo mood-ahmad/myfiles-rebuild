@@ -1,0 +1,13 @@
+diff --git a/smali_classes3/nl/i.smali b/smali_classes3/nl/i.smali
+--- a/smali_classes3/nl/i.smali
++++ b/smali_classes3/nl/i.smali
+@@ -173,5 +173,9 @@
+ 
+     :cond_2
+     :goto_1
++    # The scheduled pool built at :135 is never shut down, so every onOk() leaves a non-daemon thread behind
++    # for the life of the process (F-086). shutdown() keeps the default policy for this executor, which is to
++    # run already-scheduled one-shot tasks, so the work below still fires and the pool terminates after it.
++    invoke-interface {p1}, Ljava/util/concurrent/ScheduledExecutorService;->shutdown()V
+     return-void
+ .end method

@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 06ebc6950539e0d6c6bf558e13dcf9ede0abe09e -->
+<!-- state_commit: 074f6051f074cd181232e4222e7ebcc2b1ade385 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1906,3 +1906,20 @@ diffs against it.
   read inside a try/catch and the counter still saw them, because the call site is the defect.
 - **A fallback that is worse than the crash it replaces**: an accessibility wrapper answered with an empty
   action list, so TalkBack silently stopped describing the list instead of failing loudly.
+
+## What we take from his branches
+
+He works on `port/aosp`, `port5`, `update-channel` and `main` in parallel, and each branch is reviewed rather than
+trusted. The decisions, and where they are recorded:
+
+- **`port/aosp`** - reviewed commit by commit in `REVIEW.md`; anything worth having is merged or ported there, with
+  the run that proves it. No commit is on that branch without a row.
+- **`port5`** - his Samsung-build line, 213 commits ahead of main on 2027-01-02. Its 28 code commits were reviewed
+  against this tree: 12 were ported in one commit (`f03a694f`, `df358187`, `05eeb32c`, `b93860bb`, `1cca3b23`,
+  `6c65462f`, `19aaab3f`, `050050db`, `5e72c5b5`, `775ac335`, `ceb0516d`, `c1e22544`) after each applied at zero
+  offset to a file no other patch owns; `2155d06a` is kept out because he reverted it himself; the two merges are
+  branch mechanics. Its 191 documentation and 139 tool commits are kept out as a body - the lesson transfers, the
+  harness does not.
+- **`update-channel`** - the manifest the app reads. Reviewed by reading the published `version.json`, which is how
+  the `drive.google.com` delivery host was found (`D-06`).
+- **`ci-reports`** - evidence dumps per run, no code. Read when a run needs its logs, never merged.

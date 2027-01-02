@@ -1,0 +1,20 @@
+diff --git a/smali_classes2/m3/a0.smali b/smali_classes2/m3/a0.smali
+--- a/smali_classes2/m3/a0.smali
++++ b/smali_classes2/m3/a0.smali
+@@ -2144,6 +2144,16 @@
+ 
+     if-eqz v0, :cond_1
+ 
++    # The device-id listener is only ever registered above API 34 (the guard in e7/t's constructor, F-094), so on a
++    # device at this port's floor of 33 there is nothing registered to remove. Skipping the removal is therefore
++    # exactly right rather than a silent return: nothing a caller needs is lost, and the alternative was a
++    # NoSuchMethodError out of release() - the path the app's own VideoViewerActivity reaches when it closes.
++    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v3, 0x22
++
++    if-lt v2, v3, :cond_1
++
+     iget-object v1, v0, Le7/t;->e:Ljava/lang/Object;
+ 
+     check-cast v1, Ljava/lang/ref/WeakReference;
