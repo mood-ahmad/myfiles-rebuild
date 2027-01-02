@@ -278,3 +278,19 @@ says when it saw no close, and "saw no close" is exactly where its blind spots l
 `process-lifetime` is a row where the model found a store, which it has never got wrong by finding one - so accept
 it with less checking, and spend the reading time on the `unclosed` rows first. The two streams still unread in the
 table are unread for a different reason: a stream's reading is about a different family, not about this asymmetry.
+
+## A third blind spot: a chain that keeps the same resource
+
+The two stream rows (`com/google/android/gms/internal/auth/m.smali:366`, `eg/b.smali:3484`) are the same code
+shape: `ContentResolver->openAssetFileDescriptor` into a register, then `AssetFileDescriptor->createInputStream` into
+the same register, then `FileInputStream->getChannel` into it again. The model read each step as the handle dying
+and the row as `unclosed`.
+
+It is not a death: each call returns the same resource one wrapper further down. The rule that fixes it is
+deliberately narrow - a `move-result` back into the register the call was made on is a transform only when the
+declared return type is in the same family (`java.io`, `java.nio.channels`, `ParcelFileDescriptor`). Without the
+family check, `p0 = p0.submit(...)` also read as a transform and `an/f.smali:189` came out `escapes` off a `Future`.
+
+The lesson generalises past this pair: the model's blind spots have all been about **where a handle goes**, never
+about whether it was closed. A call that returns a new wrapper is the third shape of that, after a store that is not
+a store instruction and a store through an object that received the handle.

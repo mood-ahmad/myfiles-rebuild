@@ -279,6 +279,20 @@ READINGS = {
     ('smali_classes2/a9/d.smali', '83'):
         'wrapped in Liu/b1 at :93 and returned at :95 - the caller owns the pool, which is why this control row '
         'is escapes and not unclosed',
+    # The two stream rows, and the chain that decides them. `AssetFileDescriptor->createInputStream()` returns an
+    # auto-close stream over the same descriptor, and `FileInputStream->getChannel()` returns a channel over the
+    # same file, so both steps are the same resource one wrapper further down - which is why the model reads the
+    # chain as live now instead of losing it at each step. The channel is then handed to junrar's Archive, and the
+    # Archive closes it: `Archive.close()` calls `resetChannel()`, which calls `Le8/b->close()` on its channel, and
+    # `yj/b.close()` (the `Le8/b` here) is `Ljava/nio/channels/Channel;->close()`. What is NOT closed is the
+    # `AssetFileDescriptor` object itself: closing the channel bypasses the stream's own close, so the AFD's
+    # ParcelFileDescriptor is left to the collector. That is an object, not a file descriptor, and the row's
+    # verdict is about the handle leaving this method.
+    ('smali_classes2/com/google/android/gms/internal/auth/m.smali', '366'):
+        'the descriptor chain is handed to the Archive: createInputStream at :374 and getChannel at :380 keep the '
+        'same resource, the channel is wrapped in t/i at :396 and passed to com/github/junrar/Archive at :398, and '
+        "Archive.close() closes it through resetChannel() and Le8/b->close() (yj/b.close() is Channel->close()); the "
+        'AFD object itself is not closed because closing the channel bypasses the stream close',
     ('smali_classes3/mq/o.smali', '78'):
         'stored in the instance field Lmq/o;->a at :95 and in the static Lmq/m;->c map at :92, so it outlives '
         'the constructor - process-lifetime; the purge runnable j2/l only purges and drops already-shutdown '

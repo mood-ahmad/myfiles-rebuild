@@ -271,6 +271,28 @@ def verdict(all_lines, open_line, reg, fam):
             # ConfirmDeleteDialogFragment:508, one instruction after the executor was created.
             if op.startswith('check-cast'):
                 continue
+            # A call made on the handle whose result lands back in the same register is a transform, not a death:
+            # `p0 = p0.createInputStream()` and then `p0 = p0.getChannel()` keep the same resource one wrapper
+            # further down. The two stream rows (`com/google/android/gms/internal/auth/m.smali:366` and
+            # `eg/b.smali:3484`) read `unclosed` only because this chain was counted as a loss at each step.
+            if op.startswith('move-result') and rs and rs[0] in cur and i:
+                # smali puts a blank line between an invoke and its move-result, so the previous instruction is
+                # the last non-blank line above, not simply the line above.
+                prev = ''
+                for _j in range(i - 1, max(-1, i - 4), -1):
+                    if lines[_j].strip():
+                        prev = lines[_j].strip()
+                        break
+                _pm = re.search(r'\{([^}]*)\}', prev)
+                _pn = [x.strip() for x in _pm.group(1).split(',')] if _pm else []
+                # Only a result in the same resource family is a transform. `p0 = p0.submit(...)` returns a
+                # Future, which is not the executor any more, and reading that as a transform made an/f.smali:189
+                # read `escapes` off a Future; the family check is on the declared return type, not on a list of
+                # method names.
+                _ret = prev.rsplit(')', 1)[-1] if ')' in prev else ''
+                _same_family = _ret.startswith(('Ljava/io/', 'Ljava/nio/channels/', 'Landroid/os/ParcelFileDescriptor;'))
+                if prev.startswith('invoke-') and _pn and _pn[0] == rs[0] and _same_family:
+                    continue
             if is_dst(op) and rs and rs[0] in cur:
                 # The handle is owned while ANY register still holds it. An alias that is overwritten while
                 # another register keeps the same handle has not lost it (v2 -> v4 -> v5 in Extractor:225).
