@@ -346,6 +346,18 @@ def verdict(all_lines, open_line, reg, fam):
     return 'closed'
 
 
+# The harness. Two rules govern a change to it, and the second is the exception to the first.
+#
+# 1. An expectation is corrected in its own commit, with no model change in the same diff, and the reading goes
+#    next to the expectation. A harness that is corrected in the same breath as the model it checks is how a
+#    loosening passes for a fix.
+#
+# 2. The exception: when the correction cannot be made without the model change - because the old expectation was
+#    only ever true of the model's blindness, and correcting it first would commit a harness that is red on
+#    purpose - the correction rides with the model change, and the commit message lists the two movements
+#    separately: the rows the model change moves, and the row the correction moves. A reviewer must be able to see
+#    from the message alone that the correction did not carry the model. `a9/d.smali:83` is the case that wrote
+#    this rule: it read `unclosed` only because the model had no notion of an alias, and `escapes` is the reading.
 CASES = [
     ('smali_classes2/com/samsung/android/rubin/sdk/module/inferenceengine/userprofile/internal/V15UserProfileModule.smali', 866, 'p1', 'cursor', 'closed'),
     ('smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali', 225, 'v2', 'stream', 'closed'),

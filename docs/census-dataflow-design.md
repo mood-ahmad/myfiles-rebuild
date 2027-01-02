@@ -265,3 +265,16 @@ executor there is `process-lifetime` - was found by the unit suite's own probe
 row, and it moved no table row. Every other bug in this file was found by reading a row and finding the model
 wrong. That is the direction the harness should keep growing: a probe is cheaper than a reading and catches a
 class of error rather than a case of it.
+
+## The direction the model fails in, and where to spend reading time
+
+Nine bugs in, the failures are not symmetric. Every one of them was the model failing to see a store: a
+`sput-object` behind a container method call (the semicolon), a store through `Field->set`, a store through an
+object that received the handle in its constructor, a `const/4` that clears a register so the next store is
+attributed to a handle that is no longer there. Not once did the model invent a store that was not there.
+
+That asymmetry is usable. A row that reads `unclosed` is the one to distrust, because `unclosed` is what the model
+says when it saw no close, and "saw no close" is exactly where its blind spots land. A row that reads `escapes` or
+`process-lifetime` is a row where the model found a store, which it has never got wrong by finding one - so accept
+it with less checking, and spend the reading time on the `unclosed` rows first. The two streams still unread in the
+table are unread for a different reason: a stream's reading is about a different family, not about this asymmetry.
