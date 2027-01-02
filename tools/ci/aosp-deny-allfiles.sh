@@ -54,15 +54,21 @@ if ! grep -qi 'deny' appops.txt; then
   exit 1
 fi
 
+# The whole activity stack, not just the top: with All-files access denied the app's own PermissionActivity
+# immediately launches android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION for this package
+# (PermissionActivity.setExternalStoragePermission -> allFilesLauncher), so on a fresh install the top
+# activity is the system's all-files screen and our screen sits underneath it. Run 53274570196 failed an
+# assertion that only looked at the top: the gate had fired and the harness could not see it.
 launch() {
   adb shell am force-stop "$PKG"
   adb shell am start -W -n "$ACT" >> launch.log 2>&1
   sleep 15
-  adb shell dumpsys activity activities 2>/dev/null | grep -E 'mResumedActivity|topResumedActivity' | head -2
+  adb shell dumpsys activity activities > "activities-$1.txt" 2>&1
+  grep -E 'topResumedActivity|mResumedActivity' "activities-$1.txt" | head -2
 }
 
 echo "== first launch with all files access denied =="
-launch > resumed.txt 2>&1
+launch 1 > resumed.txt 2>&1
 cat resumed.txt
 adb exec-out screencap -p > screen.png 2>/dev/null
 adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
@@ -82,24 +88,28 @@ if [ "$(cat crashes.txt 2>/dev/null || echo 0)" != "0" ]; then
   grep -A15 'FATAL EXCEPTION' logcat.txt | head -40
   FAIL=1
 fi
-# The gate: MainActivity must hand over to PermissionActivity, not open the browser with no access.
-if grep -q "$PERM_ACT" resumed.txt; then
-  echo "OK: the denied state lands on PermissionActivity"
-elif grep -q 'MainActivity' resumed.txt; then
-  echo "::error::the app stayed on MainActivity with all files access denied - the gate did not fire"
-  FAIL=1
-else
-  echo "::error::unexpected resumed activity: $(cat resumed.txt | tr '\n' ' ')"
-  FAIL=1
-fi
+# The gate: MainActivity must hand over to this app's PermissionActivity, which asks the system for
+# all-files access. What sits on top afterwards is the system's answer - our own screen, or
+# com.android.settings' all-files page - and the browser is never what the user gets with no access.
+gate_check() {
+  _stack=$1
+  if ! grep -q "$PERM_ACT" "$_stack"; then
+    echo "::error::the app never reached its own PermissionActivity with all files access denied ($_stack)"
+    return 1
+  fi
+  if grep -E 'topResumedActivity=.*myfiles.*MainActivity' "$_stack" >/dev/null; then
+    echo "::error::MainActivity is on top with all files access denied - the gate did not fire ($_stack)"
+    return 1
+  fi
+  echo "OK: gate fired - PermissionActivity is in the stack, top is: $(grep -m1 -oE 'topResumedActivity=ActivityRecord\{[^}]*\}' "$_stack")"
+  return 0
+}
+gate_check activities-1.txt || FAIL=1
 
 echo "== second launch, still denied =="
-launch > resumed-2.txt 2>&1
+launch 2 > resumed-2.txt 2>&1
 cat resumed-2.txt
-if ! grep -q "$PERM_ACT" resumed-2.txt; then
-  echo "::error::the second entry into the denied state did not land on PermissionActivity"
-  FAIL=1
-fi
+gate_check activities-2.txt || FAIL=1
 adb logcat -d -b crash > crash-buffer-2.txt 2>&1
 if grep -q 'FATAL EXCEPTION' crash-buffer-2.txt; then
   echo "::error::FATAL EXCEPTION on the second entry into the denied state"
@@ -116,8 +126,10 @@ summary() {
     echo
     echo '```'
     echo "appops:      $(tr '\n' ' ' < appops.txt)"
-    echo "launch 1:    $(tr '\n' ' ' < resumed.txt)"
-    echo "launch 2:    $(tr '\n' ' ' < resumed-2.txt)"
+    echo "launch 1:     $(grep -m1 -oE 'topResumedActivity=ActivityRecord\{[^}]*\}' activities-1.txt)"
+    echo "launch 1 gate: $(grep -c 'myfiles.ui.PermissionActivity' activities-1.txt) line(s) name PermissionActivity"
+    echo "launch 2:     $(grep -m1 -oE 'topResumedActivity=ActivityRecord\{[^}]*\}' activities-2.txt)"
+    echo "launch 2 gate: $(grep -c 'myfiles.ui.PermissionActivity' activities-2.txt) line(s) name PermissionActivity"
     echo "pid:         $(cat pid.txt 2>/dev/null)"
     echo "fatal lines: $(cat crashes.txt 2>/dev/null)"
     echo '```'

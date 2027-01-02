@@ -117,6 +117,8 @@ jobs:
             screen.png
             appops.txt
             resumed.txt
+            activities-1.txt
+            activities-2.txt
             resumed-2.txt
             crash-buffer-2.txt
             ui.xml
