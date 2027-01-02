@@ -1,0 +1,60 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/FolderAirView.smali b/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/FolderAirView.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/FolderAirView.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/FolderAirView.smali
+@@ -58,7 +58,7 @@
+ 
+ # virtual methods
+ .method public loadFileInfoList()V
+-    .locals 3
++    .locals 4
+ 
+     const/4 v0, 0x0
+ 
+@@ -86,6 +86,19 @@
+ 
+     invoke-direct {v2}, Ljava/lang/Object;-><init>()V
+ 
++    # The query args this builds were the one thing that never carried the show-hidden setting: k defaults to
++    # false, so the list excluded dot files however the switch was set (P-43). Read at query time, from the same
++    # preference the settings switch writes.
++    invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/view/airview/AbsAirView;->getContext()Landroid/content/Context;
++
++    move-result-object v3
++
++    invoke-static {v3}, Lhv/c;->I(Landroid/content/Context;)Z
++
++    move-result v3
++
++    iput-boolean v3, v2, Lug/g;->k:Z
++
+     invoke-virtual {v0, v1, v2}, Lug/f;->m(Lug/i;Lug/g;)Ljava/util/List;
+ 
+     move-result-object v0
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/CategoryFolderAirView.smali b/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/CategoryFolderAirView.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/CategoryFolderAirView.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/view/airview/CategoryFolderAirView.smali
+@@ -58,7 +58,7 @@
+ 
+ # virtual methods
+ .method public loadFileInfoList()V
+-    .locals 9
++    .locals 10
+ 
+     invoke-virtual {p0}, Lcom/sec/android/app/myfiles/ui/view/airview/AbsAirView;->getFileInfo()Lbh/h;
+ 
+@@ -83,6 +83,15 @@
+ 
+     move-result-object v2
+ 
++    # The query args this builds were the one thing that never carried the show-hidden setting: k defaults to
++    # false, so the list excluded dot files however the switch was set (P-43). Read at query time, from the same
++    # preference the settings switch writes.
++    invoke-static {v2}, Lhv/c;->I(Landroid/content/Context;)Z
++
++    move-result v9
++
++    iput-boolean v9, v1, Lug/g;->k:Z
++
+     const/4 v3, 0x0
+ 
+     invoke-static {v2, v3}, Lbn/a;->p(Landroid/content/Context;Lrm/h;)Z

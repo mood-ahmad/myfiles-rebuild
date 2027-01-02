@@ -1,0 +1,21 @@
+diff --git a/smali_classes3/vk/c.smali b/smali_classes3/vk/c.smali
+--- a/smali_classes3/vk/c.smali
++++ b/smali_classes3/vk/c.smali
+@@ -945,6 +945,17 @@
+ 
+     iput v1, v0, Lug/g;->e:I
+ 
++    # The query args this builds were the one thing that never carried the show-hidden setting: k defaults to
++    # false, so the list excluded dot files however the switch was set (P-43). Read at query time, from the same
++    # preference the settings switch writes.
++    iget-object v1, p0, Ljk/a;->n:Landroid/content/Context;
++
++    invoke-static {v1}, Lhv/c;->I(Landroid/content/Context;)Z
++
++    move-result v1
++
++    iput-boolean v1, v0, Lug/g;->k:Z
++
+     iget-object v1, p0, Lvk/c;->h0:Lmk/t;
+ 
+     if-eqz v1, :cond_0
