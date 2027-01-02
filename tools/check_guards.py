@@ -35,6 +35,28 @@ SGET_SDK = re.compile(r"^\s*sget\s+(v\d+)\s*,\s*Landroid/os/Build\$VERSION;->SDK
 LABEL = re.compile(r"^\s*(:\w+)")
 
 
+# Two questions, one recogniser. `judge` asks whether a *call site* is behind an API-level guard, and only the
+# forms that can carry an API comparison count. The floor classification asks a weaker question about the line it
+# cites as evidence - "does this still carry the thing I cited" - and its rows cite null tests, reflective loads and
+# try/catch for the guarded-by-construction verdicts, so it passes kind="any". Keeping both patterns here, and both
+# callers going through carries_mechanism, is what stops the two from drifting: they disagreed once already because
+# the floor gate had its own list, which had if-eqz and if-nez and none of the comparison forms (F-094).
+MECHANISM_ANY = re.compile(r"SDK_INT|sget-boolean|Class;->forName|if-eqz|if-nez|if-lt|if-ge|if-le|if-gt"
+                           r"|try_start|catch")
+
+
+def carries_mechanism(text, kind="api"):
+    """Does this text carry a guard mechanism? `kind="api"` is judge's question, `kind="any"` the floor table's.
+
+    The api kind is answered with judge's own patterns - SGET_SDK and COND - rather than a third list, so a call site
+    judge would accept and a cited evidence line the floor gate would reject cannot happen again.
+    """
+    lines = text.splitlines()
+    if kind == "any":
+        return any(MECHANISM_ANY.search(line) for line in lines)
+    return any(SGET_SDK.match(line) or COND.match(line) for line in lines)
+
+
 def load_lines(path, cache):
     if path not in cache:
         with open(path, encoding="utf-8", errors="ignore") as fh:

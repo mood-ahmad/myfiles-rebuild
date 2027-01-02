@@ -81,5 +81,33 @@ class GuardMethodScopeTests(unittest.TestCase):
         self.assertEqual(verdict, "UNKNOWN")
 
 
+class SharedRecogniserTests(unittest.TestCase):
+    """One recogniser, two questions: judge's "api" and the floor table's "any".
+
+    They disagreed once because the floor gate kept its own list, which had if-eqz and if-nez and none of the
+    comparison forms, so it rejected an if-lt guard judge had already accepted (F-094). These tests pin the
+    difference to the named parameter rather than to two patterns.
+    """
+
+    def test_api_kind_accepts_the_comparison_forms_and_the_sdk_int_read(self):
+        for line in ("    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I",
+                     "    if-lt v3, v4, :cond_2",
+                     "    if-ge v3, v4, :cond_do"):
+            self.assertTrue(check_guards.carries_mechanism(line, kind="api"), line)
+
+    def test_api_kind_rejects_a_null_test_because_that_is_not_an_api_guard(self):
+        self.assertFalse(check_guards.carries_mechanism("    if-eqz v0, :cond_0", kind="api"))
+
+    def test_any_kind_accepts_the_broader_evidence_the_floor_table_cites(self):
+        for line in ("    if-eqz v0, :cond_0", "    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0",
+                     "    sget-boolean v0, Lcom/x;->a:Z"):
+            self.assertTrue(check_guards.carries_mechanism(line, kind="any"), line)
+
+    def test_neither_kind_accepts_an_ordinary_instruction(self):
+        line = "    invoke-virtual {v0}, Landroid/content/Context;->getDeviceId()I"
+        self.assertFalse(check_guards.carries_mechanism(line, kind="api"))
+        self.assertFalse(check_guards.carries_mechanism(line, kind="any"))
+
+
 if __name__ == "__main__":
     unittest.main()

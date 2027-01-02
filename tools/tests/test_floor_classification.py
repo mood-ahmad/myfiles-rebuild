@@ -13,6 +13,7 @@ import unittest
 TOOLS_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(TOOLS_DIR, "guards"))
 import check_floor_classification
+import check_guards
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK = os.path.join(ROOT, "tools", "guards", "check_floor_classification.py")
@@ -78,10 +79,10 @@ class MechanismPatternTests(unittest.TestCase):
 
     def test_comparison_forms_count_as_a_mechanism(self):
         for line in ("    if-lt v3, v4, :cond_2", "    if-ge v3, v4, :cond_do", "    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I"):
-            self.assertTrue(check_floor_classification.MECHANISM.search(line), line)
+            self.assertTrue(check_guards.carries_mechanism(line, kind="any"), line)
 
     def test_an_ordinary_instruction_is_not_a_mechanism(self):
-        self.assertFalse(check_floor_classification.MECHANISM.search("    invoke-virtual {v0}, Landroid/content/Context;->getDeviceId()I"))
+        self.assertFalse(check_guards.carries_mechanism("    invoke-virtual {v0}, Landroid/content/Context;->getDeviceId()I", kind="any"))
 
 
 if __name__ == "__main__":

@@ -33,10 +33,11 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 VERDICTS = ("guarded-in-method", "guarded-at-caller", "guarded-by-construction", "no-guard-in-method",
             "no-guard-in-callers", "unguarded-app-caller", "cannot-tell", "unknown")
-MECHANISM = re.compile(r"SDK_INT|sget-boolean|Class;->forName|if-eqz|if-nez|if-lt|if-ge|if-le|if-gt|try_start|catch")
-# The comparison forms are here because a guard on an API level is written with one of them: `if-lt vX, vY, :skip`
-# below the floor, `if-ge` at or above. Without them this gate rejected a guard that `check_guards.judge` had
-# already accepted, and the only visible symptom was "no longer carries a guard mechanism" naming the branch line.
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import check_guards  # the one recogniser, shared with judge: see check_guards.carries_mechanism
+# The floor table cites more than API comparisons - null tests, reflective loads, try/catch - for its
+# guarded-by-construction verdicts, so it asks the "any" question rather than judge's "api" one. The pattern
+# lives in check_guards either way, because a second list here is how the two came to disagree (F-094).
 
 
 def rows(path):
@@ -105,7 +106,7 @@ def main(argv=None):
                 else:
                     if start > len(lines):
                         bad.append("line %d: %s:%d is past the end of the file (%d lines)" % (gn, path, start, len(lines)))
-                    elif not MECHANISM.search("".join(lines[start - 1:end])):
+                    elif not check_guards.carries_mechanism("".join(lines[start - 1:end]), kind="any"):
                         bad.append("line %d: %s:%d no longer carries a guard mechanism" % (gn, path, start))
     if args.tree and not bad:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
