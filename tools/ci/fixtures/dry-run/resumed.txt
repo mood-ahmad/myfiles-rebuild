@@ -1,0 +1,2 @@
+  mResumedActivity: ActivityRecord{abc1234 u0 com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity t42}
+  topResumedActivity=ActivityRecord{abc1234 u0 com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity t42}

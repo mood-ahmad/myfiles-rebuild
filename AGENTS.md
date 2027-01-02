@@ -1730,6 +1730,14 @@ rather than assumed - 92 patches at zero offset, suite green, `native-apk` succe
    gone wrong without it.
 3. **Re-read the whole file after any change to the build or the checks and delete what is no longer true.**
 4. **The measure is the retest**: a fresh agent, no questions, doing one of the real fixes.
+5. **A commit that touches `tools/ci` shows the dry run passing in the same push.** `bash tools/ci/dry-run.sh`
+   runs the whole route loop against a recording with `adb` replaced by a stub, in about five seconds, and it is
+   also a test in the suite (`tools/tests/test_ci_dry_run.py`), so the ordinary suite run already covers it. It
+   exists because four runs in a row died before judging a single route, each for a shell-level reason that no
+   device was needed to find: a launch gate that installed an ARM64 APK on an x86_64 image, a patch that
+   hardcoded the retired package id, a `local` in the walk's top-level loop, and the unset variable behind it.
+   A check you have not seen fail is not a check; `test_ci_dry_run.py` breaks the walk on purpose and requires
+   the dry run to refuse it.
 
 **Writes go through one script, and it is in the tree.** `tools/push.sh --base <sha> --note "what this push is"`
 is the only path a pass uses to reach the repository. It takes the run lock and refuses to continue if another run

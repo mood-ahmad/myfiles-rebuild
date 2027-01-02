@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy rotation="0">
+  <node index="0" class="android.widget.FrameLayout" package="com.mhmdahmd.myfiles" text="" bounds="[0,0][320,640]" visible-to-user="true">
+    <node class="android.widget.ImageButton" package="com.mhmdahmd.myfiles" content-desc="Navigate up" text="" bounds="[8,24][56,72]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Internal storage" bounds="[60,24][240,72]" visible-to-user="true"/>
+    <node class="android.widget.ImageButton" package="com.mhmdahmd.myfiles" content-desc="More options" text="" bounds="[264,24][312,72]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Alarms" bounds="[10,90][300,140]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="DCIM" bounds="[10,150][300,200]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Download" bounds="[10,210][300,260]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="walk-probe.txt" bounds="[10,270][300,320]" visible-to-user="true"/>
+  </node>
+</hierarchy>

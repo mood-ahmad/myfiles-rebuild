@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<hierarchy rotation="0">
+  <node index="0" class="android.widget.FrameLayout" package="com.mhmdahmd.myfiles" text="" bounds="[0,0][320,640]" visible-to-user="true">
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="My Files" bounds="[16,24][200,64]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Downloads" bounds="[10,90][150,140]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Docs" bounds="[160,90][300,140]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Images" bounds="[10,150][150,200]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Audio" bounds="[160,150][300,200]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Videos" bounds="[10,210][150,260]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Install files" bounds="[160,210][300,260]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Recent files" bounds="[10,270][150,320]" visible-to-user="true"/>
+    <node class="android.widget.TextView" package="com.mhmdahmd.myfiles" text="Storage" bounds="[160,270][300,320]" visible-to-user="true"/>
+  </node>
+</hierarchy>
