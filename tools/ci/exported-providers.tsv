@@ -3,7 +3,10 @@
 #   verdict "no-check"     - nothing in the method asks who is calling
 #           "reads-caller" - it calls getCallingPackage and does not enforce on it (read: logged)
 #           "checks"       - it calls a permission check
-# Measured 2027-01-02 against the 6 providers exported without a permission. This is a census, not a
+# Measured 2027-01-02 against the 6 providers with no android:permission attribute. NOTE: five of the six declare
+# android:readPermission/writePermission in the manifest (signatureOrSystem), so the framework refuses an unprivileged
+# caller before this code runs; CapsuleProvider has none but checks the caller signature itself. Read this table as
+# "what the code does about the caller", never as "what the platform allows". This is a census, not a
 # verdict about exploitability: it says which methods look at the caller at all.
 com.sec.android.app.myfiles.external.providers.MyFilesProvider	call	reads-caller	getCallingPackage
 com.sec.android.app.myfiles.external.providers.MyFilesProvider	delete	no-check	-
