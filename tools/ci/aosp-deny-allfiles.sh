@@ -106,6 +106,25 @@ if grep -q 'FATAL EXCEPTION' crash-buffer-2.txt; then
   FAIL=1
 fi
 
+# The step summary is the only part of a run's output that can be read without a token: the job log needs
+# repository admin to download, and the artifacts need authentication too. This block is what a later
+# reader (or an agent) sees, so it carries the facts the assertions were made on, not just the verdict.
+summary() {
+  [ -n "${GITHUB_STEP_SUMMARY:-}" ] || return 0
+  {
+    echo "## all files access denied"
+    echo
+    echo '```'
+    echo "appops:      $(tr '\n' ' ' < appops.txt)"
+    echo "launch 1:    $(tr '\n' ' ' < resumed.txt)"
+    echo "launch 2:    $(tr '\n' ' ' < resumed-2.txt)"
+    echo "pid:         $(cat pid.txt 2>/dev/null)"
+    echo "fatal lines: $(cat crashes.txt 2>/dev/null)"
+    echo '```'
+  } >> "$GITHUB_STEP_SUMMARY"
+}
+summary
+
 if [ "$FAIL" -ne 0 ]; then
   echo "::error::the all-files-denied run failed (see the artifacts)"
   exit 1
