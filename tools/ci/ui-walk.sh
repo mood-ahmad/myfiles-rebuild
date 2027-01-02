@@ -107,7 +107,13 @@ record() {
       # And the log from the moment it went wrong. A dump says what the screen looks like; only the app's own
       # log says why, and it is gone by the time the run ends - logcat.txt is captured at launch, so run
       # 53183861685's failure had a dump with an empty TextView and no way to ask the app what it had done.
-      timeout 20s adb logcat -d -t 400 > "$OUT/logcat-$(printf '%s' "$1" | tr '/' '_').txt" 2>/dev/null
+      # 1500 lines, and the walk's own dumper noise dropped: every uiautomator dump writes a dozen
+      # AccessibilityNodeInfoDumper lines into the buffer, so 400 lines of "the last 400" was mostly the
+      # harness reading the screen. Run 53277788083's home/images/first failure kept the tap and nothing
+      # after it, which is exactly where the app's own account of loading the image would have been.
+      timeout 20s adb logcat -d -t 1500 2>/dev/null \
+        | grep -v "AccessibilityNodeInfoDumper" \
+        > "$OUT/logcat-$(printf '%s' "$1" | tr '/' '_').txt" 2>/dev/null
       ;;
   esac
 }
