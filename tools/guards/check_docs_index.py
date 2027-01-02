@@ -14,6 +14,12 @@ The check runs both directions, because both failures happened here:
 Root pages are covered too: the files at the repo root that a reader is expected to open are listed
 in the index's second table, and the same two rules apply.
 
+AGENTS.md carries its own list of the documents, for the agent rather than the reader, and it drifted the
+same way once (five named, eight on disk). Two lists of one thing is how they disagree, so this is the one
+checker for both: the same two rules run over the block in AGENTS.md that starts at `- `docs/README.md``
+and ends at the next `## `. `tools/tests/test_docs_file_list.py` used to hold its own copy of this scan
+and now calls this guard, so the rule has one implementation.
+
   check_docs_index.py
   check_docs_index.py --root /tmp/m1
 
@@ -38,6 +44,34 @@ def named(path):
     except OSError:
         return set()
     return {os.path.basename(m) for m in NAME_RE.findall(text)}
+
+
+AGENTS_ANCHOR = '- `docs/README.md`'
+
+
+def check_agents_list(root, index_names, on_disk):
+    """The same two rules over AGENTS.md's own block of documents. Returns the number of refusals."""
+    path = os.path.join(root, 'AGENTS.md')
+    if not os.path.isfile(path):
+        return 0
+    text = open(path, encoding='utf-8').read()
+    start = text.find(AGENTS_ANCHOR)
+    if start == -1:
+        print('REFUSE: AGENTS.md no longer lists the documents; the block starting %r is gone'
+              % AGENTS_ANCHOR, file=sys.stderr)
+        return 1
+    end = text.find('\n## ', start)
+    block = text[start:end if end != -1 else len(text)]
+    # The block starts at `docs/README.md` itself, which is the index and not one of its entries.
+    listed = {os.path.basename(m) for m in NAME_RE.findall(block)} - {'README.md'}
+    bad = 0
+    for f in sorted(on_disk - listed):
+        print('REFUSE: docs/%s exists and AGENTS.md does not list it' % f, file=sys.stderr)
+        bad += 1
+    for f in sorted(listed - on_disk):
+        print('REFUSE: AGENTS.md lists docs/%s, which does not exist' % f, file=sys.stderr)
+        bad += 1
+    return bad
 
 
 def main():
@@ -77,6 +111,8 @@ def main():
             continue
         print('REFUSE: docs/README.md names %s, and no such document exists' % f, file=sys.stderr)
         bad += 1
+
+    bad += check_agents_list(root, indexed, on_disk)
 
     if bad:
         return 1

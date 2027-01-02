@@ -225,3 +225,13 @@ shim. Run directly - the path the shim names as authoritative - they died with `
 Restored, it reports 21 shims, every one pointing at a file that exists, executes it, and behaves the same
 as it. The comparison is a no-argument run of both: every tool here either prints usage or names what it
 needs, so a module that cannot import its neighbours fails and a module that can agrees with its shim.
+
+### Batch 5, second list
+
+AGENTS.md carries its own list of the documents, for the agent rather than the reader, and it drifted the
+same way once - five named while eight were on disk. Two lists of one thing is how they come to disagree,
+so `check_docs_index.py` is now the single checker for both: the same two rules over `docs/README.md` and
+over the block in AGENTS.md, and `tools/tests/test_docs_file_list.py` calls the guard instead of holding
+its own copy of the scan. Broken by deleting one line from AGENTS.md's list:
+
+    REFUSE: docs/port-analyzer.md exists and AGENTS.md does not list it

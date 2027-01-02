@@ -5,40 +5,60 @@ It said `docs/` holds five files and named five, while the directory held eight:
 newcomer reading this file has no other index of what is worth reading, so the list is the index or it is
 noise.
 
-Both directions are checked: every file in `docs/` is named, and nothing named is missing.
+The rule has one implementation and it is not this file: `tools/guards/check_docs_index.py` checks both
+lists - the block here in AGENTS.md and the table in `docs/README.md` - because two lists of one thing is
+how they come to disagree. This test calls that guard, and keeps a case that proves the guard refuses
+when a document is missing from the list.
 """
 import os
-import re
+import shutil
+import subprocess
+import sys
+import tempfile
 import unittest
 
-
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-AGENTS = os.path.join(ROOT, "AGENTS.md")
-DOCS = os.path.join(ROOT, "docs")
+GUARD = os.path.join(ROOT, "tools", "guards", "check_docs_index.py")
 
-ANCHOR = "- `docs/README.md`"
+
+def run_guard(root):
+    r = subprocess.run([sys.executable, GUARD, "--root", root], capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr)
 
 
 class DocsFileListTests(unittest.TestCase):
-    def listed(self):
-        with open(AGENTS, encoding="utf-8") as fh:
-            text = fh.read()
-        start = text.find(ANCHOR)
-        self.assertNotEqual(start, -1, "AGENTS.md no longer lists the documents")
-        end = text.find("\n## ", start)
-        block = text[start:end if end != -1 else len(text)]
-        return set(re.findall(r"`docs/([A-Za-z0-9._-]+\.md)`", block))
+    def test_the_repository_passes(self):
+        code, out = run_guard(ROOT)
+        self.assertEqual(code, 0, out)
 
-    def on_disk(self):
-        return {n for n in os.listdir(DOCS) if n.endswith(".md")}
+    def test_a_document_that_is_not_listed_is_refused(self):
+        """The break, run for real: a document on disk that neither list names."""
+        tmp = tempfile.mkdtemp()
+        try:
+            shutil.copytree(os.path.join(ROOT, "docs"), os.path.join(tmp, "docs"))
+            shutil.copy(os.path.join(ROOT, "AGENTS.md"), tmp)
+            with open(os.path.join(tmp, "docs", "unlisted.md"), "w") as fh:
+                fh.write("# a document nobody indexed\n")
+            code, out = run_guard(tmp)
+            self.assertEqual(code, 1, out)
+            self.assertIn("docs/unlisted.md exists and docs/README.md does not name it", out)
+            self.assertIn("docs/unlisted.md exists and AGENTS.md does not list it", out)
+        finally:
+            shutil.rmtree(tmp)
 
-    def test_every_document_is_listed(self):
-        missing = sorted(self.on_disk() - self.listed())
-        self.assertEqual(missing, [], "AGENTS.md never names %s" % ", ".join(missing))
-
-    def test_nothing_listed_is_missing(self):
-        absent = sorted(self.listed() - self.on_disk())
-        self.assertEqual(absent, [], "AGENTS.md names %s, which docs/ does not have" % ", ".join(absent))
+    def test_a_name_with_no_document_is_refused(self):
+        """The other direction: a list entry whose document was renamed or deleted."""
+        tmp = tempfile.mkdtemp()
+        try:
+            shutil.copytree(os.path.join(ROOT, "docs"), os.path.join(tmp, "docs"))
+            shutil.copy(os.path.join(ROOT, "AGENTS.md"), tmp)
+            os.remove(os.path.join(tmp, "docs", "port-analyzer.md"))
+            code, out = run_guard(tmp)
+            self.assertEqual(code, 1, out)
+            self.assertIn("names port-analyzer.md, and no such document exists", out)
+            self.assertIn("AGENTS.md lists docs/port-analyzer.md, which does not exist", out)
+        finally:
+            shutil.rmtree(tmp)
 
 
 if __name__ == "__main__":
