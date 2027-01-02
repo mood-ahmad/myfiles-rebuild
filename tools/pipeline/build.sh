@@ -290,6 +290,10 @@ echo "== 4/7 apply the smali patches =="
 # is how the page's Context gets kept. The check reads the assignment, not the patch that made it.
 "$PYTHON" "$ROOT/tools/check_static_context.py" --tree "$TREE" --baseline "$ROOT/tools/static-context-baseline.txt"
 
+# The update notification's tap leaves the app with a URL the update manifest chose. This checks that
+# the destination passes the host check before the intent is built, not that the manifest is honest.
+"$PYTHON" "$ROOT/tools/check_update_url.py" --tree "$TREE"
+
 # Stream.toList() call sites are converted by the ordered smali_stream_to_list patches above.
 # patch_api34_calls.py owns only za/e.a(): it guards the API-34 OnBackAnimationCallback construction and
 # refuses an unexpected method shape instead of silently leaving an unsafe type reference on API 33.

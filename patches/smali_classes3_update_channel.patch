@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateChannel.sm
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateChannel.smali
-@@ -0,0 +1,93 @@
+@@ -0,0 +1,162 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/menu/UpdateChannel;
 +.super Ljava/lang/Object;
 +.source "UpdateChannel.java"
@@ -26,6 +26,75 @@ new file mode 100644
 +.field public static final CHANNEL_ID:Ljava/lang/String; = "my_files_channel_update"
 +
 +.field public static final NOTIFICATION_ID:I = 0x3e9
++
++
++# The manifest is a file on a branch, and the tap it produces leaves the app: whoever can write that
++# branch would otherwise choose where the tap goes. This is the check that the destination is still
++# this project's own hosting - https, on github.com or under githubusercontent.com - and not a host
++# the manifest was persuaded to name. It cannot prove who wrote the manifest; it bounds what a
++# rewritten one can do.
++.method public static trustedUrl(Ljava/lang/String;)Z
++    .locals 3
++
++    :try_start_0
++    invoke-static {p0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
++
++    move-result-object v0
++
++    if-eqz v0, :no
++
++    invoke-virtual {v0}, Landroid/net/Uri;->getScheme()Ljava/lang/String;
++
++    move-result-object v1
++
++    const-string v2, "https"
++
++    invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :no
++
++    invoke-virtual {v0}, Landroid/net/Uri;->getHost()Ljava/lang/String;
++
++    move-result-object v1
++
++    if-eqz v1, :no
++
++    const-string v2, "github.com"
++
++    invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :yes
++
++    const-string v2, ".githubusercontent.com"
++
++    invoke-virtual {v1, v2}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :no
++
++    :yes
++    const/4 v0, 0x1
++
++    return v0
++
++    :no
++    :try_end_0
++    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
++
++    const/4 v0, 0x0
++
++    return v0
++
++    :catch_0
++    const/4 v0, 0x0
++
++    return v0
++.end method
 +
 +
 +.method public static check(Landroid/content/Context;)V

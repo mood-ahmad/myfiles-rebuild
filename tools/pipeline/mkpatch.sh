@@ -43,8 +43,22 @@ TREE=$1; NEW=$2; shift 2
 render() {
   local rel
   for rel in "$@"; do
-    [ -f "$TREE/$rel" ] || { echo "error: $TREE/$rel does not exist" >&2; return 1; }
     [ -f "$NEW/$rel" ] || { echo "error: $NEW/$rel does not exist" >&2; return 1; }
+    # A file the patch creates has nothing to diff against in the pristine tree. Writing that patch by
+    # hand is how a new-file patch gets a header no one checked, so it is generated here the same way
+    # every other patch is: git's own new-file form, with the line count taken from the file.
+    if [ ! -f "$TREE/$rel" ]; then
+      echo "diff --git a/$rel b/$rel"
+      echo "new file mode 100644"
+      echo "--- /dev/null"
+      echo "+++ b/$rel"
+      echo "@@ -0,0 +1,$(wc -l < "$NEW/$rel") @@"
+      sed 's/^/+/' "$NEW/$rel"
+      if [ -n "$(tail -c 1 "$NEW/$rel")" ]; then
+        echo "\\ No newline at end of file"
+      fi
+      continue
+    fi
     if diff -q "$TREE/$rel" "$NEW/$rel" >/dev/null; then continue; fi
     echo "diff --git a/$rel b/$rel"
     echo "--- a/$rel"
