@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 05705f53a680a2ac7ebc94b2609b7ab57c6c5da8 -->
+<!-- state_commit: ab22d308474e927857f81b9134bfdf3c3c01eaba -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1560,7 +1560,7 @@ because anyone copies it:
   real sign-in on a phone returns to the app and lists the account's files - a device result, not a code
   reading.
 
-- **6. Manage Storage permission hand-off.** [rows: P-29] `MainActivity.onNewIntent()` stores the incoming intent before `xm/l.y()` clones `Activity.getIntent()`. In `afterAcquirePermissions()`, the initialized `ActivityHandler` is snapshotted in `v1` and the incoming Intent in `v2` immediately after `initActivity()` and before `enterPage(true)` calls `handleStart` with a fresh Intent. After `ActivityHelper.postInit()`, the saved action is checked and the saved Intent is replayed through the saved handler. The AOSP probe denies All-files access, requires `PermissionActivity`, grants access, returns, and requires the exact `Large files` page; evidence is retained. *Closes when* API 33, 34 and 35 smoke runs pass the complete denied → grant → route flow.
+- **6. Manage Storage permission hand-off.** [rows: P-29] `MainActivity.onNewIntent()` left `Activity.getIntent()` stale, so `xm/l.y()` could clone the previous request; after that, `afterAcquirePermissions()` initialized HOME and never replayed the saved Manage Storage action through the initialized `ActivityHandler`. The AOSP probe denies All-files access, requires `PermissionActivity`, grants access, returns, and requires the exact `Large files` page; evidence is retained. The tree carries no fix for this today: the patch that attempted it named hunks whose headers did not match their bodies, so `patch` applied part of each hunk, dropped the rest and exited 0, and the added lines never reached the tree. His branch's current `activity_transitions.patch` carries no Manage Storage hunk at all, and `main` now carries that same version, so the route is his to land. `tools/check_patches_land.py` fails a build whose patches leave their added lines out of the tree. *Closes when* a run passes the complete denied → grant → route flow at API 33, 34 and 35 on a head that carries a fix.
 - **7. OperationService dataSync timeout.** [rows: P-36] The manifest declares `dataSync`; the relevant timeout callback is API-35 `onTimeout(int, int)`, not API-34 `onTimeout(int)` for `shortService`. The patch now cancels the operation registry before the existing callback stops the service. *Closes when* the full Python regression suite, zero-offset patch application and guarded AOSP preflight pass on the same head; the checker must reject the wrong overload and cancellation after `stopSelf()`.
 
 ## Remaining work, in order, each with its bar

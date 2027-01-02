@@ -280,6 +280,12 @@ echo "   apktool.yml minSdkVersion set to $DEX_API (dex header only)"
 echo "== 4/7 apply the smali patches =="
 "$ROOT/patches/apply.sh" "$TREE" "$PATCHES"
 
+# apply.sh asks whether patch was happy; this asks whether the lines the patches add are in the
+# tree. They are different questions: a hunk header that counts fewer lines than the hunk holds
+# makes patch apply part of it, drop the rest and still exit 0, which is how a permission-return
+# block went missing from a build whose patches all reported ok.
+"$PYTHON" "$ROOT/tools/check_patches_land.py" --tree "$TREE" --patches "$PATCHES"
+
 # Stream.toList() call sites are converted by the ordered smali_stream_to_list patches above.
 # patch_api34_calls.py owns only za/e.a(): it guards the API-34 OnBackAnimationCallback construction and
 # refuses an unexpected method shape instead of silently leaving an unsafe type reference on API 33.
