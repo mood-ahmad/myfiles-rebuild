@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 2da08984e6f96d0e201100580f71b5a364df5f3b -->
+<!-- state_commit: 50a1692394f5909ee0580c14135c5a7c908cd9e7 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -263,6 +263,8 @@ in a module that imports only `pathlib`, and the suite caught it before the push
 which is one commit too late, again. It uses the pathlib form the file already uses.
 
 ## Where the work stands (2027-01-01)
+
+**A file that reports success and is not there (2027-01-02).** F-044, the row that justifies this audit to anyone deciding whether to run this build. Two operations on one destination are allowed, both open it with `new FileOutputStream(File)` (`si/b.smali:1154-1156`), and the failure path deletes the destination `File` (`cg/a.smali:4176-4178`). What the user sees, in the order it happens: a copy that reports success and a folder with no file in it, because the other copy deleted the inode it was still writing to; or, when neither operation fails, a file whose bytes are two copies interleaved, reported as a success. It is documented rather than patched, and the row says why: the fix is a serialisation point keyed by destination, which is a data-model change whose correctness is a race property, and no gate on this box can show that two threads no longer interleave. A lock in the wrong scope would pass every gate here and look like a fix.
 
 **The run lock was per checkout, which is why it never held (2027-01-01).** `run-lock.sh` wrote `$ROOT/.run-lock`, and two runs of the agent work from two checkouts of the same repository, so each had its own lock and neither saw the other - an overlapping run pushed commits while this one held the lock and believed the tree was its own. The lock now lives at `${MYFILES_LOCK_DIR:-/tmp}/myfiles-run-lock`, outside every checkout, and a lock written by an older checkout is moved into that path rather than ignored. Every run, including one started by a wake, acquires it before touching the tree.
 
