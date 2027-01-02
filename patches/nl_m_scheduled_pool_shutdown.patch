@@ -1,0 +1,15 @@
+diff --git a/smali_classes3/nl/m.smali b/smali_classes3/nl/m.smali
+--- a/smali_classes3/nl/m.smali
++++ b/smali_classes3/nl/m.smali
+@@ -393,6 +393,11 @@
+     goto :goto_3
+ 
+     :cond_6
++    # The scheduled pool built at :317 is never shut down, so every callback leaves a non-daemon thread behind
++    # for the life of the process (F-087). The shutdown sits between the loop exit and the shared return because
++    # `goto :goto_4` at :314 reaches that return without ever creating the pool, and shutting down a stale v5 on
++    # that path would be worse than the leak.
++    invoke-interface {v5}, Ljava/util/concurrent/ScheduledExecutorService;->shutdown()V
+     :goto_4
+     return-void
+ 
