@@ -4,8 +4,8 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 82e7f1cdd91448ae1e6939b15a837db9dcf9f6c9 -->
-<!-- state_date: 2026-12-31 -->
+<!-- state_commit: be78f203e78be0cfe07cf9122ca076cbdff02eb6 -->
+<!-- state_date: 2027-01-02 -->
 
 ## Controls
 
@@ -636,6 +636,20 @@ drops Android 13 as well and needs the owner's decision, not ours.
 
 ## Current state
 
+- The defect sweep's fix round, at this marker: D-07 (the search authority in `res/xml/searchable.xml`
+  ships as binary XML, so build step 2b rewrites compiled XML string pools - 82e7f1cd), D-08 with D-02
+  (the two Samsung search test providers are removed from the manifest by `patch_manifest.py
+  --remove-provider`, 99 components to 97, 31 exported to 29 - 1a334c9f), D-03 (`commit()` to `apply()`
+  in `MaintenanceModeReceiver`, b030affe), D-04 (`DragHelper`'s static Context is the application
+  context, c03490e6) and D-06 (the update notification's destination is pinned to this project's GitHub
+  pages, 576aba53). Each was verified in the shipped dex or the built manifest, not in the tree.
+  D-02 itself was wrong as written: the built manifest has 11 components exported with no permission,
+  not 16 - the 16 was `tools/exported-allowlist.txt`'s line count - and the two test providers carry
+  `signatureOrSystem` READ/WRITE, so they were never in that set. D-05, the run that denies all files
+  access, has a harness (`tools/ci/aosp-deny-allfiles.sh`, selected by the `deny_all_files` input) and
+  no green run yet: the first attempt, run 53268854231, died in "Build the APK" because the workflow
+  checked out depth 1 and the AGENTS.md gate cannot resolve the marker commit in a shallow clone -
+  `fetch-depth: 0` is now set there.
 - The archive write path is the last destructive flow traced to evidence (2026-12-31). Compress
   validates the name three times: while typing (bytes, dots, special characters), by uniquifying the
   default name in `xm/f.E` -> `e` before the dialog opens, and at OK through `xm/f.o0` - empty, invalid
