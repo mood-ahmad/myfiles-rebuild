@@ -92,6 +92,13 @@ if [ $? -eq 0 ]; then say "java 21 methods" "OK"; else say "java 21 methods" "FA
 out=$("$PYTHON" "$ROOT/tools/check_classvalue_probe.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "classvalue probe" "OK"; else say "classvalue probe" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3a. The documentation index must name every document that exists, and only documents that exist. It
+#     drifted once: five files listed while docs/ held seventeen, so the register and the gate proofs were
+#     reachable only by ls. A stale index reads as a complete one, which is why this is a guard and not a
+#     habit.
+out=$("$PYTHON" "$ROOT/tools/guards/check_docs_index.py" --root "$ROOT" 2>&1)
+if [ $? -eq 0 ]; then say "docs index" "OK"; else say "docs index" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 3b. The name in update/version.json must be the name the pipeline builds. The app reads that file to
 #     decide whether to offer an update and where to fetch it; a name that is never produced is a link to
 #     nothing, and nothing else in the repo compares the two.

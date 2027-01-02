@@ -190,3 +190,18 @@ would have to check, why it cannot be checked statically, and what it would take
 that rather than claiming a proof, and nothing else in `verify.sh` is left unproved: steps 1-3 and 3a-3q were broken
 on purpose across the four batches above, 22 gates in all, every one red under its break and green after restore.
 
+
+## Batch 5 - the documentation index (2027-01-02)
+
+One gate, and the reason it exists: `docs/README.md` listed five documents while `docs/` held seventeen.
+The register and the gate proofs were reachable only by `ls`, and a stale index reads as a complete one.
+
+`tools/guards/check_docs_index.py` checks both directions, and both were broken on purpose:
+
+| break | what it printed | what it would have caught |
+| --- | --- | --- |
+| a new `docs/stray-check.md` left unindexed | `REFUSE: docs/stray-check.md exists and docs/README.md does not name it` | the next document written and forgotten, which is how the index drifted the first time |
+| the index naming `docs/ghost-document.md`, no such file | `REFUSE: docs/README.md names ghost-document.md, and no such document exists` | a rename or a delete that left a reader with a link to nothing |
+
+Restored, it reports `15 documents in docs/, 4 root pages, every one named in both directions`. The root
+pages are checked by the same two rules, so a new page at the root cannot be invisible either.
