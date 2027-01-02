@@ -6,7 +6,9 @@
 # Measured 2027-01-02 against the 6 providers with no android:permission attribute. NOTE: five of the six declare
 # android:readPermission/writePermission in the manifest (signatureOrSystem), so the framework refuses an unprivileged
 # caller before this code runs; CapsuleProvider has none but checks the caller signature itself. Read this table as
-# "what the code does about the caller", never as "what the platform allows". This is a census, not a
+# "what the code does about the caller", never as "what the platform allows". And read the manifest first: for any
+# exported-component question the protection level in AndroidManifest.xml is the layer that decides, and a census
+# of code that skips it measures the wrong layer - that mistake is F-100 in docs/audit-audit4.md. This is a census, not a
 # verdict about exploitability: it says which methods look at the caller at all.
 com.sec.android.app.myfiles.external.providers.MyFilesProvider	call	reads-caller	getCallingPackage
 com.sec.android.app.myfiles.external.providers.MyFilesProvider	delete	no-check	-

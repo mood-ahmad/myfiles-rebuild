@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: a04a4e6981eb98b61b87ae61e46beb65ea286939 -->
+<!-- state_commit: 5cbadb8c79f8cc8adbb47fbfcb711715152021a9 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1490,7 +1490,7 @@ this one:
 - `docs/device-check-list.md` - what to check by hand on a real device.
 - `docs/audit-programme.md` - the owner's standing instruction to keep auditing, and the programme it sets.
 - `docs/audit-cycle1.md` - the first audit's findings, kept as history.
-- `docs/audit-audit4.md` - the fourth audit's register: one row per finding and per area swept, 96 rows,
+- `docs/audit-audit4.md` - the fourth audit's register: one row per finding and per area swept, 97 rows,
 - `docs/census-dataflow-delta.md` - the 66 rows the prototype moves, with the instruction that decided each; unclassified working record, nothing applied to the census.
 - `docs/writing-a-guard.md` - how to guard an above-floor API call: the two shapes `check_guards.py` accepts, the two it rejects and why, the scanner facts that cost a patch attempt (a member name in a comment is a site; the guard goes in the method, not at the call sites), and the four-step proof chain a guard has to pass.
 - `docs/gate-proofs.md` - every gate in `verify.sh`, broken on purpose in a scratch tree, with the red output and the restore: the measurement the 53-gate / 43-proved number never had. Batch 1 covers steps 1, 3d, 3g, 3h, 3k, 3l and 3q, all seven red on the break and green after restore; the remaining steps are listed by number, including the two this box cannot prove Batches 1-3 now cover 20 gates, every one red under its break and green after restore, and the file opens with the sentence the whole table supports: a green `verify` is not evidence the app is right, and each batch records which finding each gate would have caught, including the gates that would have caught none.
@@ -1864,7 +1864,7 @@ records how each was resolved.
 
 **The numbers, and where each lives.** 119 patches at `192dc10f`, all applying at zero offset under `patches/apply.sh` (dry-run
 first, `-F0`, an offset is a failure). 53 gates in `tools/ci/gate-census.tsv`, 43 of them proved to fail by
-breaking the thing they guard. 96 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
+breaking the thing they guard. 97 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
 --api-level 33`), and for this branch's 119 patches it is **58,936,912 bytes**, measured 2027-01-02 at 119 patches, measured 2027-01-02 on the tree those
