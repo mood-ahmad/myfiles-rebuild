@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: be78f203e78be0cfe07cf9122ca076cbdff02eb6 -->
+<!-- state_commit: 06fb32a0735bab2b95cfd02dfdaf2f0637eed020 -->
 <!-- state_date: 2027-01-02 -->
 
 ## Controls
@@ -647,9 +647,17 @@ drops Android 13 as well and needs the owner's decision, not ours.
   not 16 - the 16 was `tools/exported-allowlist.txt`'s line count - and the two test providers carry
   `signatureOrSystem` READ/WRITE, so they were never in that set. D-05, the run that denies all files
   access, has a harness (`tools/ci/aosp-deny-allfiles.sh`, selected by the `deny_all_files` input) and
-  no green run yet: the first attempt, run 53268854231, died in "Build the APK" because the workflow
-  checked out depth 1 and the AGENTS.md gate cannot resolve the marker commit in a shallow clone -
-  `fetch-depth: 0` is now set there.
+  no green run yet. Four attempts, and what they establish between them: run 53268854231 died in "Build
+  the APK" (the workflow checked out depth 1, so the marker commit was not in the clone; `fetch-depth: 0`
+  fixed it). Run 53274570196 reached the emulator and showed the app working: with all-files access denied
+  MainActivity hands over to `PermissionActivity`, which launches
+  `android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION` for this package, so the system all-files page
+  is on top - no crash on either launch, never on MainActivity with no access. Run 53275580339 passed that
+  check on the first launch and failed it on the second only because `PermissionActivity` had already
+  finished, which is timing, not a verdict. Run 53276822199 never reached the emulator: this file was three
+  commits behind and `check_agents.py` refuses at more than two. Still unproven, and only a device with
+  taps can prove it: that a user who grants access inside the system screen comes back to a working
+  browser, and that the second entry into the denied state asks again rather than falling through.
 - The archive write path is the last destructive flow traced to evidence (2026-12-31). Compress
   validates the name three times: while typing (bytes, dots, special characters), by uniquifying the
   default name in `xm/f.E` -> `e` before the dialog opens, and at OK through `xm/f.o0` - empty, invalid
