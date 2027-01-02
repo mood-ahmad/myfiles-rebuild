@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: a581f84ea3f2ec7557e76ec44ce920def146a23f -->
+<!-- state_commit: ceb0516d906dfd0493096e8327224a9e60d7b286 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1474,6 +1474,7 @@ this one:
 - `docs/audit-cycle1.md` - the first audit's findings, kept as history.
 - `docs/audit-audit4.md` - the fourth audit's register: one row per finding and per area swept, 89 rows,
 - `docs/census-dataflow-delta.md` - the 66 rows the prototype moves, with the instruction that decided each; unclassified working record, nothing applied to the census.
+- `docs/writing-a-guard.md` - how to guard an above-floor API call: the two shapes `check_guards.py` accepts, the two it rejects and why, the scanner facts that cost a patch attempt (a member name in a comment is a site; the guard goes in the method, not at the call sites), and the four-step proof chain a guard has to pass.
 - `docs/gate-proofs.md` - every gate in `verify.sh`, broken on purpose in a scratch tree, with the red output and the restore: the measurement the 53-gate / 43-proved number never had. Batch 1 covers steps 1, 3d, 3g, 3h, 3k, 3l and 3q, all seven red on the break and green after restore; the remaining steps are listed by number, including the two this box cannot prove Batches 1-3 now cover 20 gates, every one red under its break and green after restore, and the file opens with the sentence the whole table supports: a green `verify` is not evidence the app is right, and each batch records which finding each gate would have caught, including the gates that would have caught none.
 - `docs/census-dataflow-design.md` - the resource census rewrite: the graph and the transfer function it is built from, the six prototype bugs the five-row harness found, and the acceptance test as a number. Read it before touching the census.
   and the coverage claim the rest of this work is measured against.
