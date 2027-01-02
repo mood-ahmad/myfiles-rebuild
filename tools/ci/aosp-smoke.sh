@@ -183,6 +183,11 @@ fi
 # P-29: exercise onNewIntent while all-files access is denied. The probe restores the grant
 # before the ordinary route walk, and keeps its own stack, UI, screenshot and logcat evidence.
 HANDOFF_FAILED=0
+# A route that reports the wrong status used to end the job here, before the file operations ran - so one red
+# route (P-44's blank image viewer, twice today) hid every file-operation row behind it and the next cycle had
+# nothing to read about them. The mismatch is remembered and the operations run anyway; the job still fails at
+# the end. Same shape as HANDOFF_FAILED: the reds stay red, the evidence is not thrown away with them.
+ROUTE_MISMATCH=0
 if [ "${MANAGE_STORAGE_HANDOFF:-1}" = "1" ]; then
   echo "== Manage Storage permission hand-off =="
   bash tools/ci/manage-storage-handoff.sh "$PKG" "$ACT"
@@ -321,8 +326,8 @@ ZIP
       tools/ci/routes.stripped.tsv tools/ci/routes.expected.tsv > "$EXPECTED"
   fi
   if ! python3 tools/ci/check_walk.py "${WALK_OUT:-walk}/report.txt" "$EXPECTED"; then
-    echo "::error::the walk did not report the status every route is expected to have; see walk/report.txt and tools/ci/routes.expected.tsv"
-    exit 1
+    echo "::error::the walk did not report the status every route is expected to have; see walk/report.txt and tools/ci/routes.expected.tsv - the file operations below still run, and this job fails on the mismatch at the end"
+    ROUTE_MISMATCH=1
   fi
 
   # The walk can leave the app dead behind it: run 52959271982 reached sixteen routes, reported no crash,
@@ -376,5 +381,10 @@ fi
 
 if [ "$HANDOFF_FAILED" -ne 0 ]; then
   echo "::error::Manage Storage permission hand-off failed; the walk and the file operations above still ran and their rows are the evidence for everything else"
+  exit 1
+fi
+
+if [ "$ROUTE_MISMATCH" -ne 0 ]; then
+  echo "::error::the walk did not report the status every route is expected to have; the file operations above still ran and their rows are the evidence for everything else"
   exit 1
 fi
