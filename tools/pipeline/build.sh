@@ -277,6 +277,11 @@ echo "   apktool.yml minSdkVersion set to $DEX_API (dex header only)"
 # only fires for a class a patch introduced.
 "$PYTHON" "$ROOT/tools/check_class_refs.py" --tree "$TREE" --record "$WORK/known-missing.txt"
 
+# The CI hooks the workflow depends on, before anything is built: the launch gate passes LAUNCH_ONLY
+# through the environment, and a commit once regenerated aosp-smoke.sh without it - the gate then walked a
+# screen and failed for the walk's reasons, which is invisible from the workflow's side.
+"$PYTHON" "$ROOT/tools/check_ci_hooks.py"
+
 echo "== 4/7 apply the smali patches =="
 "$ROOT/patches/apply.sh" "$TREE" "$PATCHES"
 
