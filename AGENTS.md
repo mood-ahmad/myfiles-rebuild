@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: dfb8634ee339617f51034efedae9a7747aa717a5 -->
+<!-- state_commit: ae9668c5e461a3b7673207950bdd232311af4310 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1572,7 +1572,7 @@ out of the tree, and `tools/check_static_context.py` fails a static Context fiel
   real sign-in on a phone returns to the app and lists the account's files - a device result, not a code
   reading.
 
-- **6. Manage Storage permission hand-off.** [rows: P-29] The All-files permission screen returns to the activity, not to `onCreate`, so the request that started the app was never routed and the app came back to HOME with an empty page behind the grant. `MainActivity.onNewIntent()` now stores the arriving intent with `setIntent(p1)`, and `afterAcquirePermissions()` replays a Manage Storage request through the initialized `ActivityHandler.handleNewIntent()` after `ActivityHelper.postInit()`; only that action is replayed, because `handleNewIntent` clears the page for `MAIN`. Carried by `patches/smali_classes3_activity_transitions.patch`, with the unit test asserting the shape and `tools/check_patches_land.py` proving the lines reach the tree - the earlier attempt at this fix was dropped silently by a hunk header that undercounted its body. The AOSP probe denies All-files access, requires `PermissionActivity`, grants access, returns, and requires the exact `Large files` page; evidence is retained. *Closes when* API 33, 34 and 35 runs pass the complete denied → grant → route flow.
+- **6. Manage Storage permission hand-off.** [rows: P-29] Closed and proven. `onNewIntent()` stores the arriving intent with `setIntent(p1)`, and `afterAcquirePermissions()` replays a Manage Storage request through the initialized `ActivityHandler.handleNewIntent()` after `ActivityHelper.postInit()`; only that action is replayed, because `handleNewIntent` clears the page for `MAIN`. Run `53238913318` reads `P-29 PASS` on api33 and the return screen on api34 and api35 shows the Manage storage page. Two failures on the way there are the reason for two guards: the hunk that first carried this never landed (`check_patches_land.py`), and the first landing crashed on a retyped register (`P-41`, `check_added_hunk_types.py`).
 - **7. OperationService dataSync timeout.** [rows: P-36] The manifest declares `dataSync`; the relevant timeout callback is API-35 `onTimeout(int, int)`, not API-34 `onTimeout(int)` for `shortService`. The patch now cancels the operation registry before the existing callback stops the service. *Closes when* the full Python regression suite, zero-offset patch application and guarded AOSP preflight pass on the same head; the checker must reject the wrong overload and cancellation after `stopSelf()`.
 
 ## Remaining work, in order, each with its bar
@@ -1906,6 +1906,19 @@ diffs against it.
   read inside a try/catch and the counter still saw them, because the call site is the defect.
 - **A fallback that is worse than the crash it replaces**: an accessibility wrapper answered with an empty
   action list, so TalkBack silently stopped describing the list instead of failing loudly.
+
+## Local first; CI is the device proof
+
+Everything that can run in this environment runs here, before the push: `patches/apply.sh` on a fresh decode,
+`check_patches_land.py`, `check_stale_identity.py`, `check_added_hunk_types.py`, `check_update_url.py`,
+`check_static_context.py`, `apktool b --api-level 33`, and the unit suite. A local run is seconds; the same
+failure on CI is a queue, a build and, on the device jobs, a boot.
+
+CI is reserved for what cannot happen here: the app opening on a device and the walk. So a push carries a
+batch that has already passed every local gate, and the run is read for the two things only it can say - does
+the app open, and does the walk's row read what it should. A run is not a first check and not a debugging
+loop; if a local gate can be made to catch a failure, it is added there first (`check_added_hunk_types.py`
+exists for exactly that reason).
 
 ## The unit of landing is a verified batch, not a commit
 
