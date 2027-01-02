@@ -132,7 +132,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Download native APK built on x86_64
+      # The artifact this gate installs is the ARM64-only native APK, so the gate has to run where that APK
+      # installs: the API-35 Google APIs image, through its ARM ABI translation - the same combination the
+      # api35 smoke job uses. On an x86_64 API-33 image the install is refused with
+      # INSTALL_FAILED_NO_MATCHING_ABIS, and because the smoke matrix needs this job, that refusal skipped
+      # every walk: runs 53242129069 and 53234886431 ended red without a single device row. Run 53132880228
+      # is the proof the translation path installs and walks this APK.
+      - name: Download the native APK
         uses: actions/download-artifact@v4
         with:
           name: native-arm64-apk
@@ -153,8 +159,8 @@ jobs:
       - name: Boot, install, launch - and stop at the first failure
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 33
-          target: default
+          api-level: 35
+          target: google_apis
           arch: x86_64
           disable-animations: true
           script: LAUNCH_ONLY=1 bash tools/ci/aosp-smoke.sh
