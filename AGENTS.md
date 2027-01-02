@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 942b93a6bac5141b436c28a714d02f014021872f -->
+<!-- state_commit: 05705f53a680a2ac7ebc94b2609b7ab57c6c5da8 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1761,7 +1761,12 @@ A plausible reading of the smali is not evidence. The only cheap instrument for 
 
 ## How patches are authored and verified
 
-Patches are unified diffs against `tree/`, applied with `patch -p1 -F0`. The set is whatever
+Patches are unified diffs against `tree/`, applied with `patch -p1 -F0`. They are written with
+`tools/pipeline/mkpatch.sh --out patches/<name>.patch <pristine> <edited> <paths...>` and never by redirecting its
+output into the file: a redirect truncates the patch before the script runs, which is how a regeneration can drop
+another run's hunk without anyone seeing it. `--out` leaves an identical patch alone, refuses to overwrite one that
+differs, and prints the difference it would have made - a dropped hunk shows up in the output instead of in a crash
+three hours later. Replacing one on purpose takes `--replace`, and the difference is printed then too. The set is whatever
 `patches/ORDER` names, and its size is a command, not a sentence: `ls patches/*.patch | wc -l`
 answers it (87 at the time of writing). This paragraph said 69 while the set was 87, which is the
 third time a number in this file was true when written and false when read - so it names the
