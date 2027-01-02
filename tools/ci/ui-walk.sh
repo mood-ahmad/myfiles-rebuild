@@ -669,11 +669,11 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
     continue
   fi
   if [ "$(expect_of "$route")" = "@image-opened" ]; then
-    # The image viewer carries a picture and no text, so the screen cannot be asserted - but which activity
-    # is on top can be. The app hands an image to the device's default viewer when one resolves and opens its
-    # own ImageViewerActivity only when nothing does (tl/a0.smali hasDefaultApp), so both outcomes are
-    # correct and the report has to say which happened. It fails when our own screen is still in front: that
-    # is the tap doing nothing, which is how this route once read `ok` on the home screen.
+    # The image viewer carries a picture, so the screen's text cannot be the assertion - but which activity
+    # is on top can be. Since P-08 the app keeps the image in its own ImageViewerActivity; a device whose own
+    # viewer takes it instead is still accepted, because the tap did open something. It fails when the file
+    # list is still in front: that is the tap doing nothing, which is how this route once read `ok` on the
+    # home screen.
     if ! alive; then
       shot "$route"
       crash_block
@@ -685,12 +685,14 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
     [ -n "$RESUMED" ] || RESUMED=$(focus)
     case "$RESUMED" in
       *ImageViewerActivity*)
-        # Our own viewer has no accessibility text, so a non-blank dump here is a wrong screen.
-        if [ "$(is_blank && echo blank || echo content)" != "blank" ]; then
-          record "$route" "wrong-screen" "content" "our image viewer should be blank, but the screen has text: $(texts)"
-        else
-          record "$route" "ok" "blank" "our own image viewer is resumed - nothing on this device resolves an image, so the app used its fallback: $RESUMED"
-        fi ;;
+        # Our own viewer is the expected outcome: the app keeps an image instead of handing it to whichever
+        # viewer the device happens to have (P-08), so this branch is the good one, not the fallback. Its
+        # action bar carries "Navigate up" and "More options" above the picture, which is why the first
+        # version of this branch - written when the viewer was expected only as a last resort - failed the
+        # route for having text (run 53249791393: "our image viewer should be blank, but the screen has
+        # text: Navigate up|More options"). The activity is the evidence, not the text.
+        record "$route" "ok" "$(is_blank && echo blank || echo content)" \
+          "our own image viewer is resumed: $RESUMED" ;;
       *"$PKG"*)
         record "$route" "wrong-screen" "$(is_blank && echo blank || echo content)" "the tap opened nothing: our own screen is still resumed: $RESUMED" ;;
       "")
