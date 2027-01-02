@@ -95,6 +95,28 @@ fi
 "$PYTHON" "$ROOT/tools/check_open_work.py" --agents "$ROOT/AGENTS.md" --problems "$ROOT/PROBLEMS.md" >/tmp/push-open.log 2>&1 \
   || { echo "push.sh: open-work check failed" >&2; cat /tmp/push-open.log >&2; exit 1; }
 
+# 5b. the patches, verified on what is about to be pushed - not on what was tested before the rebase
+# The rebase above can change the content of a patch file: on 2027-01-02 a batch verified clean locally was
+# pushed onto a main whose own patch carried a stale hunk, the rebase kept it, and the head went red in the
+# build. Verifying before the rebase was verifying the wrong tree.
+if [ -n "${MYFILES_PRISTINE:-}" ]; then
+  [ -d "$MYFILES_PRISTINE" ] || die "MYFILES_PRISTINE is not a directory: $MYFILES_PRISTINE"
+  WORK=$(mktemp -d)
+  trap 'rm -rf "$WORK"' EXIT
+  cp -a "$MYFILES_PRISTINE/." "$WORK/"
+  bash "$ROOT/patches/apply.sh" "$WORK" >/tmp/push-apply.log 2>&1 \
+    || { echo "push.sh: the patches do not apply to a fresh decode" >&2; tail -20 /tmp/push-apply.log >&2; exit 1; }
+  "$PYTHON" "$ROOT/tools/check_patches_land.py" --tree "$WORK" >/tmp/push-land.log 2>&1 \
+    || { echo "push.sh: a patch's added lines are not in the tree" >&2; cat /tmp/push-land.log >&2; exit 1; }
+  "$PYTHON" "$ROOT/tools/check_stale_identity.py" --tree "$WORK" >/tmp/push-stale.log 2>&1 \
+    || { echo "push.sh: a smali literal names a retired package id" >&2; cat /tmp/push-stale.log >&2; exit 1; }
+  "$PYTHON" "$ROOT/tools/check_added_hunk_types.py" --tree "$WORK" --patches "$ROOT/patches" >/tmp/push-types.log 2>&1 \
+    || { echo "push.sh: an added hunk uses a register as a receiver it cannot hold" >&2; cat /tmp/push-types.log >&2; exit 1; }
+  echo "push.sh: the patches apply and land on a fresh decode"
+else
+  echo "push.sh: MYFILES_PRISTINE is not set; the patches were not re-verified after the rebase" >&2
+fi
+
 # 6. one ref, and only one
 git push "$REMOTE" HEAD:refs/heads/main || die "push failed"
 echo "push.sh: pushed $(git rev-parse --short HEAD) to $REMOTE/main"

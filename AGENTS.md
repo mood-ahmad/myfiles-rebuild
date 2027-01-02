@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: b74e6d3cc2467df01514a43dbe4c50548515d6d6 -->
+<!-- state_commit: fe9d44e38189301ed0c884f5957c2d83e10bc5cd -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1939,7 +1939,11 @@ time throws away the runs the work depends on. Land in batches instead:
    line present (`check_patches_land.py`), the identity and update checks, the added-hunk type check
    (`check_added_hunk_types.py`), `apktool b` at `--api-level 33`, and the unit suite with
    `python3 -m unittest discover -s tools/tests -p "test_*.py"` - reading the exit code, not the last line.
-3. Then one `tools/push.sh` and one run, and read that run.
+3. Then one `tools/push.sh` and one run, and read that run. Export `MYFILES_PRISTINE` to a decoded base tree
+   first: `push.sh` re-applies the patches to a fresh copy **after** its rebase and re-runs the land, identity and
+   added-hunk checks, because the rebase can change a patch's content. On 2027-01-02 a batch verified clean
+   locally was pushed onto a main whose own patch carried a stale hunk; the rebase kept it and the head went red
+   in the build. Verifying before the rebase was verifying the wrong tree.
 
 One writer at a time. The run lock (`tools/pipeline/run-lock.sh`) plus `mkpatch.sh --out` plus this rule is the
 whole of it: four times on 2027-01-01/02 a regeneration from a stale tree overwrote someone else's work, twice
