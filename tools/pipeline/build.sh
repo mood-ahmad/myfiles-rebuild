@@ -205,6 +205,19 @@ echo "== 2/7 patch resources.arsc =="
 "$PYTHON" "$ROOT/tools/patch_arsc.py" --src "$BASE" \
   --out "$WORK/resources.arsc" --old "$OLD_PKG" --new "$NEW_PKG"
 
+# ------------------------------------------------- 2b. compiled XML resources
+# A compiled XML resource is neither the manifest nor smali, and the rename reaches into it: res/xml/
+# searchable.xml ships as binary XML (res/qG.xml, resource 0x7f160011) with searchSuggestAuthority="myfiles"
+# in its own string pool, so the system search asked for an authority no provider in the app answers to.
+# patch_manifest.py rewrites the binary manifest, patch_authorities.py rewrites the smali literals, and
+# neither check_content_authorities.py nor check_manifest_refs.py reads res/xml - so nothing could see this.
+# Same map, third surface.
+echo "== 2b/7 patch the compiled XML resources =="
+rm -rf "$WORK/xml"
+"$PYTHON" "$ROOT/tools/patch_xml_strings.py" --src "$BASE" \
+  --authority-map "$WORK/authority-map.json" --out-dir "$WORK/xml" \
+  --require myfiles | tee "$WORK/patch-xml.log"
+
 # ------------------------------------------------------------- 3. decode
 echo "== 3/7 decode the base APK =="
 rm -rf "$TREE"
@@ -352,9 +365,16 @@ fi
 # ------------------------------------------------------------- 6. repack
 echo "== 6/7 repack from the original APK =="
 "$PYTHON" - "$BASE" "$WORK/AndroidManifest.xml" "$ARSC" \
-  "$TREE/build/apk" "$WORK/unsigned.apk" <<'PY'
+  "$TREE/build/apk" "$WORK/unsigned.apk" "$WORK/xml" <<'PY'
 import sys, zipfile, os
-orig, man, arsc, dexdir, out = sys.argv[1:6]
+orig, man, arsc, dexdir, out, xmldir = sys.argv[1:7]
+# The compiled XML resources step 2b rewrote, at their zip paths. Everything the build rewrites is taken
+# from $WORK; everything else still comes straight out of the base APK.
+xml = {}
+for root, _dirs, files in os.walk(xmldir):
+    for f in files:
+        p = os.path.join(root, f)
+        xml[os.path.relpath(p, xmldir).replace(os.sep, '/')] = open(p, 'rb').read()
 # Nothing but Samsung's own metadata and signatures is dropped. libSPenONNXRuntime.so
 # stays: a native library can be dlopen'd by another .so (libSPenPDFDocumentAnalyzer.so
 # ships next to it), which a smali grep cannot see, so removing it was a
@@ -403,9 +423,14 @@ with zipfile.ZipFile(out, 'w') as zout:
             continue
         if n.startswith('META-INF/') and n.upper().endswith(('.RSA', '.SF', '.MF')):
             continue
-        data = man if n == 'AndroidManifest.xml' else \
-               arsc if n == 'resources.arsc' else \
-               dex.get(n, zin.read(n))
+        if n == 'AndroidManifest.xml':
+            data = man
+        elif n == 'resources.arsc':
+            data = arsc
+        elif n in xml:
+            data = xml[n]
+        else:
+            data = dex.get(n, zin.read(n))
         zi = zipfile.ZipInfo(n, date_time=it.date_time)
         zi.compress_type = it.compress_type
         zi.external_attr = it.external_attr

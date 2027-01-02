@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: d5f1e787424dd8a79ff0ce54dfb2bcd56f7f1a64 -->
+<!-- state_commit: 9c590449a2de8da6ee0b2777d11dc3b9e59e06f0 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -151,12 +151,20 @@ patched before the APK is ever decoded, because both are patched in place on the
    versionCode, and `--min-sdk 33`;
 2. `tools/patch_arsc.py` on `resources.arsc` - the package-name and string-pool rewrite. Miss this and
    the APK still builds, and resource lookups resolve to the old package at run time;
+2b. `tools/patch_xml_strings.py` on the compiled XML resources - the same rename map, applied to the
+   string pool of every `res/*.xml` that ships as binary XML. `res/xml/searchable.xml` carries
+   `searchSuggestAuthority="myfiles"` in that pool, and it is neither the manifest nor smali, so it
+   survived the rename and the system search queried an authority no provider in the app answers to.
+   The attribute names are resource ids there, which is why the file cannot be found by searching for
+   the text; `check_content_authorities.py` now reads these entries and fails the build if one still
+   carries a pre-rename value;
 3. decodes `base/myfiles-15.6.03.3.apk` into `build/tree` with the vendored `tools/apktool.jar`;
 4. applies `patches/*.patch` through `patches/apply.sh` - every patch must apply at zero offset and
    with no fuzz - then the class-reference, vendor-class and authority checks;
 5. compiles the smali to dex with apktool, or recompiles `res/` when `RESOURCE_REBUILD=1`;
-6. repacks the original zip with the patched manifest, the patched (or rebuilt) `resources.arsc` and
-   the new dex files;
+6. repacks the original zip with the patched manifest, the patched (or rebuilt) `resources.arsc`, the
+   rewritten compiled XML resources and the new dex files - everything the build rewrites comes from
+   `build/`, everything else straight out of the base APK;
 7. `zipalign -P 16` and `apksigner` with the release keystore, then verifies the artifact and refuses
    to finish if anything is wrong - including `check-release.py`'s certificate and provenance gates.
    That gate is a call `build.sh` makes itself, not a step someone remembers: it compares the
