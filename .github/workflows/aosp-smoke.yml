@@ -11,6 +11,7 @@ name: aosp-smoke
 
 run-name: >-
   aosp-smoke ${{ inputs.arch || 'x86_64' }} api${{ inputs.api_level || '34' }}
+  ${{ (inputs.deny_all_files == 'true' && 'all-files-denied') || '' }}
   ${{ (inputs.strip_native == 'false' && 'real (native libs present)') || 'fast (java layer only)' }}
 
 on:
@@ -28,6 +29,12 @@ on:
         description: "AOSP API level to boot (33, 34, 35 - below 33 the APK cannot install)"
         required: false
         default: "34"
+      deny_all_files:
+        description: >-
+          Deny MANAGE_EXTERNAL_STORAGE instead of granting it, and prove the first-run gate: the app must
+          land on PermissionActivity twice, with no crash. This is the state every other run skips.
+        required: false
+        default: "false"
 
 jobs:
   smoke:
@@ -85,13 +92,13 @@ jobs:
           target: default          # plain AOSP: no Google APIs, no Samsung
           arch: ${{ inputs.arch }}
           disable-animations: true
-          script: bash tools/ci/aosp-smoke.sh
+          script: bash tools/ci/${{ inputs.deny_all_files == 'true' && 'aosp-deny-allfiles.sh' || 'aosp-smoke.sh' }}
 
       - name: Keep the evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: aosp-smoke-api${{ inputs.api_level }}
+          name: aosp-smoke-api${{ inputs.api_level }}${{ inputs.deny_all_files == 'true' && '-deny-allfiles' || '' }}
           path: |
             install.log
             launch.log
@@ -102,6 +109,11 @@ jobs:
             crash-buffer.txt
             apk-sha256.txt
             screen.png
+            appops.txt
+            resumed.txt
+            resumed-2.txt
+            crash-buffer-2.txt
+            ui.xml
             build/filemanager.apk
             walk/report.txt
             walk/crashes.txt
