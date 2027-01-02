@@ -299,6 +299,13 @@ echo "== 4/7 apply the smali patches =="
 # is skipped without an error. The id is retired, so any literal still carrying it is a defect.
 "$PYTHON" "$ROOT/tools/check_stale_identity.py" --tree "$TREE"
 
+# There is no dex verifier here (P-41), and a type error in a hand-written hunk is a crash on the device,
+# not a build failure: three of them in one night, one of them a launch crash on main. This reads the
+# lines the patches add and refuses the two shapes that caused them - a receiver retyped by
+# move-result-object, and a register a wide result took. It is not a verifier; it stops at anything it
+# cannot decide, so a green run means these lines are clear, not that the dex is.
+"$PYTHON" "$ROOT/tools/check_added_hunk_types.py" --tree "$TREE" --patches "$PATCHES"
+
 # Stream.toList() call sites are converted by the ordered smali_stream_to_list patches above.
 # patch_api34_calls.py owns only za/e.a(): it guards the API-34 OnBackAnimationCallback construction and
 # refuses an unexpected method shape instead of silently leaving an unsafe type reference on API 33.

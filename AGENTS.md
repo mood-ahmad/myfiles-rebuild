@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 24cb706a22768608885044120e9a554c04f8fa9f -->
+<!-- state_commit: dfb8634ee339617f51034efedae9a7747aa717a5 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1906,6 +1906,23 @@ diffs against it.
   read inside a try/catch and the counter still saw them, because the call site is the defect.
 - **A fallback that is worse than the crash it replaces**: an accessibility wrapper answered with an empty
   action list, so TalkBack silently stopped describing the list instead of failing loudly.
+
+## The unit of landing is a verified batch, not a commit
+
+Every push starts a walk, and every push cancels the walk already in flight - so a night of commits one at a
+time throws away the runs the work depends on. Land in batches instead:
+
+1. Do the work in the working tree, one concern at a time, with local commits if that helps.
+2. Verify the batch end to end **before** it goes anywhere: `patches/apply.sh` on a fresh decode, every added
+   line present (`check_patches_land.py`), the identity and update checks, the added-hunk type check
+   (`check_added_hunk_types.py`), `apktool b` at `--api-level 33`, and the unit suite with
+   `python3 -m unittest discover -s tools/tests -p "test_*.py"` - reading the exit code, not the last line.
+3. Then one `tools/push.sh` and one run, and read that run.
+
+One writer at a time. The run lock (`tools/pipeline/run-lock.sh`) plus `mkpatch.sh --out` plus this rule is the
+whole of it: four times on 2027-01-01/02 a regeneration from a stale tree overwrote someone else's work, twice
+in each direction. When his commits land while a batch is being prepared, rebase and re-run the batch's checks;
+do not race him by pushing mid-batch.
 
 ## Registers are typed at run time, not at build time
 
