@@ -64,6 +64,15 @@ For `e7/t.<init>` the answer was "the device-id change notification is not regis
 platform cannot do". If the answer is "the caller gets no result", that is not a guard - it is a different fix, and
 the row should say so.
 
+## A table that is half generated keeps its curated half only if nobody regenerates it
+
+`tools/ci/cursor-close.tsv` is written by `check_cursor_close.py --table`, and its `note` column is curated by hand.
+Running the generator again rewrites the file and the curated notes come back empty - four rows returned `NO OWNER` the
+first time this was done (F-094). `tools/ci/unclosed-resource.tsv` regenerates cleanly, so the rule is per table, not
+general: read the tool before regenerating, and when a patch only shifts line numbers, renumber the affected rows by
+hand. The same file cannot carry a comment header today - its reader splits every line on tabs and has no comment
+skip, which is worth fixing so the warning can live next to the thing it warns about.
+
 ## The proof chain, in the order that catches mistakes
 
 1. `check_guards.judge(tree, path, line, api)` answers `OK` and names the guarding line. Run it before anything else;
