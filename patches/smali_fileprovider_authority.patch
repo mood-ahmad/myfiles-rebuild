@@ -1,43 +1,20 @@
-diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/audio/AudioViewerActivity$onDestroy$1.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/audio/AudioViewerActivity$onDestroy$1.smali
---- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/audio/AudioViewerActivity$onDestroy$1.smali
-+++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/audio/AudioViewerActivity$onDestroy$1.smali
-@@ -222,7 +222,7 @@
- 
-     if-eqz v1, :cond_0
- 
--    const-string v3, "com.sec.android.app.myfiles.FileProvider"
-+    const-string v3, "com.moodahmad.filez.manager.FileProvider"
- 
-     invoke-virtual {v1}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
- 
-diff --git a/smali_classes3/mj/d.smali b/smali_classes3/mj/d.smali
---- a/smali_classes3/mj/d.smali
-+++ b/smali_classes3/mj/d.smali
-@@ -216,7 +216,7 @@
- 
-     if-eqz v7, :cond_1
- 
--    const-string p1, "com.sec.android.app.myfiles.FileProvider"
-+    const-string p1, "com.moodahmad.filez.manager.FileProvider"
- 
-     invoke-virtual {v7}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
- 
-diff --git a/smali_classes3/rl/a.smali b/smali_classes3/rl/a.smali
---- a/smali_classes3/rl/a.smali
-+++ b/smali_classes3/rl/a.smali
-@@ -196,7 +196,7 @@
- 
-     move-result-object v0
- 
--    const-string v2, "com.sec.android.app.myfiles.FileProvider"
-+    const-string v2, "com.moodahmad.filez.manager.FileProvider"
- 
-     invoke-static {v0, v2}, Lkotlin/jvm/internal/j;->a(Ljava/lang/Object;Ljava/lang/Object;)Z
- 
 diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
 --- a/smali_classes3/tl/a0.smali
 +++ b/smali_classes3/tl/a0.smali
-@@ -2012,7 +2012,7 @@
+@@ -1275,7 +1275,11 @@
+     :try_end_2
+     .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+ 
+-    goto :goto_11
++    # A default app resolved and the caller asked for the in-app viewer (the "Use in-app viewer for supported
++    # files" setting, on by default). Samsung's code handed the file to that app; this build keeps the file in
++    # our own viewer instead, so the branch below selects the app's own ACTION_VIEW_* for the mime type. The
++    # plain system VIEW action is still used when the setting is off (the v5 test above jumps to :cond_25).
++    goto :goto_f
+ 
+     :goto_e
+     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+@@ -2012,7 +2016,7 @@
  
      if-eqz v5, :cond_1
  
@@ -45,49 +22,4 @@ diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
 +    const-string p2, "com.moodahmad.filez.manager.FileProvider"
  
      invoke-virtual {v5}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
- 
-diff --git a/smali_classes3/zm/b.smali b/smali_classes3/zm/b.smali
---- a/smali_classes3/zm/b.smali
-+++ b/smali_classes3/zm/b.smali
-@@ -1029,7 +1029,7 @@
- 
-     move-result-object p1
- 
--    const-string v0, "com.sec.android.app.myfiles.FileProvider"
-+    const-string v0, "com.moodahmad.filez.manager.FileProvider"
- 
-     invoke-virtual {p1, v0}, Landroid/net/Uri$Builder;->authority(Ljava/lang/String;)Landroid/net/Uri$Builder;
- 
-diff --git a/smali_classes3/zm/a.smali b/smali_classes3/zm/a.smali
---- a/smali_classes3/zm/a.smali
-+++ b/smali_classes3/zm/a.smali
-@@ -464,7 +464,7 @@
-     goto :goto_0
- 
-     :cond_2
--    const-string v2, "com.sec.android.app.myfiles.FileProvider"
-+    const-string v2, "com.moodahmad.filez.manager.FileProvider"
- 
-     invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
- 
-@@ -1383,7 +1383,7 @@
-     goto :goto_1
- 
-     :cond_3
--    const-string v5, "com.sec.android.app.myfiles.FileProvider"
-+    const-string v5, "com.moodahmad.filez.manager.FileProvider"
- 
-     invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
- 
-diff --git a/smali_classes2/c1/b.smali b/smali_classes2/c1/b.smali
---- a/smali_classes2/c1/b.smali
-+++ b/smali_classes2/c1/b.smali
-@@ -167,7 +167,7 @@
- .method public static d(Landroid/content/Context;Ljava/io/File;)Landroid/net/Uri;
-     .locals 8
- 
--    const-string v0, "com.sec.android.app.myfiles.FileProvider"
-+    const-string v0, "com.moodahmad.filez.manager.FileProvider"
- 
-     invoke-static {p0, v0}, Lc1/b;->c(Landroid/content/Context;Ljava/lang/String;)Lc1/a;
  

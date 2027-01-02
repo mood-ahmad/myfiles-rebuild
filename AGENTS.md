@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: e10a92603e985f54e64412413547c600a781458e -->
+<!-- state_commit: 8ef6c753217971036c4e18bd7a122e1d87a66c51 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -477,7 +477,9 @@ app answers, the intent keeps `android.intent.action.VIEW` and that app opens th
 resolves does it set the app's own `ACTION_VIEW_IMAGE`, which only `ImageViewerActivity` handles. There is no
 Samsung branch in that path, so the shipped app hands images to the device's default viewer too - on a
 Samsung phone, Samsung Gallery. On AOSP that is `com.android.gallery3d`, which is why the walk's image route
-cannot assert our viewer (P-08, cause found, no change made). The same finding exposed P-09: `open-image`
+cannot assert our viewer (P-08, fixed in source on the owner's ruling: the port keeps the file in our own
+viewer instead of handing it to the device's default app, which diverges from the shipped behaviour on
+purpose). The same finding exposed P-09: `open-image`
 records `worked` from the process staying alive and never checks whose screen is in front, so it has been
 reporting our viewer opening a screen that belongs to gallery3d.
 
@@ -975,7 +977,8 @@ Files opens `com.android.gallery3d/.app.GalleryActivity`, not the app's own `Ima
 (`topResumedActivity=ActivityRecord{... com.android.gallery3d/.app.GalleryActivity}`). The route went back to
 `@blank-screen` / `unverified` while that was unsettled - asserting our own viewer would have been a green line
 for something the app does not do. P-08 answered it: the shipped app hands images to the device's default
-viewer too, so both answers are correct and the route promises `@image-opened`.
+viewer too, so both answers were correct and the route promises `@image-opened` - and it stays correct now
+that P-08 is fixed, because the token accepts either activity and names which one it saw.
 
 ### A route can assert a screen it cannot read (`9e9f735d`)
 
@@ -1111,9 +1114,9 @@ no text to assert, report the route `unverified` rather than `ok`. Never let a r
   which the list also carries.
 - `home/images/first` promises `@image-opened`. It cannot promise text - the screen is a picture - so the
   walk asserts the one thing that is checkable there: which activity is resumed. Both outcomes are correct
-  and the report says which happened, because the app hands an image to the device's default viewer when one
-  resolves (P-08) and opens its own viewer only when nothing does; the route fails when our own screen is
-  still in front, which is a tap that did nothing. `routes.expected.tsv` expects `ok`. `@blank-screen` still
+  and the report says which happened. The app used to hand an image to the device's default viewer when one
+  resolved (P-08); since that fix it keeps the file in its own viewer, which the same token accepts; the route
+  fails when our own screen is still in front, which is a tap that did nothing. `routes.expected.tsv` expects `ok`. `@blank-screen` still
   exists for a screen that carries no text and no activity to name, and such a route is recorded
   **`unverified`** and may never be expected `ok`.
 - `tools/tests/test_walk_routes.py` holds the rule: every `@first` route must carry an expect text, and no
