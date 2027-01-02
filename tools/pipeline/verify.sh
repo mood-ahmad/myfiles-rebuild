@@ -99,6 +99,12 @@ if [ $? -eq 0 ]; then say "classvalue probe" "OK"; else say "classvalue probe" "
 out=$("$PYTHON" "$ROOT/tools/guards/check_tool_layout.py" --root "$ROOT" 2>&1)
 if [ $? -eq 0 ]; then say "tool layout" "OK"; else say "tool layout" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3z. Every LIKE clause built by concatenation is counted against tools/ci/sql-concat.tsv. The guard does
+#     not judge the sites - 30 of 38 are raw and that is the reading - it refuses a new one, a stale row,
+#     or a verdict that changed, so the count cannot grow while nobody is looking.
+out=$("$PYTHON" "$ROOT/tools/guards/check_sql_concat.py" --tree "$TREE" --table "$ROOT/tools/ci/sql-concat.tsv" 2>&1)
+if [ $? -eq 0 ]; then say "sql concat" "OK"; else say "sql concat" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 3a. The documentation index must name every document that exists, and only documents that exist. It
 #     drifted once: five files listed while docs/ held seventeen, so the register and the gate proofs were
 #     reachable only by ls. A stale index reads as a complete one, which is why this is a guard and not a

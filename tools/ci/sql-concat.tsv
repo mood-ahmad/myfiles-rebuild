@@ -1,0 +1,44 @@
+# Every LIKE clause in the tree that is built by concatenation.
+# file<TAB>clause<TAB>verdict - verdict is "escaped" when the method that builds the clause calls
+# xm/f.P or xm/f.Q (the quote escape), "raw" when it does not. Raw is not "allowed": it is
+# "counted and not yet read". check_sql_concat.py refuses a site that is not here, a row with no
+# site, and a verdict that changed. Keyed by clause text, not by line, so edits above a site do
+# not move it.
+smali_classes3/cm/b.smali	 LIKE \'	raw
+smali_classes3/cm/b.smali	, \'/\', \'\')), \'\') ) LIKE \'	raw
+smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomeStatusLogValue.smali	mime_type IS NOT NULL AND _data LIKE \'	raw
+smali_classes3/di/a.smali	_data LIKE \'	raw
+smali_classes3/di/g.smali	 LIKE \'	raw
+smali_classes3/di/i0.smali	_data LIKE \'	raw
+smali_classes3/di/k0.smali	_data LIKE \'	raw
+smali_classes3/ei/b.smali	 LIKE \'	escaped
+smali_classes3/ei/b.smali	 LIKE \'%	raw
+smali_classes3/ei/b.smali	 LIKE \'%.	escaped
+smali_classes3/ei/b.smali	 LIKE \'%/	escaped
+smali_classes3/ei/b.smali	 NOT LIKE \'%	escaped
+smali_classes3/ei/b.smali	bucket_display_name LIKE \'%	escaped
+smali_classes3/fi/b.smali	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	escaped
+smali_classes3/gi/f.smali	_size>=1000000 AND _data LIKE \'	raw
+smali_classes3/hj/k.smali	_data LIKE \'	raw
+smali_classes3/hv/c.smali	_data LIKE \'	escaped
+smali_classes3/ji/e.smali	((media_type=1) AND (_data LIKE \'	raw
+smali_classes3/ji/e.smali	AND _data NOT LIKE \'	raw
+smali_classes3/oj/g.smali	 AND name LIKE \'	raw
+smali_classes3/pg/b.smali	_data NOT LIKE \'	raw
+smali_classes3/qh/c.smali	_data LIKE \'	raw
+smali_classes3/qh/h.smali	 AND (_data LIKE \'	raw
+smali_classes3/qh/h.smali	) LIKE \'%.	raw
+smali_classes3/qh/i.smali	 LIKE \'	raw
+smali_classes3/qh/i.smali	 LIKE \'%	raw
+smali_classes3/qh/i.smali	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	raw
+smali_classes3/qh/l.smali	_data LIKE \'	raw
+smali_classes3/rh/a.smali	 LIKE \'	raw
+smali_classes3/rh/a.smali	 LIKE \'%.	raw
+smali_classes3/rh/a.smali	(_data  LIKE \'	raw
+smali_classes3/rl/f.smali	_data LIKE \'	raw
+smali_classes3/sh/a.smali	(relative_path LIKE \'	raw
+smali_classes3/tl/p.smali	, \'/\', \'\')), \'\') ) LIKE \'	raw
+smali_classes3/tl/p.smali	mime_type LIKE \'	raw
+smali_classes3/tl/q1.smali	is_cloud IN (1,3) AND original_path LIKE \'	raw
+smali_classes3/wl/p.smali	_data LIKE \'%	escaped
+smali_classes3/yf/a.smali	(relative_path LIKE \'	raw

@@ -235,3 +235,20 @@ over the block in AGENTS.md, and `tools/tests/test_docs_file_list.py` calls the 
 its own copy of the scan. Broken by deleting one line from AGENTS.md's list:
 
     REFUSE: docs/port-analyzer.md exists and AGENTS.md does not list it
+
+## Batch 7 - the concatenated LIKE census (2027-01-02)
+
+`tools/guards/check_sql_concat.py` does not judge SQL clauses; it counts them against
+`tools/ci/sql-concat.tsv`, which lists every LIKE clause in the tree built by concatenation - the clause
+opens a quote in the constant and whatever is appended closes it. 38 sites, 8 escaped through `xm/f.P|Q`,
+30 raw and not yet read. The guard refuses three things, and the first was run:
+
+| break | what it printed | what it would have caught |
+| --- | --- | --- |
+| a new raw clause added to `wl/p.smali` | `REFUSE: smali_classes3/wl/p.smali:330 builds a LIKE clause by concatenation that sql-concat.tsv does not list: "_data LIKE '"` | the next query written by hand, which is how the first three got there |
+| a row whose clause no longer exists | (same guard, other direction) | a fix that removed the concatenation and left the row, so the table says a defect is still open |
+| a row whose method gained the escape | (same guard, verdict change) | a fix that landed and was never recorded as one |
+
+Restored, it reports `38 concatenated LIKE clauses, 8 escaped by xm/f.P|Q, 30 raw and listed`. The table is
+keyed by the clause text, not the line, because a line-keyed table refuses on every unrelated edit above a
+site.
