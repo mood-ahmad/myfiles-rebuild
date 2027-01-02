@@ -30,7 +30,7 @@ import sys
 
 CONST = re.compile(r'const-string(?:/jumbo)? [vp]\d+, "(.*)"\s*$')
 ESCAPE = ('Lxm/f;->P(', 'Lxm/f;->Q(')
-PROVENANCE = {'user', 'user-settings', 'internal', 'constant', 'unknown'}
+PROVENANCE = {'user', 'user-settings', 'internal', 'constant', 'model', 'unknown'}
 
 
 def sites(tree):

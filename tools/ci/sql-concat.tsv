@@ -7,7 +7,8 @@
 #
 # The fourth column is provenance: what the appended value is, read to its origin - "user" (a name or a
 # setting a person can type), "user-settings" (a Settings row another app or the user can write),
-# "internal" (a storage path this app computes), "constant" (a static field or a literal), "unknown"
+# "internal" (a storage path this app computes), "constant" (a static field or a literal),
+# "model" (a field of the app's own query object, origin not traced), "unknown"
 # (not read yet). Unknown is the honest value for the rows nobody has opened; it is not a pass.
 smali_classes3/cm/b.smali	 LIKE \'	raw	constant
 smali_classes3/cm/b.smali	, \'/\', \'\')), \'\') ) LIKE \'	raw	constant
@@ -16,12 +17,12 @@ smali_classes3/di/a.smali	_data LIKE \'	raw	constant
 smali_classes3/di/g.smali	 LIKE \'	raw	constant
 smali_classes3/di/i0.smali	_data LIKE \'	raw	internal
 smali_classes3/di/k0.smali	_data LIKE \'	escaped	user
-smali_classes3/ei/b.smali	 LIKE \'	escaped	unknown
-smali_classes3/ei/b.smali	 LIKE \'%	raw	unknown
-smali_classes3/ei/b.smali	 LIKE \'%.	escaped	unknown
-smali_classes3/ei/b.smali	 LIKE \'%/	escaped	unknown
-smali_classes3/ei/b.smali	 NOT LIKE \'%	escaped	unknown
-smali_classes3/ei/b.smali	bucket_display_name LIKE \'%	escaped	unknown
+smali_classes3/ei/b.smali	 LIKE \'	escaped	model
+smali_classes3/ei/b.smali	 LIKE \'%	raw	model
+smali_classes3/ei/b.smali	 LIKE \'%.	escaped	model
+smali_classes3/ei/b.smali	 LIKE \'%/	escaped	model
+smali_classes3/ei/b.smali	 NOT LIKE \'%	escaped	model
+smali_classes3/ei/b.smali	bucket_display_name LIKE \'%	escaped	model
 smali_classes3/fi/b.smali	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	escaped	unknown
 smali_classes3/gi/f.smali	_size>=1000000 AND _data LIKE \'	raw	unknown
 smali_classes3/hj/k.smali	_data LIKE \'	raw	unknown
@@ -33,8 +34,8 @@ smali_classes3/pg/b.smali	_data NOT LIKE \'	raw	internal
 smali_classes3/qh/c.smali	_data LIKE \'	raw	unknown
 smali_classes3/qh/h.smali	 AND (_data LIKE \'	raw	unknown
 smali_classes3/qh/h.smali	) LIKE \'%.	raw	unknown
-smali_classes3/qh/i.smali	 LIKE \'	raw	unknown
-smali_classes3/qh/i.smali	 LIKE \'%	raw	unknown
+smali_classes3/qh/i.smali	 LIKE \'	raw	user
+smali_classes3/qh/i.smali	 LIKE \'%	raw	user
 smali_classes3/qh/i.smali	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	raw	constant
 smali_classes3/qh/l.smali	_data LIKE \'	raw	unknown
 smali_classes3/rh/a.smali	 LIKE \'	raw	constant
