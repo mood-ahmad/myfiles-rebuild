@@ -294,3 +294,27 @@ family check, `p0 = p0.submit(...)` also read as a transform and `an/f.smali:189
 The lesson generalises past this pair: the model's blind spots have all been about **where a handle goes**, never
 about whether it was closed. A call that returns a new wrapper is the third shape of that, after a store that is not
 a store instruction and a store through an object that received the handle.
+
+## The observer/receiver rows cannot be answered by the per-method dataflow (2027-01-02)
+
+The census decides 72 rows - every `registerContentObserver` and `registerReceiver` - with a linear scan of the class
+text: `paired` if the class contains an `unregister*` call anywhere, `no-unregister` if it does not. It is the last
+surface still decided that way, so the question was whether the dataflow can take it.
+
+**It cannot, and the experiment is what says so.** I gave the dataflow the two things it was missing - a handle for
+each family (the argument object, not a return value: `registerReceiver`'s second register, `registerContentObserver`'s
+fourth) and `CLOSES` entries for `unregisterReceiver` / `unregisterContentObserver` - and ran it over all 72 rows.
+**70 of 72 changed verdict, nearly all of them from `paired` to `unclosed`**, and the reason is structural rather than
+a bug in either model: a registration is paired with an unregistration **in another method** (`onCreate` registers,
+`onDestroy` unregisters; `androidx/lifecycle/r0.smali:1777` registers and its two `unregisterReceiver` calls are at
+`:1802` and `:1815` in a different method, and the dataflow's answer there is `escapes` because the handle goes into a
+field). The dataflow is per-method by design, so every cross-method pair reads as a leak - a false-positive generator,
+and the worst kind, because the table would look more rigorous while being less true.
+
+**What the shape would have to be** to move these rows: a class-level pairing model - for each registration, the
+callback object and the method it is registered in; for each unregistration, the object and the method; and a rule
+that connects the two through the class's lifecycle (`onDestroy`, `onPause`, `dispose`, a `finally` in the same
+method). That is a different analysis from the one this document describes, it needs its own acceptance test the way
+the dataflow has one, and it is not worth building until someone wants the observer/receiver verdicts to be
+method-accurate rather than class-level. Until then the linear scan stays, and its weakness is stated where it lives:
+`paired` means "the class mentions an unregistration", not "every path unregisters".
