@@ -1,0 +1,20 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali b/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali
+@@ -450,7 +450,15 @@
+ 
+     sput-object p1, Lcom/sec/android/app/myfiles/ui/utils/DragHelper;->dragTriggerView:Landroid/view/View;
+ 
+-    sput-object p2, Lcom/sec/android/app/myfiles/ui/utils/DragHelper;->context:Landroid/content/Context;
++    # The field is static, so whatever is stored here outlives the screen that started the drag: an
++    # activity context kept a whole FileListPage alive whenever a drag never reached clear(). The field
++    # is only used for getString, getResources and a volume-name lookup, all of which the application
++    # context answers. p0 is free here (it held the "context" name for the Kotlin null check above).
++    invoke-virtual {p2}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object p0
++
++    sput-object p0, Lcom/sec/android/app/myfiles/ui/utils/DragHelper;->context:Landroid/content/Context;
+ 
+     sput-object p3, Lcom/sec/android/app/myfiles/ui/utils/DragHelper;->data:Landroid/content/ClipData;
+ 
