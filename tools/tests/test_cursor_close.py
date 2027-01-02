@@ -170,6 +170,24 @@ class CursorClose(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
         self.assertIn('NOT THE PATCHED TREE', r.stdout)
 
+    def test_a_comment_at_the_top_of_the_table_is_skipped(self):
+        """The table carries curated notes, and the warning about them belongs in the table itself.
+
+        Observed before the fix, on the real table: IndexError: list index out of range at check_cursor_close.py:148,
+        because the reader took the first line as a header and then split every later line on tabs. That is why the
+        warning lived in the guard doc instead of next to the hazard it warns about.
+        """
+        root, table = self.measure({'c.smali': LEAK})
+        with open(table) as fh:
+            rows = fh.read()
+        with open(table, 'w') as fh:
+            fh.write('# COLUMNS: generated. The note column is curated and regeneration strips it.\n')
+            fh.write('# renumber by hand when a patch shifts lines.\n')
+            fh.write(rows)
+        r = run(root, table, '--check', '--require-patched')
+        self.assertIn('NO OWNER smali_classes3/x/c.smali:3', r.stdout)
+        self.assertNotIn('Traceback', r.stderr)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

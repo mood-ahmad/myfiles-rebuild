@@ -142,9 +142,21 @@ def main():
         return 1
     have = {}
     with open(a.table, encoding='utf-8') as fh:
-        next(fh)
+        header_seen = False
         for line in fh:
+            if not line.strip() or line.lstrip().startswith('#'):
+                # A comment line is skipped rather than parsed. Before this, the reader took the first line as a
+                # header and then split every later line on tabs, so a note at the top of the table crashed it with
+                # IndexError - which is why the warning about the curated columns lived in the guard doc instead of
+                # next to the hazard it warns about (F-094, F-097).
+                continue
+            if not header_seen:
+                header_seen = True
+                continue
             p = line.rstrip('\n').split('\t')
+            if len(p) < 5:
+                print('MALFORMED ROW in %s: %r' % (a.table, line.rstrip('\n')))
+                return 1
             have[(p[0], p[1])] = p
     bad = 0
     for r in rows:
