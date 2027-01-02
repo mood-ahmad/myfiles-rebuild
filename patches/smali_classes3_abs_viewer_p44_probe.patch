@@ -1,0 +1,28 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/AbsViewerActivity.smali b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/AbsViewerActivity.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/AbsViewerActivity.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/ui/viewer/media/AbsViewerActivity.smali
+@@ -494,6 +494,24 @@
+ 
+     move-result v2
+ 
++    # Diagnostic for P-44: the image viewer opens with an empty body, and the two ways this method can leave the
++    # list unsubmitted are an empty cache and a file info that did not resolve from the intent. One line each
++    # says which, which is the evidence the last two passes could not get from the code. Temporary: remove this
++    # block once the row says which one it is.
++    if-eqz v2, :cond_p44a
++
++    const-string v3, "P44] cached item list is empty"
++
++    invoke-static {v3, v3}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
++
++    :cond_p44a
++    if-nez v1, :cond_p44b
++
++    const-string v3, "P44] current file info is null"
++
++    invoke-static {v3, v3}, Leh/a;->b(Ljava/lang/String;Ljava/lang/String;)V
++
++    :cond_p44b
+     if-nez v2, :cond_0
+ 
+     if-eqz v1, :cond_0

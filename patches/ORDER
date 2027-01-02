@@ -111,22 +111,4 @@ smali_classes3_vj_b_collection_counter.patch
 identity_resources.patch
 smali_classes3_UiUtils_analytics_ready_guard.patch
 smali_classes3_maintenance_receiver_apply.patch
-# His port5 leak and guard fixes, ported after review: each applies at zero offset to this tree, none of
-# them touches a file another patch owns, and each carries the register and label reasoning in its hunk.
-operation_failure_notification.patch
-cursor_close_ak_j_dma_iteration.patch
-cursor_close_smali_classes2_generalquery.patch
-cursor_close_smali_classes3_di_b.patch
-cursor_close_smali_classes3_qh_b.patch
-parcel_close_scs_language_suggester.patch
-parcel_close_scs_language_extractor_composer.patch
-nl_i_scheduled_pool_shutdown.patch
-nl_m_scheduled_pool_shutdown.patch
-http_request_async_pool_shutdown.patch
-e7t_device_id_guard.patch
-m3_a0_device_id_unregister_guard.patch
-o3_h0_device_id_guard.patch
-o3_z_device_id_guard.patch
-qk_l_query_args_show_hidden.patch
-air_view_query_args_show_hidden.patch
-search_refresh_query_args_show_hidden.patch
+smali_classes3_abs_viewer_p44_probe.patch
