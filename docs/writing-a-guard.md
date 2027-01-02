@@ -94,3 +94,14 @@ right and the prose was a memory of the table.
 The rule: a generated table is the record; a sentence about it is a claim about the record, and when the two
 disagree the table wins until a reading of the code says otherwise. The reading is what gets written down,
 in the row, with the line that settles it.
+
+## A patch is not a generated artefact you can regenerate safely
+
+A guard is written from a reading and can be rewritten from the same reading. A patch cannot: it is a
+diff against a pristine tree, and regenerating it from a tree that has moved produces a diff that still
+applies and still looks right while quietly dropping hunks another run added to the same file. Six runs
+went that way in one day.
+
+So the rule is mechanical, not a matter of care: write patches with `mkpatch.sh --out <file>`, which
+refuses when what it would write differs from the file on disk and prints the difference. Never with a
+shell redirect, which has no such refusal.

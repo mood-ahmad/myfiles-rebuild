@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 65b652e9e96fe948c8f24a6abbdbda5825b7189b -->
+<!-- state_commit: f6e110a3c1d8d37b4ba09ef6ee0a9b4753af6b62 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -261,6 +261,24 @@ it is noise and it is the first sign of the failure mode where every later dump 
 **The new test used a module the file does not import (2027-01-01).** `2598366b`'s test called `os.path.join`
 in a module that imports only `pathlib`, and the suite caught it before the push landed anywhere but main -
 which is one commit too late, again. It uses the pathlib form the file already uses.
+
+## Never regenerate a patch from a tree that is not current
+
+Maad, 2027-01-02, after it cost six runs in a day: "اعمل pull قبل ما تجدد، أو جدّد بـmkpatch --out — بيرفض لو
+اللي هيكتبه مختلف عن الموجود ويوريك الفرق." In full, as a rule:
+
+- **A patch is written from the pristine base tree and the patch you own, never from a working tree that
+  has moved.** Regenerating from a tree that already carries other patches produces a patch that looks
+  normal and silently drops whatever another run added to the same file. Pull first if the branch is
+  shared; otherwise regenerate only against `tree/`, which never changes.
+- **Never write a patch with a redirect.** `mkpatch.sh --out <file> ...` writes only when nothing is
+  lost: if the file exists and what would be written differs, it refuses, prints the difference, and
+  leaves the file alone. A `> patches/x.patch` does none of that and is how work disappears.
+- **When the tool refuses, read the file before replacing it.** The difference is the question "did I
+  mean to drop that?", and the answer is often no.
+
+`tools/tests/test_mkpatch_out.py` holds all three behaviours: it writes a new patch, it allows rewriting
+an identical one, and it refuses a differing regeneration without touching the file.
 
 ## Where the work stands (2027-01-01)
 
