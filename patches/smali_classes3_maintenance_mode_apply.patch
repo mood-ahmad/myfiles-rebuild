@@ -1,0 +1,28 @@
+diff --git a/smali_classes3/com/sec/android/app/myfiles/external/maintenancemode/MaintenanceModeReceiver.smali b/smali_classes3/com/sec/android/app/myfiles/external/maintenancemode/MaintenanceModeReceiver.smali
+--- a/smali_classes3/com/sec/android/app/myfiles/external/maintenancemode/MaintenanceModeReceiver.smali
++++ b/smali_classes3/com/sec/android/app/myfiles/external/maintenancemode/MaintenanceModeReceiver.smali
+@@ -156,9 +156,12 @@
+     invoke-static {v4, v2, v3}, Lcom/sec/android/app/myfiles/ui/menu/operator/a;->p(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+ 
+     :goto_0
+-    invoke-interface {p2}, Landroid/content/SharedPreferences$Editor;->commit()Z
+-
+-    move-result v2
++    # commit() writes to disk on the calling thread, and onReceive runs on the main thread: a
++    # synchronous write there is a StrictMode violation and an ANR on slow storage. apply() queues the
++    # same write; the framework completes in-flight writes from apply() before the process changes
++    # state, so the value is still on disk by the time this receiver is done. The boolean commit()
++    # returned was only ever logged, and the log line that used it goes with it.
++    invoke-interface {p2}, Landroid/content/SharedPreferences$Editor;->apply()V
+ 
+     const-string v3, "com.samsung.android.intent.action.RESPONSE_PREPROCESSING_MAINTENANCE_MODE"
+ 
+@@ -196,8 +199,6 @@
+ 
+     invoke-direct {v0, p0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+ 
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+-
+     const-string p0, " , Elapsed Time : "
+ 
+     invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
