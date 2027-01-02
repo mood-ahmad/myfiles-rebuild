@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: ae9668c5e461a3b7673207950bdd232311af4310 -->
+<!-- state_commit: b74e6d3cc2467df01514a43dbe4c50548515d6d6 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1906,6 +1906,15 @@ diffs against it.
   read inside a try/catch and the counter still saw them, because the call site is the defect.
 - **A fallback that is worse than the crash it replaces**: an accessibility wrapper answered with an empty
   action list, so TalkBack silently stopped describing the list instead of failing loudly.
+
+State, 2027-01-02 06:05. `P-29` closed and proven (run `53238913318`: api33 logs `P-29 PASS`, and the
+handoff return screen on api34/35 shows the Manage storage page). `P-40` proven in the build. Guards added
+today, all wired into `build.sh`: `check_patches_land.py`, `check_stale_identity.py`,
+`check_added_hunk_types.py`, `check_update_url.py`, `check_static_context.py`. CI now starts with a
+`launch-gate` job that only boots, installs and launches; the walk matrix waits on it. Still open and known:
+`D-05` (needs a run with the appops grant removed), `D-10` (the abandoned-drag residue), `P-41` (no dex
+verifier - the added-hunk check is a net, not a verifier), `P-08` and the PDF refusal route (his), and the
+walk's own reds: `home/downloads/first` slow and the pdf routes skipped or slow on api34.
 
 ## Local first; CI is the device proof
 

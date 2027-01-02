@@ -156,6 +156,10 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      # The image has to match the APK. The artifact this job installs is the native one, and a native
+      # APK on a plain x86_64 image fails INSTALL_FAILED_NO_MATCHING_ABIS before anything is launched -
+      # which is what run 53242129069 did, blocking the matrix for the wrong reason. api35/google_apis is
+      # the image whose ARM translation runs that APK, and it is the row the matrix already uses for it.
       - name: Boot, install, launch - and stop at the first failure
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
