@@ -205,3 +205,23 @@ The register and the gate proofs were reachable only by `ls`, and a stale index 
 
 Restored, it reports `15 documents in docs/, 4 root pages, every one named in both directions`. The root
 pages are checked by the same two rules, so a new page at the root cannot be invisible either.
+
+## Batch 6 - the tool layout (2027-01-02)
+
+The tools were moved into `tools/guards/`, `tools/identity/` and `tools/pipeline/`, with a shim left at every
+old path. Nothing checked that a shim was a path rather than a program, and three modules proved the
+difference: `check_manifest_refs.py`, `check_content_authorities.py` and `identity/verify_manifest.py` ran
+only through their shim, because the `sys.path` bootstrap that finds `axml` and `verify_manifest` was in the
+shim. Run directly - the path the shim names as authoritative - they died with `ModuleNotFoundError`.
+
+`tools/guards/check_tool_layout.py` now checks four things, and each break was run:
+
+| break | what it printed | what it would have caught |
+| --- | --- | --- |
+| the bootstrap removed from `tools/identity/verify_manifest.py` | `REFUSE: tools/verify_manifest.py and tools/identity/verify_manifest.py are not the same program: verify_manifest.py gives 2 '... required: --src', tools/identity/verify_manifest.py gives 1 "ModuleNotFoundError: No module named 'axml'"` | the defect itself, on the day it was introduced |
+| `tools/check_agents.py` left naming its target but no longer executing it | `REFUSE: tools/check_agents.py names tools/guards/check_agents.py but does not execute it; it is a second copy` | a shim edited into a fork, which is how two implementations start |
+| a name shared by `tools/` and `tools/guards/` with neither a shim | (same rule, both directions) | a rename that leaves the caller's path pointing at a stale twin |
+
+Restored, it reports 21 shims, every one pointing at a file that exists, executes it, and behaves the same
+as it. The comparison is a no-argument run of both: every tool here either prints usage or names what it
+needs, so a module that cannot import its neighbours fails and a module that can agrees with its shim.

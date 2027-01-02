@@ -92,6 +92,13 @@ if [ $? -eq 0 ]; then say "java 21 methods" "OK"; else say "java 21 methods" "FA
 out=$("$PYTHON" "$ROOT/tools/check_classvalue_probe.py" --tree "$TREE" 2>&1)
 if [ $? -eq 0 ]; then say "classvalue probe" "OK"; else say "classvalue probe" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3. Every tool that was moved into tools/guards, tools/identity or tools/pipeline left a shim at its old
+#    path. Three of those modules could only ever be run through the shim: the path bootstrap that finds
+#    `axml` and `verify_manifest` lived in the shim, so "run the tool" and "run the file the tool points
+#    at" were two different programs, and only one of them worked.
+out=$("$PYTHON" "$ROOT/tools/guards/check_tool_layout.py" --root "$ROOT" 2>&1)
+if [ $? -eq 0 ]; then say "tool layout" "OK"; else say "tool layout" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 3a. The documentation index must name every document that exists, and only documents that exist. It
 #     drifted once: five files listed while docs/ held seventeen, so the register and the gate proofs were
 #     reachable only by ls. A stale index reads as a complete one, which is why this is a guard and not a

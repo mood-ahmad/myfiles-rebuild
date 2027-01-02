@@ -24,6 +24,15 @@ import re
 import subprocess
 import sys
 
+# The tools this module imports (axml, verify_manifest) live beside it, not on the default path: a
+# caller that runs this file directly - not through the shim at tools/ - gets ModuleNotFoundError
+# unless the directory is added here. The bootstrap belongs to the module, not to the caller.
+_HERE = os.path.dirname(os.path.abspath(__file__))
+for _d in (_HERE, os.path.join(_HERE, '..'), os.path.join(_HERE, '..', 'identity')):
+    _d = os.path.abspath(_d)
+    if _d not in sys.path:
+        sys.path.insert(0, _d)
+
 import axml
 import verify_manifest
 
