@@ -35,15 +35,15 @@ smali_classes3/qh/h.smali	 AND (_data LIKE \'	raw	unknown
 smali_classes3/qh/h.smali	) LIKE \'%.	raw	unknown
 smali_classes3/qh/i.smali	 LIKE \'	raw	unknown
 smali_classes3/qh/i.smali	 LIKE \'%	raw	unknown
-smali_classes3/qh/i.smali	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	raw	unknown
+smali_classes3/qh/i.smali	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	raw	constant
 smali_classes3/qh/l.smali	_data LIKE \'	raw	unknown
-smali_classes3/rh/a.smali	 LIKE \'	raw	unknown
-smali_classes3/rh/a.smali	 LIKE \'%.	raw	unknown
-smali_classes3/rh/a.smali	(_data  LIKE \'	raw	unknown
+smali_classes3/rh/a.smali	 LIKE \'	raw	constant
+smali_classes3/rh/a.smali	 LIKE \'%.	raw	constant
+smali_classes3/rh/a.smali	(_data  LIKE \'	raw	constant
 smali_classes3/rl/f.smali	_data LIKE \'	raw	unknown
 smali_classes3/sh/a.smali	(relative_path LIKE \'	raw	unknown
 smali_classes3/tl/p.smali	, \'/\', \'\')), \'\') ) LIKE \'	raw	unknown
 smali_classes3/tl/p.smali	mime_type LIKE \'	raw	unknown
-smali_classes3/tl/q1.smali	is_cloud IN (1,3) AND original_path LIKE \'	raw	unknown
+smali_classes3/tl/q1.smali	is_cloud IN (1,3) AND original_path LIKE \'	raw	constant
 smali_classes3/wl/p.smali	_data LIKE \'%	escaped	unknown
 smali_classes3/yf/a.smali	(relative_path LIKE \'	raw	unknown
