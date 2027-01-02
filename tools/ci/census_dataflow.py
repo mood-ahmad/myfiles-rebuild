@@ -194,6 +194,14 @@ def verdict(all_lines, open_line, reg, fam):
                 continue
             op, rs = regs(t)
             live_reads = [r for r in rs if r in cur]
+            # A constructor that receives the handle holds a reference to it, so the object it builds is an alias
+            # of the handle: storing that object stores the handle, and dropping it drops the handle. `invoke-direct
+            # {v2, v1}, Liu/b1;-><init>(Ljava/util/concurrent/Executor;)V` makes v2 an alias of the pool in v1.
+            if t.startswith('invoke-direct') and '-><init>(' in t:
+                _m = re.search(r'\{([^}]*)\}', t)
+                _named = [x.strip() for x in _m.group(1).split(',')] if _m else []
+                if '..' not in t and len(_named) >= 2 and any(x in cur for x in _named[1:]):
+                    cur.add(_named[0])
             if t.startswith('invoke-') and REFLECT_STORE.search(t):
                 _m = re.search(r'\{([^}]*)\}', t)
                 _named = [x.strip() for x in _m.group(1).split(',')] if _m else []
@@ -343,13 +351,13 @@ CASES = [
     ('smali_classes3/com/samsung/android/sdk/scs/ai/language/Extractor.smali', 225, 'v2', 'stream', 'closed'),
     ('smali_classes3/com/samsung/android/sdk/scs/ai/language/WritingComposer.smali', 153, 'v2', 'stream', 'closed'),
     ('smali_classes3/com/samsung/android/sdk/scs/ai/language/Suggester.smali', 452, 'v3', 'stream', 'closed'),
-    # The control that must read open. It used to be sg/g1.smali:334, and that was wrong: 334 is the
-    # handle from SQLiteOpenHelper->getReadableDatabase(), which the census carries as helper-owned
-    # because the helper owns its cached instance - closing it per call would break every later caller.
-    # The cursor opened later in that method (sg/g1.smali:340) is a different row and closes at :424, so
-    # it cannot serve as the control either. This row is a census-unclosed executor the dataflow also
-    # reads unclosed, so the harness keeps a true positive while the expectation it had is corrected.
-    ('smali_classes2/a9/d.smali', 83, 'p0', 'executor', 'unclosed'),
+    # The control, and its expectation is corrected here rather than defended. It read `unclosed` while the
+    # dataflow had no notion of an alias; the reading is `escapes`: `invoke()` builds the pool at :83, wraps it in
+    # `Liu/b1` at :93 and returns that wrapper at :95, so the handle leaves the method and its owner is the caller.
+    # The control still must not read `closed` - nothing here closes or shuts anything down - and `escapes` is a
+    # true positive of the same kind, so the harness keeps its control. The correction travels with the alias rule
+    # in one commit because splitting them would commit a harness that is red on purpose.
+    ('smali_classes2/a9/d.smali', 83, 'p0', 'executor', 'escapes'),
     # The helper-owned class, which the dataflow had no word for until the 13-row reading: the callee
     # owns the handle, so this method must not close it. Without this row the rule would be untested.
     ('smali_classes2/k6/g.smali', 263, 'v1', 'db', 'helper-owned'),
@@ -365,6 +373,13 @@ CASES = [
     # :495, `sInteractiveExecutor` at :521). No `sput-object` appears, so the model called both rows unclosed.
     ('smali_classes2/com/microsoft/identity/common/java/controllers/CommandDispatcher.smali', 507, 'v2',
      'executor', 'process-lifetime'),
+    # A constructor that receives the handle holds it, so the object it builds is an alias of the handle. Two rows
+    # prove it in both directions: `lj/c.smali:1140` wraps the pool in `Liu/b1` at `:1150` and stores that wrapper
+    # in the field `Llj/c;->i` at `:1152`, which is a hand-off; `vj/b.smali:1721` wraps its pool in a local
+    # `ExecutorCompletionService` and stores it nowhere, which is a leak. Without the alias the model saw neither
+    # store and called both rows unclosed.
+    ('smali_classes3/lj/c.smali', 1140, 'v1', 'executor', 'escapes'),
+    ('smali_classes2/t3/r0.smali', 203, 'p4', 'executor', 'escapes'),
 ]
 
 if __name__ == '__main__':

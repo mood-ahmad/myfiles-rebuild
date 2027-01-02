@@ -267,6 +267,18 @@ READINGS = {
     ('smali_classes2/com/microsoft/identity/common/java/controllers/CommandDispatcher.smali', '529'):
         'installed into the static field sInteractiveExecutor of this class: fetched by name at :521 and set '
         'through Field->set at :533, and clearState shuts the previous one down at :491 - process-lifetime',
+    # A constructor that receives the handle holds it, so the object it builds is an alias: storing that object
+    # stores the handle. Both rows below wrap the pool and store the wrapper in a field of the instance, and the
+    # class shuts nothing down, so the owner is the instance and the row is a hand-off rather than a leak.
+    ('smali_classes3/lj/c.smali', '1140'):
+        'wrapped in Liu/b1 at :1150 and that wrapper stored in the field Llj/c;->i at :1152, so the instance owns '
+        'the pool; the class shuts nothing down and nothing here closes it',
+    ('smali_classes2/t3/r0.smali', '203'):
+        'wrapped in Lx3/a at :215, wrapped again in Lw3/l at :217 and that stored in the field Lt3/r0;->B at '
+        ':220, so the instance owns the pool; the class shuts nothing down',
+    ('smali_classes2/a9/d.smali', '83'):
+        'wrapped in Liu/b1 at :93 and returned at :95 - the caller owns the pool, which is why this control row '
+        'is escapes and not unclosed',
     ('smali_classes3/mq/o.smali', '78'):
         'stored in the instance field Lmq/o;->a at :95 and in the static Lmq/m;->c map at :92, so it outlives '
         'the constructor - process-lifetime; the purge runnable j2/l only purges and drops already-shutdown '

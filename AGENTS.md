@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 775ac33525d178d30629c97e90e97ea9b3db73cb -->
+<!-- state_commit: 08dc3966c32be4b077024a569f886db45984dbc2 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1808,7 +1808,7 @@ catch whose range brackets the open: red on the pre-fix tree naming `:401`, gree
 writes `tools/ci/unclosed-resource.tsv`: 381 opens that carry a handle, with what happens to each. Cursors 204 (199
 closed in the same method, 5 handed out, none unclosed), streams 27 (14 closed, 11 handed out, 2 unclosed),
 databases 13 (all helper-owned), executors 65 - 20 shut down in the method, **24 held in a static field or a field
-of a long-lived object** (`process-lifetime`), 13 stored in a field whose owner is elsewhere (`escapes`), 8 with
+of a long-lived object** (`process-lifetime`), 16 stored in a field whose owner is elsewhere (`escapes`), 5 with
 neither - observers 10 and receivers 62, judged at
 class level because the undo lives in another method. The executor split is the classification this census was
 missing: a shared pool in `sBackgroundExecutor` is not a leak to be closed, and calling it `unclosed` made 44 rows
@@ -1871,23 +1871,23 @@ unexport `MaintenanceModeReceiver` and `CustomizationServiceReceiver`; `exported
 broadcasts are delivered, and both of those receivers wait for broadcasts sent by someone else (the system, and
 Samsung's maintenance service). That is F-082 and it is the port's own regression, introduced in `5785e0c1`.
 
-**Unread and deliberately so**: 10 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 8
+**Unread and deliberately so**: 7 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 5
 executors and 2 streams, and the number moves only when a reading moves it (22 at the start of the day, 13 after
-the wiring, 11 after the reflection rule, 10 after F-085). Four of the 10 are read: `a9/d.smali:83` (a single-thread pool in a
-constructor, nothing in the class shuts it down - the harness control), `vj/b.smali:1721` (a pool handed to a
-local `ExecutorCompletionService`, never shut down) and `qh/v.smali:652` (the same shape, traced to the same
-`ExecutorCompletionService` but not yet to a shutdown) and `HttpRequest.smali:1292`, which was read, found to be a
-real leak - the callee submits one task and returns, and the class shuts nothing down - and fixed as F-085, so it
-left the list. The other six are unread: `an/f.smali:189`
-(`newCachedThreadPool` then `submit`, no shutdown in the class), `lj/c.smali:1140`, `nl/i.smali:135`,
-`nl/m.smali:317`, `t3/r0.smali:203`, and the two streams `com/google/android/gms/internal/auth/m.smali:366` and
-`eg/b.smali:3484`. Do not rank them without reading them; that rule exists because this table produced two
-corrections in one afternoon. The 24 executors answered `process-lifetime` are the first family answered rather
-than counted, with the field named in the row.
+the wiring, 11 after the reflection rule, 10 after F-085, 7 after the alias rule). Five are read: `an/f.smali:189`
+(`newCachedThreadPool`, one task submitted and awaited at `:198`, no shutdown in the class - the threads idle out
+after the keep-alive, so it is bounded, which is why it is read and not patched), `nl/i.smali:135` (a scheduled
+pool that schedules tasks at `:166` and is never shut down), `vj/b.smali:1721` and `qh/v.smali:652` (both a pool
+handed to a local `ExecutorCompletionService`, used through `submit` and `take`, stored nowhere) and
+`a9/d.smali:83`, whose verdict changed when the alias rule landed: it is `escapes` now because `invoke()` returns
+the wrapper at `:95`, so the caller owns the pool. Two are unread: `nl/m.smali:317` (a scheduled pool built at
+`:317` and passed into `Lnl/h0;-><init>` at `:349` - the wrapper's fate is not yet traced) and the two streams
+`com/google/android/gms/internal/auth/m.smali:366` and `eg/b.smali:3484`. Do not rank them without reading them;
+that rule exists because this table produced two corrections in one afternoon. The 24 executors answered
+`process-lifetime` are the first family answered rather than counted, with the field named in the row.
 
 **The resource family, closed - what the dataflow answered and what it cost.** The census's open detection
 was replaced by a per-method control-flow dataflow (`tools/ci/census_dataflow.py`, design in
-`docs/census-dataflow-design.md`, every moved row in `docs/census-dataflow-delta.md`). It was wrong eight times
+`docs/census-dataflow-design.md`, every moved row in `docs/census-dataflow-delta.md`). It was wrong nine times
 before it was useful, and every one of those was an instruction or edge the model mishandled rather than a leak
 in the code: a closing call's exception edge carrying the pre-close state (exposed by `q4/d.smali:71`, 21 rows);
 an unconditional `goto` given a fall-through, so `goto :goto_1` ran on past the `shutdownNow` (exposed by
@@ -1901,8 +1901,10 @@ so a method whose paths all end in `throw` lost the escape it had recorded and f
 HashSet (exposed by `vj/b.smali:1721`, which read `process-lifetime` for a pool nothing shuts down); and a store the
 bytecode spells as a reflective call, `java.lang.reflect.Field->set(Object, Object)`, which
 `CommandDispatcher.clearState()` uses to install new static executors after shutting the old ones down (exposed by
-`CommandDispatcher:507` and `:529`, both read `unclosed`). Six of the eight were found by classifying a row, not by
-reading the model - that is the transferable lesson: **when the dataflow disagrees with
+`CommandDispatcher:507` and `:529`, both read `unclosed`); and no notion of an alias, so a pool wrapped in an
+object that was then stored in a field read as leaked (exposed by `lj/c.smali:1140` and `t3/r0.smali:203`, both
+stored through a wrapper and both `escapes`). Six of the nine were found by classifying a row, not by reading the
+model - that is the transferable lesson: **when the dataflow disagrees with
 the census, suspect the model first and prove which by naming the path.**
 
 The split, which is the honest measure of whether it earned its keep: the census was **right** on the 13
@@ -1933,8 +1935,8 @@ does not show is the service's own close: it runs in Samsung's process, outside 
 exactly that rather than claiming a leak.
 
 **What a next reader should do with this table.** Trust the number, re-derive the verdicts. The count - 381 opens,
-10 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
-are the product of a model that has been wrong eight times, so treat any row you are about to act on as unread
+7 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
+are the product of a model that has been wrong nine times, so treat any row you are about to act on as unread
 until you have named its path. The rows that matter are the ones the dataflow and the census now agree on
 (`closed`, `helper-owned`, `process-lifetime`) and the ones it flags as still moving in
 `docs/census-dataflow-delta.md` - those are the only rows where either answer is worth a second look, and each of
