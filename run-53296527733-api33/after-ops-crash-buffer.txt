@@ -1,0 +1,14 @@
+--------- beginning of crash
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: FATAL EXCEPTION: ExoPlayer:Playback
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: Process: com.mhmdahmd.myfiles, PID: 11175
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: java.lang.NoClassDefFoundError: Failed resolution of: Landroid/media/LoudnessCodecController;
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: 	at o3.j0.s(Unknown Source:20)
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: 	at m3.g0.L(Unknown Source:37)
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: 	at m3.g0.K(Unknown Source:10)
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: 	at m3.g0.handleMessage(Unknown Source:338)
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: Caused by: java.lang.ClassNotFoundException: android.media.LoudnessCodecController
+01-02 12:42:06.457 11175 11365 E AndroidRuntime: 	... 8 more
