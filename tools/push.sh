@@ -59,7 +59,14 @@ if [ $rc -eq 75 ]; then
   exit 75
 fi
 [ $rc -eq 0 ] || die "could not take the run lock (exit $rc)"
-trap 'bash "$ROOT/tools/pipeline/run-lock.sh" release --id "$LOCK_ID" >/dev/null 2>&1' EXIT
+# One EXIT trap, not two: bash replaces a trap on the same signal, so a second `trap ... EXIT` in this file
+# silently dropped the lock release and left the lock held for its full 45 minutes after a push - which is
+# exactly what happened on 2027-01-02 06:42, when the verification block below added its own cleanup trap.
+cleanup() {
+  [ -n "${WORK:-}" ] && rm -rf "$WORK"
+  bash "$ROOT/tools/pipeline/run-lock.sh" release --id "${LOCK_ID:-}" >/dev/null 2>&1
+}
+trap cleanup EXIT
 
 # The lock comes before every other check, including the argument check: a run that defers must defer without
 # validating anything, or a held lock and a missing --base report the missing --base and the run retries into a
@@ -102,7 +109,6 @@ fi
 if [ -n "${MYFILES_PRISTINE:-}" ]; then
   [ -d "$MYFILES_PRISTINE" ] || die "MYFILES_PRISTINE is not a directory: $MYFILES_PRISTINE"
   WORK=$(mktemp -d)
-  trap 'rm -rf "$WORK"' EXIT
   cp -a "$MYFILES_PRISTINE/." "$WORK/"
   bash "$ROOT/patches/apply.sh" "$WORK" >/tmp/push-apply.log 2>&1 \
     || { echo "push.sh: the patches do not apply to a fresh decode" >&2; tail -20 /tmp/push-apply.log >&2; exit 1; }
