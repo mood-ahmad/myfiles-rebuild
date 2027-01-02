@@ -10,7 +10,23 @@ diff --git a/smali_classes3/qh/l.smali b/smali_classes3/qh/l.smali
  
      move-object/from16 v0, p0
  
-@@ -460,7 +460,7 @@
+@@ -222,6 +222,15 @@
+ 
+     invoke-direct {v3}, Ljava/lang/Object;-><init>()V
+ 
++    # This builder is handed the Context and never asked it for the show-hidden setting: k defaults to false,
++    # so every list it built excluded dot files however the switch was set (P-43). The read happens here, at
++    # query time, from the same preference the settings switch writes.
++    invoke-static {p0}, Lhv/c;->I(Landroid/content/Context;)Z
++
++    move-result v25
++
++    iput-boolean v25, v3, Lug/g;->k:Z
++
+     iput v0, v3, Lug/g;->d:I
+ 
+     iput v1, v3, Lug/g;->e:I
+@@ -460,7 +469,7 @@
  
      move-result-object v1
  
@@ -19,7 +35,7 @@ diff --git a/smali_classes3/qh/l.smali b/smali_classes3/qh/l.smali
  
      move-result-object v1
  
-@@ -640,7 +640,7 @@
+@@ -640,7 +649,7 @@
  
      move-result-object v1
  
@@ -28,7 +44,7 @@ diff --git a/smali_classes3/qh/l.smali b/smali_classes3/qh/l.smali
  
      move-result-object v1
  
-@@ -827,7 +827,7 @@
+@@ -827,7 +836,7 @@
  
      move-result-object v2
  
@@ -37,3 +53,17 @@ diff --git a/smali_classes3/qh/l.smali b/smali_classes3/qh/l.smali
  
      move-result-object v2
  
+@@ -1049,6 +1058,13 @@
+ 
+     invoke-direct {v1}, Ljava/lang/Object;-><init>()V
+ 
++    # The second construction in this method, same omission and same fix (P-43).
++    invoke-static {p0}, Lhv/c;->I(Landroid/content/Context;)Z
++
++    move-result v25
++
++    iput-boolean v25, v1, Lug/g;->k:Z
++
+     if-eqz v4, :cond_18
+ 
+     invoke-virtual {v4}, Ljava/lang/Integer;->intValue()I
