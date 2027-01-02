@@ -16,6 +16,14 @@ Method, for every row below:
 
 **A gate that stays green under its break is the finding** - the same class as the census lying about four rows.
 
+**Read this before trusting a green `verify`: it is not evidence that the app is right.** The tables below support
+one summary, and it is the reason this file exists. Of the findings this audit produced, exactly one (F-061) is
+guarded by a gate written for it; two are guarded partially or by drift (F-083, F-084); and the four most serious -
+F-044's race, F-054's counter, F-043's leftover file, F-053's trash expiry - have no gate at all. The gate set is
+aimed at past defects and at drift between a table and the tree, which is what it was built for; it was never aimed
+at concurrency, at counters, or at promises the UI makes. Everything below is the evidence for that sentence, and
+each batch says which gate would have caught which finding - including the gates that would have caught none.
+
 ## Batch 1 (2027-01-02): steps 1, 3d, 3g, 3h, 3k, 3l, 3q
 
 | verify step | gate | what was broken | red | restored |
@@ -75,12 +83,64 @@ The summary, which is the point of the table: **of the findings this audit produ
 a gate written for it; two are guarded partially or by drift (F-083, F-084); and the four most serious - F-044's
 race, F-054's counter, F-043's leftover file, F-053's trash expiry - have no gate at all.** The gate set is aimed at
 past defects and at drift between the table and the tree, which is what it was built for; it was never aimed at
-concurrency, at counters, or at promises the UI makes. That is not a criticism of any individual gate, and it is the
-thing to know before treating a green `verify` as evidence that the app is right.
+concurrency, at counters, or at promises the UI makes. That is not a criticism of any individual gate; it is the sentence
+stated at the top of this file, and batch 3 adds to it.
+
+## Batch 3 (2027-01-02): steps 2, 3, 3a, 3b, 3c, 3e, 3f, 3i, 3j
+
+| verify step | gate | what was broken | red | restored |
+|---|---|---|---|---|
+| 2 | `check_vendor_classes.py --max 47 --max-members 47 --top 0` | two invokes of `Lcom/samsung/android/gateprobe/Probe;` and `Probe2;` added to `mq/o.smali` | `rc=1`, `REFUSE: 49 site(s) above the ratchet of 47 - a patch added a Samsung class operand that AOSP cannot resolve` | `rc=0` |
+| 3 | `check_agents.py` (run in a git checkout) | `state_commit` in `AGENTS.md` set to `0000...` | `rc=1`, `REFUSE: AGENTS.md names state_commit 0000..., which is not a commit in this repository` | `rc=0` |
+| 3a | `check_api_ownership.py --xml /downloads/api-versions-android-34.xml --floor 33 --baseline tools/api-app-baseline.txt` | `sget-object v0, Landroid/os/Build$VERSION_CODES;->UPSIDE_DOWN_CAKE:I` (since 34) added to `UploadSession.smali`, in the app package | `rc=1`, `APP CODE 1 unguarded reference site(s)`, naming `UploadSession.smali:58 android/os/Build$VERSION_CODES->UPSIDE_DOWN_CAKE` | `rc=0` |
+| 3b | `guards/check_update_asset.py` | the `apk` URL in `update/version.json` pointed at `.../releases/latest/download/filemanager.apk` | `rc=1`, `FAIL: apk must use an explicit /releases/download/<tag>/<asset> URL, not /latest/` | `rc=0` |
+| 3c | `guards/check_floor_classification.py --tree` | the last line of `tools/api-floor-guards.tsv` dropped (`java/lang/ClassValue->get ... sg/z.smali cannot-tell`) | `rc=1`, `FAIL: the floor classification does not describe the baseline (1 problem(s))` / `the baseline has 43 line(s) and the classification has 42` | `rc=0` |
+| 3e | `ci/run_readiness.py --base a1cb504c --check` | a file no failure site covers (`LICENSE.probe`) committed into a throwaway clone of `port5` | `rc=1`, `FAIL: 1 commit(s) fall on no site ... f002ef68 probe: a file no failure site covers (LICENSE.probe)` | measured tree `rc=0`: the probe commit never entered it |
+| 3f | `ci/swallowed_catch.py --check --require-patched --tree` | a `.catch Ljava/lang/Exception;` whose handler is only `return-void` added to `e7/i.smali` | `rc=1`, `MISMATCH engine smali_classes2/e7/i.smali <init>: table 0, tree 1` | `rc=0` |
+| 3i | `ci/discarded_result.py --check --tree` | `invoke-virtual {v0}, Ljava/io/File;->mkdir()Z` added with no `move-result` | `rc=1`, `UNRECORDED smali_classes3/mq/o.smali:58 Ljava/io/File;->mkdir()Z` / `UNJUDGED ...` / `2 mismatch(es)` | `rc=0` |
+| 3j | `guards/check_write_all.py --tree` | a second raw `SeekableByteChannel;->write` added in `ov/k.smali`, outside the write-all helper | `rc=1`, `smali_classes3/ov/k.smali:31 a raw channel write outside the helper (in no method)` | `rc=0` |
+
+Nine gates, nine red, nine green after restore. Three lessons, and the first one is the same lesson batch 1 learned,
+which is why it is written down twice:
+
+- **Scope, again, twice in one batch - and both times the gate was right.** The write-all break first went into
+  `mq/o.smali`, outside the gate's two files (`ov/k`, `ov/y`); it stayed green. The swallowed-catch break first went
+  into `mq/o.smali` too, outside `com/sec/android/app/myfiles`; it stayed green. Neither green was blindness. A break
+  outside a gate's scope proves the break was wrong, and a table that recorded those greens as gate failures would
+  itself be the lie this file exists to prevent.
+- **The api-ownership gate's "app code" is narrower than the app.** `APP_PACKAGE` at
+  `guards/check_api_ownership.py:42` is `com/sec/android/app/myfiles/`, so every obfuscated class (`e7/`, `mq/`,
+  `ov/`, most of the tree) is *unattributed*, not app code. The same API-34 read in `e7/i.smali` was green twice
+  before the break moved into `UploadSession.smali`. The file states the rule deliberately, and `--fail-unattributed`
+  is the flag that would widen it; `verify.sh` does not pass that flag. That is a scope limit of the gate, recorded
+  here so nobody reads "APP CODE 0" as "no app code reaches a new API".
+- **A gate that reads git history cannot be broken in a tree.** Step 3e measures commits, not files, so the break had
+  to be a commit, and it had to be made where it could not touch the measured repository - a throwaway clone. The
+  measured tree stayed green through the whole proof, which is the same discipline as `cp -al` for tree gates.
+
+One defect the census found in a gate rather than in the app: `check_api_ownership.py --list-sites` raises
+`ValueError: too many values to unpack (expected 7)` at `:210`, because the row tuple grew to eight fields when the
+type/member split was added and the listing loop was not updated. `verify.sh` never passes `--list-sites`, so no run
+would have seen it, and the option that names the sites - the one a reader reaches for when the count says "34
+library sites" - is the one that crashes. It is a finding for the next commit, not a failure of this proof.
+
+### What these nine would have caught
+
+| gate | which finding, or none |
+|---|---|
+| 2 vendor operands | nothing today. It holds the `VENDOR_MAX` 47 ratchet against a patch that reaches a Samsung class AOSP cannot resolve; no patch in this series did, and F-036 is the row where its member rule was already found too narrow (a name prefix, and Samsung does not always use one). |
+| 3 agents | nothing today, and it is the gate this audit's own rule runs on: every commit must carry AGENTS.md's numbers true in the same commit, and a stale `state_commit` is exactly what it refuses. It has refused twice on this base for real reasons (F-020). |
+| 3a api ownership | nothing today. Aimed at a call site above the floor that the app makes unguarded; in this tree every above-floor site is library or obfuscated-app, so the app-code bucket is empty by construction of the rule. |
+| 3b update asset | nothing today. Aimed at the "update downloads the wrong APK" class - a manifest pointing at a moving `/latest/` URL, or a `versionCode` that does not match the pinned tag. No finding here touched the update path. |
+| 3c floor classification | nothing today, and it is the same class of gate as the census that lied about four rows: a committed table compared against the tree, which is what makes a table trustworthy between runs. |
+| 3e run readiness | nothing today. It is a bisect aid for the first red run, not a defect gate: it says which commits a failure site implicates, and it fails only when a commit lands on no site at all. |
+| 3f swallowed catches | **F-056** is the table it produces; the gate is what stops that table silently losing a catch. It would not have caught F-044 or F-054 - neither is a swallow. |
+| 3i discarded results | **F-062** is the table it produces, same shape as 3f. It would not have caught F-044: the race drops no return value. |
+| 3j write-all | **F-063**, the defect it was written for. With 3q (F-061) and 3p (F-083), it is one of the three gates in this set written for a finding of this audit rather than for a past defect or for drift. |
 
 ## Still to prove (the remaining verify steps)
 
-2 (vendor operands), 3 (agents), 3a (api ownership), 3b (update asset), 3c (floor classification), 3e (run
-readiness), 3f (swallowed catches), 3i (discarded results), 3j (write-all), 4 (api level, skipped here), 5 (resource
-ids, skipped here), 6 (unit and shell tests). The skipped ones can be proved only where the SDK table and an APK exist; their rows will say so
-rather than claiming a proof.
+4 (api level, skipped here), 5 (resource ids, skipped here), 6 (unit and shell tests). Steps 4 and 5 need an APK and
+the SDK tools, which this box does not have: their rows will say that rather than claiming a proof. Step 6 runs on
+this box and is the next batch.
+

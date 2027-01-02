@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 7b54a9adbe54c445a0e59ddc0b3f0a26ef8c51f2 -->
+<!-- state_commit: b08a3f80d79c46bb24b90c1b628090db8f09f863 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1474,7 +1474,7 @@ this one:
 - `docs/audit-cycle1.md` - the first audit's findings, kept as history.
 - `docs/audit-audit4.md` - the fourth audit's register: one row per finding and per area swept, 61 rows,
 - `docs/census-dataflow-delta.md` - the 66 rows the prototype moves, with the instruction that decided each; unclassified working record, nothing applied to the census.
-- `docs/gate-proofs.md` - every gate in `verify.sh`, broken on purpose in a scratch tree, with the red output and the restore: the measurement the 53-gate / 43-proved number never had. Batch 1 covers steps 1, 3d, 3g, 3h, 3k, 3l and 3q, all seven red on the break and green after restore; the remaining steps are listed by number, including the two this box cannot prove.
+- `docs/gate-proofs.md` - every gate in `verify.sh`, broken on purpose in a scratch tree, with the red output and the restore: the measurement the 53-gate / 43-proved number never had. Batch 1 covers steps 1, 3d, 3g, 3h, 3k, 3l and 3q, all seven red on the break and green after restore; the remaining steps are listed by number, including the two this box cannot prove Batches 1-3 now cover 20 gates, every one red under its break and green after restore, and the file opens with the sentence the whole table supports: a green `verify` is not evidence the app is right, and each batch records which finding each gate would have caught, including the gates that would have caught none.
 - `docs/census-dataflow-design.md` - the resource census rewrite: the graph and the transfer function it is built from, the six prototype bugs the five-row harness found, and the acceptance test as a number. Read it before touching the census.
   and the coverage claim the rest of this work is measured against.
 - `docs/brief-2027-01-01.md` - the one-page state of the branch: what is built, what is proved, what is
