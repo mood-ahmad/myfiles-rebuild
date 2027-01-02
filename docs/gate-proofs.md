@@ -138,6 +138,20 @@ library sites" - is the one that crashes. It is a finding for the next commit, n
 | 3i discarded results | **F-062** is the table it produces, same shape as 3f. It would not have caught F-044: the race drops no return value. |
 | 3j write-all | **F-063**, the defect it was written for. With 3q (F-061) and 3p (F-083), it is one of the three gates in this set written for a finding of this audit rather than for a past defect or for drift. |
 
+## The gaps this census exposed are now tracked as rows
+
+A table of gates that would have caught nothing is only useful if the things they cannot catch are tracked
+somewhere a later reader will look. They are register rows in `docs/audit-audit4.md`, each stating what a gate
+would have to check, why it cannot be checked statically, and what it would take:
+
+| gap | row |
+|---|---|
+| the F-044 race: two operations on one destination | F-089 |
+| counters keyed to a call rather than to an operation (F-054) | F-090 |
+| promises the UI makes with nothing behind them (F-053) | F-091 |
+| the three thread-leak shapes (F-085, F-086, F-087) | F-092 |
+| this gate's own scope: the obfuscated app is `unattributed` | F-093 |
+
 ## Still to prove (the remaining verify steps)
 
 4 (api level, skipped here), 5 (resource ids, skipped here), 6 (unit and shell tests). Steps 4 and 5 need an APK and
