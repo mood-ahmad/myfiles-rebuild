@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 192dc10f2578dc3f487ea7571ec4d287dbf158b5 -->
+<!-- state_commit: 415fc2cb1865b7dadb8ca1c8154c8504e2245aa8 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1849,7 +1849,7 @@ first, `-F0`, an offset is a failure). 53 gates in `tools/ci/gate-census.tsv`, 4
 breaking the thing they guard. 94 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
---api-level 33`), and for this branch's 119 patches it is **58,936,908 bytes, measured at 117 and not re-measured since**, measured 2027-01-02 on the tree those
+--api-level 33`), and for this branch's 119 patches it is **58,936,912 bytes**, measured 2027-01-02 at 119 patches, measured 2027-01-02 on the tree those
 patches produce; resources, signing, dex verification and runtime are not verified and **no device
 has run any of it**.
 
