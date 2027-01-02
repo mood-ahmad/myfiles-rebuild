@@ -469,7 +469,21 @@ op_toggle_hidden() {
     adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
     return
   fi
-  tap_node "$c"; sleep 2
+  tap_node "$c"; sleep 2; dump || true
+  # The title is not the switch. Tapping the row toggles the setting only when the row itself is
+  # clickable, so a tap that landed on a non-clickable title read as "the switch was turned on and the
+  # file still did not appear" - a verdict about the app drawn from a tap that never reached it. The
+  # state is read first, and the switch is tapped if the row did not do it.
+  state=$("$PY" tools/ci/switch_state.py "$OUT/ui-ops.xml" "Show hidden system files")
+  if [ "${state%% *}" = "off" ]; then
+    tap ${state#* }; sleep 2; dump || true
+    state=$("$PY" tools/ci/switch_state.py "$OUT/ui-ops.xml" "Show hidden system files")
+  fi
+  if [ "${state%% *}" != "on" ]; then
+    fail toggle-hidden "$(seen)" "the Show hidden system files switch did not turn on (state: ${state%% *})"
+    adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1
+    return
+  fi
   screen=$(seen)
   shot toggle-hidden
   open_storage || { fail toggle-hidden "$screen" "could not return to the file list after enabling the switch"; adb shell "rm -f $ROOT/.hidden-probe" </dev/null >/dev/null 2>&1; return; }
