@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: ab22d308474e927857f81b9134bfdf3c3c01eaba -->
+<!-- state_commit: e4988b8f929837241386ba9a295e3ed4e953cabc -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1531,9 +1531,12 @@ because anyone copies it:
 * Each item says what closes it. "Done" means that evidence exists and is named here - a run id, a guard shown
   failing without the fix, a device log - not that someone worked on it.
 
-- **1. The audit's remaining defects.** [rows: D-04 D-05 D-06] Rows `D-03`, `D-04`, `D-05` and `D-06` in
+- **1. The audit's remaining defects.** [rows: D-04 D-05 D-06 D-10] Rows `D-03`, `D-04`, `D-05` and `D-06` in
   `PROBLEMS.md`. Closed already: `D-02`, `D-07`, `D-08`, `D-09` and `P-34` (the checker that counted strings as
-  usage); `D-01` left this list when the owner decided to build OneDrive as a feature - it is item 5.
+  usage); `D-01` left this list when the owner decided to build OneDrive as a feature - it is item 5. `D-04` is
+  fixed in the tree and not yet proven on a device: `DragHelper` now stores `getApplicationContext()` instead of
+  the page's Context, and `tools/check_static_context.py` fails a tree that stores a parameter register into a
+  static Context field. `D-10` is the rest of that family and is open.
   *Closes when* every named row reads closed with its own evidence: a guard that fails without the fix and
   passes with it, or - for `D-05` - a run with the `appops` grant removed that walks the All-files page to the
   end and reads the permission state afterwards.

@@ -1,7 +1,32 @@
 diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali b/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali
 --- a/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/utils/DragHelper.smali
-@@ -515,7 +515,7 @@
+@@ -442,7 +442,7 @@
+ .end method
+ 
+ .method public final setDragStartedInfo(Landroid/view/View;Landroid/content/Context;Landroid/content/ClipData;I)V
+-    .locals 0
++    .locals 1
+ 
+     const-string p0, "context"
+ 
+@@ -450,6 +450,15 @@
+ 
+     sput-object p1, Lcom/sec/android/app/myfiles/ui/utils/DragHelper;->dragTriggerView:Landroid/view/View;
+ 
++    invoke-virtual {p2}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_keep_context
++
++    move-object p2, v0
++
++    :cond_keep_context
+     sput-object p2, Lcom/sec/android/app/myfiles/ui/utils/DragHelper;->context:Landroid/content/Context;
+ 
+     sput-object p3, Lcom/sec/android/app/myfiles/ui/utils/DragHelper;->data:Landroid/content/ClipData;
+@@ -515,7 +524,7 @@
  
      if-eqz p1, :cond_0
  

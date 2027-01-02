@@ -286,6 +286,10 @@ echo "== 4/7 apply the smali patches =="
 # block went missing from a build whose patches all reported ok.
 "$PYTHON" "$ROOT/tools/check_patches_land.py" --tree "$TREE" --patches "$PATCHES"
 
+# A static Context field outlives the page that filled it, and storing a parameter register into one
+# is how the page's Context gets kept. The check reads the assignment, not the patch that made it.
+"$PYTHON" "$ROOT/tools/check_static_context.py" --tree "$TREE" --baseline "$ROOT/tools/static-context-baseline.txt"
+
 # Stream.toList() call sites are converted by the ordered smali_stream_to_list patches above.
 # patch_api34_calls.py owns only za/e.a(): it guards the API-34 OnBackAnimationCallback construction and
 # refuses an unexpected method shape instead of silently leaving an unsafe type reference on API 33.

@@ -1,0 +1,2 @@
+# Static Context fields that hold an activity-scoped Context today and are not fixed yet.
+Sbixby.smali: init> stores p1 into static mContext  # D-10, not fixed: the SDK bridge stores the context it is initialised with
