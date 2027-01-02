@@ -30,6 +30,7 @@ import sys
 
 CONST = re.compile(r'const-string(?:/jumbo)? [vp]\d+, "(.*)"\s*$')
 ESCAPE = ('Lxm/f;->P(', 'Lxm/f;->Q(')
+PROVENANCE = {'user', 'user-settings', 'internal', 'constant', 'unknown'}
 
 
 def sites(tree):
@@ -70,9 +71,14 @@ def main():
         if not line.strip() or line.startswith('#'):
             continue
         parts = line.rstrip('\n').split('\t')
-        if len(parts) < 3:
-            print('REFUSE: %s has a row with %d columns, expected file, clause, verdict'
+        if len(parts) < 4:
+            print('REFUSE: %s has a row with %d columns, expected file, clause, verdict, provenance'
                   % (a.table, len(parts)), file=sys.stderr)
+            return 1
+        if parts[3] not in PROVENANCE:
+            print('REFUSE: %s gives provenance %r for %s, which is not one of %s'
+                  % (os.path.basename(a.table), parts[3], parts[0], ', '.join(sorted(PROVENANCE))),
+                  file=sys.stderr)
             return 1
         table[(parts[0], parts[1])] = parts[2]
 
@@ -95,8 +101,13 @@ def main():
     if bad:
         return 1
     raw = sum(1 for v in table.values() if v == 'raw')
+    prov = {}
+    for line in open(a.table, encoding='utf-8'):
+        if line.strip() and not line.startswith('#'):
+            prov[line.rstrip('\n').split('\t')[3]] = prov.get(line.rstrip('\n').split('\t')[3], 0) + 1
     print('sql concat: %d concatenated LIKE clauses, %d escaped by xm/f.P|Q, %d raw and listed'
           % (len(table), len(table) - raw, raw))
+    print('  provenance: %s' % ', '.join('%s %d' % (k, prov[k]) for k in sorted(prov)))
     return 0
 
 

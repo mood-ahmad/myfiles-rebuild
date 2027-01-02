@@ -83,3 +83,14 @@ skip, which is worth fixing so the warning can live next to the thing it warns a
 4. The assembler gate builds the tree. Do not read the byte count as a measure of what the guard adds: the first
    guard moved it +4 and the second moved it -8, because apktool's output size is zip and alignment noise around the
    dex, not an instruction count. The count is a fingerprint of the tree that assembled, nothing more.
+
+## When prose and a generated table disagree, the table wins
+
+Three times in one night a sentence in a register row was wider than the table it came from: a site named as
+raw that the census had as escaped (`wl/p.smali:81`, escaped through `xm/f.Q` at `:56`), a family counted as
+three when it was two, and a verdict carried forward after a patch had changed it. Each time the table was
+right and the prose was a memory of the table.
+
+The rule: a generated table is the record; a sentence about it is a claim about the record, and when the two
+disagree the table wins until a reading of the code says otherwise. The reading is what gets written down,
+in the row, with the line that settles it.
