@@ -9,13 +9,13 @@
 # setting a person can type), "user-settings" (a Settings row another app or the user can write),
 # "internal" (a storage path this app computes), "constant" (a static field or a literal), "unknown"
 # (not read yet). Unknown is the honest value for the rows nobody has opened; it is not a pass.
-smali_classes3/cm/b.smali	 LIKE \'	raw	unknown
-smali_classes3/cm/b.smali	, \'/\', \'\')), \'\') ) LIKE \'	raw	unknown
-smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomeStatusLogValue.smali	mime_type IS NOT NULL AND _data LIKE \'	escaped	unknown
+smali_classes3/cm/b.smali	 LIKE \'	raw	constant
+smali_classes3/cm/b.smali	, \'/\', \'\')), \'\') ) LIKE \'	raw	constant
+smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomeStatusLogValue.smali	mime_type IS NOT NULL AND _data LIKE \'	escaped	user
 smali_classes3/di/a.smali	_data LIKE \'	raw	constant
-smali_classes3/di/g.smali	 LIKE \'	raw	unknown
-smali_classes3/di/i0.smali	_data LIKE \'	raw	unknown
-smali_classes3/di/k0.smali	_data LIKE \'	escaped	unknown
+smali_classes3/di/g.smali	 LIKE \'	raw	constant
+smali_classes3/di/i0.smali	_data LIKE \'	raw	internal
+smali_classes3/di/k0.smali	_data LIKE \'	escaped	user
 smali_classes3/ei/b.smali	 LIKE \'	escaped	unknown
 smali_classes3/ei/b.smali	 LIKE \'%	raw	unknown
 smali_classes3/ei/b.smali	 LIKE \'%.	escaped	unknown
