@@ -56,5 +56,6 @@ the row should say so.
 2. The api-ownership gate's app-code count falls by one, and the baseline entry for that site is deleted. A guard that
    does not shrink `tools/api-app-baseline.txt` has not landed.
 3. The patch applies at zero offset under `-F0` (dry run against a copy of the patched tree with the file reverted).
-4. The assembler gate builds the tree, and the byte count moves by what the guard adds - four bytes for
-   `e7/t.<init>`'s `sget`/`const/16`/`if-lt`/label.
+4. The assembler gate builds the tree. Do not read the byte count as a measure of what the guard adds: the first
+   guard moved it +4 and the second moved it -8, because apktool's output size is zip and alignment noise around the
+   dex, not an instruction count. The count is a fingerprint of the tree that assembled, nothing more.
