@@ -13,4 +13,3 @@
 # the gate can tell a known site from a new one while F-094 tracks guarding them, and the rule that this file may
 # only shrink means they leave it one at a time as F-094 lands.
 smali_classes3/sg/z.smali:364 java/lang/ClassValue->get(Ljava/lang/Class;)Ljava/lang/Object;
-smali_classes3/ao/d.smali:2382 android/widget/TextView->setLineHeight(IF)V

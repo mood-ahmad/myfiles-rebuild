@@ -1,0 +1,25 @@
+diff --git a/smali_classes3/ao/d.smali b/smali_classes3/ao/d.smali
+--- a/smali_classes3/ao/d.smali
++++ b/smali_classes3/ao/d.smali
+@@ -2377,8 +2377,20 @@
+ .end method
+ 
+ .method public static h0(Landroid/widget/TextView;IF)V
+-    .locals 0
++    .locals 2
+ 
++    # The line-height setter below is API 34 and this port's floor is 33. Below the floor there is no equivalent call
++    # to fall back to, so the shim does nothing and the text keeps the default spacing - a visual difference the user
++    # can see, chosen over a NoSuchMethodError out of every text layout that sets a line height (F-094).
++    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v1, 0x22
++
++    if-ge v0, v1, :cond_set_line_height
++
++    return-void
++
++    :cond_set_line_height
+     invoke-virtual {p0, p1, p2}, Landroid/widget/TextView;->setLineHeight(IF)V
+ 
+     return-void
