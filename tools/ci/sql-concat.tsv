@@ -6,7 +6,7 @@
 # not move it.
 smali_classes3/cm/b.smali	 LIKE \'	raw
 smali_classes3/cm/b.smali	, \'/\', \'\')), \'\') ) LIKE \'	raw
-smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomeStatusLogValue.smali	mime_type IS NOT NULL AND _data LIKE \'	raw
+smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomeStatusLogValue.smali	mime_type IS NOT NULL AND _data LIKE \'	escaped
 smali_classes3/di/a.smali	_data LIKE \'	raw
 smali_classes3/di/g.smali	 LIKE \'	raw
 smali_classes3/di/i0.smali	_data LIKE \'	raw

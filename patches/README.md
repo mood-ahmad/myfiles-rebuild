@@ -68,3 +68,4 @@ only applies after another patch to the same file is rejected: fold the hunks in
 | 60 | `smali_fileprovider_authority.patch` | b.smali, AudioViewerActivity$onDestroy$1.smali +5 | Audit batch: FileProvider authority, verifier rawValue check, safe signing, honest README |
 | 61 | `smali_classes3_name_check_unknown_is_collision.patch` | f.smali | Compress: never let an unresolved name check authorise the write, and never leave the half-written archive |
 | 62 | `smali_classes3_ListBehavior_init_list_padding.patch` | ListBehavior.smali | api34 sort row: initialise the path-bar top decoration when the RecyclerView is built, not from an inset callback |
+| 116 | `smali_classes3_home_status_log_value_sql_escape.patch` | HomeStatusLogValue.smali | F-099: the folder path concatenated into `_data LIKE` now goes through `xm/f.P`, the escape the search builder uses |
