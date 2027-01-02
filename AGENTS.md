@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: f03a694f7f0b3217f168ae245c25e653a30041f1 -->
+<!-- state_commit: dfd463ed390181251ce50643a4847fca9a5dbc06 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1474,6 +1474,7 @@ this one:
 - `docs/audit-cycle1.md` - the first audit's findings, kept as history.
 - `docs/audit-audit4.md` - the fourth audit's register: one row per finding and per area swept, 61 rows,
 - `docs/census-dataflow-delta.md` - the 66 rows the prototype moves, with the instruction that decided each; unclassified working record, nothing applied to the census.
+- `docs/gate-proofs.md` - every gate in `verify.sh`, broken on purpose in a scratch tree, with the red output and the restore: the measurement the 53-gate / 43-proved number never had. Batch 1 covers steps 1, 3d, 3g, 3h, 3k, 3l and 3q, all seven red on the break and green after restore; the remaining steps are listed by number, including the two this box cannot prove.
 - `docs/census-dataflow-design.md` - the resource census rewrite: the graph and the transfer function it is built from, the six prototype bugs the five-row harness found, and the acceptance test as a number. Read it before touching the census.
   and the coverage claim the rest of this work is measured against.
 - `docs/brief-2027-01-01.md` - the one-page state of the branch: what is built, what is proved, what is
