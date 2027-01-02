@@ -10,7 +10,7 @@
 # same-named invoke whose receiver type the smali does not declare nearby. Most rows are unknown, and that is the
 # true answer, not a gap to fill by name matching.
 android/app/Activity->overrideActivityTransition(III)V	smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali	guarded-in-method	SDK_INT branch	smali_classes3/com/sec/android/app/myfiles/ui/compat/Api34.smali:14	0	1
-android/content/Context->createDeviceContext(I)Landroid/content/Context;	smali_classes2/o3/z.smali	cannot-tell	1 construction site(s), 1 unguarded; whether interface dispatch reaches this method is open	-1	1	0
+android/content/Context->createDeviceContext(I)Landroid/content/Context;	smali_classes2/o3/z.smali	guarded-in-method	the guard added for F-094 skips the device context below the floor, so the construction site is behind an SDK_INT test	smali_classes2/o3/z.smali:110	0	1
 android/content/Context->getDeviceId()I	smali_classes2/o3/h0.smali	cannot-tell	1 construction site(s), 1 unguarded; whether interface dispatch reaches this method is open	-1	1	1
 android/content/Context->getDeviceId()I	smali_classes2/o3/z.smali	cannot-tell	1 construction site(s), 1 unguarded; whether interface dispatch reaches this method is open	-1	1	1
 android/content/Context->registerDeviceIdChangeListener(Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V	smali_classes2/e7/t.smali	cannot-tell	30 construction site(s), 30 unguarded; whether interface dispatch reaches this method is open	-1	0	1

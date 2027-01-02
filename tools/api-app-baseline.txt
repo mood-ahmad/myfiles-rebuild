@@ -14,6 +14,3 @@
 # only shrink means they leave it one at a time as F-094 lands.
 smali_classes3/sg/z.smali:364 java/lang/ClassValue->get(Ljava/lang/Class;)Ljava/lang/Object;
 smali_classes3/ao/d.smali:2382 android/widget/TextView->setLineHeight(IF)V
-smali_classes2/o3/z.smali:107 android/content/Context->getDeviceId()I
-smali_classes2/o3/z.smali:114 android/content/Context->createDeviceContext(I)Landroid/content/Context;
-smali_classes2/o3/z.smali:235 android/media/AudioTrack$Builder->setContext(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;

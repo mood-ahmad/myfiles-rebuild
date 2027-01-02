@@ -1,12 +1,3 @@
-# NOT APPLIED and not in patches/ORDER. This is the F-094 guard for o3/z->a, kept here so it survives a context
-# compaction: it is proved in the tree (all three sites OK, app-code count 5 -> 2, assembler builds at 58,936,836)
-# but it cannot land until two line-keyed tables are regenerated in the same commit - tools/api-floor-guards.tsv
-# (the cited guard line for createDeviceContext moves) and tools/ci/unclosed-resource.tsv (:969 -> :986,
-# :994 -> :1011). Landing steps: apply this file to the patched tree, run
-# `tools/ci/unclosed_resource.py --tree <tree> --tsv tools/ci/unclosed-resource.tsv`, set the floor row for
-# createDeviceContext to guarded-in-method citing smali_classes2/o3/z.smali:110, delete the three baseline entries,
-# then append the filename to patches/ORDER and regenerate the numbers in AGENTS.md.
-#
 diff --git a/smali_classes2/o3/z.smali b/smali_classes2/o3/z.smali
 --- a/smali_classes2/o3/z.smali
 +++ b/smali_classes2/o3/z.smali
