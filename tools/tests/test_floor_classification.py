@@ -10,6 +10,10 @@ import sys
 import tempfile
 import unittest
 
+TOOLS_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(TOOLS_DIR, "guards"))
+import check_floor_classification
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK = os.path.join(ROOT, "tools", "guards", "check_floor_classification.py")
 
@@ -62,6 +66,22 @@ class FloorClassificationTests(unittest.TestCase):
             got = run([BASE], [BASE + "\tguarded-in-method\tSDK_INT branch\tsmali_classes2/a/b.smali:2\t0\t0"], tree=tree)
             self.assertEqual(1, got.returncode)
             self.assertIn("no longer carries a guard mechanism", got.stdout)
+
+
+class MechanismPatternTests(unittest.TestCase):
+    """A guard on an API level is written with a comparison, and the cited line may be that comparison.
+
+    This gate refused a guard that check_guards.judge had already accepted, because its mechanism pattern listed
+    if-eqz and if-nez but none of the comparison forms - so citing the `if-lt` line answered "no longer carries a
+    guard mechanism" while the guard was right there. F-094's o3/z guard hit it three times in a row.
+    """
+
+    def test_comparison_forms_count_as_a_mechanism(self):
+        for line in ("    if-lt v3, v4, :cond_2", "    if-ge v3, v4, :cond_do", "    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I"):
+            self.assertTrue(check_floor_classification.MECHANISM.search(line), line)
+
+    def test_an_ordinary_instruction_is_not_a_mechanism(self):
+        self.assertFalse(check_floor_classification.MECHANISM.search("    invoke-virtual {v0}, Landroid/content/Context;->getDeviceId()I"))
 
 
 if __name__ == "__main__":

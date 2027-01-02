@@ -33,7 +33,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 VERDICTS = ("guarded-in-method", "guarded-at-caller", "guarded-by-construction", "no-guard-in-method",
             "no-guard-in-callers", "unguarded-app-caller", "cannot-tell", "unknown")
-MECHANISM = re.compile(r"SDK_INT|sget-boolean|Class;->forName|if-eqz|if-nez|try_start|catch")
+MECHANISM = re.compile(r"SDK_INT|sget-boolean|Class;->forName|if-eqz|if-nez|if-lt|if-ge|if-le|if-gt|try_start|catch")
+# The comparison forms are here because a guard on an API level is written with one of them: `if-lt vX, vY, :skip`
+# below the floor, `if-ge` at or above. Without them this gate rejected a guard that `check_guards.judge` had
+# already accepted, and the only visible symptom was "no longer carries a guard mechanism" naming the branch line.
 
 
 def rows(path):
