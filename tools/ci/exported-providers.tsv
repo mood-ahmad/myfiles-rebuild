@@ -1,0 +1,42 @@
+# Exported content providers, by entry point: what each one does about the caller.
+# provider<TAB>entry<TAB>verdict<TAB>what it calls
+#   verdict "no-check"     - nothing in the method asks who is calling
+#           "reads-caller" - it calls getCallingPackage and does not enforce on it (read: logged)
+#           "checks"       - it calls a permission check
+# Measured 2027-01-02 against the 6 providers exported without a permission. This is a census, not a
+# verdict about exploitability: it says which methods look at the caller at all.
+com.sec.android.app.myfiles.external.providers.MyFilesProvider	call	reads-caller	getCallingPackage
+com.sec.android.app.myfiles.external.providers.MyFilesProvider	delete	no-check	-
+com.sec.android.app.myfiles.external.providers.MyFilesProvider	getType	no-check	-
+com.sec.android.app.myfiles.external.providers.MyFilesProvider	insert	no-check	-
+com.sec.android.app.myfiles.external.providers.MyFilesProvider	query	reads-caller	getCallingPackage
+com.sec.android.app.myfiles.external.providers.MyFilesProvider	update	no-check	-
+com.sec.android.app.myfiles.presenter.providers.MeridianProvider	call	reads-caller	getCallingPackage
+com.sec.android.app.myfiles.presenter.providers.MeridianProvider	delete	no-check	-
+com.sec.android.app.myfiles.presenter.providers.MeridianProvider	getType	no-check	-
+com.sec.android.app.myfiles.presenter.providers.MeridianProvider	insert	no-check	-
+com.sec.android.app.myfiles.presenter.providers.MeridianProvider	query	no-check	-
+com.sec.android.app.myfiles.presenter.providers.MeridianProvider	update	no-check	-
+com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeMediaUsageProvider	delete	no-check	-
+com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeMediaUsageProvider	getType	no-check	-
+com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeMediaUsageProvider	insert	no-check	-
+com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeMediaUsageProvider	query	no-check	-
+com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeMediaUsageProvider	update	no-check	-
+com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider	call	reads-caller	getCallingPackage
+com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider	delete	no-check	-
+com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider	getType	no-check	-
+com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider	insert	no-check	-
+com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider	query	no-check	-
+com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider	update	no-check	-
+com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider	delete	no-check	-
+com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider	getType	no-check	-
+com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider	insert	no-check	-
+com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider	query	no-check	-
+com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider	query	no-check	-
+com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider	update	no-check	-
+com.samsung.android.sdk.bixby2.provider.CapsuleProvider	call	no-check	-
+com.samsung.android.sdk.bixby2.provider.CapsuleProvider	delete	no-check	-
+com.samsung.android.sdk.bixby2.provider.CapsuleProvider	getType	no-check	-
+com.samsung.android.sdk.bixby2.provider.CapsuleProvider	insert	no-check	-
+com.samsung.android.sdk.bixby2.provider.CapsuleProvider	query	no-check	-
+com.samsung.android.sdk.bixby2.provider.CapsuleProvider	update	no-check	-
