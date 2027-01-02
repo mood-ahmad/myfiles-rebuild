@@ -16,12 +16,12 @@ diff --git a/smali_classes3/qh/l.smali b/smali_classes3/qh/l.smali
  
 +    # This builder is handed the Context and never asked it for the show-hidden setting: k defaults to false,
 +    # so every list it built excluded dot files however the switch was set (P-43). The read happens here, at
-+    # query time, from the same preference the settings switch writes.
++    # query time, from the same preference the settings switch writes; v13 is dead at both sites and
 +    invoke-static {p0}, Lhv/c;->I(Landroid/content/Context;)Z
 +
-+    move-result v25
++    move-result v13
 +
-+    iput-boolean v25, v3, Lug/g;->k:Z
++    iput-boolean v13, v3, Lug/g;->k:Z
 +
      iput v0, v3, Lug/g;->d:I
  
@@ -60,9 +60,9 @@ diff --git a/smali_classes3/qh/l.smali b/smali_classes3/qh/l.smali
 +    # The second construction in this method, same omission and same fix (P-43).
 +    invoke-static {p0}, Lhv/c;->I(Landroid/content/Context;)Z
 +
-+    move-result v25
++    move-result v13
 +
-+    iput-boolean v25, v1, Lug/g;->k:Z
++    iput-boolean v13, v1, Lug/g;->k:Z
 +
      if-eqz v4, :cond_18
  
