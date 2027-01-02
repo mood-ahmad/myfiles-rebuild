@@ -1,50 +1,49 @@
 # Every LIKE clause in the tree that is built by concatenation.
-# file<TAB>clause<TAB>verdict - verdict is "escaped" when the method that builds the clause calls
-# xm/f.P or xm/f.Q (the quote escape), "raw" when it does not. Raw is not "allowed": it is
-# "counted and not yet read". check_sql_concat.py refuses a site that is not here, a row with no
-# site, and a verdict that changed. Keyed by clause text, not by line, so edits above a site do
-# not move it.
-#
-# The fourth column is provenance: what the appended value is, read to its origin - "user" (a name or a
-# setting a person can type), "user-settings" (a Settings row another app or the user can write),
-# "internal" (a storage path this app computes), "constant" (a static field or a literal),
-# "model" (a field of the app's own query object, origin not traced), "unknown"
-# (not read yet). Unknown is the honest value for the rows nobody has opened; it is not a pass.
-smali_classes3/cm/b.smali	 LIKE \'	raw	constant
-smali_classes3/cm/b.smali	, \'/\', \'\')), \'\') ) LIKE \'	raw	constant
-smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomeStatusLogValue.smali	mime_type IS NOT NULL AND _data LIKE \'	escaped	user
-smali_classes3/di/a.smali	_data LIKE \'	raw	constant
-smali_classes3/di/g.smali	 LIKE \'	raw	constant
-smali_classes3/di/i0.smali	_data LIKE \'	raw	internal
-smali_classes3/di/k0.smali	_data LIKE \'	escaped	user
-smali_classes3/ei/b.smali	 LIKE \'	escaped	model
-smali_classes3/ei/b.smali	 LIKE \'%	raw	model
-smali_classes3/ei/b.smali	 LIKE \'%.	escaped	model
-smali_classes3/ei/b.smali	 LIKE \'%/	escaped	model
-smali_classes3/ei/b.smali	 NOT LIKE \'%	escaped	model
-smali_classes3/ei/b.smali	bucket_display_name LIKE \'%	escaped	model
-smali_classes3/fi/b.smali	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	escaped	unknown
-smali_classes3/gi/f.smali	_size>=1000000 AND _data LIKE \'	raw	unknown
-smali_classes3/hj/k.smali	_data LIKE \'	raw	unknown
-smali_classes3/hv/c.smali	_data LIKE \'	escaped	unknown
-smali_classes3/ji/e.smali	((media_type=1) AND (_data LIKE \'	raw	user-settings
-smali_classes3/ji/e.smali	AND _data NOT LIKE \'	raw	user-settings
-smali_classes3/oj/g.smali	 AND name LIKE \'	raw	unknown
-smali_classes3/pg/b.smali	_data NOT LIKE \'	raw	internal
-smali_classes3/qh/c.smali	_data LIKE \'	raw	unknown
-smali_classes3/qh/h.smali	 AND (_data LIKE \'	raw	unknown
-smali_classes3/qh/h.smali	) LIKE \'%.	raw	unknown
-smali_classes3/qh/i.smali	 LIKE \'	raw	user
-smali_classes3/qh/i.smali	 LIKE \'%	raw	user
-smali_classes3/qh/i.smali	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	raw	constant
-smali_classes3/qh/l.smali	_data LIKE \'	raw	unknown
-smali_classes3/rh/a.smali	 LIKE \'	raw	constant
-smali_classes3/rh/a.smali	 LIKE \'%.	raw	constant
-smali_classes3/rh/a.smali	(_data  LIKE \'	raw	constant
-smali_classes3/rl/f.smali	_data LIKE \'	raw	unknown
-smali_classes3/sh/a.smali	(relative_path LIKE \'	raw	unknown
-smali_classes3/tl/p.smali	, \'/\', \'\')), \'\') ) LIKE \'	raw	unknown
-smali_classes3/tl/p.smali	mime_type LIKE \'	raw	unknown
-smali_classes3/tl/q1.smali	is_cloud IN (1,3) AND original_path LIKE \'	raw	constant
-smali_classes3/wl/p.smali	_data LIKE \'%	escaped	unknown
-smali_classes3/yf/a.smali	(relative_path LIKE \'	raw	unknown
+# file<TAB>method<TAB>clause<TAB>verdict<TAB>provenance
+#   verdict    - "escaped" when the method that builds the clause calls xm/f.P or xm/f.Q, "raw" when it does not
+#   provenance - what the appended value is, read to its origin: "user" (a name or a setting a person can
+#                type), "user-settings" (a Settings row another app or the user can write), "internal" (a
+#                storage path this app computes), "constant" (a static field or a literal), "model" (a field
+#                of the app's own query object, origin not traced), "unknown" (not read yet - not a pass)
+# Keyed by file, method and clause, never by line: two methods in one file can build the same clause text,
+# and inserting a line above a site moves its line number without moving the clause.
+smali_classes3/cm/b.smali	.method public static d(Lrm/d;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;	 LIKE \'	raw	constant
+smali_classes3/cm/b.smali	.method public static d(Lrm/d;Ljava/lang/String;Ljava/lang/String;I)Ljava/lang/String;	, \'/\', \'\')), \'\') ) LIKE \'	raw	constant
+smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomeStatusLogValue.smali	.method private final getFolderCountAndSizeStatusLog(Ltg/d;Ljava/lang/String;JJD)Ljava/lang/String;	mime_type IS NOT NULL AND _data LIKE \'	escaped	user
+smali_classes3/di/a.smali	.method public static a(Lrm/d;)Ljava/lang/String;	_data LIKE \'	raw	constant
+smali_classes3/di/g.smali	.method public static d(Lrm/d;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	 LIKE \'	raw	constant
+smali_classes3/di/i0.smali	.method public final x(Lug/i;)Landroid/database/Cursor;	_data LIKE \'	raw	internal
+smali_classes3/di/k0.smali	.method public final F(Ljava/lang/String;)[J	_data LIKE \'	escaped	user
+smali_classes3/di/k0.smali	.method public final G(Ljava/lang/Object;Ljava/lang/String;)Ljava/util/ArrayList;	_data LIKE \'	escaped	user
+smali_classes3/ei/b.smali	.method public final H(Ljava/util/ArrayList;Lug/f;ILek/c;)V	 LIKE \'	escaped	model
+smali_classes3/ei/b.smali	.method public final H(Ljava/util/ArrayList;Lug/f;ILek/c;)V	 LIKE \'%	escaped	model
+smali_classes3/ei/b.smali	.method public final H(Ljava/util/ArrayList;Lug/f;ILek/c;)V	 LIKE \'%.	escaped	model
+smali_classes3/ei/b.smali	.method public final H(Ljava/util/ArrayList;Lug/f;ILek/c;)V	 LIKE \'%/	escaped	model
+smali_classes3/ei/b.smali	.method public final H(Ljava/util/ArrayList;Lug/f;ILek/c;)V	 NOT LIKE \'%	escaped	model
+smali_classes3/ei/b.smali	.method public final H(Ljava/util/ArrayList;Lug/f;ILek/c;)V	bucket_display_name LIKE \'%	escaped	model
+smali_classes3/fi/b.smali	.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	escaped	user
+smali_classes3/gi/f.smali	.method public final b(Ljava/util/HashMap;)V	_size>=1000000 AND _data LIKE \'	raw	model
+smali_classes3/hj/k.smali	.method public n(ILjava/lang/String;)Ljava/lang/String;	_data LIKE \'	raw	model
+smali_classes3/hv/c.smali	.method public static A(Ljava/lang/String;)Ljava/lang/String;	_data LIKE \'	escaped	user
+smali_classes3/ji/e.smali	.method public final f(Ljava/util/ArrayList;)Ljava/lang/String;	((media_type=1) AND (_data LIKE \'	raw	user-settings
+smali_classes3/ji/e.smali	.method public final f(Ljava/util/ArrayList;)Ljava/lang/String;	AND _data NOT LIKE \'	raw	user-settings
+smali_classes3/oj/g.smali	.method public final o(Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;	 AND name LIKE \'	raw	user
+smali_classes3/pg/b.smali	.method static constructor <clinit>()V	_data NOT LIKE \'	raw	internal
+smali_classes3/qh/c.smali	.method public n(ILjava/lang/String;)Ljava/lang/String;	_data LIKE \'	raw	model
+smali_classes3/qh/h.smali	.method public static c(Lxm/h;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	 AND (_data LIKE \'	raw	user
+smali_classes3/qh/h.smali	.method public static c(Lxm/h;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	) LIKE \'%.	raw	model
+smali_classes3/qh/i.smali	.method public c(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	 LIKE \'	escaped	user
+smali_classes3/qh/i.smali	.method public e(I)[Ljava/lang/Long;	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	raw	constant
+smali_classes3/qh/i.smali	.method public g()V	parent = 0 AND is_cloud IN (1,3) AND original_path LIKE \'	raw	constant
+smali_classes3/qh/i.smali	.method public static a(Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;)V	 LIKE \'%	escaped	user
+smali_classes3/qh/l.smali	.method public static d()Ljava/lang/String;	_data LIKE \'	raw	internal
+smali_classes3/rh/a.smali	.method public a(I)Ljava/lang/String;	(_data  LIKE \'	raw	constant
+smali_classes3/rh/a.smali	.method public b(Ljava/lang/String;Ljava/lang/StringBuilder;Ljava/lang/String;Ljava/lang/String;Z)[Ljava/lang/String;	 LIKE \'%.	raw	constant
+smali_classes3/rh/a.smali	.method public final g(ILjava/lang/StringBuilder;Lek/c;Ljava/lang/String;)V	 LIKE \'	escaped	constant
+smali_classes3/rl/f.smali	.method public final d()V	_data LIKE \'	raw	model
+smali_classes3/sh/a.smali	.method public final invoke(Ljava/lang/Object;)Ljava/lang/Object;	(relative_path LIKE \'	raw	model
+smali_classes3/tl/p.smali	.method public final d(Landroid/content/Context;Landroid/widget/TextView;Lbh/h;)V	, \'/\', \'\')), \'\') ) LIKE \'	raw	model
+smali_classes3/tl/p.smali	.method public final d(Landroid/content/Context;Landroid/widget/TextView;Lbh/h;)V	mime_type LIKE \'	raw	model
+smali_classes3/tl/q1.smali	.method public static b(Landroid/content/Context;Ljava/util/List;)[J	is_cloud IN (1,3) AND original_path LIKE \'	raw	constant
+smali_classes3/wl/p.smali	.method public static c(Landroid/content/Context;Lbh/h;)Ltq/k;	_data LIKE \'%	escaped	model
+smali_classes3/yf/a.smali	.method public w(Ljava/lang/String;Ljava/util/ArrayList;)Ljava/lang/String;	(relative_path LIKE \'	raw	model
