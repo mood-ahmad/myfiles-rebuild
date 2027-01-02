@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 074f6051f074cd181232e4222e7ebcc2b1ade385 -->
+<!-- state_commit: 24cb706a22768608885044120e9a554c04f8fa9f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1906,6 +1906,19 @@ diffs against it.
   read inside a try/catch and the counter still saw them, because the call site is the defect.
 - **A fallback that is worse than the crash it replaces**: an accessibility wrapper answered with an empty
   action list, so TalkBack silently stopped describing the list instead of failing loudly.
+
+## Registers are typed at run time, not at build time
+
+A `move-result-object pX` changes what `pX` is: in `MainActivity.afterAcquirePermissions` the base stores
+`getController()`'s result into `p0`, so by the end of the method `p0` is a `jk.o` and not the activity. A hunk that
+then calls `invoke-virtual {p0}, Landroid/app/Activity;->getIntent()` assembles, applies, lands, passes every check in
+`build.sh`, and fails the dex verifier on the device with `'this' argument 'Reference: jk.o' not instance of
+'Reference: android.app.Activity'` (run `53234271577`, row `P-41`).
+
+So: before adding a hunk to a method, read the whole method and know what each register holds at that point; if the
+method overwrites a parameter register, keep the value you need in a local of your own (that is what `v2` is for in
+`afterAcquirePermissions`). Nothing in this pipeline catches the mistake for you - `apktool b` assembles, it does not
+verify - so the first proof is a device run, and the run is read for `VerifyError` before anything is claimed.
 
 ## What we take from his branches
 
