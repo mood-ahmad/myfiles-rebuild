@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: e2a5731111780b6d4a3c09fce8375aa36bdbd676 -->
+<!-- state_commit: ad4880dba70c3fb89b2fb2294aa1959f2aac7bdf -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1844,12 +1844,12 @@ pushed to `origin/port5` as of `9eb21677`; before that the only copies outside t
 conflicted (this one, `patches/ORDER`, `tools/ci/file-ops.sh`, `tools/tests/test_file_ops.py`), and the merge commit
 records how each was resolved.
 
-**The numbers, and where each lives.** 114 patches, all applying at zero offset under `patches/apply.sh` (dry-run
+**The numbers, and where each lives.** 115 patches, all applying at zero offset under `patches/apply.sh` (dry-run
 first, `-F0`, an offset is a failure). 53 gates in `tools/ci/gate-census.tsv`, 43 of them proved to fail by
 breaking the thing they guard. 91 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
---api-level 33`), and for this branch's 114 patches it is **58,936,839 bytes**, measured 2027-01-02 on the tree those
+--api-level 33`), and for this branch's 115 patches it is **58,936,875 bytes**, measured 2027-01-02 on the tree those
 patches produce; resources, signing, dex verification and runtime are not verified and **no device
 has run any of it**.
 

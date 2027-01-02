@@ -1,0 +1,39 @@
+diff --git a/smali_classes3/an/f.smali b/smali_classes3/an/f.smali
+--- a/smali_classes3/an/f.smali
++++ b/smali_classes3/an/f.smali
+@@ -186,11 +186,15 @@
+ 
+     invoke-direct/range {v0 .. v6}, Lan/c;-><init>(JLcom/samsung/android/app/networkstoragemanager/libsupport/NetworkStorageType;ILandroid/os/Bundle;Lan/b;)V
+ 
++    # The pool is created per call and nothing shut it down, so every network-storage request left a thread behind
++    # for its idle timeout (F-096). v6 is free after the an/c constructor above, so it holds the pool while the
++    # Future takes p0, and each of the three exits below shuts it down - the two catch arms return an empty Bundle
++    # and would otherwise leak the same way the normal path did.
+     invoke-static {}, Ljava/util/concurrent/Executors;->newCachedThreadPool()Ljava/util/concurrent/ExecutorService;
+ 
+-    move-result-object p0
++    move-result-object v6
+ 
+-    invoke-interface {p0, v0}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
++    invoke-interface {v6, v0}, Ljava/util/concurrent/ExecutorService;->submit(Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
+ 
+     move-result-object p0
+ 
+@@ -206,6 +210,8 @@
+     .catch Ljava/lang/InterruptedException; {:try_start_0 .. :try_end_0} :catch_1
+     .catch Ljava/util/concurrent/ExecutionException; {:try_start_0 .. :try_end_0} :catch_0
+ 
++    invoke-interface {v6}, Ljava/util/concurrent/ExecutorService;->shutdown()V
++
+     return-object p0
+ 
+     :catch_0
+@@ -221,6 +227,8 @@
+     invoke-direct {p0}, Landroid/os/Bundle;-><init>()V
+ 
+     :goto_2
++    invoke-interface {v6}, Ljava/util/concurrent/ExecutorService;->shutdown()V
++
+     return-object p0
+ 
+     :cond_0
