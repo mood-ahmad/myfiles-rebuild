@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.sma
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateWorker.smali
-@@ -0,0 +1,307 @@
+@@ -0,0 +1,317 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/menu/UpdateWorker;
 +.super Ljava/lang/Object;
 +.source "UpdateWorker.java"
@@ -195,6 +195,16 @@ new file mode 100644
 +
 +    const-string v2, "android.intent.action.VIEW"
 +
++    # The URL comes from the update manifest, which is a file on a branch: whoever can write that
++    # branch would otherwise choose where this notification sends the user. Pin the destination to this
++    # project's own pages and fall back to the releases list for anything else. (Android still refuses to
++    # install an APK signed with another key, so this is about where a tap can go, not about installs.)
++    const-string v3, "https://github.com/mood-ahmad/myfiles-rebuild/"
++    invoke-virtual {p3, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++    move-result v3
++    if-nez v3, :url_ok
++    const-string p3, "https://github.com/mood-ahmad/myfiles-rebuild/releases"
++    :url_ok
 +    invoke-static {p3}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 +
 +    move-result-object v3
