@@ -119,6 +119,30 @@ class ApiOwnershipGuardTests(unittest.TestCase):
         self.assertIn("SITE", out)
         self.assertIn("okhttp3/Foo.smali", out)
 
+    OBFUSCATED_BODY = """.method public run()V
+    .locals 3
+    invoke-static {}, Lcom/sec/android/app/myfiles/Foo;->bar()V
+    invoke-virtual {v2}, Landroid/view/View;->newApi()V
+    return-void
+.end method
+"""
+
+    def test_obfuscated_class_that_references_the_app_is_app_code(self):
+        """The app is shrunk and repackaged, so a path prefix cannot tell its own code from a library.
+
+        Before this rule, e7/, mq/, ov/ and the rest counted as "unattributed", and the gate printed
+        "APP CODE 0" while the app made seven unguarded API-34 calls (register F-093, F-094).
+        """
+        result, out, _ = self.run_checker(self.OBFUSCATED_BODY, rel="e7/t.smali")
+        self.assertEqual(result, 1)
+        self.assertIn("APP CODE      1", out)
+
+    def test_known_library_that_references_the_app_stays_a_library(self):
+        """The SCS SDK ships inside the APK and calls back into the app; that is not this app's ledger."""
+        result, out, _ = self.run_checker(self.OBFUSCATED_BODY, rel="com/samsung/android/sdk/scs/ai/x.smali")
+        self.assertEqual(result, 0)
+        self.assertIn("APP CODE      0", out)
+
 
 if __name__ == "__main__":
     unittest.main()

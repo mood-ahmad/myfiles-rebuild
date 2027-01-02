@@ -113,7 +113,11 @@ which is why it is written down twice:
   `ov/`, most of the tree) is *unattributed*, not app code. The same API-34 read in `e7/i.smali` was green twice
   before the break moved into `UploadSession.smali`. The file states the rule deliberately, and `--fail-unattributed`
   is the flag that would widen it; `verify.sh` does not pass that flag. That is a scope limit of the gate, recorded
-  here so nobody reads "APP CODE 0" as "no app code reaches a new API".
+  here so nobody reads "APP CODE 0" as "no app code reaches a new API". It was closed the same day by widening
+  `classify()` instead of pulling that flag: a class now counts as app code when its own code references the app
+  package, with the library prefixes checked first so the SCS SDK stays a library. The app-code count went from 0
+  to 7, and the seven are unguarded API-34 calls nobody had counted - register F-094. That is what this census is
+  for: the gate was green and the app was calling seven members its own floor does not have.
 - **A gate that reads git history cannot be broken in a tree.** Step 3e measures commits, not files, so the break had
   to be a commit, and it had to be made where it could not touch the measured repository - a throwaway clone. The
   measured tree stayed green through the whole proof, which is the same discipline as `cp -al` for tree gates.

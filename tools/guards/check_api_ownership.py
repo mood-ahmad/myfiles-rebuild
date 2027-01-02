@@ -92,13 +92,52 @@ def guarded_site(tree, rel, lineno, required_api, kind="member"):
     return verdict == "OK"
 
 
-def classify(rel_path):
+_APP_REFERENCING = {}
+
+
+def app_referencing_files(tree):
+    """Files whose code references the app's own package, whatever their package is called.
+
+    APP_PACKAGE covers the unobfuscated app only. The tree is shrunk and repackaged, so most of the app's own
+    logic lives in roots (e7/, mq/, ov/, ...) that a path prefix cannot tell from a third-party library - and
+    counting them as "unattributed" made "APP CODE 0" read as "nothing in the app reaches a new API", which was
+    wrong (register F-093). The test that separates them is what the code calls: a class that references
+    Lcom/sec/android/app/myfiles is the app's own code. Measured when the rule was added: of the 27 unattributed
+    sites above floor 33, 7 sit in such files and 20 are credential/HTTP plumbing that do not.
+    """
+    global _APP_REFERENCING
+    key = os.path.abspath(tree)
+    if key not in _APP_REFERENCING:
+        marker = "L" + APP_PACKAGE.rstrip("/") + "/"
+        found = set()
+        for root, _dirs, names in os.walk(tree):
+            for name in names:
+                if not name.endswith(".smali"):
+                    continue
+                path = os.path.join(root, name)
+                try:
+                    with open(path, encoding="utf-8", errors="replace") as fh:
+                        text = fh.read()
+                except OSError:
+                    continue
+                if marker in text:
+                    found.add(os.path.relpath(path, tree))
+        _APP_REFERENCING[key] = found
+    return _APP_REFERENCING[key]
+
+
+def classify(rel_path, tree=None):
     """(bucket, owner) for a file path inside the tree."""
     if APP_PACKAGE in rel_path:
         return "app", "this app"
+    # A known bundled library keeps its owner even when it references app classes: the SCS SDK ships inside the
+    # APK and calls back into the app, and counting its calls as the app's own would put SDK debt on this app's
+    # ledger. The obfuscated-roots rule below is for the code that is the app and only looks third-party.
     for prefix, owner, _why in LIBRARIES:
         if "/" + prefix in rel_path or rel_path.startswith(prefix):
             return "library", owner
+    if tree and rel_path in app_referencing_files(tree):
+        return "app", "this app (obfuscated root that references the app package)"
     return "unattributed", "unattributed"
 
 
@@ -152,7 +191,7 @@ def main(argv=None):
         if since is None or since <= args.floor:
             continue
         rel = os.path.relpath(path, args.tree)
-        bucket, owner = classify(rel)
+        bucket, owner = classify(rel, args.tree)
         rows.append((bucket, owner, rel, line, cls, meth, since, "member"))
 
     for cls, name, path, line in cal.scan_fields(args.tree, None):
@@ -160,7 +199,7 @@ def main(argv=None):
         if since is None or since <= args.floor:
             continue
         rel = os.path.relpath(path, args.tree)
-        bucket, owner = classify(rel)
+        bucket, owner = classify(rel, args.tree)
         rows.append((bucket, owner, rel, line, cls, name + ":", since, "member"))
 
     # A superclass or interface newer than the floor makes its declaring class fail
@@ -170,7 +209,7 @@ def main(argv=None):
         if since is None or since <= args.floor:
             continue
         rel = os.path.relpath(path, args.tree)
-        bucket, owner = classify(rel)
+        bucket, owner = classify(rel, args.tree)
         rows.append((bucket, owner, rel, line, cls, "<type-declaration>", since, "type"))
 
     if args.print_baseline:

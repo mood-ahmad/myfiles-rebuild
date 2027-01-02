@@ -6,3 +6,16 @@
 # EMPTY as of the commit that added the Api34 guard: the four overrideActivityTransition calls and the two
 # Stream.toList calls in the app's own package are guarded now, and the check counts a guarded call as the
 # repair, not as debt. Anything that appears here next is a regression.
+
+#
+# The seven obfuscated-app sites, recorded when the app bucket was widened to the classes that reference the app
+# package (register F-093). These are NOT exemptions. Each is an unguarded API-34 call in app code, listed here so
+# the gate can tell a known site from a new one while F-094 tracks guarding them, and the rule that this file may
+# only shrink means they leave it one at a time as F-094 lands.
+smali_classes3/sg/z.smali:364 java/lang/ClassValue->get(Ljava/lang/Class;)Ljava/lang/Object;
+smali_classes3/ao/d.smali:2382 android/widget/TextView->setLineHeight(IF)V
+smali_classes2/o3/z.smali:107 android/content/Context->getDeviceId()I
+smali_classes2/o3/z.smali:114 android/content/Context->createDeviceContext(I)Landroid/content/Context;
+smali_classes2/o3/z.smali:235 android/media/AudioTrack$Builder->setContext(Landroid/content/Context;)Landroid/media/AudioTrack$Builder;
+smali_classes2/m3/a0.smali:2166 android/content/Context->unregisterDeviceIdChangeListener(Ljava/util/function/IntConsumer;)V
+smali_classes2/e7/t.smali:474 android/content/Context->registerDeviceIdChangeListener(Ljava/util/concurrent/Executor;Ljava/util/function/IntConsumer;)V
