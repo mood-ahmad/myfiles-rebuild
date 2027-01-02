@@ -122,3 +122,4 @@ http_request_async_pool_shutdown.patch
 nl_i_scheduled_pool_shutdown.patch
 nl_m_scheduled_pool_shutdown.patch
 operation_failure_notification.patch
+e7t_device_id_guard.patch
