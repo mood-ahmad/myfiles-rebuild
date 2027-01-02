@@ -25,8 +25,8 @@ smali_classes3/fi/b.smali	.method public final invoke(Ljava/lang/Object;)Ljava/l
 smali_classes3/gi/f.smali	.method public final b(Ljava/util/HashMap;)V	_size>=1000000 AND _data LIKE \'	raw	model
 smali_classes3/hj/k.smali	.method public n(ILjava/lang/String;)Ljava/lang/String;	_data LIKE \'	raw	model
 smali_classes3/hv/c.smali	.method public static A(Ljava/lang/String;)Ljava/lang/String;	_data LIKE \'	escaped	user
-smali_classes3/ji/e.smali	.method public final f(Ljava/util/ArrayList;)Ljava/lang/String;	((media_type=1) AND (_data LIKE \'	raw	user-settings
-smali_classes3/ji/e.smali	.method public final f(Ljava/util/ArrayList;)Ljava/lang/String;	AND _data NOT LIKE \'	raw	user-settings
+smali_classes3/ji/e.smali	.method public final f(Ljava/util/ArrayList;)Ljava/lang/String;	((media_type=1) AND (_data LIKE \'	escaped	user-settings
+smali_classes3/ji/e.smali	.method public final f(Ljava/util/ArrayList;)Ljava/lang/String;	AND _data NOT LIKE \'	escaped	user-settings
 smali_classes3/oj/g.smali	.method public final o(Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;	 AND name LIKE \'	raw	user
 smali_classes3/pg/b.smali	.method static constructor <clinit>()V	_data NOT LIKE \'	raw	internal
 smali_classes3/qh/c.smali	.method public n(ILjava/lang/String;)Ljava/lang/String;	_data LIKE \'	raw	model

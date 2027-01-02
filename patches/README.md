@@ -70,3 +70,4 @@ only applies after another patch to the same file is rejected: fold the hunks in
 | 62 | `smali_classes3_ListBehavior_init_list_padding.patch` | ListBehavior.smali | api34 sort row: initialise the path-bar top decoration when the RecyclerView is built, not from an inset callback |
 | 116 | `smali_classes3_home_status_log_value_sql_escape.patch` | HomeStatusLogValue.smali | F-099: the folder path concatenated into `_data LIKE` now goes through `xm/f.P`, the escape the search builder uses |
 | 117 | `smali_classes3_di_k0_sql_escape.patch` | k0.smali | F-099: both `_data LIKE` paths in di/k0 go through `xm/f.P` before concatenation |
+| 118 | `smali_classes3_ji_e_settings_dir_sql_escape.patch` | e.smali | F-099: the screenshot directory from Settings is escaped before it is concatenated into `_data LIKE` |
