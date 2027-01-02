@@ -213,6 +213,16 @@ rc=$?
 if [ $rc -eq 0 ]; then say "close null guard" "OK ($(printf '%s\n' "$out" | tail -1))"
 else say "close null guard" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
 
+# 3q. A failed operation must reach the finish-notification builder. F-061: `qm/p.c(jh/c)` sent a failed
+#     operation straight to the broadcast at `:cond_5`, past the whole notification build, so a failed copy
+#     looked exactly like a successful one. The guard proves the failure path no longer returns without
+#     building; it does not prove the notification displays - that needs a device, and it says so.
+out=$("$PYTHON" "$ROOT/tools/guards/check_failure_notification.py" --tree "$TREE" 2>&1)
+rc=$?
+if [ $rc -eq 0 ]; then say "failure notification" "OK ($(printf '%s\n' "$out" | tail -1))"
+elif [ $rc -eq 2 ]; then say "failure notification" "skipped ($(printf '%s\n' "$out" | tail -1))"
+else say "failure notification" "FAILED"; printf '%s\n' "$out" | head -20; fail=1; fi
+
 # 4. The API-level report, when the platform's own table is available. It is not vendored (5 MB of SDK
 #    data that belongs to the SDK), so this is opt-in and its absence is stated, not silently skipped.
 if [ -n "$XML" ]; then

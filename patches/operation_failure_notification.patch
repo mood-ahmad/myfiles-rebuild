@@ -1,0 +1,17 @@
+diff --git a/smali_classes3/qm/p.smali b/smali_classes3/qm/p.smali
+--- a/smali_classes3/qm/p.smali
++++ b/smali_classes3/qm/p.smali
+@@ -414,7 +414,12 @@
+ 
+     iget-boolean v0, p1, Ljh/c;->b:Z
+ 
+-    if-nez v0, :cond_5
++    # A failed operation used to jump past the whole notification build to the broadcast at :cond_5, so a
++    # failed copy looked exactly like a successful one: the dialog closed, the list refreshed and nothing
++    # said what happened (F-061). Falling through sends it through the same builder the success path uses,
++    # with the error code from `jh/c.f` mapped by `d(ch/a)` to a `qm/u` ERROR_* status. Display needs a
++    # device; what is proved here is that the failure path no longer returns without building.
++    nop
+ 
+     iget-object p1, p1, Ljh/c;->f:Lch/c;
+ 
