@@ -142,6 +142,34 @@ library sites" - is the one that crashes. It is a finding for the next commit, n
 | 3i discarded results | **F-062** is the table it produces, same shape as 3f. It would not have caught F-044: the race drops no return value. |
 | 3j write-all | **F-063**, the defect it was written for. With 3q (F-061) and 3p (F-083), it is one of the three gates in this set written for a finding of this audit rather than for a past defect or for drift. |
 
+## Batch 4 (2027-01-02): step 6, the regression tests themselves
+
+Step 6 runs the commands the workflow runs - `python -m unittest discover -s tools/tests -p "test_*.py"` and
+`bash tools/tests/test_*.sh` - so the thing to break is a subject those tests cover, not the tests. Both breaks were
+made in the repository (this step reads the repo, not the tree) and restored immediately:
+
+| verify step | gate | what was broken | red | restored |
+|---|---|---|---|---|
+| 6 unit | `unittest discover -s tools/tests` | `guards/check_api_ownership.py:210` reverted to the seven-field unpack it had before the `--list-sites` fix | `ERROR: test_list_sites_prints_the_sites_it_counts`, `ValueError: too many values to unpack (expected 7)`, `Ran 361 tests`, `FAILED (errors=1, skipped=1)` | `rc=0`, 363 tests OK |
+| 6 shell | `tools/tests/test_walk_verdict.sh` | `return 0` inserted at the top of `judge_expect()` in `tools/ci/ui-walk.sh`, so every route counts as a promise kept | `rc=1`, `FAIL a promise that is absent is broken -> judge_expect 0, wanted 1`, and the same for the Downloads back and the home Trash tile | `rc=0`, `11 case(s), 0 failure(s)` |
+
+Two things worth carrying:
+
+- **The unit suite's red was a real regression, not a planted one.** The first break available was the exact defect
+  fixed an hour earlier, and the test written with that fix named it by line. That is the strongest form of this
+  proof: a test written for a defect going red when the defect returns.
+- **The shell test asserts behaviour, not output shape.** Making `judge_expect()` answer "kept" unconditionally is a
+  one-line change that leaves every file valid and every other check green; three separate cases failed, each naming
+  the route whose promise was broken. It is the only part of the walk that can be proved without a device, which is
+  why it exists.
+
+### What these two would have caught
+
+| gate | which finding, or none |
+|---|---|
+| 6 unit | **F-088**, the `--list-sites` crash, one hour after the row was written - and the same break is what caught the unkeyed cache in the app-bucket widening an hour later. The suite is the instrument that found two of today's three tooling defects. |
+| 6 shell | nothing today. It guards the walk's verdict logic, which no finding here touched; its value is that the four-screen milestone's judgement is testable without a device. |
+
 ## The gaps this census exposed are now tracked as rows
 
 A table of gates that would have caught nothing is only useful if the things they cannot catch are tracked
@@ -158,7 +186,7 @@ would have to check, why it cannot be checked statically, and what it would take
 
 ## Still to prove (the remaining verify steps)
 
-4 (api level, skipped here), 5 (resource ids, skipped here), 6 (unit and shell tests). Steps 4 and 5 need an APK and
-the SDK tools, which this box does not have: their rows will say that rather than claiming a proof. Step 6 runs on
-this box and is the next batch.
+4 (api level) and 5 (resource ids), which need an APK and the SDK tools this box does not have. Their rows will say
+that rather than claiming a proof, and nothing else in `verify.sh` is left unproved: steps 1-3 and 3a-3q were broken
+on purpose across the four batches above, 22 gates in all, every one red under its break and green after restore.
 
