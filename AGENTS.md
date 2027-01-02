@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 08dc3966c32be4b077024a569f886db45984dbc2 -->
+<!-- state_commit: f8a04328ec0ea72efaa32ac99242b6591dcc9c4f -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1807,8 +1807,8 @@ catch whose range brackets the open: red on the pre-fix tree naming `:401`, gree
 **Resources opened and never closed: a census, and the lesson it cost (2027-01-01).** `tools/ci/unclosed_resource.py`
 writes `tools/ci/unclosed-resource.tsv`: 381 opens that carry a handle, with what happens to each. Cursors 204 (199
 closed in the same method, 5 handed out, none unclosed), streams 27 (14 closed, 11 handed out, 2 unclosed),
-databases 13 (all helper-owned), executors 65 - 20 shut down in the method, **24 held in a static field or a field
-of a long-lived object** (`process-lifetime`), 16 stored in a field whose owner is elsewhere (`escapes`), 5 with
+databases 13 (all helper-owned), executors 65 - 21 shut down in the method, **24 held in a static field or a field
+of a long-lived object** (`process-lifetime`), 16 stored in a field whose owner is elsewhere (`escapes`), 4 with
 neither - observers 10 and receivers 62, judged at
 class level because the undo lives in another method. The executor split is the classification this census was
 missing: a shared pool in `sBackgroundExecutor` is not a leak to be closed, and calling it `unclosed` made 44 rows
@@ -1840,12 +1840,12 @@ pushed to `origin/port5` as of `9eb21677`; before that the only copies outside t
 conflicted (this one, `patches/ORDER`, `tools/ci/file-ops.sh`, `tools/tests/test_file_ops.py`), and the merge commit
 records how each was resolved.
 
-**The numbers, and where each lives.** 107 patches, all applying at zero offset under `patches/apply.sh` (dry-run
+**The numbers, and where each lives.** 108 patches, all applying at zero offset under `patches/apply.sh` (dry-run
 first, `-F0`, an offset is a failure). 53 gates in `tools/ci/gate-census.tsv`, 43 of them proved to fail by
-breaking the thing they guard. 80 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
+breaking the thing they guard. 81 register rows in `docs/audit-audit4.md`. `verify.sh` runs the workflow's own
 regression command and reports the count it measured; `tools/tests/test_verify_runs_ci.py` holds the two files to
 each other. The assembler gate is the strongest evidence this box can produce (apktool 2.11.1, `--no-res
---api-level 33`), and for this branch's 107 patches it is **58,937,061 bytes**, measured 2027-01-02 on the tree those
+--api-level 33`), and for this branch's 108 patches it is **58,936,865 bytes**, measured 2027-01-02 on the tree those
 patches produce; resources, signing, dex verification and runtime are not verified and **no device
 has run any of it**.
 
@@ -1871,16 +1871,15 @@ unexport `MaintenanceModeReceiver` and `CustomizationServiceReceiver`; `exported
 broadcasts are delivered, and both of those receivers wait for broadcasts sent by someone else (the system, and
 Samsung's maintenance service). That is F-082 and it is the port's own regression, introduced in `5785e0c1`.
 
-**Unread and deliberately so**: 7 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 5
+**Unread and deliberately so**: 6 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 4
 executors and 2 streams, and the number moves only when a reading moves it (22 at the start of the day, 13 after
-the wiring, 11 after the reflection rule, 10 after F-085, 7 after the alias rule). Five are read: `an/f.smali:189`
-(`newCachedThreadPool`, one task submitted and awaited at `:198`, no shutdown in the class - the threads idle out
-after the keep-alive, so it is bounded, which is why it is read and not patched), `nl/i.smali:135` (a scheduled
-pool that schedules tasks at `:166` and is never shut down), `vj/b.smali:1721` and `qh/v.smali:652` (both a pool
-handed to a local `ExecutorCompletionService`, used through `submit` and `take`, stored nowhere) and
-`a9/d.smali:83`, whose verdict changed when the alias rule landed: it is `escapes` now because `invoke()` returns
-the wrapper at `:95`, so the caller owns the pool. Two are unread: `nl/m.smali:317` (a scheduled pool built at
-`:317` and passed into `Lnl/h0;-><init>` at `:349` - the wrapper's fate is not yet traced) and the two streams
+the wiring, 11 after the reflection rule, 10 after F-085, 7 after the alias rule, 6 after F-086). Four are read:
+`an/f.smali:189` (`newCachedThreadPool`, one task submitted and awaited at `:198`, no shutdown in the class - the
+threads idle out after the keep-alive, so it is bounded, which is why it is read and not patched),
+`vj/b.smali:1721` and `qh/v.smali:652` (both a pool handed to a local `ExecutorCompletionService`, used through
+`submit` and `take`, stored nowhere). `nl/i.smali:135` was read, found to be a per-callback pool nothing owns, and
+fixed as F-086. Three are unread: `nl/m.smali:317` (a scheduled pool built at `:317` and passed into
+`Lnl/h0;-><init>` at `:349` - the wrapper's fate is not yet traced) and the two streams
 `com/google/android/gms/internal/auth/m.smali:366` and `eg/b.smali:3484`. Do not rank them without reading them;
 that rule exists because this table produced two corrections in one afternoon. The 24 executors answered
 `process-lifetime` are the first family answered rather than counted, with the field named in the row.
@@ -1935,7 +1934,7 @@ does not show is the service's own close: it runs in Samsung's process, outside 
 exactly that rather than claiming a leak.
 
 **What a next reader should do with this table.** Trust the number, re-derive the verdicts. The count - 381 opens,
-7 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
+6 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
 are the product of a model that has been wrong nine times, so treat any row you are about to act on as unread
 until you have named its path. The rows that matter are the ones the dataflow and the census now agree on
 (`closed`, `helper-owned`, `process-lifetime`) and the ones it flags as still moving in
