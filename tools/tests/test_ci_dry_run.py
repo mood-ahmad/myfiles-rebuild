@@ -40,6 +40,17 @@ class HarnessDryRunTests(unittest.TestCase):
         self.assertEqual(1, got.returncode, got.stdout + got.stderr)
         self.assertIn("can only be used in a function", got.stdout + got.stderr)
 
+    def test_the_picture_branch_tests_the_status_not_the_output(self):
+        # picture.py prints its percentage whether it passes or fails, so `[ -n "$COLOUR" ]` was true for a
+        # blank viewer and run 53266892176 reported ok with "0.0% of the body is saturated colour". The branch
+        # must test the helper's exit status. This reads the source because the dry run's recording never
+        # reaches that branch - stated plainly rather than dressed up as a behavioural test.
+        walk = os.path.join(ROOT, "tools", "ci", "ui-walk.sh")
+        with open(walk, encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertIn('if COLOUR=$($PY tools/ci/picture.py', text)
+        self.assertNotIn('if [ -n "$COLOUR" ]; then', text)
+
 
 if __name__ == "__main__":
     unittest.main()

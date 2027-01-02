@@ -22,7 +22,9 @@ REC=${1:-$ROOT/tools/ci/fixtures/dry-run}
 [ -s "$REC/home.xml" ] || { echo "dry-run: no recording at $REC" >&2; exit 2; }
 
 WORK=$(mktemp -d)
-trap 'rm -rf "$WORK"' EXIT
+# A caller that wants to read the report keeps it: the tests do, because a dry run that only says "27 of 27"
+# cannot tell whether a branch reported ok or failed. Everything else cleans up after itself.
+if [ "${DRY_RUN_KEEP:-0}" = "1" ]; then echo "dry-run: work dir $WORK" >&2; else trap 'rm -rf "$WORK"' EXIT; fi
 mkdir -p "$WORK/bin" "$WORK/walk"
 cp "$REC/home.xml" "$WORK/current.xml"
 

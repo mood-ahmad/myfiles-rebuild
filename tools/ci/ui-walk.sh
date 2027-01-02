@@ -716,8 +716,11 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
         # both. So the frame is read back. The probe image is four saturated quadrants, and a rendered one
         # puts tens of percent of the body in colour while a blank viewer puts none - run 53249791393's own
         # screenshot measures 0.0%, which is what made this check necessary.
-        COLOUR=$($PY tools/ci/picture.py "$OUT/shots/${route//\//_}.png" 5 2>/dev/null)
-        if [ -n "$COLOUR" ]; then
+        # The status decides, not whether the helper said anything: it prints its percentage either way, so
+        # testing the output for emptiness passed a blank viewer with "0.0% of the body is saturated colour"
+        # in run 53266892176 - a check that could not fail, in the branch that exists because checks could not
+        # fail. The assignment carries the helper's exit status, and that is what is tested.
+        if COLOUR=$($PY tools/ci/picture.py "$OUT/shots/${route//\//_}.png" 5 2>/dev/null); then
           record "$route" "ok" "$(is_blank && echo blank || echo content)" \
             "our own image viewer is resumed and the picture rendered - $COLOUR of the body is saturated colour: $RESUMED"
         else
