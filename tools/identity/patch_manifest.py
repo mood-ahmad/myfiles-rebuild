@@ -70,6 +70,16 @@ COMPONENT_ELEMENTS = {"activity", "service", "receiver", "provider"}
 
 # Test-only activities that ship in the release manifest, exported and each carrying a
 # LAUNCHER category (which is where the extra launcher icon comes from).
+# Two providers whose whole purpose is to serve a Samsung test harness: they answer a query by
+# building a path from /storage/emulated/0/Download/ai_craft/content/, which is wrong for any user
+# other than 0 and any volume other than the emulated primary. Nothing in the app queries them (the
+# one reference outside the classes themselves is a dead sget-object in a decompiled dispatcher), so
+# they are declared and never used: a release build should not carry them.
+DEFAULT_REMOVE_PROVIDERS = (
+    "com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider",
+    "com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider",
+)
+
 DEFAULT_REMOVE = (
     "androidx.test.core.app.InstrumentationActivityInvoker$BootstrapActivity",
     "androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity",
@@ -308,6 +318,10 @@ def main(argv=None):
                    help="remove this activity element entirely (repeatable)")
     p.add_argument("--keep-test-activities", action="store_true",
                    help="do not remove the androidx.test invoker activities")
+    p.add_argument("--remove-provider", action="append", default=None, metavar="CLASS",
+                   help="remove this provider element entirely (repeatable)")
+    p.add_argument("--keep-test-providers", action="store_true",
+                   help="do not remove the two Samsung search test providers")
     p.add_argument("--unexport", action="append", default=None, metavar="CLASS",
                    help="set android:exported=false on this component")
     p.add_argument("--authority-map", default=None,
@@ -467,6 +481,21 @@ def main(argv=None):
     out, removed = remove_elements(bytes(out), set(remove))
     for start, end in removed:
         print("removed element at %d (%d bytes)" % (start, end - start))
+
+    providers = list(args.remove_provider or [])
+    if not args.keep_test_providers:
+        providers += [n for n in DEFAULT_REMOVE_PROVIDERS if n not in providers]
+    if providers:
+        out, removed = remove_elements(bytes(out), set(providers), element="provider")
+        for start, end in removed:
+            print("removed provider at %d (%d bytes)" % (start, end - start))
+        # A removal that matched nothing would leave the component in the build and the log would
+        # read as if it had gone. The name is the one the manifest carries, which for a component
+        # is the pre-rename package: component class names are not rewritten.
+        if len(removed) != len(providers):
+            print("error: asked to remove %d provider(s), removed %d - the manifest names them "
+                  "differently" % (len(providers), len(removed)), file=sys.stderr)
+            return 2
 
     # <uses-feature android:name="com.samsung.feature.samsung_experience_mobile"/> carries no
     # required="false", so its default required=true limits store visibility to One UI devices - while

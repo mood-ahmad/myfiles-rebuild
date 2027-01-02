@@ -4,6 +4,10 @@
 # here with its reason.
 # Components that are exported without a permission, and why. Anything exported without a
 # permission and not named here fails the build.
+#
+# The two Samsung search test providers used to be listed here. They were never exported without a
+# permission - both carry signatureOrSystem READ/WRITE - and they are no longer in the build at all
+# (patch_manifest.py removes them), so they are not decisions about reachability any more.
 com.sec.android.app.myfiles.ui.MainActivity | the launcher entry
 com.sec.android.app.myfiles.ui.MultiInstanceLaunchActivity | task entry point the system and other apps use
 com.sec.android.app.myfiles.ui.SettingsActivity | settings screen other apps open by intent
@@ -14,8 +18,6 @@ com.sec.android.app.myfiles.ui.DetailsActivity | details view other apps open
 com.sec.android.app.myfiles.external.providers.MyFilesProvider | document provider the picker and other apps read
 com.sec.android.app.myfiles.presenter.providers.MeridianProvider | Samsung SDK provider, addressed by authority
 com.sec.android.app.myfiles.external.maintenancemode.MaintenanceModeMediaUsageProvider | Samsung maintenance-mode provider, addressed by authority
-com.sec.android.app.myfiles.external.providers.SearchCraftTestProvider | Samsung search test provider, addressed by authority
-com.sec.android.app.myfiles.external.providers.KeywordCraftTestProvider | Samsung search test provider, addressed by authority
 com.sec.android.app.myfiles.presenter.receiver.AccountRemovedReceiver | ACCOUNT_REMOVED is a protected broadcast; only the system sends it
 com.microsoft.identity.client.BrowserTabActivity | MSAL redirect activity, must be reachable from the browser
 com.microsoft.identity.client.CurrentTaskBrowserTabActivity | MSAL redirect activity, must be reachable from the browser

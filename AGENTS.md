@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: 9c590449a2de8da6ee0b2777d11dc3b9e59e06f0 -->
+<!-- state_commit: 82e7f1cdd91448ae1e6939b15a837db9dcf9f6c9 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -148,7 +148,11 @@ patched before the APK is ever decoded, because both are patched in place on the
 0. preconditions: `tools/check-env.sh` - JDK 17, build-tools with `zipalign -P`, `aapt2`, `dexdump`,
    apktool, the keystore and its certificate fingerprint;
 1. `tools/patch_manifest.py` on the binary manifest: package rename, authorities, permissions,
-   versionCode, and `--min-sdk 33`;
+   versionCode, and `--min-sdk 33`. It also removes the two Samsung search test providers
+   (`SearchCraftTestProvider`, `KeywordCraftTestProvider`) and the androidx.test invoker activities,
+   because a release build should not carry a test harness. Component class names keep the
+   pre-rename package in this manifest, so a name passed to `--remove-provider` or `--unexport` is
+   the old one;
 2. `tools/patch_arsc.py` on `resources.arsc` - the package-name and string-pool rewrite. Miss this and
    the APK still builds, and resource lookups resolve to the old package at run time;
 2b. `tools/patch_xml_strings.py` on the compiled XML resources - the same rename map, applied to the

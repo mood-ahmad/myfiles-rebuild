@@ -42,23 +42,47 @@ import verify_manifest
 CONST = re.compile(r'^\s*const-string(?:/jumbo)?\s+[vp]\d+,\s+"(content://[^"]*)"\s*$')
 
 
-def declared_authorities(apk):
-    """Every authority a <provider> in the built manifest registers."""
+def declared_providers(apk):
+    """(authorities, class names) of every <provider> the built manifest registers."""
     data = verify_manifest.read_manifest(apk)
     pool = axml.parse_pool(data, 8)
     strings = pool["strings"]
-    out = set()
+    authorities, classes = set(), set()
     for _pos, name_idx, attrs in axml.walk(data, pool):
         if strings[name_idx] != "provider":
             continue
         for nm, dtype, dval in attrs:
-            if strings[nm] != "authorities" or dtype != 0x03:
+            if dtype != 0x03:
                 continue
-            for part in strings[dval].split(";"):
-                part = part.strip()
-                if part:
-                    out.add(part)
-    return out
+            if strings[nm] == "authorities":
+                for part in strings[dval].split(";"):
+                    part = part.strip()
+                    if part:
+                        authorities.add(part)
+            elif strings[nm] == "name":
+                classes.add(strings[dval])
+    return authorities, classes
+
+
+def declared_authorities(apk):
+    """Every authority a <provider> in the built manifest registers."""
+    return declared_providers(apk)[0]
+
+
+def class_and_super(path):
+    """The class this smali file declares, and the class it extends, or (None, None)."""
+    cls = sup = None
+    with open(path, encoding="utf-8", errors="surrogateescape") as f:
+        for _ in range(40):
+            line = f.readline()
+            if not line:
+                break
+            if cls is None and line.startswith(".class "):
+                cls = line.split()[-1].strip(";").replace("/", ".").lstrip("L")
+            elif sup is None and line.startswith(".super "):
+                sup = line.split()[-1].strip(";").replace("/", ".").lstrip("L")
+                break
+    return cls, sup
 
 
 def compiled_xml_entries(apk):
@@ -96,7 +120,7 @@ def main():
               file=sys.stderr)
         return 1
 
-    declared = declared_authorities(args.apk)
+    declared, declared_classes = declared_providers(args.apk)
     if not declared:
         print("FAIL: the built manifest declares no provider authority at all", file=sys.stderr)
         return 1
@@ -111,9 +135,16 @@ def main():
     bad = []
     external = []
     prefixes = []
+    dead = []
     seen = 0
     for path in smali_files(args.tree):
         rel = os.path.relpath(path, args.tree)
+        # A ContentProvider class the manifest no longer declares cannot be reached through the
+        # system: no authority routes to it, so its own content:// literals cannot fail for anyone.
+        # patch_manifest.py removes the two Samsung search test providers, and their classes stay in
+        # the dex (deleting them would mean editing two live dispatch methods that name them).
+        cls, sup = class_and_super(path)
+        unreachable = (sup == "android.content.ContentProvider" and cls not in declared_classes)
         with open(path, encoding="utf-8", errors="surrogateescape") as f:
             for lineno, line in enumerate(f, 1):
                 m = CONST.match(line.rstrip("\n"))
@@ -129,6 +160,10 @@ def main():
                     continue
                 elif authority in declared:
                     continue
+                elif unreachable:
+                    # Checked before the rename-map branch: the removed test providers' authorities are
+                    # in the map, and their own literals are the only place those names survive.
+                    dead.append((rel, lineno, authority))
                 elif authority.lower() in lowered:
                     bad.append((rel, lineno, authority,
                                 "declared as %r - the case differs" % lowered[authority.lower()]))
@@ -167,8 +202,11 @@ def main():
         return 1
 
     print("OK: %d content:// literal(s): every authority is either declared by the built manifest "
-          "or belongs to another app (%d declared, %d external, %d bare prefixes)"
-          % (seen, len(declared), len(external), len(prefixes)))
+          "or belongs to another app (%d declared, %d external, %d bare prefixes, %d in providers "
+          "the manifest does not declare)"
+          % (seen, len(declared), len(external), len(prefixes), len(dead)))
+    for rel, lineno, authority in dead:
+        print("   undeclared provider: %s:%d  %s" % (rel, lineno, authority))
     for rel, lineno, authority in external[:10]:
         print("   external: %s:%d  %s" % (rel, lineno, authority))
     if len(external) > 10:
