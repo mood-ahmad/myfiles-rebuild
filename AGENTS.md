@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: c741232344ca63df2656f263beba40c284c6bbaf -->
+<!-- state_commit: d28c3e1629e2fb07ba827f1921ae0048bb18bbef -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -263,6 +263,14 @@ in a module that imports only `pathlib`, and the suite caught it before the push
 which is one commit too late, again. It uses the pathlib form the file already uses.
 
 ## Where the work stands (2027-01-01)
+
+**The video crash is fixed and proven, and the hidden-file setting is the last red on api33 (2027-01-02).** Run
+`53268025438` (head `e269e83e`) reads `open-video worked` on api33 - "the video viewer stayed up through its
+Edit and player rows; resumed: ...VideoViewerActivity" - so the `getDeviceId` guard took the crash out. The
+same run's `toggle-hidden` is a real defect now, not a probe problem: the switch reads ON, MediaStore has the
+row, and the list still hides the dot file (`P-43`). Every other operation on api33 is worked, refused or
+handled - 12 worked, 2 refused, 2 handled, 1 skipped - and the only other reds are the two screens this app
+version does not have.
 
 **The video viewer crashed at the floor on an unguarded API-34 member (2027-01-02).** Run `53261514283`
 api33 recorded `open-video` as "the process died opening walk-probe.mp4", and `walk/fileops-crash.txt` names
