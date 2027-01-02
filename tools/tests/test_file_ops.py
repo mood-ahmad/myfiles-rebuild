@@ -50,8 +50,14 @@ class FileOpsNativeTests(unittest.TestCase):
         # file's appearance in the list is the state that can fail.
         self.assertIn('op_toggle_hidden() {', self.script)
         self.assertIn('.hidden-probe', self.script)
-        self.assertIn('the switch was turned on and the hidden file still did not appear in the list',
-                      self.script)
+        self.assertIn('the switch reads ON and MediaStore has the row', self.script)
+        # The list is built from MediaStore, so a dot file the database never indexed cannot appear whatever
+        # the switch says - and run 53261514283 read exactly that as "the switch did nothing". The row asks
+        # the database before it judges the app, and a probe it cannot judge keeps the run red instead of
+        # becoming a green row that measured nothing.
+        self.assertIn('content query --uri content://media/external/file', self.script)
+        self.assertIn('unjudged toggle-hidden', self.script)
+        self.assertIn('unjudged() { record "$1" "unjudged" "$2" "$3"; FAILED=1; }', self.script)
         # It has to be put back, or every operation after it runs on a list with a stray dot file in it.
         self.assertIn('rm -f $ROOT/.hidden-probe', self.script)
         self.assertIn('the hidden-file setting could not be restored to OFF', self.script)

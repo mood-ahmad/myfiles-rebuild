@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5bd8f8b3e8bfd5ffcf57eb70bab189c0b5e56249 -->
+<!-- state_commit: 3eebc647dd5f541748dbee1a3335e914423a6814 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -263,6 +263,31 @@ in a module that imports only `pathlib`, and the suite caught it before the push
 which is one commit too late, again. It uses the pathlib form the file already uses.
 
 ## Where the work stands (2027-01-01)
+
+**The video viewer crashed at the floor on an unguarded API-34 member (2027-01-02).** Run `53261514283`
+api33 recorded `open-video` as "the process died opening walk-probe.mp4", and `walk/fileops-crash.txt` names
+it: `NoSuchMethodError: No virtual method getDeviceId()I in class Landroid/content/Context;` out of
+`o3.h0.<init>`, reached from `VideoViewerActivity.getExoPlayer`. `Context.getDeviceId()` is API 34, and
+`o3/h0` already stores `-1` when it has no device id, so below 34 the guard takes the app's own "no id" path
+(`o3_h0_device_id_guard.patch`); the sibling sites in `o3/z` - the same read plus `createDeviceContext()` -
+are guarded the same way (`o3_z_device_id_guard.patch`). Preflight's API ownership gate had both sites in its
+recorded baseline as unattributed `o3/` code and stayed green, which is the lesson: a baseline records a
+site, not whether anything reaches it. A crash is what proves reachability.
+
+**The hidden-file switch was judged by a probe the app could never see (2027-01-02).** Run `53261514283`
+api33 read the switch ON and the dot file missing from the list. The list is built from MediaStore, so
+before the row calls the setting dead it now asks the database - `content query --uri
+content://media/external/file --where "_display_name='.hidden-probe'"` - and when MediaStore has no row the
+file could not appear whatever the switch says. That case is recorded `unjudged`: a new status that keeps the
+run red, because a row that judged nothing is not a row that passed, and a `wall` that does not is how a
+check quietly stops checking. With a row in the database and no row on the screen, the row fails the app.
+
+**A CI hook that goes missing is silent from the workflow's side (2027-01-02).** `574a421b` put `LAUNCH_ONLY`
+back in `tools/ci/aosp-smoke.sh` after `2b6c0120` regenerated that file from a tree that did not carry it:
+run `53256590001`'s launch gate booted, installed and launched the app, then walked a screen and failed for
+the walk's reasons. `tools/check_ci_hooks.py` now fails the build when a variable the workflow passes through
+the environment is no longer read by the script that has to honour it, or when the VerifyError scan is gone;
+it runs from `build.sh` before anything is built, and it was shown failing on the version without the hook.
 
 **The run lock was per checkout, which is why it never held (2027-01-01).** `run-lock.sh` wrote `$ROOT/.run-lock`, and two runs of the agent work from two checkouts of the same repository, so each had its own lock and neither saw the other - an overlapping run pushed commits while this one held the lock and believed the tree was its own. The lock now lives at `${MYFILES_LOCK_DIR:-/tmp}/myfiles-run-lock`, outside every checkout, and a lock written by an older checkout is moved into that path rather than ignored. Every run, including one started by a wake, acquires it before touching the tree.
 

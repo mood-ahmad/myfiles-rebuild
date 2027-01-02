@@ -115,6 +115,10 @@ fail()  { record "$1" "failed" "$2" "$3"; FAILED=1; }
 # verdict about the app - but it is not a pass either, so the run stays red. Without this, a failed move
 # reads as a failed open-text three lines later and the next agent goes looking in the wrong place.
 blocked() { record "$1" "blocked" "not run: $2" "no device check made"; FAILED=1; }
+# unjudged <op> <screen> <why>: the check reached the app and could not read a verdict out of it - the probe
+# was the wrong probe, not the app the wrong app. A wall is not a pass, so this keeps the run red: a row that
+# judged nothing must not be counted as a row that passed, and the reason has to be read before the next run.
+unjudged() { record "$1" "unjudged" "$2" "$3"; FAILED=1; }
 needs() { [ "${RESULT[$1]:-}" = "worked" ]; }
 
 capture_crash() {
@@ -491,6 +495,12 @@ op_toggle_hidden() {
   # row said the hidden file was not in "the list" while showing a screen that has no list on it at all.
   screen=$(seen)
   after=$("$PY" tools/ci/uiauto.py find "$OUT/ui-ops.xml" text ".hidden-probe" 2>/dev/null)
+  # The list is not the only source of truth here. The app builds these rows from MediaStore, and if
+  # MediaProvider never indexed this file then no setting could put it on the screen - so a dot file that is
+  # absent from the list is only a verdict about the setting when the database has it. Run 53261514283 read
+  # the switch as ON and the file as missing, which looks like a dead setting and may be a probe the app was
+  # never given; the database is asked directly so the row says which of the two it saw.
+  ms=$(adb shell "content query --uri content://media/external/file --projection _display_name --where \"_display_name='.hidden-probe'\"" 2>/dev/null </dev/null | tr -d '\r' | tr '\n' ' ')
 
   # Restore the original OFF state before later operations. Otherwise this test contaminates their list.
   c=$(find_text "More options") || c=""
@@ -515,8 +525,10 @@ op_toggle_hidden() {
     fail toggle-hidden "$screen" "the hidden-file setting could not be restored to OFF"
   elif [ -n "$restored" ]; then
     fail toggle-hidden "$screen" "the hidden file remained visible after attempting to restore the setting to OFF"
+  elif [ -z "$after" ] && ! printf '%s' "$ms" | grep -q "hidden-probe"; then
+    unjudged toggle-hidden "$screen" "the switch reads ON, the list does not show the dot file, and MediaStore has no row for it either (content query returned '${ms:-nothing}'), so the app's data source never had this file and the list could not show it whatever the setting says; this probe measures the scanner, not the switch"
   elif [ -z "$after" ]; then
-    fail toggle-hidden "$screen" "the switch was turned on and the hidden file still did not appear in the list"
+    fail toggle-hidden "$screen" "the switch reads ON and MediaStore has the row ($ms), and the list still hides the dot file"
   else
     record toggle-hidden "worked" "$screen" "the dot file was hidden with the setting OFF, appeared when ON, and disappeared after restoring OFF; see ops-toggle-hidden.png"
   fi

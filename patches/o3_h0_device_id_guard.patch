@@ -1,0 +1,22 @@
+diff --git a/smali_classes2/o3/h0.smali b/smali_classes2/o3/h0.smali
+--- a/smali_classes2/o3/h0.smali
++++ b/smali_classes2/o3/h0.smali
+@@ -260,6 +260,18 @@
+     goto :goto_1
+ 
+     :cond_1
++    # Context.getDeviceId() is an API-34 member and this port's floor is 33, so on a device at the floor the
++    # invoke threw NoSuchMethodError out of this constructor. It is reached from the audio sink the video
++    # viewer builds, so opening a video killed the process before the viewer drew anything (run 53261514283,
++    # api33, walk row open-video). Below 34 there is no device id to read, and -1 is exactly the value this
++    # constructor already stores when the Context is null or the id comes back 0 or -1 - so the guarded path
++    # is the app's own "no device id" path, not a skipped assignment.
++    sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v3, 0x22
++
++    if-lt v2, v3, :cond_2
++
+     invoke-virtual {v0}, Landroid/content/Context;->getDeviceId()I
+ 
+     move-result v0

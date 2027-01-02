@@ -1,0 +1,20 @@
+diff --git a/smali_classes2/o3/z.smali b/smali_classes2/o3/z.smali
+--- a/smali_classes2/o3/z.smali
++++ b/smali_classes2/o3/z.smali
+@@ -99,6 +99,16 @@
+ 
+     if-eqz v2, :cond_2
+ 
++    # The device-id read and createDeviceContext() below are both API-34 members, and this port's floor is
++    # 33. A configuration only carries a device id above 34 - o3/h0 stores -1 below it - so at the floor the
++    # right path is the plain AudioTrack the -1 case already takes, and the alternative is a NoSuchMethodError
++    # out of the audio-track construction the video viewer depends on.
++    sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
++
++    const/16 v4, 0x22
++
++    if-lt v3, v4, :cond_2
++
+     :try_start_1
+     iget-object v0, p0, Lo3/z;->j:Landroid/content/Context;
+ 
