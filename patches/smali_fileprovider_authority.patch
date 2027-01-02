@@ -14,7 +14,24 @@ diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
  
      :goto_e
      invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
-@@ -1685,7 +1689,13 @@
+@@ -1502,6 +1506,16 @@
+ 
+     const v8, 0x10001000
+ 
++    # zm/e.g(file) asks whether this file should go to another app, and Samsung answered yes by naming
++    # com.samsung.android.video's player or com.sec.android.gallery3d's activity outright - so on this image an
++    # image left for gallery3d and a video left for a package that is not installed, which threw and opened
++    # nothing (run 53227457519, rows open-image and open-video). The owner's ruling is that the port keeps the
++    # file in its own viewer, so the answer is cleared here and every file takes the branch below that asks
++    # getOpenFileIntent() for the app's own action. Types the app cannot view fall through to the plain VIEW
++    # action there, which still resolves to the device's app. Cleared rather than jumped over, so every
++    # instruction in this method stays reachable and verified.
++    const/4 v4, 0x0
++
+     if-eqz v4, :cond_6
+ 
+     invoke-interface {p0}, Lbh/h;->r()Ljava/lang/String;
+@@ -1685,7 +1699,13 @@
      invoke-static {v3, p0}, Ltl/a0;->a(Landroid/content/Context;Lbh/h;)V
  
      :cond_8
@@ -28,4 +45,13 @@ diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
 +    goto :cond_12
  
      invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+ 
+@@ -2012,7 +2032,7 @@
+ 
+     if-eqz v5, :cond_1
+ 
+-    const-string p2, "com.sec.android.app.myfiles.FileProvider"
++    const-string p2, "com.moodahmad.filez.manager.FileProvider"
+ 
+     invoke-virtual {v5}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
  
