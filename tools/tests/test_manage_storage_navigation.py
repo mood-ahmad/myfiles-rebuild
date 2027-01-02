@@ -56,25 +56,31 @@ class ManageStorageNavigationTests(unittest.TestCase):
         self.assertIn("Intent;->getBooleanExtra(Ljava/lang/String;Z)Z", launcher_patch_source)
         self.assertIn("sget-object v1, Lrm/h;->e0:Lrm/h;", launcher_patch_source)
 
-    def test_the_patch_that_owned_the_handoff_carries_no_manage_storage_hunk(self):
-        """The Manage Storage hunks were in this patch and never reached the tree.
+    def test_the_permission_return_replays_the_manage_storage_request(self):
+        """The request has to be routed again when the All-files screen comes back.
 
-        They were written into smali_classes3_activity_transitions.patch with hunk headers that counted
-        fewer lines than their bodies held, so patch applied the head of each hunk, dropped the added
-        lines and exited 0. His branch's current version of the patch carries none of them, and main now
-        carries that version unchanged: P-29 has no fix in the tree and the row says so. This test holds
-        that state so that re-adding the block is a decision someone makes, with the reason in front of
-        them, rather than something that slips back in as a "restore".
+        The permission screen returns to the activity, not to onCreate, so the request that started
+        the app is never handled: the app comes back to HOME with an empty page (run 53212194155 -
+        onActivityResult, then enterPage(false), then nothing). The fix is in the patch that owns
+        MainActivity.smali: onNewIntent keeps the arriving intent, and afterAcquirePermissions hands a
+        Manage Storage request to the handler once the permission is held. This asserts the shape in
+        the patch text; that the lines actually reach the tree is tools/check_patches_land.py's job,
+        because a hunk header that undercounts its body once dropped this very block while patch
+        exited 0.
         """
         patch = os.path.join(ROOT, "patches", "smali_classes3_activity_transitions.patch")
         with open(patch, encoding="utf-8") as fh:
             source = fh.read()
         action = "com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE"
-        self.assertNotIn(action, source)
-        self.assertNotIn("ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V", source)
-        self.assertNotIn("setIntent(Landroid/content/Intent;)V", source)
-        # What the patch does carry: the ActivityTransition and blur work it is named for.
-        self.assertIn("Lcom/sec/android/app/myfiles/ui/compat/Api34;->overrideTransition", source)
-        self.assertIn("ui/AbsDialogStyleActivity.smali", source)
-        self.assertIn("smali_classes3_activity_transitions.patch",
-                      open(os.path.join(ROOT, "patches", "ORDER"), encoding="utf-8").read())
+        self.assertIn("+    invoke-virtual {p0, p1}, Landroid/app/Activity;->setIntent(Landroid/content/Intent;)V",
+                      source)
+        self.assertIn('+    const-string v0, "' + action + '"', source)
+        self.assertIn("+    invoke-virtual {v0, v1}, Lcom/sec/android/app/myfiles/ui/ActivityHandler;->handleNewIntent(Landroid/content/Intent;)V",
+                      source)
+        # The replay must sit after the handler is initialised, not before: postInit is what makes
+        # handleNewIntent able to route at all.
+        self.assertLess(source.index("ActivityHelper;->postInit(Ljk/o;)V"),
+                        source.index("ActivityHandler;->handleNewIntent"))
+        # A launcher intent must not be replayed: onCreate already handled it, and handleNewIntent
+        # clears the page for MAIN.
+        self.assertIn("+    if-eqz v0, :replayed", source)
