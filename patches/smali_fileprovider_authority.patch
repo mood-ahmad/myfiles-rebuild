@@ -14,12 +14,3 @@ diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
  
      :goto_e
      invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
-@@ -2012,7 +2016,7 @@
- 
-     if-eqz v5, :cond_1
- 
--    const-string p2, "com.sec.android.app.myfiles.FileProvider"
-+    const-string p2, "com.moodahmad.filez.manager.FileProvider"
- 
-     invoke-virtual {v5}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
- 

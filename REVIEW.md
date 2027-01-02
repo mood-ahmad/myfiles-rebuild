@@ -278,4 +278,4 @@ are merged with their own proofs, and none of the rest is a merge candidate as a
   different things. His lessons (rotation during an operation, multi-delete through the selection bar's All control,
 
   the sort-arrow step, fill-the-volume, popup-versus-capture) are ported into `file-ops.sh` one at a time instead.
-
+| `c2dbc451` | P-08: keep the file in our own viewer when a default app resolves | ported | `e4988b8f` is mine; his change folds into `patches/smali_fileprovider_authority.patch`. Review found one thing it left behind: the patch still rewrote the FileProvider authority to the retired id `com.moodahmad.filez.manager`, which no provider in the build has. Fixed forward as `P-40` (the string now stays base and the build renames it). His other six files in that patch were already reverted correctly |

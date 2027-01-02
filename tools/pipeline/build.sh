@@ -294,6 +294,11 @@ echo "== 4/7 apply the smali patches =="
 # the destination passes the host check before the intent is built, not that the manifest is honest.
 "$PYTHON" "$ROOT/tools/check_update_url.py" --tree "$TREE"
 
+# A string naming a package id this build no longer has is a check that can never be true: the code
+# compares a Uri's authority against a provider the manifest does not declare, and the branch behind it
+# is skipped without an error. The id is retired, so any literal still carrying it is a defect.
+"$PYTHON" "$ROOT/tools/check_stale_identity.py" --tree "$TREE"
+
 # Stream.toList() call sites are converted by the ordered smali_stream_to_list patches above.
 # patch_api34_calls.py owns only za/e.a(): it guards the API-34 OnBackAnimationCallback construction and
 # refuses an unexpected method shape instead of silently leaving an unsafe type reference on API 33.
