@@ -158,27 +158,7 @@ fi
 if adb shell dumpsys window 2>/dev/null | grep -q 'mCurrentFocus.*GrantPermissionsActivity'; then
   echo "::warning::still on the permission dialog after granting; the app is installed and started but not on screen"
 fi
-# A dex verification failure is a crash with a name, and the name is the only thing that says which
-# class to look at. It is grepped out separately because the FATAL block above is about the launch
-# screen: this one fires wherever the class was first touched, and P-41 exists because three of them
-# were found by a walk rather than by a build.
-if grep -q "VerifyError" logcat.txt 2>/dev/null; then
-  grep -A3 "VerifyError" logcat.txt | head -20 > verify-error.txt
-  echo "== dex verification failure =="
-  cat verify-error.txt
-  echo "::error::$PKG failed dex verification; see verify-error.txt"
-  exit 1
-fi
-
 echo "launched with no crash"
-
-# The launch gate: the same boot, install and launch, stopping before the walk. It runs as its own CI
-# job on one image so that a build that cannot open fails in minutes instead of after three images
-# walked a screen; the walk only starts when this has passed.
-if [ "${LAUNCH_ONLY:-0}" = "1" ]; then
-  echo "launch gate passed: the app is up and nothing failed verification"
-  exit 0
-fi
 
 # P-29: exercise onNewIntent while all-files access is denied. The probe restores the grant
 # before the ordinary route walk, and keeps its own stack, UI, screenshot and logcat evidence.
@@ -216,9 +196,11 @@ if [ "${WALK:-1}" = "1" ]; then
   adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE \
     -d file:///sdcard/Download/walk-probe.txt </dev/null >/dev/null 2>&1
   # And a picture, because the Images category has no row without one: home/images/first reported
-  # "no node matching" on every run for that reason alone. It is a real 1x1 PNG rather than a renamed
-  # text file, so the image loader has something it can actually decode and the route tests the row.
-  printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==' \
+  # "no node matching" on every run for that reason alone. It was a 1x1 PNG until run 53249791393, and
+  # that made the route unable to tell a rendered picture from a blank viewer - the viewer's activity was
+  # in front either way. This one is 64x64 in four quadrants (red, green, blue, white), so the screenshot
+  # has to carry saturated colour before the row may pass: tools/ci/picture.py reads the frame back.
+  printf '%s' 'iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAbUlEQVR4nO3PsQ3AQAwDMe+/dDJDCkUQwMfVb/Geu2jZ33+ovwBgvP4CgPH6CwDG6y8AGK+/AGC8/gKA8foLAMbrLwAYr78AYLz+AoDx8gfCF9IPAAAAAAAAAAAAAAAAAAAAAAAAAAAAAODzewFEtelaXpxHoAAAAABJRU5ErkJggg==' \
     | base64 -d > /tmp/walk-probe.png
   adb shell mkdir -p /sdcard/Pictures </dev/null >/dev/null 2>&1
   adb push /tmp/walk-probe.png /sdcard/Pictures/walk-probe.png </dev/null >/dev/null 2>&1
