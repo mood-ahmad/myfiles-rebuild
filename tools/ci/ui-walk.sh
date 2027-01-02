@@ -635,7 +635,10 @@ while IFS=$'\t' read -r route parent selector expect <&3; do
   # slower images that takes longer than the default bound, and api34/35 read `slow` for
   # home/downloads/first and home/images/first while api33 opened the same viewer inside it. Those routes
   # get a longer window - the verdict is still "nothing appeared", only the time allowed to appear is real.
-  local bound=$BOUND
+  # Not `local`: this is the walk's top-level route loop, not a function, and `local` there aborts the run
+  # with "local: can only be used in a function" before a single route is judged - run 53260304619 stopped
+  # after the home row with that message and an unbound `bound` behind it.
+  bound=$BOUND
   case "$route" in
     home/downloads/first|home/images/first|home/docs/pdf) bound=$((BOUND * 3)) ;;
   esac
