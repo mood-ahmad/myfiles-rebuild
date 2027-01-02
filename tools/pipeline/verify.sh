@@ -99,6 +99,12 @@ if [ $? -eq 0 ]; then say "classvalue probe" "OK"; else say "classvalue probe" "
 out=$("$PYTHON" "$ROOT/tools/guards/check_tool_layout.py" --root "$ROOT" 2>&1)
 if [ $? -eq 0 ]; then say "tool layout" "OK"; else say "tool layout" "FAILED"; printf '%s\n' "$out"; fail=1; fi
 
+# 3y. The extract writer must resolve both paths and refuse a destination outside the target folder.
+#     It builds that destination by concatenation and used to check only isDirectory(), so a name that
+#     walked upwards would have been written wherever it pointed.
+out=$("$PYTHON" "$ROOT/tools/guards/check_extract_containment.py" --tree "$TREE" 2>&1)
+if [ $? -eq 0 ]; then say "extract containment" "OK"; else say "extract containment" "FAILED"; printf '%s\n' "$out"; fail=1; fi
+
 # 3z. Every LIKE clause built by concatenation is counted against tools/ci/sql-concat.tsv. The guard does
 #     not judge the sites - 30 of 38 are raw and that is the reading - it refuses a new one, a stale row,
 #     or a verdict that changed, so the count cannot grow while nobody is looking.

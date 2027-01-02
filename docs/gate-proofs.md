@@ -252,3 +252,18 @@ opens a quote in the constant and whatever is appended closes it. 38 sites, 8 es
 Restored, it reports `38 concatenated LIKE clauses, 8 escaped by xm/f.P|Q, 30 raw and listed`. The table is
 keyed by the clause text, not the line, because a line-keyed table refuses on every unrelated edit above a
 site.
+
+## Batch 8 - the extract containment check (2027-01-02)
+
+`wj/c.b` built the extract destination by concatenation and checked only `isDirectory()`. The patch adds a
+canonical-path comparison and a refusal, and `tools/guards/check_extract_containment.py` requires all four
+parts of it in the method: `File.getCanonicalPath` on the destination, `File.separator` appended to the
+target before the comparison, `String.startsWith`, and a branch returning `Optional.empty()`.
+
+| state | what it printed |
+| --- | --- |
+| the base tree, before the patch | `REFUSE: smali_classes3/wj/c.smali: no File.getCanonicalPath on the destination` and `no String.startsWith comparison of the two resolved paths` |
+| the patched tree | `extract containment: wj/c.b resolves both paths, compares with the separator, and refuses` |
+
+The limit, stated because it matters more than the check: this proves the guard is present and the tree
+assembles. It does not prove an archive with a crafted entry is skipped - that needs a device.
