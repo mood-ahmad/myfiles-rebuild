@@ -1,7 +1,20 @@
 diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
 --- a/smali_classes3/tl/a0.smali
 +++ b/smali_classes3/tl/a0.smali
-@@ -1275,7 +1275,11 @@
+@@ -1165,7 +1165,11 @@
+     invoke-virtual {v4, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+ 
+     :cond_1a
+-    if-eqz v5, :cond_25
++    # The other half of the same ruling: when the caller did not ask for the default viewer, Samsung still left
++    # the action as the plain android.intent.action.VIEW, and the system's own viewer opened the file - which is
++    # how an image reached gallery3d while every one of the branches above was already pointed at our viewer
++    # (run 53238913318, row open-image). Every file now takes the mime-based choice below.
++    goto :goto_f
+ 
+     const-string v0, "hasDefaultApp() ] default app : "
+ 
+@@ -1275,7 +1279,11 @@
      :try_end_2
      .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
  
@@ -14,7 +27,7 @@ diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
  
      :goto_e
      invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
-@@ -1502,6 +1506,16 @@
+@@ -1502,6 +1510,16 @@
  
      const v8, 0x10001000
  
@@ -31,7 +44,7 @@ diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
      if-eqz v4, :cond_6
  
      invoke-interface {p0}, Lbh/h;->r()Ljava/lang/String;
-@@ -1685,7 +1699,13 @@
+@@ -1685,7 +1703,13 @@
      invoke-static {v3, p0}, Ltl/a0;->a(Landroid/content/Context;Lbh/h;)V
  
      :cond_8
@@ -45,4 +58,13 @@ diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
 +    goto :cond_12
  
      invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+ 
+@@ -2012,7 +2036,7 @@
+ 
+     if-eqz v5, :cond_1
+ 
+-    const-string p2, "com.sec.android.app.myfiles.FileProvider"
++    const-string p2, "com.moodahmad.filez.manager.FileProvider"
+ 
+     invoke-virtual {v5}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
  
