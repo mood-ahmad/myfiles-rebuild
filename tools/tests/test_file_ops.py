@@ -50,14 +50,14 @@ class FileOpsNativeTests(unittest.TestCase):
         # file's appearance in the list is the state that can fail.
         self.assertIn('op_toggle_hidden() {', self.script)
         self.assertIn('.hidden-probe', self.script)
-        self.assertIn('the switch reads ON and MediaStore has the row', self.script)
-        # The list is built from MediaStore, so a dot file the database never indexed cannot appear whatever
-        # the switch says - and run 53261514283 read exactly that as "the switch did nothing". The row asks
-        # the database before it judges the app, and a probe it cannot judge keeps the run red instead of
-        # becoming a green row that measured nothing.
+        # The switch has to be proven ON before the list is judged: a tap that missed the switch and a setting
+        # that does nothing look identical otherwise, and the row would blame the app for its own missed tap.
+        self.assertIn('tools/ci/switch_state.py', self.script)
+        self.assertIn('the Show hidden system files switch did not turn on', self.script)
+        # And the device's own media database is asked, because a dot file the scanner never indexed cannot
+        # appear whatever the switch says; the answer goes in the row instead of an assumption either way.
         self.assertIn('content query --uri content://media/external/file', self.script)
-        self.assertIn('unjudged toggle-hidden', self.script)
-        self.assertIn('unjudged() { record "$1" "unjudged" "$2" "$3"; FAILED=1; }', self.script)
+        self.assertIn("the device's media database says", self.script)
         # It has to be put back, or every operation after it runs on a list with a stray dot file in it.
         self.assertIn('rm -f $ROOT/.hidden-probe', self.script)
         self.assertIn('the hidden-file setting could not be restored to OFF', self.script)

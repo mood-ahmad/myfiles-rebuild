@@ -1,0 +1,22 @@
+diff --git a/smali_classes3/qk/l.smali b/smali_classes3/qk/l.smali
+--- a/smali_classes3/qk/l.smali
++++ b/smali_classes3/qk/l.smali
+@@ -266,6 +266,18 @@
+ 
+     iput v1, v2, Lug/g;->e:I
+ 
++    # These are the query args for a list refresh, and they were built without the show-hidden flag: `k`
++    # defaults to false, so every list this path rebuilt excluded dot files even with "Show hidden system
++    # files" on. The other builders (sk/d, sk/o) fill it from the preference; this one never did. Same
++    # source, read here, so a refresh after a sort or a return from Settings honours the setting.
++    iget-object v3, p0, Ljk/a;->n:Landroid/content/Context;
++
++    invoke-static {v3}, Lhv/c;->I(Landroid/content/Context;)Z
++
++    move-result v3
++
++    iput-boolean v3, v2, Lug/g;->k:Z
++
+     iget-object v3, p0, Ljk/a;->d:Ljava/lang/String;
+ 
+     const-string v4, "applySort() ] sortType : "

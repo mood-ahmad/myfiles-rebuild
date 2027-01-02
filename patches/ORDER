@@ -127,3 +127,4 @@ e7t_device_id_guard.patch
 m3_a0_device_id_unregister_guard.patch
 o3_h0_device_id_guard.patch
 o3_z_device_id_guard.patch
+qk_l_query_args_show_hidden.patch
