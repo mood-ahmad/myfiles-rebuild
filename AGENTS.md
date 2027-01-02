@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 5e72c5b5c30f384736f0cb506b03366eb1638280 -->
+<!-- state_commit: 453337b126776205bcbccd272d992210cd6583ad -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1871,20 +1871,22 @@ unexport `MaintenanceModeReceiver` and `CustomizationServiceReceiver`; `exported
 broadcasts are delivered, and both of those receivers wait for broadcasts sent by someone else (the system, and
 Samsung's maintenance service). That is F-082 and it is the port's own regression, introduced in `5785e0c1`.
 
-**Unread and deliberately so**: 4 rows in `tools/ci/unclosed-resource.tsv` carry the verdict `unclosed` - 3
-executors and 1 stream, and the number moves only when a reading moves it (22 at the start of the day, 13 after
-the wiring, 11 after the reflection rule, 10 after F-085, 7 after the alias rule, 6 after F-086, 5 after F-087,
-4 after the transform rule). Three are read: `an/f.smali:189` (`newCachedThreadPool`, one task submitted and
-awaited at `:198`, no shutdown in the class - the threads idle out after the keep-alive, so it is bounded, which
-is why it is read and not patched), `vj/b.smali:1721` and `qh/v.smali:652` (both a pool handed to a local
-`ExecutorCompletionService`, used through `submit` and `take`, stored nowhere). One is unread: the stream
-`eg/b.smali:3484`, whose chain differs from `auth/m.smali:366` - it opens inside a try, keeps the descriptor in
-`v2` and closes it only on the catch path at `:3553`, and the register flow after `:3518` has not been traced yet.
-Do not rank it without reading it; that rule exists because this table produced two corrections in one afternoon.
-The 24 executors answered `process-lifetime` are the first family answered rather than counted, with the field
-named in the row.
+**Read, all of them: 3 rows left unclosed, and every one is an answer.** The list went 22 at the start of the
+day, 13 after the wiring, 11 after the reflection rule, 10 after F-085, 7 after the alias rule, 6 after F-086, 5
+after F-087, 4 after the transform rule, 3 at the end - and each step was a reading, not a model. The three:
+`an/f.smali:189` (`newCachedThreadPool`, one task submitted and awaited at `:198`, no shutdown in the class - the
+threads idle out after the keep-alive, so it is bounded, which is why it is read and not patched),
+`vj/b.smali:1721` and `qh/v.smali:652` (both a pool handed to a local `ExecutorCompletionService`, used through
+`submit` and `take`, stored nowhere). The 24 executors answered `process-lifetime` are the first family answered
+rather than counted, with the field named in the row, and the two stream rows closed as `escapes` with the whole
+chain in their notes.
 
-**The resource family, closed - what the dataflow answered and what it cost.** The census's open detection
+**The resource family, closed - what the dataflow answered and what it cost.** The shape, which is worth more than
+the number: **twenty-two unclosed became three, two of them were real leaks that got patches (F-085, F-086, F-087 -
+three, in fact, all thread leaks), and the rest were the census being wrong about rows our own patches had already
+fixed.** The reasoning lives in `docs/census-dataflow-design.md`, in three sections a reader can act on: *every list
+of mnemonics is incomplete*, *the direction the model fails in, and where to spend reading time*, and *a third blind
+spot: a chain that keeps the same resource*. The census's open detection
 was replaced by a per-method control-flow dataflow (`tools/ci/census_dataflow.py`, design in
 `docs/census-dataflow-design.md`, every moved row in `docs/census-dataflow-delta.md`). It was wrong nine times
 before it was useful, and every one of those was an instruction or edge the model mishandled rather than a leak
@@ -1934,7 +1936,7 @@ does not show is the service's own close: it runs in Samsung's process, outside 
 exactly that rather than claiming a leak.
 
 **What a next reader should do with this table.** Trust the number, re-derive the verdicts. The count - 381 opens,
-4 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
+3 unclosed - is measured by the guard and the census script and can be re-run; the *verdicts* on individual rows
 are the product of a model that has been wrong nine times, so treat any row you are about to act on as unread
 until you have named its path. The rows that matter are the ones the dataflow and the census now agree on
 (`closed`, `helper-owned`, `process-lifetime`) and the ones it flags as still moving in

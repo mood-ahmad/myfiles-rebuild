@@ -288,6 +288,11 @@ READINGS = {
     # `AssetFileDescriptor` object itself: closing the channel bypasses the stream's own close, so the AFD's
     # ParcelFileDescriptor is left to the collector. That is an object, not a file descriptor, and the row's
     # verdict is about the handle leaving this method.
+    ('smali_classes3/eg/b.smali', '3484'):
+        'the same chain as auth/m.smali:366, stored instead of handed: createInputStream at :3493 and getChannel at '
+        ':3499 keep the same resource, the channel is stored in Lov/s;->d at :3524 and the reader Lov/t is returned '
+        'at :3545. The AFD is closed only on the exception path at :3553; on the success path the channel close '
+        'bypasses the stream close, so the AFD object is left to the collector - an object, not a file descriptor',
     ('smali_classes2/com/google/android/gms/internal/auth/m.smali', '366'):
         'the descriptor chain is handed to the Archive: createInputStream at :374 and getChannel at :380 keep the '
         'same resource, the channel is wrapped in t/i at :396 and passed to com/github/junrar/Archive at :398, and '
