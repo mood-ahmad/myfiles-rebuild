@@ -33,6 +33,21 @@ What is rejected, and the checker is right each time:
 
 The rule in one sentence: the branch that fires when the platform is too old must land where the call is not.
 
+## The standing rule this repo keeps learning
+
+**Prefer a recogniser that asks what a line means over one that lists what it looks like.** An enumerated list is
+always missing a form, and when it is missing one the gate reports the thing it is looking for as absent. This repo
+has now been bitten three times by the same shape: the dataflow's incomplete mnemonic lists, the guard doc's byte
+count read as a measure, and `check_floor_classification`'s `MECHANISM` pattern - which listed `if-eqz` and `if-nez`
+and none of the comparison forms, so it rejected an `if-lt` guard that `check_guards.judge` had already accepted, three
+times in a row, with the message "no longer carries a guard mechanism" about a line that carries one. Widening the
+list fixed that day; the rule is to stop needing the list.
+
+The corollary for tables: **a proof step that depends on a file's shape is a fingerprint, not a measure.** Inserting
+a guard moves every line-keyed table that mentions the file - `tools/api-floor-guards.tsv` and
+`tools/ci/unclosed-resource.tsv` are both line-keyed - so a guard commit regenerates them in the same commit or it
+does not land. The same is true of the assembler byte count: it moves by zip and alignment, not by instruction count.
+
 ## Two facts about the scanners
 
 - **A member name in a comment is a site.** The API scanners match text, so a comment that writes the member being
