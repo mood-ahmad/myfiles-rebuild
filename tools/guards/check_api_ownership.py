@@ -207,7 +207,7 @@ def main(argv=None):
     print("              %d more app-code member site(s) are guarded by a proven SDK_INT check; type declarations cannot be guarded"
           % len(guarded))
     if args.list_sites:
-        for bucket, owner, rel, line, cls, meth, since in sorted(lib + un):
+        for bucket, owner, rel, line, cls, meth, since, kind in sorted(lib + un):
             print("SITE  %-10s %-8s %s:%s  %s.%s  (since %s)"
                   % (bucket, owner, rel, line, cls, meth, since))
     by_owner = collections.Counter(r[1] for r in lib)

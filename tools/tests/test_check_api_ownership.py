@@ -21,14 +21,13 @@ API_XML = """<api>
 
 
 class ApiOwnershipGuardTests(unittest.TestCase):
-    def run_checker(self, body):
+    def run_checker(self, body, extra=None, rel="com/sec/android/app/myfiles/Example.smali"):
         with tempfile.TemporaryDirectory() as root:
             tree = os.path.join(root, "tree")
-            path = os.path.join(tree, "smali_classes3", "com", "sec", "android", "app",
-                                "myfiles", "Example.smali")
+            path = os.path.join(tree, "smali_classes3", *rel.split("/"))
             os.makedirs(os.path.dirname(path))
             with open(path, "w", encoding="utf-8") as fh:
-                fh.write(".class public Lcom/sec/android/app/myfiles/Example;\n"
+                fh.write((".class public L%s;\n" % rel[:-len(".smali")]) +
                          ".super Ljava/lang/Object;\n" + body)
             xml = os.path.join(root, "api-versions.xml")
             with open(xml, "w", encoding="utf-8") as fh:
@@ -38,7 +37,7 @@ class ApiOwnershipGuardTests(unittest.TestCase):
             with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
                 result = check_api_ownership.main([
                     "--tree", tree, "--xml", xml, "--floor", "33", "--fail-above-app", "0"
-                ])
+                ] + list(extra or []))
             return result, out.getvalue(), err.getvalue()
 
     def test_correct_sdk_int_guard_is_accepted(self):
@@ -101,6 +100,24 @@ class ApiOwnershipGuardTests(unittest.TestCase):
         result, out, _ = self.run_checker(".implements Landroid/view/NewInterface;\n")
         self.assertEqual(result, 1)
         self.assertIn("type-declaration", out)
+
+    def test_list_sites_prints_the_sites_it_counts(self):
+        """--list-sites is the option a reader reaches for when the count says "34 library sites".
+
+        It was broken: the row tuple grew to eight fields when the type/member split landed and the
+        listing loop still unpacked seven, so the option raised ValueError instead of printing. verify
+        never passes --list-sites, so no run would have seen it.
+        """
+        result, out, err = self.run_checker(""".method public run()V
+    .locals 3
+    invoke-virtual {v2}, Landroid/view/View;->newApi()V
+    return-void
+.end method
+""", extra=["--list-sites"], rel="okhttp3/Foo.smali")
+        self.assertEqual(result, 0)
+        self.assertNotIn("Traceback", err)
+        self.assertIn("SITE", out)
+        self.assertIn("okhttp3/Foo.smali", out)
 
 
 if __name__ == "__main__":
