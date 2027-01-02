@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 it assumes you have never seen the repository and need to be able to build, verify and extend it without
 asking anyone what happened before you arrived.
 
-<!-- state_commit: da1e3576dc08fbd7e086af8579a1584209fe5475 -->
+<!-- state_commit: d5f1e787424dd8a79ff0ce54dfb2bcd56f7f1a64 -->
 <!-- state_date: 2026-12-31 -->
 
 ## Controls
@@ -186,9 +186,13 @@ uninstall is needed on any phone that has the old build.
 Patches are unified diffs against `tree/`, applied with `patch -p1 -F0`. Rules that were learned the
 hard way:
 
-- **Author them with `tools/mkpatch.sh <pristine-tree> <edited-tree> <rel-paths...>`.** It writes the
-  real filename on both the `---` and `+++` line. A bare `+++ b/` is accepted by `patch(1)` (it falls
-  back to the `---` name) but `git apply` refuses it, so the patch cannot be reviewed.
+- **Author them with `tools/mkpatch.sh --out <patch-file> <pristine-tree> <edited-tree> <rel-paths...>`.**
+  It writes the real filename on both the `---` and `+++` line. A bare `+++ b/` is accepted by `patch(1)`
+  (it falls back to the `---` name) but `git apply` refuses it, so the patch cannot be reviewed.
+- **Pull before regenerating, and let `--out` refuse.** A patch is shared state: regenerating one from a
+  tree that is behind replaces whatever someone else has since added to it. `--out` compares first and,
+  when the file differs, writes nothing, prints the difference and exits 2 - take that diff deliberately
+  instead of overwriting it.
 - **One file, one patch.** `apply.sh` dry-runs every patch against the pristine tree before applying
   any of them, so a patch that only applies *after* another patch to the same file fails its dry run.
   Fold both changes into one patch instead.
