@@ -1,0 +1,40 @@
+--------- beginning of main
+01-02 13:00:34.933  1508  1940 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-02 13:00:34.933  1508  1940 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-02 13:00:34.933  1508  1940 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-02 13:00:34.933  1508  1940 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-02 13:00:34.933  1508  1940 W A       : Disposing empty manager. Did you forgot to subscribe observables?
+01-02 13:00:34.933  1508  1940 I A       : (REDACTED) on opa visibility changed %s
+01-02 13:00:34.933  1508  1940 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+01-02 13:00:34.933  1508  2002 I A       : (REDACTED) State changed: %s => %s by %s and %s with %s
+01-02 13:00:34.933  1508  2002 I A       : (REDACTED) Recognizer choice: (recognizer_type: %s, recognizer_mode: %s, choice_reason: %s)
+01-02 13:00:34.934  1508  2002 I A       : (REDACTED) onActiveStateChangeEvent: %s => %s
+01-02 13:00:34.934  1508  2002 I A       : (REDACTED) #onActiveStateChangeEvent, newState: %s, previousState: %s.
+01-02 13:00:34.934   909   909 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+01-02 13:00:34.938  1508  2002 I NgaEntryPointEventSendr: setupConnection
+01-02 13:00:34.938  1508  1940 I A       : Initialize
+01-02 13:00:34.938  1508  1940 I A       : (REDACTED) stopListening(%s, %s)
+01-02 13:00:34.938  1508  1940 I A       : (REDACTED) on opa visibility changed %s
+01-02 13:00:34.940  1508  2002 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+01-02 13:00:34.940  1508  2002 I NgaEntryPointEventSendr: onServiceConnected
+01-02 13:00:34.940  1599  1630 I A       : Calling beginBinderSession().
+01-02 13:00:34.940  1599  1630 I A       : beginBinderSession(): calling binder
+01-02 13:00:34.940  1508  2002 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s
+01-02 13:00:34.941  1508  1940 I A       : (REDACTED) Nga on-device enabled based on TNG:MA active state: %b
+01-02 13:00:34.941  1508  1940 I INV.SystemUI: showGestureNav
+01-02 13:00:34.941  1508  1940 I INV.SystemUI: (REDACTED) setUiHints(hints = %s)
+--------- beginning of system
+01-02 13:00:34.942   556  1811 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+01-02 13:00:34.943  1508  2002 I INV.SystemUI: setUiHints: finished successfully
+01-02 13:00:34.944  1508  1940 I A       : Successfully initialized all components
+01-02 13:00:34.947  1599  2233 W A       : (REDACTED) %s task was not run. Callback from Service received after client was disposed.
+01-02 13:00:34.947  1599  2339 I PBSessionCacheImpl: (REDACTED) Deleted sessionId[%d] from persistence.
+01-02 13:00:34.948  1599  2233 W SearchServiceCore: Abort, client detached.
+01-02 13:00:34.949  1508  2002 I NgaEntryPointEventSendr: (REDACTED) State changed: %s => %s (%s)
+01-02 13:00:34.952   360   360 I netd    : tetherGetStats() -> {[]} <0.41ms>
+01-02 13:00:35.826 21613 21613 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+01-02 13:00:35.826 21613 21613 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 13:00:35.834   148   148 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-02 13:00:35.834 21613 21614 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+01-02 13:00:35.979     0     0 I servicemanager: Caller(pid=21613,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in 
