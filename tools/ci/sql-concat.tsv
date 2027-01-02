@@ -10,7 +10,7 @@ smali_classes3/com/sec/android/app/myfiles/ui/pages/home/HomeStatusLogValue.smal
 smali_classes3/di/a.smali	_data LIKE \'	raw
 smali_classes3/di/g.smali	 LIKE \'	raw
 smali_classes3/di/i0.smali	_data LIKE \'	raw
-smali_classes3/di/k0.smali	_data LIKE \'	raw
+smali_classes3/di/k0.smali	_data LIKE \'	escaped
 smali_classes3/ei/b.smali	 LIKE \'	escaped
 smali_classes3/ei/b.smali	 LIKE \'%	raw
 smali_classes3/ei/b.smali	 LIKE \'%.	escaped
