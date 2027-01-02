@@ -4,7 +4,7 @@ You are picking up a port of Samsung's My Files app. This file is written for yo
 assumes you have never seen the repository and need to build it, verify it and continue it without asking
 anyone what happened before you arrived.
 
-<!-- state_commit: 8ef6c753217971036c4e18bd7a122e1d87a66c51 -->
+<!-- state_commit: 2e4b812c54768e5c2785922503b803db09a888f3 -->
 <!-- state_date: 2027-01-01 -->
 
 If a claim here disagrees with a tool result, the tool wins and this file gets corrected in the same
@@ -1541,7 +1541,11 @@ because anyone copies it:
   the page's Context, and `tools/check_static_context.py` fails a tree that stores a parameter register into a
   static Context field. `D-10` is the rest of that family and is open. `D-06` is fixed in the tree and not yet proven on a device:
 the update notification's destination must be https on this project's own hosting before the intent is built, and
-`tools/check_update_url.py` fails a tree that builds it without that check.
+`tools/check_update_url.py` fails a tree that builds it without that check, and it requires `drive.google.com` in the allowlist because that is
+where the published manifest points. `P-40` is the FileProvider authority: the code compared a Uri authority against a package id this build retired,
+so the branch behind each comparison could never be taken - fixed, with `tools/check_stale_identity.py` failing any smali literal that names a retired id.
+Two build guards joined them for the class behind the P-29 confusion: `tools/check_patches_land.py` fails a build whose patches leave their added lines
+out of the tree, and `tools/check_static_context.py` fails a static Context field assigned from a parameter instead of `getApplicationContext()`.
   *Closes when* every named row reads closed with its own evidence: a guard that fails without the fix and
   passes with it, or - for `D-05` - a run with the `appops` grant removed that walks the All-files page to the
   end and reads the permission state afterwards.

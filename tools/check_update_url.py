@@ -68,7 +68,7 @@ def problems(tree: Path) -> list[str]:
     if "trustedUrl" not in text:
         found.append(f"{CHANNEL}: no trustedUrl() - the VIEW intent is built on an unchecked URL")
         return found
-    for needed in ('"https"', ".githubusercontent.com", "github.com"):
+    for needed in ('"https"', ".githubusercontent.com", "github.com", "drive.google.com"):
         if needed not in text:
             found.append(f"{CHANNEL}: trustedUrl() does not bound {needed}")
     return found

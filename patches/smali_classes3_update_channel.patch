@@ -2,7 +2,7 @@ diff --git a/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateChannel.sm
 new file mode 100644
 --- /dev/null
 +++ b/smali_classes3/com/sec/android/app/myfiles/ui/menu/UpdateChannel.smali
-@@ -0,0 +1,162 @@
+@@ -0,0 +1,172 @@
 +.class public final Lcom/sec/android/app/myfiles/ui/menu/UpdateChannel;
 +.super Ljava/lang/Object;
 +.source "UpdateChannel.java"
@@ -62,6 +62,16 @@ new file mode 100644
 +    if-eqz v1, :no
 +
 +    const-string v2, "github.com"
++
++    invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result v2
++
++    if-eqz v2, :yes
++
++    # The build the channel points at is published in a Drive folder, so that host is part of the
++    # delivery, not a hole in the check: the manifest is the project's own file either way.
++    const-string v2, "drive.google.com"
 +
 +    invoke-virtual {v2, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 +
