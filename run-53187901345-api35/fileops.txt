@@ -1,0 +1,1 @@
+sort-menu	worked	Name|Date|Type|Size	Sort by popup opened with Name, Date, Type and Size; see ops-sort-menu.png

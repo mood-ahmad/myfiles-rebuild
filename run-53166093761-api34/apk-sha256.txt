@@ -1,0 +1,5 @@
+377f18807ca0f3002a36e56ebe04191a3ca402797da9c795dd25ffd4e5c3efdc APK /home/runner/work/myfiles-rebuild/myfiles-rebuild/build/filemanager.apk
+2d226f3a532cd60896ba7a29f9331c14935aec9924d758d7e5aabe7af4a74837 classes.dex
+2f594ba6d06be45ce7e9aebbeb5144cd5934222cc73e80457961cfcc54922992 classes2.dex
+d3a5d12b1342b031580b4c8ce1bc728393b068929503cb727b75c2e2c9cb4f24 classes3.dex
+build-info: {  "base_md5": "e57e65050d91daa89f08887cfff8eed8",  "commit": "dbfa24abc7a63483f324a0cfe726a7bad915b124",  "commits": 713,  "dirty": false,  "package": "com.mhmdahmd.myfiles",  "versionCode": 1560303713 } 

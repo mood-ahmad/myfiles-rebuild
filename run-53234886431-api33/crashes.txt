@@ -1,0 +1,7 @@
+01-02 02:28:51.828  5574  5687 E AndroidRuntime: FATAL EXCEPTION: DefaultDispatcher-worker-4
+01-02 02:28:51.828  5574  5687 E AndroidRuntime: Process: com.mhmdahmd.myfiles, PID: 5574
+01-02 02:28:51.828  5574  5687 E AndroidRuntime: java.lang.VerifyError: Verifier rejected class di.b: java.util.List di.b.b(yf.a) failed to verify: java.util.List di.b.b(yf.a): [0x13E] tried to get class from non-reference register v15 (type=Long (High Half)) (declaration of 'di.b' appears in /data/app/~~DNmjxcbUHIxEFX55cbO38A==/com.mhmdahmd.myfiles-50JLTgnDOsEXtdwyuTV11w==/base.apk!classes3.dex)
+01-02 02:28:51.828  5574  5687 E AndroidRuntime: 	at di.f1.a(Unknown Source:81)
+01-02 02:28:51.828  5574  5687 E AndroidRuntime: 	at ji.d.e(Unknown Source:168)
+01-02 02:28:51.828  5574  5687 E AndroidRuntime: 	at di.c1.a(Unknown Source:14)
+01-02 02:28:51.828  5574  5687 E AndroidRuntime: 	at androidx.lifecycle.r0.invokeSuspend(Unknown Source:707)

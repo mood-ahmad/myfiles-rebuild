@@ -1,0 +1,7 @@
+Starting: Intent { act=com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE flg=0x20000000 cmp=com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.android.settings/.Settings$AppManageExternalStorageActivity
+TotalTime: 915
+WaitTime: 918
+Complete

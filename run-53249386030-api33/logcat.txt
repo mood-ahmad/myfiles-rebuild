@@ -1,0 +1,918 @@
+--------- beginning of system
+01-02 04:49:22.341   560  2557 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10126; state: ENABLED
+01-02 04:49:22.341   560  2557 I ActivityTaskManager: START u0 {act=com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE flg=0x30000000 cmp=com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity (has extras)} from uid 2000
+01-02 04:49:22.342   560  2557 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10126; state: ENABLED
+01-02 04:49:22.343   560  2557 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10126; state: ENABLED
+01-02 04:49:22.344   560  2557 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10126; state: ENABLED
+--------- beginning of main
+01-02 04:49:22.345   805   857 D SplashScreenView: Build android.window.SplashScreenView{1555e62 V.E...... ......ID 0,0-0,0}
+01-02 04:49:22.345   805   857 D SplashScreenView: Icon: view: android.widget.ImageView{5e73bf3 V.ED..... ......I. 0,0-0,0 #10204dc android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@8aac0b0 size: 192
+01-02 04:49:22.345   805   857 D SplashScreenView: Branding: view: android.view.View{f89db29 G.ED..... ......I. 0,0-0,0 #10204db android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+01-02 04:49:22.348   560   580 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10126; state: DISABLED
+01-02 04:49:22.348   560   580 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10126; state: DISABLED
+01-02 04:49:22.348   560   580 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10126; state: DISABLED
+01-02 04:49:22.348   560   580 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10126; state: ENABLED
+01-02 04:49:22.349   560   589 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10126; state: ENABLED
+01-02 04:49:22.352   560  1377 D CoreBackPreview: Window{ffb49f9 u0 Splash Screen com.mhmdahmd.myfiles}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dff379f, mPriority=0}
+01-02 04:49:22.359   359   359 D Zygote  : Forked child process 2570
+01-02 04:49:22.359   560   589 I ActivityManager: Start proc 2570:com.mhmdahmd.myfiles/u0a126 for next-top-activity {com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity}
+01-02 04:49:22.364   805   969 W Parcel  : Expecting binder but got null!
+01-02 04:49:22.366  2570  2570 W hmdahmd.myfiles: Unexpected CPU variant for x86: x86_64.
+01-02 04:49:22.366  2570  2570 W hmdahmd.myfiles: Known variants: atom, sandybridge, silvermont, kabylake, default
+01-02 04:49:22.371   436   436 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+01-02 04:49:22.376   453   460 I adbd    : jdwp connection from 2570
+01-02 04:49:22.379  2570  2570 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10126; state: ENABLED
+01-02 04:49:22.382  2570  2570 W ziparchive: Unable to open '/data/app/~~W3dlI8HxzTHPfORpHyP_Nw==/com.mhmdahmd.myfiles-WFMa4IvVZJZEm6LTCkfhpw==/base.dm': No such file or directory
+01-02 04:49:22.382  2570  2570 W ziparchive: Unable to open '/data/app/~~W3dlI8HxzTHPfORpHyP_Nw==/com.mhmdahmd.myfiles-WFMa4IvVZJZEm6LTCkfhpw==/base.dm': No such file or directory
+01-02 04:49:22.404   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c53e70
+01-02 04:49:22.404   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55f10
+01-02 04:49:22.404   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55f10
+01-02 04:49:22.405   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c53e70
+01-02 04:49:22.455   560   790 W ActivityTaskManager: takeTaskSnapshot: taskId=9 not found or not visible
+01-02 04:49:22.525  2570  2570 V GraphicsEnvironment: ANGLE Developer option for 'com.mhmdahmd.myfiles' set to: 'default'
+01-02 04:49:22.525  2570  2570 V GraphicsEnvironment: ANGLE GameManagerService for com.mhmdahmd.myfiles: false
+01-02 04:49:22.525  2570  2570 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+01-02 04:49:22.526  2570  2570 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-02 04:49:22.526  2570  2570 D NetworkSecurityConfig: Using Network Security Config from resource network_security_config debugBuild: false
+01-02 04:49:22.556  2570  2570 I MyFiles : [0001/MyFilesProvider     ] onCreate() ] 
+01-02 04:49:22.570  2570  2570 I MyFiles : [0002/MaintenanceModeMediaUsageProvider] onCreate() ] 
+01-02 04:49:22.571  2570  2570 I MyFiles : [0003/SettingsIndexablesProvider] onCreate() ] 
+01-02 04:49:22.572  2570  2570 I MyFiles : [0004/PackageCheckUtils   ] getVersionName() ] packageName: com.mhmdahmd.myfiles, versionName: 15.6.03.3
+01-02 04:49:22.575  2570  2570 I MyFiles : [0005/DeviceSearchAdvancedProvider] onCreate() ] 
+01-02 04:49:22.577  2570  2570 I CapsuleProvider_1.1.3: onCreate
+01-02 04:49:22.607  2570  2570 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+01-02 04:49:22.623  2570  2570 I MyFiles : [0006/MyFilesApplication  ] [Performance] MyFilesApplication
+01-02 04:49:22.625  2570  2570 I MyFiles : [0007/KnoxManager         ] isSupportExternalStorage() ] true
+01-02 04:49:22.632  2570  2590 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10126; state: ENABLED
+01-02 04:49:22.632  2570  2590 E MyFiles : [0008/PackageCheckUtils   ] isGalaxyAppsInstalled() ] Exception: com.sec.android.app.samsungapps
+01-02 04:49:22.635  2570  2590 I MyFiles : [0009/FeatureManager      ] getTotalRam() ] totalMemInfo: 2062303232, total ram: 2
+01-02 04:49:22.635  2570  2590 I MyFiles : [0010/FeatureManager      ] checkUnderSpecificRam() ] totalRam : 2 GiB, ramCapacity : 3 GiB
+01-02 04:49:22.635  2570  2590 I MyFiles : [0011/EnvManager          ] isSupportSdCard()] SUPPORT_SD_CARD by System : false
+01-02 04:49:22.635  2570  2590 E MyFiles : [0013/PackageCheckUtils   ] isPackageInstalled() ] Exception: com.samsung.android.scs
+01-02 04:49:22.636  2570  2590 I MyFiles : [0014/FeatureManager      ] getTotalRam() ] totalMemInfo: 2062303232, total ram: 2
+01-02 04:49:22.636  2570  2590 I MyFiles : [0015/FeatureManager      ] hasMemoryMoreThan8gb() ] recentHomeTablet : false
+01-02 04:49:22.636  2570  2570 I MyFiles : [0012/PermissionUtils     ] initPermissionLauncher()
+01-02 04:49:22.637  2570  2590 E MyFiles : [0016/SemCscFeatureWrapper] Class not supported. java.lang.NoClassDefFoundError: Failed resolution of: Lcom/samsung/android/feature/SemCscFeature;
+01-02 04:49:22.639  2570  2590 I MyFiles : [0017/EnvManager          ] [LogDelete] isBatteryLoggingModel() - device:emulator64_x86_64 
+01-02 04:49:22.641  2570  2591 I SamsungAnalytics605084: Tracker start:6.05.084
+01-02 04:49:22.642  2570  2590 E MyFiles : [0018/PackageCheckUtils   ] getVersionCode() ] Exception: com.samsung.android.app.networkstoragemanager
+01-02 04:49:22.642  2570  2590 I MyFiles : [0019/AIFeature           ] isSupportNewAiOneUi85() ] CONFIG_AI_VERSION = -1, CONFIG_LLM_VERSION = 
+01-02 04:49:22.643  2570  2590 I MyFiles : [0020/EnvManager          ] init() ] ThumbnailResources - pool-2-thread-2
+01-02 04:49:22.643  2570  2590 I MyFiles : [0021/ThumbnailResources  ] init - START in pool-2-thread-2 thread.
+01-02 04:49:22.643  2570  2596 I MyFiles : [0022/ThumbnailResources  ] setup() ] called: false
+01-02 04:49:22.644  2570  2590 I MyFiles : [0023/EnvManager          ] setColumnView() ] display width : 320.0
+01-02 04:49:22.644  2570  2590 I MyFiles : [0024/FeatureManager      ] checkLowTabletModel: modelName =  #G$E1nnpmg5B9ZvGMcGnxnWFrnYsUZJ6NFHrp6WsU5Q== 
+01-02 04:49:22.649  2570  2594 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+01-02 04:49:22.650  2570  2594 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+01-02 04:49:22.651  2570  2594 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+01-02 04:49:22.654  2570  2570 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+01-02 04:49:22.656  2570  2570 I VerificationLog: onCreate
+01-02 04:49:22.666  2570  2595 E DIAGMON_SDK: DMA Client is not exist
+01-02 04:49:22.669  2570  2595 D SamsungAnalytics605084: Device is not enabled for logging
+01-02 04:49:22.670   560   790 I ActivityTaskManager: START u0 {act=com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE flg=0x20000 cmp=com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.PermissionActivity (has extras)} from uid 10126
+01-02 04:49:22.675  2570  2596 I MyFiles : [0025/ThumbnailResources  ] init - Call MediaFileManager.
+01-02 04:49:22.675  2570  2596 I MyFiles : [0026/MediaFileManager    ] init - START in Thread-4 thread.
+01-02 04:49:22.675  2570  2596 I MyFiles : [0027/MediaFileManager    ] init - END
+01-02 04:49:22.677  2570  2596 I MyFiles : [0028/ThumbnailResources  ] init - End.
+01-02 04:49:22.677  2570  2570 I MyFiles : [0029/MainActivity        ] onStart (0)
+01-02 04:49:22.679  2570  2570 I MyFiles : [0030/MainActivity        ] [Performance]  onResume (0)
+01-02 04:49:22.679  2570  2570 I VerificationLog: onResume
+01-02 04:49:22.681  2570  2588 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10126; state: ENABLED
+01-02 04:49:22.683   560  1377 D CoreBackPreview: Window{3834720 u0 com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fbd829e, mPriority=0}
+01-02 04:49:22.683  2570  2570 I MyFiles : [0031/MainActivity        ] onTopResumedActivityChanged (0)
+01-02 04:49:22.692  2570  2592 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-02 04:49:22.693  2570  2592 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 04:49:22.694  2570  2592 D EGL_emulation: eglCreateContext: 0x7fad5621f9d0: maj 3 min 0 rcv 3
+01-02 04:49:22.695  2570  2592 D EGL_emulation: eglMakeCurrent: 0x7fad5621f9d0: ver 3 0 (tinfo 0x7faf7daef080) (first time)
+01-02 04:49:22.700   209   209 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-02 04:49:22.700  2570  2592 I Gralloc4: mapper 4.x is not supported
+01-02 04:49:22.707   209   209 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+01-02 04:49:22.708   208   208 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-02 04:49:22.708  2570  2592 W Gralloc4: allocator 4.x is not supported
+01-02 04:49:22.713  2570  2592 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-02 04:49:22.813  2570  2592 W Parcel  : Expecting binder but got null!
+01-02 04:49:22.814  2570  2570 I MyFiles : [0032/MainActivity        ] onPause (0)
+01-02 04:49:22.817   560   864 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (56933)
+01-02 04:49:22.829   560   864 I ActivityTaskManager: START u0 {act=android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION dat=package: cmp=com.android.settings/.Settings$AppManageExternalStorageActivity} from uid 10126
+01-02 04:49:22.830   560   864 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 1000; state: ENABLED
+01-02 04:49:22.831   560   864 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 1000; state: DISABLED
+01-02 04:49:22.836   560   864 D CoreBackPreview: Window{e8361e4 u0 com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.PermissionActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aea6502, mPriority=0}
+01-02 04:49:22.836  2570  2570 I MyFiles : [0033/MainActivity        ] onStop (0)
+01-02 04:49:22.836  2570  2570 I MyFiles : [0034/MainActivity        ] onSaveInstanceState() called
+01-02 04:49:22.841   560   864 W ActivityTaskManager: Tried to set launchTime (0) < mLastActivityLaunchTime (30752)
+01-02 04:49:22.841   560   864 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 1000; state: DISABLED
+01-02 04:49:22.841   560   864 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 1000; state: DISABLED
+01-02 04:49:22.846  1017  1017 D ActivityEmbeddingUtils: isFlagEnabled = true
+01-02 04:49:22.846  1017  1017 D ActivityEmbeddingUtils: isSplitSupported = true
+01-02 04:49:22.851  2570  2570 I MyFiles : [0035/ActivityHelper      ] onTrimMemory()] level : 20
+01-02 04:49:22.854   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55d90
+01-02 04:49:22.854   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c58250
+01-02 04:49:22.860  1017  1017 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 1000; state: ENABLED
+01-02 04:49:22.861  1017  1017 D SettingsActivity: Starting onCreate
+01-02 04:49:22.866  1017  1017 D SettingsActivity: Starting to set activity title
+01-02 04:49:22.867  1017  1017 D SettingsActivity: Done setting title
+01-02 04:49:22.867  1017  1017 D SettingsActivity: Switching to fragment com.android.settings.applications.appinfo.ManageExternalStorageDetails
+01-02 04:49:22.884  1017  1017 I incfs   : Initial API level of the device: 33
+01-02 04:49:22.885  1017  1017 W libc    : Access denied finding property "ro.incremental.enable"
+01-02 04:49:22.885  1017  1017 I incfs   : ro.incremental.enable: on
+01-02 04:49:22.885  1017  1017 I incfs   : IncFs_Features: v2
+01-02 04:49:22.886  1017  1017 I incfs-mounts: [incfs] Loaded incremental-fs mount info: 1 instances, 2 mount points
+01-02 04:49:22.889   560  2359 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 1000; state: DISABLED
+01-02 04:49:22.892  1017  1017 D SettingsActivity: Executed frag manager pendingTransactions
+01-02 04:49:22.880  1017  1017 W ndroid.settings: type=1400 audit(0.0:17): avc: denied { read } for name="u:object_r:incremental_prop:s0" dev="tmpfs" ino=186 scontext=u:r:system_app:s0 tcontext=u:object_r:incremental_prop:s0 tclass=file permissive=0
+01-02 04:49:22.898  1017  1017 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 1000; state: ENABLED
+01-02 04:49:22.880  1017  1017 W ndroid.settings: type=1400 audit(0.0:18): avc: denied { read } for name="filesystems" dev="proc" ino=4026532078 scontext=u:r:system_app:s0 tcontext=u:object_r:proc_filesystems:s0 tclass=file permissive=0
+01-02 04:49:22.910   560  2359 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+01-02 04:49:22.910   560  2359 D PackageManager: Clear ephemeral installer activity
+01-02 04:49:22.910   560  1045 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+01-02 04:49:22.910   560  1045 D PackageManager: Clear ephemeral installer activity
+01-02 04:49:22.911   560  1045 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+01-02 04:49:22.911   560  1045 D PackageManager: Clear ephemeral installer activity
+01-02 04:49:22.911   560  1045 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+01-02 04:49:22.911   560  1045 D PackageManager: Clear ephemeral installer activity
+01-02 04:49:22.911   560  1045 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+01-02 04:49:22.911   560  1045 D PackageManager: Clear ephemeral installer activity
+01-02 04:49:22.912   560  1045 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+01-02 04:49:22.912   560  1045 D PackageManager: Clear ephemeral installer activity
+01-02 04:49:22.912   560  1045 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+01-02 04:49:22.912   560  1045 D PackageManager: Clear ephemeral installer activity
+01-02 04:49:22.914  1017  1017 W UnsafeUtil: platform method missing - proto runtime falling back to safer methods: java.lang.NoSuchMethodException: sun.misc.Unsafe.copyMemory [class java.lang.Object, long, class java.lang.Object, long, long]
+01-02 04:49:22.914   560  1045 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+01-02 04:49:22.914   560  1045 D PackageManager: Clear ephemeral installer activity
+01-02 04:49:22.915  1017  1052 D SettingsActivity: Enabled state changed for some tiles, reloading all categories {com.android.settings/com.android.settings.Settings$WifiSettingsActivity},{com.android.settings/com.android.settings.Settings$BluetoothSettingsActivity},{com.android.settings/com.android.settings.Settings$DataUsageSummaryActivity},{com.android.settings/com.android.settings.Settings$ConnectedDeviceDashboardActivity},{com.android.settings/com.android.settings.Settings$PowerUsageSummaryActivity},{com.android.settings/com.android.settings.Settings$UserSettingsActivity},{com.android.settings/com.android.settings.Settings$DevelopmentSettingsDashboardActivity},{com.android.settings/com.android.settings.Settings$WifiDisplaySettingsActivity},
+01-02 04:49:22.916  1017  2611 W CategoryManager: Category is null, no tiles
+01-02 04:49:22.918  1017  1017 D CategoryMixin: Skip categories update
+01-02 04:49:22.932   560  1045 D CoreBackPreview: Window{a816129 u0 com.android.settings/com.android.settings.Settings$AppManageExternalStorageActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5519a4f, mPriority=-1}
+01-02 04:49:22.963  1017  1047 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-02 04:49:22.964  1017  1047 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 04:49:22.965  1017  1047 D EGL_emulation: eglCreateContext: 0x7fad56227410: maj 3 min 0 rcv 3
+01-02 04:49:22.966  1017  1047 D EGL_emulation: eglMakeCurrent: 0x7fad56227410: ver 3 0 (tinfo 0x7faf7db04080) (first time)
+01-02 04:49:22.971   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c52f10
+01-02 04:49:23.389  1017  1047 W Parcel  : Expecting binder but got null!
+01-02 04:49:23.392   560   577 I ActivityTaskManager: Displayed com.android.settings/.Settings$AppManageExternalStorageActivity: +1s49ms
+01-02 04:49:23.409   560  2557 D CoreBackPreview: Window{ffb49f9 u0 Splash Screen com.mhmdahmd.myfiles EXITING}: Setting back callback null
+01-02 04:49:23.410   560  2557 W InputManager-JNI: Input channel object 'ffb49f9 Splash Screen com.mhmdahmd.myfiles (client)' was disposed without first being removed with the input manager!
+01-02 04:49:23.412   560  1045 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 1000; state: ENABLED
+01-02 04:49:23.433   560  2359 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 1000; state: DISABLED
+01-02 04:49:23.433   560  2359 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 1000; state: DISABLED
+01-02 04:49:23.439   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c556d0
+01-02 04:49:23.439   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c54170
+01-02 04:49:23.439   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55d90
+01-02 04:49:23.439   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c576b0
+01-02 04:49:23.439   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c576b0
+01-02 04:49:23.439   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c576b0
+01-02 04:49:23.439   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55d90
+01-02 04:49:23.490  2621  2621 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 04:49:23.494   209   209 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-02 04:49:23.494  2621  2622 I Gralloc4: mapper 4.x is not supported
+01-02 04:49:23.507  2621  2622 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-02 04:49:23.547  1387  1402 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.mhmdahmd.myfiles. Reason: op android:read_external_storage
+01-02 04:49:23.584   560   578 D AutofillManagerService: onBackKeyPressed()
+01-02 04:49:23.584   560   578 D AutofillManagerServiceImpl: Reset component for user 0:
+01-02 04:49:23.585   560   578 D AutofillUI: destroySaveUiUiThread(): already destroyed
+01-02 04:49:23.595  2570  2570 D CompatibilityChangeReporter: Compat change id reported: 78294732; UID 10126; state: ENABLED
+01-02 04:49:23.628   560  2640 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+01-02 04:49:23.634  2570  2592 W Parcel  : Expecting binder but got null!
+01-02 04:49:23.634   560  2640 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 04:49:23.635   560  2640 D EGL_emulation: eglCreateContext: 0x7fad56244750: maj 3 min 0 rcv 3
+01-02 04:49:23.636  2570  2570 I MyFiles : [0036/MainActivity        ] onStart (0)
+01-02 04:49:23.636  2570  2570 I MyFiles : [0037/MainActivity        ] onActivityResult()] requestCode : 629047782, resultCode : -1
+01-02 04:49:23.637   560  2640 D EGL_emulation: eglMakeCurrent: 0x7fad56244750: ver 3 0 (tinfo 0x7faf5b83f100) (first time)
+01-02 04:49:23.637  2570  2570 I MyFiles : [0038/ActivityInfo        ] [Performance] createInstanceId, creating new instanceId : 1
+01-02 04:49:23.638   436   436 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+01-02 04:49:23.641  2570  2570 I MyFiles : [0039/AppStateBoard       ] updateScreenState()] curSw : 320, prevSw : -1
+01-02 04:49:23.642  2570  2570 I MyFiles : [0040/StorageVolumeManager] updateStorageMountState() ]
+01-02 04:49:23.642  2570  2570 I MyFiles : [0041/StorageVolumeManager] updateCloneStorageInfo() ] Clone Profile for Dual Apps is not activated.
+01-02 04:49:23.647  2570  2570 I MyFiles : [0042/StorageVolumeManager] ensureUsbInfo() ] usbMountInfoList size : 0
+01-02 04:49:23.649  2570  2570 I MyFiles : [0043/LaunchPages         ] getStartPath() ] path : 
+01-02 04:49:23.649  2570  2570 E MyFiles : [0044/StoragePathUtils    ] getPageId() ] domainType is unknown, path : 
+01-02 04:49:23.649  2570  2570 I MyFiles : [0045/LaunchPages         ] setPageInfo() ] pageType : MANAGE_STORAGE_HOME, domainType : -1
+01-02 04:49:23.649  2570  2570 I MyFiles : [0046/LaunchPages         ] setTransferredFiles -  #G$E1sUFOvQ== 
+01-02 04:49:23.650   560  1045 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10126; state: DISABLED
+01-02 04:49:23.652  2570  2570 I MyFiles : [0047/DialogRequest       ] getInstance() ] instanceId: 0
+01-02 04:49:23.653  2570  2570 I MyFiles : [0048/DialogRequest       ] init() ] instanceId = 0, currentActivityType = com.sec.android.app.myfiles.ui.MainActivity
+01-02 04:49:23.653  2570  2570 I MyFiles : [0049/DialogManager       ] registerListener() ] instanceId: 0
+01-02 04:49:23.653  2570  2570 E MyFiles : [0050/SemMultiWindowModeWrapper] Class not supported. java.lang.NoClassDefFoundError: Failed resolution of: Lcom/samsung/android/app/SemMultiWindowManager;
+01-02 04:49:23.662  2570  2570 I MyFiles : [0051/AppStateBoard       ] updateScreenState()] curSw : 320, prevSw : 320
+01-02 04:49:23.674  2570  2570 D SeslAppBarHelper: fullWindowHeight(dp)=640.0, fullWindowHeight(px)=640, screenHeightDp=640
+01-02 04:49:23.675  2570  2570 D SeslAppBarHelper: orientation=1, fullWindowHeightDp=640.0
+01-02 04:49:23.675  2570  2570 I AppBarLayout: Init : mUseCustomHeight = false, mCustomHeightProportion = 0.39, mHeightProportion = 0.44, mUseCustomPadding = false, mCurrentScreenHeight = 640
+01-02 04:49:23.681  2570  2570 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10126; state: ENABLED
+01-02 04:49:23.684  2570  2570 D SeslAppBarHelper: fullWindowHeight(dp)=640.0, fullWindowHeight(px)=640, screenHeightDp=640
+01-02 04:49:23.684  2570  2570 D SeslAppBarHelper: orientation=1, fullWindowHeightDp=640.0
+01-02 04:49:23.684  2570  2570 I Sesl_CTL: updateTitleLayout : context : com.sec.android.app.myfiles.ui.MainActivity@1c2b665, textSize : 34.0, fontScale : 1.0, mSubTitleEnabled : false
+01-02 04:49:23.684  2570  2570 W SeslBaseReflector: Reflector did not find field = SEM_PLATFORM_INT
+01-02 04:49:23.685  2570  2570 D SeslAppBarHelper: fullWindowHeight(dp)=640.0, fullWindowHeight(px)=640, screenHeightDp=640
+01-02 04:49:23.685  2570  2570 D SeslAppBarHelper: orientation=1, fullWindowHeightDp=640.0
+01-02 04:49:23.685  2570  2570 I Sesl_CTL: updateTitleLayout : context : com.sec.android.app.myfiles.ui.MainActivity@1c2b665, textSize : 34.0, fontScale : 1.0, mSubTitleEnabled : false
+01-02 04:49:23.685  2570  2570 W SeslBaseReflector: Reflector did not find field = SEM_PLATFORM_INT
+01-02 04:49:23.690  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.691  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.692  2570  2570 D [sesl9-material:1.0.48].null: update context policy=[(0.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=0, saturation=0.0, curveLevel=0.0, curveMinX=0.0, curveMaxX=255.0, curveMinY=0.0, curveMaxY=255.0), colorCurvePresetDark=CurveParameter(blurRadius=0, saturation=0.0, curveLevel=0.0, curveMinX=0.0, curveMaxX=255.0, curveMinY=0.0, curveMaxY=255.0))), (2.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=200, saturation=0.5, curveLevel=15.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=122.4, curveMaxY=249.9), colorCurvePresetDark=CurveParameter(blurRadius=200, saturation=0.45, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=22.3, curveMaxY=160.0))), (4.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=240, saturation=0.4, curveLevel=20.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=173.1, curveMaxY=249.6), colorCurvePresetDark=CurveParameter(blurRadius=240, saturation=0.4, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=31.2, curveMaxY=112.8))), (8.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=270, saturation=0.35, curveLevel=25.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=204.9, curveMaxY=250.8), colorCurvePresetDark=CurveParameter(blurRadius=270, saturation=0.35, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=35.8, curveMaxY=91.9))), (16.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=300, saturation=0.3, curveLevel=30.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=217.1, curveMaxY=252.8), colorCurvePresetDark=CurveParameter(blurRadius=300, saturation=0.3, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=39.5, curveMaxY=75.2)))]
+01-02 04:49:23.693  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.693  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.693  2570  2570 W SeslBaseReflector: Reflector did not find field = SEM_PLATFORM_INT
+01-02 04:49:23.693  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semDesktopModeEnabled
+01-02 04:49:23.694  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_DESKTOP_MODE_ENABLED
+01-02 04:49:23.696  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.696  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.696  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.696  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.697  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.698  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.698  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.698  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.699  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.699  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.700  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semDesktopModeEnabled
+01-02 04:49:23.700  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_DESKTOP_MODE_ENABLED
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.700  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.700  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.700  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semDesktopModeEnabled
+01-02 04:49:23.700  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_DESKTOP_MODE_ENABLED
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.700  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.701  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.701  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.701  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.702  2570  2570 W SeslBaseReflector: Reflector did not find method = setSmoothCorner
+01-02 04:49:23.705  2570  2570 W SeslShapeDrawable: This API is not supported by the platform.
+01-02 04:49:23.705  2570  2570 W [sesl9-material:1.0.48].FloatingToolbarLayout: Skip Animation On FloatingToolbarLayout
+01-02 04:49:23.706  2570  2570 W SeslBaseReflector: Fail to get class = android.os.SemSystemProperties
+01-02 04:49:23.706  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.706  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_ACCESSIBILITY_REDUCE_TRANSPARENCY
+01-02 04:49:23.706  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.706  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_ACCESSIBILITY_REDUCE_TRANSPARENCY
+01-02 04:49:23.706  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.706  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_ACCESSIBILITY_REDUCE_TRANSPARENCY
+01-02 04:49:23.710  2570  2570 I [sesl9-material:1.0.48].FloatingToolbarLayout: Use default FloatingToolbarAware FloatingAware
+01-02 04:49:23.712  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.712  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.712  2570  2570 D [sesl9-material:1.0.48].null: update context policy=[(0.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=0, saturation=0.0, curveLevel=0.0, curveMinX=0.0, curveMaxX=255.0, curveMinY=0.0, curveMaxY=255.0), colorCurvePresetDark=CurveParameter(blurRadius=0, saturation=0.0, curveLevel=0.0, curveMinX=0.0, curveMaxX=255.0, curveMinY=0.0, curveMaxY=255.0))), (2.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=200, saturation=0.5, curveLevel=15.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=122.4, curveMaxY=249.9), colorCurvePresetDark=CurveParameter(blurRadius=200, saturation=0.45, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=22.3, curveMaxY=160.0))), (4.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=240, saturation=0.4, curveLevel=20.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=173.1, curveMaxY=249.6), colorCurvePresetDark=CurveParameter(blurRadius=240, saturation=0.4, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=31.2, curveMaxY=112.8))), (8.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=270, saturation=0.35, curveLevel=25.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=204.9, curveMaxY=250.8), colorCurvePresetDark=CurveParameter(blurRadius=270, saturation=0.35, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=35.8, curveMaxY=91.9))), (16.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=300, saturation=0.3, curveLevel=30.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=217.1, curveMaxY=252.8), colorCurvePresetDark=CurveParameter(blurRadius=300, saturation=0.3, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=39.5, curveMaxY=75.2)))]
+01-02 04:49:23.713  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.713  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.713  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semDesktopModeEnabled
+01-02 04:49:23.713  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_DESKTOP_MODE_ENABLED
+01-02 04:49:23.713  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.713  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.713  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.713  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.713  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.713  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.713  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.713  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.713  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.713  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.714  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semDesktopModeEnabled
+01-02 04:49:23.714  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_DESKTOP_MODE_ENABLED
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.714  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.714  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.714  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semDesktopModeEnabled
+01-02 04:49:23.714  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_DESKTOP_MODE_ENABLED
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.714  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.715  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.715  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.715  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.715  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.715  2570  2570 W [sesl9-material:1.0.48].FloatingTopLayout: Skip Animation On FloatingTopLayout
+01-02 04:49:23.715  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.715  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_ACCESSIBILITY_REDUCE_TRANSPARENCY
+01-02 04:49:23.715  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.715  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_ACCESSIBILITY_REDUCE_TRANSPARENCY
+01-02 04:49:23.715  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.716  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_ACCESSIBILITY_REDUCE_TRANSPARENCY
+01-02 04:49:23.716  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.716  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.716  2570  2570 D [sesl9-material:1.0.48].null: update context policy=[(0.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=0, saturation=0.0, curveLevel=0.0, curveMinX=0.0, curveMaxX=255.0, curveMinY=0.0, curveMaxY=255.0), colorCurvePresetDark=CurveParameter(blurRadius=0, saturation=0.0, curveLevel=0.0, curveMinX=0.0, curveMaxX=255.0, curveMinY=0.0, curveMaxY=255.0))), (2.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=200, saturation=0.5, curveLevel=15.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=122.4, curveMaxY=249.9), colorCurvePresetDark=CurveParameter(blurRadius=200, saturation=0.45, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=22.3, curveMaxY=160.0))), (4.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=240, saturation=0.4, curveLevel=20.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=173.1, curveMaxY=249.6), colorCurvePresetDark=CurveParameter(blurRadius=240, saturation=0.4, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=31.2, curveMaxY=112.8))), (8.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=270, saturation=0.35, curveLevel=25.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=204.9, curveMaxY=250.8), colorCurvePresetDark=CurveParameter(blurRadius=270, saturation=0.35, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=35.8, curveMaxY=91.9))), (16.0, ColorCurvePreset(colorCurvePresetLight=CurveParameter(blurRadius=300, saturation=0.3, curveLevel=30.0, curveMinX=15.0, curveMaxX=235.0, curveMinY=217.1, curveMaxY=252.8), colorCurvePresetDark=CurveParameter(blurRadius=300, saturation=0.3, curveLevel=-15.0, curveMinX=0.0, curveMaxX=235.0, curveMinY=39.5, curveMaxY=75.2)))]
+01-02 04:49:23.716  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.717  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.717  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semDesktopModeEnabled
+01-02 04:49:23.717  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_DESKTOP_MODE_ENABLED
+01-02 04:49:23.717  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.717  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.717  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.717  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.717  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.717  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.717  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.717  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.717  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.717  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.719  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semDesktopModeEnabled
+01-02 04:49:23.719  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_DESKTOP_MODE_ENABLED
+01-02 04:49:23.719  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.719  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.720  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.720  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.720  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semDesktopModeEnabled
+01-02 04:49:23.720  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_DESKTOP_MODE_ENABLED
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 361.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.720  2570  2570 D RectFAnimation: setSpringForce false 1.0 1200.0
+01-02 04:49:23.721  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.721  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.721  2570  2570 W [sesl9-material:1.0.48].FloatingBottomLayout: Skip Animation On FloatingBottomLayout
+01-02 04:49:23.721  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.721  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_ACCESSIBILITY_REDUCE_TRANSPARENCY
+01-02 04:49:23.721  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.721  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_ACCESSIBILITY_REDUCE_TRANSPARENCY
+01-02 04:49:23.721  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.sesl.feature.SemFloatingFeature
+01-02 04:49:23.721  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_ACCESSIBILITY_REDUCE_TRANSPARENCY
+01-02 04:49:23.730  2570  2570 W SeslBaseReflector: Reflector did not find method = semIsPopOver
+01-02 04:49:23.741  2570  2570 I MyFiles : [0052/EnvManager          ] isSupportSdCard()] SUPPORT_SD_CARD by System : false
+01-02 04:49:23.743  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.android.widget.SemHoverPopupWindow
+01-02 04:49:23.743  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_semSetHoverPopupType
+01-02 04:49:23.749  2570  2570 I MyFiles : [0053/MainActivity        ] [Performance] enterPage, needEnterPage - false
+01-02 04:49:23.749  2570  2570 I MyFiles : [0054/DynamicReceiver     ] init()] attach receiver.
+01-02 04:49:23.751  2570  2570 I MyFiles : [0055/ActivityHandler     ] handleNewIntent()] intent(com.sec.android.app.myfiles.manage_storage.MYFILES_MANAGE_STORAGE) from launcher activity - false
+01-02 04:49:23.752  2570  2570 I MyFiles : [0056/ActivityHandler     ] handleNewIntent()] go home(false)
+01-02 04:49:23.752  2570  2570 I MyFiles : [0057/LaunchPages         ] getStartPath() ] path : 
+01-02 04:49:23.752  2570  2570 E MyFiles : [0058/StoragePathUtils    ] getPageId() ] domainType is unknown, path : 
+01-02 04:49:23.752  2570  2570 I MyFiles : [0059/LaunchPages         ] setPageInfo() ] pageType : MANAGE_STORAGE_HOME, domainType : -1
+01-02 04:49:23.752  2570  2570 I MyFiles : [0060/LaunchPages         ] setTransferredFiles -  #G$E1sUFOvQ== 
+01-02 04:49:23.752  2570  2570 I MyFiles : [0061/PageDebug           ] printChangedPageLog() ] PageChanged [empty] -> [MANAGE_STORAGE_HOME( #G$E18HlDv75TR4KrW1CwuFE= )]
+01-02 04:49:23.761  2570  2570 I MyFiles : [0062/PageForwardNavigator] replaceFragment()] activity com.sec.android.app.myfiles.ui.MainActivity@1c2b665, prev pageType : null, next PageType : MANAGE_STORAGE_HOME
+01-02 04:49:23.761  2570  2570 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+01-02 04:49:23.761  2570  2570 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 04:49:23.761  2570  2570 I MyFiles : [0063/PageForwardNavigator] enterInternal() ] ret : true
+01-02 04:49:23.761  2570  2570 I MyFiles : [0064/MainActivity        ] [Performance]  onResume (1)
+01-02 04:49:23.762  2570  2570 D FragmentManager: androidx.fragment.app.w1@732ff61 put ManageStorageHomePage{8c7a86} (94dd7951-a9f7-4afa-aa7b-503e80a8f985 id=0x7f0a0463 tag=MANAGE_STORAGE_HOME) to Active Fragments, mActive size: 1
+01-02 04:49:23.762  2570  2570 I MyFiles : [0065/ManageStorageHomePage] initPageState() ] This page is the new page. this : ManageStorageHomePage{8c7a86} (94dd7951-a9f7-4afa-aa7b-503e80a8f985 id=0x7f0a0463 tag=MANAGE_STORAGE_HOME)
+01-02 04:49:23.769  2570  2570 I MyFiles : [0066/CloudAccountManager ] initialize
+01-02 04:49:23.775  2570  2570 I MyFiles : [0067/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:23.778  2570  2570 I MyFiles : [0068/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:23.778  2570  2570 I MyFiles : [0069/CloudAccountManager ] updateLoginStatus()
+01-02 04:49:23.778  2570  2570 I MyFiles : [0070/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:23.779  2570  2570 I MyFiles : [0071/CloudAccountManager ] retrieveAccountInfo() ] cloudType : ONE_DRIVE
+01-02 04:49:23.779  2570  2570 I MyFiles : [0072/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:23.780  2570  2570 I MyFiles : [0073/CloudAccountManager ] retrieveAccountInfo() ] cloudType : GOOGLE_DRIVE
+01-02 04:49:23.792  2570  2570 I MyFiles : [0074/FileListController  ] init() ] this : FileListController@6e9f528
+01-02 04:49:23.792  2570  2570 I MyFiles : [0075/FileListController  ] init() ] this : FileListController@f3fc241
+01-02 04:49:23.792  2570  2570 I MyFiles : [0076/FileListController  ] init() ] this : FileListController@a9bb3e6
+01-02 04:49:23.792  2570  2570 I MyFiles : [0077/FileListController  ] init() ] this : FileListController@effdd27
+01-02 04:49:23.792  2570  2570 I MyFiles : [0078/FileListController  ] init() ] this : FileListController@b7d3bd4
+01-02 04:49:23.793  2570  2570 I MyFiles : [0079/AbsPageController   ] createListItemHandler() ] create UnusedAndCacheAppItemList() 
+01-02 04:49:23.793  2570  2570 I MyFiles : [0080/AppController       ] setPageInfo() ] saAppsType : 12 , pageInfo : rm.d@685417d, pageType : MANAGE_STORAGE_HOME
+01-02 04:49:23.794  2570  2570 I MyFiles : [0081/FileListObserver    ] addObserver() ] Encoded path = 
+01-02 04:49:23.794  2570  2570 I MyFiles : [0082/AbsPageController   ] createListItemHandler() ] create UnusedAndCacheAppItemList() 
+01-02 04:49:23.794  2570  2570 I MyFiles : [0083/AppController       ] setPageInfo() ] saAppsType : 6 , pageInfo : rm.d@8e6c4b3, pageType : MANAGE_STORAGE_HOME
+01-02 04:49:23.794  2570  2570 I MyFiles : [0084/FileListObserver    ] addObserver() ] Encoded path = 
+01-02 04:49:23.794  2570  2570 I MyFiles : [0085/AbsPageController   ] createListItemHandler() ] create UnusedAndCacheAppItemList() 
+01-02 04:49:23.795  2570  2570 I MyFiles : [0086/AppController       ] setPageInfo() ] saAppsType : 7 , pageInfo : rm.d@607ae6e, pageType : MANAGE_STORAGE_HOME
+01-02 04:49:23.795  2570  2570 I MyFiles : [0087/FileListObserver    ] addObserver() ] Encoded path = 
+01-02 04:49:23.795  2570  2570 I MyFiles : [0088/AbsPageController   ] createListItemHandler() ] create UnusedAndCacheAppItemList() 
+01-02 04:49:23.795  2570  2570 I MyFiles : [0089/AppController       ] setPageInfo() ] saAppsType : 3 , pageInfo : rm.d@a4143a5, pageType : MANAGE_STORAGE_HOME
+01-02 04:49:23.795  2570  2570 I MyFiles : [0090/FileListObserver    ] addObserver() ] Encoded path = 
+01-02 04:49:23.796  2570  2570 I MyFiles : [0091/ManageStorageHomeController] loadHomeSummary() ] 
+01-02 04:49:23.798  2570  2570 I MyFiles : [0092/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , dataPartitionSize = new File( #G$E18EdWvq1VRbTwUU+ks1VWtLsbEg== ).getTotalSpace() : 6228115456
+01-02 04:49:23.798  2570  2570 I MyFiles : [0093/StorageUsageUtils   ] correctionStorageSize() ] internalStorageSize : 7086313472 = dataPartitionSize : 6228115456 + systemPartitionSize ( #G$E18EdboqtRTw== ) : 858198016
+01-02 04:49:23.798  2570  2570 I MyFiles : [0094/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , storageTotalSize : 8000000000 bytes
+01-02 04:49:23.798  2570  2570 I MyFiles : [0095/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , dataPartitionSize = new File( #G$E18EdWvq1VRbTwUU+ks1VWtLsbEg== ).getTotalSpace() : 6228115456
+01-02 04:49:23.798  2570  2570 I MyFiles : [0096/StorageUsageUtils   ] correctionStorageSize() ] internalStorageSize : 7086313472 = dataPartitionSize : 6228115456 + systemPartitionSize ( #G$E18EdboqtRTw== ) : 858198016
+01-02 04:49:23.798  2570  2570 I MyFiles : [0097/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , storageTotalSize : 8000000000 bytes
+01-02 04:49:23.799  2570  2570 I MyFiles : [0098/StorageUsageUtils   ] getStorageFreeSpace() ] path :  #G$E18FBDpb4=  , storageFreeSpace : 5858856960
+01-02 04:49:23.800  2570  2570 W MyFilesCompat: semGetMyUserId unavailable; using the current uid's user id instead of a hardcoded owner
+01-02 04:49:23.800  2570  2570 W MyFilesCompat: semGetMyUserId unavailable; using the current uid's user id instead of a hardcoded owner
+01-02 04:49:23.801  2570  2570 I MyFiles : [0099/MediaProviderChangeDetector] isChanged ] userId : 0 , isChanged : true [ -1 , 5 ]
+01-02 04:49:23.801  2570  2570 I MyFiles : [0100/ManageStorageFileInfoRepository] getSize() ] asType : 0, needDbUpdate : true, isDataChanged : true
+01-02 04:49:23.801  2570  2570 I MyFiles : [0101/ManageStorageFileInfoRepository] preInsert() ] asType : 0, targetStorage : [0]
+01-02 04:49:23.802  2649  2649 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 04:49:23.811  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_UP
+01-02 04:49:23.816  2649  2649 I AndroidRuntime: Using default boot image
+01-02 04:49:23.816  2649  2649 I AndroidRuntime: Leaving lock profiling enabled
+01-02 04:49:23.817  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_RIGHT
+01-02 04:49:23.820   560  1045 D CompatibilityChangeReporter: Compat change id reported: 149924527; UID 10126; state: ENABLED
+01-02 04:49:23.820  2649  2649 I app_process: Core platform API reporting enabled, enforcing=false
+01-02 04:49:23.821   560  2359 D CompatibilityChangeReporter: Compat change id reported: 132649864; UID 10126; state: DISABLED
+01-02 04:49:23.821   560  1045 D CompatibilityChangeReporter: Compat change id reported: 182734110; UID 10126; state: ENABLED
+01-02 04:49:23.823  2570  2570 I MyFiles : [0102/internal            ] syncLargeFiles() ] delete count : 0
+01-02 04:49:23.825  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_DOWN
+01-02 04:49:23.826  2570  2570 I MyFiles : [0103/ManageStorageHomeController] getDuplicateFileSize() ] 
+01-02 04:49:23.826  2570  2570 W MyFilesCompat: semGetMyUserId unavailable; using the current uid's user id instead of a hardcoded owner
+01-02 04:49:23.826  2570  2570 I MyFiles : [0104/MediaProviderChangeDetector] isChanged ] interval (1798865363826, 1798865363801) - true
+01-02 04:49:23.826  2570  2570 I MyFiles : [0105/ManageStorageFileInfoRepository] getSize() ] asType : 1, needDbUpdate : true, isDataChanged : true
+01-02 04:49:23.826  2570  2570 I MyFiles : [0106/ManageStorageFileInfoRepository] preInsert() ] asType : 1, targetStorage : [0]
+01-02 04:49:23.826  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_LEFT
+01-02 04:49:23.834  2570  2570 I MyFiles : [0107/internal            ] syncDuplicatedData() ] delete count : 0
+01-02 04:49:23.834  2570  2570 I MyFiles : [0108/internal            ] insertAfterClear() ] insert size : 0 delete size : 0, domainType: 0 
+01-02 04:49:23.834  2570  2570 I MyFiles : [0109/DuplicateGroupQuery ] syncDatabase() ] time : 8ms
+01-02 04:49:23.838  2570  2653 W SeslBaseReflector: Fail to get class = android.os.SemSystemProperties
+01-02 04:49:23.844  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_UP
+01-02 04:49:23.844  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_RIGHT
+01-02 04:49:23.844  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_DOWN
+01-02 04:49:23.844  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_LEFT
+01-02 04:49:23.845  2570  2570 I MyFiles : [0110/TrashAppDataSource  ] loadTrashAppInfoList() ] isFirstRequest : true, needGetGalleryTrashAppInfo : true
+01-02 04:49:23.845  2570  2570 I MyFiles : [0111/TrashAppDataSource  ] loadTrashAppInfoList() ] [0] : []
+01-02 04:49:23.845  2570  2570 I MyFiles : [0112/TrashAppDataSource  ] addOtherTrashAppInfoToSupplier() ] isRequestTimeOut
+01-02 04:49:23.846  2570  2653 W SeslBaseReflector: Fail to get class = android.os.SemSystemProperties
+01-02 04:49:23.847  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_UP
+01-02 04:49:23.847  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_RIGHT
+01-02 04:49:23.847  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_DOWN
+01-02 04:49:23.847  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_LEFT
+01-02 04:49:23.847  2570  2653 W SeslBaseReflector: Fail to get class = android.os.SemSystemProperties
+01-02 04:49:23.848  2570  2651 I MyFiles : [0113/AsyncLayoutInflateManager] Add viewList : 2131559419
+01-02 04:49:23.848  2570  2651 I MyFiles : [0114/AsyncLayoutInflateManager] Add viewList : 2131559420
+01-02 04:49:23.848  2570  2651 I MyFiles : [0115/AsyncLayoutInflateManager] Add viewList : 2131559423
+01-02 04:49:23.848  2570  2661 I MyFiles : [0116/TrashAppDataSource  ] getTrashAppInfo() ] Request getTrashInfo to com.sec.android.gallery3d, uri :  #G$E1vFtMpbpaVuvwG0G+shpRtLwaQ7+7Rk24uxpFsLNYR6OmB0b/r0ZNp7ZQR6Pt , hashCode : 39846769
+01-02 04:49:23.849  2570  2661 E ActivityThread: Failed to find provider info for com.sec.android.gallery3d.provider2
+01-02 04:49:23.849  2570  2661 E MyFiles : [0117/TrashAppDataSource  ] getTrashAppInfo() ] packageName : com.sec.android.gallery3d, error : Unknown authority com.sec.android.gallery3d.provider2
+01-02 04:49:23.849  2570  2667 I MyFiles : [0118/TrashAppDataSource  ] getTrashAppInfo() ] Get response time out from packageName com.sec.android.gallery3d, hashCode : 39846769
+01-02 04:49:23.850  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_UP
+01-02 04:49:23.850  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_RIGHT
+01-02 04:49:23.850  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_DOWN
+01-02 04:49:23.850  2570  2653 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_LEFT
+01-02 04:49:23.850  2570  2653 W SeslBaseReflector: Fail to get class = android.os.SemSystemProperties
+01-02 04:49:23.850  2570  2667 E ActivityThread: Failed to find provider info for sectrash
+01-02 04:49:23.850  2570  2667 E MyFiles : [0119/TrashDataSource     ] getTrashCapacityInfoByDomainType()] cannot get trash info from db - 0
+01-02 04:49:23.850  2570  2667 E ActivityThread: Failed to find provider info for sectrash
+01-02 04:49:23.850  2570  2667 E MyFiles : [0120/TrashDataSource     ] getTrashCapacityInfoByDomainType()] cannot get trash info from db - 1
+01-02 04:49:23.851  2570  2667 E ActivityThread: Failed to find provider info for sectrash
+01-02 04:49:23.851  2570  2667 E MyFiles : [0121/TrashDataSource     ] getTrashCapacityInfoByDomainType()] cannot get trash info from db - 2
+01-02 04:49:23.851  2570  2570 I MyFiles : [0122/TrashAppDataSource  ] collectAllTrashAppInfo() ] Apps with Trash Data : 0
+01-02 04:49:23.852  2570  2570 V MyFiles : [0123/SettingStatusPreferenceUtils] setStringStatusLog - Internal trash size [com.sec.android.app.myfiles=0MB]
+01-02 04:49:23.852  2570  2570 V MyFiles : [0124/SettingStatusPreferenceUtils] setStringStatusLog - SdCard trash size [com.sec.android.app.myfiles=0MB]
+01-02 04:49:23.852  2570  2570 V MyFiles : [0125/SettingStatusPreferenceUtils] setStringStatusLog - Internal trash count [com.sec.android.app.myfiles=0]
+01-02 04:49:23.852  2570  2570 I MyFiles : [0126/TrashAppDataSource  ] setStatusPreference() ] internalTrashAppSize : [com.sec.android.app.myfiles=0MB], sdCardTrashAppSize : [com.sec.android.app.myfiles=0MB], trashAppCount : [com.sec.android.app.myfiles=0]
+01-02 04:49:23.853  2570  2651 I MyFiles : [0127/AsyncLayoutInflateManager] Add viewList : 2131559422
+01-02 04:49:23.856  2570  2570 I MyFiles : [0128/TrashManager        ] calculateTrashSize() ] 
+01-02 04:49:23.856  2570  2570 W MyFilesCompat: semGetMyUserId unavailable; using the current uid's user id instead of a hardcoded owner
+01-02 04:49:23.856  2570  2570 E ActivityThread: Failed to find provider info for sectrash
+01-02 04:49:23.857  2570  2570 E ActivityThread: Failed to find provider info for sectrash
+01-02 04:49:23.857  2570  2570 E ActivityThread: Failed to find provider info for sectrash
+01-02 04:49:23.857  2570  2570 I MyFiles : [0129/TrashManager        ] calculateTrashSize() ] InternalCapacity : 0, ExternalSdCapacity : 0, CloneCapacity : 0, appDataSize : 0
+01-02 04:49:23.857  2570  2570 I MyFiles : [0130/ManageStorageHomeController] getTrashSize() ] totalSize : 0
+01-02 04:49:23.857  2570  2570 I MyFiles : [0131/ManageStorageHomeController] loadHomeSummary() ] largeFileSize: 0, duplicateFileSize: 0, trashSize: 0
+01-02 04:49:23.857  2570  2570 I MyFiles : [0132/MainController      ] setPageController() ] current Page Controller : null , new Controller : ManageStorageHomeController@60aafa9 , new Controller's pageType : MANAGE_STORAGE_HOME
+01-02 04:49:23.857  2570  2570 I MyFiles : [0133/ActivityBackHelper  ] registerOnBackInvokedDispatcher() ] - priority : -2, pageStackDepth : 1, selectionMode : false
+01-02 04:49:23.857  2570  2570 W OnBackInvokedCallback: OnBackInvokedCallback is not enabled for the application.
+01-02 04:49:23.857  2570  2570 W OnBackInvokedCallback: Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+01-02 04:49:23.859  2570  2570 I MyFiles : [0134/ManageStorageHomePage] onCreateView()] isDepthIn is true
+01-02 04:49:23.860  2570  2570 D SeslAppBarHelper: fullWindowHeight(dp)=640.0, fullWindowHeight(px)=640, screenHeightDp=640
+01-02 04:49:23.860  2570  2570 D SeslAppBarHelper: orientation=1, fullWindowHeightDp=640.0
+01-02 04:49:23.860  2570  2570 I Sesl_CTL: updateTitleLayout : context : com.sec.android.app.myfiles.ui.MainActivity@1c2b665, textSize : 34.0, fontScale : 1.0, mSubTitleEnabled : false
+01-02 04:49:23.860  2570  2570 W SeslBaseReflector: Reflector did not find field = SEM_PLATFORM_INT
+01-02 04:49:23.860  2570  2570 D SeslAppBarHelper: fullWindowHeight(dp)=640.0, fullWindowHeight(px)=640, screenHeightDp=640
+01-02 04:49:23.860  2570  2570 D SeslAppBarHelper: orientation=1, fullWindowHeightDp=640.0
+01-02 04:49:23.860  2570  2570 I Sesl_CTL: updateTitleLayout : context : com.sec.android.app.myfiles.ui.MainActivity@1c2b665, textSize : 34.0, fontScale : 1.0, mSubTitleEnabled : false
+01-02 04:49:23.860  2570  2570 W SeslBaseReflector: Reflector did not find field = SEM_PLATFORM_INT
+01-02 04:49:23.860  2570  2570 D SeslAppBarHelper: fullWindowHeight(dp)=640.0, fullWindowHeight(px)=640, screenHeightDp=640
+01-02 04:49:23.860  2570  2570 D SeslAppBarHelper: orientation=1, fullWindowHeightDp=640.0
+01-02 04:49:23.860  2570  2570 I Sesl_CTL: updateTitleLayout : context : com.sec.android.app.myfiles.ui.MainActivity@1c2b665, textSize : 34.0, fontScale : 1.0, mSubTitleEnabled : false
+01-02 04:49:23.860  2570  2570 W SeslBaseReflector: Reflector did not find field = SEM_PLATFORM_INT
+01-02 04:49:23.860  2570  2570 I MyFiles : [0135/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , dataPartitionSize = new File( #G$E18EdWvq1VRbTwUU+ks1VWtLsbEg== ).getTotalSpace() : 6228115456
+01-02 04:49:23.860  2570  2570 I MyFiles : [0136/StorageUsageUtils   ] correctionStorageSize() ] internalStorageSize : 7086313472 = dataPartitionSize : 6228115456 + systemPartitionSize ( #G$E18EdboqtRTw== ) : 858198016
+01-02 04:49:23.860  2570  2570 I MyFiles : [0137/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , storageTotalSize : 8000000000 bytes
+01-02 04:49:23.860  2570  2570 I MyFiles : [0138/StorageUsageUtils   ] getStorageFreeSpace() ] path :  #G$E18FBDpb4=  , storageFreeSpace : 5858762752
+01-02 04:49:23.864  2570  2570 W SeslBaseReflector: Fail to get class = android.os.SemSystemProperties
+01-02 04:49:23.865  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.android.rune.ViewRune
+01-02 04:49:23.865  2570  2570 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10126; state: ENABLED
+01-02 04:49:23.865  2570  2570 W SeslBaseReflector: Fail to get class = com.samsung.android.rune.ViewRune
+01-02 04:49:23.869  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_UP
+01-02 04:49:23.869  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_RIGHT
+01-02 04:49:23.869  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_DOWN
+01-02 04:49:23.869  2570  2570 W SeslBaseReflector: Reflector did not find method = hidden_SEM_TYPE_STYLUS_SCROLL_LEFT
+01-02 04:49:23.869  2570  2570 W SeslBaseReflector: Fail to get class = android.os.SemSystemProperties
+01-02 04:49:23.873  2570  2570 I MyFiles : [0139/AsSubFileList       ] onCreate() ]
+01-02 04:49:23.875  2570  2659 W MyFilesCompat: semGetMyUserId unavailable; using the current uid's user id instead of a hardcoded owner
+01-02 04:49:23.875  2570  2659 I MyFiles : [0140/MediaProviderChangeDetector] isChanged ] interval (1798865363875, 1798865363801) - true
+01-02 04:49:23.875  2570  2659 I MyFiles : [0141/ManageStorageFileInfoRepository] getSize() ] asType : 0, needDbUpdate : true, isDataChanged : true
+01-02 04:49:23.875  2570  2659 I MyFiles : [0142/ManageStorageFileInfoRepository] preInsert() ] asType : 0, targetStorage : [0]
+01-02 04:49:23.878  2570  2659 I MyFiles : [0143/internal            ] syncLargeFiles() ] delete count : 0
+01-02 04:49:23.879  2570  2570 I MyFiles : [0144/AsSubFileList       ] onCreate() ]
+01-02 04:49:23.880  2570  2570 I MyFiles : [0145/AsSubAppList        ] onCreate() ]
+01-02 04:49:23.884  2570  2570 W SeslBaseReflector: Reflector did not find method = setFrameContentVelocity
+01-02 04:49:23.884  2570  2570 I MyFiles : [0146/RecommendCardController] getPriorityCards()] listCard = [13, 14, 18, 17, 16, 6, 12, 7]
+01-02 04:49:23.884  2570  2570 I MyFiles : [0147/SuggestionCardCache ] setLastVisitedCardType() ] cardType = -1
+01-02 04:49:23.884  2570  2660 W MyFilesCompat: semGetMyUserId unavailable; using the current uid's user id instead of a hardcoded owner
+01-02 04:49:23.884  2570  2660 I MyFiles : [0148/MediaProviderChangeDetector] isChanged ] interval (1798865363884, 1798865363801) - true
+01-02 04:49:23.884  2570  2660 I MyFiles : [0149/ManageStorageFileInfoRepository] getSize() ] asType : 1, needDbUpdate : true, isDataChanged : true
+01-02 04:49:23.884  2570  2660 I MyFiles : [0150/ManageStorageFileInfoRepository] preInsert() ] asType : 1, targetStorage : [0]
+01-02 04:49:23.887  2570  2660 I MyFiles : [0151/internal            ] syncDuplicatedData() ] delete count : 0
+01-02 04:49:23.888  2570  2660 I MyFiles : [0152/internal            ] insertAfterClear() ] insert size : 0 delete size : 0, domainType: 0 
+01-02 04:49:23.888  2570  2660 I MyFiles : [0153/DuplicateGroupQuery ] syncDatabase() ] time : 4ms
+01-02 04:49:23.889  2570  2659 I MyFiles : [0154/RecommendCardController] updateSupportedRecommendCardList() - update from query for all card
+01-02 04:49:23.889  2570  2659 I MyFiles : [0155/SuggestionCardCache ] invalidateCard() ] cardType = 13
+01-02 04:49:23.889  2570  2659 I MyFiles : [0156/SuggestionCardCache ] invalidateCard() ] cardType = 14
+01-02 04:49:23.889  2570  2659 I MyFiles : [0157/SuggestionCardCache ] invalidateCard() ] cardType = 18
+01-02 04:49:23.889  2570  2659 I MyFiles : [0158/SuggestionCardCache ] invalidateCard() ] cardType = 17
+01-02 04:49:23.889  2570  2659 I MyFiles : [0159/SuggestionCardCache ] invalidateCard() ] cardType = 16
+01-02 04:49:23.889  2570  2659 I MyFiles : [0160/SuggestionCardCache ] invalidateCard() ] cardType = 6
+01-02 04:49:23.889  2570  2659 I MyFiles : [0161/SuggestionCardCache ] invalidateCard() ] cardType = 12
+01-02 04:49:23.889  2570  2659 I MyFiles : [0162/SuggestionCardCache ] invalidateCard() ] cardType = 7
+01-02 04:49:23.889  2570  2659 I MyFiles : [0163/RecommendCardController] restoreCardsFromCacheAndQueryCards() ] cacheCardList = [], queryCardList = [13, 14, 18, 17, 16, 6, 12, 7]
+01-02 04:49:23.893  2570  2570 W SeslBaseReflector: Reflector did not find method = semSetScrollBarTopPadding
+01-02 04:49:23.893  2570  2570 W SeslBaseReflector: Reflector did not find method = semSetScrollBarBottomPadding
+01-02 04:49:23.893  2570  2570 I [sesl9-material:1.0.48].FloatingToolbarLayout: setNestedScrollView isSame=false, nestedScrollView=androidx.core.widget.NestedScrollView{dbe70fa VFED.V... ......I. 0,0-0,0 #7f0a050e app:id/scroll_view}(230584570)
+01-02 04:49:23.893  2570  2570 D [sesl9-material:1.0.48].FloatingNestedScrollViewAdapter: init jb.b@922d108, view=androidx.core.widget.NestedScrollView{dbe70fa VFED.V... ......I. 0,0-0,0 #7f0a050e app:id/scroll_view}
+01-02 04:49:23.893  2570  2570 D [sesl9-material:1.0.48].FloatingScrollableManager: setFloatingScrollableView floatingScrollableView=230584570
+01-02 04:49:23.893  2570  2570 I MyFiles : [0164/FloatingToolbarLayout] initLayout apply seslSetFadingEdgeEnabled() and setNestedScrollView()
+01-02 04:49:23.893  2570  2570 I [sesl9-material:1.0.48].FloatingBottomLayout: setNestedScrollView isSame=false, nestedScrollView=androidx.core.widget.NestedScrollView{dbe70fa VFED.V... ......I. 0,0-0,0 #7f0a050e app:id/scroll_view}(230584570)
+01-02 04:49:23.893  2570  2570 D [sesl9-material:1.0.48].FloatingScrollableManager: setFloatingScrollableView floatingScrollableView=230584570
+01-02 04:49:23.893  2570  2570 W SeslBaseReflector: Reflector did not find method = semSetScrollBarTopPadding
+01-02 04:49:23.893  2570  2570 W SeslBaseReflector: Reflector did not find method = semSetScrollBarBottomPadding
+01-02 04:49:23.893  2570  2570 W [sesl9-material:1.0.48].FloatingBottomLayout: new set skipAnimation true FloatingBottomLayout
+01-02 04:49:23.894  2570  2570 I [sesl9-material:1.0.48].FloatingBottomLayout: FloatingLayout Transition enabled:true show:true
+01-02 04:49:23.896  2570  2570 I MyFiles : [0165/ManageStorageHomePage] setOverviewData()] 
+01-02 04:49:23.896  2570  2570 W Resources: Drawable com.mhmdahmd.myfiles:drawable/manage_storage_home_progress_background has unresolved theme attributes! Consider using Resources.getDrawable(int, Theme) or Context.getDrawable(int).
+01-02 04:49:23.896  2570  2570 W Resources: java.lang.RuntimeException
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.content.res.Resources.getDrawable(Resources.java:908)
+01-02 04:49:23.896  2570  2570 W Resources: 	at com.sec.android.app.myfiles.ui.view.managestorage.UsageProgressBar.setHomeProgressBar(Unknown Source:22)
+01-02 04:49:23.896  2570  2570 W Resources: 	at com.sec.android.app.myfiles.ui.pages.ManageStorageHomePage$setOverviewData$1$1$1.emit(SourceFile:16)
+01-02 04:49:23.896  2570  2570 W Resources: 	at com.sec.android.app.myfiles.ui.pages.ManageStorageHomePage$setOverviewData$1$1$1.emit(SourceFile:1)
+01-02 04:49:23.896  2570  2570 W Resources: 	at lu.u0.collect(Unknown Source:173)
+01-02 04:49:23.896  2570  2570 W Resources: 	at com.sec.android.app.myfiles.ui.pages.ManageStorageHomePage$setOverviewData$1$1.invokeSuspend(Unknown Source:53)
+01-02 04:49:23.896  2570  2570 W Resources: 	at com.sec.android.app.myfiles.ui.pages.ManageStorageHomePage$setOverviewData$1$1.invoke(SourceFile:1)
+01-02 04:49:23.896  2570  2570 W Resources: 	at com.sec.android.app.myfiles.ui.pages.ManageStorageHomePage$setOverviewData$1$1.invoke(SourceFile:2)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.q0.invokeSuspend(Unknown Source:201)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.q0.invoke(Unknown Source:85)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.q1.O(Unknown Source:4)
+01-02 04:49:23.896  2570  2570 W Resources: 	at iu.q1.h(Unknown Source:9)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.r0.invokeSuspend(Unknown Source:2189)
+01-02 04:49:23.896  2570  2570 W Resources: 	at zq.a.resumeWith(Unknown Source:7)
+01-02 04:49:23.896  2570  2570 W Resources: 	at nu.a.i(Unknown Source:127)
+01-02 04:49:23.896  2570  2570 W Resources: 	at pl.g.V(Unknown Source:10)
+01-02 04:49:23.896  2570  2570 W Resources: 	at iu.a.b0(Unknown Source:83)
+01-02 04:49:23.896  2570  2570 W Resources: 	at iu.q1.q(Unknown Source:23)
+01-02 04:49:23.896  2570  2570 W Resources: 	at iu.q1.r(Unknown Source:12)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.s0.h(Unknown Source:20)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.c0.a(Unknown Source:14)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.b0.invoke(Unknown Source:70)
+01-02 04:49:23.896  2570  2570 W Resources: 	at sg.g.r(Unknown Source:10)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.d0.h(Unknown Source:135)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.d0.f(Unknown Source:32)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.lifecycle.d0.e(Unknown Source:14)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.fragment.app.l0.performStart(Unknown Source:39)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.fragment.app.v1.k(Unknown Source:96)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.fragment.app.m1.B(Unknown Source:1130)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.fragment.app.m1.U(Unknown Source:91)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.fragment.app.m1.z(Unknown Source:171)
+01-02 04:49:23.896  2570  2570 W Resources: 	at androidx.fragment.app.q0.onResume(Unknown Source:17)
+01-02 04:49:23.896  2570  2570 W Resources: 	at com.sec.android.app.myfiles.ui.MainActivity.onResume(Unknown Source:13)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1564)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.Activity.performResume(Activity.java:8437)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:4763)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.ActivityThread.handleResumeActivity(ActivityThread.java:4806)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.servertransaction.ResumeActivityItem.execute(ResumeActivityItem.java:54)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleState(TransactionExecutor.java:176)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:97)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2307)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.os.Looper.loop(Looper.java:288)
+01-02 04:49:23.896  2570  2570 W Resources: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+01-02 04:49:23.896  2570  2570 W Resources: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 04:49:23.896  2570  2570 W Resources: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+01-02 04:49:23.896  2570  2570 W Resources: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+01-02 04:49:23.898  2570  2570 I VerificationLog: onResume
+01-02 04:49:23.904  2570  2657 E MyFiles : [0166/ScaManager          ] getConfigurationData - DEFAULT
+01-02 04:49:23.911  2570  2658 I MyFiles : [0167/CompressedFiles     ] getExistList()] - compressFileList.size = 0
+01-02 04:49:23.911  2570  2658 I MyFiles : [0168/RecommendCardController] checkSupportedRecommendCard()] recommendType = 14, time = 3
+01-02 04:49:23.911  2570  2657 I MyFiles : [0169/RecommendCardController] checkSupportedRecommendCard()] recommendType = 13, time = 8
+01-02 04:49:23.912  2570  2659 I MyFiles : [0170/RecommendCardController] checkSupportedRecommendCard()] recommendType = 7, time = 0
+01-02 04:49:23.912  2570  2659 I MyFiles : [0171/StorageUsageUtils   ] getStorageFreeSpace() ] path :  #G$E18FBDpb4=  , storageFreeSpace : 5858762752
+01-02 04:49:23.912  2570  2660 E MyFiles : [0172/ScaManager          ] getConfigurationData - DEFAULT
+01-02 04:49:23.914  2570  2660 E MyFiles : [0173/ScaManager          ] getConfigurationData - DEFAULT
+01-02 04:49:23.914  2570  2651 I MyFiles : [0174/AsyncLayoutInflateManager] Add viewList : 2131559425
+01-02 04:49:23.915  2570  2651 I MyFiles : [0175/AsyncLayoutInflateManager] Add viewList : 2131559427
+01-02 04:49:23.916  2570  2670 I MyFiles : [0176/ScaManager          ] getConfigurationData()] retry copy to local - SCA is not available
+01-02 04:49:23.916  2570  2670 I MyFiles : [0177/ScaManager          ] getConfigurationData()] retry copy to local - SCA is not available
+01-02 04:49:23.918  2570  2570 I VerificationLog: Executed
+01-02 04:49:23.918  2570  2570 I MyFiles : [0178/MainActivity        ] onTopResumedActivityChanged (1)
+01-02 04:49:23.922  2570  2570 W SeslBaseReflector: Reflector did not find method = setSmoothCorner
+01-02 04:49:23.922  2570  2570 W SeslShapeDrawable: This API is not supported by the platform.
+01-02 04:49:23.924  2570  2659 I MyFiles : [0179/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , dataPartitionSize = new File( #G$E18EdWvq1VRbTwUU+ks1VWtLsbEg== ).getTotalSpace() : 6228115456
+01-02 04:49:23.924  2570  2659 I MyFiles : [0180/StorageUsageUtils   ] correctionStorageSize() ] internalStorageSize : 7086313472 = dataPartitionSize : 6228115456 + systemPartitionSize ( #G$E18EdboqtRTw== ) : 858198016
+01-02 04:49:23.924  2570  2659 I MyFiles : [0181/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , storageTotalSize : 8000000000 bytes
+01-02 04:49:23.924  2570  2659 I MyFiles : [0182/StorageUsageUtils   ] needToShowAppCacheList() ] requireSize - 200000000, freeSpace - 5858762752
+01-02 04:49:23.924  2570  2659 I MyFiles : [0183/ScaManager          ] getConfigurationData()] retry copy to local - SCA is not available
+01-02 04:49:23.925  2570  2651 I MyFiles : [0184/AsyncLayoutInflateManager] Add viewList : 2131559427
+01-02 04:49:23.928  2570  2570 D [sesl9-material:1.0.48].FloatingToolbarLayout: onWindowVisibilityChanged visibility=0 com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout{bde76ab V.E...... ......I. 0,0-0,0 #7f0a055a app:id/sesl_floating_toolbar_layout}
+01-02 04:49:23.928  2570  2570 D [sesl9-material:1.0.48].FloatingTopLayout: onWindowVisibilityChanged visibility=0 com.google.android.material.oneui.floatingactioncontainer.FloatingTopLayout{2d0bad6 G.E...... ......I. 0,0-0,0 #7f0a02a7 app:id/floating_indicator_layout}
+01-02 04:49:23.928  2570  2570 D [sesl9-material:1.0.48].FloatingBottomLayout: onWindowVisibilityChanged visibility=0 com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout{bf2a2c6 V.E...... ......I. 0,0-0,0 #7f0a0559 app:id/sesl_floating_bottom_layout}
+01-02 04:49:23.929  2570  2570 D SeslAppBarHelper: screenHeight(px)=616, status=24, navi=0
+01-02 04:49:23.929  2570  2570 I AppBarLayout: [calculateInternalHeight] orientation:1, density:160, windowHeight:616, heightDp:271.04, [3]mHeightProportion : 0.44
+01-02 04:49:23.931  2570  2570 D SeslAppBarHelper: screenHeight(px)=616, status=24, navi=0
+01-02 04:49:23.931  2570  2570 I AppBarLayout: [calculateInternalHeight] orientation:1, density:160, windowHeight:616, heightDp:271.04, [3]mHeightProportion : 0.44
+01-02 04:49:23.933  2570  2570 I MyFiles : [0185/LayoutUtils         ] getDefaultInsets() ] maskWithoutCutout 2
+01-02 04:49:23.933  2570  2570 I MyFiles : [0186/LayoutUtils         ] updateInsetsPadding, left 0, top 0, right 0, bottom 0
+01-02 04:49:23.934  2570  2570 I MyFiles : [0187/MultiWindowManager  ] isInMultiWindowMode() ] false, 0
+01-02 04:49:23.934  2570  2570 I MyFiles : [0188/LayoutUtils         ] setSystemBarsHeight: 0 - systemBarsTotalHeight: 0 - defaultTopPadding: 0
+01-02 04:49:23.934  2570  2570 I MyFiles : [0189/ManageStorageHomePage] updateFlexiblePadding get systemBarsHeight 0
+01-02 04:49:23.934  2570  2570 I MyFiles : [0190/LayoutUtils         ] initWidth get paddingHorizontal 10
+01-02 04:49:23.934  2570  2570 I MyFiles : [0191/LayoutUtils         ] floatingViewWidth get width -1
+01-02 04:49:23.934  2570  2570 D SeslAppBarHelper: screenHeight(px)=616, status=24, navi=0
+01-02 04:49:23.934  2570  2570 I AppBarLayout: [calculateInternalHeight] orientation:1, density:160, windowHeight:616, heightDp:271.04, [3]mHeightProportion : 0.44
+01-02 04:49:23.934  2570  2570 D SeslAppBarHelper: screenHeight(px)=616, status=24, navi=0
+01-02 04:49:23.934  2570  2570 I AppBarLayout: [calculateInternalHeight] orientation:1, density:160, windowHeight:616, heightDp:271.04, [3]mHeightProportion : 0.44
+01-02 04:49:23.937  2649  2649 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+01-02 04:49:23.937  2649  2649 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+01-02 04:49:23.938  2570  2651 I MyFiles : [0192/AsyncLayoutInflateManager] Add viewList : 2131559427
+01-02 04:49:23.940  2570  2570 D SeslAppBarHelper: screenHeight(px)=616, status=24, navi=0
+01-02 04:49:23.940  2570  2570 I AppBarLayout: [calculateInternalHeight] orientation:1, density:160, windowHeight:616, heightDp:271.04, [3]mHeightProportion : 0.44
+01-02 04:49:23.940  2570  2570 D ProjectionView: ProjectionBackgroundAnimation: SKIP ANIMATION to=1.0
+01-02 04:49:23.940  2570  2570 W SeslBaseReflector: Reflector did not find method = semSetScrollBarTopPadding
+01-02 04:49:23.940  2570  2570 W SeslBaseReflector: Reflector did not find method = semSetScrollBarBottomPadding
+01-02 04:49:23.940  2570  2570 I [sesl9-material:1.0.48].FloatingActionBehavior: Force disable floating appbar because of it is no scrollable
+01-02 04:49:23.940  2570  2570 D [sesl9-material:1.0.48].FloatingActionBehavior: onLayoutChild of Behavior AppBarState [ COLLAPSED ]
+01-02 04:49:23.940  2570  2570 W SeslBaseReflector: Reflector did not find method = semSetScrollBarTopPadding
+01-02 04:49:23.940  2570  2570 W SeslBaseReflector: Reflector did not find method = semSetScrollBarBottomPadding
+01-02 04:49:23.941  2570  2570 I [sesl9-material:1.0.48].SeslProjectionView: [FloatingItemBG Animation: anim:false should:false tag[start_first] hashCode{6730052} visible:0 alpha:1.0 Rect(0, 0 - 0, 0) -> Rect(160, 0 - 160, 56), paddingRect:[0,0][0,0] ref:[android.widget.FrameLayout{7f5ae62 V.E...... ......ID 160,4-160,60}], com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout{bf2a2c6 V.E...... ......ID 0,555-320,616 #7f0a0559 app:id/sesl_floating_bottom_layout} 200450758
+01-02 04:49:23.941  2570  2570 I [sesl9-material:1.0.48].SeslProjectionView: [FloatingItemBG Animation: anim:false should:false tag[start_first] hashCode{99021226} visible:0 alpha:1.0 Rect(0, 0 - 0, 0) -> Rect(12, 10 - 60, 58), paddingRect:[12,6][0,6] ref:[androidx.appcompat.widget.c0{894bf3 VFED..C.. ......ID 0,4-60,64}], com.google.android.material.oneui.floatingactioncontainer.FloatingToolbarLayout{bde76ab V.E...... ......ID 0,0-320,64 #7f0a055a app:id/sesl_floating_toolbar_layout} 199128747
+01-02 04:49:23.942  2570  2660 I MyFiles : [0193/RecommendCardController] checkSupportedRecommendCard()] recommendType = 17, time = 30
+01-02 04:49:23.942  2570  2658 E ActivityThread: Failed to find provider info for com.samsung.android.settings.managestorage
+01-02 04:49:23.942  2570  2658 I MyFiles : [0194/UnusedAppDataSource ] getUnusedAppInfoList() ] unusedAppInfoList size : 0
+01-02 04:49:23.942  2570  2658 I MyFiles : [0195/UnusedApp           ] getUnusedApps() ] - unusedAppList.size = 0
+01-02 04:49:23.942  2570  2658 I MyFiles : [0196/RecommendCardController] checkSupportedRecommendCard()] recommendType = 6, time = 27
+01-02 04:49:23.942  2570  2657 E ActivityThread: Failed to find provider info for secmedia
+01-02 04:49:23.942  2570  2657 I MyFiles : [0197/RecommendCardController] checkSupportedRecommendCard()] recommendType = 16, time = 27
+01-02 04:49:23.943  2570  2671 I MyFiles : [0198/InstalledFiles      ] getList: numberCheckFile = 0 checkTime= 31
+01-02 04:49:23.943  2570  2671 I MyFiles : [0199/RecommendCardController] checkSupportedRecommendCard()] recommendType = 18, time = 31
+01-02 04:49:23.948  2649  2649 W app_process: Unexpected CPU variant for x86: x86_64.
+01-02 04:49:23.948  2649  2649 W app_process: Known variants: atom, sandybridge, silvermont, kabylake, default
+01-02 04:49:23.949  2570  2651 I MyFiles : [0200/AsyncLayoutInflateManager] Add viewList : 2131559417
+01-02 04:49:23.950  2570  2651 I MyFiles : [0201/AsyncLayoutInflateManager] Add viewList : 2131559417
+01-02 04:49:23.951  2570  2651 I MyFiles : [0202/AsyncLayoutInflateManager] Add viewList : 2131559417
+01-02 04:49:23.952  2570  2651 I MyFiles : [0203/AsyncLayoutInflateManager] Add viewList : 2131559417
+01-02 04:49:23.953  2649  2649 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2256426886])
+01-02 04:49:23.954  2570  2651 I MyFiles : [0204/AsyncLayoutInflateManager] Add viewList : 2131559417
+01-02 04:49:23.954  2570  2651 I MyFiles : [0205/AsyncLayoutInflateManager] Add viewList : 2131559417
+01-02 04:49:23.981   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c54ef0
+01-02 04:49:23.990  2649  2649 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-02 04:49:24.018  2649  2689 V UiAutomation: Init UiAutomation@bddaea2[id=1, flags=0]
+01-02 04:49:24.028   560   560 D BatterySaverPolicy: accessibility changed to true, updating policy.
+01-02 04:49:24.086  2570  2670 E MyFiles : [0206/PackageCheckUtils   ] isPackageInstalled() ] Exception: com.kakao.talk
+01-02 04:49:24.086  2570  2670 I MyFiles : [0207/AppData             ] getAppDataInfoList() ] size : 0. isFirstRequest : true
+01-02 04:49:24.089  2570  2670 I MyFiles : [0208/RecommendCardController] checkSupportedRecommendCard()] recommendType = 12, time = 173
+01-02 04:49:24.685  1017  1047 D EGL_emulation: app_time_stats: avg=179.75ms min=2.05ms max=937.56ms count=7
+01-02 04:49:24.871  2570  2570 I MyFiles : [0209/FileListObserver    ] startObserver() ] path = 
+01-02 04:49:24.871  2570  2570 I MyFiles : [0210/FileListObserver    ] startObserver() ] path = 
+01-02 04:49:24.871  2570  2570 I MyFiles : [0211/FileListObserver    ] startObserver() ] path = 
+01-02 04:49:24.871  2570  2570 I MyFiles : [0212/FileListObserver    ] startObserver() ] path = 
+01-02 04:49:24.874  2570  2690 I OpenGLRenderer: Davey! duration=1232ms; Flags=1, FrameTimelineVsyncId=3080, IntendedVsync=58192232106, Vsync=58458898762, InputEventId=0, HandleInputStart=58473005258, AnimationStart=58473005798, PerformTraversalsStart=58482448167, DrawStart=58505404885, FrameDeadline=58208898772, FrameInterval=58473003004, FrameStartTime=16666666, SyncQueued=58506434909, SyncStart=58506589477, IssueDrawCommandsStart=58506726533, SwapBuffers=59247699376, FrameCompleted=59424501924, DequeueBufferDuration=3987, QueueBufferDuration=4657916, GpuCompleted=59424501924, SwapBuffersCompleted=59423700119, DisplayPresentTime=0, CommandSubmissionCompleted=59247699376, 
+01-02 04:49:24.875  2570  2570 W System.err: java.lang.SecurityException: Failed to find provider sectrash for user 0; expected to find a valid ContentProvider for this authority
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3011)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.content.IContentService$Stub$Proxy.registerContentObserver(IContentService.java:1032)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2712)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2660)
+01-02 04:49:24.875  2570  2570 W System.err: 	at pm.k.f(Unknown Source:17)
+01-02 04:49:24.875  2570  2570 W System.err: 	at pm.d.a(Unknown Source:129)
+01-02 04:49:24.875  2570  2570 W System.err: 	at androidx.preference.v.handleMessage(Unknown Source:271)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.os.Looper.loop(Looper.java:288)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+01-02 04:49:24.875  2570  2570 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 04:49:24.875  2570  2570 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+01-02 04:49:24.875  2570  2570 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+01-02 04:49:24.875  2570  2570 W System.err: Caused by: android.os.RemoteException: Remote stack trace:
+01-02 04:49:24.875  2570  2570 W System.err: 	at com.android.server.content.ContentService.registerContentObserver(ContentService.java:376)
+01-02 04:49:24.875  2570  2570 W System.err: 	at android.content.IContentService$Stub.onTransact(IContentService.java:486)
+01-02 04:49:24.876  2570  2570 W System.err: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+01-02 04:49:24.876  2570  2570 W System.err: 	at android.os.Binder.execTransact(Binder.java:1244)
+01-02 04:49:24.876  2570  2570 I MyFiles : [0213/TrashContentObserver] start() ] targetInfo : , pageInfo.pageType : MANAGE_STORAGE_TRASH
+01-02 04:49:24.876  2570  2570 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+01-02 04:49:24.880  2570  2570 D [sesl9-material:1.0.48].FloatingActionBehavior: onLayoutChild of Behavior AppBarState [ COLLAPSED ]
+01-02 04:49:24.880  2570  2570 I [sesl9-material:1.0.48].SeslProjectionView: [FloatingItemBG Animation: anim:false should:false tag[start_first] hashCode{6730052} visible:0 alpha:1.0 Rect(160, 0 - 160, 56) -> Rect(160, 0 - 160, 56), paddingRect:[0,0][0,0] ref:[android.widget.FrameLayout{7f5ae62 V.E...... ........ 160,4-160,60}], com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout{bf2a2c6 V.E...... ........ 0,555-320,616 #7f0a0559 app:id/sesl_floating_bottom_layout} 200450758
+01-02 04:49:24.881  2570  2570 I MyFiles : [0214/RecommendCardController] checkSupportedRecommendCard()] isEmpty true
+01-02 04:49:24.881  2570  2570 I MyFiles : [0215/ManageStorageHomePage] initRecommendList()] cardType = -1
+01-02 04:49:24.882  2570  2570 I MyFiles : [0216/SuggestionCardCache ] markValid() ] cache is now valid
+01-02 04:49:24.902  2570  2583 I OpenGLRenderer: Davey! duration=950ms; Flags=0, FrameTimelineVsyncId=3119, IntendedVsync=58492232094, Vsync=59425565390, InputEventId=0, HandleInputStart=59431199162, AnimationStart=59431199523, PerformTraversalsStart=59433489478, DrawStart=59435309266, FrameDeadline=59442232056, FrameInterval=59431182962, FrameStartTime=16666666, SyncQueued=59435520209, SyncStart=59435564923, IssueDrawCommandsStart=59436230981, SwapBuffers=59436910770, FrameCompleted=59442417127, DequeueBufferDuration=2224, QueueBufferDuration=89258, GpuCompleted=59442417127, SwapBuffersCompleted=59439571026, DisplayPresentTime=0, CommandSubmissionCompleted=59436910770, 
+01-02 04:49:24.909  2570  2570 I [sesl9-material:1.0.48].FloatingActionBehavior: Force disable floating appbar because of it is no scrollable
+01-02 04:49:24.909  2570  2570 D [sesl9-material:1.0.48].FloatingActionBehavior: onLayoutChild of Behavior AppBarState [ COLLAPSED ]
+01-02 04:49:24.909  2570  2570 I [sesl9-material:1.0.48].SeslProjectionView: [FloatingItemBG Animation: anim:false should:false tag[start_first] hashCode{6730052} visible:0 alpha:1.0 Rect(160, 0 - 160, 56) -> Rect(160, 0 - 160, 56), paddingRect:[0,0][0,0] ref:[android.widget.FrameLayout{7f5ae62 V.E...... ........ 160,4-160,60}], com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout{bf2a2c6 V.E...... ........ 0,555-320,616 #7f0a0559 app:id/sesl_floating_bottom_layout} 200450758
+01-02 04:49:24.921  2570  2570 D [sesl9-material:1.0.48].FloatingActionBehavior: onLayoutChild of Behavior AppBarState [ COLLAPSED ]
+01-02 04:49:24.922  2570  2570 I [sesl9-material:1.0.48].SeslProjectionView: [FloatingItemBG Animation: anim:false should:false tag[start_first] hashCode{6730052} visible:0 alpha:1.0 Rect(160, 0 - 160, 56) -> Rect(160, 0 - 160, 56), paddingRect:[0,0][0,0] ref:[android.widget.FrameLayout{7f5ae62 V.E...... ........ 160,4-160,60}], com.google.android.material.oneui.floatingactioncontainer.FloatingBottomLayout{bf2a2c6 V.E...... ........ 0,555-320,616 #7f0a0559 app:id/sesl_floating_bottom_layout} 200450758
+01-02 04:49:25.000   209   209 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.allocator@4.0::IAllocator/default in either framework or device VINTF manifest.
+01-02 04:49:25.000   208   208 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+01-02 04:49:25.000   560  2640 W Gralloc4: allocator 4.x is not supported
+01-02 04:49:25.025   560  1655 D CoreBackPreview: Window{e8361e4 u0 com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.PermissionActivity}: Setting back callback null
+01-02 04:49:25.026   560  1655 W InputManager-JNI: Input channel object 'e8361e4 com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.PermissionActivity (client)' was disposed without first being removed with the input manager!
+01-02 04:49:25.038   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c57650
+01-02 04:49:25.038   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55970
+01-02 04:49:25.038   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55970
+01-02 04:49:25.229   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c57a10
+01-02 04:49:25.230   560  2640 W Parcel  : Expecting binder but got null!
+01-02 04:49:25.234   560  2640 W Parcel  : Expecting binder but got null!
+01-02 04:49:25.240   560   580 D OomAdjuster: Not killing cached processes
+01-02 04:49:25.257   560  1706 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10126; state: ENABLED
+01-02 04:49:25.259   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c56150
+01-02 04:49:25.260   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c54770
+01-02 04:49:25.260   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c56870
+01-02 04:49:25.260   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c54770
+01-02 04:49:25.260   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c54e90
+01-02 04:49:25.260   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c56150
+01-02 04:49:25.260   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c56210
+01-02 04:49:25.260   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c571d0
+01-02 04:49:25.264   560   864 D CoreBackPreview: Window{a816129 u0 com.android.settings/com.android.settings.Settings$AppManageExternalStorageActivity}: Setting back callback null
+01-02 04:49:25.265   560   896 W InputManager-JNI: Input channel object 'a816129 com.android.settings/com.android.settings.Settings$AppManageExternalStorageActivity (client)' was disposed without first being removed with the input manager!
+01-02 04:49:25.273   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55850
+01-02 04:49:25.273   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55fd0
+01-02 04:49:25.273   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c55fd0
+01-02 04:49:25.273   436   450 W TransactionTracing: Could not find layer handle 0x7e00d3c561b0
+01-02 04:49:26.014  2649  2649 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b7dc; boundsInParent: Rect(0, 0 - 320, 271); boundsInScreen: Rect(0, 24 - 320, 88); packageName: com.mhmdahmd.myfiles; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 04:49:26.016  2570  2570 I SeslTouchTargetDelegate: SeslTouchTargetDelegate does not support accessibility because it cannot support multi-touch delegation with AOSP View
+01-02 04:49:26.016  2649  2649 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@d5e4; boundsInParent: Rect(0, 0 - 320, 64); boundsInScreen: Rect(0, 24 - 320, 88); packageName: com.mhmdahmd.myfiles; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 04:49:26.025  2649  2649 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1a45b; boundsInParent: Rect(0, 0 - 300, 0); boundsInScreen: Rect(10, 362 - 310, 362); packageName: com.mhmdahmd.myfiles; className: android.widget.GridView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.mhmdahmd.myfiles:id/recommend_card_list; uniqueId: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 04:49:26.027  2649  2649 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1b35f; boundsInParent: Rect(0, 0 - 300, 64); boundsInScreen: Rect(10, 640 - 310, 640); packageName: com.mhmdahmd.myfiles; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.mhmdahmd.myfiles:id/margin_bottom_view; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 04:49:26.028  2649  2649 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@115b5; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 583 - 0, 583); packageName: com.mhmdahmd.myfiles; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.mhmdahmd.myfiles:id/floating_toolbar_item_background_start_second; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 04:49:26.028  2649  2649 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@10e33; boundsInParent: Rect(0, 0 - 0, 0); boundsInScreen: Rect(0, 583 - 0, 583); packageName: com.mhmdahmd.myfiles; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.mhmdahmd.myfiles:id/floating_toolbar_item_background_end_first; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 04:49:26.028  2649  2649 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@111f4; boundsInParent: Rect(0, 0 - 0, 56); boundsInScreen: Rect(160, 583 - 160, 639); packageName: com.mhmdahmd.myfiles; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.mhmdahmd.myfiles:id/floating_toolbar_item_background_start_first; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 04:49:26.028  2649  2649 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@11976; boundsInParent: Rect(0, 0 - 0, 56); boundsInScreen: Rect(160, 583 - 160, 639); packageName: com.mhmdahmd.myfiles; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-02 04:49:26.028  2649  2649 W AccessibilityNodeInfoDumper: Fetch time: 18ms
+01-02 04:49:26.031   560   560 D BatterySaverPolicy: accessibility changed to false, updating policy.
+01-02 04:49:26.034  1534  1545 W droid.provision: Cleared Reference was only reachable from finalizer (only reported once)
+01-02 04:49:26.037  2649  2649 D AndroidRuntime: Shutting down VM
+01-02 04:49:26.255   560  1900 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 04:49:26.751  2570  2570 I MyFiles : [0217/ActivityHelper      ] postInit() ]
+01-02 04:49:26.752  2570  2702 I MyFiles : [0218/SepUtils            ] EasyModeSetting is : false
+01-02 04:49:26.752  2570  2702 I MyFiles : [0219/MainController      ] updatePinShortcutItem
+01-02 04:49:26.752  2570  2702 I MyFiles : [0220/                    ] updatePinShortcutAfterRequested() ] shortcuts size : 0
+01-02 04:49:26.753  2570  2702 I MyFiles : [0221/                    ] updatePinShortcutAfterRequested() ] update shortcuts size : 0
+01-02 04:49:26.755  2570  2702 I MyFiles : [0222/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , dataPartitionSize = new File( #G$E18EdWvq1VRbTwUU+ks1VWtLsbEg== ).getTotalSpace() : 6228115456
+01-02 04:49:26.755  2570  2702 I MyFiles : [0223/StorageUsageUtils   ] correctionStorageSize() ] internalStorageSize : 7086313472 = dataPartitionSize : 6228115456 + systemPartitionSize ( #G$E18EdboqtRTw== ) : 858198016
+01-02 04:49:26.755  2570  2702 I MyFiles : [0224/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , storageTotalSize : 8000000000 bytes
+01-02 04:49:26.756  2570  2702 I MyFiles : [0225/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , dataPartitionSize = new File( #G$E18EdWvq1VRbTwUU+ks1VWtLsbEg== ).getTotalSpace() : 6228115456
+01-02 04:49:26.756  2570  2702 I MyFiles : [0226/StorageUsageUtils   ] correctionStorageSize() ] internalStorageSize : 7086313472 = dataPartitionSize : 6228115456 + systemPartitionSize ( #G$E18EdboqtRTw== ) : 858198016
+01-02 04:49:26.756  2570  2702 I MyFiles : [0227/StorageUsageUtils   ] getStorageTotalSize() ] domainType : 0 , storageTotalSize : 8000000000 bytes
+01-02 04:49:26.756  2570  2702 I MyFiles : [0228/StorageUsageUtils   ] getStorageFreeSpace() ] path :  #G$E18FBDpb4=  , storageFreeSpace : 5858639872
+01-02 04:49:26.756  2570  2702 I MyFiles : [0229/HomeStatusLogValue  ] setStatusLogValues()] usedSize : 2 GB, totalSize : 8 GB, freeSize : 6 GB
+01-02 04:49:26.756  2570  2702 V MyFiles : [0230/SettingStatusPreferenceUtils] setStringStatusLog - Internal storage usage UsedSize : <3 GB /8 GB
+01-02 04:49:26.756  2570  2702 V MyFiles : [0231/SettingStatusPreferenceUtils] setStringStatusLog - Internal total space 8GB
+01-02 04:49:26.756  2570  2702 V MyFiles : [0232/SettingStatusPreferenceUtils] setStringStatusLog - Internal used space 2GB
+01-02 04:49:26.757  2570  2702 I MyFiles : [0233/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: l, Timeout: 5000ms
+01-02 04:49:26.757  2570  2702 V MyFiles : [0234/SettingStatusPreferenceUtils] setIntStatusLog - 0963 0
+01-02 04:49:26.759  2570  2702 V MyFiles : [0235/SettingStatusPreferenceUtils] setIntStatusLog - 0964 0
+01-02 04:49:26.759  2570  2702 V MyFiles : [0236/SettingStatusPreferenceUtils] setStringStatusLog - SD card Not inserted
+01-02 04:49:26.759  2570  2702 V MyFiles : [0237/SettingStatusPreferenceUtils] setStringStatusLog - 0925 Not inserted
+01-02 04:49:26.759  2570  2702 V MyFiles : [0238/SettingStatusPreferenceUtils] setStringStatusLog - View as (Recent files) Type : List
+01-02 04:49:26.759  2570  2702 V MyFiles : [0239/SettingStatusPreferenceUtils] setStringStatusLog - View as (Images category) Type : Grid
+01-02 04:49:26.759  2570  2702 V MyFiles : [0240/SettingStatusPreferenceUtils] setStringStatusLog - View as (Audio category) Type : List
+01-02 04:49:26.760  2570  2702 V MyFiles : [0241/SettingStatusPreferenceUtils] setStringStatusLog - View as (Videos category) Type : Grid
+01-02 04:49:26.760  2570  2702 V MyFiles : [0242/SettingStatusPreferenceUtils] setStringStatusLog - View as (Documents category) Type : List
+01-02 04:49:26.760  2570  2702 V MyFiles : [0243/SettingStatusPreferenceUtils] setStringStatusLog - View as (Downloads category) Type : List
+01-02 04:49:26.760  2570  2702 V MyFiles : [0244/SettingStatusPreferenceUtils] setStringStatusLog - View as (Installation files category) Type : List
+01-02 04:49:26.760  2570  2702 V MyFiles : [0245/SettingStatusPreferenceUtils] setStringStatusLog - View as (Storages) Type : List
+01-02 04:49:26.760  2570  2702 I MyFiles : [0246/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:26.760  2570  2702 I MyFiles : [0247/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:26.761  2570  2702 I MyFiles : [0248/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:26.761  2570  2702 V MyFiles : [0249/SettingStatusPreferenceUtils] setStringStatusLog - Google Drive Not signed in on device
+01-02 04:49:26.761  2570  2702 V MyFiles : [0250/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive total space 0GB
+01-02 04:49:26.761  2570  2702 V MyFiles : [0251/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive used space 0GB
+01-02 04:49:26.761  2570  2702 V MyFiles : [0252/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive image size 0MB
+01-02 04:49:26.761  2570  2702 V MyFiles : [0253/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive video size 0MB
+01-02 04:49:26.761  2570  2702 V MyFiles : [0254/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive install file size 0MB
+01-02 04:49:26.761  2570  2702 V MyFiles : [0255/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive audio size  0MB
+01-02 04:49:26.761  2570  2702 V MyFiles : [0256/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive document size 0MB
+01-02 04:49:26.761  2570  2702 V MyFiles : [0257/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive compressed file size 0MB
+01-02 04:49:26.761  2570  2702 V MyFiles : [0258/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive other size 0MB
+01-02 04:49:26.762  2570  2702 V MyFiles : [0259/SettingStatusPreferenceUtils] setStringStatusLog - GoogleDrive Gmail_Photos size 0MB
+01-02 04:49:26.762  2570  2702 V MyFiles : [0260/SettingStatusPreferenceUtils] setIntStatusLog - GoogleDrive image count 0
+01-02 04:49:26.762  2570  2702 V MyFiles : [0261/SettingStatusPreferenceUtils] setIntStatusLog - GoogleDrive video count 0
+01-02 04:49:26.762  2570  2702 V MyFiles : [0262/SettingStatusPreferenceUtils] setIntStatusLog - GoogleDrive install file count 0
+01-02 04:49:26.762  2570  2702 V MyFiles : [0263/SettingStatusPreferenceUtils] setIntStatusLog - GoogleDrive audio count 0
+01-02 04:49:26.762  2570  2702 V MyFiles : [0264/SettingStatusPreferenceUtils] setIntStatusLog - GoogleDrive document count 0
+01-02 04:49:26.762  2570  2702 V MyFiles : [0265/SettingStatusPreferenceUtils] setIntStatusLog - GoogleDrive compressed file count 0
+01-02 04:49:26.762  2570  2702 I MyFiles : [0266/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:26.762  2570  2702 I MyFiles : [0267/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:26.763  2570  2702 I MyFiles : [0268/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: b, Timeout: 5000ms
+01-02 04:49:26.763  2570  2702 V MyFiles : [0269/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive Not signed in on device
+01-02 04:49:26.763  2570  2702 V MyFiles : [0270/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive total space 0GB
+01-02 04:49:26.763  2570  2702 V MyFiles : [0271/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive used space 0GB
+01-02 04:49:26.763  2570  2702 V MyFiles : [0272/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive image size 0MB
+01-02 04:49:26.763  2570  2702 V MyFiles : [0273/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive video size 0MB
+01-02 04:49:26.763  2570  2702 V MyFiles : [0274/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive install file size 0MB
+01-02 04:49:26.763  2570  2702 V MyFiles : [0275/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive audio size  0MB
+01-02 04:49:26.763  2570  2702 V MyFiles : [0276/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive document size 0MB
+01-02 04:49:26.764  2570  2702 V MyFiles : [0277/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive compressed file size 0MB
+01-02 04:49:26.764  2570  2702 V MyFiles : [0278/SettingStatusPreferenceUtils] setStringStatusLog - OneDrive other size 0MB
+01-02 04:49:26.764  2570  2702 V MyFiles : [0279/SettingStatusPreferenceUtils] setIntStatusLog - OneDrive image count 0
+01-02 04:49:26.764  2570  2702 V MyFiles : [0280/SettingStatusPreferenceUtils] setIntStatusLog - OneDrive video count 0
+01-02 04:49:26.764  2570  2702 V MyFiles : [0281/SettingStatusPreferenceUtils] setIntStatusLog - OneDrive install file count 0
+01-02 04:49:26.764  2570  2702 V MyFiles : [0282/SettingStatusPreferenceUtils] setIntStatusLog - OneDrive audio count 0
+01-02 04:49:26.764  2570  2702 V MyFiles : [0283/SettingStatusPreferenceUtils] setIntStatusLog - OneDrive document count 0
+01-02 04:49:26.764  2570  2702 V MyFiles : [0284/SettingStatusPreferenceUtils] setIntStatusLog - OneDrive compressed file count 0
+01-02 04:49:26.764  2570  2702 V MyFiles : [0285/SettingStatusPreferenceUtils] setIntStatusLog - Home screen shortcuts (folder) 0
+01-02 04:49:26.764  2570  2702 V MyFiles : [0286/SettingStatusPreferenceUtils] setIntStatusLog - Home screen shortcuts (file) 0
+01-02 04:49:26.767  2570  2702 I MyFiles : [0287/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: a, Timeout: 5000ms
+01-02 04:49:26.767  2570  2702 V MyFiles : [0288/SettingStatusPreferenceUtils] setIntStatusLog - My Files Favorites (folder) 0
+01-02 04:49:26.767  2570  2702 I MyFiles : [0289/DatabaseThreadHandler] [ThreadExecutor] Start - Callable: a, Timeout: 5000ms
+01-02 04:49:26.767  2570  2702 V MyFiles : [0290/SettingStatusPreferenceUtils] setIntStatusLog - My Files Favorites (file) 0
+01-02 04:49:26.767  2570  2702 V MyFiles : [0291/SettingStatusPreferenceUtils] setIntStatusLog - 0940 0
+01-02 04:49:26.767  2570  2702 V MyFiles : [0292/SettingStatusPreferenceUtils] setIntStatusLog - Network storage FTP server 0
+01-02 04:49:26.767  2570  2702 V MyFiles : [0293/SettingStatusPreferenceUtils] setIntStatusLog - Network storage SFTP server 0
+01-02 04:49:26.767  2570  2702 V MyFiles : [0294/SettingStatusPreferenceUtils] setIntStatusLog - Network storage Network drive (SMB) 0
+01-02 04:49:26.767  2570  2702 E MyFiles : [0295/PackageCheckUtils   ] isPackageInstalled() ] Exception: com.samsung.android.app.networkstoragemanager
+01-02 04:49:26.768  2570  2702 V MyFiles : [0296/SettingStatusPreferenceUtils] setStringStatusLog - Network storage manager(installed) Not installed
+01-02 04:49:26.770  2570  2702 V MyFiles : [0297/SettingStatusPreferenceUtils] setIntStatusLog - 222 1
+01-02 04:49:26.770  2570  2702 V MyFiles : [0298/SettingStatusPreferenceUtils] setIntStatusLog - 221 1
+01-02 04:49:26.770  2570  2702 V MyFiles : [0299/SettingStatusPreferenceUtils] setIntStatusLog - 227 1
+01-02 04:49:26.770  2570  2702 V MyFiles : [0300/SettingStatusPreferenceUtils] setIntStatusLog - 228 1
+01-02 04:49:26.770  2570  2702 V MyFiles : [0301/SettingStatusPreferenceUtils] setIntStatusLog - 229 1
+01-02 04:49:26.770  2570  2702 V MyFiles : [0302/SettingStatusPreferenceUtils] setIntStatusLog - 2201 0
+01-02 04:49:26.770  2570  2702 V MyFiles : [0303/SettingStatusPreferenceUtils] setIntStatusLog - 220 0
+01-02 04:49:26.770  2570  2702 V MyFiles : [0304/SettingStatusPreferenceUtils] setIntStatusLog - 2202 0
+01-02 04:49:26.770  2570  2702 V MyFiles : [0305/SettingStatusPreferenceUtils] setIntStatusLog - 226 1
+01-02 04:49:26.770  2570  2702 V MyFiles : [0306/SettingStatusPreferenceUtils] setIntStatusLog - 225 1
+01-02 04:49:26.770  2570  2702 V MyFiles : [0307/SettingStatusPreferenceUtils] setIntStatusLog - 224 1
+01-02 04:49:26.770  2570  2702 V MyFiles : [0308/SettingStatusPreferenceUtils] setIntStatusLog - Allow mobile data usage 0
+01-02 04:49:26.771  2570  2702 V MyFiles : [0309/SettingStatusPreferenceUtils] setIntStatusLog - Allow mobile data usage > Cloud storage 0
+01-02 04:49:26.771  2570  2702 V MyFiles : [0310/SettingStatusPreferenceUtils] setIntStatusLog - Allow mobile data usage > Network storage 0
+01-02 04:49:26.771  2570  2702 V MyFiles : [0311/SettingStatusPreferenceUtils] setIntStatusLog - Show hidden system files 0
+01-02 04:49:26.771  2570  2702 V MyFiles : [0312/SettingStatusPreferenceUtils] setStringStatusLog - Large file size 25
+01-02 04:49:26.771  2570  2702 V MyFiles : [0313/SettingStatusPreferenceUtils] setStringStatusLog - CUSTOMIZATION_SERVICE Off
+01-02 04:49:26.771  2570  2702 V MyFiles : [0314/SettingStatusPreferenceUtils] setIntStatusLog - 204 1
+01-02 04:49:26.771  2570  2702 V MyFiles : [0315/SettingStatusPreferenceUtils] setIntStatusLog - 205 0
+01-02 04:49:26.771  2570  2702 V MyFiles : [0316/SettingStatusPreferenceUtils] setIntStatusLog - 215 1
+01-02 04:49:26.771  2570  2702 V MyFiles : [0317/SettingStatusPreferenceUtils] setStringStatusLog - 9555 -1_
+01-02 04:49:26.771  2570  2702 V MyFiles : [0318/SettingStatusPreferenceUtils] setStringStatusLog - 9554 -1_
+01-02 04:49:26.771  2570  2702 V MyFiles : [0319/SettingStatusPreferenceUtils] setStringStatusLog - 9570 -1_
+01-02 04:49:26.771  2570  2702 V MyFiles : [0320/SettingStatusPreferenceUtils] setStringStatusLog - 9552 -1_
+01-02 04:49:26.771  2570  2702 V MyFiles : [0321/SettingStatusPreferenceUtils] setStringStatusLog - 9550 -1_
+01-02 04:49:26.771  2570  2702 V MyFiles : [0322/SettingStatusPreferenceUtils] setStringStatusLog - 9556 -1_
+01-02 04:49:26.771  2570  2702 V MyFiles : [0323/SettingStatusPreferenceUtils] setStringStatusLog - 9561 -1_
+01-02 04:49:26.771  2570  2702 V MyFiles : [0324/SettingStatusPreferenceUtils] setStringStatusLog - 9557 -1_
+01-02 04:49:26.771  2570  2702 V MyFiles : [0325/SettingStatusPreferenceUtils] setStringStatusLog - 9551 -1_
+01-02 04:49:26.772  2570  2702 V MyFiles : [0326/SettingStatusPreferenceUtils] setStringStatusLog - 9608 -1_0
+01-02 04:49:26.772  2570  2702 V MyFiles : [0327/SettingStatusPreferenceUtils] setStringStatusLog - 9610 -1_0
+01-02 04:49:26.772  2570  2702 V MyFiles : [0328/SettingStatusPreferenceUtils] setStringStatusLog - 9606 -1_0
+01-02 04:49:26.772  2570  2702 V MyFiles : [0329/SettingStatusPreferenceUtils] setStringStatusLog - 9607 -1_0
+01-02 04:49:26.772  2570  2702 V MyFiles : [0330/SettingStatusPreferenceUtils] setStringStatusLog - 9576 9223372036854775807_-1
+01-02 04:49:26.772  2570  2702 V MyFiles : [0331/SettingStatusPreferenceUtils] setStringStatusLog - Filter (internal storage) Essentials
+01-02 04:49:26.772  2570  2702 V MyFiles : [0332/SettingStatusPreferenceUtils] setIntStatusLog - 230 1
+01-02 04:49:26.772  2570  2702 V MyFiles : [0333/SettingStatusPreferenceUtils] setIntStatusLog - 9585 0
+01-02 04:49:26.772  2570  2673 W SQLiteLog: (28) double-quoted string literal: ""
+01-02 04:49:26.773  2570  2702 V MyFiles : [0334/SettingStatusPreferenceUtils] setStringStatusLog - 0961 0
+01-02 04:49:26.773  2570  2702 V MyFiles : [0335/SettingStatusPreferenceUtils] setIntStatusLog - 0965 0
+01-02 04:49:26.773  2570  2702 V MyFiles : [0336/SettingStatusPreferenceUtils] setIntStatusLog - 0962 0
+01-02 04:49:26.798  2570  2570 W System.err: java.lang.SecurityException: Failed to find provider sectrash for user 0; expected to find a valid ContentProvider for this authority
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3011)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Parcel.createException(Parcel.java:2995)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Parcel.readException(Parcel.java:2978)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Parcel.readException(Parcel.java:2920)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.content.IContentService$Stub$Proxy.registerContentObserver(IContentService.java:1032)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2712)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.content.ContentResolver.registerContentObserver(ContentResolver.java:2660)
+01-02 04:49:26.798  2570  2570 W System.err: 	at pm.b.f(Unknown Source:32)
+01-02 04:49:26.798  2570  2570 W System.err: 	at pm.d.a(Unknown Source:129)
+01-02 04:49:26.798  2570  2570 W System.err: 	at j2.p.run(Unknown Source:339)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Handler.handleCallback(Handler.java:942)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Looper.loop(Looper.java:288)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:7872)
+01-02 04:49:26.798  2570  2570 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 04:49:26.798  2570  2570 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+01-02 04:49:26.798  2570  2570 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+01-02 04:49:26.798  2570  2570 W System.err: Caused by: android.os.RemoteException: Remote stack trace:
+01-02 04:49:26.798  2570  2570 W System.err: 	at com.android.server.content.ContentService.registerContentObserver(ContentService.java:376)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.content.IContentService$Stub.onTransact(IContentService.java:486)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+01-02 04:49:26.798  2570  2570 W System.err: 	at android.os.Binder.execTransact(Binder.java:1244)
+01-02 04:49:26.798  2570  2570 I MyFiles : [0337/HomeContentObserver ] start() ] targetInfo : /storage/emulated/0, pageInfo.pageType : MANAGE_STORAGE_HOME
+01-02 04:49:26.940  2706  2706 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+01-02 04:49:26.944   209   209 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+01-02 04:49:26.944  2706  2707 I Gralloc4: mapper 4.x is not supported
+01-02 04:49:26.956  2706  2707 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+--------- beginning of kernel
+01-02 04:49:27.166     0     0 I logd    : logdr: UID=2000 GID=2000 PID=2709 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

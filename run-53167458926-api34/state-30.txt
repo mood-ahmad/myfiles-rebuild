@@ -1,0 +1,7 @@
+== mCurrentFocus / mFocusedApp ==
+  mCurrentFocus=Window{11d658b u0 com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity}
+  mFocusedApp=ActivityRecord{54d84c1 u0 com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity t8}
+== resumed activity ==
+    topResumedActivity=ActivityRecord{54d84c1 u0 com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity t8}
+== pid ==
+2321

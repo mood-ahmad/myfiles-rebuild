@@ -1,0 +1,27 @@
+home	ok	content	My Files|More options|Downloads|Docs|Images|Audio|Videos|Install files|Recent files|Storage|Internal storage|35% used|2.8 GB used in 8.0 GB|2.8 GB|/ 8.0 GB|Utilities|Manage storage|Trash|Search|Search
+home/downloads	ok	content	Navigate up|Search|More options|All|Other|File view|File view|walk-probe.zip|Shell|Jan 1 ‎8:37 PM|139 B|walk-probe.txt|Shell|Jan 1 ‎8:37 PM|11 B|walk-probe.png|Shell|Jan 1 ‎8:37 PM|70 B
+home/downloads/first	ok	content	Navigate up|walk-probe.txt|More options|walk probe|1 / 1
+home/docs	ok	content	Navigate up|Search|More options|All|PDF|TXT|File view|File view|Date, Sort by|Date|Descending|walk-probe.txt|Jan 1 ‎8:37 PM|11 B|walk-probe.pdf|Jan 1 ‎8:37 PM|547 B|Go to My Files home|Documents|558 B
+home/images	ok	content	Navigate up|Search|More options|File view|File view|Date, Sort by|Date|Descending|walk-probe.png|Jan 1 ‎8:37 PM|70 B|Go to My Files home|Images|70 B
+home/images/first	ok	content	the image was handed to the device's default viewer, which is what the app does when one exists:     topResumedActivity=ActivityRecord{6d94945 u0 com.google.android.apps.photos/.pager.HostPhotoPagerActivity t13}; screen: Photo taken on Jan 1, 2027 8:37:51 PM|Navigate up|Cast. Disconnected|More options|Share|Share|Edit|Edit|Lens|Lens|Delete|Delete
+home/audio	ok	content	Navigate up|Search|More options|No audio files|Come back here later to see all the music, recordings, and more on your phone.|Go to My Files home|Audio files|0 B
+home/videos	ok	content	Navigate up|Search|More options|No videos|Keep track of all the movies and videos on your phone here.|Go to My Files home|Videos|0 B
+home/install	ok	content	Navigate up|Search|More options|No installation files|The files you use to install apps will be shown here.|Go to My Files home|Installation files|0 B
+home/recent	ok	content	Navigate up|Search|More options|Today|walk-probe.png|Jan 1 ‎8:39 PM|70 B|walk-probe.txt|Jan 1 ‎8:38 PM|11 B|All|Other
+home/storage	ok	content	Navigate up|Search|More options|Essentials|Essentials|Type, Sort by|Type|Ascending|Alarms|Jan 1 ‎8:37 PM|0 items|Android|Jan 1 ‎8:37 PM|3 items|Audiobooks|Jan 1 ‎8:37 PM|0 items|DCIM|Jan 1 ‎8:37 PM|0 items
+home/manage	ok	content	Navigate up|Manage storage|Internal storage|Internal storage|Details|39%|used|3.1 GB / 8.0 GB|Large files|0 B|Duplicate files|0 B|Trash|0 B|No cleanup suggestions
+home/search	ok	content	Navigate up|Filters, Collapsed|Filters|Search|Voice search|More options
+home/overflow	ok	content	Settings|Settings
+settings	ok	content	Navigate up|My Files settings|Storage|Notifications|Cloud accounts|OneDrive|Google Drive|File management|Allow mobile data usage|Show hidden system files|Show cloud files in categories|Edit home|Advanced
+settings/storage	ok	content	Navigate up|Manage storage|Internal storage|Internal storage|Details|39%|used|3.1 GB / 8.0 GB|Large files|0 B|Duplicate files|0 B|Trash|0 B|No cleanup suggestions
+settings/notifications	ok	content	My Files|Navigate up|My Files|All My Files notifications|Categories|This app has not posted any notifications
+settings/general	missing	-	no node matching 'General', and the list stopped moving after 2 swipe(s) - it is not there, and nothing below was reachable either
+settings/help	missing	-	no node matching 'Help', and the list stopped moving after 2 swipe(s) - it is not there, and nothing below was reachable either
+settings/about	ok	content	Navigate up|App info|My Files|Version 15.6.03.3|Open source licenses
+settings/bottom	ok	content	Allow mobile data usage|Show hidden system files|Show cloud files in categories|Edit home|Advanced|Use in-app viewer for supported files|Select text from images in PDFs|Privacy|Permissions|About My Files|Navigate up
+home/downloads/details	ok	content	Details|Documents walk-probe.txt|walk-probe.txt|Size|11 B|11 B|Last modified|Jan 1 ‎8:37 PM|Jan 1 ‎8:37 PM|Added to device|Jan 1 ‎8:37 PM|Jan 1 ‎8:37 PM|Path|/Internal storage/Download/walk-probe.txt|/Internal storage/Download/walk-probe.txt|Source app|Shell|Shell|OK
+home/docs/pdf	ok	content	PDF probe|Back|walk-probe.pdf|Find|More options|Annotation
+home/docs/pdf-refusal	skipped	-	needs the APK without native libraries: the S Pen libraries are present on this build, so the PDF opens for real and the refusal cannot be on the screen
+home/docs/sort	ok	content	Name|Date|Type|Size
+home/downloads/zip	ok	content	All|1 selected|Internal storage|Download|walk-probe.zip|Open file, walk-probe.txt|walk-probe.txt|Jan 1 ‎8:37 PM|11 B|Cancel|Extract
+home/trash	ok	content	Navigate up|Trash|More options|No files or folders|Any files or folders you delete will stay in the Trash for 30 days before they're deleted forever.|Go to My Files home|Trash

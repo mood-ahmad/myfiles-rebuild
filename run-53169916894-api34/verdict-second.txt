@@ -1,0 +1,1 @@
+PASS: the home screen is up: all 8 categories, 21 labels on screen

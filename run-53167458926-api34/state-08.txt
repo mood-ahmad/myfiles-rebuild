@@ -1,0 +1,7 @@
+== mCurrentFocus / mFocusedApp ==
+  mCurrentFocus=Window{41b1050 u0 com.android.settings/com.android.settings.spa.SpaActivity}
+  mFocusedApp=ActivityRecord{a6e4e4d u0 com.android.settings/.spa.SpaActivity t8}
+== resumed activity ==
+    topResumedActivity=ActivityRecord{a6e4e4d u0 com.android.settings/.spa.SpaActivity t8}
+== pid ==
+2321

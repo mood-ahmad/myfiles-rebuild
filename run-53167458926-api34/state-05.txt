@@ -1,0 +1,7 @@
+== mCurrentFocus / mFocusedApp ==
+  mCurrentFocus=Window{f869ed3 u0 com.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity}
+  mFocusedApp=ActivityRecord{316c77b u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity t8}
+== resumed activity ==
+    topResumedActivity=ActivityRecord{316c77b u0 com.android.permissioncontroller/.permission.ui.GrantPermissionsActivity t8}
+== pid ==
+2321

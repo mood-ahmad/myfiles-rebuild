@@ -1,0 +1,7 @@
+01-01 16:43:19.676  7898  7898 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 16:43:19.676  7898  7898 E AndroidRuntime: Process: com.mhmdahmd.myfiles, PID: 7898
+01-01 16:43:19.676  7898  7898 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'boolean java.util.ArrayList.contains(java.lang.Object)' on a null object reference
+01-01 16:43:19.676  7898  7898 E AndroidRuntime: 	at androidx.appcompat.widget.Toolbar.p(Unknown Source:8)
+01-01 16:43:19.676  7898  7898 E AndroidRuntime: 	at androidx.appcompat.widget.Toolbar.setTitle(SourceFile:15)
+01-01 16:43:19.676  7898  7898 E AndroidRuntime: 	at h.m0.<init>(Unknown Source:56)
+01-01 16:43:19.676  7898  7898 E AndroidRuntime: 	at h.p.setSupportActionBar(Unknown Source:53)

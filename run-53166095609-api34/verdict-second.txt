@@ -1,0 +1,1 @@
+FAIL: the home screen is not up: 0 of 8 categories present, missing Downloads, Docs, Images, Audio, Videos, Install files, Recent files, Storage; on screen: Allow My Files to send you notifications?|ALLOW|DON’T ALLOW

@@ -1,0 +1,15 @@
+home	ok	content	My Files|More options|Downloads|Docs|Images|Audio|Videos|Install files|Recent files|Storage|Internal storage|27% used|2.2 GB used in 8.0 GB|2.2 GB|/ 8.0 GB|Utilities|Manage storage|Trash|Search|Search
+home/downloads	ok	content	Navigate up|Search|More options|All|Other|File view|File view|walk-probe.txt|Shell|Jan 1 ‎4:49 PM|11 B|walk-probe.png|Shell|Jan 1 ‎4:49 PM|70 B|walk-probe.zip|Shell|Jan 1 ‎4:49 PM|139 B
+home/downloads/first	ok	content	Navigate up|walk-probe.txt|walk probe
+home/docs	ok	content	Navigate up|Search|More options|All|PDF|TXT|File view|File view|Date, Sort by|Date|Descending|walk-probe.txt|Jan 1 ‎4:49 PM|11 B|walk-probe.pdf|Jan 1 ‎4:49 PM|547 B|Go to My Files home|Documents|558 B
+home/images	ok	content	Navigate up|Search|More options|File view|File view|Date, Sort by|Date|Descending|walk-probe.png|Jan 1 ‎4:49 PM|70 B|Go to My Files home|Images|70 B
+home/images/first	ok	blank	the image was handed to the device's default viewer, which is what the app does when one exists:     topResumedActivity=ActivityRecord{f0325f1 u0 com.android.gallery3d/.app.GalleryActivity t13}; screen: 
+home/audio	ok	content	Navigate up|Search|More options|No audio files|Come back here later to see all the music, recordings, and more on your phone.|Go to My Files home|Audio files|0 B
+home/videos	ok	content	Navigate up|Search|More options|No videos|Keep track of all the movies and videos on your phone here.|Go to My Files home|Videos|0 B
+home/install	ok	content	Navigate up|Search|More options|No installation files|The files you use to install apps will be shown here.|Go to My Files home|Installation files|0 B
+home/recent	ok	content	Navigate up|Search|More options|Today|walk-probe.png|Jan 1 ‎4:51 PM|70 B|walk-probe.txt|Jan 1 ‎4:50 PM|11 B|walk-probe.pdf|Jan 1 ‎4:49 PM|547 B|walk-probe.zip|Jan 1 ‎4:49 PM|139 B|All|Other
+home/storage	ok	content	Navigate up|Search|More options|Essentials|Essentials|Type, Sort by|Type|Ascending|Alarms|Jan 1 ‎4:49 PM|0 items|Android|Jan 1 ‎4:49 PM|3 items|Audiobooks|Jan 1 ‎4:49 PM|0 items|DCIM|Jan 1 ‎4:49 PM|0 items
+home/manage	ok	content	Navigate up|Manage storage|Internal storage|Internal storage|Details|27%|used|2.2 GB / 8.0 GB|Large files|0 B|Duplicate files|0 B|Trash|0 B|No cleanup suggestions
+home/search	ok	content	Navigate up|Filters, Collapsed|Filters|Search|More options
+home/overflow	ok	content	Settings|Settings
+settings	ok	content	Navigate up|My Files settings|Storage|Notifications|Cloud accounts|OneDrive|Google Drive|File management|Allow mobile data usage|Show hidden system files|Show cloud files in categories|Edit home|Advanced

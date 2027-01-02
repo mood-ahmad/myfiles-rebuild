@@ -1,0 +1,27 @@
+home	ok	content	Navigate up|Manage storage|Internal storage|Internal storage|Details|27%|used|2.2 GB / 8.0 GB|Large files|0 B|Duplicate files|0 B|Trash|0 B|No cleanup suggestions
+home/downloads	ok	content	Navigate up|Search|More options|All|Other|File view|File view|walk-probe.txt|Shell|Jan 2 ‎6:49 AM|11 B|walk-probe.png|Shell|Jan 2 ‎6:49 AM|166 B|walk-probe.zip|Shell|Jan 2 ‎6:49 AM|139 B
+home/downloads/first	slow	content	no change within 30s: Navigate up|Search|More options|All|Other|File view|File view|walk-probe.txt|Shell|Jan 2 ‎6:49 AM|11 B|walk-probe.png|Shell|Jan 2 ‎6:49 AM|166 B|walk-probe.zip|Shell|Jan 2 ‎6:49 AM|139 B
+home/docs	ok	content	Navigate up|Search|More options|All|PDF|TXT|File view|File view|Date, Sort by|Date|Descending|walk-probe.txt|Jan 2 ‎6:49 AM|11 B|walk-probe.pdf|Jan 2 ‎6:49 AM|547 B|Go to My Files home|Documents|558 B
+home/images	ok	content	Navigate up|Search|More options|File view|File view|Date, Sort by|Date|Descending|walk-probe.png|Jan 2 ‎6:49 AM|166 B|Go to My Files home|Images|166 B
+home/images/first	slow	content	no change within 30s: Navigate up|Search|More options|File view|File view|Date, Sort by|Date|Descending|walk-probe.png|Jan 2 ‎6:49 AM|166 B|Go to My Files home|Images|166 B
+home/audio	ok	content	Navigate up|Search|More options|No audio files|Come back here later to see all the music, recordings, and more on your phone.|Go to My Files home|Audio files|0 B
+home/videos	ok	content	Navigate up|Search|More options|No videos|Keep track of all the movies and videos on your phone here.|Go to My Files home|Videos|0 B
+home/install	ok	content	Navigate up|Search|More options|No installation files|The files you use to install apps will be shown here.|Go to My Files home|Installation files|0 B
+home/recent	ok	content	Navigate up|Search|More options|Today|walk-probe.txt|Jan 2 ‎6:49 AM|11 B|walk-probe.png|Jan 2 ‎6:49 AM|166 B|walk-probe.pdf|Jan 2 ‎6:49 AM|547 B|walk-probe.zip|Jan 2 ‎6:49 AM|139 B|All|Other
+home/storage	ok	content	Navigate up|Search|More options|Essentials|Essentials|Type, Sort by|Type|Ascending|Alarms|Jan 2 ‎6:49 AM|0 items|Android|Jan 2 ‎6:49 AM|3 items|Audiobooks|Jan 2 ‎6:49 AM|0 items|DCIM|Jan 2 ‎6:49 AM|0 items
+home/manage	ok	content	Navigate up|Manage storage|Internal storage|Internal storage|Details|27%|used|2.2 GB / 8.0 GB|Large files|0 B|Duplicate files|0 B|Trash|0 B|No cleanup suggestions
+home/search	ok	content	Navigate up|Filters, Collapsed|Filters|Search|More options
+home/overflow	ok	content	Settings|Settings
+settings	ok	content	Navigate up|My Files settings|Storage|Notifications|Cloud accounts|OneDrive|Google Drive|File management|Allow mobile data usage|Show hidden system files|Show cloud files in categories|Edit home|Advanced
+settings/storage	ok	content	Navigate up|Manage storage|Internal storage|Internal storage|Details|27%|used|2.2 GB / 8.0 GB|Large files|0 B|Duplicate files|0 B|Trash|0 B|No cleanup suggestions
+settings/notifications	ok	content	My Files|Navigate up|My Files|All My Files notifications|Categories|This app has not posted any notifications
+settings/general	missing	-	no node matching 'General', and the list stopped moving after 2 swipe(s) - it is not there, and nothing below was reachable either
+settings/help	missing	-	no node matching 'Help', and the list stopped moving after 2 swipe(s) - it is not there, and nothing below was reachable either
+settings/about	ok	content	Navigate up|App info|My Files|Version 15.6.03.3|Open source licenses
+settings/bottom	ok	content	Allow mobile data usage|Show hidden system files|Show cloud files in categories|Edit home|Advanced|Use in-app viewer for supported files|Select text from images in PDFs|Privacy|Permissions|About My Files|Navigate up
+home/downloads/details	ok	content	Details|Documents walk-probe.txt|walk-probe.txt|Size|11 B|11 B|Last modified|Jan 2 ‎6:49 AM|Jan 2 ‎6:49 AM|Added to device|Jan 2 ‎6:49 AM|Jan 2 ‎6:49 AM|Path|/Internal storage/Download/walk-probe.txt|/Internal storage/Download/walk-probe.txt|Source app|Shell|Shell|OK
+home/docs/pdf	skipped	-	needs the native APK: the SPen PDF engine is arm64-v8a native code, and a fast smoke APK strips it (P-14)
+home/docs/pdf-refusal	slow	content	no change within 10s: Navigate up|Search|More options|All|PDF|TXT|File view|File view|Date, Sort by|Date|Descending|walk-probe.txt|Jan 2 ‎6:49 AM|11 B|walk-probe.pdf|Jan 2 ‎6:49 AM|547 B|Go to My Files home|Documents|558 B
+home/docs/sort	ok	content	Name|Date|Type|Size
+home/downloads/zip	ok	content	All|1 selected|Internal storage|Download|walk-probe.zip|Open file, walk-probe.txt|walk-probe.txt|Jan 2 ‎6:49 AM|11 B|Cancel|Extract
+home/trash	ok	content	Navigate up|Trash|More options|No files or folders|Any files or folders you delete will stay in the Trash for 30 days before they're deleted forever.|Go to My Files home|Trash

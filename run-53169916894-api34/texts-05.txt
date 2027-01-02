@@ -1,0 +1,3 @@
+Allow My Files to send you notifications?
+ALLOW
+DON’T ALLOW

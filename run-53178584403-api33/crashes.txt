@@ -1,0 +1,7 @@
+01-01 18:25:20.177  7940  7940 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 18:25:20.177  7940  7940 E AndroidRuntime: Process: com.mhmdahmd.myfiles, PID: 7940
+01-01 18:25:20.177  7940  7940 E AndroidRuntime: java.lang.NullPointerException: Attempt to write to null array
+01-01 18:25:20.177  7940  7940 E AndroidRuntime: 	at androidx.appcompat.widget.Toolbar.onMeasure(Unknown Source:235)
+01-01 18:25:20.177  7940  7940 E AndroidRuntime: 	at android.view.View.measure(View.java:26357)
+01-01 18:25:20.177  7940  7940 E AndroidRuntime: 	at android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6981)
+01-01 18:25:20.177  7940  7940 E AndroidRuntime: 	at android.widget.LinearLayout.measureChildBeforeLayout(LinearLayout.java:1608)

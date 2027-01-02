@@ -1,0 +1,7 @@
+== mCurrentFocus / mFocusedApp ==
+  mCurrentFocus=Window{81a839b u0 com.android.settings/com.android.settings.Settings$AppManageExternalStorageActivity}
+  mFocusedApp=ActivityRecord{49d7743 u0 com.android.settings/.Settings$AppManageExternalStorageActivity} t9}
+== resumed activity ==
+    topResumedActivity=ActivityRecord{49d7743 u0 com.android.settings/.Settings$AppManageExternalStorageActivity} t9}
+== pid ==
+2317

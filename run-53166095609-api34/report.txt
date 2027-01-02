@@ -1,0 +1,1 @@
+first-launch	failed	-	FAIL: the home screen is not up: 0 of 8 categories present, missing Downloads, Docs, Images, Audio, Videos, Install files, Recent files, Storage; on screen: My Files

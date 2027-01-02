@@ -1,0 +1,7 @@
+home	ok	content	My Files|More options|Downloads|Docs|Images|Audio|Videos|Install files|Recent files|Storage|Internal storage|27% used|2.2 GB used in 8.0 GB|2.2 GB|/ 8.0 GB|Utilities|Manage storage|Trash|Search|Search
+home/downloads	ok	content	Navigate up|Search|More options|All|Other|File view|File view|walk-probe.txt|Shell|Jan 1 ‎6:36 PM|11 B|walk-probe.png|Shell|Jan 1 ‎6:36 PM|70 B|walk-probe.zip|Shell|Jan 1 ‎6:36 PM|139 B
+home/downloads/first	ok	content	Navigate up|walk-probe.txt|walk probe
+home/docs	ok	content	Navigate up|Search|More options|All|PDF|TXT|File view|File view|Date, Sort by|Date|Descending|walk-probe.txt|Jan 1 ‎6:36 PM|11 B|walk-probe.pdf|Jan 1 ‎6:36 PM|547 B|Go to My Files home|Documents|558 B
+home/images	ok	content	Navigate up|Search|More options|File view|File view|Date, Sort by|Date|Descending|walk-probe.png|Jan 1 ‎6:36 PM|70 B|Go to My Files home|Images|70 B
+home/images/first	ok	blank	the image was handed to the device's default viewer, which is what the app does when one exists:     topResumedActivity=ActivityRecord{307a2b1 u0 com.android.gallery3d/.app.GalleryActivity t13}; screen: 
+home/audio	ok	content	Navigate up|Search|More options|No audio files|Come back here later to see all the music, recordings, and more on your phone.|Go to My Files home|Audio files|0 B

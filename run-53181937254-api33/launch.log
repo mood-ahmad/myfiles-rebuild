@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.mhmdahmd.myfiles/com.sec.android.app.myfiles.ui.MainActivity
+TotalTime: 1562
+WaitTime: 1565
+Complete
