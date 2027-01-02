@@ -14,3 +14,27 @@ diff --git a/smali_classes3/tl/a0.smali b/smali_classes3/tl/a0.smali
  
      :goto_e
      invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+@@ -1685,7 +1689,13 @@
+     invoke-static {v3, p0}, Ltl/a0;->a(Landroid/content/Context;Lbh/h;)V
+ 
+     :cond_8
+-    if-eqz p3, :cond_12
++    # The owner's ruling: the port keeps a file in its own viewer instead of handing it to whichever viewer the
++    # device happens to have. Samsung's code converted the app's own ACTION_VIEW_* into the default app's action
++    # here and brought that app's task to the front; the jump below goes straight to the launch with the intent
++    # getOpenFileIntent() built, so the app's own viewer opens it. On the AOSP image the conversion is what sent
++    # an image to gallery3d and left a video with nothing to open it (run 53227457519, rows open-image and
++    # open-video). The branch it skips is the task-reuse path, which only exists to reach the other app.
++    goto :cond_12
+ 
+     invoke-virtual {p1}, Landroid/content/Intent;->getAction()Ljava/lang/String;
+ 
+@@ -2012,7 +2022,7 @@
+ 
+     if-eqz v5, :cond_1
+ 
+-    const-string p2, "com.sec.android.app.myfiles.FileProvider"
++    const-string p2, "com.moodahmad.filez.manager.FileProvider"
+ 
+     invoke-virtual {v5}, Landroid/net/Uri;->getAuthority()Ljava/lang/String;
+ 
